@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>AI 自適應數學學習系統說明書 — 重點頁面修訂樣張</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E5E7EB;
+    color: #1F2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 8mm auto;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+
+  /* Duplex print margins */
+  .page.odd  { padding: 8mm 12mm 7mm 14mm; }
+  .page.even { padding: 8mm 14mm 7mm 12mm; }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  /* Running Header */
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 1.8mm;
+    margin-bottom: 2.5mm;
+    font-size: 10pt;
+    color: #475569;
+  }
+  .running-header .ch-label {
+    font-weight: 700;
+    color: #1E3A5F;
+  }
+  .running-header .sample-tag {
+    font-size: 9.5pt;
+    color: #1E3A5F;
+    border: 0.75pt solid #94A3B8;
+    padding: 0.4mm 2.2mm;
+    border-radius: 1.5mm;
+    font-weight: 600;
+  }
+
+  /* Title Row */
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 2.5mm;
+  }
+  .title-row h1 {
+    font-size: 24pt;
+    font-weight: 700;
+    color: #0F2942;
+    line-height: 1.15;
+  }
+  .title-row .subtitle-meta {
+    font-size: 11.5pt;
+    color: #475569;
+    font-weight: 500;
+  }
+
+  /* Compact 2-Column Top Narrative Strip (Problem -> Solution, 2 crisp lines each) */
+  .story-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5mm;
+    margin-bottom: 2.5mm;
+    flex-shrink: 0;
+  }
+  .story-box {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 1.8mm;
+    padding: 1.6mm 2.8mm;
+    background: #F8FAFC;
+  }
+  .story-box.problem {
+    border-left-color: #991B1B;
+    background: #FEFBFB;
+  }
+  .story-box.solution {
+    border-left-color: #1F6F5B;
+    background: #F7FBFA;
+  }
+  .story-box .tag {
+    font-size: 10.5pt;
+    font-weight: 700;
+    display: inline-block;
+    margin-right: 1mm;
+  }
+  .story-box.problem .tag { color: #991B1B; }
+  .story-box.solution .tag { color: #1F6F5B; }
+  .story-box p {
+    font-size: 12.8pt;
+    line-height: 1.38;
+    color: #1F2937;
+  }
+
+  /* Near-Full-Width Hero 16:9 Screenshot Container */
+  .hero-visual-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 0;
+    gap: 2mm;
+  }
+  .hero-frame {
+    width: 224mm;
+    height: 126mm; /* Exact 16:9 aspect ratio, ~83% of usable page width */
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    overflow: hidden;
+    background: #F8FAFC;
+    box-shadow: 0 1.5mm 4mm rgba(15, 41, 66, 0.08);
+    flex-shrink: 0;
+  }
+  .hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .caption-line {
+    width: 224mm;
+    font-size: 11pt;
+    line-height: 1.32;
+    color: #334155;
+    padding-left: 2.5mm;
+    border-left: 2.5pt solid #1E3A5F;
+  }
+  .caption-line strong { color: #0F2942; }
+
+  /* Zoomed Detail Pages (Independent Close-up Pages) */
+  .zoom-layout-tutor {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 118mm 1fr;
+    gap: 6mm;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .zoom-frame {
+    border: 1pt solid #94A3B8;
+    border-radius: 2mm;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 1.5mm 4mm rgba(15, 41, 66, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .zoom-notes {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4mm;
+  }
+  .step-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 2mm;
+    padding: 3.2mm 4mm;
+    background: #F8FAFC;
+  }
+  .step-card.green { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .step-card h3 {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0F2942;
+    margin-bottom: 1.2mm;
+  }
+  .step-card p {
+    font-size: 13.5pt;
+    line-height: 1.5;
+    color: #1F2937;
+  }
+
+  /* Multimodal Dual-Zoom Layout */
+  .zoom-layout-mm {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 148mm 116mm;
+    gap: 6mm;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .mm-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2mm;
+    min-height: 0;
+  }
+  .mm-col .panel-label {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0F2942;
+    border-left: 3pt solid #1E3A5F;
+    padding-left: 2.5mm;
+  }
+  .mm-col .panel-label.green { border-left-color: #1F6F5B; color: #065F46; }
+  .mm-col .zoom-frame {
+    flex: 1;
+    min-height: 0;
+  }
+  .mm-col .mini-note {
+    font-size: 12pt;
+    line-height: 1.42;
+    color: #334155;
+    background: #F8FAFC;
+    border: 0.75pt solid #E2E8F0;
+    border-radius: 1.8mm;
+    padding: 2mm 3mm;
+  }
+
+  /* Running Footer */
+  .running-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.75pt solid #CBD5E1;
+    padding-top: 1.8mm;
+    margin-top: 2mm;
+    font-size: 10pt;
+    color: #64748B;
+  }
+  .running-footer .page-num {
+    font-weight: 700;
+    color: #0F2942;
+    font-size: 11pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: 學生實際作答（近滿版寬度 16:9） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：實際學習體驗</span>
+    <span class="sample-tag">修訂樣張 1 / 5（學生作答全景）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>學生實際作答與數學等價即時回饋</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》— 平行線斜率求未知數</span>
+  </div>
+
+  <div class="story-strip">
+    <div class="story-box problem">
+      <p><span class="tag">現實問題｜</span>紙本題庫題數有限且易背答案；一般線上測驗只做字串比對，常誤判數學等價的分數或根式。</p>
+    </div>
+    <div class="story-box solution">
+      <p><span class="tag">解決方案｜</span>以參數化程式即時出題並繪製坐標圖，送出後由符號等價檢核引擎判分並更新題型掌握度。</p>
+    </div>
+  </div>
+
+  <div class="hero-visual-wrap">
+    <div class="hero-frame">
+      <img src="images/02_student_practice_feedback.png" alt="學生實際作答與即時回饋全景">
+    </div>
+    <div class="caption-line">
+      <strong>圖 2-1｜學生作答實景（16:9 近滿版寬度）</strong>：學生輸入答案 -1 並點擊「提交」後，畫面即時回傳判分結果與標準答案 1，上方同步顯示單元進度「已掌握題型 2/9」。
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: AI 助教問答（近滿版寬度 16:9） ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：實際學習體驗</span>
+    <span class="sample-tag">修訂樣張 2 / 5（AI 助教問答全景）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>AI 助教問答：多輪觀念引導（全景）</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》— 鉛垂線斜率不存在之兩輪對話</span>
+  </div>
+
+  <div class="story-strip">
+    <div class="story-box problem">
+      <p><span class="tag">現實問題｜</span>學生課後卡關時缺乏即時解惑對象；直接詢問通用聊天機器人，AI 常直接給出最終答案。</p>
+    </div>
+    <div class="story-box solution">
+      <p><span class="tag">解決方案｜</span>AI 助教綁定本題與輪次，前兩輪只給公式與觀念引導並防洩漏正解，底部提供三組情境追問。</p>
+    </div>
+  </div>
+
+  <div class="hero-visual-wrap">
+    <div class="hero-frame">
+      <img src="images/02_ai_tutor_qa.png" alt="AI助教多輪問答全景">
+    </div>
+    <div class="caption-line">
+      <strong>圖 2-2｜AI 助教多輪問答實景（16:9 近滿版寬度）</strong>：左側顯示題目與鉛垂線 L 坐標圖；右側依學生兩次提問分段以數學公式說明，細節見次頁放大特寫。
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 09</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: AI 助教問答（對話局部放大獨立頁） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：實際學習體驗</span>
+    <span class="sample-tag">修訂樣張 3 / 5（AI 助教對話放大特寫）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>AI 助教對話特寫：提問、引導與追問</h1>
+    <span class="subtitle-meta">圖 2-2 右側面板放大，呈現完整問答與公式</span>
+  </div>
+
+  <div class="zoom-layout-tutor">
+    <div class="zoom-frame">
+      <img src="images/02_ai_tutor_qa_zoom.png" alt="AI助教多輪對話局部放大圖">
+    </div>
+    <div class="zoom-notes">
+      <div class="step-card">
+        <h3>第一輪｜學生卡關提問 → 公式與幾何連結</h3>
+        <p>學生發問「算斜率時分母變成 0 怎麼寫答案？」AI 助教直接帶入本題兩點 A(4, 6) 與 B(4, 1)，說明 4 − 4 = 0 對應垂直於 x 軸的鉛垂線，故斜率不存在。</p>
+      </div>
+      <div class="step-card green">
+        <h3>第二輪｜延伸追問 → 觀念釐清而非代算</h3>
+        <p>學生進一步追問「鉛垂線的方程式為什麼是 x = 4 呢？」AI 助教指出線上所有點的 x 坐標固定為 4，再引導學生回頭代入斜率公式驗算。</p>
+      </div>
+      <div class="step-card">
+        <h3>後續引導｜三組情境追問按鈕</h3>
+        <p>每次回覆皆依當前解題進度自動生成三個追問選項（例如「如何用圖形看出這條直線是垂直的？」），降低學生不會組織提問的門檻。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 10</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: 多模態手寫作答（近滿版寬度 16:9） ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：實際學習體驗</span>
+    <span class="sample-tag">修訂樣張 4 / 5（多模態手寫作答全景）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>多模態作答：手寫計算紙與 AI 診斷</h1>
+    <span class="subtitle-meta">畫布三行手寫推導 → 點擊「AI檢查」→ 辨識、判分與引導</span>
+  </div>
+
+  <div class="story-strip">
+    <div class="story-box problem">
+      <p><span class="tag">現實問題｜</span>數學推導強迫鍵盤輸入複雜分式既耗時又易錯；傳統系統只看最終答案，無法定位錯誤步驟。</p>
+    </div>
+    <div class="story-box solution">
+      <p><span class="tag">解決方案｜</span>內建圖層分離電子計算紙，點擊「AI檢查」抽取算式並由檢核器判分，再銜接 AI 逐步診斷。</p>
+    </div>
+  </div>
+
+  <div class="hero-visual-wrap">
+    <div class="hero-frame">
+      <img src="images/02_multimodal_handwriting.png" alt="多模態手寫計算紙與AI步驟診斷全景">
+    </div>
+    <div class="caption-line">
+      <strong>圖 2-3｜多模態手寫辨識實景（16:9 近滿版寬度）</strong>：學生於畫布寫下三行算式並在第二行出現負號錯誤；點擊「AI檢查」後即完成辨識、判分與步驟引導，細節見次頁放大特寫。
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 12</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: 多模態手寫作答（手寫×AI診斷並排放大獨立頁） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：實際學習體驗</span>
+    <span class="sample-tag">修訂樣張 5 / 5（手寫算式與 AI 診斷放大特寫）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>多模態作答特寫：手寫推導與 AI 診斷</h1>
+    <span class="subtitle-meta">圖 2-3 雙區放大，清楚對照學生筆跡與系統回饋</span>
+  </div>
+
+  <div class="zoom-layout-mm">
+    <div class="mm-col">
+      <div class="panel-label">局部放大 A｜學生三行手寫推導與即時判分橫幅</div>
+      <div class="zoom-frame">
+        <img src="images/02_multimodal_canvas_zoom.png" alt="學生手寫算式與判分橫幅放大圖">
+      </div>
+      <div class="mini-note">
+        學生於電子計算紙列出斜率方程式 (5−a)/(−10−a−9) = −1/2，但在第二行展開交叉相乘時漏寫負號（誤寫為 10−2a = 19−a），推得 a = −9；系統隨即判定答錯並顯示正確答案 (B) −3。
+      </div>
+    </div>
+
+    <div class="mm-col">
+      <div class="panel-label green">局部放大 B｜AI 助教讀取手寫式子後的步驟診斷</div>
+      <div class="zoom-frame">
+        <img src="images/02_multimodal_ai_zoom.png" alt="AI助教手寫診斷與追問建議放大圖">
+      </div>
+      <div class="mini-note">
+        AI 助教依據辨識出的學生式子 (5−a)/(−19−a) = −1/2 示範交叉相乘寫法 2(5−a) = −1(−19−a)，並於下方生成「右邊的負號乘進去後變成多少？」等精準追問。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 13</span>
+  </div>
+</section>
+
+</body>
+</html>
