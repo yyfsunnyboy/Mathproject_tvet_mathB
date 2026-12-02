@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>AI 自適應數學學習系統說明書｜前半段精修版（8頁）</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E5E7EB;
+    color: #1F2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 8mm auto;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+
+  .page.odd  { padding: 8mm 12mm 7mm 14mm; }
+  .page.even { padding: 8mm 14mm 7mm 12mm; }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  /* Running Header */
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 1.6mm;
+    margin-bottom: 2.4mm;
+    font-size: 10pt;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  .running-header .ch-label { font-weight: 700; color: #1E3A5F; }
+  .running-header .tag-pill {
+    font-size: 9.2pt;
+    color: #1E3A5F;
+    border: 0.75pt solid #94A3B8;
+    padding: 0.35mm 2.2mm;
+    border-radius: 1.5mm;
+    font-weight: 600;
+  }
+
+  /* Title Row */
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4mm;
+    margin-bottom: 2.6mm;
+    flex-shrink: 0;
+  }
+  .title-row h1 {
+    font-size: 23.5pt;
+    font-weight: 700;
+    color: #0F2942;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .title-row .subtitle-meta {
+    font-size: 10.8pt;
+    color: #475569;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* Left-Visual / Right-Thinking Split (for cropped high-density UI) */
+  .split-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 184mm 1fr;
+    gap: 5.5mm;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .split-layout.wide-img {
+    grid-template-columns: 194mm 1fr;
+  }
+  .split-layout.tutor-img {
+    grid-template-columns: 182mm 1fr;
+  }
+
+  .visual-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+    min-height: 0;
+  }
+  .img-frame {
+    flex: 1;
+    min-height: 0;
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    overflow: hidden;
+    background: #F8FAFC;
+    box-shadow: 0 1.2mm 3.5mm rgba(15, 41, 66, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .caption-line {
+    font-size: 10.8pt;
+    line-height: 1.36;
+    color: #334155;
+    padding-left: 2.5mm;
+    border-left: 2.5pt solid #1E3A5F;
+    flex-shrink: 0;
+  }
+  .caption-line strong { color: #0F2942; }
+
+  /* First-Person Engineering Thinking Column */
+  .think-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3mm;
+    min-height: 0;
+  }
+  .think-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 1.8mm;
+    padding: 2.6mm 3.2mm;
+    background: #F8FAFC;
+  }
+  .think-card.obs { border-left-color: #991B1B; background: #FEFBFB; }
+  .think-card.why { border-left-color: #1E3A5F; background: #F8FAFC; }
+  .think-card.res { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .think-card .kicker {
+    font-size: 10.5pt;
+    font-weight: 700;
+    margin-bottom: 1mm;
+    display: block;
+  }
+  .think-card.obs .kicker { color: #991B1B; }
+  .think-card.why .kicker { color: #1E3A5F; }
+  .think-card.res .kicker { color: #065F46; }
+  .think-card p {
+    font-size: 12.6pt;
+    line-height: 1.48;
+    color: #1F2937;
+  }
+  .boundary-note {
+    font-size: 10.5pt;
+    line-height: 1.4;
+    color: #475569;
+    background: #FFFFFF;
+    border: 0.6pt dashed #94A3B8;
+    border-radius: 1.5mm;
+    padding: 2mm 2.8mm;
+  }
+
+  /* Compact Top Thinking Strip (for full-width diagrams & dual-panel pages) */
+  .top-think-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5mm;
+    margin-bottom: 2.6mm;
+    flex-shrink: 0;
+  }
+  .top-think-box {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #991B1B;
+    border-radius: 1.8mm;
+    padding: 1.8mm 3mm;
+    background: #FEFBFB;
+    font-size: 12.4pt;
+    line-height: 1.4;
+    color: #1F2937;
+  }
+  .top-think-box.design {
+    border-left-color: #1F6F5B;
+    background: #F7FBFA;
+  }
+  .top-think-box strong { color: #991B1B; }
+  .top-think-box.design strong { color: #065F46; }
+
+  /* Architecture Diagram Layout */
+  .arch-layout {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 2.8mm;
+    min-height: 0;
+  }
+  .arch-diagram-box {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    background: #FFFFFF;
+    padding: 1.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arch-diagram-box svg {
+    width: 100%;
+    height: 100%;
+  }
+  .status-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3.5mm;
+    flex-shrink: 0;
+  }
+  .status-pill-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1F6F5B;
+    border-radius: 1.8mm;
+    padding: 2mm 3mm;
+    background: #F8FAFC;
+    font-size: 11.4pt;
+    line-height: 1.4;
+    color: #1F2937;
+  }
+  .status-pill-card.warn { border-left-color: #B45309; }
+  .status-pill-card.limit { border-left-color: #475569; }
+  .status-pill-card strong { display: block; color: #0F2942; margin-bottom: 0.5mm; font-size: 11.8pt; }
+
+  /* Dual Zoom / Dual Screen Grid */
+  .dual-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    gap: 4.5mm;
+    min-height: 0;
+  }
+  .dual-grid.even-split {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .dual-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+    min-height: 0;
+  }
+  .panel-label {
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #0F2942;
+    border-left: 3pt solid #1E3A5F;
+    padding-left: 2.2mm;
+    flex-shrink: 0;
+  }
+  .panel-label.green { border-left-color: #1F6F5B; color: #065F46; }
+  .mini-caption {
+    font-size: 11pt;
+    line-height: 1.38;
+    color: #334155;
+    background: #F8FAFC;
+    border: 0.6pt solid #E2E8F0;
+    border-radius: 1.5mm;
+    padding: 1.8mm 2.6mm;
+    flex-shrink: 0;
+  }
+
+  /* Evolution 3-Column Comparison (Page 6) */
+  .evo-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    min-height: 0;
+  }
+  .evo-card {
+    border: 1pt solid #CBD5E1;
+    border-top: 3.2pt solid #991B1B;
+    border-radius: 2mm;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: 2.6mm 3.2mm;
+    gap: 2mm;
+  }
+  .evo-card.v2 { border-top-color: #B45309; }
+  .evo-card.v3 { border-top-color: #1F6F5B; background: #FAFDFC; }
+  .evo-header { display: flex; justify-content: space-between; align-items: center; }
+  .evo-badge {
+    font-size: 10.5pt; font-weight: 700; padding: 0.5mm 2.2mm;
+    border-radius: 1.4mm; color: #FFFFFF; background: #991B1B;
+  }
+  .evo-card.v2 .evo-badge { background: #B45309; }
+  .evo-card.v3 .evo-badge { background: #1F6F5B; }
+  .evo-status { font-size: 10.2pt; font-weight: 700; color: #991B1B; }
+  .evo-card.v2 .evo-status { color: #B45309; }
+  .evo-card.v3 .evo-status { color: #065F46; }
+  .evo-title { font-size: 13.5pt; font-weight: 700; color: #0F2942; }
+  .evo-sim-box {
+    border: 0.75pt solid #CBD5E1; border-radius: 1.6mm; background: #F8FAFC;
+    padding: 2.2mm; flex: 1; display: flex; flex-direction: column; gap: 1.6mm;
+  }
+  .evo-sim-label { font-size: 9.5pt; color: #64748B; font-weight: 600; border-bottom: 0.5pt dashed #CBD5E1; padding-bottom: 0.8mm; }
+  .evo-text-sample { font-size: 11.8pt; line-height: 1.44; color: #1F2937; }
+  .err-mark { background: #FEE2E2; color: #991B1B; font-weight: 700; padding: 0 1mm; border-radius: 0.8mm; }
+  .ok-mark  { background: #D1FAE5; color: #065F46; font-weight: 700; padding: 0 1mm; border-radius: 0.8mm; }
+  .evo-fig-box {
+    flex: 1; background: #FFFFFF; border: 0.75pt dashed #CBD5E1;
+    border-radius: 1.4mm; display: flex; align-items: center; justify-content: center; padding: 1mm;
+  }
+  .evo-summary { font-size: 11.6pt; line-height: 1.42; color: #334155; border-top: 0.75pt solid #E2E8F0; padding-top: 1.8mm; }
+  .evo-footnote { font-size: 10pt; color: #475569; margin-top: 1.8mm; padding-left: 2.5mm; border-left: 2.5pt solid #64748B; flex-shrink: 0; }
+
+  /* Running Footer */
+  .running-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.75pt solid #CBD5E1;
+    padding-top: 1.6mm;
+    margin-top: 2mm;
+    font-size: 9.8pt;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+  .running-footer .page-num { font-weight: 700; color: #0F2942; font-size: 10.8pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: 系統架構與分層思考 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">01｜系統架構與工程分層思考</span>
+    <span class="tag-pill">大學特殊選才面試系統說明書（前半段精修版）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>為什麼我把「數學運算」與「AI 輔助」分層？</h1>
+    <span class="subtitle-meta">花蓮高商 2 班 50 人實機導入（1,787 筆作答，2026-12-01）｜技高 487 元件（2026-10-24）</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我的觀察與分析｜</strong>早期我發現，直接請大型語言模型出題並判分，偶爾會出現計算錯誤或前後矛盾；在數學教學中，只要題目或答案錯一次，就會直接破壞師生信任。
+    </div>
+    <div class="top-think-box design">
+      <strong>我的分層設計｜</strong>我決定讓「確定性程式（Domain 與 SymPy）」全權負責出題參數、標準答案與結構化判分；AI 只負責它擅長的語言引導與手寫特徵抽取，兩層嚴格分離。
+    </div>
+  </div>
+
+  <div class="arch-layout">
+    <div class="arch-diagram-box">
+      <svg viewBox="0 0 1120 390" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/></marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+          <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+        </defs>
+
+        <!-- Layer 1: Deterministic Offline Pipeline -->
+        <rect x="12" y="8" width="1096" height="114" rx="8" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+        <rect x="12" y="8" width="372" height="24" rx="4" fill="#1E3A5F"/>
+        <text x="24" y="25" fill="#FFFFFF" font-size="13" font-weight="700">第一層（離線確定性建置）：教材匯入與可驗證出題程式</text>
+
+        <rect x="28" y="44" width="176" height="64" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="116" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">技高教材來源</text>
+        <text x="116" y="89" text-anchor="middle" fill="#475569" font-size="11.5">DOCX（公式）+ PDF（圖形）</text>
+
+        <line x1="204" y1="76" x2="242" y2="76" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="246" y="44" width="192" height="64" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="342" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">教材匯入流水線 V3</text>
+        <text x="342" y="89" text-anchor="middle" fill="#475569" font-size="11.5">雙來源配對 · 雜湊追溯</text>
+
+        <line x1="438" y1="76" x2="476" y2="76" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="480" y="44" width="210" height="64" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="585" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">GenCode V3 組合生成</text>
+        <text x="585" y="89" text-anchor="middle" fill="#1E3A5F" font-size="11.5">Domain 求解 · 逐題 Generator</text>
+
+        <line x1="690" y1="76" x2="728" y2="76" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="732" y="44" width="174" height="64" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="819" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">獨立驗證與沙盒</text>
+        <text x="819" y="89" text-anchor="middle" fill="#475569" font-size="11.5">Validator · 20 種子測試</text>
+
+        <line x1="906" y1="76" x2="942" y2="76" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag)"/>
+
+        <rect x="946" y="44" width="146" height="64" rx="6" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.5"/>
+        <text x="1019" y="68" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">受控發布上線</text>
+        <text x="1019" y="89" text-anchor="middle" fill="#065F46" font-size="11.5">技高 487 元件</text>
+
+        <!-- Down arrow -->
+        <path d="M 1019 108 L 1019 136 L 342 136 L 342 152" fill="none" stroke="#1F6F5B" stroke-width="2" marker-end="url(#ag)"/>
+
+        <!-- Layer 2: Deterministic Online Runtime -->
+        <rect x="12" y="148" width="1096" height="156" rx="8" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.5"/>
+        <rect x="12" y="148" width="320" height="24" rx="4" fill="#1F6F5B"/>
+        <text x="24" y="165" fill="#FFFFFF" font-size="13" font-weight="700">第二層（線上確定性運行）：出題、判分與教師分析</text>
+
+        <rect x="28" y="184" width="152" height="106" rx="7" fill="#F0FDF4" stroke="#1F6F5B" stroke-width="1.5"/>
+        <text x="104" y="210" text-anchor="middle" fill="#065F46" font-size="14.5" font-weight="700">學生端</text>
+        <text x="104" y="232" text-anchor="middle" fill="#334155" font-size="11.5">動態練習 · 手寫畫布</text>
+        <text x="104" y="252" text-anchor="middle" fill="#334155" font-size="11.5">AI 助教 · 樹狀圖作答</text>
+        <text x="104" y="272" text-anchor="middle" fill="#334155" font-size="11.5">考卷上傳 · 錯題本</text>
+
+        <line x1="180" y1="237" x2="218" y2="237" stroke="#1F6F5B" stroke-width="2" marker-end="url(#ag)" marker-start="url(#ag)"/>
+
+        <rect x="224" y="184" width="224" height="106" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
+        <text x="336" y="210" text-anchor="middle" fill="#0F2942" font-size="14" font-weight="700">Practice Runtime</text>
+        <text x="336" y="232" text-anchor="middle" fill="#475569" font-size="11.5">參數化出題 · 動態坐標圖形</text>
+        <text x="336" y="252" text-anchor="middle" fill="#475569" font-size="11.5">題型掌握度追蹤（X / Y）</text>
+        <text x="336" y="272" text-anchor="middle" fill="#1F6F5B" font-size="11.2" font-weight="700">規則式補救小閉環（部分單元）</text>
+
+        <line x1="448" y1="210" x2="490" y2="210" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+        <line x1="448" y1="264" x2="490" y2="264" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="494" y="182" width="242" height="50" rx="5" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="615" y="203" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">A. 結構化判分（不經 LLM）</text>
+        <text x="615" y="222" text-anchor="middle" fill="#334155" font-size="11.2">Answer Contract · SymPy 數學等價</text>
+
+        <rect x="494" y="240" width="242" height="50" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3"/>
+        <text x="615" y="261" text-anchor="middle" fill="#92400E" font-size="13" font-weight="700">B. 多模態手寫與作圖判分</text>
+        <text x="615" y="280" text-anchor="middle" fill="#78350F" font-size="11.2">Vision 抽特徵 → 確定性 Evaluator</text>
+
+        <line x1="736" y1="207" x2="774" y2="232" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+        <line x1="736" y1="265" x2="774" y2="246" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="778" y="184" width="144" height="106" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+        <text x="850" y="210" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">學習紀錄資料庫</text>
+        <text x="850" y="233" text-anchor="middle" fill="#475569" font-size="11.5">SQLite（WAL）</text>
+        <text x="850" y="253" text-anchor="middle" fill="#475569" font-size="11.5">作答與錯題歷程</text>
+        <text x="850" y="273" text-anchor="middle" fill="#475569" font-size="11.5">班級分析資料源</text>
+
+        <line x1="922" y1="237" x2="954" y2="237" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="958" y="184" width="134" height="106" rx="7" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="1025" y="210" text-anchor="middle" fill="#0F2942" font-size="14.5" font-weight="700">教師端</text>
+        <text x="1025" y="232" text-anchor="middle" fill="#334155" font-size="11.5">班級進度總覽</text>
+        <text x="1025" y="252" text-anchor="middle" fill="#334155" font-size="11.5">需關注學生預警</text>
+        <text x="1025" y="272" text-anchor="middle" fill="#334155" font-size="11.5">個別弱點診斷</text>
+
+        <!-- Layer 3: AI Pedagogical Assistance -->
+        <rect x="12" y="318" width="1096" height="64" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6,3"/>
+        <text x="28" y="344" fill="#0F2942" font-size="13.5" font-weight="700">第三層（AI 教學輔助層，不決定標準答案）</text>
+        <text x="28" y="366" fill="#475569" font-size="11.5">雲端 Gemini 與本機 Qwen 彈性調度 · 實機部署：Flask + Waitress + Cloudflare Tunnel</text>
+
+        <rect x="540" y="328" width="550" height="44" rx="6" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="815" y="347" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">AI 職責邊界：蘇格拉底分輪引導（附 SymPy 防洩漏檢核）＋ 手寫算式特徵抽取</text>
+        <text x="815" y="364" text-anchor="middle" fill="#475569" font-size="11">若視覺分析低信心或連線失敗，回報待確認狀態而不計學生答錯</text>
+
+        <line x1="615" y1="290" x2="615" y2="326" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#am)" marker-start="url(#am)"/>
+      </svg>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-pill-card">
+        <strong>已實際運作（Production）</strong>
+        教材匯入 V3、技高 487 出題元件、符號等價判分、教師班級分析與花蓮高商 2 班實機使用。
+      </div>
+      <div class="status-pill-card warn">
+        <strong>已測試（有限範圍）</strong>
+        AI 手寫與作圖診斷、AI 助教多輪契約與防洩漏檢核、部分單元規則式補救小閉環。
+      </div>
+      <div class="status-pill-card limit">
+        <strong>尚未解決的問題</strong>
+        尚無對照實驗驗證學習成效提升；SQLite 單機併發與同步轉檔佇列仍待後續重構。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 01</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: 學生作答與數學等價判分 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：從字串比對走向數學等價判分</span>
+    <span class="tag-pill">真實系統畫面（已裁切空白區）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>學生實際作答：為什麼要設計數學等價判分？</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》— 參數化題目、動態坐標圖與即時回饋</span>
+  </div>
+
+  <div class="split-layout wide-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_p2_student_practice.png" alt="學生實際作答與數學等價即時回饋">
+      </div>
+      <div class="caption-line">
+        <strong>圖 2-1｜學生作答實景（已裁切右側空白區放大）</strong>：輸入 <code>-1</code> 送出後，後端以 SymPy 等價檢核器回傳正誤與標準解 <code>1</code>，上方同步更新單元掌握進度（<code>2/9</code>）。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的問題</span>
+        <p>在班級試用初期，學生明明算對了分數、負號或根式，卻因為寫法與標準答案字串不同（如 <code>1/2</code> 與 <code>0.5</code>）被判錯，非常打擊練習意願。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的分析與設計選擇</span>
+        <p>數學答案本質是語意而非字串。我改以 Answer Contract 規範題型，送出後經正規化與 SymPy 符號等價比對判分，同時讓題目與下方坐標圖由同一組參數即時繪製。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果與邊界</span>
+        <p>已穩定支援單選、填充、多小題、方程式、區間與向量鍵盤輸入；但高階幾何證明題目前仍不支援自動批改。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 02</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: AI 助教（合併為 1 頁，採用零洩漏實景！） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：引導思考而非直接給答案</span>
+    <span class="tag-pill">真實系統畫面（已核對零答案洩漏）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>AI 助教：如何避免 AI 直接幫學生寫出答案？</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》三點共線題（正解 k = 44，兩輪皆未洩漏）</span>
+  </div>
+
+  <div class="split-layout tutor-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_p3_ai_tutor_noleak.png" alt="AI助教兩輪引導對話且未洩漏最終答案">
+      </div>
+      <div class="caption-line">
+        <strong>圖 2-2｜AI 助教兩輪零洩漏實景</strong>：學生連問兩輪「不知道第一步怎麼開始」與「如何連結第三點」，AI 只引導代入斜率公式與列式化簡，將最後求解 <code>k = 44</code> 留給學生。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的問題</span>
+        <p>學生課後卡關若直接把題目貼給通用聊天機器人，AI 往往直接給出完整算式與答案，讓練習失去思考價值。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的分析與設計選擇</span>
+        <p>單靠 Prompt 叮嚀「不要講答案」並不可靠。我在後端設計分輪教學契約（前兩輪只給公式與列式方向），並在回覆送出前以 SymPy 符號比對檢查是否洩漏等價正解，必要時自動重寫或遮罩。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果與邊界</span>
+        <p>已能針對題目進行多輪引導並生成三組情境追問按鈕；但文字敘述類結論或證明題仍仰賴 Prompt 規範，尚無法完全以符號自動攔截。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 03</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: 多模態手寫診斷（合併為 1 頁！） ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：從最終答案走向解題過程診斷</span>
+    <span class="tag-pill">真實系統畫面（手寫×診斷雙區放大）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>多模態手寫診斷：如何看見學生「哪一步算錯」？</h1>
+    <span class="subtitle-meta">電子計算紙三行手寫推導 → Vision 特徵抽取與判分 → 針對負號錯誤逐步引導</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我觀察到的問題｜</strong>傳統線上題庫只收最終答案，無法知道學生是在列式、移項還是符號分配算錯；且強迫用鍵盤打複雜分式極易打錯。
+    </div>
+    <div class="top-think-box design">
+      <strong>我的設計選擇｜</strong>內建圖層分離計算紙，由 Vision 模型抽取手寫算式、交由正式數學 Checker 判分，再讓 AI 助教讀取辨識出的算式精準定位錯誤步驟。
+    </div>
+  </div>
+
+  <div class="dual-grid">
+    <div class="dual-col">
+      <div class="panel-label">① 學生手寫三行推導與即時判分（已裁切放大）</div>
+      <div class="img-frame">
+        <img src="images/02_multimodal_canvas_zoom.png" alt="學生手寫三行斜率推導與答錯橫幅">
+      </div>
+      <div class="mini-caption">
+        學生列出 <code>(5−a)/(−10−a−9) = −1/2</code>，但在第二行交叉相乘漏寫負號推得 <code>a = −9</code>；系統隨即判定錯誤並顯示正解 <code>(B) −3</code>。
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② AI 助教讀取手寫算式後的步驟診斷</div>
+      <div class="img-frame">
+        <img src="images/02_multimodal_ai_zoom.png" alt="AI助教針對手寫算式展開交叉相乘引導">
+      </div>
+      <div class="mini-caption">
+        AI 助教讀取手寫式子後，直接示範交叉相乘寫法並生成「右邊的負號乘進去後變成多少？」追問（有限驗證：連線失敗或低信心時不計答錯）。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 04</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: 教師端學習分析（回到父親的真實需求） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">03｜教師端：將真實課堂需求轉化為工程方案</span>
+    <span class="tag-pill">花蓮高商真實資料（個資已遮蔽）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>教師端分析：我如何回應父親的真實教學痛點？</h1>
+    <span class="subtitle-meta">花蓮高商《資一乙》19 位學生 744 題實測紀錄（統計日：2026-12-01）</span>
+  </div>
+
+  <div class="split-layout wide-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_p5_teacher_analysis.png" alt="花蓮高商資一乙班級學習分析與需關注學生預警">
+      </div>
+      <div class="caption-line">
+        <strong>圖 3-1｜花蓮高商《資一乙》實測分析（姓名與學號已去識別化）</strong>：彙整 19 位學生共 744 題作答（正確率 66%），自動列出 7 位近期正確率偏低之「需要關注」學生。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">來自父親的真實需求</span>
+        <p>開發前我直接問在花蓮高商任教的父親：「拿到班上你會不會用？最痛的是什麼？」他說技高班級程度落差大，改紙本作業耗時，往往段考完才發現誰早已落後。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的需求轉化與設計</span>
+        <p>我沒有做花俏圖表，而是優先把日常作答即時聚合成「班級指標＋需關注預警清單＋可下鑽錯題表」，讓老師在備課前 1 分鐘就鎖定需要補救的學生。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作現況與誠實邊界</span>
+        <p>目前兩班 50 人已累積 1,787 筆真實練習；但現階段採即時查詢、尚缺歷史趨勢歸檔，且使用紀錄不等同已驗證學習成效提升。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 05</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: 教材匯入演進 1/3 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">04｜教材匯入演進：觀察失敗、分析根因與重新設計</span>
+    <span class="tag-pill">教材匯入演進 1 / 3</span>
+  </div>
+
+  <div class="title-row">
+    <h1>教材匯入 V1→V3：為什麼單一檔案格式走不通？</h1>
+    <span class="subtitle-meta">以技高數學 B2《銳角三角函數》真實例題（ID 11557）對照三次架構轉折</span>
+  </div>
+
+  <div class="evo-grid">
+    <div class="evo-card">
+      <div class="evo-header">
+        <span class="evo-badge">V1｜純 PDF 解析</span>
+        <span class="evo-status">圖形完整・公式失真</span>
+      </div>
+      <div class="evo-title">我發現：PDF 會把數學題意改壞</div>
+      <div class="evo-sim-box">
+        <div class="evo-sim-label">依歷史版本解析行為重現之對照案例</div>
+        <div class="evo-text-sample">
+          已知直角△ABC中，∠C = <span class="err-mark">900</span>，AB = 3，BC = 2，試求 sinA、cosA。<br>
+          （常見失真：2³ → <span class="err-mark">23</span>、30° → <span class="err-mark">300</span>、2sin²45° → <span class="err-mark">2sin2450</span>）
+        </div>
+        <div class="evo-fig-box">
+          <svg viewBox="0 0 180 90" width="140" height="70" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif">
+            <polygon points="35,74 145,74 35,16" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2"/>
+            <polyline points="35,62 47,62 47,74" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+            <text x="20" y="79" font-size="12" fill="#0F2942" font-weight="700">C</text>
+            <text x="20" y="18" font-size="12" fill="#0F2942" font-weight="700">A</text>
+            <text x="150" y="79" font-size="12" fill="#0F2942" font-weight="700">B</text>
+            <text x="95" y="39" font-size="11.5" fill="#1E3A5F">3</text>
+            <text x="85" y="88" font-size="11.5" fill="#1E3A5F">2</text>
+          </svg>
+        </div>
+      </div>
+      <div class="evo-summary">
+        <strong>我的根因分析：</strong>PDF 文字層缺乏結構化公式語意，指數與角度符號被壓平成純數字，直接破壞後續出題正確性。
+      </div>
+    </div>
+
+    <div class="evo-card v2">
+      <div class="evo-header">
+        <span class="evo-badge">V2｜純 DOCX 解析</span>
+        <span class="evo-status">公式正確・圖形破碎</span>
+      </div>
+      <div class="evo-title">我嘗試改用 Word，卻遇到新瓶頸</div>
+      <div class="evo-sim-box">
+        <div class="evo-sim-label">依歷史版本解析行為重現之對照案例</div>
+        <div class="evo-text-sample">
+          已知直角△ABC中，<span class="ok-mark">∠C = 90°</span>，<span class="ok-mark">AB = 3</span>，<span class="ok-mark">BC = 2</span>，試求 <span class="ok-mark">sin A</span>、<span class="ok-mark">cos A</span>。（方程式物件轉 LaTeX 準確保留）
+        </div>
+        <div class="evo-fig-box">
+          <svg viewBox="0 0 180 90" width="140" height="70" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif">
+            <line x1="30" y1="74" x2="120" y2="74" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <line x1="38" y1="20" x2="38" y2="58" stroke="#94A3B8" stroke-width="1.8"/>
+            <rect x="66" y="12" width="54" height="20" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+            <text x="93" y="26" text-anchor="middle" font-size="9.5" fill="#92400E">文字框分離</text>
+            <text x="95" y="61" font-size="10" fill="#991B1B" font-weight="700">斜邊／記號遺失</text>
+          </svg>
+        </div>
+      </div>
+      <div class="evo-summary">
+        <strong>我的根因分析：</strong>Word 方程式物件能解決公式失真，但課本幾何圖常由多個線段與文字框拼湊，無法直接完整擷取。
+      </div>
+    </div>
+
+    <div class="evo-card v3">
+      <div class="evo-header">
+        <span class="evo-badge">V3｜PDF+DOCX 雙來源</span>
+        <span class="evo-status">結構・視覺分工</span>
+      </div>
+      <div class="evo-title">我重新設計：讓兩種格式各司其職</div>
+      <div class="evo-sim-box">
+        <div class="evo-sim-label">線上實機正式匯入成果（技高 B2 例題 ID 11557）</div>
+        <div class="evo-text-sample">
+          <span class="ok-mark">DOCX 負責文字與公式：</span>已知直角△ABC中，∠C = 90°，AB = 3，BC = 2，試求 sin A、cos A。
+        </div>
+        <div class="evo-fig-box" style="border-color: #1F6F5B; border-style: solid;">
+          <svg viewBox="0 0 180 90" width="140" height="70" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif">
+            <polygon points="35,74 145,74 35,16" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="2"/>
+            <polyline points="35,62 47,62 47,74" fill="none" stroke="#1F6F5B" stroke-width="1.5"/>
+            <text x="20" y="79" font-size="12" fill="#065F46" font-weight="700">C</text>
+            <text x="20" y="18" font-size="12" fill="#065F46" font-weight="700">A</text>
+            <text x="150" y="79" font-size="12" fill="#065F46" font-weight="700">B</text>
+            <text x="95" y="39" font-size="11.5" fill="#065F46" font-weight="700">3</text>
+            <text x="85" y="88" font-size="11.5" fill="#065F46" font-weight="700">2</text>
+            <rect x="92" y="3" width="80" height="17" rx="3" fill="#D1FAE5"/>
+            <text x="132" y="15" text-anchor="middle" font-size="9.5" fill="#065F46" font-weight="700">PDF 200 DPI 擷取</text>
+          </svg>
+        </div>
+      </div>
+      <div class="evo-summary">
+        <strong>我的架構決策：</strong>不再強求單一格式全包——DOCX 專責結構與 LaTeX，PDF 專責定位裁切完整圖形，再以題目錨點整合。
+      </div>
+    </div>
+  </div>
+
+  <div class="evo-footnote">
+    註：因早期 V1／V2 畫面已封存，左兩欄係依真實開發紀錄之解析錯誤行為（90°→900、2³→23、Word 組合圖分離）重現之對照案例；V3 對應線上實機已匯入之技高 B2 例題 ID 11557。
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 06</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 7: 教材匯入演進 2/3 — V3 雙來源架構 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">04｜教材匯入演進：雙來源混合架構設計</span>
+    <span class="tag-pill">教材匯入演進 2 / 3</span>
+  </div>
+
+  <div class="title-row">
+    <h1>V3 雙來源架構：如何可靠配對文字與圖形？</h1>
+    <span class="subtitle-meta">DOCX 結構與公式流 × PDF 純視覺圖形流 → 錨點定位、寧缺勿錯驗收與來源追溯</span>
+  </div>
+
+  <div class="arch-layout">
+    <div class="arch-diagram-box">
+      <svg viewBox="0 0 1120 420" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="ab2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/></marker>
+          <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412"/></marker>
+          <marker id="ag2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+        </defs>
+
+        <!-- Track 1: DOCX -->
+        <rect x="14" y="10" width="840" height="132" rx="8" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <rect x="14" y="10" width="335" height="24" rx="4" fill="#1E3A5F"/>
+        <text x="26" y="27" fill="#FFFFFF" font-size="13" font-weight="700">主線 A｜DOCX 結構與數學公式流（文字權威）</text>
+
+        <rect x="30" y="48" width="160" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="110" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">1. 來源校驗封存</text>
+        <text x="110" y="92" text-anchor="middle" fill="#475569" font-size="11.2">計算完整 SHA-256</text>
+        <text x="110" y="110" text-anchor="middle" fill="#475569" font-size="11.2">保留永久追溯紀錄</text>
+
+        <line x1="190" y1="87" x2="218" y2="87" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab2)"/>
+
+        <rect x="222" y="48" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="314" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">2. 章節與公式轉換</text>
+        <text x="314" y="92" text-anchor="middle" fill="#475569" font-size="11.2">掃描章節／概念碼</text>
+        <text x="314" y="110" text-anchor="middle" fill="#475569" font-size="11.2">MathType → LaTeX</text>
+
+        <line x1="407" y1="87" x2="435" y2="87" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab2)"/>
+
+        <rect x="439" y="48" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="531" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">3. 題目拆解與綁定</text>
+        <text x="531" y="92" text-anchor="middle" fill="#475569" font-size="11.2">區分例題／隨堂／習題</text>
+        <text x="531" y="110" text-anchor="middle" fill="#475569" font-size="11.2">綁定課綱與數學技能</text>
+
+        <line x1="624" y1="87" x2="652" y2="87" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab2)"/>
+
+        <rect x="656" y="48" width="182" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="747" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">4. 建立穩定錨點</text>
+        <text x="747" y="92" text-anchor="middle" fill="#475569" font-size="11.2">產生 question_anchor</text>
+        <text x="747" y="110" text-anchor="middle" fill="#475569" font-size="11.2">碰撞檢查後寫入題庫</text>
+
+        <!-- Track 2: PDF -->
+        <rect x="14" y="164" width="840" height="132" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.5"/>
+        <rect x="14" y="164" width="372" height="24" rx="4" fill="#9A3412"/>
+        <text x="26" y="181" fill="#FFFFFF" font-size="13" font-weight="700">主線 B｜PDF 純視覺圖形流（不做 OCR／公式重建）</text>
+
+        <rect x="30" y="202" width="160" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="110" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">1. 文字層檢核</text>
+        <text x="110" y="246" text-anchor="middle" fill="#475569" font-size="11.2">驗證可用文字頁比例</text>
+        <text x="110" y="264" text-anchor="middle" fill="#475569" font-size="11.2">正規化符號與標點</text>
+
+        <line x1="190" y1="241" x2="218" y2="241" stroke="#9A3412" stroke-width="1.8" marker-end="url(#ar2)"/>
+
+        <rect x="222" y="202" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="314" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">2. 題幹定位與偵測</text>
+        <text x="314" y="246" text-anchor="middle" fill="#475569" font-size="11.2">去 LaTeX 指令比對頁碼</text>
+        <text x="314" y="264" text-anchor="middle" fill="#475569" font-size="11.2">偵測「如圖」「下圖」</text>
+
+        <line x1="407" y1="241" x2="435" y2="241" stroke="#9A3412" stroke-width="1.8" marker-end="url(#ar2)"/>
+
+        <rect x="439" y="202" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="531" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">3. 濾除底紋裁切</text>
+        <text x="531" y="246" text-anchor="middle" fill="#475569" font-size="11.2">排除半透明底紋圖層</text>
+        <text x="531" y="264" text-anchor="middle" fill="#475569" font-size="11.2">依題目區間 200 DPI 截圖</text>
+
+        <line x1="624" y1="241" x2="652" y2="241" stroke="#9A3412" stroke-width="1.8" marker-end="url(#ar2)"/>
+
+        <rect x="656" y="202" width="182" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="747" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">4. 寧缺勿錯驗收</text>
+        <text x="747" y="246" text-anchor="middle" fill="#475569" font-size="11.2">高信心（≥0.90）掛載</text>
+        <text x="747" y="264" text-anchor="middle" fill="#475569" font-size="11.2">低信心標記待審／拒絕</text>
+
+        <!-- Cross-reference dashed arrow -->
+        <path d="M 747 126 L 747 152 L 314 152 L 314 198" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#ab2)"/>
+        <rect x="445" y="143" width="175" height="18" rx="3" fill="#FFFFFF"/>
+        <text x="532" y="156" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">以 DOCX 題幹定位 PDF 頁碼</text>
+
+        <!-- Merge -->
+        <path d="M 838 87 L 876 87 L 876 135 L 896 135" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#ab2)"/>
+        <path d="M 838 241 L 876 241 L 876 185 L 896 185" fill="none" stroke="#9A3412" stroke-width="2" marker-end="url(#ar2)"/>
+
+        <rect x="900" y="54" width="206" height="214" rx="8" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.8"/>
+        <rect x="900" y="54" width="206" height="28" rx="6" fill="#1F6F5B"/>
+        <text x="1003" y="73" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">雙流匯合與完整建庫</text>
+
+        <rect x="916" y="96" width="174" height="46" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="1003" y="116" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">圖形資產掛載</text>
+        <text x="1003" y="133" text-anchor="middle" fill="#334155" font-size="10.8">依錨點關聯並標註所有權</text>
+
+        <line x1="1003" y1="142" x2="1003" y2="158" stroke="#1F6F5B" stroke-width="1.6" marker-end="url(#ag2)"/>
+
+        <rect x="916" y="162" width="174" height="46" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="1003" y="182" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">完整教材資料庫</text>
+        <text x="1003" y="199" text-anchor="middle" fill="#334155" font-size="10.8">文字＋LaTeX＋圖形＋雜湊</text>
+
+        <line x1="1003" y1="208" x2="1003" y2="224" stroke="#1F6F5B" stroke-width="1.6" marker-end="url(#ag2)"/>
+
+        <rect x="916" y="228" width="174" height="28" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="1003" y="247" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">銜接 GenCode V3 管線</text>
+
+        <!-- Engineering Decision Strip -->
+        <rect x="14" y="314" width="1092" height="96" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+        <text x="32" y="338" fill="#0F2942" font-size="13.5" font-weight="700">我在此架構中特別堅持的三項工程決策</text>
+        <text x="32" y="362" fill="#1F2937" font-size="12"><tspan font-weight="700" fill="#1E3A5F">① PDF 不做 OCR／公式重建：</tspan>只取 PDF 的視覺保真優勢，避免再次引入 V1 的公式誤判。</text>
+        <text x="32" y="383" fill="#1F2937" font-size="12"><tspan font-weight="700" fill="#9A3412">② 寧缺勿錯（Prefer fewer over wrong）：</tspan>無法確定配對的圖形標記待人工複核，不把錯圖掛給學生。</text>
+        <text x="32" y="404" fill="#1F2937" font-size="12"><tspan font-weight="700" fill="#065F46">③ 來源類型與技能分離：</tspan>例題、隨堂練習與習題僅為來源標籤，不誤建為獨立技能，確保課綱結構乾淨。</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 07</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8: 教材匯入演進 3/3 — 實作畫面與驗證結果 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">04｜教材匯入演進：V3 實作與技高 B2 驗證結果</span>
+    <span class="tag-pill">教材匯入演進 3 / 3</span>
+  </div>
+
+  <div class="title-row">
+    <h1>V3 實作與驗證：從雙來源匯入到零錯誤上線</h1>
+    <span class="subtitle-meta">左：Word＋PDF 雙來源介面｜右：技高數學 B2 匯入診斷與 GenCode V3 上線狀態</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我解決的工程痛點｜</strong>為了讓整冊數百道題目能可重複驗證、不靠人工肉眼檢查，我在匯入後建立公式缺失、解析失敗與缺圖佔位的自動診斷計數。
+    </div>
+    <div class="top-think-box design">
+      <strong>實作結果與目前限制｜</strong>技高 B2 範例已達成公式解析錯誤 0 題並銜接出題元件；但大型 DOCX 轉檔目前仍在同步請求內執行，後續需移入非同步佇列。
+    </div>
+  </div>
+
+  <div class="dual-grid even-split">
+    <div class="dual-col">
+      <div class="panel-label">① 教材匯入 V3 介面（已裁切外框放大）</div>
+      <div class="img-frame">
+        <img src="images/crop_p8_importer_v3.png" alt="AI教材匯入系統V3操作介面">
+      </div>
+      <div class="mini-caption">
+        將 Word 結構與 PDF 視覺配對整合成單一流程，依課綱、出版社與冊別封存來源檔案並記錄 SHA-256。
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② 技高數學 B2 匯入驗證與上線成果（已裁切外框放大）</div>
+      <div class="img-frame">
+        <img src="images/crop_p8_examples_b2.png" alt="技高數學B2例題管理中心零錯誤匯入成果">
+      </div>
+      <div class="mini-caption">
+        診斷列顯示 <code>FORMULA_MISSING=0</code>、<code>MATH_PARSE_FAILED=0</code>；ID 11557、11559 完整保留 ∠C = 90°、三角分式與附圖標記，並銜接 GenCode V3 上線。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 08</span>
+  </div>
+</section>
+
+</body>
+</html>

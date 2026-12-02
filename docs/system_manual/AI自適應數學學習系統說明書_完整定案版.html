@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>自適應輔助學習系統說明書（完整定案版）｜葉陽甫</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E5E7EB;
+    color: #1F2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 8mm auto;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+  .page.odd  { padding: 8mm 12mm 7mm 14mm; }
+  .page.even { padding: 8mm 14mm 7mm 12mm; }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  /* Cover Page */
+  .cover-page {
+    padding: 16mm 18mm 14mm 20mm !important;
+    justify-content: space-between;
+  }
+  .cover-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5pt solid #1E3A5F;
+    padding-bottom: 3mm;
+    font-size: 11pt;
+    color: #475569;
+  }
+  .cover-top-bar strong { color: #1E3A5F; }
+  .cover-hero {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 10mm;
+    align-items: center;
+    margin: auto 0;
+  }
+  .cover-kicker {
+    display: inline-block;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1F6F5B;
+    background: #ECFDF5;
+    border: 0.75pt solid #1F6F5B;
+    padding: 1mm 3.5mm;
+    border-radius: 2mm;
+    margin-bottom: 4mm;
+  }
+  .cover-title {
+    font-size: 30pt;
+    font-weight: 700;
+    color: #0F2942;
+    line-height: 1.2;
+    margin-bottom: 4mm;
+  }
+  .cover-sub {
+    font-size: 14.5pt;
+    line-height: 1.55;
+    color: #334155;
+    margin-bottom: 6mm;
+  }
+  .cover-quote {
+    border-left: 3.5pt solid #1E3A5F;
+    background: #F8FAFC;
+    padding: 3.5mm 4.5mm;
+    font-size: 12.5pt;
+    line-height: 1.55;
+    color: #1F2937;
+    border-radius: 0 2mm 2mm 0;
+  }
+  .cover-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5mm;
+  }
+  .cover-stat {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3.5pt solid #1E3A5F;
+    border-radius: 2mm;
+    padding: 3.2mm 4mm;
+    background: #FFFFFF;
+  }
+  .cover-stat.green { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .cover-stat .val { font-size: 20pt; font-weight: 700; color: #0F2942; line-height: 1.15; }
+  .cover-stat .lbl { font-size: 11pt; color: #475569; margin-top: 0.8mm; }
+  .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 0.75pt solid #CBD5E1;
+    padding-top: 3.5mm;
+    font-size: 11pt;
+    color: #475569;
+  }
+  .cover-bottom strong { color: #0F2942; }
+
+  /* Common Header / Title / Footer */
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 1.5mm;
+    margin-bottom: 2.2mm;
+    font-size: 9.8pt;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  /* GenCode Essay Cards (A4 Landscape Integration for P.16-17) */
+  .gc-stage-card {
+    border: 0.75pt solid #CBD5E1;
+    border-top: 3pt solid #991B1B;
+    border-radius: 2mm;
+    padding: 2.4mm 3.2mm;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+  }
+  .gc-stage-card.v2 { border-top-color: #B45309; }
+  .gc-stage-card.v3 { border-top-color: #1F6F5B; background: #FCFDFD; }
+  .gc-stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gc-stage-head h2 { font-size: 13pt; font-weight: 700; color: #0F2942; }
+  .gc-badge {
+    font-size: 8.8pt; font-weight: 700; padding: 0.35mm 2mm; border-radius: 1.2mm;
+    color: #991B1B; background: #FEE2E2; white-space: nowrap;
+  }
+  .gc-stage-card.v2 .gc-badge { color: #92400E; background: #FEF3C7; }
+  .gc-stage-card.v3 .gc-badge { color: #065F46; background: #D1FAE5; }
+  .gc-quote {
+    background: #FEF2F2; border-left: 3pt solid #991B1B; padding: 1.6mm 2.6mm; border-radius: 1.2mm;
+  }
+  .gc-stage-card.v2 .gc-quote { background: #FFFBEB; border-left-color: #B45309; }
+  .gc-stage-card.v3 .gc-quote { background: #ECFDF5; border-left-color: #1F6F5B; }
+  .gc-quote .qt { font-size: 11.4pt; font-weight: 700; color: #991B1B; margin-bottom: 0.4mm; }
+  .gc-stage-card.v2 .gc-quote .qt { color: #92400E; }
+  .gc-stage-card.v3 .gc-quote .qt { color: #065F46; }
+  .gc-quote p { font-size: 10.6pt; line-height: 1.44; color: #1F2937; }
+  .gc-row { display: grid; grid-template-columns: 20mm 1fr; gap: 2mm; font-size: 10.6pt; line-height: 1.44; color: #1F2937; }
+  .gc-row .gl { font-weight: 700; color: #1E3A5F; white-space: nowrap; }
+  .gc-row .gl.fail { color: #991B1B; }
+  .gc-stage-card.v2 .gc-row .gl.fail { color: #B45309; }
+  .gc-stage-card.v3 .gc-row .gl.ok { color: #065F46; }
+  .running-header .ch-label { font-weight: 700; color: #1E3A5F; }
+  .running-header .tag-pill {
+    font-size: 9pt;
+    color: #1E3A5F;
+    border: 0.75pt solid #94A3B8;
+    padding: 0.3mm 2.2mm;
+    border-radius: 1.5mm;
+    font-weight: 600;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4mm;
+    margin-bottom: 2.4mm;
+    flex-shrink: 0;
+  }
+  .title-row h1 {
+    font-size: 23pt;
+    font-weight: 700;
+    color: #0F2942;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .title-row .subtitle-meta {
+    font-size: 10.6pt;
+    color: #475569;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .running-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.75pt solid #CBD5E1;
+    padding-top: 1.5mm;
+    margin-top: 2mm;
+    font-size: 9.6pt;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+  .running-footer .page-num { font-weight: 700; color: #0F2942; font-size: 10.6pt; }
+
+  /* TOC Page */
+  .toc-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 6mm;
+    min-height: 0;
+  }
+  .toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.4pt;
+  }
+  .toc-table th {
+    background: #EFF6FF;
+    color: #0F2942;
+    text-align: left;
+    padding: 1.4mm 2.2mm;
+    border: 0.6pt solid #CBD5E1;
+    font-weight: 700;
+  }
+  .toc-table td {
+    padding: 1.25mm 2.2mm;
+    border: 0.6pt solid #E2E8F0;
+    color: #1F2937;
+    line-height: 1.32;
+  }
+  .toc-table td.pg { font-weight: 700; color: #1E3A5F; text-align: center; white-space: nowrap; }
+  .toc-table td.ch { font-weight: 700; color: #065F46; white-space: nowrap; }
+
+  .side-info-col {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5mm;
+  }
+  .info-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 2mm;
+    padding: 2.8mm 3.4mm;
+    background: #F8FAFC;
+  }
+  .info-card.green { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .info-card h3 { font-size: 12.2pt; font-weight: 700; color: #0F2942; margin-bottom: 1.4mm; }
+  .info-card p, .info-card li { font-size: 10.8pt; line-height: 1.48; color: #1F2937; }
+  .info-card ul { padding-left: 4.5mm; }
+
+  /* Motivation & Scale Page (P.03) */
+  .pain-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.4pt;
+    margin-bottom: 3.5mm;
+  }
+  .pain-table th {
+    background: #1E3A5F;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 2mm 3mm;
+    border: 0.75pt solid #1E3A5F;
+    font-weight: 700;
+  }
+  .pain-table td {
+    padding: 2.2mm 3mm;
+    border: 0.75pt solid #CBD5E1;
+    line-height: 1.45;
+    vertical-align: top;
+  }
+  .pain-table tr:nth-child(even) td { background: #F8FAFC; }
+  .kpi-row-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3.5mm;
+    margin-bottom: 3.2mm;
+  }
+  .kpi-box {
+    border: 0.75pt solid #CBD5E1;
+    border-top: 2.8pt solid #1E3A5F;
+    border-radius: 2mm;
+    padding: 2.6mm 3.2mm;
+    background: #FFFFFF;
+  }
+  .kpi-box.green { border-top-color: #1F6F5B; background: #F7FBFA; }
+  .kpi-box .k-num { font-size: 18pt; font-weight: 700; color: #0F2942; }
+  .kpi-box .k-sub { font-size: 10pt; color: #475569; margin-top: 0.6mm; line-height: 1.35; }
+
+  /* Split Visual + First-Person Thinking Layout */
+  .split-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 186mm 1fr;
+    gap: 5mm;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .split-layout.wide-img { grid-template-columns: 194mm 1fr; }
+  .split-layout.tall-img { grid-template-columns: 132mm 1fr; }
+
+  .visual-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+    min-height: 0;
+  }
+  .img-frame {
+    flex: 1;
+    min-height: 0;
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    overflow: hidden;
+    background: #F8FAFC;
+    box-shadow: 0 1.2mm 3.5mm rgba(15, 41, 66, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .caption-line {
+    font-size: 10.6pt;
+    line-height: 1.35;
+    color: #334155;
+    padding-left: 2.4mm;
+    border-left: 2.5pt solid #1E3A5F;
+    flex-shrink: 0;
+  }
+  .caption-line strong { color: #0F2942; }
+
+  .think-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8mm;
+    min-height: 0;
+  }
+  .think-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 1.8mm;
+    padding: 2.5mm 3.2mm;
+    background: #F8FAFC;
+  }
+  .think-card.obs { border-left-color: #991B1B; background: #FEFBFB; }
+  .think-card.why { border-left-color: #1E3A5F; background: #F8FAFC; }
+  .think-card.res { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .think-card .kicker { font-size: 10.4pt; font-weight: 700; margin-bottom: 0.8mm; display: block; }
+  .think-card.obs .kicker { color: #991B1B; }
+  .think-card.why .kicker { color: #1E3A5F; }
+  .think-card.res .kicker { color: #065F46; }
+  .think-card p { font-size: 12.2pt; line-height: 1.46; color: #1F2937; }
+
+  /* Top Thinking Strip */
+  .top-think-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5mm;
+    margin-bottom: 2.4mm;
+    flex-shrink: 0;
+  }
+  .top-think-box {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #991B1B;
+    border-radius: 1.8mm;
+    padding: 1.7mm 3mm;
+    background: #FEFBFB;
+    font-size: 12pt;
+    line-height: 1.38;
+    color: #1F2937;
+  }
+  .top-think-box.design { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .top-think-box strong { color: #991B1B; }
+  .top-think-box.design strong { color: #065F46; }
+
+  /* Architecture Diagram Layout */
+  .arch-layout { display: flex; flex-direction: column; flex: 1; gap: 2.5mm; min-height: 0; }
+  .arch-diagram-box {
+    width: 100%; flex: 1; min-height: 0;
+    border: 1pt solid #CBD5E1; border-radius: 2mm; background: #FFFFFF; padding: 1.2mm;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .arch-diagram-box svg { width: 100%; height: 100%; }
+  .status-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.2mm; flex-shrink: 0; }
+  .status-pill-card {
+    border: 0.75pt solid #CBD5E1; border-left: 3pt solid #1F6F5B; border-radius: 1.8mm;
+    padding: 1.8mm 2.8mm; background: #F8FAFC; font-size: 11pt; line-height: 1.38; color: #1F2937;
+  }
+  .status-pill-card.warn { border-left-color: #B45309; }
+  .status-pill-card.limit { border-left-color: #475569; }
+  .status-pill-card strong { display: block; color: #0F2942; margin-bottom: 0.4mm; font-size: 11.4pt; }
+
+  /* Dual Grid */
+  .dual-grid { flex: 1; display: grid; grid-template-columns: 1.18fr 1fr; gap: 4.5mm; min-height: 0; }
+  .dual-grid.even-split { grid-template-columns: 1fr 1fr; }
+  .dual-grid.imp-split { grid-template-columns: 0.85fr 1.15fr; }
+  .dual-col { display: flex; flex-direction: column; gap: 1.6mm; min-height: 0; }
+  .panel-label { font-size: 11.4pt; font-weight: 700; color: #0F2942; border-left: 3pt solid #1E3A5F; padding-left: 2.2mm; flex-shrink: 0; }
+  .panel-label.green { border-left-color: #1F6F5B; color: #065F46; }
+  .mini-caption {
+    font-size: 10.8pt; line-height: 1.36; color: #334155;
+    background: #F8FAFC; border: 0.6pt solid #E2E8F0; border-radius: 1.5mm; padding: 1.8mm 2.6mm; flex-shrink: 0;
+  }
+
+  /* Evolution 3-Column Comparison */
+  .evo-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; min-height: 0; }
+  .evo-card {
+    border: 1pt solid #CBD5E1; border-top: 3.2pt solid #991B1B; border-radius: 2mm;
+    background: #FFFFFF; display: flex; flex-direction: column; padding: 2.5mm 3mm; gap: 1.8mm;
+  }
+  .evo-card.v2 { border-top-color: #B45309; }
+  .evo-card.v3 { border-top-color: #1F6F5B; background: #FAFDFC; }
+  .evo-header { display: flex; justify-content: space-between; align-items: center; }
+  .evo-badge { font-size: 10.2pt; font-weight: 700; padding: 0.45mm 2mm; border-radius: 1.4mm; color: #FFFFFF; background: #991B1B; }
+  .evo-card.v2 .evo-badge { background: #B45309; }
+  .evo-card.v3 .evo-badge { background: #1F6F5B; }
+  .evo-status { font-size: 10pt; font-weight: 700; color: #991B1B; }
+  .evo-card.v2 .evo-status { color: #B45309; }
+  .evo-card.v3 .evo-status { color: #065F46; }
+  .evo-title { font-size: 13pt; font-weight: 700; color: #0F2942; }
+  .evo-sim-box {
+    border: 0.75pt solid #CBD5E1; border-radius: 1.6mm; background: #F8FAFC;
+    padding: 2mm; flex: 1; display: flex; flex-direction: column; gap: 1.5mm;
+  }
+  .evo-sim-label { font-size: 9.2pt; color: #64748B; font-weight: 600; border-bottom: 0.5pt dashed #CBD5E1; padding-bottom: 0.6mm; }
+  .evo-text-sample { font-size: 11.4pt; line-height: 1.42; color: #1F2937; }
+  .err-mark { background: #FEE2E2; color: #991B1B; font-weight: 700; padding: 0 1mm; border-radius: 0.8mm; }
+  .ok-mark  { background: #D1FAE5; color: #065F46; font-weight: 700; padding: 0 1mm; border-radius: 0.8mm; }
+  .evo-fig-box {
+    flex: 1; background: #FFFFFF; border: 0.75pt dashed #CBD5E1;
+    border-radius: 1.4mm; display: flex; align-items: center; justify-content: center; padding: 1mm;
+  }
+  .evo-summary { font-size: 11.2pt; line-height: 1.4; color: #334155; border-top: 0.75pt solid #E2E8F0; padding-top: 1.6mm; }
+  .evo-footnote { font-size: 9.8pt; color: #475569; margin-top: 1.6mm; padding-left: 2.4mm; border-left: 2.5pt solid #64748B; flex-shrink: 0; }
+
+  /* Seed box & Index table (P.17, P.18) */
+  .seed-box {
+    background: #FFFFFF; border: 0.75pt solid #CBD5E1; border-radius: 1.6mm;
+    padding: 2mm 2.8mm; font-size: 11pt; line-height: 1.45; color: #1F2937;
+  }
+  .seed-tag {
+    display: inline-block; background: #EFF6FF; color: #1E3A5F; font-weight: 700;
+    font-size: 9.6pt; padding: 0.2mm 1.5mm; border-radius: 1mm; margin-right: 1.2mm;
+  }
+  .seed-tag.live { background: #D1FAE5; color: #065F46; }
+
+  .idx-table { width: 100%; border-collapse: collapse; font-size: 9.4pt; }
+  .idx-table th { background: #EFF6FF; color: #0F2942; text-align: left; padding: 1.1mm 2mm; border: 0.6pt solid #CBD5E1; }
+  .idx-table td { padding: 1mm 2mm; border: 0.6pt solid #E2E8F0; color: #1F2937; line-height: 1.3; }
+  code { font-family: "Consolas", "Courier New", monospace; font-size: 0.9em; background: #E2E8F0; padding: 0 0.8mm; border-radius: 0.6mm; }
+</style>
+</head>
+<body>
+
+<!-- ==================== P.01: 封面頁 ==================== -->
+<section class="page odd cover-page">
+  <div class="cover-top-bar">
+    <strong>大學特殊選才面試作品｜自適應輔助學習系統說明書</strong>
+    <span>實機網址：https://mathb.math-adaptive.org/</span>
+  </div>
+
+  <div class="cover-hero">
+    <div>
+      <span class="cover-kicker">技術型高中數學 B｜真實課堂落地系統</span>
+      <h1 class="cover-title">自適應輔助學習系統<br>工程思考與實作說明書</h1>
+      <p class="cover-sub">從花蓮高商真實教學現場出發，紀錄我如何觀察問題、分析根因、與 AI 協作並建立可驗證的數學教學工程。</p>
+      <div class="cover-quote">
+        這份文件不是商業產品型錄，而是我的工程紀錄：呈現我如何把「AI 容易算錯、格式不一、課本難匯入」等真實失敗，一步步轉化為花蓮高商同學每天能安心使用的數學練習平台。
+      </div>
+    </div>
+
+    <div class="cover-metrics">
+      <div class="cover-stat green">
+        <div class="val">487 個參數化元件</div>
+        <div class="lbl">技高數學 B1–B4 已通過驗證並正式上線（2026-10-24）</div>
+      </div>
+      <div class="cover-stat">
+        <div class="val">2 班 ／ 50 位學生</div>
+        <div class="lbl">花蓮高商資一乙（19 人）、多三甲（31 人）實際課堂使用</div>
+      </div>
+      <div class="cover-stat">
+        <div class="val">1,787 筆真實作答</div>
+        <div class="lbl">課堂與課後累積作答紀錄（2026-12-01；學習成效尚待實證）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div><strong>作者：</strong>葉陽甫（系統架構、教材匯入、GenCode V3、前後端整合與部署維護）</div>
+    <div><strong>版本：</strong>面試定案版（2026-12）｜A4 橫式全彩雙面印刷規格</div>
+  </div>
+</section>
+
+<!-- ==================== P.02: 目錄與貢獻說明 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">目錄與面試閱讀導引</span>
+    <span class="tag-pill">完整 22 頁總覽</span>
+  </div>
+
+  <div class="title-row">
+    <h1>全書目錄、快速導覽與貢獻說明</h1>
+    <span class="subtitle-meta">依真實開發紀錄編撰，所有系統截圖均採實機擷取並去識別化</span>
+  </div>
+
+  <div class="toc-grid">
+    <table class="toc-table" style="font-size: 9pt;">
+      <thead>
+        <tr><th style="width: 11%; text-align: center;">頁碼</th><th style="width: 27%;">章節</th><th>核心問題與呈現內容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pg">P. 03</td><td class="ch">01 動機與總覽</td><td>從花蓮高商真實痛點出發：問題、解法與實機規模</td></tr>
+        <tr><td class="pg">P. 04</td><td class="ch">01 動機與總覽</td><td>從單一系統走向可擴充平台：長期架構構想與邊界</td></tr>
+        <tr><td class="pg">P. 05</td><td class="ch">01 動機與總覽</td><td>系統架構：為什麼我把「數學運算」與「AI 輔助」分層？</td></tr>
+        <tr><td class="pg">P. 06</td><td class="ch">02 學生端體驗</td><td>技高 B1–B4 課綱主頁與單元學習導航</td></tr>
+        <tr><td class="pg">P. 07</td><td class="ch">02 學生端體驗</td><td>學生實際作答：為什麼要設計數學等價判分？</td></tr>
+        <tr><td class="pg">P. 08</td><td class="ch">02 學生端體驗</td><td>多小題與多元題型：細粒度回饋與題型掌握進度</td></tr>
+        <tr><td class="pg">P. 09</td><td class="ch">02 學生端體驗</td><td>AI 助教：如何避免 AI 直接幫學生寫出答案？（零洩漏實景）</td></tr>
+        <tr><td class="pg">P. 10</td><td class="ch">02 學生端體驗</td><td>多模態手寫診斷：如何看見學生「哪一步算錯」？</td></tr>
+        <tr><td class="pg">P. 11</td><td class="ch">02 學生端體驗</td><td>延伸作答探索：非選樹狀圖列舉與考卷上傳（含驗證邊界）</td></tr>
+        <tr><td class="pg">P. 12</td><td class="ch">02 學生端體驗</td><td>自適應學習實證（一）：從學習卡點到前置技能補救</td></tr>
+        <tr><td class="pg">P. 13</td><td class="ch">02 學生端體驗</td><td>自適應學習實證（二）：切入補救 vs 達標返回主線實機對照</td></tr>
+        <tr><td class="pg">P. 14</td><td class="ch">03 教師端協助</td><td>教師儀表板：降低導入門檻與班級管理</td></tr>
+        <tr><td class="pg">P. 15</td><td class="ch">03 教師端協助</td><td>教師端分析：我如何回應父親的真實教學痛點？</td></tr>
+        <tr><td class="pg">P. 16</td><td class="ch">04 教材匯入演進</td><td>教材匯入 V1→V3：為什麼單一檔案格式走不通？</td></tr>
+        <tr><td class="pg">P. 17</td><td class="ch">04 教材匯入演進</td><td>V3 雙來源混合架構：如何可靠配對文字與圖形？</td></tr>
+        <tr><td class="pg">P. 18</td><td class="ch">04 教材匯入演進</td><td>V3 實作與驗證：從雙來源匯入到技高 B2 零錯誤上線</td></tr>
+        <tr><td class="pg">P. 19</td><td class="ch">05 GenCode 演進</td><td>GenCode V1→V3：從失敗到三代架構演進（V1 與 V2 歷程）</td></tr>
+        <tr><td class="pg">P. 20</td><td class="ch">05 GenCode 演進</td><td>GenCode V3：受西堤套餐啟發的標準化組合與工程反思</td></tr>
+        <tr><td class="pg">P. 21</td><td class="ch">05 GenCode 演進</td><td>GenCode V3 實測（src_4522）與人機協作模型調度</td></tr>
+        <tr><td class="pg">P. 22</td><td class="ch">06 落地與索引</td><td>花蓮高商回饋修正、目前限制與全系統技術路徑索引</td></tr>
+      </tbody>
+    </table>
+
+    <div class="side-info-col">
+      <div class="info-card green">
+        <h3>給評審教授的 3 分鐘快速路線</h3>
+        <ul>
+          <li><strong>看長期架構與分層思考：</strong>P. 04（平台化思維）、P. 05（數學與 AI 分層）</li>
+          <li><strong>看學生真實學習體驗：</strong>P. 07、P. 09（零洩漏 AI 助教）、P. 10（手寫步驟診斷）</li>
+          <li><strong>看從失敗修正的工程能力：</strong>P. 16–17（教材匯入演進）、P. 19–20（GenCode 演進）</li>
+          <li><strong>看真實課堂落地：</strong>P. 15（花蓮高商實測分析）、P. 22（課堂回饋修正）</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h3>個人與團隊貢獻說明（依真實開發紀錄）</h3>
+        <ul>
+          <li><strong>葉陽甫（本人）：</strong>負責教學需求整理、系統架構與分層決策、教材匯入 V3 流水線、GenCode V1–V3 規格與驗證管線、前後端整合、測試除錯與正式部署維護。</li>
+          <li><strong>技高數學教師（父親）：</strong>提供花蓮高商真實課堂需求、課本資料與實機試用回饋。</li>
+          <li><strong>人機協作開發：</strong>開發過程善用 AI 編碼工具加速實作，但所有規格邊界、驗證閘門、測試案例與上線人工審核皆由本人主導設計與把關。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 02</span>
+  </div>
+</section>
+
+<!-- ==================== P.03: 開發動機與實機規模 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">01｜開發動機與系統總覽</span>
+    <span class="tag-pill">真實需求出發</span>
+  </div>
+
+  <div class="title-row">
+    <h1>起點：從花蓮高商數學課堂的真實痛點出發</h1>
+    <span class="subtitle-meta">不是先選 AI 模型再找題目，而是跟著師生回饋一步步長出系統</span>
+  </div>
+
+  <div class="kpi-row-4">
+    <div class="kpi-box green">
+      <div class="k-num">487 個</div>
+      <div class="k-sub">技高數學 B1–B4 已發布參數化出題元件（2026-10-24）</div>
+    </div>
+    <div class="kpi-box">
+      <div class="k-num">2 班 ／ 50 人</div>
+      <div class="k-sub">花蓮高商資一乙（19 人）、多三甲（31 人）實機使用</div>
+    </div>
+    <div class="kpi-box">
+      <div class="k-num">1,787 筆</div>
+      <div class="k-sub">累積真實作答紀錄（2026-12-01，平均正確率 64%）</div>
+    </div>
+    <div class="kpi-box">
+      <div class="k-num">B1～B4 全冊</div>
+      <div class="k-sub">已完成技高數學 B 教材匯入與 3 回統測模擬考專區</div>
+    </div>
+  </div>
+
+  <table class="pain-table">
+    <thead>
+      <tr><th style="width: 26%;">我在教學現場觀察到的問題</th><th style="width: 39%;">我提出的工程解決方向</th><th style="width: 35%;">系統中的真實落地方式</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>一整冊課本無法靠人工輸入</strong><br>公式多、幾何圖多，手打極耗時且易錯。</td>
+        <td>設計「DOCX 結構公式 × PDF 純視覺截圖」雙來源混合匯入管線，讓兩種格式各司其職。</td>
+        <td>教材匯入 V3（P. 16–18），來源檔皆計算 SHA-256 雜湊並可追蹤錯題來源。</td>
+      </tr>
+      <tr>
+        <td><strong>固定題庫題數有限，學生容易背答案</strong><br>直接讓 AI 出題又怕算錯或格式亂跳。</td>
+        <td>把「一道題」改成「一支可驗證的參數化 Python 出題程式」，經獨立驗證與人工審核才上線。</td>
+        <td>GenCode V3（P. 19–21），技高 487 個逐題元件可依 seed 反覆出題並同步算正解。</td>
+      </tr>
+      <tr>
+        <td><strong>數學作答不能只看字串與最終答案</strong><br>等價寫法常被誤判；課後卡關無人引導。</td>
+        <td>建立符號數學等價判分引擎、內建手寫計算紙步驟診斷，以及具防洩漏檢核的 AI 助教。</td>
+        <td>學生練習、零洩漏 AI 助教與手寫診斷（P. 07–10），協助學生看清錯在哪一步。</td>
+      </tr>
+      <tr>
+        <td><strong>班級程度落差大，段考後才發現落後</strong><br>老師批改紙本作業耗時，難即時掌握弱點。</td>
+        <td>將課堂與課後日常練習即時聚合成班級指標與「需關注」預警清單，無須人工統計。</td>
+        <td>教師儀表板與班級學習分析（P. 14–15），支援花蓮高商兩班日常備課與補救。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="caption-line">
+    <strong>誠實研究邊界：</strong>目前 1,787 筆作答紀錄證實系統能穩定支撐真實班級運作，但尚未透過前後測或對照組實驗驗證「學習成效提升」，本說明書不將使用紀錄誇大為成效證明。
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 03</span>
+  </div>
+</section>
+
+<!-- ==================== NEW P.04: 從單一系統走向可擴充平台 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">01｜開發動機與系統總覽</span>
+    <span class="tag-pill">長期架構思考（已實作 vs 未來願景）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>從單一系統走向可擴充平台：為什麼不把題目寫死？</h1>
+    <span class="subtitle-meta">教材可以改變，核心平台持續重用——我投入教材匯入與 GenCode 工程的真正原因</span>
+  </div>
+
+  <div class="dual-grid" style="grid-template-columns: 1.32fr 1fr; gap: 5.5mm;">
+    <!-- Left: 4-Layer Platform Architecture Diagram SVG -->
+    <div class="arch-diagram-box" style="padding: 1.5mm;">
+      <svg viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="ap-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+        </defs>
+
+        <rect x="6" y="4" width="628" height="422" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="320" y="25" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">平台化架構的長期構想：教材可以改變，核心平台持續重用</text>
+
+        <!-- Layer 1: Diverse Textbook Sources -->
+        <rect x="20" y="36" width="600" height="100" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.1"/>
+        <text x="320" y="53" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">多元教材來源</text>
+
+        <rect x="32" y="61" width="280" height="30" rx="4" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="172" y="80" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">K–12 教科書（現行：技高 B1–B4／普高第 1 冊）</text>
+
+        <rect x="328" y="61" width="280" height="30" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.1" stroke-dasharray="4,2"/>
+        <text x="468" y="80" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="700">學生考卷與錯題（開發中）</text>
+
+        <rect x="32" y="98" width="280" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,2"/>
+        <text x="172" y="117" text-anchor="middle" fill="#475569" font-size="11.5">教師自編講義（未來擴充）</text>
+
+        <rect x="328" y="98" width="280" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,2"/>
+        <text x="468" y="117" text-anchor="middle" fill="#475569" font-size="11.5">補習班專屬教材（未來擴充）</text>
+
+        <line x1="320" y1="136" x2="320" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#ap-b)"/>
+
+        <!-- Layer 2: Standardized Import Engine -->
+        <rect x="20" y="156" width="600" height="46" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+        <text x="320" y="176" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">標準化教材匯入引擎（已實作 V3 雙來源管線）</text>
+        <text x="320" y="194" text-anchor="middle" fill="#1E3A5F" font-size="11">內容解析 · 結構化 · 來源雜湊驗證與錨點追溯</text>
+
+        <line x1="320" y1="202" x2="320" y2="218" stroke="#475569" stroke-width="1.8" marker-end="url(#ap-b)"/>
+
+        <!-- Layer 3: Pluggable Subject Modules -->
+        <rect x="20" y="222" width="600" height="82" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/>
+        <text x="320" y="240" text-anchor="middle" fill="#0F2942" font-size="11.8" font-weight="700">可替換、可擴充的學科模組</text>
+
+        <rect x="34" y="248" width="134" height="34" rx="4" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.3"/>
+        <text x="101" y="264" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">數學</text>
+        <text x="101" y="277" text-anchor="middle" fill="#065F46" font-size="9.5" font-weight="700">現行實作核心</text>
+
+        <rect x="180" y="248" width="134" height="34" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,2"/>
+        <text x="247" y="264" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">物理</text>
+        <text x="247" y="277" text-anchor="middle" fill="#64748B" font-size="9.5">未來探索</text>
+
+        <rect x="326" y="248" width="134" height="34" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,2"/>
+        <text x="393" y="264" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">化學</text>
+        <text x="393" y="277" text-anchor="middle" fill="#64748B" font-size="9.5">未來探索</text>
+
+        <rect x="472" y="248" width="134" height="34" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="4,2"/>
+        <text x="539" y="264" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">英文</text>
+        <text x="539" y="277" text-anchor="middle" fill="#64748B" font-size="9.5">未來探索</text>
+
+        <text x="320" y="298" text-anchor="middle" fill="#475569" font-size="10.5">Domain Functions ／ 題型規格 ／ 答案契約 ／ 學科驗證</text>
+
+        <line x1="320" y1="304" x2="320" y2="320" stroke="#475569" stroke-width="1.8" marker-end="url(#ap-b)"/>
+
+        <!-- Layer 4: Shared Core Platform -->
+        <rect x="20" y="324" width="600" height="76" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+        <text x="320" y="343" text-anchor="middle" fill="#0F2942" font-size="12.5" font-weight="700">共用核心平台（已實作基礎架構）</text>
+        <text x="175" y="365" text-anchor="middle" fill="#1E3A5F" font-size="11.5" font-weight="600">GenCode 生成引擎 · AI 教學輔助 · 錯題本</text>
+        <text x="465" y="365" text-anchor="middle" fill="#1E3A5F" font-size="11.5" font-weight="600">品質驗證與發布 · 學生作答介面 · 教師分析</text>
+        <text x="320" y="388" text-anchor="middle" fill="#475569" font-size="10.2">實線為目前已實作並運作之模組；虛線為架構預留之長期擴充方向</text>
+      </svg>
+    </div>
+
+    <!-- Right: First-Person Architectural Reasoning -->
+    <div class="think-col" style="gap: 2.8mm;">
+      <div class="think-card obs" style="padding: 2.6mm 3.4mm;">
+        <span class="kicker">如果只做一套技高系統，何必大費周章？</span>
+        <p style="font-size: 11.8pt; line-height: 1.48;">如果我的目標只是完成一套技高數學練習網站，教材與出題程式確實只需建置一次、甚至直接寫死就好，根本不必投入大量時間開發教材匯入 V3、GenCode V1–V3、Domain Function 與驗證管線。</p>
+      </div>
+
+      <div class="think-card why" style="padding: 2.6mm 3.4mm;">
+        <span class="kicker">我的平台化架構思考</span>
+        <p style="font-size: 11.8pt; line-height: 1.48;">現實中的教學內容一直在變：課綱會調整、教科書會改版、不同出版社與老師各有自編講義。因此我刻意把<strong>教材內容與核心平台解耦</strong>，建立共用數學能力、標準化契約與模組驗證，讓未來替換或新增教材時不必重寫整套系統。</p>
+      </div>
+
+      <div class="think-card res" style="padding: 2.6mm 3.4mm;">
+        <span class="kicker">已實作範圍與長期願景（誠實區分）</span>
+        <p style="font-size: 11.4pt; line-height: 1.46;"><strong>目前已實作：</strong>技高數學 B1–B4 與普高第一冊之雙來源教材匯入、數學 Domain 與 GenCode V3 驗證發布流程。<br><strong>未來願景（尚未實作）：</strong>支援教師自編講義與補習班教材之自主導入，以及透過替換學科模組探索物理、化學、英文等跨學科應用。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 04</span>
+  </div>
+</section>
+
+<!-- ==================== P.04: 系統架構與分層思考 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">01｜開發動機與系統總覽</span>
+    <span class="tag-pill">核心架構決策</span>
+  </div>
+
+  <div class="title-row">
+    <h1>為什麼我把「數學運算」與「AI 輔助」分層？</h1>
+    <span class="subtitle-meta">確定性程式守住數學正確性 × AI 負責語言引導與視覺特徵抽取</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我的觀察與分析｜</strong>早期我發現，直接請大型語言模型出題並判分，偶爾會出現計算錯誤或前後矛盾；在數學教學中，只要題目或答案錯一次，就會直接破壞師生信任。
+    </div>
+    <div class="top-think-box design">
+      <strong>我的分層設計｜</strong>我決定讓「確定性程式（Domain 與 SymPy）」全權負責出題參數、標準答案與結構化判分；AI 只負責它擅長的語言引導與手寫特徵抽取，兩層嚴格分離。
+    </div>
+  </div>
+
+  <div class="arch-layout">
+    <div class="arch-diagram-box">
+      <svg viewBox="0 0 1120 390" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/></marker>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+          <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/></marker>
+        </defs>
+
+        <rect x="12" y="8" width="1096" height="114" rx="8" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+        <rect x="12" y="8" width="372" height="24" rx="4" fill="#1E3A5F"/>
+        <text x="24" y="25" fill="#FFFFFF" font-size="13" font-weight="700">第一層（離線確定性建置）：教材匯入與可驗證出題程式</text>
+
+        <rect x="28" y="44" width="176" height="64" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="116" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">技高教材來源</text>
+        <text x="116" y="89" text-anchor="middle" fill="#475569" font-size="11.5">DOCX（公式）+ PDF（圖形）</text>
+        <line x1="204" y1="76" x2="242" y2="76" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="246" y="44" width="192" height="64" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="342" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">教材匯入流水線 V3</text>
+        <text x="342" y="89" text-anchor="middle" fill="#475569" font-size="11.5">雙來源配對 · 雜湊追溯</text>
+        <line x1="438" y1="76" x2="476" y2="76" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="480" y="44" width="210" height="64" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="585" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">GenCode V3 組合生成</text>
+        <text x="585" y="89" text-anchor="middle" fill="#1E3A5F" font-size="11.5">Domain 求解 · 逐題 Generator</text>
+        <line x1="690" y1="76" x2="728" y2="76" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="732" y="44" width="174" height="64" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="819" y="68" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">獨立驗證與沙盒</text>
+        <text x="819" y="89" text-anchor="middle" fill="#475569" font-size="11.5">Validator · 20 種子測試</text>
+        <line x1="906" y1="76" x2="942" y2="76" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag)"/>
+
+        <rect x="946" y="44" width="146" height="64" rx="6" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.5"/>
+        <text x="1019" y="68" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">受控發布上線</text>
+        <text x="1019" y="89" text-anchor="middle" fill="#065F46" font-size="11.5">技高 487 元件</text>
+
+        <path d="M 1019 108 L 1019 136 L 342 136 L 342 152" fill="none" stroke="#1F6F5B" stroke-width="2" marker-end="url(#ag)"/>
+
+        <rect x="12" y="148" width="1096" height="156" rx="8" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.5"/>
+        <rect x="12" y="148" width="335" height="24" rx="4" fill="#1F6F5B"/>
+        <text x="24" y="165" fill="#FFFFFF" font-size="13" font-weight="700">第二層（線上確定性運行）：出題、判分與教師分析</text>
+
+        <rect x="28" y="184" width="152" height="106" rx="7" fill="#F0FDF4" stroke="#1F6F5B" stroke-width="1.5"/>
+        <text x="104" y="210" text-anchor="middle" fill="#065F46" font-size="14.5" font-weight="700">學生端</text>
+        <text x="104" y="232" text-anchor="middle" fill="#334155" font-size="11.5">動態練習 · 手寫畫布</text>
+        <text x="104" y="252" text-anchor="middle" fill="#334155" font-size="11.5">AI 助教 · 樹狀圖列舉</text>
+        <text x="104" y="272" text-anchor="middle" fill="#334155" font-size="11.5">考卷上傳 · 錯題本</text>
+
+        <line x1="180" y1="237" x2="218" y2="237" stroke="#1F6F5B" stroke-width="2" marker-end="url(#ag)" marker-start="url(#ag)"/>
+
+        <rect x="224" y="184" width="224" height="106" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
+        <text x="336" y="210" text-anchor="middle" fill="#0F2942" font-size="14" font-weight="700">Practice Runtime</text>
+        <text x="336" y="232" text-anchor="middle" fill="#475569" font-size="11.5">參數化出題 · 動態坐標圖形</text>
+        <text x="336" y="252" text-anchor="middle" fill="#475569" font-size="11.5">題型掌握度追蹤（X / Y）</text>
+        <text x="336" y="272" text-anchor="middle" fill="#1F6F5B" font-size="11.2" font-weight="700">規則式補救小閉環（部分單元）</text>
+
+        <line x1="448" y1="210" x2="490" y2="210" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+        <line x1="448" y1="264" x2="490" y2="264" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="494" y="182" width="242" height="50" rx="5" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="615" y="203" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">A. 結構化判分（不經 LLM）</text>
+        <text x="615" y="222" text-anchor="middle" fill="#334155" font-size="11.2">Answer Contract · SymPy 數學等價</text>
+
+        <rect x="494" y="240" width="242" height="50" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3"/>
+        <text x="615" y="261" text-anchor="middle" fill="#92400E" font-size="13" font-weight="700">B. 多模態手寫與作圖判分</text>
+        <text x="615" y="280" text-anchor="middle" fill="#78350F" font-size="11.2">Vision 抽特徵 → 確定性 Evaluator</text>
+
+        <line x1="736" y1="207" x2="774" y2="232" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+        <line x1="736" y1="265" x2="774" y2="246" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="778" y="184" width="144" height="106" rx="6" fill="#F8FAFC" stroke="#475569" stroke-width="1.4"/>
+        <text x="850" y="210" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">學習紀錄資料庫</text>
+        <text x="850" y="233" text-anchor="middle" fill="#475569" font-size="11.5">SQLite（WAL）</text>
+        <text x="850" y="253" text-anchor="middle" fill="#475569" font-size="11.5">作答與錯題歷程</text>
+        <text x="850" y="273" text-anchor="middle" fill="#475569" font-size="11.5">班級分析資料源</text>
+
+        <line x1="922" y1="237" x2="954" y2="237" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#an)"/>
+
+        <rect x="958" y="184" width="134" height="106" rx="7" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="1025" y="210" text-anchor="middle" fill="#0F2942" font-size="14.5" font-weight="700">教師端</text>
+        <text x="1025" y="232" text-anchor="middle" fill="#334155" font-size="11.5">班級進度總覽</text>
+        <text x="1025" y="252" text-anchor="middle" fill="#334155" font-size="11.5">需關注學生預警</text>
+        <text x="1025" y="272" text-anchor="middle" fill="#334155" font-size="11.5">個別弱點診斷</text>
+
+        <rect x="12" y="318" width="1096" height="64" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6,3"/>
+        <text x="28" y="344" fill="#0F2942" font-size="13.5" font-weight="700">第三層（AI 教學輔助層，不決定標準答案）</text>
+        <text x="28" y="366" fill="#475569" font-size="11.5">雲端 Gemini 與本機 Qwen 彈性調度 · 實機部署：Flask + Waitress + Cloudflare Tunnel</text>
+
+        <rect x="540" y="328" width="550" height="44" rx="6" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="815" y="347" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">AI 職責邊界：蘇格拉底分輪引導（附 SymPy 防洩漏檢核）＋ 手寫算式特徵抽取</text>
+        <text x="815" y="364" text-anchor="middle" fill="#475569" font-size="11">若視覺分析低信心或連線失敗，回報待確認狀態而不計學生答錯</text>
+        <line x1="615" y1="290" x2="615" y2="326" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#am)" marker-start="url(#am)"/>
+      </svg>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-pill-card">
+        <strong>已實際運作（Production）</strong>
+        教材匯入 V3、技高 487 出題元件、符號等價判分、教師班級分析與花蓮高商 2 班實機使用。
+      </div>
+      <div class="status-pill-card warn">
+        <strong>已測試（有限範圍）</strong>
+        AI 手寫與作圖診斷、AI 助教多輪契約與防洩漏檢核、部分單元規則式補救小閉環。
+      </div>
+      <div class="status-pill-card limit">
+        <strong>尚未解決的問題</strong>
+        尚無對照實驗驗證學習成效提升；SQLite 單機併發與同步轉檔佇列仍待後續重構。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 05</span>
+  </div>
+</section>
+
+<!-- ==================== P.05: 技高學生主頁與單元導航 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：讓花蓮高商同學順手使用的練習體驗</span>
+    <span class="tag-pill">真實系統畫面</span>
+  </div>
+
+  <div class="title-row">
+    <h1>技高課綱主頁：對齊高一至高三與統測進度</h1>
+    <span class="subtitle-meta">依年級切分數學 B1～B4 與模擬考專區，讓學生登入即直達當週單元</span>
+  </div>
+
+  <div class="split-layout wide-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_student_home.png" alt="技高學生端數學B1至B4主頁">
+      </div>
+      <div class="caption-line">
+        <strong>圖 2-1｜學生端技高主頁實景</strong>：清楚區分一年級（數學 B1、B2）、二年級（數學 B3、B4）與三年級（第一次、第二次、第五次模擬考），未完成之輔助工具亦誠實標示「開發中」。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的使用情境</span>
+        <p>技高課堂時間緊湊，學生若打開系統還要層層找單元、或看到不相關的普高內容，前兩分鐘就會失去耐心。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的介面設計選擇</span>
+        <p>以學生最熟悉的「年級 → 冊別 → 章節 → 單元」階層呈現，並把統測模擬考直接列在三年級專區；同時把尚在開發的進階工具明確標註「開發中」，不誤導學生。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果</span>
+        <p>花蓮高商資一乙與多三甲同學登入後皆能在三次點擊內進入當週課堂對應單元開始練習。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 06</span>
+  </div>
+</section>
+
+<!-- ==================== P.06: 學生實際作答與等價判分 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：讓花蓮高商同學順手使用的練習體驗</span>
+    <span class="tag-pill">真實系統畫面（已裁切空白區）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>學生實際作答：為什麼要設計數學等價判分？</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》— 參數化題目、動態坐標圖與即時回饋</span>
+  </div>
+
+  <div class="split-layout wide-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_p2_student_practice.png" alt="學生實際作答與數學等價即時回饋">
+      </div>
+      <div class="caption-line">
+        <strong>圖 2-2｜學生作答實景（裁切放大）</strong>：輸入 <code>-1</code> 送出後，後端以 SymPy 等價檢核器回傳正誤與標準解 <code>1</code>，上方同步更新單元掌握進度（<code>2/9</code>）。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的問題</span>
+        <p>在班級試用初期，學生明明算對了分數、負號或根式，卻因為寫法與標準答案字串不同（如 <code>1/2</code> 與 <code>0.5</code>）被判錯，非常打擊練習意願。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的分析與設計選擇</span>
+        <p>數學答案本質是語意而非字串。我改以 Answer Contract 規範題型，送出後經正規化與 SymPy 符號等價比對判分，同時讓題目與下方坐標圖由同一組參數即時繪製。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果與邊界</span>
+        <p>已穩定支援單選、填充、多小題、方程式、區間與向量鍵盤輸入；但高階幾何證明題目前仍不支援自動批改。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 07</span>
+  </div>
+</section>
+
+<!-- ==================== P.07: 多小題逐項回饋與掌握進度 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：讓花蓮高商同學順手使用的練習體驗</span>
+    <span class="tag-pill">真實系統畫面（多小題批改）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>多小題與題型掌握：細粒度回饋取代全對或全錯</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》— 6 個子題逐項正誤判別與標準答案對照</span>
+  </div>
+
+  <div class="split-layout tall-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_multipart_feedback.png" alt="多小題逐項批改與標準答案回饋">
+      </div>
+      <div class="caption-line">
+        <strong>圖 2-3｜多小題逐項批改實景</strong>：清楚標示 ①、圖① 正確，其餘錯誤，並逐項列出標準答案。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的問題</span>
+        <p>課本中有大量「一題包含 4～6 個小題」的觀念比較題。若系統只告訴學生「答錯了」，學生根本不知道自己是哪幾個小題觀念混淆，只能重頭亂猜。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的分析與設計選擇</span>
+        <p>我在 Answer Contract 中設計獨立的 <code>multi_part</code> 結構，讓每一小題各自綁定下拉選單或輸入框與獨立判分鍵，送出後逐項回報「正確／錯誤」並對照正解；同時以「已掌握題型 X/Y」引導學生把每一類題型練熟，而不是盲目刷同一種簡單題。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果與邊界</span>
+        <p>技高 B1 與 B2 試點單元已啟用題型掌握度與完成導航；其餘冊別則維持既有升級規則，待逐冊驗收後再行套用。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 08</span>
+  </div>
+</section>
+
+<!-- ==================== P.08: AI 助教（零答案洩漏實景） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：讓花蓮高商同學順手使用的練習體驗</span>
+    <span class="tag-pill">已核對零答案洩漏</span>
+  </div>
+
+  <div class="title-row">
+    <h1>AI 助教：如何避免 AI 直接幫學生寫出答案？</h1>
+    <span class="subtitle-meta">技高數學 B1《直線的斜率》三點共線題（正解 k = 44，兩輪皆未洩漏）</span>
+  </div>
+
+  <div class="split-layout">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_p3_ai_tutor_noleak.png" alt="AI助教兩輪引導對話且未洩漏最終答案">
+      </div>
+      <div class="caption-line">
+        <strong>圖 2-4｜AI 助教兩輪零洩漏實景</strong>：學生連問兩輪「不知道第一步怎麼開始」與「如何連結第三點」，AI 只引導代入斜率公式與列式化簡，將最後求解 <code>k = 44</code> 留給學生。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的問題</span>
+        <p>學生課後卡關若直接把題目貼給通用聊天機器人，AI 往往直接給出完整算式與答案，讓練習失去思考價值。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的分析與設計選擇</span>
+        <p>單靠 Prompt 叮嚀「不要講答案」並不可靠。我在後端設計分輪教學契約（前兩輪只給公式與列式方向），並在回覆送出前以 SymPy 符號比對檢查是否洩漏等價正解，必要時自動重寫或遮罩。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果與邊界</span>
+        <p>已能針對當前題目進行多輪引導並生成三組情境追問按鈕；但文字敘述類結論或證明題仍仰賴 Prompt 規範，尚無法完全以符號自動攔截。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 09</span>
+  </div>
+</section>
+
+<!-- ==================== P.09: 多模態手寫診斷 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：讓花蓮高商同學順手使用的練習體驗</span>
+    <span class="tag-pill">手寫×診斷雙區放大</span>
+  </div>
+
+  <div class="title-row">
+    <h1>多模態手寫診斷：如何看見學生「哪一步算錯」？</h1>
+    <span class="subtitle-meta">電子計算紙三行手寫推導 → Vision 特徵抽取與判分 → 針對負號錯誤逐步引導</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我觀察到的問題｜</strong>傳統線上題庫只收最終答案，無法知道學生是在列式、移項還是符號分配算錯；且強迫用鍵盤打複雜分式極易打錯。
+    </div>
+    <div class="top-think-box design">
+      <strong>我的設計選擇｜</strong>內建圖層分離計算紙，由 Vision 模型抽取手寫算式、交由正式數學 Checker 判分，再讓 AI 助教讀取辨識出的算式精準定位錯誤步驟。
+    </div>
+  </div>
+
+  <div class="dual-grid">
+    <div class="dual-col">
+      <div class="panel-label">① 學生手寫三行推導與即時判分（已裁切放大）</div>
+      <div class="img-frame">
+        <img src="images/02_multimodal_canvas_zoom.png" alt="學生手寫三行斜率推導與答錯橫幅">
+      </div>
+      <div class="mini-caption">
+        學生列出 <code>(5−a)/(−10−a−9) = −1/2</code>，但在第二行交叉相乘漏寫負號推得 <code>a = −9</code>；系統隨即判定錯誤並顯示正解 <code>(B) −3</code>。
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② AI 助教讀取手寫算式後的步驟診斷</div>
+      <div class="img-frame">
+        <img src="images/02_multimodal_ai_zoom.png" alt="AI助教針對手寫算式展開交叉相乘引導">
+      </div>
+      <div class="mini-caption">
+        AI 助教讀取手寫式子後，直接示範交叉相乘寫法並生成「右邊的負號乘進去後變成多少？」追問（有限驗證：連線失敗或低信心時不計答錯）。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 10</span>
+  </div>
+</section>
+
+<!-- ==================== P.10: 延伸作答探索（樹狀圖與考卷上傳分開呈現） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜學生端：讓花蓮高商同學順手使用的練習體驗</span>
+    <span class="tag-pill">非選題與試卷診斷探索</span>
+  </div>
+
+  <div class="title-row">
+    <h1>延伸作答探索：非選樹狀圖列舉與考卷上傳</h1>
+    <span class="subtitle-meta">分開呈現兩項延伸模組，並誠實標註目前實作階段與限制</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我觀察到的延伸需求｜</strong>排列組合的樹狀圖無法只填一個數字，而學生考完段考也常想把紙本考卷拍照交給系統整理弱點。
+    </div>
+    <div class="top-think-box design">
+      <strong>我的務實分階段實作｜</strong>樹狀圖先以結構化列舉驗證判分邏輯（並另建手繪作圖評估器）；考卷拍照上傳則明確標註「開發中」供後續擴充。
+    </div>
+  </div>
+
+  <div class="dual-grid even-split">
+    <div class="dual-col">
+      <div class="panel-label">① B4 非選題：樹狀圖與完整列舉練習（已上線）</div>
+      <div class="img-frame">
+        <img src="images/crop_free_response.png" alt="B4排列組合樹狀圖列舉練習介面">
+      </div>
+      <div class="mini-caption">
+        針對技高 B4 排列組合「先贏兩場者勝」題型，要求完整列出所有勝負路徑而非只填總數，驗證非選擇題結構化評分路徑。
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② 紙本考卷拍照上傳與 OCR 診斷（功能開發中）</div>
+      <div class="img-frame">
+        <img src="images/crop_exam_upload.png" alt="考卷診斷系統上傳介面">
+      </div>
+      <div class="mini-caption">
+        已完成單次影像上傳與題目辨識轉發流程；因尚缺多頁試卷拼合與歷史段考歸檔，介面誠實標註「功能開發中」不誇大為成品。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 11</span>
+  </div>
+</section>
+
+
+<!-- ==================== P.12: 自適應學習實證 1/2（路徑與設計思考） ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">02｜自適應學習實證：從學習卡點到前置技能補救</span>
+    <span class="tag-pill">小閉環實證 1 / 2（設計思考與實測路徑）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>自適應學習實證：從學習卡點到前置技能補救</h1>
+    <span class="subtitle-meta">實機案例：《多項式的四則運算》→ 偵測外層負號卡點 → 前置微技能補救 → 自動返回主線</span>
+  </div>
+
+  <div class="dual-grid" style="grid-template-columns: 1.08fr 1fr; gap: 5.5mm;">
+    <!-- Left: 5-Step Real Observed Closed-Loop Flowchart SVG -->
+    <div class="arch-diagram-box" style="padding: 1.5mm;">
+      <svg viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="ar-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+          <marker id="ar-fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+        </defs>
+
+        <rect x="6" y="4" width="528" height="422" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="270" y="25" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">實機操作驗證之五步學習路徑（全程共 7 題）</text>
+
+        <!-- Step 1 -->
+        <rect x="26" y="38" width="488" height="54" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
+        <rect x="34" y="46" width="84" height="20" rx="3" fill="#EFF6FF"/>
+        <text x="76" y="60" text-anchor="middle" fill="#1E3A5F" font-size="10.5" font-weight="700">1. 主線學習</text>
+        <text x="128" y="60" fill="#0F2942" font-size="12.2" font-weight="700">多項式的四則運算（F1 → F2）</text>
+        <text x="36" y="81" fill="#475569" font-size="11">Step 1 答對 -3x+5+8x-3（掌握度 45% → 55%），進入 F2：-(5x-1)+3x-3</text>
+
+        <line x1="270" y1="92" x2="270" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#ar-f)"/>
+
+        <!-- Step 2 -->
+        <rect x="26" y="112" width="488" height="58" rx="6" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.4"/>
+        <rect x="34" y="120" width="84" height="20" rx="3" fill="#FEE2E2"/>
+        <text x="76" y="134" text-anchor="middle" fill="#991B1B" font-size="10.5" font-weight="700">2. 發現卡點</text>
+        <text x="128" y="134" fill="#7F1D1D" font-size="12.2" font-weight="700">拆括號忘記變號・持續答錯（掌握度 55% → 25%）</text>
+        <text x="36" y="156" fill="#7F1D1D" font-size="11">Step 2–3 連錯 2 題，系統判定卡在「外層負號作用範圍（整包變號）」</text>
+
+        <line x1="270" y1="170" x2="270" y2="186" stroke="#475569" stroke-width="1.8" marker-end="url(#ar-f)"/>
+
+        <!-- Step 3 -->
+        <rect x="26" y="190" width="488" height="58" rx="6" fill="#FFFBEB" stroke="#B45309" stroke-width="1.4"/>
+        <rect x="34" y="198" width="84" height="20" rx="3" fill="#FEF3C7"/>
+        <text x="76" y="212" text-anchor="middle" fill="#92400E" font-size="10.5" font-weight="700">3. 前置補救</text>
+        <text x="128" y="212" fill="#78350F" font-size="12.2" font-weight="700">切換至前置微技能 L4（一次式去括號與變號）</text>
+        <text x="36" y="234" fill="#78350F" font-size="11">系統出題：去括號並化簡 -(-10x + 2)，並於右側給出步驟提示</text>
+
+        <line x1="270" y1="248" x2="270" y2="264" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ar-fg)"/>
+
+        <!-- Step 4 -->
+        <rect x="26" y="268" width="488" height="58" rx="6" fill="#F0FDF4" stroke="#1F6F5B" stroke-width="1.4"/>
+        <rect x="34" y="276" width="84" height="20" rx="3" fill="#D1FAE5"/>
+        <text x="76" y="290" text-anchor="middle" fill="#065F46" font-size="10.5" font-weight="700">4. 重新掌握</text>
+        <text x="128" y="290" fill="#065F46" font-size="12.2" font-weight="700">連續答對 3 題補救題（掌握度 25% → 52%）</text>
+        <text x="36" y="312" fill="#065F46" font-size="11">依序答對 10x-2、x-6、7x+1，挫折歸零，達到補救完成條件</text>
+
+        <line x1="270" y1="326" x2="270" y2="342" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ar-fg)"/>
+
+        <!-- Step 5 -->
+        <rect x="26" y="346" width="488" height="62" rx="6" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.8"/>
+        <rect x="34" y="354" width="84" height="20" rx="3" fill="#1F6F5B"/>
+        <text x="76" y="368" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">5. 返回主線</text>
+        <text x="128" y="368" fill="#065F46" font-size="12.2" font-weight="700">自動返回「多項式的四則運算」主線（F2）</text>
+        <text x="36" y="391" fill="#065F46" font-size="11">Step 7 軌跡標示「返回」，重新載入主線題 -(x - 1) - 5x + 9 檢核</text>
+      </svg>
+    </div>
+
+    <!-- Right: First-Person Thinking & Honest Boundary -->
+    <div class="think-col" style="gap: 2.8mm;">
+      <div class="think-card obs" style="padding: 2.6mm 3.4mm;">
+        <span class="kicker">我觀察到的學習問題</span>
+        <p style="font-size: 11.6pt; line-height: 1.48;">我發現學生不會多項式運算，不一定是因為不理解多項式，而可能是更早的拆括號變號與正負號運算沒有學好。如果系統只是一直給同難度的多項式練習，反而會不斷累積學生的挫折感。</p>
+      </div>
+
+      <div class="think-card why" style="padding: 2.6mm 3.4mm;">
+        <span class="kicker">我的小閉環設計與實證意義</span>
+        <p style="font-size: 11.6pt; line-height: 1.48;">因此我設計了動態補救學習機制：當系統偵測到特定微技能持續失誤，就先切換至對應前置技能補強，待表現穩定後再自動返回主線。實機測試顯示，這條「主線 → 補救 → 返回」小閉環已能完整運作。</p>
+      </div>
+
+      <div class="think-card res" style="padding: 2.6mm 3.4mm; margin-top: auto;">
+        <span class="kicker">誠實邊界：為何我仍持續投入教材匯入與 GenCode？</span>
+        <p style="font-size: 11.2pt; line-height: 1.46;">• <strong>路由現況：</strong>本 Demo 由規則式狀態與補救觸發邏輯驅動，不誤稱為已正式部署之 PPO 強化學習；本例實際切入 <code>linear_expression_arithmetic</code>（外層負號變號）補強。<br>• <strong>連接全系統規劃：</strong>小閉環已證明動態路徑可行，但要擴展為完整 K–12 自適應平台，仍需龐大且高品質的教材、題型與先備關係——這正是我持續開發教材匯入 V3 與 GenCode V3 的原因。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 12</span>
+  </div>
+</section>
+
+<!-- ==================== P.13: 自適應學習實證 2/2（實機雙階段截圖對照） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">02｜自適應學習實證：從學習卡點到前置技能補救</span>
+    <span class="tag-pill">小閉環實證 2 / 2（實機操作畫面對照）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>實機操作實證：觸發前置補救 vs 達標返回主線</h1>
+    <span class="subtitle-meta">同一輪實機測試擷取（Step 1～7），清楚對照能力掌握度、導航狀態與精熟軌跡變化</span>
+  </div>
+
+  <div class="dual-grid even-split">
+    <div class="dual-col">
+      <div class="panel-label">① 階段 A｜偵測卡點並切入前置補救（Step 4，掌握度 25%）</div>
+      <div class="img-frame">
+        <img src="images/crop_remediation_live.png" alt="階段A：連錯兩題後掌握度降至25%並切換至觀念補救模式">
+      </div>
+      <div class="mini-caption">
+        <strong>狀態觀察：</strong>連錯 2 次、挫折 2，策略切為「🛡️ 觀念補救」；右上軌跡記錄 <code>45% 主線 → 55% 主線 → 40% 補救 → 25% Review 補救</code>，系統載入 <code>-(-10x + 2)</code> 專練外層負號整包變號。
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② 階段 B｜連續答對 3 題補救後自動返回主線（Step 7，掌握度 52%）</div>
+      <div class="img-frame">
+        <img src="images/crop_remediation_return.png" alt="階段B：連對三題補救後掌握度回升至52%並自動返回多項式主線F2">
+      </div>
+      <div class="mini-caption">
+        <strong>狀態觀察：</strong>連續答對 3 題補救題後，挫折歸零、掌握度回升至 <code>52%</code>；右上軌跡出現綠色「<code>返回</code>」標記，系統自動回到多項式主線 F2 並出題 <code>-(x - 1) - 5x + 9</code> 重新檢核。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 13</span>
+  </div>
+</section>
+
+<!-- ==================== P.11: 教師儀表板與班級管理 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">03｜教師端：將真實課堂需求轉化為工程方案</span>
+    <span class="tag-pill">花蓮高商實機介面（邀請碼已遮蔽）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>教師儀表板：如何降低老師導入系統的門檻？</h1>
+    <span class="subtitle-meta">花蓮高商資一乙（19 人）與多三甲（31 人）班級管理與工具箱入口</span>
+  </div>
+
+  <div class="split-layout wide-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_teacher_dashboard.png" alt="教師儀表板顯示花蓮高商兩班級與教師工具箱">
+      </div>
+      <div class="caption-line">
+        <strong>圖 3-1｜教師儀表板實景（班級代碼已遮蔽）</strong>：一頁整合班級數、學生總數、兩班卡片與 8 項教學管理工具，並支援 Excel 名冊批次建帳。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">我觀察到的導入阻力</span>
+        <p>開學要幫 50 位技高學生逐一建帳號、管理忘記密碼或手動分班，是老師最容易放棄線上系統的第一道門檻。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的工程設計選擇</span>
+        <p>設計「班級邀請碼」與「Excel 名冊批次匯入」，讓老師 3 分鐘內完成全班建帳；右側工具箱將分析、教材匯入、例題與 AI 設定集中管理，並能一鍵切換「學生模式」預覽畫面。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作結果</span>
+        <p>順利完成花蓮高商兩班 50 位學生上線運作，顯著降低教師開課準備成本。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 14</span>
+  </div>
+</section>
+
+<!-- ==================== P.12: 教師端學習分析 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">03｜教師端：將真實課堂需求轉化為工程方案</span>
+    <span class="tag-pill">花蓮高商真實資料（個資已遮蔽）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>教師端分析：我如何回應父親的真實教學痛點？</h1>
+    <span class="subtitle-meta">花蓮高商《資一乙》19 位學生 744 題實測紀錄（統計日：2026-12-01）</span>
+  </div>
+
+  <div class="split-layout wide-img">
+    <div class="visual-pane">
+      <div class="img-frame">
+        <img src="images/crop_p5_teacher_analysis.png" alt="花蓮高商資一乙班級學習分析與需關注學生預警">
+      </div>
+      <div class="caption-line">
+        <strong>圖 3-2｜花蓮高商《資一乙》實測分析（姓名與學號已去識別化）</strong>：彙整 19 位學生共 744 題作答（正確率 66%），自動列出 7 位近期正確率偏低之「需要關注」學生。
+      </div>
+    </div>
+
+    <div class="think-col">
+      <div class="think-card obs">
+        <span class="kicker">來自父親的真實需求</span>
+        <p>開發前我直接問在花蓮高商任教的父親：「拿到班上你會不會用？最痛的是什麼？」他說技高班級程度落差大，改紙本作業耗時，往往段考完才發現誰早已落後。</p>
+      </div>
+      <div class="think-card why">
+        <span class="kicker">我的需求轉化與設計</span>
+        <p>我沒有做花俏圖表，而是優先把日常作答即時聚合成「班級指標＋需關注預警清單＋可下鑽錯題表」，讓老師在備課前 1 分鐘就鎖定需要補救的學生。</p>
+      </div>
+      <div class="think-card res">
+        <span class="kicker">實作現況與誠實邊界</span>
+        <p>目前兩班 50 人已累積 1,787 筆真實練習；但現階段採即時查詢、尚缺歷史趨勢歸檔，且使用紀錄不等同已驗證學習成效提升。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 15</span>
+  </div>
+</section>
+
+<!-- ==================== P.13: 教材匯入演進 1/3 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">04｜工程演進一：教材匯入流水線 V1→V3</span>
+    <span class="tag-pill">教材匯入演進 1 / 3</span>
+  </div>
+
+  <div class="title-row">
+    <h1>教材匯入 V1→V3：為什麼單一檔案格式走不通？</h1>
+    <span class="subtitle-meta">以技高數學 B2《銳角三角函數》真實例題（ID 11557）對照三次架構轉折</span>
+  </div>
+
+  <div class="evo-grid">
+    <div class="evo-card">
+      <div class="evo-header">
+        <span class="evo-badge">V1｜純 PDF 解析</span>
+        <span class="evo-status">圖形完整・公式失真</span>
+      </div>
+      <div class="evo-title">我發現：PDF 會把數學題意改壞</div>
+      <div class="evo-sim-box">
+        <div class="evo-sim-label">依歷史版本解析行為重現之對照案例</div>
+        <div class="evo-text-sample">
+          已知直角△ABC中，∠C = <span class="err-mark">900</span>，AB = 3，BC = 2，試求 sinA、cosA。<br>
+          （常見失真：2³ → <span class="err-mark">23</span>、30° → <span class="err-mark">300</span>、2sin²45° → <span class="err-mark">2sin2450</span>）
+        </div>
+        <div class="evo-fig-box">
+          <svg viewBox="0 0 180 90" width="140" height="70" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif">
+            <polygon points="35,74 145,74 35,16" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="2"/>
+            <polyline points="35,62 47,62 47,74" fill="none" stroke="#1E3A5F" stroke-width="1.5"/>
+            <text x="20" y="79" font-size="12" fill="#0F2942" font-weight="700">C</text>
+            <text x="20" y="18" font-size="12" fill="#0F2942" font-weight="700">A</text>
+            <text x="150" y="79" font-size="12" fill="#0F2942" font-weight="700">B</text>
+            <text x="95" y="39" font-size="11.5" fill="#1E3A5F">3</text>
+            <text x="85" y="88" font-size="11.5" fill="#1E3A5F">2</text>
+          </svg>
+        </div>
+      </div>
+      <div class="evo-summary">
+        <strong>我的根因分析：</strong>PDF 文字層缺乏結構化公式語意，指數與角度符號被壓平成純數字，直接破壞後續出題正確性。
+      </div>
+    </div>
+
+    <div class="evo-card v2">
+      <div class="evo-header">
+        <span class="evo-badge">V2｜純 DOCX 解析</span>
+        <span class="evo-status">公式正確・圖形破碎</span>
+      </div>
+      <div class="evo-title">我嘗試改用 Word，卻遇到新瓶頸</div>
+      <div class="evo-sim-box">
+        <div class="evo-sim-label">依歷史版本解析行為重現之對照案例</div>
+        <div class="evo-text-sample">
+          已知直角△ABC中，<span class="ok-mark">∠C = 90°</span>，<span class="ok-mark">AB = 3</span>，<span class="ok-mark">BC = 2</span>，試求 <span class="ok-mark">sin A</span>、<span class="ok-mark">cos A</span>。（方程式物件轉 LaTeX 準確保留）
+        </div>
+        <div class="evo-fig-box">
+          <svg viewBox="0 0 180 90" width="140" height="70" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif">
+            <line x1="30" y1="74" x2="120" y2="74" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <line x1="38" y1="20" x2="38" y2="58" stroke="#94A3B8" stroke-width="1.8"/>
+            <rect x="66" y="12" width="54" height="20" rx="2" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/>
+            <text x="93" y="26" text-anchor="middle" font-size="9.5" fill="#92400E">文字框分離</text>
+            <text x="95" y="61" font-size="10" fill="#991B1B" font-weight="700">斜邊／記號遺失</text>
+          </svg>
+        </div>
+      </div>
+      <div class="evo-summary">
+        <strong>我的根因分析：</strong>Word 方程式物件能解決公式失真，但課本幾何圖常由多個線段與文字框拼湊，無法直接完整擷取。
+      </div>
+    </div>
+
+    <div class="evo-card v3">
+      <div class="evo-header">
+        <span class="evo-badge">V3｜PDF+DOCX 雙來源</span>
+        <span class="evo-status">結構・視覺分工</span>
+      </div>
+      <div class="evo-title">我重新設計：讓兩種格式各司其職</div>
+      <div class="evo-sim-box">
+        <div class="evo-sim-label">線上實機正式匯入成果（技高 B2 例題 ID 11557）</div>
+        <div class="evo-text-sample">
+          <span class="ok-mark">DOCX 負責文字與公式：</span>已知直角△ABC中，∠C = 90°，AB = 3，BC = 2，試求 sin A、cos A。
+        </div>
+        <div class="evo-fig-box" style="border-color: #1F6F5B; border-style: solid;">
+          <svg viewBox="0 0 180 90" width="140" height="70" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, sans-serif">
+            <polygon points="35,74 145,74 35,16" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="2"/>
+            <polyline points="35,62 47,62 47,74" fill="none" stroke="#1F6F5B" stroke-width="1.5"/>
+            <text x="20" y="79" font-size="12" fill="#065F46" font-weight="700">C</text>
+            <text x="20" y="18" font-size="12" fill="#065F46" font-weight="700">A</text>
+            <text x="150" y="79" font-size="12" fill="#065F46" font-weight="700">B</text>
+            <text x="95" y="39" font-size="11.5" fill="#065F46" font-weight="700">3</text>
+            <text x="85" y="88" font-size="11.5" fill="#065F46" font-weight="700">2</text>
+            <rect x="92" y="3" width="80" height="17" rx="3" fill="#D1FAE5"/>
+            <text x="132" y="15" text-anchor="middle" font-size="9.5" fill="#065F46" font-weight="700">PDF 200 DPI 擷取</text>
+          </svg>
+        </div>
+      </div>
+      <div class="evo-summary">
+        <strong>我的架構決策：</strong>不再強求單一格式全包——DOCX 專責結構與 LaTeX，PDF 專責定位裁切完整圖形，再以題目錨點整合。
+      </div>
+    </div>
+  </div>
+
+  <div class="evo-footnote">
+    註：因早期 V1／V2 畫面已封存，左兩欄係依真實開發紀錄之解析錯誤行為（90°→900、2³→23、Word 組合圖分離）重現之對照案例；V3 對應線上實機已匯入之技高 B2 例題 ID 11557。
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 16</span>
+  </div>
+</section>
+
+<!-- ==================== P.14: 教材匯入演進 2/3 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">04｜工程演進一：教材匯入流水線 V1→V3</span>
+    <span class="tag-pill">教材匯入演進 2 / 3</span>
+  </div>
+
+  <div class="title-row">
+    <h1>V3 雙來源架構：如何可靠配對文字與圖形？</h1>
+    <span class="subtitle-meta">DOCX 結構與公式流 × PDF 純視覺圖形流 → 錨點定位、寧缺勿錯驗收與來源追溯</span>
+  </div>
+
+  <div class="arch-layout">
+    <div class="arch-diagram-box">
+      <svg viewBox="0 0 1120 420" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="ab2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/></marker>
+          <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9A3412"/></marker>
+          <marker id="ag2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+        </defs>
+
+        <rect x="14" y="10" width="840" height="132" rx="8" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <rect x="14" y="10" width="335" height="24" rx="4" fill="#1E3A5F"/>
+        <text x="26" y="27" fill="#FFFFFF" font-size="13" font-weight="700">主線 A｜DOCX 結構與數學公式流（文字權威）</text>
+
+        <rect x="30" y="48" width="160" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="110" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">1. 來源校驗封存</text>
+        <text x="110" y="92" text-anchor="middle" fill="#475569" font-size="11.2">計算完整 SHA-256</text>
+        <text x="110" y="110" text-anchor="middle" fill="#475569" font-size="11.2">保留永久追溯紀錄</text>
+        <line x1="190" y1="87" x2="218" y2="87" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab2)"/>
+
+        <rect x="222" y="48" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="314" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">2. 章節與公式轉換</text>
+        <text x="314" y="92" text-anchor="middle" fill="#475569" font-size="11.2">掃描章節／概念碼</text>
+        <text x="314" y="110" text-anchor="middle" fill="#475569" font-size="11.2">MathType → LaTeX</text>
+        <line x1="407" y1="87" x2="435" y2="87" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab2)"/>
+
+        <rect x="439" y="48" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="531" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">3. 題目拆解與綁定</text>
+        <text x="531" y="92" text-anchor="middle" fill="#475569" font-size="11.2">區分例題／隨堂／習題</text>
+        <text x="531" y="110" text-anchor="middle" fill="#475569" font-size="11.2">綁定課綱與數學技能</text>
+        <line x1="624" y1="87" x2="652" y2="87" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab2)"/>
+
+        <rect x="656" y="48" width="182" height="78" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+        <text x="747" y="72" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">4. 建立穩定錨點</text>
+        <text x="747" y="92" text-anchor="middle" fill="#475569" font-size="11.2">產生 question_anchor</text>
+        <text x="747" y="110" text-anchor="middle" fill="#475569" font-size="11.2">碰撞檢查後寫入題庫</text>
+
+        <rect x="14" y="164" width="840" height="132" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.5"/>
+        <rect x="14" y="164" width="372" height="24" rx="4" fill="#9A3412"/>
+        <text x="26" y="181" fill="#FFFFFF" font-size="13" font-weight="700">主線 B｜PDF 純視覺圖形流（不做 OCR／公式重建）</text>
+
+        <rect x="30" y="202" width="160" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="110" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">1. 文字層檢核</text>
+        <text x="110" y="246" text-anchor="middle" fill="#475569" font-size="11.2">驗證可用文字頁比例</text>
+        <text x="110" y="264" text-anchor="middle" fill="#475569" font-size="11.2">正規化符號與標點</text>
+        <line x1="190" y1="241" x2="218" y2="241" stroke="#9A3412" stroke-width="1.8" marker-end="url(#ar2)"/>
+
+        <rect x="222" y="202" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="314" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">2. 題幹定位與偵測</text>
+        <text x="314" y="246" text-anchor="middle" fill="#475569" font-size="11.2">去 LaTeX 指令比對頁碼</text>
+        <text x="314" y="264" text-anchor="middle" fill="#475569" font-size="11.2">偵測「如圖」「下圖」</text>
+        <line x1="407" y1="241" x2="435" y2="241" stroke="#9A3412" stroke-width="1.8" marker-end="url(#ar2)"/>
+
+        <rect x="439" y="202" width="185" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="531" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">3. 濾除底紋裁切</text>
+        <text x="531" y="246" text-anchor="middle" fill="#475569" font-size="11.2">排除半透明底紋圖層</text>
+        <text x="531" y="264" text-anchor="middle" fill="#475569" font-size="11.2">依題目區間 200 DPI 截圖</text>
+        <line x1="624" y1="241" x2="652" y2="241" stroke="#9A3412" stroke-width="1.8" marker-end="url(#ar2)"/>
+
+        <rect x="656" y="202" width="182" height="78" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.3"/>
+        <text x="747" y="226" text-anchor="middle" fill="#7C2D12" font-size="13" font-weight="700">4. 寧缺勿錯驗收</text>
+        <text x="747" y="246" text-anchor="middle" fill="#475569" font-size="11.2">高信心（≥0.90）掛載</text>
+        <text x="747" y="264" text-anchor="middle" fill="#475569" font-size="11.2">低信心標記待審／拒絕</text>
+
+        <path d="M 747 126 L 747 152 L 314 152 L 314 198" fill="none" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#ab2)"/>
+        <rect x="445" y="143" width="175" height="18" rx="3" fill="#FFFFFF"/>
+        <text x="532" y="156" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">以 DOCX 題幹定位 PDF 頁碼</text>
+
+        <path d="M 838 87 L 876 87 L 876 135 L 896 135" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#ab2)"/>
+        <path d="M 838 241 L 876 241 L 876 185 L 896 185" fill="none" stroke="#9A3412" stroke-width="2" marker-end="url(#ar2)"/>
+
+        <rect x="900" y="54" width="206" height="214" rx="8" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.8"/>
+        <rect x="900" y="54" width="206" height="28" rx="6" fill="#1F6F5B"/>
+        <text x="1003" y="73" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">雙流匯合與完整建庫</text>
+
+        <rect x="916" y="96" width="174" height="46" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="1003" y="116" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">圖形資產掛載</text>
+        <text x="1003" y="133" text-anchor="middle" fill="#334155" font-size="10.8">依錨點關聯並標註所有權</text>
+        <line x1="1003" y1="142" x2="1003" y2="158" stroke="#1F6F5B" stroke-width="1.6" marker-end="url(#ag2)"/>
+
+        <rect x="916" y="162" width="174" height="46" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="1003" y="182" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">完整教材資料庫</text>
+        <text x="1003" y="199" text-anchor="middle" fill="#334155" font-size="10.8">文字＋LaTeX＋圖形＋雜湊</text>
+        <line x1="1003" y1="208" x2="1003" y2="224" stroke="#1F6F5B" stroke-width="1.6" marker-end="url(#ag2)"/>
+
+        <rect x="916" y="228" width="174" height="28" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.2"/>
+        <text x="1003" y="247" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">銜接 GenCode V3 管線</text>
+
+        <rect x="14" y="314" width="1092" height="96" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+        <text x="32" y="338" fill="#0F2942" font-size="13.5" font-weight="700">我在此架構中特別堅持的三項工程決策</text>
+        <text x="32" y="362" fill="#1F2937" font-size="12"><tspan font-weight="700" fill="#1E3A5F">① PDF 不做 OCR／公式重建：</tspan>只取 PDF 的視覺保真優勢，避免再次引入 V1 的公式誤判。</text>
+        <text x="32" y="383" fill="#1F2937" font-size="12"><tspan font-weight="700" fill="#9A3412">② 寧缺勿錯（Prefer fewer over wrong）：</tspan>無法確定配對的圖形標記待人工複核，不把錯圖掛給學生。</text>
+        <text x="32" y="404" fill="#1F2937" font-size="12"><tspan font-weight="700" fill="#065F46">③ 來源類型與技能分離：</tspan>例題、隨堂練習與習題僅為來源標籤，不誤建為獨立技能，確保課綱結構乾淨。</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 17</span>
+  </div>
+</section>
+
+<!-- ==================== P.15: 教材匯入演進 3/3 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">04｜工程演進一：教材匯入流水線 V1→V3</span>
+    <span class="tag-pill">教材匯入演進 3 / 3</span>
+  </div>
+
+  <div class="title-row">
+    <h1>V3 實作與驗證：從雙來源匯入到零錯誤上線</h1>
+    <span class="subtitle-meta">左：Word＋PDF 雙來源介面｜右：技高數學 B2 匯入診斷與 GenCode V3 上線狀態</span>
+  </div>
+
+  <div class="top-think-strip">
+    <div class="top-think-box">
+      <strong>我解決的工程痛點｜</strong>為了讓整冊數百道題目能可重複驗證、不靠人工肉眼檢查，我在匯入後建立公式缺失、解析失敗與缺圖佔位的自動診斷計數。
+    </div>
+    <div class="top-think-box design">
+      <strong>實作結果與目前限制｜</strong>技高 B2 範例已達成公式解析錯誤 0 題並銜接出題元件；但大型 DOCX 轉檔目前仍在同步請求內執行，後續需移入非同步佇列。
+    </div>
+  </div>
+
+  <div class="dual-grid imp-split">
+    <div class="dual-col">
+      <div class="panel-label">① 教材匯入 V3 介面（已裁切外框放大）</div>
+      <div class="img-frame">
+        <img src="images/crop_p8_importer_v3.png" alt="AI教材匯入系統V3操作介面">
+      </div>
+      <div class="mini-caption">
+        將 Word 結構與 PDF 視覺配對整合成單一流程，依課綱、出版社與冊別封存來源檔案並記錄 SHA-256。
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② 技高數學 B2 匯入驗證與上線成果（已裁切外框放大）</div>
+      <div class="img-frame">
+        <img src="images/crop_p8_examples_b2.png" alt="技高數學B2例題管理中心零錯誤匯入成果">
+      </div>
+      <div class="mini-caption">
+        診斷列顯示 <code>FORMULA_MISSING=0</code>、<code>MATH_PARSE_FAILED=0</code>；ID 11557、11559 完整保留 ∠C = 90°、三角分式與附圖標記，並銜接 GenCode V3 上線。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 18</span>
+  </div>
+</section>
+
+<!-- ==================== P.16: GenCode 演進 1/3（從失敗到三代架構演進：V1 與 V2） ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">05｜工程演進二：GenCode 自動出題引擎 V1→V3</span>
+    <span class="tag-pill">GenCode 演進 1 / 3（問題解決歷程）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>GenCode V1～V3：從失敗到三代架構演進</h1>
+    <span class="subtitle-meta">每次改版皆由真實失敗驅動，逐步從縮小粒度、抽離共用運算走向標準化組合</span>
+  </div>
+
+  <div class="arch-layout" style="gap: 2.2mm;">
+    <!-- Motivation Box (Restored!) -->
+    <div style="background: #F8FAFC; border: 0.6pt solid #CBD5E1; border-left: 3.2pt solid #1E3A5F; border-radius: 1.8mm; padding: 1.8mm 3.2mm; font-size: 10.6pt; line-height: 1.44; color: #1F2937; flex-shrink: 0;">
+      <strong style="color: #1E3A5F;">設計動機｜</strong>這個專案源自父親在技術型高中教數學的真實困擾：紙本題庫題數有限，學生反覆練習容易背答案，但老師不可能人工編寫數百道變化題。我嘗試將「一道題」改成「一支參數化的 Python 出題程式」，每次代入不同參數就能產生新題並同步算出答案。但在實作中我發現，讓 AI 寫出程式並不難；真正困難的，是在失敗中看清問題根源並重新設計架構。
+    </div>
+
+    <!-- Top: Enlarged V1 -> V2 -> V3 Evolution Diagram -->
+    <div class="arch-diagram-box" style="flex: 0 0 54mm; padding: 1mm;">
+      <svg viewBox="0 0 1120 220" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="g-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/></marker>
+          <marker id="g-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+        </defs>
+
+        <!-- V1 -->
+        <rect x="10" y="8" width="335" height="204" rx="8" fill="#FEFBFB" stroke="#991B1B" stroke-width="1.6"/>
+        <rect x="10" y="8" width="335" height="30" rx="6" fill="#991B1B"/>
+        <text x="177" y="28" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">V1｜單體式生成</text>
+        <rect x="28" y="50" width="299" height="52" rx="5" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.1"/>
+        <text x="177" y="73" text-anchor="middle" fill="#7F1D1D" font-size="13.5" font-weight="700">1 個 Skill ＝ 1 支 Python</text>
+        <text x="177" y="93" text-anchor="middle" fill="#7F1D1D" font-size="11.5">全題型耦合（已配備 AST / Regex Healer）</text>
+        <text x="177" y="130" text-anchor="middle" fill="#991B1B" font-size="12.5" font-weight="700">核心瓶頸：生成粒度過大</text>
+        <text x="177" y="155" text-anchor="middle" fill="#475569" font-size="11.8">單題出錯拖垮整支程式</text>
+        <text x="177" y="186" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">改版方向 → 縮小為逐題生成</text>
+
+        <line x1="348" y1="110" x2="386" y2="110" stroke="#475569" stroke-width="2.4" marker-end="url(#g-a)"/>
+
+        <!-- V2 -->
+        <rect x="392" y="8" width="338" height="204" rx="8" fill="#FFFDF7" stroke="#B45309" stroke-width="1.6"/>
+        <rect x="392" y="8" width="338" height="30" rx="6" fill="#B45309"/>
+        <text x="561" y="28" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">V2｜逐題拆解 ＋ 共用運算</text>
+        <rect x="410" y="50" width="302" height="52" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.1"/>
+        <text x="561" y="73" text-anchor="middle" fill="#78350F" font-size="13.5" font-weight="700">逐題獨立 ＋ Domain Function</text>
+        <text x="561" y="93" text-anchor="middle" fill="#92400E" font-size="11.5">初步建立規格與契約，隔離錯誤</text>
+        <text x="561" y="130" text-anchor="middle" fill="#B45309" font-size="12.5" font-weight="700">新瓶頸：AI 輸出規格不一致</text>
+        <text x="561" y="155" text-anchor="middle" fill="#475569" font-size="11.8">選項排版、小題編號與解析寫法各異</text>
+        <text x="561" y="186" text-anchor="middle" fill="#1E3A5F" font-size="12" font-weight="700">改版方向 → 標準化原型組合</text>
+
+        <line x1="733" y1="110" x2="771" y2="110" stroke="#1F6F5B" stroke-width="2.4" marker-end="url(#g-g)"/>
+
+        <!-- V3 -->
+        <rect x="777" y="8" width="333" height="204" rx="8" fill="#F7FBFA" stroke="#1F6F5B" stroke-width="1.8"/>
+        <rect x="777" y="8" width="333" height="30" rx="6" fill="#1F6F5B"/>
+        <text x="943" y="28" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="700">V3｜標準化組合與驗證（現行）</text>
+        <rect x="795" y="50" width="297" height="52" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.1"/>
+        <text x="943" y="73" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">延續逐題 ＋ Domain 強化標準</text>
+        <text x="943" y="93" text-anchor="middle" fill="#065F46" font-size="11.5">契約 · Registry · 獨立驗證</text>
+        <text x="943" y="130" text-anchor="middle" fill="#065F46" font-size="12.5" font-weight="700">正式上線：技高 487 元件</text>
+        <text x="943" y="155" text-anchor="middle" fill="#475569" font-size="11.8">格式一致，前端整合與維護穩定</text>
+        <text x="943" y="186" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">現行花蓮高商課堂運作中</text>
+      </svg>
+    </div>
+
+    <!-- Bottom: V1 & V2 First-Person Cards Side-by-Side -->
+    <div class="dual-grid even-split" style="flex: 1;">
+      <div class="gc-stage-card v1">
+        <div class="gc-stage-head">
+          <h2>V1｜從失敗中發現問題</h2>
+          <span class="gc-badge">探索期・一個 Skill 一支程式</span>
+        </div>
+        <div class="gc-quote">
+          <div class="qt">「問題真的只是 AI 不夠聰明嗎？」</div>
+          <p>原本我以為只要改善 Prompt 或加強 Healer，就能解決程式生成失敗。但後來發現，將所有題型集中在一支程式，本身就是架構上的問題。</p>
+        </div>
+        <div class="gc-row">
+          <span class="gl fail">實作與失敗</span>
+          <span>單元只有兩三種題型時運作順利；但擴充到十幾種題型後，即使已配備 AST 與 Regex 自動修復機制（Healer），仍頻繁因單一複雜題型出錯導致整支程式失效，甚至反覆重生成依然卡死。</span>
+        </div>
+        <div class="gc-row">
+          <span class="gl">根因分析</span>
+          <span>追查紀錄後我意識到，單支程式承載過多分支會讓除錯與維護成本急遽放大，事後修補只會越補越亂——必須先從架構縮小生成粒度。</span>
+        </div>
+      </div>
+
+      <div class="gc-stage-card v2">
+        <div class="gc-stage-head">
+          <h2>V2｜改變問題的處理方式</h2>
+          <span class="gc-badge">重構期・逐題拆解與共用運算</span>
+        </div>
+        <div class="gc-quote">
+          <div class="qt">「既然任務太複雜，能不能拆小並抽離共用運算？」</div>
+          <p>我將 Skill 拆為逐題獨立程式，並把重複的數學運算抽離成共用 Domain Function，成功隔離錯誤與重用邏輯；但上線後卻發現，AI 自由生成的題目格式仍各自為政。</p>
+        </div>
+        <div class="gc-row">
+          <span class="gl">解決與突破</span>
+          <span>在 V2 除了逐題生成與抽離共用 Domain Function，也開始建立初步的題型規格（ProblemTypeSpec）與答案契約，有效降低生成複雜度並避免「一題錯、全單元失效」。</span>
+        </div>
+        <div class="gc-row">
+          <span class="gl fail">新的挑戰</span>
+          <span>即使各支程式都能執行，AI 生成的題目結構卻仍高度不一致——例如選擇題有時一選項一行、有時四選項擠成一行；問法、答案格式、小題編號與解析寫法也各異，導致前端整合與維護十分困難。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 19</span>
+  </div>
+</section>
+
+<!-- ==================== P.17: GenCode 演進 2/3（V3 西堤套餐靈感、組合架構與工程反思） ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">05｜工程演進二：GenCode 自動出題引擎 V1→V3</span>
+    <span class="tag-pill">GenCode 演進 2 / 3（設計突破與反思）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>V3 設計突破：受西堤套餐啟發的標準化組合與反思</h1>
+    <span class="subtitle-meta">延續 V2 的 Domain Function 與逐題生成，強化標準規格、獨立驗證與受控發布</span>
+  </div>
+
+  <div class="dual-grid" style="grid-template-columns: 1.25fr 1fr; gap: 5mm;">
+    <!-- Left Column: V3 Inspiration + Composable Architecture Diagram -->
+    <div class="dual-col" style="gap: 2.8mm;">
+      <div class="gc-stage-card v3">
+        <div class="gc-stage-head">
+          <h2>V3｜從生活觀察得到設計靈感</h2>
+          <span class="gc-badge">現行正式系統・標準化組合與驗證</span>
+        </div>
+        <div class="gc-quote">
+          <div class="qt">「能不能像西堤套餐一樣，先標準化規格再搭配既有元件組合？」</div>
+          <p>我開始思考，能否預先設計好標準化的題型原型、答案規範與解析格式，再搭配 V2 已抽離的 Domain Function 進行組合，而不是讓 AI 每次自由決定整支程式的結構。</p>
+        </div>
+        <div class="gc-row">
+          <span class="gl ok">強化與收斂</span>
+          <span>V3 延續 V2 的 Domain Function 與逐題生成架構，進一步將題型原型、答案契約與解析格式全面標準化，透過 Registry 限制合法組合並統一共用判題，再以獨立驗證與 20 組種子沙盒把關受控發布。</span>
+        </div>
+      </div>
+
+      <div class="arch-diagram-box" style="flex: 0 0 auto; padding: 2mm;">
+        <svg viewBox="0 0 760 226" style="height: auto;" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+          <defs>
+            <marker id="ag3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/></marker>
+            <marker id="ab3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/></marker>
+          </defs>
+          <rect x="6" y="6" width="748" height="214" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+          <text x="20" y="26" fill="#0F2942" font-size="13" font-weight="700">V3 組合式架構示意圖（借鏡西堤套餐的標準化分工）</text>
+
+          <rect x="24" y="38" width="220" height="56" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+          <text x="134" y="60" text-anchor="middle" fill="#0F2942" font-size="12.8" font-weight="700">數學運算核心（Domain）</text>
+          <text x="134" y="80" text-anchor="middle" fill="#1E3A5F" font-size="10.8">主餐｜程式精確求解，跨題重用</text>
+
+          <rect x="270" y="38" width="220" height="56" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+          <text x="380" y="60" text-anchor="middle" fill="#0F2942" font-size="12.5" font-weight="700">標準題型與解析規範（Contract）</text>
+          <text x="380" y="80" text-anchor="middle" fill="#1E3A5F" font-size="10.6">標準配方｜統一選項、編號與解析</text>
+
+          <rect x="516" y="38" width="220" height="56" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.4"/>
+          <text x="626" y="60" text-anchor="middle" fill="#0F2942" font-size="12.8" font-weight="700">判題機制（Checker）</text>
+          <text x="626" y="80" text-anchor="middle" fill="#1E3A5F" font-size="10.8">檢核標準｜符號數學等價判分</text>
+
+          <path d="M 134 94 L 134 111 L 626 111 L 626 94" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+          <line x1="380" y1="94" x2="380" y2="124" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab3)"/>
+          <rect x="276" y="101" width="208" height="18" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+          <text x="380" y="114" text-anchor="middle" fill="#1E3A5F" font-size="10.5" font-weight="700">經 Registry 檢查相容後組合</text>
+
+          <rect x="118" y="128" width="524" height="36" rx="6" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.5"/>
+          <text x="380" y="151" text-anchor="middle" fill="#065F46" font-size="12.6" font-weight="700">逐題 Generator（料理組題）｜一題一元件，依 seed 參數化組裝題幹與圖形</text>
+
+          <line x1="380" y1="164" x2="380" y2="178" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag3)"/>
+
+          <rect x="24" y="182" width="346" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3"/>
+          <text x="197" y="201" text-anchor="middle" fill="#78350F" font-size="11.5" font-weight="700">品管抽檢｜獨立 Validator 驗算 ＋ 20 組種子沙盒測試</text>
+
+          <line x1="370" y1="197" x2="394" y2="197" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag3)"/>
+
+          <rect x="398" y="182" width="338" height="30" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.4"/>
+          <text x="567" y="201" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">核准上架｜新增核心人工 Promotion · 逐題過關 Publish</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right Column: Outcomes, Trade-offs & Personal Engineering Reflection -->
+    <div class="think-col" style="gap: 3mm;">
+      <div class="think-card why" style="padding: 2.8mm 3.4mm;">
+        <span class="kicker">實作成果與真實證據</span>
+        <p style="font-size: 11.4pt; line-height: 1.48;">
+          • <strong>技高數學 B1–B4 已發布 487 個元件</strong>（統計日：2026-10-24）。<br>
+          • <strong>花蓮高商 2 班 50 位學生</strong>實際於課堂與課後使用，累積 <strong>1,787 筆真實作答紀錄</strong>（統計日：2026-12-01）。
+        </p>
+      </div>
+
+      <div class="think-card obs" style="padding: 2.8mm 3.4mm;">
+        <span class="kicker">設計取捨與目前限制（誠實盤點）</span>
+        <p style="font-size: 11.2pt; line-height: 1.46;">
+          <strong>1. 不追求 100% 自動生成：</strong>未過關題目不硬寫特例放行；<strong>僅在課本原題完整且符合使用條件時</strong>，才以原題作為 Fallback 保護。<br>
+          <strong>2. 有限測試 ≠ 形式化證明：</strong>獨立 Validator 與 20 組種子沙盒能顯著降低錯誤風險，但本質仍屬有限抽樣，無法宣稱完全零錯。<br>
+          <strong>3. 正確性優先於全自動擴充：</strong>新增數學核心仍保留人工審核 Promotion 關卡；使用紀錄亦不等同已驗證學習成效提升。
+        </p>
+      </div>
+
+      <div class="think-card res" style="padding: 2.8mm 3.4mm; margin-top: auto;">
+        <span class="kicker">我的工程反思</span>
+        <p style="font-size: 11.4pt; line-height: 1.5;">
+          回顧 V1 到 V3，我最大的收穫不是做出了多少支程式，而是學會面對不穩定的 AI 工具時，不盲目依賴更強的模型，而是透過<strong>縮小粒度、職責分離、標準化組合與獨立驗證</strong>，把不確定性收斂在可控的工程邊界內，並在真實課堂回饋中持續修正設計。
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 20</span>
+  </div>
+</section>
+
+<!-- ==================== P.18: GenCode 演進 3/3 — 實測與人機協作模型調度 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">05｜工程演進二：GenCode 實測與人機協作工程</span>
+    <span class="tag-pill">GenCode 演進 3 / 3（實測 × AI 調度）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>從真實例題到參數化出題，以及我的 AI 調度策略</h1>
+    <span class="subtitle-meta">左：技高 B1 例題 ID 4522（src_4522）多種子實測｜右：雲端 Gemini × 本機 Qwen 混合調度介面</span>
+  </div>
+
+  <div class="dual-grid even-split">
+    <div class="dual-col">
+      <div class="panel-label">① 逐題元件 src_4522 實測（《直線的斜率》12 元件之一）</div>
+      <div class="img-frame">
+        <img src="images/04_examples_b1.png" alt="技高數學B1例題管理中心與GenCode V3已上線狀態">
+      </div>
+      <div class="seed-box">
+        <div><strong>同一支逐題元件依不同 seed 即時出題並同步算正解：</strong></div>
+        <div style="margin-top: 1mm;"><span class="seed-tag">seed = 1</span>過 (1, 6) 與 (4, a)，斜率 1/3 → 正解 <strong>a = 7</strong></div>
+        <div><span class="seed-tag">seed = 2</span>過 (-5, -1) 與 (-4, a)，斜率 -5 → 正解 <strong>a = -6</strong></div>
+        <div><span class="seed-tag live">P.10 實機</span>過 (9, a) 與 (-10−a, 5)，斜率 -1/2 → 正解 <strong>a = -3</strong></div>
+      </div>
+    </div>
+
+    <div class="dual-col">
+      <div class="panel-label green">② 從 localhost 到真實班級：雲端與本機 AI 混合調度</div>
+      <div class="img-frame">
+        <img src="images/crop_ai_settings.png" alt="AI後台設定顯示Cloud AI、Edge AI與Hybrid模式切換">
+      </div>
+      <div class="mini-caption">
+        <strong>我的工程取捨：</strong>少數人試用時每次都呼叫大型雲端模型看不出問題；50 位學生長期使用後，API 費用、延遲與資料外傳變成真實課題。因此我設計 <code>Cloud / Edge / Hybrid</code> 彈性調度（Gemini 與本機 Qwen 切換），不綁定單一供應商（本機小模型品質與大型併發仍在持續驗證中）。
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 21</span>
+  </div>
+</section>
+
+<!-- ==================== P.19: 花蓮高商回饋修正、限制與技術路徑總索引 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">06｜真實課堂回饋、目前限制與全系統技術索引</span>
+    <span class="tag-pill">誠實盤點與附錄索引</span>
+  </div>
+
+  <div class="title-row">
+    <h1>花蓮高商回饋驅動的修正、目前限制與技術索引</h1>
+    <span class="subtitle-meta">所有原始碼路徑集中收錄於此頁，方便評審核對實作證據</span>
+  </div>
+
+  <div class="dual-grid" style="grid-template-columns: 1.05fr 1.15fr;">
+    <div class="think-col" style="gap: 2.4mm;">
+      <div class="think-card obs" style="padding: 2.2mm 3mm;">
+        <span class="kicker">真實課堂回饋驅動的三項關鍵修正</span>
+        <p style="font-size: 11pt; line-height: 1.44;">
+          <strong>1. 題幹缺定義變數：</strong>學生反映要求算 a＋b 卻沒給 b → 新增題目品質閘門自動攔截未定義變數。<br>
+          <strong>2. 等價答案被誤判：</strong>分數／小數／區間格式差異 → 全面導入共用符號等價 Checker 與回歸測試。<br>
+          <strong>3. 作圖題強迫鍵盤輸入：</strong>改設獨立 <code>drawing</code> 型態，以 Vision 特徵抽取＋確定性 Evaluator 判定。
+        </p>
+      </div>
+
+      <div class="think-card why" style="padding: 2.2mm 3mm;">
+        <span class="kicker">部署現況與誠實限制（未來改善方向）</span>
+        <p style="font-size: 11pt; line-height: 1.44;">
+          • <strong>現行部署：</strong>單台自管主機（Flask + Waitress + SQLite WAL + Cloudflare Tunnel）。<br>
+          • <strong>四大待解缺口：</strong>① 尚無前後測實驗驗證學習成效提升；② 大型 DOCX 轉檔與 AI 生成仍於同步請求中，需導入非同步任務佇列；③ 規模化併發需由 SQLite 遷移至 PostgreSQL；④ 前端練習頁需重構組件化。
+        </p>
+      </div>
+
+      <div class="think-card res" style="padding: 2.2mm 3mm;">
+        <span class="kicker">我的總結：與 AI 人機合作的體悟</span>
+        <p style="font-size: 11pt; line-height: 1.44;">
+          這個專案讓我體會到：AI 不是取代工程思考的黑盒子。唯有把問題拆小、訂清契約、用確定性程式守住底線，並誠實面對每一次課堂回饋，才能把想法做成同學真正喜歡使用的系統。
+        </p>
+      </div>
+    </div>
+
+    <div class="dual-col" style="gap: 1.5mm;">
+      <div class="panel-label">附錄｜全系統功能與原始碼路徑總索引（對應正文各頁）</div>
+      <table class="idx-table">
+        <thead>
+          <tr><th style="width: 10%;">頁碼</th><th style="width: 30%;">功能／核心模組</th><th>對應網址與主要原始碼路徑</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>P.06–08</td><td>學生練習與等價判分</td><td><code>/practice/&lt;skill&gt;</code> · <code>core/routes/practice.py</code> · <code>core/checkers/</code></td></tr>
+          <tr><td>P.09</td><td>AI 助教與防洩漏契約</td><td><code>/chat_ai</code> · <code>core/ai_tutor_pedagogy.py</code> · <code>core/ai_tutor_disclosure.py</code></td></tr>
+          <tr><td>P.10</td><td>多模態手寫與作圖評估</td><td><code>/api/practice/ai-check-handwriting</code> · <code>core/handwriting_ai_check.py</code></td></tr>
+          <tr><td>P.11–13</td><td>樹狀圖、考卷與補救實證</td><td><code>/free_response_practice</code> · <code>/exam_upload_page</code> · <code>core/adaptive/session_engine.py</code></td></tr>
+          <tr><td>P.14–15</td><td>教師儀表板與班級分析</td><td><code>/teacher_dashboard</code> · <code>/teacher/analysis</code> · <code>core/teacher_analysis_service.py</code></td></tr>
+          <tr><td>P.16–18</td><td>教材匯入流水線 V3</td><td><code>/textbook_importer_v3</code> · <code>core/textbook_importer_v3_pipeline.py</code> · <code>core/textbook_pdf_visual.py</code></td></tr>
+          <tr><td>P.19–21</td><td>GenCode V3 與逐題元件</td><td><code>core/gencode/</code> · <code>core/domain/promoted/</code> · <code>agent_skills_v3/</code></td></tr>
+          <tr><td>P.21</td><td>AI 模型混合調度設定</td><td><code>/admin/ai_prompt_settings</code> · <code>core/ai_settings.py</code> · <code>core/ai_wrapper.py</code></td></tr>
+          <tr><td>P.05</td><td>動態視覺與題型掌握</td><td><code>static/js/visual_spec.js</code> · <code>core/practice_type_mastery.py</code></td></tr>
+          <tr><td>P.22</td><td>AST 自癒修復與品質閘門</td><td><code>core/healers/ast_healer.py</code> · <code>core/gencode/question_quality_gate.py</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>自適應輔助學習系統說明書（技高數學 B）｜作者：葉陽甫</span>
+    <span class="page-num">P. 22</span>
+  </div>
+</section>
+
+</body>
+</html>

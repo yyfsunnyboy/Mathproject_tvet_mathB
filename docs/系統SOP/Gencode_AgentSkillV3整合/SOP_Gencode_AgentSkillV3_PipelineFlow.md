@@ -1,6 +1,6 @@
 # Gencode × AgentSkillV3 Pipeline 系統流程與狀態轉移說明
 
-> **文件版本**：v1.13  
+> **文件版本**：v1.14
 > **文件定位**：本文件為 Gencode × AgentSkillV3 **唯一流程權威**（流程、時序、狀態轉移、階段責任、錯誤分流、正常路徑與 repair 路徑、package/publish/runtime 邊界）。具體欄位 schema、Gate 定義、狀態名稱與規格規則見 [SOP_Gencode_AgentSkillV3_Specification.md](./SOP_Gencode_AgentSkillV3_Specification.md)（唯一規範權威）。
 
 ---
@@ -22,6 +22,7 @@
 | PACKAGING_FAILED | 5. Phase 3 流程與 Package/Publish |
 | partial publish | 5. Phase 3 流程與 Package/Publish |
 | runtime generation | 6. Runtime 邊界與出題 |
+| 原題 Fallback／無可用 Generator | 6.2；Lean SOP §0.2、§6.1 |
 | 一題一 generator | Specification §2；本文件 §4.1 |
 | source fidelity | 本文件 §4.0；Specification §10.4 |
 | answer oracle | 本文件 §4.0；Specification §10.5 |
@@ -241,6 +242,7 @@ graph TD
 | 前段自動化 | proposal 建立／去重、auto triage、draft、isolated implementation、full validation 等前段可規則化自動執行 |
 | 禁止過度審核 | **不得**在每一小步都要求人工批准 |
 | 失敗隔離 | 失敗 capability 應隔離並記錄 `failure_stage`，不得阻斷其他 capability |
+| 審核入口 | 人工審核不得以正式發布為前提，也不得把未核准 Generator 部署給正式學生以供審閱；沿用既有預覽入口，能力不足時回報最小缺口（Lean SOP §0.2 規則 4、§0.2.1） |
 
 Phase 1 的 `SKILL_ONBOARDING_NEEDS_REVIEW`（skill 未登錄）屬 onboarding 行政路徑，與 capability promotion 前的 human review 不同責任層，兩者不得混用為「每步都要人審」。
 
@@ -252,6 +254,7 @@ Phase 1 的 `SKILL_ONBOARDING_NEEDS_REVIEW`（skill 未登錄）屬 onboarding �
 * **Automated Domain Bootstrap**：當無任何 `verified` provider 可以滿足 capability 需求時觸發，進入獨立 `draft` 隔離區自動建立 candidate domain。
 * **Domain Healer**：僅用於修補 `candidate` 狀態的 domain (最多進行 N 輪測試與語意修復)，不得用於修改 `production` 或已發布的 `verified` 共享代碼。
 * **Phase 3 Exception Repair**：當且僅當 `execute_phase_3` 包裝時發生編譯/代碼結構崩潰，觸發封裝期自癒，此時僅涉及 `generator_draft_spec.json` 的參數復原，與 `Domain Healer` 物理隔離。
+* **V3 Research Healer**（`core/gencode/research_healer/`；vendored 自 MathProject_AST_Research_HealerBoundary@`f499a74`，`provenance.verify_vendored_files()` 驗證來源 Hash）：V3 唯一的自動程式碼修復機制，只接在 capability AI fill 的 coder Python 檔（`v3_capability_ai_fill_service`，`parse_coder_contract` 之後、`validate_candidate_workspace` 之前）；shadow bridge 產生的系統 scaffold 不經 Healer。正式啟用的只有 V3 前置處理「唯一 Python Code Fence 抽取」（輸出為 AI 原文逐字子字串）；研究 L1／L2 規則全部停用，`V3_PRODUCTION_ALLOWLIST` 為空，停用規則只做 probe 記證據、輸出不採用；加入 allowlist 仍須通過 guard（括號分組唯一、運算子／控制流程／函式名稱／常數不變、無刪碼）。`GENCODE_V3_HEALER_MODE`：`off`（開發預設，不載入 Healer）、`shadow`（只寫 `<job>/research_healer_evidence.jsonl`）、`repair`（正式入口 `scripts/run_production.py` 的預設；修復結果交既有 validator 判定，拒絕即寫回 AI 原始輸出並記 gate failed；候選仍 `promotion_allowed=false` 須人工確認）。回滾：啟動前設定 `GENCODE_V3_HEALER_MODE=off`。舊版 Aggressive v2（`v3_healer_adapter.py`、`v3_healer_rules.py`）已自 V3 退役、實體刪除待處理；legacy `core/healers/` 仍供 Live Show 使用，與 V3 無關。程式碼無法解析而觸發修復時寫入 append-only 表 `gencode_v3_healer_telemetry_events`（`core/gencode/v3_healer_telemetry.py`；attempt／rule／gate／publish 事件，唯一鍵 `event_key`，不寫原始碼），以 `GENCODE_V3_HEALER_ENVIRONMENT`、`GENCODE_V3_HEALER_DATA_ORIGIN` 分帳；寫入失敗不影響 Gate 與發布。統計顯示於 `/skills` 的「Healer 修復統計」，CSV 匯出限管理員。既有 DB 以 `scripts/migrate_v3_healer_telemetry_add_table.py`（audit → backup → migrate → compare；只執行 telemetry 表、索引、Trigger 的 `CREATE ... IF NOT EXISTS`，正式 DB 須人工核准後加 `--approved-formal-apply`）新增；舊版 `healer_events` 與其他舊表一律保留不動。
 
 ---
 
@@ -302,6 +305,14 @@ def build_phase3_skill_module_code(skill_id: str, generator_specs: list[dict[str
     drawing 成功後必須保持 processing lock，直到下一題完成渲染及 UI contract 套用後才解除；AI 判錯或 system error 則保留 Canvas、解除鎖定並允許學生重試。
 * **AI 限制**：學生端出題與驗證期，**嚴禁**使用 LLM 生成或動態計算數學內容。
 
+### 6.2 出題來源優先序與教材原題 Fallback
+
+* **(Current) Generator 優先**：Skill 有已發布且可載入的 runtime facade 時，走 GenCode V3 動態生成。
+* **(Current) 原題保底**：沒有已發布 facade 時，`/get_next_question` 回傳 Stage 1 教材原題（`route_mode=textbook_example`），保留 `problem_text` 與已驗收的 `notes.image_assets`。評分、未評分自學與 fixed 登錄規則見 Lean SOP §6.1。
+* **(Current) 隔離**：未 verified 的 component 不封裝；未 Promotion 的候選 Domain 不在 promoted store、不註冊，學生端不會載入。
+* **[Gap] 尚未支援**：Generator 執行失敗退回原題（目前重試用盡即回傳明確失敗）、Fallback 檢查 required visual／Stage 1 封板、學生層級單次練習重複控制、未登錄原題標記不可用。現況與缺口以 Lean SOP §0.2.1 及 KnownIssues 為準，不得宣稱已完成。
+* 教材原題 Fallback 與 §10 已廢除的「全域 Generic Domain Fallback」是不同機制：前者提供原題，後者跨 Domain 借用 Generator，仍禁止。
+
 ---
 
 ## 7. Lifecycle 分層與狀態轉移 (Current)
@@ -309,7 +320,7 @@ def build_phase3_skill_module_code(skill_id: str, generator_specs: list[dict[str
 ### 7.1 Domain 狀態機 (Domain Lifecycle)
 ```text
 draft (隔離區，不可發布)
-  → candidate (自動測試通過，可教師端預覽，非正式 provider)
+  → candidate (自動測試通過，非正式 provider；教師端預覽 [Gap]：目前僅自動 Bootstrap gap 有 JSON 樣本預覽，見 Lean SOP §0.2.1)
   → verified (人工/管理員確認，進入正式路由 resolver)
 ```
 
@@ -393,7 +404,7 @@ proposed
 ---
 
 ## 10. Deprecated
-* **全域 Generic Domain Fallback** (已廢除，禁止跨 Domain fallback 或 Nearest Template 映射)
+* **全域 Generic Domain Fallback** (已廢除，禁止跨 Domain fallback 或 Nearest Template 映射；不含 §6.2 的教材原題 Fallback)
 * **一題一獨立 Domain Function** (已廢除，禁止為單一題目新增專屬 domain，能力必須收斂至可共用的 Domain operation)
 * **以 `fixed_domain_key` 存在推斷 capability ready** (已廢除，必須通過 Exact Readiness Gate)
 * **多題合併單一 generator** (已廢除，必須遵守 Specification §2)
@@ -407,6 +418,7 @@ proposed
 
 | 版本 | 核心變更 |
 | --- | --- |
+| v1.14 | 新增 §6.2 出題來源優先序與教材原題 Fallback（Current／Gap 分列）；§4.6 人工審核不得以正式發布為前提；§7.1 candidate 教師預覽標為 Gap；釐清已廢除的 Generic Domain Fallback 不含原題 Fallback |
 | v1.13 | Phase 2 改為 Source Fidelity → Answer Oracle Resolution → build／validate／VERIFIED；學生版無答案不得自動禁止 VERIFIED；20 seeds 明定為 implementation consistency |
 | v1.12 | 新增 Capability 自動生長閉環、Recovery Orchestrator、人工審核位置、Capability 狀態機；一題一 generator 改為引用 Specification §2；Readiness／Executable Gate 引用 Specification §10；禁止 partial_capability rebuild |
 | v1.11 | M2 正式封板，補充五套餐 runtime dispatch、drawing 狀態閉環與 answer_contract Current 權威 |

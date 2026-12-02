@@ -10,7 +10,7 @@
 =============================================================================
 """
 
-from flask import Blueprint, request, jsonify, current_app, render_template, session, url_for, redirect, has_app_context
+from flask import Blueprint, request, jsonify, current_app, render_template, session, url_for, redirect, flash, has_app_context
 from urllib.parse import unquote as _url_unquote
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
@@ -47,6 +47,7 @@ from core.practice_question_store import (
     resolve_check_context,
     preview_question_text,
 )
+from core.practice_student_payload import student_question_payload
 from core.adaptive_engine import recommend_question, update_student_ability, apply_error_penalty, get_all_prerequisites
 from core.ai_analyzer import diagnose_error
 from core.irt_engine import update_node_competencies
@@ -108,8 +109,17 @@ from core.vocational_math_b4.domain.b4_validators import (
 
 # A textbook example without a reference answer is served for self-study only (see _build_textbook_example_practice_response).
 UNGRADED_SELF_STUDY_MODE = "ungraded_self_study"
+# Opted-in skills whose textbook rows have no verified reference answer yet (no published generator); they are not proofs, so the
+# self-study notice must not call them proof / figure-pattern questions.
+UNGRADED_NO_VERIFIED_ANSWER_SKILLS = frozenset({
+    "gh_Mean", "gh_MedianAndPercentiles", "gh_VarianceAndStandardDeviation", "gh_DataScalingAndShifting",
+    # Unit 9: no fixed_textbook_practice / verified answers yet; original Fallback must stay ungraded.
+    "gh_ScatterPlot", "gh_CorrelationCoefficient", "gh_LeastSquaresMethodAndRegressionLine",
+})
 # Explicit opt-in per skill (proof / figure-pattern units with no checker); other legacy skills keep their existing behaviour.
-UNGRADED_SELF_STUDY_SKILLS = frozenset({"gh_MathematicalInduction"})
+UNGRADED_SELF_STUDY_SKILLS = frozenset({"gh_MathematicalInduction"}) | UNGRADED_NO_VERIFIED_ANSWER_SKILLS
+_UNGRADED_PROOF_NOTICE = "本題為證明／圖形規律題，系統不自動判定對錯，也不會計入答題紀錄。請對照下方參考解法自行檢查，再按「下一題」。"
+_UNGRADED_NO_ANSWER_NOTICE = "本題目前沒有經驗證的標準答案，系統不自動判定對錯，也不會計入答題紀錄。請自行檢查作答後，再按「下一題」。"
 
 # Phase 6G-0: Chap2 skill / problem-type gates ??user-facing messages (SOP 禮8.1).
 # JSON `error` must not expose internal phase codes, legacy import traces, or URL-encoded skill_id.
@@ -460,11 +470,14 @@ def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = N
         if te is not None and str(te.skill_id) == str(skill_id):
             return te
         return None
+    from core.textbook_source_dependency import resolve_for_model_row, standalone_blocked
+
     rows = (
         TextbookExample.query.filter_by(skill_id=skill_id)
         .order_by(TextbookExample.id.asc())
         .all()
     )
+    rows = [row for row in rows if not standalone_blocked(resolve_for_model_row(row))]
     if not rows:
         return None
     seq_key = f"te_seq_{skill_id}"
@@ -494,12 +507,27 @@ def _build_textbook_example_practice_response(
 ):
     """Serve an existing TextbookExample stem + notes.image_assets (no generation)."""
     from core.question_image_assets import list_student_image_assets_from_notes
+    from core.textbook_source_dependency import (
+        STATUS_RESOLVED, compose_practice_stem, merge_image_assets, resolve_for_model_row, standalone_blocked,
+    )
 
-    stem = str(getattr(te, "problem_text", "") or "")
+    dependency = resolve_for_model_row(te)
+    if standalone_blocked(dependency):
+        current_app.logger.warning("[PRACTICE textbook_example] example_id=%s not standalone: %s", te.id, dependency.get("reason"))
+        return jsonify({
+            "success": False,
+            "error_code": "TEXTBOOK_EXAMPLE_NOT_STANDALONE",
+            "skill_id": skill_id,
+            "textbook_example_id": te.id,
+            "reason": dependency.get("reason"),
+            "message": "本題需要引用其他例題的資料，目前無法單獨出題，請通知教師檢查。",
+        }), 409
+    depends = dependency.get("status") == STATUS_RESOLVED
+    stem = compose_practice_stem(dependency, str(getattr(te, "problem_text", "") or ""))
     answer = getattr(te, "correct_answer", None)
     if answer is None:
         answer = ""
-    assets = list_student_image_assets_from_notes(getattr(te, "notes", None))
+    assets = merge_image_assets(list_student_image_assets_from_notes(getattr(te, "notes", None)), dependency)
     input_type = "text"
     if isinstance(skill_info, dict):
         input_type = skill_info.get("input_type", "text") or "text"
@@ -516,10 +544,17 @@ def _build_textbook_example_practice_response(
         answer = fixed["answer"] if isinstance(fixed["answer"], dict) else str(fixed["answer"])  # multi_part: per-part keys
         input_type = str((fixed.get("answer_contract") or {}).get("answer_type") or input_type)
     ungraded = bool(fixed and fixed["mode"] == "ungraded") or (skill_id in UNGRADED_SELF_STUDY_SKILLS and not str(answer).strip())
+    # A continuing row's stored answer was never checked against the example data it now shows: only a reviewed graded entry may grade it.
+    no_verified_answer = depends and not fixed_graded
+    ungraded = ungraded or no_verified_answer
     fixed_extra: dict[str, Any] = {}
     if fixed:
         fixed_extra = {"fixed_textbook_practice": fixed["mode"], "reference_solution": list(fixed.get("reference_solution") or []),
                        "practice_scaffold": list(fixed.get("practice_scaffold") or [])}
+        # Ungraded entries may request handwriting canvas (e.g. draw-a-scatter) without inventing a graded contract.
+        preferred_input = str(fixed.get("answer_input_type") or (fixed.get("answer_contract") or {}).get("answer_type") or "").strip()
+        if preferred_input and not fixed_graded:
+            input_type = preferred_input
         if fixed_graded:
             fixed_extra["answer_contract"] = dict(fixed["answer_contract"])
             fixed_extra["presentation_mode"] = "short_answer"
@@ -531,6 +566,7 @@ def _build_textbook_example_practice_response(
         "context_string": "",
         "answer_type": input_type,
         **({"check_mode": UNGRADED_SELF_STUDY_MODE, "grading_mode": UNGRADED_SELF_STUDY_MODE} if ungraded else {}),
+        **({"ungraded_reason": "no_verified_answer"} if no_verified_answer else {}),
         **fixed_extra,
         "textbook_example_id": te.id,
         "question_id": te.id,
@@ -543,6 +579,8 @@ def _build_textbook_example_practice_response(
             "textbook_example_id": te.id,
             "source_kind": "textbook_example",
             "source_description": getattr(te, "source_description", "") or "",
+            **({"source_dependency": {k: dependency[k] for k in ("kind", "example_title", "example_id", "needs", "provenance")}}
+               if depends else {}),
         },
     }
     session_data = _normalize_gencode_runtime_payload(dict(data), skill_id=skill_id)
@@ -591,7 +629,7 @@ def _build_textbook_example_practice_response(
         len(assets),
     )
     _log_get_next_question_response(payload)
-    return jsonify(payload)
+    return jsonify(student_question_payload(payload))
 
 
 def _v3_runtime_contract_api_fields(data: dict[str, Any]) -> dict[str, Any]:
@@ -773,12 +811,94 @@ def _practice_type_rotation_next(
             return None
     else:
         state = ptr.ensure_state(session.get(ptr.SESSION_KEY), skill_id, types)
+        # B1: prefer DB mastery so mastered types are not re-served as advancement work.
+        try:
+            from core.practice_type_mastery import (
+                is_b1_type_mastery_skill,
+                normalize_type_id,
+                rotation_status_map,
+            )
+            from flask_login import current_user
+
+            if (
+                is_b1_type_mastery_skill(skill_id)
+                and getattr(current_user, "is_authenticated", False)
+                and getattr(current_user, "id", None)
+            ):
+                db_statuses = rotation_status_map(int(current_user.id), skill_id)
+                if db_statuses:
+                    mapped = {}
+                    for key in types:
+                        mapped[key] = db_statuses.get(
+                            normalize_type_id(key),
+                            db_statuses.get(key, ptr.STATUS_UNSEEN),
+                        )
+                    ptr.apply_statuses(state, types, mapped)
+                    if not state.get("q"):
+                        # Rebuild queue from remaining non-passed types.
+                        state = ptr.restore_state(
+                            skill_id,
+                            types,
+                            mapped,
+                            seed=f"b1-mastery:{current_user.id}:{skill_id}",
+                        )
+        except Exception:
+            current_app.logger.exception(
+                "[PRACTICE type_rotation] B1 mastery sync failed skill_id=%s", skill_id
+            )
         pick = ptr.next_pick(state, types)
         if pick is None:
-            state = ptr.new_state(skill_id, types)
+            # Do not wipe mastery-backed statuses. When every type is passed
+            # (skill complete), open a review cycle over all types; otherwise
+            # rebuild from remaining non-passed types only.
+            try:
+                from core.practice_type_mastery import (
+                    is_b1_type_mastery_skill,
+                    normalize_type_id,
+                    rotation_status_map,
+                )
+                from flask_login import current_user
+
+                if (
+                    is_b1_type_mastery_skill(skill_id)
+                    and getattr(current_user, "is_authenticated", False)
+                    and getattr(current_user, "id", None)
+                ):
+                    db_statuses = rotation_status_map(int(current_user.id), skill_id)
+                    mapped = {}
+                    for key in types:
+                        mapped[key] = db_statuses.get(
+                            normalize_type_id(key),
+                            db_statuses.get(key, ptr.STATUS_UNSEEN),
+                        )
+                    remaining = [
+                        k
+                        for k, st in mapped.items()
+                        if st != ptr.STATUS_PASSED
+                    ]
+                    if remaining:
+                        state = ptr.restore_state(
+                            skill_id,
+                            types,
+                            mapped,
+                            seed=f"b1-mastery-remain:{current_user.id}:{skill_id}",
+                        )
+                    else:
+                        # Review cycle after full mastery — all types eligible.
+                        state = ptr.new_state(skill_id, types)
+                else:
+                    state = ptr.new_state(skill_id, types)
+            except Exception:
+                current_app.logger.exception(
+                    "[PRACTICE type_rotation] mastery-aware reset failed skill_id=%s",
+                    skill_id,
+                )
+                state = ptr.new_state(skill_id, types)
             pick = ptr.next_pick(state, types)
     session[ptr.SESSION_KEY] = state
     session.modified = True
+    if pick is None:
+        return None
     pick["candidate_count"] = len(types[pick["type_key"]])
     pick.update(ptr.summarize(state, types))
     if run is not None:
@@ -835,11 +955,12 @@ CHAPTER_REVIEW_NAME = "本章總複習"
 
 def _chapter_review_label(chapter: str) -> str:
     """``第N章 章名`` from a curriculum chapter value such as ``1 坐標系與函數圖形`` or ``第1章 三角函數``."""
-    text = str(chapter or "").strip()
+    text = re.sub(r"\s+", " ", str(chapter or "")).strip()
     match = re.match(r"^第\s*(\d+)\s*章\s*(.*)$", text) or re.match(r"^(\d+)[\s.、]+(.+)$", text)
     if not match:
-        return text
-    return f"第{int(match.group(1))}章 {match.group(2).strip()}".strip()
+        return re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", text)
+    title = re.sub(r"(?<=[\u4e00-\u9fff])\s+(?=[\u4e00-\u9fff])", "", match.group(2).strip())
+    return f"第{int(match.group(1))}章 {title}".strip()
 
 
 def _chapter_review_ordered_sections(rows: list[Any]) -> list[str]:
@@ -1289,6 +1410,8 @@ def _emit_check_result(
         )
     pending_write = False
     practice_attempt = None
+    b1_was_complete_before = None
+    b1_mastery_write_attempted = False
     if record_progress and _is_gradable and not is_guest_demo():
         try:
             update_progress(current_user.id, skill_id, bool(out.get("correct", False)), commit=False)
@@ -1359,6 +1482,49 @@ def _emit_check_result(
                     question=ctx.get("current_question") or {},
                     user_answer=ctx.get("user_answer"),
                 )
+            # B1: persist Generator problem-type mastery (does not revoke other mastered types).
+            try:
+                from core.practice_type_mastery import (
+                    clear_question_assisted,
+                    get_skill_type_progress,
+                    is_b1_type_mastery_skill,
+                    question_was_assisted,
+                    record_type_attempt,
+                )
+
+                if is_b1_type_mastery_skill(skill_id):
+                    cq = ctx.get("current_question") if isinstance(ctx.get("current_question"), dict) else {}
+                    meta = cq.get("metadata") if isinstance(cq.get("metadata"), dict) else {}
+                    pt = str(
+                        cq.get("problem_type_id")
+                        or meta.get("problem_type_id")
+                        or cr_type_key
+                        or ""
+                    ).strip()
+                    assisted = question_was_assisted(session, uid)
+                    if b1_was_complete_before is None:
+                        b1_was_complete_before = bool(
+                            get_skill_type_progress(int(current_user.id), skill_id).get("complete")
+                        )
+                    record_type_attempt(
+                        user_id=int(current_user.id),
+                        skill_id=skill_id,
+                        problem_type_id=pt,
+                        is_correct=bool(out.get("correct", False)),
+                        question_uid=uid or None,
+                        practice_attempt_id=int(getattr(practice_attempt, "id", 0) or 0) or None,
+                        assisted=assisted,
+                        commit=False,
+                    )
+                    b1_mastery_write_attempted = True
+                    if bool(out.get("correct", False)) and not assisted:
+                        clear_question_assisted(session, uid)
+            except Exception:
+                current_app.logger.exception(
+                    "[B1 type mastery] record failed student_id=%s skill_id=%s",
+                    getattr(current_user, "id", None),
+                    skill_id,
+                )
         except Exception:
             db.session.rollback()
             pending_write = False
@@ -1366,9 +1532,11 @@ def _emit_check_result(
                 "[MistakeNotebook] answer persistence failed student_id=%s skill_id=%s",
                 getattr(current_user, "id", None), skill_id,
             )
+    answer_persisted = False
     if pending_write:
         try:
             db.session.commit()
+            answer_persisted = True
         except Exception:
             db.session.rollback()
             current_app.logger.exception(
@@ -1387,6 +1555,71 @@ def _emit_check_result(
 
         out["consecutive_correct"] = int(progress.consecutive_correct if progress else 0)
         out["pass_target"] = get_pass_target(skill_id)
+        try:
+            from core.practice_type_mastery import (
+                build_skill_completion_payload,
+                is_b1_type_mastery_skill,
+            )
+            from flask import url_for
+
+            if is_b1_type_mastery_skill(skill_id):
+                completion = build_skill_completion_payload(
+                    user_id=int(current_user.id),
+                    skill_id=skill_id,
+                    was_complete_before=bool(b1_was_complete_before),
+                    persisted=bool(answer_persisted and b1_mastery_write_attempted),
+                )
+                mp = completion["progress"]
+                out["progress_mode"] = "problem_type_mastery"
+                out["consecutive_correct"] = int(mp.get("mastered_count") or 0)
+                out["pass_target"] = int(mp.get("total_types") or 0)
+                out["mastered_types"] = int(mp.get("mastered_count") or 0)
+                out["total_types"] = int(mp.get("total_types") or 0)
+                out["skill_complete"] = bool(completion.get("skill_complete"))
+                out["skill_just_completed"] = bool(completion.get("skill_just_completed"))
+                out["chapter_just_completed"] = bool(completion.get("chapter_just_completed"))
+                out["volume_just_completed"] = bool(completion.get("volume_just_completed"))
+                out["celebration_kind"] = str(completion.get("celebration_kind") or "skill")
+                out["progress_display"] = str(mp.get("display_label") or "")
+                next_skill = completion.get("next_nav") or completion.get("next_skill")
+                out["dashboard_url"] = url_for("dashboard")
+                if isinstance(next_skill, dict):
+                    out["next_nav_kind"] = str(next_skill.get("nav_kind") or "")
+                    out["next_button_label"] = str(
+                        next_skill.get("button_label") or "返回學習儀表板"
+                    )
+                    out["celebration_kind"] = str(
+                        next_skill.get("celebration_kind")
+                        or out["celebration_kind"]
+                        or "skill"
+                    )
+                    if next_skill.get("skill_id") and next_skill.get("target") == "practice":
+                        out["next_skill_id"] = str(next_skill["skill_id"])
+                        out["next_skill_name"] = str(
+                            next_skill.get("skill_ch_name") or next_skill["skill_id"]
+                        )
+                        out["next_skill_url"] = url_for(
+                            "practice.practice", skill_id=str(next_skill["skill_id"])
+                        )
+                        out["next_target_url"] = out["next_skill_url"]
+                    else:
+                        out["next_skill_id"] = None
+                        out["next_skill_name"] = None
+                        out["next_skill_url"] = None
+                        out["next_target_url"] = out["dashboard_url"]
+                else:
+                    out["next_nav_kind"] = None
+                    out["next_button_label"] = None
+                    out["next_skill_id"] = None
+                    out["next_skill_name"] = None
+                    out["next_skill_url"] = None
+                    out["next_target_url"] = None
+        except Exception:
+            current_app.logger.exception(
+                "[B1 type mastery] progress read failed student_id=%s skill_id=%s",
+                getattr(current_user, "id", None),
+                skill_id,
+            )
     return jsonify(out)
 
 
@@ -1875,17 +2108,41 @@ def update_progress(user_id, skill_id, is_correct, *, commit=True):
 @login_required
 def adaptive_selection_page():
     """Adaptive selection page."""
-    curriculum = request.args.get('curriculum', 'general')
-    curriculum_map = {'general': 'general', 'vocational': 'vocational', 'junior_high': 'junior_high'}
-    
-    # ?亥岷閰脣飛蝔?????蝭
-    chapters = db.session.query(SkillCurriculum.chapter).filter_by(curriculum=curriculum).distinct().order_by(SkillCurriculum.chapter).all()
-    chapter_list = [c[0] for c in chapters]
+    from core.utils import format_vocational_b_section_display
 
-    return render_template('adaptive_selection.html', 
-                           chapters=chapter_list, 
-                           curriculum=curriculum,
-                           curriculum_name=curriculum_map.get(curriculum, '?芰'))
+    curriculum = request.args.get('curriculum', 'general')
+    curriculum_map = {
+        'general': '普通型高中',
+        'vocational': '技術型高中',
+        'junior_high': '國民中學',
+    }
+
+    rows = (
+        db.session.query(SkillCurriculum.chapter, SkillCurriculum.display_order)
+        .filter_by(curriculum=curriculum)
+        .order_by(SkillCurriculum.display_order.asc(), SkillCurriculum.chapter.asc())
+        .all()
+    )
+    chapter_list: list[str] = []
+    seen: set[str] = set()
+    for chapter, _order in rows:
+        raw = str(chapter or "").strip()
+        if not raw:
+            continue
+        # Display-only: collapse "向 量" style spacing without rewriting DB.
+        label = format_vocational_b_section_display(raw, "") or raw
+        label = " ".join(label.split())
+        if label in seen:
+            continue
+        seen.add(label)
+        chapter_list.append(label)
+
+    return render_template(
+        'adaptive_selection.html',
+        chapters=chapter_list,
+        curriculum=curriculum,
+        curriculum_name=curriculum_map.get(curriculum, curriculum),
+    )
 
 @practice_bp.route('/adaptive_practice')
 @login_required
@@ -2018,6 +2275,17 @@ def practice(skill_id):
     # depending on the URL_MAP_STRICT_SLASHES setting; be explicit).
     skill_id = _url_unquote(skill_id)
     """?脣?孵???賜?蝺渡??"""
+    try:
+        from core.skill_card_mastery import is_known_empty_shell_skill
+
+        if is_known_empty_shell_skill(skill_id):
+            flash(
+                "本單元尚無可練習題型（空殼）。請改練習同節「分式的四則運算」或「分式方程式」。",
+                "warning",
+            )
+            return redirect(url_for("dashboard"))
+    except Exception:
+        current_app.logger.exception("[PRACTICE page] empty-shell gate failed skill_id=%s", skill_id)
     switch_info = _prepare_skill_switch(skill_id)
     _log_practice_page_entry(skill_id, switch_info)
     requested_problem_type = (request.args.get("problem_type") or "").strip()
@@ -2051,6 +2319,49 @@ def practice(skill_id):
 
     consecutive_correct = int(progress.consecutive_correct if progress else 0)
     pass_target = get_pass_target(skill_id)
+    progress_mode = "streak"
+    skill_complete = False
+    review_next_skill_url = None
+    review_next_skill_label = None
+    try:
+        from core.practice_type_mastery import (
+            get_skill_type_progress,
+            is_b1_type_mastery_skill,
+            list_required_problem_types,
+            resolve_next_b1_practice_skill,
+        )
+
+        # Mode follows allowlist even before login so student UI cannot silently
+        # fall back to legacy streak after an allowlist deploy without reload.
+        if is_b1_type_mastery_skill(skill_id):
+            progress_mode = "problem_type_mastery"
+            if current_user.is_authenticated:
+                mp = get_skill_type_progress(int(current_user.id), skill_id)
+                consecutive_correct = int(mp.get("mastered_count") or 0)
+                pass_target = int(mp.get("total_types") or 0)
+                skill_complete = bool(mp.get("complete"))
+                if skill_complete:
+                    review_nav = resolve_next_b1_practice_skill(
+                        skill_id, user_id=int(current_user.id), exclude_current=True
+                    )
+                    if isinstance(review_nav, dict) and review_nav.get("skill_id"):
+                        review_next_skill_url = url_for(
+                            "practice.practice", skill_id=str(review_nav["skill_id"])
+                        )
+                        review_next_skill_label = str(
+                            review_nav.get("button_label")
+                            or f"前往下一個未完成技能"
+                        )
+                    elif isinstance(review_nav, dict) and review_nav.get("nav_kind") == "volume_complete":
+                        review_next_skill_url = url_for("dashboard")
+                        review_next_skill_label = "返回學習儀表板"
+            else:
+                consecutive_correct = 0
+                pass_target = len(list_required_problem_types(skill_id))
+    except Exception:
+        current_app.logger.exception(
+            "[B1 type mastery] page progress failed skill_id=%s", skill_id
+        )
 
     chapter_review_arg = (request.args.get("chapter_review") or "").strip()
     chapter_review = None
@@ -2087,6 +2398,10 @@ def practice(skill_id):
                            tutor_model_name=tutor_model_name,
                            consecutive_correct=consecutive_correct,
                            pass_target=pass_target,
+                           progress_mode=progress_mode,
+                           skill_complete=skill_complete,
+                           review_next_skill_url=review_next_skill_url,
+                           review_next_skill_label=review_next_skill_label,
                            practice_mode='standard',
                            manual_review_unavailable=manual_review_info)
 
@@ -2101,7 +2416,7 @@ def similar_questions():
     return render_template(
         'index.html',
         skill_id='similar_questions',
-        skill_ch_name='憿?蝺渡?',
+        skill_ch_name='類題練習',
         prereq_skills=[],
         tutor_model_name=tutor_model_name,
         practice_mode='similar_practice',
@@ -2531,7 +2846,7 @@ def next_question():
             "此題型目前屬於 AI 手寫判分 / 教師審閱候選題型，尚未開放一般自動判分練習。<br>"
             "未來可透過手寫作答、OCR / Vision、AI 助教判斷 correct / partially_correct / needs_review。"
         )
-        return jsonify(_finalize_practice_question_api_fields({
+        return jsonify(student_question_payload(_finalize_practice_question_api_fields({
             "manual_review_unavailable": True,
             "new_question_text": review_stem,
             "context_string": "",
@@ -2543,7 +2858,7 @@ def next_question():
             "answer_type": "unavailable",
             "reason": manual_review_info["reason"],
             "future_path": manual_review_info["future_path"],
-        }, skill_id=skill_id))
+        }, skill_id=skill_id)))
 
     # Phase 6C-1R2: gated Chap2 skills ??clear gate error instead of importing missing skills.<id>
     if is_b4_chapter2_skill_not_enabled_in_phase6c1(skill_id):
@@ -2561,6 +2876,18 @@ def next_question():
         return jsonify({"error": B4_CHAP3_SKILL_NOT_ENABLED_PUBLIC_ERROR}), 422
     if skill_id in B4_CHAP3_REQUIRES_EXPLICIT_PROBLEM_TYPE_SKILLS and not str(problem_type or "").strip():
         return jsonify({"error": B4_CHAP3_SKILL_NOT_ENABLED_PUBLIC_ERROR}), 422
+
+    try:
+        from core.skill_card_mastery import is_known_empty_shell_skill
+
+        if is_known_empty_shell_skill(skill_id):
+            return jsonify({
+                "error": "本單元尚無可練習題型（空殼）。請改練習同節「分式的四則運算」或「分式方程式」。",
+                "error_code": "empty_shell_no_runtime",
+                "skill_id": skill_id,
+            }), 422
+    except Exception:
+        current_app.logger.exception("[PRACTICE] empty-shell gate failed skill_id=%s", skill_id)
 
     skill_info = get_skill_info(skill_id)
     # [?桀?璅∪?] ?迂 pattern skill ??瑼?????DB 閮餃????臬憿?
@@ -2646,6 +2973,29 @@ def next_question():
 
         progress = db.session.query(Progress).filter_by(user_id=current_user.id, skill_id=skill_id).first()
         consecutive = progress.consecutive_correct if progress else 0
+        pass_target_for_payload = None
+        progress_mode_for_payload = "streak"
+        try:
+            from core.practice_type_mastery import (
+                get_skill_type_progress,
+                is_b1_type_mastery_skill,
+                list_required_problem_types,
+            )
+
+            if is_b1_type_mastery_skill(skill_id):
+                progress_mode_for_payload = "problem_type_mastery"
+                if not is_guest_demo():
+                    mp = get_skill_type_progress(int(current_user.id), skill_id)
+                    consecutive = int(mp.get("mastered_count") or 0)
+                    pass_target_for_payload = int(mp.get("total_types") or 0)
+                else:
+                    # Guest demo: show X/Y contract without writing mastery rows.
+                    consecutive = 0
+                    pass_target_for_payload = len(list_required_problem_types(skill_id))
+        except Exception:
+            current_app.logger.exception(
+                "[B1 type mastery] get_next_question progress failed skill_id=%s", skill_id
+            )
 
         # No generator module: serve existing TextbookExample stems (read-only).
         # Supports optional ?textbook_example_id= for verifying a specific TE.
@@ -3115,6 +3465,10 @@ def next_question():
             "context_string": session_data.get("context_string", ""),
             "inequality_string": session_data.get("inequality_string", ""),
             "consecutive_correct": consecutive,
+            "pass_target": pass_target_for_payload,
+            "progress_mode": progress_mode_for_payload,
+            "mastered_types": consecutive if progress_mode_for_payload == "problem_type_mastery" else None,
+            "total_types": pass_target_for_payload if progress_mode_for_payload == "problem_type_mastery" else None,
             "current_level": difficulty_level,
             "image_base64": _materialize_question_image(data.get("image_base64", "")),
             "visual_spec": data.get("visual_spec", {}),
@@ -3178,7 +3532,7 @@ def next_question():
             skill_id,
             response_payload.get("question_uid", ""),
         )
-        return jsonify(response_payload)
+        return jsonify(student_question_payload(response_payload))
     except Exception as e:
         import traceback
         current_app.logger.error(f"[RUNTIME ERROR] skill_id={skill_id} exception={str(e)}\ntraceback={traceback.format_exc()}")
@@ -3196,6 +3550,12 @@ def check_answer():
     body = dict(request.json) if isinstance(request.json, dict) else {}
     has_structured_answers = "answers" in body
     user_ans = body.get("answers", body.get("answer", ""))
+    # Blank multi-part textboxes must not override a non-empty OCR/handwriting answer.
+    if isinstance(user_ans, dict) and not any(str(v or "").strip() for v in user_ans.values()):
+        fallback_ans = body.get("answer", body.get("user_answer", ""))
+        if fallback_ans not in (None, "", user_ans):
+            user_ans = fallback_ans
+            has_structured_answers = isinstance(user_ans, (dict, list))
     if isinstance(user_ans, str):
         user_ans = user_ans.strip()
         # Only the explicit plural ``answers`` field carries JSON-encoded
@@ -3260,6 +3620,31 @@ def check_answer():
         from core.gencode.table_question_contract import normalize_table_student_answer
 
         user_ans = normalize_table_student_answer(user_ans, current)
+    elif isinstance(user_ans, str) and user_ans:
+        # Vision OCR may return numbered text or a JSON object string for multi_part.
+        contract = current.get("answer_contract") if isinstance(current.get("answer_contract"), dict) else {}
+        answer_type = str(
+            current.get("answer_type") or contract.get("answer_type") or ""
+        ).strip().lower()
+        if answer_type == "multi_part" or (
+            isinstance(contract.get("parts"), list) and contract.get("parts")
+        ):
+            from core.handwriting_ai_check import (
+                HandwritingCheckContext,
+                normalize_multi_part_handwriting_answer,
+            )
+
+            mapped = normalize_multi_part_handwriting_answer(
+                user_ans,
+                HandwritingCheckContext(
+                    skill_id=skill_id,
+                    answer_type=answer_type or "multi_part",
+                    correct_answer=current.get("correct_answer", current.get("answer")),
+                    answer_contract=contract,
+                ),
+            )
+            if isinstance(mapped, dict) and any(str(v or "").strip() for v in mapped.values()):
+                user_ans = mapped
     if not isinstance(user_ans, (list, tuple, dict)):
         user_ans = _normalize_choice_alias_answer(user_ans, current)
     attempt_ctx = _build_attempt_context(user_ans, current, body)
@@ -3278,11 +3663,12 @@ def check_answer():
             reference_steps = [str(x) for x in (entry or {}).get("reference_solution") or []]
         except Exception:  # noqa: BLE001 - the notice below is still correct without the steps
             reference_steps = []
+        no_answer = (skill_id in UNGRADED_NO_VERIFIED_ANSWER_SKILLS or current.get("ungraded_reason") == "no_verified_answer") and not reference_steps
         return jsonify(
             {
                 "correct": None,
                 "graded": False,
-                "result": "本題為證明／圖形規律題，系統不自動判定對錯，也不會計入答題紀錄。請對照下方參考解法自行檢查，再按「下一題」。",
+                "result": _UNGRADED_NO_ANSWER_NOTICE if no_answer else _UNGRADED_PROOF_NOTICE,
                 "check_mode": check_mode,
                 "reference_solution": reference_steps,
             }

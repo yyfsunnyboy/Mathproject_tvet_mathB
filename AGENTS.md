@@ -1,4 +1,4 @@
-# Codex / Cursor 專案指引（v1.17-Lean）
+# Codex / Cursor 專案指引（v1.18-Lean）
 
 ## 1. 預設工作模式
 - **最小必要執行**：先讀本檔，再按任務選讀相關 SOP 章節；禁止起手全文讀取所有 SOP。
@@ -9,11 +9,14 @@
 ## 2. 路徑與選讀入口
 - 專案根目錄以 `git rev-parse --show-toplevel` 確認，不依賴固定磁碟路徑。
 - 日常 Gencode V3 唯一主要 SOP：`docs/系統SOP/Gencode_AgentSkillV3整合/SOP_Gencode_V3_Lean.md`。
+- **任何新單元導入前必讀 Lean §0.2**（教材與 Generator 分離、Generator 優先＋原題 Fallback、不強制 100%、審核不依賴正式發布、停止條件、結案六項）；§0.2.1 標為 IMPLEMENTATION_GAP 者不得宣稱完成，§0.2.2 預設決策不逐單元重議。
 - 欄位、Answer Contract、Checker、Gate：同目錄 `SOP_Gencode_AgentSkillV3_Specification.md` 對應章節，為規範權威。
+- Generator 教材保真（含 Presentation Variant）與經核准的 Skill 搬移完整性：Specification §2、§3、§9；未實作的自動稽核見 `KnownIssues_TechnicalDebt.md`。
 - 時序、狀態與 publish/recovery：同目錄 `SOP_Gencode_AgentSkillV3_PipelineFlow.md` 對應章節，為流程權威。
 - 數學等價與 required form：`docs/系統SOP/數學答案檢核原則_v1.12_20260908.md`。
 - 已知債：同目錄 `KnownIssues_TechnicalDebt.md`；Complete Master SOP 僅供歷史與案例查考，非預設必讀。
 - 修改 vocational practice / generator runtime 前讀 `docs/VOCATIONAL_PRACTICE_RUNTIME_CONTRACT.md`。
+- 技高 B1 學生晉級（題型掌握 X/Y、完成 MsgBox、同章略過／補缺導航）以該契約 **§12** 為準；B2 僅 `B2_TYPE_MASTERY_PILOT_SKILL_IDS`（第1章具名＋第1章 A 類練習 SubSection＋第2／第3章合格練習 SubSection）啟用，其餘 B2（含第4章）與 B3／B4 未經逐冊驗收不得默認套用。實作錨點：`core/practice_type_mastery.py`、`student_problem_type_mastery`。
 - 已支援 AI Tutor 的 Skill 遵循 `docs/AI_TUTOR_CONVERSATION_CONTRACT.md` 共用多輪契約，不另建不相容服務。
 - 專案概觀與成熟度：`README.md`；目錄治理與 Canonical 文件表：`docs/REPOSITORY_STRUCTURE.md`；更新既有文件，不建立平行副本。
 - 自適應（AKT stub／PPO 路由）規格：`docs/自適應實作/`；`docs/audits/SYSTEM_CURRENT_STATE_AUDIT.md` 為歷史快照，不代表現況。
@@ -39,6 +42,7 @@
 - 正式 Stage 1 封板、Capability Promotion、Gencode Publish：執行正式契約的必要 Gate，優先採用仍有效證據。
 - 正式契約若要求更廣測試不得縮減，須簡述原因；不因單一修補自動全域 pytest、全技能 seed sweep 或完整瀏覽器巡檢。
 - 相同測試 PASS 後，無新相關修改不得重跑；輸出只保留 PASS/FAIL 與失敗原因，不貼大量日誌。
+- 未經授權不得完整複製 Repository，也不得為單一功能修復另建大型 baseline 專案副本；細節見 Lean SOP §5.0。
 
 ## 4. 三層架構
 - `progression` 控制教材順序與先備意圖；`routing`（PPO）控制政策動作與 skill/subskill 路由。
@@ -79,4 +83,5 @@
 5. 以增量驗收（Lean §5.2）收尾；不重啟 Flask，結案時回報是否需要重啟。
 6. 預設以完整 Unit 為執行單位（流程見 Lean §0.1），不逐 Skill、逐 Gate 要求人工確認；已授權範圍內自動完成 Generator、Bundle 與隔離驗證，保留所有必要 Gate。
 7. 只有真正的 Blocker 或正式寫入、Promotion、Publish 授權需求才中斷；每個 Unit 集中一次人工發布核可。
-8. 最終一次回報 PASS／DEFERRED／Blocker、是否需要發布授權及是否需要重啟 Flask；驗收完成即停止，不自動進入下一 Unit。
+8. 最終一次回報 PASS／DEFERRED／Blocker、是否需要發布授權及是否需要重啟 Flask，並依 Lean §7 第 13 點的六項結案報告；驗收完成即停止，不自動進入下一 Unit。
+9. 技高新冊若要沿用 B1 題型掌握／導航，須先對照 `VOCATIONAL_PRACTICE_RUNTIME_CONTRACT.md` §12 做逐冊決策與驗收；未核准前維持該冊既有晉級語意，且不得自動展開 B3／B4。

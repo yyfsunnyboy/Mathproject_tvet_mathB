@@ -231,6 +231,13 @@ student practice:
 - Different explicit seeds → parameterized meaningful variation
 - Normal student next-question → new production generation state
   (must not replay a fixed seed, cached payload, or fixed-template instance)
+- Runtime `problem_type` coverage ≠ type_rotation health; a usable Y does not prove
+  students can reach unmastered types or see parameter change
+- Distinct `question_uid` alone is **not** diversity evidence — compare stem
+  parameters / math signature
+- Diagram-backed items: stem numbers, `visual_spec`/asset labels, oracle and
+  checker must stay synchronized; PDF crops with baked-in numbers must not be
+  reused when parameters change
 
 For MCQ, choices, answer mapping and checker behavior are part of the
 student runtime contract. Choice text containing TeX must remain MathJax-
@@ -238,8 +245,13 @@ delimited through serialization; vocational MCQ remains exactly 4 choices.
 Do not convert MCQ families to text input to bypass UI contract issues.
 
 For multi-part questions, every input must have explicit student-visible
-meaning (`display_label` / `label`). Internal keys (`k1`, `alpha`, …) may
-exist in the payload but must not be the only student-facing label.
+meaning (`display_label` / `label`). Internal keys (`k1`, `alpha`, `sin`,
+`cos`, `tan`, `sum`, `elevation`, …) may exist in the payload but must not
+be the only student-facing label. Component assembly must not overwrite an
+already-humanized Domain/Adapter `display_label` with the raw key; trig
+ratio fields that ask for angle θ must show complete meaning such as
+`$\sin\theta$` / `sinθ`, not bare `sin`. Frontend label resolution prefers
+`display_label` → `math_label` → `label` → `prompt`.
 
 For vector-valued free-response answers, keyboard-friendly notation is part
 of the student runtime contract (see §3.1): directed-segment and symbolic
@@ -277,6 +289,13 @@ consistent rendering/typography contract:
 Generated content may not expose renderer-specific differences in font
 scale or baseline to students. This is a shared practice invariant for
 B2 / B3 / B4 — not a chapter exception.
+
+Student-facing **compound / nested fractions** in stems (e.g. trig expressions
+with squared terms in both numerator and denominator) must ship as delimited
+stacked TeX (`\frac` / `\displaystyle\frac`), not ASCII slash prose such as
+`(1-sin²(π/4))/(1+sin²(π/4))`. Do not convert every `/` globally; prefer
+fixing the generator stem (or a shared display formatter) for the specific
+math atom.
 
 ### 9.4 Multipart subquestion structure
 
@@ -318,8 +337,10 @@ be preserved from generation through student rendering.
 - generator correctness
 - chapter-specific diagrams
 - chapter-specific validators
+-（若該冊採用題型掌握制）§12 的掌握／導航契約，不得另建平行晉級系統
 
 不要重新修改已穩定的 B2 practice runtime，除非新章節揭露真正的共用 regression。
+B2～B4 **尚未**自動改用 §12 題型掌握制；擴冊前須逐冊驗收，不得默認複製 B1 晉級規則。
 
 
 ## 11. Visual Asset Acceptance Contract
@@ -357,6 +378,7 @@ Legacy assets 若缺少 `visual_status`，為相容視為 accepted（不得倒�
 3. **Multi-figure completeness** — 題幹含「圖（一）/圖（二）」等時，不可在只掛單一子圖時標為完整 accepted。
 4. **Contamination** — crop 與 PDF text-layer 明顯重疊「熟習度自評 / 輸入訊息 / 解」等非本題區域 → reject 或 needs_review。
 5. **Prefer review over guess** — 系統不確定時，允許 `needs_review`；禁止 `wrong mapping + accepted`。
+6. **Separate Skill placement from visual pairing** — 題幹／圖不符時，必須先分開判定「題型是否掛錯 Skill／problem_type」與「PDF crop／asset 是否錯配或跨題 residual」。不得只換圖而保留錯誤 Registry；也不得把不同數學概念硬塞進同一 `problem_type_id`。
 
 ### Student runtime
 
@@ -369,3 +391,92 @@ Legacy assets 若缺少 `visual_status`，為相容視為 accepted（不得倒�
 - `core/question_image_assets.py`（student list gate）
 - regression：`tests/test_b2_ch3_visual_pipeline_hardening.py`
 - Ch1 vs Ch3 診斷：`reports/b2_visual_pipeline_ch1_vs_ch3.md`
+
+
+## 12. B1 Generator problem-type mastery & learning navigation（2026-11-22）
+
+本節記錄 **技高數學 B1** 已由程式與自動化測試驗證的學生練習晉級契約。  
+證據報告（不得把 NOT_TESTED 寫成已驗收）：
+
+- `reports/gencode_closed_loop/B1_ProblemType_Mastery_改造報告.md`
+- `reports/gencode_closed_loop/B1_SkillCompletion_MsgBox_報告.md`
+- `reports/gencode_closed_loop/B1_Completion_SameChapter_Navigation_報告.md`
+- `reports/gencode_closed_loop/B1_Nav_SkipCompleted_ChapterEncourage_報告.md`
+- 自動化：略過／補缺 14/14、結構導航 13/13、完成旗標 16/16 PASS  
+- **仍待人工**：真人瀏覽器／iPad 互動驗收
+
+實作錨點：`core/practice_type_mastery.py`、`core/gencode/services/generator_problem_type_inventory.py`、`student_problem_type_mastery`、`templates/index.html`（完成 MsgBox）。
+
+### 12.1 Textbook Generator coverage
+
+- 每一道教材例題應有符合原始數學結構的 Generator；相同題型可共用 Generator family／component。
+- 覆蓋須保真題幹推理拓樸（見 §9.1）；不得只覆蓋寬泛主題。
+- Outline／習題來源類型不得自動建成 Skill；空殼／inactive Skill 不得當學生過關目標。
+
+### 12.2 Problem-type counting（X/Y 的 Y）
+
+- Y＝該 Skill **Runtime 實際可用**、去重後的 `problem_type_id` 數（`usable_problem_type_ids`）。
+- **禁止**用教材例題數、Generator Python 檔案數、component 檔案數、V3 eligible 來源數或舊「連續答對門檻」冒充 Y。
+- 相同 `problem_type_id` 的多個 component 只算一種題型。
+- 學生端不可選用的題型不得計入目前過關分母。
+
+### 12.3 Mastery rule（X/Y 的 X）
+
+- 學生在正常練習中，對某一 `problem_type_id` **獨立答對**一次 → 該題型 `MASTERED`。
+- Multipart：必須整題 `overall_correct`（所有 parts 皆正確）才算該次答對；部分小題正確不得提前 MASTERED。有序多值 part（如 `a、b` 之值）的友善輸入格式見數學答案檢核原則「有序多值答案」。
+- 學生端顯示「已掌握題型 X/Y」；數字必須來自後端真實進度。
+- 答錯：記錄錯誤；**不清除**其他已掌握題型；不要求全 Skill 重來。
+- AI 提示／分步／看過解答後的答對 **不算** MASTERED；須以**新的同型變化題**再獨立答對。
+- **手寫**：自行手寫＋首次 AI 檢查辨識全對＋正式 `/check_answer` 通過 → 與 Textbox 獨立答對相同，可 MASTERED。純 OCR／AI 檢查不 mark assisted；`/chat_ai` 或 `/analyze_handwriting` 助教提示／診斷後同題改對則不算。
+- 同一題型重複答對不重複累加 X；不得只憑同一題型答對 Y 次就判定 Skill 完成。
+- Y＝0 不得自動晉級；顯示「暫無可練習題型」。
+
+### 12.4 Persistence
+
+- 權威表：`student_problem_type_mastery`（per user × skill × problem_type）。
+- 不得把舊 `Progress.consecutive_correct` 直接換算成 MASTERED。
+- 題型新增：舊掌握保留，新題型待完成；題型下線：歷史保留，但不再計入目前 Y。
+- 不同學生進度必須隔離。
+
+### 12.5 Skill-complete MsgBox
+
+- 僅當本次作答使 Skill 由未完成→完成，且 DB commit 成功（`skill_just_completed`）才顯示。
+- 重整頁面、重複提交、已完成 Skill 重練 → **不**重複彈出。
+- **不自動跳轉**；學生按主按鈕後才導航；次要按鈕「留在目前技能／留在本章」。
+
+### 12.6 Learning navigation（Curriculum order）
+
+正式順序來源：`skill_curriculum`＋`get_chapters_by_curriculum_volume`／`chapter_natural_sort_key`；章內 `section → display_order`（與章複習一致）。不得用 Skill ID 字母序或檔案時間。
+
+完成目前 Skill 後，對**該生**查找下一目標：
+
+1. 同章、目前之後的第一個**未完成**可練習 Skill →「繼續挑戰：{技能名}」
+2. 後面都完成 → 同章前面未完成補缺（`same_chapter_backfill`）
+3. 同章適用 Skill 皆完成 → 章節完成鼓勵；主按鈕「前往下一章」
+4. 後續章節亦略過已完成，找第一個未完成
+5. 本冊適用 Skill 皆完成 → 本冊完成鼓勵；「返回學習儀表板」
+
+自動推薦須排除：inactive、Outline、無 Runtime 可用題型之空殼、學生端不可練習者（例如 NumberLine inactive、SubSection332 空殼）。不可把它們假設為已掌握，也不可因此永久卡關。
+
+### 12.7 Free review of completed skills
+
+- 允許學生主動進入已完成 Skill 繼續出題作答。
+- 保留已掌握 X/Y；答錯不撤銷既有 MASTERED（錯題仍可進錯題本）。
+- 不再次觸發首次完成鼓勵；可提供「前往下一個未完成技能」操作。
+- 不得強制學生離開已完成 Skill；暫時離開未完成 Skill 亦不把跳過當成完成。
+
+### 12.8 Scope & non-goals
+
+- §12 預設範圍：**B1 full**。B3／B4 維持既有連對／Skill 卡語意，未經逐冊驗收不得默認套用。
+- **B2 試點 allowlist（`B2_TYPE_MASTERY_PILOT_SKILL_IDS`）**：
+  - 第1章具名：8 個 Skill。
+  - 第1章 A 類練習 SubSection（教師 2026-11-22 核准）：`1_3_1`、`1_3_2`、`1_3_4`～`1_3_7`、`1_4_3`、`1_4_4`（皆有 TE＋facade＋Y≥1）。掌握紀錄仍按 `(user, skill, problem_type)`；跨 Skill 共用同一 `problem_type_id` 不自動計入、亦不把舊連對換算成 MASTERED。
+  - 第2章：5 個具 Runtime 可用題型的練習 SubSection（`2_1_1`、`2_1_2`、`2_2_3`、`2_2_4`、`2_2_5`）；第2章無另立具名 Skill。`2_2_1`／`2_2_2` inactive 組織節點不納入。
+  - 第3章：15 個練習 SubSection（`3_1_1`～`3_1_4`、`3_2_1`～`3_2_6`、`3_3_1`～`3_3_5`；皆 TE＋facade＋Y≥1，2026-11-23 品質抽樣通過）；第3章無另立具名 Skill。
+  - 第4章：6 個練習 SubSection（`4_1_1`、`4_1_2`、`4_2_1`～`4_2_4`；皆 TE＋facade＋Y≥1，2026-11-23 導入）；第4章無另立具名 Skill。Vocational MCQ 須保證四選一完整可見（長方程式優先單欄，避免 2×2 裁切 B/D）。
+  - 其餘 B2（inactive／空殼）仍用連對語意。
+- **Allowlist 變更後**：學生端 Flask（含 5001）須載入新版 `practice_type_mastery.py` 才會切換 X/Y；僅跑隔離腳本 PASS 不能代替 live 頁面驗收。變更後若頁面仍顯示「連續答對／暫無門檻」，先確認進程是否已重載 allowlist。
+- 試點不得把 `Progress.consecutive_correct` 換算成 `student_problem_type_mastery` MASTERED。
+- `vh_數學B2_SubSection_1_4_1`／`1_4_2`：無 TE／facade／可用題型的空殼，治理上應 inactive，不得當學生過關目標，亦不得納入掌握制 allowlist。
+- 不新增排行榜、扣分、懲罰或強迫連對機制。
+- 不平行發明第二套晉級系統；變更應落在本契約與既有 GenCode V3 Lean／Specification／PipelineFlow。

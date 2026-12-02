@@ -116,14 +116,91 @@ def _sync_skill_family_bridge(conn, *, force: bool = False):
     if not force and skill_count == 0:
         print("[BRIDGE SOURCE] skip bridge auto-seed: skills_info is empty (force=False)")
         conn.commit()
-        return
+        return {"status": "skipped_empty_skills_info", "inserted": 0}
+
+    if not force:
+        return _startup_sync_skill_family_bridge(conn)
 
     c.execute("DELETE FROM skill_family_bridge WHERE source = 'skill_breakpoint_catalog.csv'")
 
+    desired = _desired_catalog_bridge_rows(c)
+    for values in desired.values():
+        c.execute(f"""
+            INSERT INTO skill_family_bridge (
+                {", ".join(_BRIDGE_SYNC_COLUMNS)}, created_at, updated_at
+            ) VALUES (
+                {", ".join("?" for _ in _BRIDGE_SYNC_COLUMNS)}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+            )
+            ON CONFLICT(skill_id, family_id) DO UPDATE SET
+                {", ".join(f"{col} = excluded.{col}" for col in _BRIDGE_SYNC_COLUMNS[2:])},
+                updated_at = CURRENT_TIMESTAMP
+        """, values)
+
+    conn.commit()
+    return {"status": "force_reseeded", "inserted": len(desired)}
+
+
+_BRIDGE_SYNC_COLUMNS = (
+    "skill_id", "family_id", "skill_name", "skill_ch_name", "skill_en_name",
+    "family_name", "theme", "subskill_nodes", "notes",
+    "curriculum", "grade", "volume", "chapter", "section", "paragraph",
+    "hint_scope", "version", "source",
+)
+
+
+def _startup_sync_skill_family_bridge(conn):
+    """
+    Normal startup must never rewrite existing bridge rows (IDs, timestamps,
+    sqlite_sequence). Seed an empty table, insert only catalog rows that are
+    missing, and leave the table untouched when existing rows disagree with the
+    catalog; explicit admin init (force=True) is the only re-seed path.
+    """
+    c = conn.cursor()
+    desired = _desired_catalog_bridge_rows(c)
+    existing = {
+        (row[0], row[1]): tuple(row)
+        for row in c.execute(
+            f"SELECT {', '.join(_BRIDGE_SYNC_COLUMNS)} FROM skill_family_bridge"
+        ).fetchall()
+    }
+    changed = sorted(k for k, v in desired.items() if k in existing and existing[k] != v)
+    stale = sorted(
+        k for k, v in existing.items()
+        if v[-1] == "skill_breakpoint_catalog.csv" and k not in desired
+    )
+    missing = [k for k in desired if k not in existing]
+
+    if changed or stale:
+        print(
+            "[BRIDGE SOURCE] WARNING startup sync fail-closed: skill_family_bridge differs from catalog "
+            f"(changed={len(changed)} stale={len(stale)} missing={len(missing)}); no rows written. "
+            f"changed_sample={changed[:5]} stale_sample={stale[:5]} "
+            "Run explicit admin DB init to re-seed after review."
+        )
+        return {"status": "fail_closed_mismatch", "inserted": 0, "changed": changed, "stale": stale, "missing": missing}
+
+    if not missing:
+        return {"status": "unchanged", "inserted": 0}
+
+    for key in missing:
+        c.execute(f"""
+            INSERT INTO skill_family_bridge (
+                {", ".join(_BRIDGE_SYNC_COLUMNS)}, created_at, updated_at
+            ) VALUES (
+                {", ".join("?" for _ in _BRIDGE_SYNC_COLUMNS)}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+            )
+        """, desired[key])
+    conn.commit()
+    print(f"[BRIDGE SOURCE] startup sync inserted {len(missing)} missing bridge row(s); existing rows untouched")
+    return {"status": "inserted_missing", "inserted": len(missing), "missing": missing}
+
+
+def _desired_catalog_bridge_rows(c) -> dict[tuple[str, str], tuple]:
+    """Catalog bridge rows for skills present in skills_info, keyed by (skill_id, family_id)."""
+    desired: dict[tuple[str, str], tuple] = {}
     rows = _read_bridge_catalog_rows()
     if not rows:
-        conn.commit()
-        return
+        return desired
 
     curriculum_rows = c.execute("""
         SELECT skill_id, curriculum, grade, volume, chapter, section, paragraph
@@ -165,44 +242,14 @@ def _sync_skill_family_bridge(conn, *, force: bool = False):
         skill_ch_name = skill_row[0] if skill_row and skill_row[0] else skill_name
         skill_en_name = skill_row[1] if skill_row and skill_row[1] else None
 
-        c.execute("""
-            INSERT INTO skill_family_bridge (
-                skill_id, family_id, skill_name, skill_ch_name, skill_en_name,
-                family_name, theme, subskill_nodes, notes,
-                curriculum, grade, volume, chapter, section, paragraph,
-                hint_scope, version, source, created_at, updated_at
-            ) VALUES (
-                ?, ?, ?, ?, ?,
-                ?, ?, ?, ?,
-                ?, ?, ?, ?, ?, ?,
-                ?, 1, 'skill_breakpoint_catalog.csv', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
-            )
-            ON CONFLICT(skill_id, family_id) DO UPDATE SET
-                skill_name = excluded.skill_name,
-                skill_ch_name = excluded.skill_ch_name,
-                skill_en_name = excluded.skill_en_name,
-                family_name = excluded.family_name,
-                theme = excluded.theme,
-                subskill_nodes = excluded.subskill_nodes,
-                notes = excluded.notes,
-                curriculum = excluded.curriculum,
-                grade = excluded.grade,
-                volume = excluded.volume,
-                chapter = excluded.chapter,
-                section = excluded.section,
-                paragraph = excluded.paragraph,
-                hint_scope = excluded.hint_scope,
-                version = excluded.version,
-                source = excluded.source,
-                updated_at = CURRENT_TIMESTAMP
-        """, (
+        desired[(skill_id, family_id)] = (
             skill_id, family_id, skill_name, skill_ch_name, skill_en_name,
             family_name, theme, json.dumps(subskill_nodes, ensure_ascii=False), notes,
             curriculum, grade, volume, chapter, section, paragraph,
-            ";".join(subskill_nodes)
-        ))
+            ";".join(subskill_nodes), 1, "skill_breakpoint_catalog.csv",
+        )
 
-    conn.commit()
+    return desired
 
 
 def init_db(engine, *, seed_bridges: bool = False):
@@ -366,11 +413,7 @@ def init_db(engine, *, seed_bridges: bool = False):
             FOREIGN KEY (resolved_attempt_id) REFERENCES practice_attempts (id)
         )
     ''')
-    c.execute('CREATE INDEX IF NOT EXISTS idx_mistake_notebook_active_student_created ON mistake_notebook_entries (student_id, resolved_at, created_at)')
-    c.execute('CREATE INDEX IF NOT EXISTS idx_mistake_notebook_source_attempt ON mistake_notebook_entries (source_attempt_id)')
-    c.execute('CREATE INDEX IF NOT EXISTS idx_mistake_notebook_source_question_uid ON mistake_notebook_entries (source_question_uid)')
-    c.execute('CREATE INDEX IF NOT EXISTS idx_mistake_notebook_skill_id ON mistake_notebook_entries (skill_id)')
-    c.execute('CREATE INDEX IF NOT EXISTS idx_mistake_notebook_problem_type_id ON mistake_notebook_entries (problem_type_id)')
+    # Indexes that reference migrated columns are created after add_column_if_not_exists below.
 
     # Textbook Examples 表格
     c.execute('''
@@ -579,6 +622,55 @@ def init_db(engine, *, seed_bridges: bool = False):
     add_column_if_not_exists('textbook_examples', 'difficulty_h', 'FLOAT NOT NULL DEFAULT 1.0')
     add_column_if_not_exists('textbook_examples', 'notes', 'TEXT')
 
+    # Mistake notebook: legacy tables may predate resolved_at / source metadata columns.
+    # Add columns before creating indexes that reference them.
+    for col, definition in (
+        ('source_type', "TEXT NOT NULL DEFAULT 'practice'"),
+        ('source_attempt_id', 'INTEGER'),
+        ('source_question_uid', 'TEXT'),
+        ('source_session_id', 'TEXT'),
+        ('curriculum', 'TEXT'),
+        ('volume', 'TEXT'),
+        ('chapter', 'TEXT'),
+        ('section', 'TEXT'),
+        ('problem_type_id', 'TEXT'),
+        ('component_id', 'TEXT'),
+        ('generator_key', 'TEXT'),
+        ('variant', 'TEXT'),
+        ('template_variant', 'TEXT'),
+        ('generator_metadata', 'JSON'),
+        ('question_text', 'TEXT'),
+        ('user_answer', 'TEXT'),
+        ('expected_answer', 'TEXT'),
+        ('retry_count', 'INTEGER NOT NULL DEFAULT 0'),
+        ('last_retry_at', 'DATETIME'),
+        ('resolved_at', 'DATETIME'),
+        ('resolved_attempt_id', 'INTEGER'),
+        ('resolution_method', 'TEXT'),
+        ('updated_at', 'DATETIME DEFAULT CURRENT_TIMESTAMP'),
+    ):
+        add_column_if_not_exists('mistake_notebook_entries', col, definition)
+    c.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mistake_notebook_active_student_created '
+        'ON mistake_notebook_entries (student_id, resolved_at, created_at)'
+    )
+    c.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mistake_notebook_source_attempt '
+        'ON mistake_notebook_entries (source_attempt_id)'
+    )
+    c.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mistake_notebook_source_question_uid '
+        'ON mistake_notebook_entries (source_question_uid)'
+    )
+    c.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mistake_notebook_skill_id '
+        'ON mistake_notebook_entries (skill_id)'
+    )
+    c.execute(
+        'CREATE INDEX IF NOT EXISTS idx_mistake_notebook_problem_type_id '
+        'ON mistake_notebook_entries (problem_type_id)'
+    )
+
     c.execute('''
         CREATE TABLE IF NOT EXISTS ablation_settings (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -679,6 +771,36 @@ def init_db(engine, *, seed_bridges: bool = False):
         "CREATE INDEX IF NOT EXISTS idx_practice_attempts_student_skill_created "
         "ON practice_attempts (student_id, skill_id, created_at)"
     )
+    # B1 Generator problem-type mastery (idempotent; does not alter B2–B4 tables).
+    c.execute('''
+        CREATE TABLE IF NOT EXISTS student_problem_type_mastery (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            skill_id TEXT NOT NULL,
+            problem_type_id TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'NOT_STARTED',
+            consecutive_wrong INTEGER NOT NULL DEFAULT 0,
+            needs_independent_verify BOOLEAN NOT NULL DEFAULT 0,
+            attempt_count INTEGER NOT NULL DEFAULT 0,
+            last_attempt_at DATETIME,
+            last_attempt_id INTEGER,
+            last_question_uid TEXT,
+            mastered_at DATETIME,
+            mastery_attempt_id INTEGER,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (user_id) REFERENCES users (id),
+            UNIQUE(user_id, skill_id, problem_type_id)
+        )
+    ''')
+    c.execute(
+        "CREATE INDEX IF NOT EXISTS idx_sptm_user_skill "
+        "ON student_problem_type_mastery (user_id, skill_id)"
+    )
+    c.execute(
+        "CREATE INDEX IF NOT EXISTS idx_sptm_user_skill_status "
+        "ON student_problem_type_mastery (user_id, skill_id, status)"
+    )
     c.execute('''
         CREATE TABLE IF NOT EXISTS node_competency (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -700,9 +822,13 @@ def init_db(engine, *, seed_bridges: bool = False):
     from core.gencode.schema.gencode_v3_orchestrator_jobs_inspection import (
         ensure_gencode_v3_orchestrator_jobs_table,
     )
+    from core.gencode.schema.gencode_v3_healer_telemetry_inspection import (
+        ensure_gencode_v3_healer_telemetry_table,
+    )
 
     ensure_gencode_component_tracker_table(conn)
     ensure_gencode_v3_orchestrator_jobs_table(conn)
+    ensure_gencode_v3_healer_telemetry_table(conn)
 
     conn.commit()
     conn.close()
@@ -1315,6 +1441,40 @@ class PracticeAttempt(db.Model):
     session_id = db.Column(db.String(64), nullable=True)
     difficulty = db.Column(db.Float, nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False, index=True)
+
+
+class StudentProblemTypeMastery(db.Model):
+    """B1 per-student Generator problem-type mastery (skill completion by type coverage)."""
+
+    __tablename__ = "student_problem_type_mastery"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False, index=True)
+    skill_id = db.Column(db.String(120), nullable=False, index=True)
+    problem_type_id = db.Column(db.String(160), nullable=False, index=True)
+    # NOT_STARTED | PRACTICING | REMEDIATION | MASTERED
+    status = db.Column(db.String(32), nullable=False, default="NOT_STARTED")
+    consecutive_wrong = db.Column(db.Integer, nullable=False, default=0)
+    needs_independent_verify = db.Column(db.Boolean, nullable=False, default=False)
+    attempt_count = db.Column(db.Integer, nullable=False, default=0)
+    last_attempt_at = db.Column(db.DateTime, nullable=True)
+    last_attempt_id = db.Column(db.Integer, nullable=True)
+    last_question_uid = db.Column(db.String(64), nullable=True)
+    mastered_at = db.Column(db.DateTime, nullable=True)
+    mastery_attempt_id = db.Column(db.Integer, nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = db.Column(
+        db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False
+    )
+
+    __table_args__ = (
+        db.UniqueConstraint(
+            "user_id",
+            "skill_id",
+            "problem_type_id",
+            name="uq_student_skill_problem_type_mastery",
+        ),
+    )
 
 
 class StudentAbility(db.Model):

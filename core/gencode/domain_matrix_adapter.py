@@ -95,11 +95,29 @@ def _subquestions_from_multi_field_contract(
     return subquestions
 
 
+def _infer_angle_vertex_label(label_context: dict[str, Any] | None) -> str:
+    """Best-effort triangle vertex letter for angle answer fields (display only)."""
+    ctx = label_context if isinstance(label_context, dict) else {}
+    for key in ("find", "target_angle", "angle_name", "angle_vertex", "vertex"):
+        raw = str(ctx.get(key) or "").strip()
+        if re.fullmatch(r"[A-Za-z]", raw):
+            return raw.upper()
+    stem = str(ctx.get("question_text") or ctx.get("question") or ctx.get("stem") or "")
+    match = re.search(
+        r"(?:試求|求)\s*\$\\angle\s*([A-Za-z])\$|(?:試求|求)\s*∠\s*([A-Za-z])",
+        stem,
+    )
+    if match:
+        return str(match.group(1) or match.group(2)).upper()
+    return ""
+
+
 def _student_facing_part_label(
     key: str,
     *,
     explicit: str | None = None,
     domain_operation: str | None = None,
+    label_context: dict[str, Any] | None = None,
 ) -> str:
     """Map internal part keys to student-visible labels (generic, not chapter-hardcoded)."""
     if explicit is not None and str(explicit).strip():
@@ -165,7 +183,8 @@ def _student_facing_part_label(
     if re.fullmatch(r"[A-Z]", text):
         # Point coordinates / named point answers are student-visible as-is.
         return text
-    if re.fullmatch(r"[xy]", text, flags=re.IGNORECASE):
+    if re.fullmatch(r"[abkxy]", text, flags=re.IGNORECASE):
+        # Keep classroom math variables; do not translate symbol letters.
         return rf"${text.lower()}$"
     if re.fullmatch(r"vec:[A-Za-z]", text, flags=re.IGNORECASE):
         return rf"$\vec{{{text.split(':', 1)[1]}}}$"
@@ -182,24 +201,95 @@ def _student_facing_part_label(
     dot_n = re.fullmatch(r"dot(\d+)", text, flags=re.IGNORECASE)
     if dot_n:
         return f"第{dot_n.group(1)}組內積"
+    trig_named = re.fullmatch(r"(sin|cos|tan)([A-Za-z])", text, flags=re.IGNORECASE)
+    if trig_named:
+        fn = trig_named.group(1).lower()
+        vertex = trig_named.group(2).upper()
+        return rf"$\{fn} {vertex}$"
     if text in {"x_component", "y_component"}:
         return r"$x$ 分量" if text.startswith("x") else r"$y$ 分量"
+    op = str(domain_operation or "").casefold()
+    ctx = label_context if isinstance(label_context, dict) else {}
+    stem = str(ctx.get("question_text") or ctx.get("question") or ctx.get("stem") or "")
+    # Operation / stem aware classroom wording (display only).
+    if text == "equation":
+        if "intercept_form" in op or "截距式" in stem:
+            return "截距式"
+        if "slope_intercept" in op or "斜截式" in stem:
+            return "斜截式"
+        if "point_slope" in op or "點斜式" in stem:
+            return "點斜式"
+        return "方程式"
+    if text == "area":
+        # Prefer the more specific classroom wording only for intercept-form /
+        # axis-triangle stems; keep generic 「面積」 for trig/SAS area tasks.
+        if (
+            "intercept_form" in op
+            or "三角形面積" in stem
+            or "與兩坐標軸所圍成的三角形" in stem
+        ):
+            return "三角形面積"
+        return "面積"
     vocab = {
         "magnitude": "大小",
         "perimeter": "周長",
+        "area": "面積",
+        "equation": "方程式",
+        "angle": "角度",
+        "side": "邊長",
+        "ratio": "比值",
+        "height": "高",
+        "distance": "距離",
+        "opposite": "對邊",
+        "horizontal": "水平距離",
+        "shift": "位移",
+        "building_height": "建築物高度",
+        "original_height": "原高度",
+        "chord_length": "弦長",
+        "arc_length": "弧長",
+        "cofunction": "餘函數",
+        "complement_degrees": "餘角（度）",
+        "extra": "其餘",
+        "radius": "半徑",
         "simplified": "化簡結果",
         "vector": "向量",
         "value": "值",
         "dot": "內積",
         "cosine": r"$\cos\theta$",
+        "sin": r"$\sin\theta$",
+        "cos": r"$\cos\theta$",
+        "tan": r"$\tan\theta$",
+        "sum": r"$\sin\theta+\cos\theta$",
+        "product": r"$\sin\theta\cos\theta$",
+        "difference": r"$\sin\theta-\cos\theta$",
         "unit": "單位向量",
         "angle_degrees": "夾角（度）",
         "turn_degrees": "左轉角度（度）",
+        "slope": "斜率",
+        "intercept": "截距",
+        "x_intercept": "$x$ 截距",
+        "y_intercept": "$y$ 截距",
+        "elevation": "海拔高度",
+        "base_elevation": "基準海拔",
+        "vertical_projection": "垂直高度",
+        "horizontal_projection": "水平距離",
+        "projection": "投影",
         "切線一": "切線一",
         "切線二": "切線二",
     }
+    if text == "angle":
+        vertex = _infer_angle_vertex_label(label_context)
+        if vertex:
+            return f"∠{vertex}（角度）"
+        return vocab["angle"]
     if text in vocab:
         return vocab[text]
+    # Unknown snake_case / camel identifiers → Chinese classroom fallback, never raw key.
+    if "_" in text or re.fullmatch(r"[a-z][a-z0-9]*", text):
+        parts = [p for p in re.split(r"[_\s]+", text) if p]
+        translated = [vocab.get(p, vocab.get(p.lower(), "")) for p in parts]
+        if translated and all(translated):
+            return "".join(translated)
     return text
 
 
@@ -275,16 +365,82 @@ def _looks_like_internal_part_key(key: str, label: str) -> bool:
     # snake_case / digit-suffixed internal identifiers must not leak.
     if "_" in key_text or re.search(r"\d", key_text) or key_text in {
         "perimeter",
+        "area",
+        "equation",
+        "angle",
+        "side",
+        "ratio",
+        "height",
+        "distance",
+        "opposite",
+        "horizontal",
+        "shift",
+        "radius",
         "magnitude",
         "vector",
         "value",
         "simplified",
         "unit",
         "cosine",
+        "sin",
+        "cos",
+        "tan",
+        "sum",
+        "product",
+        "difference",
         "dot",
+        "extra",
+        "cofunction",
+        "slope",
+        "intercept",
+        "elevation",
+        "projection",
     }:
         return True
+    # Long English identifiers without digits still leak internal keys (e.g. elevation).
+    if re.fullmatch(r"[a-z]{4,}", key_text):
+        return True
     return False
+
+
+def _humanize_answer_contract_parts(
+    parts: Any,
+    *,
+    domain_operation: str | None = None,
+    label_context: dict[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Ensure multipart rows expose Chinese display labels without changing keys."""
+    if not isinstance(parts, list):
+        return []
+    humanized: list[dict[str, Any]] = []
+    for index, raw in enumerate(parts):
+        if not isinstance(raw, dict):
+            continue
+        row = dict(raw)
+        key_text = str(row.get("key") or row.get("field_key") or "").strip()
+        explicit = row.get("display_label") or row.get("label") or row.get("prompt")
+        # Identity labels equal to the internal key must be re-mapped.
+        explicit_text = str(explicit or "").strip()
+        if explicit_text and key_text and explicit_text == key_text:
+            explicit = None
+        elif explicit_text and not _looks_like_internal_part_key(key_text, explicit_text):
+            # Keep strong classroom labels already present.
+            row["label"] = explicit_text
+            row["display_label"] = explicit_text
+            humanized.append(row)
+            continue
+        label = _student_facing_part_label(
+            key_text or f"part_{index + 1}",
+            explicit=str(explicit).strip() if explicit is not None and str(explicit).strip() else None,
+            domain_operation=domain_operation,
+            label_context=label_context,
+        )
+        if _looks_like_internal_part_key(key_text, label):
+            label = f"小題 {index + 1}"
+        row["label"] = label
+        row["display_label"] = label
+        humanized.append(row)
+    return humanized
 
 
 def _normalize_part_labels_map(
@@ -454,6 +610,7 @@ def _multi_part_contract_parts(
     *,
     part_labels: dict[str, Any] | None = None,
     domain_operation: str | None = None,
+    label_context: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     """Build per-part checker rows from a dict answer. Duplicate values are kept."""
     if not isinstance(semantic_answer, dict):
@@ -475,6 +632,7 @@ def _multi_part_contract_parts(
             key_text,
             explicit=labels.get(key_text),
             domain_operation=domain_operation,
+            label_context=label_context,
         )
         group_label = ""
         field_label = label
@@ -490,13 +648,10 @@ def _multi_part_contract_parts(
                 field_label = label
                 group_label = split[0]
         if _looks_like_internal_part_key(key_text, label):
-            # Last-resort humanization for unknown snake_case keys.
-            label = key_text.replace("_", " ").strip() or key_text
+            # Last-resort classroom label; never expose the raw internal key.
+            label = f"小題 {len(parts) + 1}"
             field_label = label
-            if _looks_like_internal_part_key(key_text, label):
-                label = f"小题 {len(parts) + 1}"
-                field_label = label
-                group_label = ""
+            group_label = ""
         part_row: dict[str, Any] = {
             "key": key_text,
             "label": field_label if group_label else label,
@@ -512,13 +667,34 @@ def _multi_part_contract_parts(
             "equivalence_type": "numeric_exact" if numeric else "algebraic_equivalent",
             "expected_answer": value,
         }
+        from core.checkers.expression_equivalence_checker import ordered_variable_names_from_expected
+
+        ordered_vars = ordered_variable_names_from_expected(value)
+        if ordered_vars:
+            part_row["variable_order"] = ordered_vars
+            part_row["answer_shape"] = "ordered_named_values"
         if expected_is_directed_segment(value) or key_text.lower() == "simplified":
             part_row["answer_shape"] = "directed_segment"
-        elif op_shape == "vector_expression" and not (text.startswith("(") and text.endswith(")")):
+        elif (
+            part_row.get("answer_shape") != "ordered_named_values"
+            and op_shape == "vector_expression"
+            and not (text.startswith("(") and text.endswith(")"))
+        ):
             if key_text.lower() in {"vector", "unit", "ab", "ac", "bc"} or not numeric:
                 # Named basis / symbolic vector parts only (skip pure magnitudes when clearly numeric radical).
                 if key_text.lower() in {"vector", "unit", "simplified"} or any(ch.isalpha() for ch in text):
-                    if key_text.lower() not in {"magnitude", "perimeter", "value", "dot", "cosine", "angle_degrees"}:
+                    if key_text.lower() not in {
+                        "magnitude",
+                        "perimeter",
+                        "value",
+                        "dot",
+                        "cosine",
+                        "angle_degrees",
+                        "angle",
+                        "side",
+                        "area",
+                        "ratio",
+                    }:
                         part_row["answer_shape"] = "vector_expression"
         parts.append(part_row)
     return parts
@@ -733,14 +909,79 @@ def _build_line_equation_answer_contract(
             "semantic_answer": semantic_answer,
         }
     if task_type == "slope_intercept_read_slope_and_intercept":
+        parts_map = semantic_answer if isinstance(semantic_answer, dict) else {}
+        m_expected = parts_map.get("m")
+        b_expected = parts_map.get("b")
+        if m_expected is None and isinstance(semantic_answer, dict):
+            m_expected = semantic_answer.get("slope")
+        if b_expected is None and isinstance(semantic_answer, dict):
+            b_expected = semantic_answer.get("intercept") or semantic_answer.get("y_intercept")
+        m_text = str(m_expected if m_expected is not None else "")
+        b_text = str(b_expected if b_expected is not None else "")
+        structured = {"m": m_text, "b": b_text}
+        m_label = _student_facing_part_label(
+            "m",
+            explicit="斜率 $m$",
+            domain_operation=task_type,
+        )
+        b_label = _student_facing_part_label(
+            "b",
+            explicit="$y$ 截距",
+            domain_operation=task_type,
+        )
         return {
             "presentation_mode": "short_answer",
-            "answer_type": "text_short",
-            "checker": "text_short_checker",
-            "checker_key": "text_short_checker",
-            "answer_equivalence": "exact_string",
-            "equivalence": "exact_string",
-            "semantic_answer": semantic_answer,
+            "answer_type": "multi_part",
+            "answer_shape": "multi_part",
+            "checker": "multi_part_answer_checker",
+            "checker_key": "multi_part_answer_checker",
+            "answer_equivalence": "multi_part_answer",
+            "equivalence_type": "multi_part_answer",
+            "equivalence": "multi_part_answer",
+            "semantic_answer": structured,
+            "parts": [
+                {
+                    "key": "m",
+                    "label": m_label,
+                    "display_label": m_label,
+                    "field_key": "m",
+                    "group_label": "",
+                    "input_type": "text",
+                    "choices": [],
+                    "checker": "rational_checker",
+                    "equivalence_type": "rational_equivalent",
+                    "expected_answer": m_text,
+                    "display_answer": canonicalize_part_display_answer(
+                        {
+                            "checker": "rational_checker",
+                            "expected_answer": m_text,
+                        }
+                    ),
+                },
+                {
+                    "key": "b",
+                    "label": b_label,
+                    "display_label": b_label,
+                    "field_key": "b",
+                    "group_label": "",
+                    "input_type": "text",
+                    "choices": [],
+                    "checker": "rational_checker",
+                    "equivalence_type": "rational_equivalent",
+                    "expected_answer": b_text,
+                    "display_answer": canonicalize_part_display_answer(
+                        {
+                            "checker": "rational_checker",
+                            "expected_answer": b_text,
+                        }
+                    ),
+                },
+            ],
+            "ui_contract": {
+                "response_mode": "multi_part",
+                "text_input_enabled": True,
+                "compact_answer_strip": True,
+            },
         }
     if task_type == "intercept_form_triangle_area":
         return {
@@ -753,6 +994,16 @@ def _build_line_equation_answer_contract(
             "semantic_answer": semantic_answer,
         }
     if task_type == "intercept_form_equation_and_triangle_area":
+        equation_expected = semantic_answer.get("equation") if isinstance(semantic_answer, dict) else ""
+        area_expected = semantic_answer.get("area") if isinstance(semantic_answer, dict) else ""
+        equation_label = _student_facing_part_label(
+            "equation",
+            domain_operation=task_type,
+        )
+        area_label = _student_facing_part_label(
+            "area",
+            domain_operation=task_type,
+        )
         return {
             "presentation_mode": "short_answer",
             "answer_type": "multi_part",
@@ -766,24 +1017,28 @@ def _build_line_equation_answer_contract(
             "parts": [
                 {
                     "key": "equation",
-                    "label": "equation",
+                    "label": equation_label,
+                    "display_label": equation_label,
+                    "field_key": "equation",
                     "checker": "linear_equation_equivalent_checker",
                     "equivalence_type": "linear_equation_equivalent",
-                    "expected_answer": semantic_answer.get("equation") if isinstance(semantic_answer, dict) else "",
+                    "expected_answer": equation_expected,
                     "display_answer": canonicalize_part_display_answer({
                         "checker": "linear_equation_equivalent_checker",
-                        "expected_answer": semantic_answer.get("equation") if isinstance(semantic_answer, dict) else "",
+                        "expected_answer": equation_expected,
                     }),
                 },
                 {
                     "key": "area",
-                    "label": "area",
+                    "label": area_label,
+                    "display_label": area_label,
+                    "field_key": "area",
                     "checker": "rational_checker",
                     "equivalence_type": "rational_equivalent",
-                    "expected_answer": semantic_answer.get("area") if isinstance(semantic_answer, dict) else "",
+                    "expected_answer": area_expected,
                     "display_answer": canonicalize_part_display_answer({
                         "checker": "rational_checker",
-                        "expected_answer": semantic_answer.get("area") if isinstance(semantic_answer, dict) else "",
+                        "expected_answer": area_expected,
                     }),
                 },
             ],
@@ -812,17 +1067,30 @@ def _build_line_equation_answer_contract(
             else:
                 group_label = ""
                 choices = []
+            fig_label = _figure_slot_display_label(key_text)
+            display_answer = (
+                expected_text
+                if checker == "expression_equivalence_checker"
+                else canonicalize_part_display_answer(
+                    {
+                        "checker": "rational_checker",
+                        "expected_answer": expected_text,
+                    }
+                )
+            )
             part_rows.append(
                 {
                     "key": key,
-                    "label": _figure_slot_display_label(key_text),
+                    "label": fig_label,
+                    "display_label": fig_label,
+                    "field_key": key_text,
                     "group_label": group_label,
                     "input_type": "select" if choices else "text",
                     "choices": choices,
                     "checker": checker,
                     "equivalence_type": equiv,
                     "expected_answer": expected_text,
-                    "display_answer": expected_text,
+                    "display_answer": display_answer,
                 }
             )
         return {
@@ -836,6 +1104,62 @@ def _build_line_equation_answer_contract(
             "equivalence": "multi_part_answer",
             "semantic_answer": parts_map,
             "parts": part_rows,
+        }
+    if answer_type == "multi_part" and isinstance(semantic_answer, dict):
+        part_rows: list[dict[str, Any]] = []
+        for key, expected in semantic_answer.items():
+            expected_text = str(expected)
+            key_text = str(key)
+            split = _split_numbered_part_key(key_text)
+            group_label = split[0] if split is not None else key_text
+            part_rows.append(
+                {
+                    "key": key_text,
+                    "label": group_label,
+                    "display_label": group_label,
+                    "field_key": key_text,
+                    "group_label": group_label,
+                    "checker": "expression_equivalence_checker",
+                    "checker_key": "expression_equivalence_checker",
+                    "equivalence_type": "radical_equivalence",
+                    "expected_answer": expected_text,
+                    "display_answer": _format_latex_display_answer(
+                        canonicalize_part_display_answer(
+                            {
+                                "checker": "expression_equivalence_checker",
+                                "expected_answer": expected_text,
+                            }
+                        ),
+                        task_type,
+                    ),
+                }
+            )
+        return {
+            "presentation_mode": "short_answer",
+            "answer_type": "multi_part",
+            "answer_shape": "multi_part",
+            "checker": "multi_part_answer_checker",
+            "checker_key": "multi_part_answer_checker",
+            "answer_equivalence": "multi_part_answer",
+            "equivalence_type": "multi_part_answer",
+            "equivalence": "multi_part_answer",
+            "semantic_answer": semantic_answer,
+            "parts": part_rows,
+            "ui_contract": {
+                "response_mode": "multi_part",
+                "text_input_enabled": True,
+            },
+        }
+    if answer_type == "solution_set":
+        return {
+            "presentation_mode": "short_answer",
+            "answer_type": "solution_set",
+            "checker": "solution_set_checker",
+            "checker_key": "solution_set_checker",
+            "answer_equivalence": "unordered_solution_set",
+            "equivalence": "unordered_solution_set",
+            "equivalence_type": "unordered_solution_set",
+            "semantic_answer": semantic_answer,
         }
     if answer_type == "numeric_or_radical":
         return {
@@ -1018,8 +1342,18 @@ def convert_line_equation_matrix_to_question_payload(
     assert isinstance(distractors, list)
 
     canonical_raw = answer["canonical_form"]
-    canonical = str(canonical_raw)
-    semantic_answer: Any = canonical_raw
+    presentation_variant = str(
+        givens.get("presentation_variant")
+        or answer.get("presentation_variant")
+        or validation_facts.get("presentation_variant")
+        or ""
+    ).strip().lower()
+    if isinstance(canonical_raw, dict):
+        semantic_answer: Any = canonical_raw
+        canonical = canonicalize_multi_part_display(canonical_raw)
+    else:
+        canonical = str(canonical_raw)
+        semantic_answer = canonical_raw
     question_text = _build_line_equation_question_text(givens, validation_facts)
     mode = str(presentation_mode or "short_answer").strip()
     task_type = str(validation_facts.get("task_type") or validation_facts.get("line_type") or "").strip()
@@ -1077,7 +1411,7 @@ def convert_line_equation_matrix_to_question_payload(
     elif task_type == "slope_intercept_find_x_intercept":
         default_answer_type = "rational"
     elif task_type == "slope_intercept_read_slope_and_intercept":
-        default_answer_type = "text_short"
+        default_answer_type = "multi_part"
     elif task_type == "distance_from_point_to_line":
         default_answer_type = "rational"
     elif task_type in (
@@ -1091,7 +1425,7 @@ def convert_line_equation_matrix_to_question_payload(
         "area_using_parallel_distance",
     ):
         default_answer_type = "numeric_or_radical"
-    elif task_type == "parallel_lines_distance_single_choice":
+    elif task_type == "slope_and_point_line_distance_parameter_choice":
         default_answer_type = "single_choice"
     else:
         default_answer_type = "expression"
@@ -1099,7 +1433,15 @@ def convert_line_equation_matrix_to_question_payload(
     if task_type == "slope_intercept_find_x_intercept" and mode != "single_choice":
         resolved_answer_type = "rational"
     elif task_type == "slope_intercept_read_slope_and_intercept" and mode != "single_choice":
-        resolved_answer_type = "text_short"
+        resolved_answer_type = "multi_part"
+        parts_map = answer.get("parts") if isinstance(answer.get("parts"), dict) else None
+        if isinstance(parts_map, dict) and parts_map:
+            semantic_answer = parts_map
+        else:
+            semantic_answer = {
+                "m": str(answer.get("slope") or ""),
+                "b": str(answer.get("intercept") or ""),
+            }
     elif task_type == "intercept_form_triangle_area" and mode != "single_choice":
         resolved_answer_type = "rational"
     elif task_type == "intercept_form_equation_and_triangle_area":
@@ -1113,11 +1455,20 @@ def convert_line_equation_matrix_to_question_payload(
         parts_map = answer.get("parts")
         if isinstance(parts_map, dict):
             semantic_answer = parts_map
-    elif task_type in (
-        "distance_between_parallel_lines",
-        "solve_parameter_from_parallel_distance",
-        "area_using_parallel_distance",
-    ) and mode != "single_choice":
+    elif task_type == "distance_between_parallel_lines" and mode != "single_choice":
+        parts_map = answer.get("parts") if isinstance(answer.get("parts"), dict) else None
+        if presentation_variant in {"multipart", "multi_part", "multi"} or isinstance(parts_map, dict):
+            resolved_answer_type = "multi_part"
+            if isinstance(parts_map, dict):
+                semantic_answer = parts_map
+        else:
+            resolved_answer_type = "numeric_or_radical"
+    elif task_type == "solve_parameter_from_parallel_distance" and mode != "single_choice":
+        if answer.get("solution_set") or givens.get("require_all_solutions") or answer.get("answer_type") == "solution_set":
+            resolved_answer_type = "solution_set"
+        else:
+            resolved_answer_type = "numeric_or_radical"
+    elif task_type == "area_using_parallel_distance" and mode != "single_choice":
         resolved_answer_type = "numeric_or_radical"
 
     math_objects = _infer_math_objects(validation_facts)
@@ -1192,7 +1543,7 @@ def convert_line_equation_matrix_to_question_payload(
             choices, correct_label = _build_choice_options(canonical, distractors, seed_text=canonical)
         payload_answer = correct_label
         payload_correct = correct_label
-        if task_type == "parallel_lines_distance_single_choice":
+        if task_type == "slope_and_point_line_distance_parameter_choice":
             semantic_answer = correct_label
             display_answer = correct_label
         else:
@@ -1220,6 +1571,24 @@ def convert_line_equation_matrix_to_question_payload(
             semantic_answer=semantic_answer,
             task_type=task_type,
         )
+
+    if isinstance(answer_contract.get("parts"), list):
+        answer_contract["parts"] = _humanize_answer_contract_parts(
+            answer_contract.get("parts"),
+            domain_operation=str(domain_operation or task_type or ""),
+            label_context={"question_text": question_text, "question": question_text},
+        )
+        part_labels = answer.get("part_labels") if isinstance(answer.get("part_labels"), dict) else {}
+        if part_labels:
+            for row in answer_contract["parts"]:
+                if not isinstance(row, dict):
+                    continue
+                key_text = str(row.get("key") or row.get("field_key") or "")
+                label_text = str(part_labels.get(key_text) or "").strip()
+                if not label_text:
+                    continue
+                row["label"] = label_text
+                row["display_label"] = label_text
 
     # Merge comparison-specific fields into the contract for compare_point_to_line_distances.
     # This populates target_direction, closer_line, farther_line, comparison_relation,
@@ -1283,6 +1652,22 @@ def convert_line_equation_matrix_to_question_payload(
             {"group_label": "(1) 看圖①～④，選擇斜率", "fields": ["fig1", "fig2", "fig3", "fig4"]},
             {"group_label": "(2) 看圖①、圖②，比較 m1 與 m2", "fields": ["cmp1", "cmp2"]},
         ]
+        payload["ui_contract"] = ui_contract
+        answer_contract = dict(answer_contract)
+        answer_contract["ui_contract"] = {
+            **dict(answer_contract.get("ui_contract") or {}),
+            **ui_contract,
+        }
+        payload["answer_contract"] = answer_contract
+    elif (
+        task_type == "distance_between_parallel_lines"
+        and str(payload.get("answer_type") or "") == "multi_part"
+        and isinstance(answer_contract.get("parts"), list)
+    ):
+        payload["subquestions"] = _subquestions_from_multi_field_contract(answer_contract)
+        ui_contract = dict(payload.get("ui_contract") or {})
+        ui_contract["response_mode"] = "multi_part"
+        ui_contract["text_input_enabled"] = True
         payload["ui_contract"] = ui_contract
         answer_contract = dict(answer_contract)
         answer_contract["ui_contract"] = {
@@ -1373,7 +1758,13 @@ def _format_latex_display_answer(value: str, task_type: str = "") -> str:
 
 def _format_display_answer(value: Any, task_type: str = "", answer_type: str = "") -> Any:
     if str(answer_type or "").strip() == "multi_part" and isinstance(value, dict):
-        return canonicalize_multi_part_display(value)
+        canon = canonicalize_multi_part_display(value)
+        if isinstance(canon, dict):
+            return {
+                str(key): _format_latex_display_answer(str(part_value), task_type)
+                for key, part_value in canon.items()
+            }
+        return canon
     return _format_latex_display_answer(str(value), task_type)
 
 
@@ -1496,10 +1887,10 @@ def _build_line_equation_question_text(
         "distance_from_point_to_line_parameter",
         "distance_from_point_to_line_parameter_single_choice_scalar",
         "compare_point_to_line_distances",
+        "slope_and_point_line_distance_parameter_choice",
         "distance_between_parallel_lines",
         "solve_parameter_from_parallel_distance",
         "construct_parallel_line_at_distance",
-        "parallel_lines_distance_single_choice",
         "area_using_parallel_distance",
     }
 
@@ -1507,6 +1898,52 @@ def _build_line_equation_question_text(
         raise ValueError(f"unsupported_line_equation_task_type:{task_type}")
 
     if task_type == "distance_between_parallel_lines":
+        variant = str(givens.get("presentation_variant") or "").strip().lower()
+        if variant in {"multipart", "multi_part", "multi"}:
+            items = givens.get("items")
+            if not isinstance(items, list) or len(items) < 2:
+                raise ValueError(
+                    "required_line_task_slot_missing:distance_between_parallel_lines:multipart_items"
+                )
+            lines: list[str] = ["試求下列各組平行線之間的距離。"]
+            for index, item in enumerate(items, start=1):
+                if not isinstance(item, dict):
+                    raise ValueError(
+                        "required_line_task_slot_missing:distance_between_parallel_lines:multipart_item"
+                    )
+                line_1 = _format_latex_math_text(item.get("line_1"))
+                line_2 = _format_latex_math_text(item.get("line_2"))
+                if not line_1 or not line_2:
+                    raise ValueError(
+                        "required_line_task_slot_missing:distance_between_parallel_lines:multipart_pair"
+                    )
+                lines.append(
+                    f"({index}) "
+                    f"$\\left\\{{ \\begin{{align}}"
+                    f"& L_{{{2 * index - 1}}}: {line_1} \\\\"
+                    f"& L_{{{2 * index}}}: {line_2} \\\\"
+                    f"\\end{{align}} \\right.$"
+                )
+            return "\n".join(lines)
+        if variant in {"life_context", "context", "word_problem"}:
+            line_1 = _format_latex_math_text(givens.get("line_1") or givens.get("equation_1"))
+            line_2 = _format_latex_math_text(givens.get("line_2") or givens.get("equation_2"))
+            road_a = str(givens.get("road_a") or "").strip()
+            road_b = str(givens.get("road_b") or "").strip()
+            role = str(givens.get("context_role") or "送貨員").strip()
+            city = str(givens.get("context_city") or "").strip()
+            if not line_1 or not line_2 or not road_a or not road_b:
+                raise ValueError(
+                    "required_line_task_slot_missing:distance_between_parallel_lines:life_context"
+                )
+            city_clause = f"{city}的" if city else ""
+            return (
+                f"小陳是個{role}，每天在{city_clause}大街小巷奔波。"
+                f"他發現很多道路採互相平行的方式規劃。"
+                f"假設在坐標平面上，{road_a}與{road_b}的直線方程式分別為"
+                f"$L_1: {line_1}$ 與 $L_2: {line_2}$。"
+                f"若小陳要從{road_a}送到{road_b}，試問兩道路之間的最短距離為何？"
+            )
         line_1 = _format_latex_math_text(givens.get("line_1") or givens.get("equation_1"))
         line_2 = _format_latex_math_text(givens.get("line_2") or givens.get("equation_2"))
         if not line_1 or not line_2:
@@ -1518,12 +1955,18 @@ def _build_line_equation_question_text(
         line_2 = _format_latex_math_text(givens.get("line_2"))
         target_distance = _format_latex_math_text(givens.get("target_distance") or "")
         param_name = givens.get("parameter_name") or "k"
-        parameter_condition = _format_latex_math_text(givens.get("parameter_condition") or "")
+        parameter_condition = str(givens.get("parameter_condition") or "").strip()
         if not line_1 or not line_2:
             raise ValueError("required_line_task_slot_missing:solve_parameter_from_parallel_distance:parallel_line_pair")
+        if parameter_condition:
+            condition_latex = _format_latex_math_text(parameter_condition)
+            return (
+                f"坐標平面上，若兩平行線 ${line_1}$ 與 ${line_2}$ 的距離為 ${target_distance}$，"
+                f"且 ${condition_latex}$，試求 ${param_name}$ 之值。"
+            )
         return (
             f"坐標平面上，若兩平行線 ${line_1}$ 與 ${line_2}$ 的距離為 ${target_distance}$，"
-            f"且 ${parameter_condition}$，試求 ${param_name}$ 之值。"
+            f"試求 ${param_name}$ 之值。"
         )
 
     if task_type == "area_using_parallel_distance":
@@ -1539,13 +1982,16 @@ def _build_line_equation_question_text(
             f"若 $\\overline{{BC}}$ 的長為 ${segment_length}$，試求 {triangle_abc} 的面積。"
         )
 
-    if task_type == "parallel_lines_distance_single_choice":
+    if task_type == "slope_and_point_line_distance_parameter_choice":
         line_expr = _format_latex_math_text(givens.get("line_expression") or "")
         slope = _format_latex_math_text(givens.get("slope") or "")
         origin_distance = _format_latex_math_text(givens.get("origin_distance") or "")
-        a_value = givens.get("a_value")
+        if not line_expr or not slope or not origin_distance:
+            raise ValueError(
+                "required_line_task_slot_missing:slope_and_point_line_distance_parameter_choice:givens"
+            )
         return (
-            f"已知 $a>0$、$k>0$，且本題 $a={a_value}$。若直線 $L: {line_expr}$ 的斜率為 ${slope}$，"
+            f"已知 $k>0$。若直線 $L: {line_expr}$ 的斜率為 ${slope}$，"
             f"且點 $(0,0)$ 到直線 $L$ 的距離為 ${origin_distance}$，則 $a+k=$？"
         )
 
@@ -3267,10 +3713,10 @@ def convert_domain_matrix_to_question_payload(
         "distance_from_point_to_line_parameter",
         "distance_from_point_to_line_parameter_single_choice_scalar",
         "compare_point_to_line_distances",
+        "slope_and_point_line_distance_parameter_choice",
         "distance_between_parallel_lines",
         "solve_parameter_from_parallel_distance",
         "construct_parallel_line_at_distance",
-        "parallel_lines_distance_single_choice",
         "area_using_parallel_distance",
     }:
         return _finalize_question_payload(
@@ -4034,10 +4480,23 @@ def convert_domain_matrix_to_question_payload(
             answer.get("part_labels"),
             part_map if isinstance(part_map, dict) else {},
         )
+        domain_result = matrix.get("domain_result") if isinstance(matrix.get("domain_result"), dict) else {}
+        label_context = {
+            "find": givens.get("find") or domain_result.get("find"),
+            "target_angle": givens.get("target_angle")
+            or givens.get("target_angle_degrees")
+            or domain_result.get("target_angle"),
+            "angle_name": givens.get("angle_name") or domain_result.get("angle_name"),
+            "angle_vertex": givens.get("angle_vertex") or domain_result.get("angle_vertex"),
+            "vertex": givens.get("vertex") or domain_result.get("vertex"),
+            "question_text": question_text,
+            "question": question_text,
+        }
         answer_contract["parts"] = _multi_part_contract_parts(
             part_map,
             part_labels=part_labels or None,
             domain_operation=str(op or problem_type_id or ""),
+            label_context=label_context,
         )
         from core.gencode.multipart_stem_contract import extract_stem_structure as _extract_stem
 
@@ -4170,6 +4629,17 @@ def convert_domain_matrix_to_question_payload(
         "validation_facts": validation_facts,
         "generator_key": generator_key or component_id,
     }
+    if isinstance(answer_contract.get("parts"), list):
+        answer_contract["parts"] = _humanize_answer_contract_parts(
+            answer_contract.get("parts"),
+            domain_operation=str(op or problem_type_id or ""),
+            label_context={
+                "question_text": question_text,
+                "question": question_text,
+                "find": (givens.get("find") if isinstance(givens, dict) else None),
+            },
+        )
+        payload_out["answer_contract"] = answer_contract
     if stem_structure and stem_structure.get("items"):
         payload_out["stem_structure"] = stem_structure
         meta = payload_out.get("metadata")

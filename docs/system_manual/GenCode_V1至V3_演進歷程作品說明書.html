@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>GenCode V1～V3 開發與演進歷程｜從失敗到三代架構演進</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E5E7EB;
+    color: #1F2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #FFFFFF;
+    padding: 12mm 14mm 10mm 14mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 8mm auto;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  .page-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4.2mm;
+    flex: 1;
+  }
+
+  /* Header */
+  .doc-header {
+    border-bottom: 1.5pt solid #1E3A5F;
+    padding-bottom: 2.8mm;
+  }
+  .doc-kicker {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #1F6F5B;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8mm;
+  }
+  .doc-header h1 {
+    font-size: 19pt;
+    font-weight: 700;
+    color: #0F2942;
+    line-height: 1.22;
+    margin-bottom: 1.4mm;
+  }
+  .doc-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.8pt;
+    color: #475569;
+  }
+
+  .running-top {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 1.8mm;
+    font-size: 9.8pt;
+    color: #475569;
+  }
+  .running-top strong { color: #1E3A5F; }
+
+  /* Motivation Box */
+  .intro-box {
+    background: #F8FAFC;
+    border: 0.6pt solid #E2E8F0;
+    border-left: 3.2pt solid #1E3A5F;
+    border-radius: 1.8mm;
+    padding: 3mm 3.8mm;
+    font-size: 10.8pt;
+    line-height: 1.54;
+    color: #1F2937;
+  }
+  .intro-box .sec-tag {
+    font-weight: 700;
+    color: #1E3A5F;
+    margin-right: 1mm;
+  }
+
+  /* Diagrams */
+  .diagram-wrap {
+    border: 0.75pt solid #CBD5E1;
+    border-radius: 2mm;
+    padding: 2.5mm 2.5mm 2mm 2.5mm;
+    background: #FFFFFF;
+  }
+  .diagram-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .diagram-cap {
+    font-size: 9.6pt;
+    color: #475569;
+    margin-top: 1.5mm;
+    text-align: center;
+  }
+
+  /* Stage Block (Natural height, NO flex:1 stretching!) */
+  .stage-block {
+    border: 0.75pt solid #CBD5E1;
+    border-top: 2.8pt solid #991B1B;
+    border-radius: 2mm;
+    padding: 3mm 3.8mm;
+    background: #FFFFFF;
+  }
+  .stage-block.v2 { border-top-color: #B45309; }
+  .stage-block.v3 { border-top-color: #1F6F5B; background: #FCFDFD; }
+
+  .stage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2mm;
+  }
+  .stage-head h2 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0F2942;
+  }
+  .stage-badge {
+    font-size: 9pt;
+    font-weight: 700;
+    padding: 0.4mm 2.2mm;
+    border-radius: 1.2mm;
+    color: #991B1B;
+    background: #FEE2E2;
+    white-space: nowrap;
+  }
+  .stage-block.v2 .stage-badge { color: #92400E; background: #FEF3C7; }
+  .stage-block.v3 .stage-badge { color: #065F46; background: #D1FAE5; }
+
+  .question-quote {
+    background: #FEF2F2;
+    border-left: 3pt solid #991B1B;
+    padding: 2mm 3mm;
+    margin-bottom: 2.2mm;
+    border-radius: 1.2mm;
+  }
+  .stage-block.v2 .question-quote {
+    background: #FFFBEB;
+    border-left-color: #B45309;
+  }
+  .stage-block.v3 .question-quote {
+    background: #ECFDF5;
+    border-left-color: #1F6F5B;
+  }
+  .question-quote .q-title {
+    font-size: 11.4pt;
+    font-weight: 700;
+    color: #991B1B;
+    margin-bottom: 0.6mm;
+  }
+  .stage-block.v2 .question-quote .q-title { color: #92400E; }
+  .stage-block.v3 .question-quote .q-title { color: #065F46; }
+  .question-quote p {
+    font-size: 10.6pt;
+    line-height: 1.5;
+    color: #1F2937;
+  }
+
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8mm;
+  }
+  .step-row {
+    display: grid;
+    grid-template-columns: 23mm 1fr;
+    gap: 2.2mm;
+    font-size: 10.6pt;
+    line-height: 1.52;
+  }
+  .step-label {
+    font-weight: 700;
+    color: #1E3A5F;
+    white-space: nowrap;
+  }
+  .stage-block.v1 .step-label.fail { color: #991B1B; }
+  .stage-block.v2 .step-label.fail { color: #B45309; }
+  .stage-block.v3 .step-label.ok { color: #065F46; }
+
+  /* Page 2 Outcomes & Trade-offs */
+  .outcomes-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 2mm;
+    padding: 3mm 3.8mm;
+    background: #F8FAFC;
+  }
+  .outcomes-card h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0F2942;
+    margin-bottom: 2mm;
+  }
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+    margin-bottom: 2.4mm;
+  }
+  .metric-box {
+    background: #FFFFFF;
+    border: 0.6pt solid #CBD5E1;
+    border-radius: 1.5mm;
+    padding: 2mm 2.6mm;
+  }
+  .metric-val {
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: #1E3A5F;
+    line-height: 1.2;
+  }
+  .metric-lbl {
+    font-size: 9.2pt;
+    color: #475569;
+    margin-top: 0.5mm;
+  }
+  .tradeoff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5mm;
+    font-size: 10.3pt;
+    line-height: 1.48;
+    color: #1F2937;
+    padding-left: 4.5mm;
+  }
+
+  /* Personal Engineering Reflection */
+  .reflect-card {
+    border: 0.75pt solid #94A3B8;
+    border-left: 3.2pt solid #1F6F5B;
+    border-radius: 2mm;
+    padding: 3mm 3.8mm;
+    background: #FFFFFF;
+  }
+  .reflect-card h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #065F46;
+    margin-bottom: 1.5mm;
+  }
+  .reflect-card p {
+    font-size: 10.7pt;
+    line-height: 1.54;
+    color: #1F2937;
+  }
+
+  /* Footer */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 0.75pt solid #CBD5E1;
+    padding-top: 1.8mm;
+    margin-top: 3mm;
+    font-size: 9.2pt;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+  .page-footer .pnum {
+    font-weight: 700;
+    color: #0F2942;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: 我的問題解決歷程 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="doc-header">
+      <div class="doc-kicker">大學特殊選才面試作品說明書｜個人工程思考與架構演進</div>
+      <h1>GenCode V1～V3 開發與演進歷程：從失敗到三代架構演進</h1>
+      <div class="doc-meta">
+        <span>作者：葉陽甫（MathProject 開發者）</span>
+        <span>核對依據：Git 歷史、GenCode V2/V3 規格與實機程式</span>
+      </div>
+    </div>
+
+    <div class="intro-box">
+      <span class="sec-tag">設計動機｜</span>這個專案源自父親在技術型高中教數學的真實困擾：紙本題庫題數有限，學生反覆練習容易背答案，但老師不可能人工編寫數百道變化題。我嘗試將「一道題」改成「一支參數化的 Python 出題程式」，每次代入不同參數就能產生新題並同步算出答案。但在實作中我發現，讓 AI 寫出程式並不難；真正困難的，是在失敗中看清問題根源並重新設計架構。
+    </div>
+
+    <!-- Enlarged V1 -> V2 -> V3 Architecture Evolution Diagram (Concise, Non-Redundant) -->
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 760 172" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="ar-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+        </defs>
+
+        <!-- V1 -->
+        <rect x="6" y="8" width="226" height="156" rx="7" fill="#FEFBFB" stroke="#991B1B" stroke-width="1.6"/>
+        <rect x="6" y="8" width="226" height="28" rx="6" fill="#991B1B"/>
+        <text x="119" y="27" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">V1｜單體式生成</text>
+        <rect x="20" y="48" width="198" height="44" rx="5" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.1"/>
+        <text x="119" y="67" text-anchor="middle" fill="#7F1D1D" font-size="12" font-weight="700">1 個 Skill ＝ 1 支 Python</text>
+        <text x="119" y="84" text-anchor="middle" fill="#7F1D1D" font-size="10.8">全題型耦合（已含 Healer）</text>
+        <text x="119" y="116" text-anchor="middle" fill="#991B1B" font-size="11.5" font-weight="700">核心瓶頸：粒度過大</text>
+        <text x="119" y="137" text-anchor="middle" fill="#475569" font-size="11">單題出錯拖垮整支程式</text>
+        <text x="119" y="155" text-anchor="middle" fill="#1E3A5F" font-size="10.8" font-weight="700">改版方向 → 縮小為逐題生成</text>
+
+        <line x1="234" y1="86" x2="260" y2="86" stroke="#475569" stroke-width="2.2" marker-end="url(#ar-s)"/>
+
+        <!-- V2 -->
+        <rect x="266" y="8" width="228" height="156" rx="7" fill="#FFFDF7" stroke="#B45309" stroke-width="1.6"/>
+        <rect x="266" y="8" width="228" height="28" rx="6" fill="#B45309"/>
+        <text x="380" y="27" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">V2｜逐題拆解＋共用運算</text>
+        <rect x="280" y="48" width="200" height="44" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.1"/>
+        <text x="380" y="67" text-anchor="middle" fill="#78350F" font-size="11.8" font-weight="700">逐題獨立 ＋ Domain Function</text>
+        <text x="380" y="84" text-anchor="middle" fill="#92400E" font-size="10.6">初步建立規格與契約，隔離錯誤</text>
+        <text x="380" y="116" text-anchor="middle" fill="#B45309" font-size="11.5" font-weight="700">新瓶頸：AI 輸出規格不一致</text>
+        <text x="380" y="137" text-anchor="middle" fill="#475569" font-size="10.8">選項排版、小題編號與解析各異</text>
+        <text x="380" y="155" text-anchor="middle" fill="#1E3A5F" font-size="10.8" font-weight="700">改版方向 → 標準化原型組合</text>
+
+        <line x1="496" y1="86" x2="522" y2="86" stroke="#475569" stroke-width="2.2" marker-end="url(#ar-s)"/>
+
+        <!-- V3 -->
+        <rect x="528" y="8" width="226" height="156" rx="7" fill="#F7FBFA" stroke="#1F6F5B" stroke-width="1.8"/>
+        <rect x="528" y="8" width="226" height="28" rx="6" fill="#1F6F5B"/>
+        <text x="641" y="27" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="700">V3｜標準化組合與驗證</text>
+        <rect x="542" y="48" width="198" height="44" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.1"/>
+        <text x="641" y="67" text-anchor="middle" fill="#065F46" font-size="11.8" font-weight="700">延續逐題＋Domain 強化標準</text>
+        <text x="641" y="84" text-anchor="middle" fill="#065F46" font-size="10.6">契約 · Registry · 獨立驗證</text>
+        <text x="641" y="116" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">正式上線：技高 487 元件</text>
+        <text x="641" y="137" text-anchor="middle" fill="#475569" font-size="10.8">格式一致，前端整合與維護穩定</text>
+        <text x="641" y="155" text-anchor="middle" fill="#065F46" font-size="10.8" font-weight="700">現行花蓮高商課堂運作中</text>
+      </svg>
+      <div class="diagram-cap">圖 1｜GenCode 三代演進總覽：每次改版皆由真實失敗驅動，逐步從縮小粒度走向標準化元件組合。</div>
+    </div>
+
+    <!-- Stage V1 -->
+    <div class="stage-block v1">
+      <div class="stage-head">
+        <h2>V1｜從失敗中發現問題</h2>
+        <span class="stage-badge">探索期・一個 Skill 一支程式</span>
+      </div>
+      <div class="question-quote">
+        <div class="q-title">「問題真的只是 AI 不夠聰明嗎？」</div>
+        <p>原本我以為只要改善 Prompt 或加強 Healer，就能解決程式生成失敗。但後來發現，將所有題型集中在一支程式，本身就是架構上的問題。</p>
+      </div>
+      <div class="step-list">
+        <div class="step-row">
+          <span class="step-label fail">實作與失敗</span>
+          <span>單元只有兩三種題型時運作順利；但擴充到十幾種題型後，即使已配備 AST 與 Regex 自動修復機制（Healer），仍頻繁因單一複雜題型出錯導致整支程式失效，甚至反覆重生成依然卡死。</span>
+        </div>
+        <div class="step-row">
+          <span class="step-label">根因分析</span>
+          <span>追查紀錄後我意識到，單支程式承載過多分支會讓除錯與維護成本急遽放大，事後修補只會越補越亂——必須先從架構縮小生成粒度。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage V2 -->
+    <div class="stage-block v2">
+      <div class="stage-head">
+        <h2>V2｜改變問題的處理方式</h2>
+        <span class="stage-badge">重構期・逐題拆解與共用運算</span>
+      </div>
+      <div class="question-quote">
+        <div class="q-title">「既然任務太複雜，能不能拆小並抽離共用運算？」</div>
+        <p>我將 Skill 拆為逐題獨立程式，並把重複的數學運算抽離成共用 Domain Function，成功隔離錯誤與重用邏輯；但上線後卻發現，AI 自由生成的題目格式仍各自為政。</p>
+      </div>
+      <div class="step-list">
+        <div class="step-row">
+          <span class="step-label">解決與突破</span>
+          <span>在 V2 除了逐題生成與抽離共用 Domain Function，也開始建立初步的題型規格（ProblemTypeSpec）與答案契約，有效降低生成複雜度並避免「一題錯、全單元失效」。</span>
+        </div>
+        <div class="step-row">
+          <span class="step-label fail">新的挑戰</span>
+          <span>即使各支程式都能執行，AI 生成的題目結構卻仍高度不一致——例如選擇題有時一選項一行、有時四選項擠成一行；問法、答案格式、小題編號與解析寫法也各異，導致前端整合與維護十分困難。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>GenCode V1～V3 開發與演進歷程｜葉陽甫</span>
+    <span class="pnum">1 / 2</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: 我的設計突破 ==================== -->
+<section class="page">
+  <div class="page-content">
+    <div class="running-top">
+      <strong>GenCode V1～V3 開發與演進歷程：從失敗到三代架構演進</strong>
+      <span>作者：葉陽甫</span>
+    </div>
+
+    <!-- Stage V3 Inspiration -->
+    <div class="stage-block v3">
+      <div class="stage-head">
+        <h2>V3｜從生活觀察得到設計靈感</h2>
+        <span class="stage-badge">現行正式系統・標準化組合與驗證</span>
+      </div>
+      <div class="question-quote">
+        <div class="q-title">「能不能像西堤套餐一樣，先標準化規格再搭配既有元件組合？」</div>
+        <p>我開始思考，能否預先設計好標準化的題型原型、答案規範與解析格式，再搭配 V2 已抽離的 Domain Function 進行組合，而不是讓 AI 每次自由決定整支程式的結構。</p>
+      </div>
+      <div class="step-list">
+        <div class="step-row">
+          <span class="step-label ok">強化與收斂</span>
+          <span>V3 延續 V2 的 Domain Function 與逐題生成架構，進一步將題型原型、答案契約與解析格式全面標準化，透過 Registry 限制合法組合並統一共用判題，再以獨立驗證與 20 組種子沙盒把關受控發布。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW: V3 Composable Architecture Diagram (Tasty Set-Meal Concept) -->
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+        <defs>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/>
+          </marker>
+          <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+          </marker>
+        </defs>
+
+        <!-- Outer Frame -->
+        <rect x="6" y="6" width="748" height="218" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="20" y="27" fill="#0F2942" font-size="13" font-weight="700">V3 組合式架構示意圖（借鏡西堤套餐的標準化分工）</text>
+
+        <!-- Row 1: Three Standardized Building Blocks -->
+        <rect x="24" y="40" width="220" height="58" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="134" y="63" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">數學運算核心（Domain）</text>
+        <text x="134" y="83" text-anchor="middle" fill="#1E3A5F" font-size="11">主餐｜程式精確求解，跨題重用</text>
+
+        <rect x="270" y="40" width="220" height="58" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="380" y="63" text-anchor="middle" fill="#0F2942" font-size="12.8" font-weight="700">標準題型與解析規範（Contract）</text>
+        <text x="380" y="83" text-anchor="middle" fill="#1E3A5F" font-size="10.8">標準配方｜統一選項、編號與解析</text>
+
+        <rect x="516" y="40" width="220" height="58" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+        <text x="626" y="63" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">判題機制（Checker）</text>
+        <text x="626" y="83" text-anchor="middle" fill="#1E3A5F" font-size="11">檢核標準｜符號數學等價判分</text>
+
+        <!-- Connectors converging into Registry / Generator -->
+        <path d="M 134 98 L 134 114 L 626 114 L 626 98" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+        <line x1="380" y1="98" x2="380" y2="128" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ab)"/>
+        <rect x="276" y="104" width="208" height="19" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.8"/>
+        <text x="380" y="117" text-anchor="middle" fill="#1E3A5F" font-size="10.5" font-weight="700">經 Registry 檢查相容後組合</text>
+
+        <!-- Row 2: Per-question Generator -->
+        <rect x="130" y="132" width="500" height="36" rx="6" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.6"/>
+        <text x="380" y="155" text-anchor="middle" fill="#065F46" font-size="12.8" font-weight="700">逐題 Generator（料理組題）｜一題一元件，依 seed 參數化組裝題幹與圖形</text>
+
+        <line x1="380" y1="168" x2="380" y2="182" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag)"/>
+
+        <!-- Row 3: Independent Verification & Controlled Release -->
+        <rect x="24" y="185" width="346" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3"/>
+        <text x="197" y="204" text-anchor="middle" fill="#78350F" font-size="11.5" font-weight="700">品管抽檢｜獨立 Validator 驗算 ＋ 20 組種子沙盒測試</text>
+
+        <line x1="370" y1="200" x2="394" y2="200" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag)"/>
+
+        <rect x="398" y="185" width="338" height="30" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.4"/>
+        <text x="567" y="204" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="700">核准上架｜新增核心人工 Promotion · 逐題過關 Publish</text>
+      </svg>
+      <div class="diagram-cap">圖 2｜V3 元件組合流程：將數學計算、規格與判題拆解標準化，再透過獨立驗證與雙層關卡控制上線品質。</div>
+    </div>
+
+    <!-- Real Outcomes & Design Trade-offs -->
+    <div class="outcomes-card">
+      <h3>實作成果與設計取捨</h3>
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">487 個元件</div>
+          <div class="metric-lbl">技高數學 B1–B4 已發布（2026-10-24）</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">2 班 / 50 位學生</div>
+          <div class="metric-lbl">花蓮高商實際課堂與課後使用</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">1,787 筆作答</div>
+          <div class="metric-lbl">累積真實作答紀錄（2026-12-01）</div>
+        </div>
+      </div>
+      <ul class="tradeoff-list">
+        <li><strong>不追求 100% 自動生成：</strong>若個別題目暫時無法通過驗證，不硬寫特例放行；僅在課本原題完整且符合使用條件時，才以原題作為 Fallback 保護，守住不給錯題的底線。</li>
+        <li><strong>有限測試不等於形式化證明：</strong>獨立 Validator 與 20 組種子測試能顯著降低出題錯誤風險，但本質仍屬有限抽樣，無法宣稱已完全消除所有數學錯誤。</li>
+        <li><strong>正確性優先於全自動擴充：</strong>新增數學運算核心仍保留人工審核 Promotion 關卡，犧牲部分擴充速度以換取教學正確性；目前亦尚無對照實驗驗證學習成效提升，為後續待補齊之研究缺口。</li>
+      </ul>
+    </div>
+
+    <!-- Personal Engineering Reflection -->
+    <div class="reflect-card">
+      <h3>我的工程反思</h3>
+      <p>
+        回顧 V1 到 V3 的演進，我最大的收穫不是做出了多少支程式，而是學會面對不穩定的 AI 生成能力時，不盲目依賴更強的模型或加長 Prompt，而是先停下來找出失敗的結構性根因。透過<strong>縮小粒度、職責分離、標準化組合與獨立驗證</strong>，把不確定性收斂在可控的工程邊界內，並在真實課堂的回饋中持續修正自己的設計。
+      </p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>GenCode V1～V3 開發與演進歷程｜葉陽甫</span>
+    <span class="pnum">2 / 2</span>
+  </div>
+</section>
+
+</body>
+</html>

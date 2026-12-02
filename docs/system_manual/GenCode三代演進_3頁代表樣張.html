@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>GenCode 自動出題引擎三代演進 — 3頁代表性樣張</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #E5E7EB;
+    color: #1F2937;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto 8mm auto;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+
+  .page.odd  { padding: 8mm 12mm 7mm 14mm; }
+  .page.even { padding: 8mm 14mm 7mm 12mm; }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .page { margin: 0; box-shadow: none; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  /* Running Header */
+  .running-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 0.75pt solid #CBD5E1;
+    padding-bottom: 1.8mm;
+    margin-bottom: 2.5mm;
+    font-size: 10pt;
+    color: #475569;
+    flex-shrink: 0;
+  }
+  .running-header .ch-label {
+    font-weight: 700;
+    color: #1E3A5F;
+  }
+  .running-header .sample-tag {
+    font-size: 9.5pt;
+    color: #1E3A5F;
+    border: 0.75pt solid #94A3B8;
+    padding: 0.4mm 2.2mm;
+    border-radius: 1.5mm;
+    font-weight: 600;
+  }
+
+  /* Title Row */
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4mm;
+    margin-bottom: 2.5mm;
+    flex-shrink: 0;
+  }
+  .title-row h1 {
+    font-size: 24pt;
+    font-weight: 700;
+    color: #0F2942;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .title-row .subtitle-meta {
+    font-size: 10.8pt;
+    color: #475569;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  /* Page 1: V1 -> V2 -> V3 Evolution Layout */
+  .evo-svg-box {
+    width: 100%;
+    height: 104mm;
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    background: #FFFFFF;
+    padding: 1.5mm;
+    margin-bottom: 3mm;
+    flex-shrink: 0;
+  }
+  .evo-svg-box svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .evo-cards {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4mm;
+    min-height: 0;
+  }
+  .evo-card {
+    border: 0.75pt solid #CBD5E1;
+    border-top: 3pt solid #991B1B;
+    border-radius: 2mm;
+    padding: 2.4mm 3.2mm;
+    background: #FEFBFB;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2mm;
+  }
+  .evo-card.v2 { border-top-color: #B45309; background: #FFFDF7; }
+  .evo-card.v3 { border-top-color: #1F6F5B; background: #F7FBFA; }
+  .evo-card h3 {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0F2942;
+  }
+  .evo-card p {
+    font-size: 12pt;
+    line-height: 1.42;
+    color: #1F2937;
+  }
+  .evo-card .meta-note {
+    font-size: 10.5pt;
+    color: #475569;
+    margin-top: auto;
+    border-top: 0.5pt dashed #CBD5E1;
+    padding-top: 1mm;
+  }
+
+  /* Page 2: GenCode V3 Architecture */
+  .arch-box {
+    width: 100%;
+    height: 102mm;
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    background: #FFFFFF;
+    padding: 1.2mm;
+    margin-bottom: 2mm;
+    flex-shrink: 0;
+  }
+  .arch-box svg {
+    width: 100%;
+    height: 100%;
+  }
+  .role-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.6pt;
+    flex-shrink: 0;
+  }
+  .role-table th {
+    background: #EFF6FF;
+    color: #0F2942;
+    font-weight: 700;
+    text-align: left;
+    padding: 1.1mm 2.2mm;
+    border: 0.75pt solid #CBD5E1;
+  }
+  .role-table td {
+    padding: 1.05mm 2.2mm;
+    border: 0.75pt solid #CBD5E1;
+    color: #1F2937;
+    line-height: 1.28;
+    vertical-align: top;
+  }
+  .role-table td.term {
+    font-weight: 700;
+    color: #1E3A5F;
+    white-space: nowrap;
+  }
+  .analogy-note {
+    font-size: 10.2pt;
+    line-height: 1.32;
+    color: #475569;
+    margin-top: 1.8mm;
+    padding-left: 2.5mm;
+    border-left: 2.5pt solid #64748B;
+  }
+
+  /* Page 3: Real Walkthrough Layout */
+  .walkthrough-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 134mm 1fr;
+    gap: 5mm;
+    min-height: 0;
+  }
+  .left-screens {
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+    min-height: 0;
+  }
+  .screen-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1mm;
+  }
+  .panel-label {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #0F2942;
+    border-left: 3pt solid #1E3A5F;
+    padding-left: 2.2mm;
+  }
+  .panel-label.green { border-left-color: #1F6F5B; color: #065F46; }
+  .screen-16x9 {
+    width: 128mm;
+    height: 72mm; /* Exact 16:9 */
+    border: 1pt solid #CBD5E1;
+    border-radius: 2mm;
+    overflow: hidden;
+    background: #F8FAFC;
+    box-shadow: 0 1mm 3mm rgba(15,41,66,0.08);
+  }
+  .screen-16x9 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .right-trace {
+    display: flex;
+    flex-direction: column;
+    gap: 2.8mm;
+    min-height: 0;
+  }
+  .trace-card {
+    border: 0.75pt solid #CBD5E1;
+    border-left: 3pt solid #1E3A5F;
+    border-radius: 2mm;
+    padding: 2.5mm 3.2mm;
+    background: #F8FAFC;
+  }
+  .trace-card.green { border-left-color: #1F6F5B; background: #F7FBFA; }
+  .trace-card h3 {
+    font-size: 12.8pt;
+    font-weight: 700;
+    color: #0F2942;
+    margin-bottom: 1mm;
+  }
+  .trace-card p, .trace-card li {
+    font-size: 11.8pt;
+    line-height: 1.42;
+    color: #1F2937;
+  }
+  .trace-card ul {
+    padding-left: 4.5mm;
+  }
+  .seed-box {
+    background: #FFFFFF;
+    border: 0.75pt solid #CBD5E1;
+    border-radius: 1.5mm;
+    padding: 1.8mm 2.5mm;
+    margin-top: 1.2mm;
+    font-size: 11.2pt;
+    line-height: 1.42;
+    color: #1F2937;
+  }
+  .seed-tag {
+    display: inline-block;
+    background: #EFF6FF;
+    color: #1E3A5F;
+    font-weight: 700;
+    font-size: 10pt;
+    padding: 0.2mm 1.5mm;
+    border-radius: 1mm;
+    margin-right: 1mm;
+  }
+  .seed-tag.live {
+    background: #D1FAE5;
+    color: #065F46;
+  }
+
+  /* Running Footer */
+  .running-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 0.75pt solid #CBD5E1;
+    padding-top: 1.8mm;
+    margin-top: 2mm;
+    font-size: 10pt;
+    color: #64748B;
+    flex-shrink: 0;
+  }
+  .running-footer .page-num {
+    font-weight: 700;
+    color: #0F2942;
+    font-size: 11pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 (P.30): GenCode 三代演進比較 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">05｜核心技術與問題解決：GenCode 自動出題引擎演進</span>
+    <span class="sample-tag">GenCode 樣張 1 / 3（三代架構對照）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>GenCode 三代演進：從單體式到組合式</h1>
+    <span class="subtitle-meta">職責區分：教材匯入處理內容結構化，GenCode 處理可驗證的出題程式生成</span>
+  </div>
+
+  <div class="evo-svg-box">
+    <svg viewBox="0 0 1120 390" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+      <defs>
+        <marker id="ar-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#991B1B"/>
+        </marker>
+        <marker id="ar-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+        </marker>
+        <marker id="ar-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/>
+        </marker>
+      </defs>
+
+      <!-- V1 Panel -->
+      <rect x="12" y="10" width="340" height="370" rx="8" fill="#FEFBFB" stroke="#991B1B" stroke-width="1.6"/>
+      <rect x="12" y="10" width="340" height="34" rx="6" fill="#991B1B"/>
+      <text x="182" y="32" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">V1｜單體式生成（歷史架構示意）</text>
+
+      <rect x="36" y="60" width="292" height="44" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2"/>
+      <text x="182" y="80" text-anchor="middle" fill="#0F2942" font-size="13" font-weight="700">整個數學 Skill（全部題型）</text>
+      <text x="182" y="96" text-anchor="middle" fill="#64748B" font-size="11">題型 1 + 題型 2 + … + 題型 N</text>
+
+      <line x1="182" y1="104" x2="182" y2="128" stroke="#991B1B" stroke-width="1.8" marker-end="url(#ar-r)"/>
+
+      <rect x="36" y="132" width="292" height="110" rx="6" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.4"/>
+      <text x="182" y="156" text-anchor="middle" fill="#7F1D1D" font-size="13.5" font-weight="700">單一支龐大 Python 程式</text>
+      <text x="182" y="178" text-anchor="middle" fill="#7F1D1D" font-size="11.8">所有題型邏輯、公式與答案耦合在一起</text>
+      <rect x="56" y="192" width="252" height="36" rx="4" fill="#FFFFFF" stroke="#B91C1C" stroke-dasharray="4,3"/>
+      <text x="182" y="214" text-anchor="middle" fill="#991B1B" font-size="11.5" font-weight="700">單一題型 Bug → 整支 Skill 無法執行</text>
+
+      <line x1="182" y1="242" x2="182" y2="266" stroke="#991B1B" stroke-width="1.8" marker-end="url(#ar-r)"/>
+
+      <rect x="36" y="270" width="292" height="42" rx="5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+      <text x="182" y="295" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">已有 AST / Regex Healer 與沙盒驗證</text>
+
+      <text x="182" y="340" text-anchor="middle" fill="#991B1B" font-size="12" font-weight="700">瓶頸：複雜題型導致整個 Skill 反覆失敗</text>
+      <text x="182" y="360" text-anchor="middle" fill="#475569" font-size="11.5">缺乏細粒度隔離，修復與維護成本高</text>
+
+      <!-- Arrow V1 -> V2 -->
+      <line x1="354" y1="195" x2="384" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#ar-a)"/>
+
+      <!-- V2 Panel -->
+      <rect x="388" y="10" width="344" height="370" rx="8" fill="#FFFDF7" stroke="#B45309" stroke-width="1.6"/>
+      <rect x="388" y="10" width="344" height="34" rx="6" fill="#B45309"/>
+      <text x="560" y="32" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">V2｜逐題生成與規格化（歷史架構示意）</text>
+
+      <rect x="410" y="60" width="300" height="46" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.3"/>
+      <text x="560" y="80" text-anchor="middle" fill="#78350F" font-size="13" font-weight="700">建立規格權威層（V2 即導入）</text>
+      <text x="560" y="97" text-anchor="middle" fill="#92400E" font-size="11.2">ProblemTypeSpec · Answer Contract · Template Slot</text>
+
+      <line x1="560" y1="106" x2="560" y2="128" stroke="#B45309" stroke-width="1.8" marker-end="url(#ar-a)"/>
+
+      <!-- Per-question isolated boxes -->
+      <rect x="410" y="132" width="92" height="72" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.3"/>
+      <text x="456" y="158" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">題目 1</text>
+      <text x="456" y="177" text-anchor="middle" fill="#475569" font-size="10.8">獨立生成</text>
+      <text x="456" y="193" text-anchor="middle" fill="#065F46" font-size="10.5">PASS</text>
+
+      <rect x="514" y="132" width="92" height="72" rx="5" fill="#FEE2E2" stroke="#991B1B" stroke-width="1.3"/>
+      <text x="560" y="158" text-anchor="middle" fill="#991B1B" font-size="12" font-weight="700">題目 2</text>
+      <text x="560" y="177" text-anchor="middle" fill="#991B1B" font-size="10.8">單題失敗</text>
+      <text x="560" y="193" text-anchor="middle" fill="#991B1B" font-size="10.5">局部隔離</text>
+
+      <rect x="618" y="132" width="92" height="72" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.3"/>
+      <text x="664" y="158" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">題目 3</text>
+      <text x="664" y="177" text-anchor="middle" fill="#475569" font-size="10.8">獨立生成</text>
+      <text x="664" y="193" text-anchor="middle" fill="#065F46" font-size="10.5">PASS</text>
+
+      <line x1="560" y1="204" x2="560" y2="230" stroke="#B45309" stroke-width="1.8" marker-end="url(#ar-a)"/>
+
+      <rect x="410" y="234" width="300" height="76" rx="5" fill="#FFFFFF" stroke="#B45309" stroke-width="1.2"/>
+      <text x="560" y="257" text-anchor="middle" fill="#0F2942" font-size="12.5" font-weight="700">分層 Gate ＋ 薄入口外殼（Thin Facade）</text>
+      <text x="560" y="277" text-anchor="middle" fill="#475569" font-size="11.2">區分來源／題型／技能層級，單題異常不阻擋整單元</text>
+      <text x="560" y="295" text-anchor="middle" fill="#475569" font-size="11.2">skills/*.py 僅留薄入口，穿透執行插槽</text>
+
+      <text x="560" y="340" text-anchor="middle" fill="#B45309" font-size="12" font-weight="700">新課題：跨題型數學運算仍重複開發</text>
+      <text x="560" y="360" text-anchor="middle" fill="#475569" font-size="11.5">需進一步將數學核心與組題流程解耦</text>
+
+      <!-- Arrow V2 -> V3 -->
+      <line x1="734" y1="195" x2="764" y2="195" stroke="#64748B" stroke-width="2.5" marker-end="url(#ar-g)"/>
+
+      <!-- V3 Panel -->
+      <rect x="768" y="10" width="340" height="370" rx="8" fill="#F7FBFA" stroke="#1F6F5B" stroke-width="1.8"/>
+      <rect x="768" y="10" width="340" height="34" rx="6" fill="#1F6F5B"/>
+      <text x="938" y="32" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700">V3｜組合式可驗證架構（現行正式系統）</text>
+
+      <rect x="790" y="58" width="296" height="50" rx="5" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.3"/>
+      <text x="938" y="79" text-anchor="middle" fill="#0F2942" font-size="12.8" font-weight="700">共用 Domain Operation ＋ Registry</text>
+      <text x="938" y="97" text-anchor="middle" fill="#1E3A5F" font-size="11">精確數學運算集中重用 · 僅允許已宣告相容組合</text>
+
+      <line x1="938" y1="108" x2="938" y2="128" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ar-g)"/>
+
+      <!-- Per-question Generators preserved in V3 -->
+      <rect x="790" y="132" width="92" height="56" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.3"/>
+      <text x="836" y="156" text-anchor="middle" fill="#065F46" font-size="11.8" font-weight="700">src_4521</text>
+      <text x="836" y="174" text-anchor="middle" fill="#475569" font-size="10.5">逐題 Generator</text>
+
+      <rect x="892" y="132" width="92" height="56" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.3"/>
+      <text x="938" y="156" text-anchor="middle" fill="#065F46" font-size="11.8" font-weight="700">src_4522</text>
+      <text x="938" y="174" text-anchor="middle" fill="#475569" font-size="10.5">逐題 Generator</text>
+
+      <rect x="994" y="132" width="92" height="56" rx="5" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.3"/>
+      <text x="1040" y="156" text-anchor="middle" fill="#065F46" font-size="11.8" font-weight="700">src_4523</text>
+      <text x="1040" y="174" text-anchor="middle" fill="#475569" font-size="10.5">逐題 Generator</text>
+
+      <line x1="938" y1="188" x2="938" y2="208" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ar-g)"/>
+
+      <rect x="790" y="212" width="296" height="48" rx="5" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.2"/>
+      <text x="938" y="233" text-anchor="middle" fill="#0F2942" font-size="12.5" font-weight="700">獨立 Validator ＋ 20 組種子 Sandbox</text>
+      <text x="938" y="250" text-anchor="middle" fill="#475569" font-size="11">異路徑驗算 · 正解／錯解／等價解檢核</text>
+
+      <line x1="938" y1="260" x2="938" y2="278" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ar-g)"/>
+
+      <rect x="790" y="282" width="296" height="40" rx="5" fill="#D1FAE5" stroke="#1F6F5B" stroke-width="1.4"/>
+      <text x="938" y="307" text-anchor="middle" fill="#065F46" font-size="12.2" font-weight="700">人工審核 Promotion ＋ Publish Gate 上線</text>
+
+      <text x="938" y="346" text-anchor="middle" fill="#065F46" font-size="12" font-weight="700">成果：兼顧數學能力重用與逐題隔離驗證</text>
+      <text x="938" y="364" text-anchor="middle" fill="#475569" font-size="11.2">正式發布技高 487 元件（2026-10-24）</text>
+    </svg>
+  </div>
+
+  <div class="evo-cards">
+    <div class="evo-card">
+      <h3>V1 遇到的問題</h3>
+      <p>早期一個 Skill 對應單一支 Python 程式，雖已配備 AST／Regex Healer，但題型增多後程式高度耦合，單題 Bug 易拖累整單元無法執行。</p>
+      <div class="meta-note">設計定位：探索 AI 能否自動產出可執行之出題程式</div>
+    </div>
+    <div class="evo-card v2">
+      <h3>V2 的改版突破</h3>
+      <p>將生成粒度縮小至個別教材題目，率先建立 ProblemTypeSpec、Answer Contract、Template Slot 與分層 Gate，有效隔離單題異常。</p>
+      <div class="meta-note">設計定位：以規格為權威，避免單題錯誤波及整個 Skill</div>
+    </div>
+    <div class="evo-card v3">
+      <h3>V3 的最終架構</h3>
+      <p>保留逐題 Generator 隔離優勢，抽離共用的 Domain Operation 並導入 Registry 相容檢查、獨立 Validator、沙盒測試與人工審核發布。</p>
+      <div class="meta-note">設計定位：在元件重用與數學可驗證性之間取得平衡</div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 30</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2 (P.31): GenCode V3 實際技術架構 ==================== -->
+<section class="page odd">
+  <div class="running-header">
+    <span class="ch-label">05｜核心技術與問題解決：GenCode 自動出題引擎演進</span>
+    <span class="sample-tag">GenCode 樣張 2 / 3（V3 實際技術架構）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>GenCode V3 實際技術架構與雙層發布關卡</h1>
+    <span class="subtitle-meta">區分「新增 Domain Operation 之 Promotion」與「逐題元件之 Publish Gate」</span>
+  </div>
+
+  <div class="arch-box">
+    <svg viewBox="0 0 1120 435" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+      <defs>
+        <marker id="ag-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E3A5F"/>
+        </marker>
+        <marker id="ag-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1F6F5B"/>
+        </marker>
+        <marker id="ag-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+        </marker>
+      </defs>
+
+      <!-- Main Row: Textbook Example -> ProblemTypeSpec -> Registry/Domain -> Per-Question Generator -> Validator/Sandbox -> Publish Gate -> Runtime -->
+      <rect x="14" y="14" width="1092" height="196" rx="8" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
+      <rect x="14" y="14" width="320" height="26" rx="4" fill="#1E3A5F"/>
+      <text x="26" y="32" fill="#FFFFFF" font-size="13.5" font-weight="700">主流程｜逐題元件生成、獨立驗證與 Publish Gate</text>
+
+      <!-- Node 1 -->
+      <rect x="28" y="58" width="128" height="82" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+      <text x="92" y="83" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">1. 教材例題</text>
+      <text x="92" y="103" text-anchor="middle" fill="#475569" font-size="11.2">V3 匯入封板</text>
+      <text x="92" y="121" text-anchor="middle" fill="#475569" font-size="11">來源雜湊鎖定</text>
+
+      <line x1="156" y1="99" x2="180" y2="99" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ag-b)"/>
+
+      <!-- Node 2 -->
+      <rect x="184" y="58" width="144" height="82" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.3"/>
+      <text x="256" y="83" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">2. 題型規格</text>
+      <text x="256" y="103" text-anchor="middle" fill="#475569" font-size="11.2">ProblemTypeSpec</text>
+      <text x="256" y="121" text-anchor="middle" fill="#475569" font-size="11">Answer Contract</text>
+
+      <line x1="328" y1="99" x2="352" y2="99" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ag-b)"/>
+
+      <!-- Node 3 -->
+      <rect x="356" y="58" width="166" height="82" rx="6" fill="#EFF6FF" stroke="#1E3A5F" stroke-width="1.5"/>
+      <text x="439" y="82" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">3. Domain Operation</text>
+      <text x="439" y="102" text-anchor="middle" fill="#1E3A5F" font-size="11.2">精確數學求解引擎</text>
+      <text x="439" y="121" text-anchor="middle" fill="#1E3A5F" font-size="11">經 Registry 相容檢查</text>
+
+      <line x1="522" y1="99" x2="546" y2="99" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ag-b)"/>
+
+      <!-- Node 4 -->
+      <rect x="550" y="58" width="150" height="82" rx="6" fill="#FFFFFF" stroke="#1F6F5B" stroke-width="1.5"/>
+      <text x="625" y="82" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">4. 逐題 Generator</text>
+      <text x="625" y="102" text-anchor="middle" fill="#475569" font-size="11.2">一題一元件 src_&lt;id&gt;</text>
+      <text x="625" y="121" text-anchor="middle" fill="#475569" font-size="11">參數化組題與視覺規格</text>
+
+      <line x1="700" y1="99" x2="724" y2="99" stroke="#1E3A5F" stroke-width="1.8" marker-end="url(#ag-b)"/>
+
+      <!-- Node 5 -->
+      <rect x="728" y="58" width="174" height="82" rx="6" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="1.4"/>
+      <text x="815" y="82" text-anchor="middle" fill="#0F2942" font-size="13.5" font-weight="700">5. Validator / Sandbox</text>
+      <text x="815" y="102" text-anchor="middle" fill="#475569" font-size="11.2">異路徑獨立驗算</text>
+      <text x="815" y="121" text-anchor="middle" fill="#475569" font-size="11">20 組種子正誤等價測試</text>
+
+      <line x1="902" y1="99" x2="926" y2="99" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag-g)"/>
+
+      <!-- Node 6 -->
+      <rect x="930" y="58" width="160" height="82" rx="6" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.6"/>
+      <text x="1010" y="82" text-anchor="middle" fill="#065F46" font-size="13.5" font-weight="700">6. Publish Gate</text>
+      <text x="1010" y="102" text-anchor="middle" fill="#065F46" font-size="11.2">編入正式 manifest</text>
+      <text x="1010" y="121" text-anchor="middle" fill="#065F46" font-size="11">→ 學生端練習 Runtime</text>
+
+      <!-- Verification note inside main box -->
+      <rect x="28" y="156" width="1062" height="40" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+      <text x="44" y="180" fill="#334155" font-size="12">
+        <tspan font-weight="700" fill="#0F2942">執行期判分（Checker）：</tspan>學生作答時，Runtime 依該題 Answer Contract 派發對應數學等價 Checker 判定正誤；未通過驗證之元件不予發布，改以課本原題 Fallback 保護。
+      </text>
+
+      <!-- Branch Row: New Domain Capability Promotion Gate -->
+      <rect x="14" y="234" width="1092" height="188" rx="8" fill="#FFFDF7" stroke="#B45309" stroke-width="1.5"/>
+      <rect x="14" y="234" width="440" height="26" rx="4" fill="#B45309"/>
+      <text x="26" y="252" fill="#FFFFFF" font-size="13.5" font-weight="700">能力擴充支線｜新增 Domain Operation 之受控 Promotion Gate</text>
+
+      <!-- Vertical connector from Domain Operation down to Branch -->
+      <path d="M 418 140 L 418 228" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#ag-o)"/>
+      <rect x="520" y="211" width="142" height="18" rx="3" fill="#FFFFFF"/>
+      <text x="591" y="224" text-anchor="middle" fill="#92400E" font-size="11" font-weight="700">既有能力不足時啟動</text>
+
+      <rect x="34" y="278" width="215" height="76" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+      <text x="141" y="302" text-anchor="middle" fill="#78350F" font-size="13.2" font-weight="700">A. Candidate 隔離開發</text>
+      <text x="141" y="322" text-anchor="middle" fill="#475569" font-size="11.2">於隔離區新增 Operation</text>
+      <text x="141" y="340" text-anchor="middle" fill="#475569" font-size="11">Domain Healer 最多修復 3 輪</text>
+
+      <line x1="249" y1="316" x2="281" y2="316" stroke="#B45309" stroke-width="1.8" marker-end="url(#ag-o)"/>
+
+      <rect x="285" y="278" width="225" height="76" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.3"/>
+      <text x="397" y="302" text-anchor="middle" fill="#78350F" font-size="13.2" font-weight="700">B. 獨立驗證與沙盒測試</text>
+      <text x="397" y="322" text-anchor="middle" fill="#475569" font-size="11.2">含竄改答案與退化輸入測試</text>
+      <text x="397" y="340" text-anchor="middle" fill="#475569" font-size="11">未通過則停留隔離區不發布</text>
+
+      <line x1="510" y1="316" x2="542" y2="316" stroke="#B45309" stroke-width="1.8" marker-end="url(#ag-o)"/>
+
+      <rect x="546" y="278" width="245" height="76" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.5"/>
+      <text x="668" y="302" text-anchor="middle" fill="#78350F" font-size="13.2" font-weight="700">C. 人工審核 Bundle</text>
+      <text x="668" y="322" text-anchor="middle" fill="#92400E" font-size="11.2">列出每檔 SHA-256 與測試紀錄</text>
+      <text x="668" y="340" text-anchor="middle" fill="#92400E" font-size="11">須人工核准（human_approved）</text>
+
+      <line x1="791" y1="316" x2="823" y2="316" stroke="#1F6F5B" stroke-width="1.8" marker-end="url(#ag-g)"/>
+
+      <rect x="827" y="278" width="260" height="76" rx="6" fill="#ECFDF5" stroke="#1F6F5B" stroke-width="1.5"/>
+      <text x="957" y="302" text-anchor="middle" fill="#065F46" font-size="13.2" font-weight="700">D. Promotion 寫入正式 Registry</text>
+      <text x="957" y="322" text-anchor="middle" fill="#065F46" font-size="11.2">雜湊鎖定套件（後續須建新 Revision）</text>
+      <text x="957" y="340" text-anchor="middle" fill="#065F46" font-size="11">回供主流程逐題重建元件</text>
+
+      <!-- Return arrow from D back up to Domain Operation -->
+      <path d="M 957 278 L 957 220 L 460 220 L 460 144" fill="none" stroke="#1F6F5B" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ag-g)"/>
+
+      <text x="34" y="392" fill="#475569" font-size="11.8">
+        <tspan font-weight="700" fill="#78350F">為什麼要區分兩道關卡？</tspan>既有 Domain 能力可直接重用，只需走上方「逐題驗證 → Publish Gate」；唯有新增核心數學能力才啟動下方「人工審核 → Promotion Gate」，防止未經審核的數學運算進入系統。
+      </text>
+    </svg>
+  </div>
+
+  <table class="role-table">
+    <thead>
+      <tr>
+        <th style="width: 19%;">核心元件</th>
+        <th style="width: 48%;">正式工程職責</th>
+        <th style="width: 33%;">設計目的（降低錯誤風險）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="term">Domain Operation</td>
+        <td>封裝精確數學求解（SymPy / Fraction）與標準答案計算</td>
+        <td>數學答案由程式計算決定，不由 AI 直接猜測</td>
+      </tr>
+      <tr>
+        <td class="term">逐題 Generator</td>
+        <td>依參數與 seed 呼叫 Domain 組裝題幹、圖形規格與契約</td>
+        <td>一題一元件獨立維護，單題異常不影響同單元其他題</td>
+      </tr>
+      <tr>
+        <td class="term">Registry ＋ Contract</td>
+        <td>宣告 Domain、Answer Type 與 Checker 之合法相容組合</td>
+        <td>僅允許已通過相容檢查的組合運作，避免隨意串接出錯</td>
+      </tr>
+      <tr>
+        <td class="term">Validator ＋ Checker</td>
+        <td>Validator 以異路徑驗證出題；Checker 依契約判定學生作答</td>
+        <td>降低同一錯誤被出題端與驗證端同時接受之機率（有限測試）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="analogy-note">
+    概念對照（輔助理解）：可將組合式架構類比為標準化作業流程——核心數學能力（Domain Operation）為主餐、作答型態（Answer Type）為呈現方式、逐題組題（Generator）為料理步驟、規格契約（Contract）為標準配方、獨立驗證（Validator）為品管抽檢，而 Promotion／Publish Gate 則為上架前的正式核准關卡。
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 31</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3 (P.32): GenCode V3 實際操作與驗證 ==================== -->
+<section class="page even">
+  <div class="running-header">
+    <span class="ch-label">05｜核心技術與問題解決：GenCode 自動出題引擎演進</span>
+    <span class="sample-tag">GenCode 樣張 3 / 3（真實例題到學生端實測）</span>
+  </div>
+
+  <div class="title-row">
+    <h1>GenCode V3 實測：從課本例題到參數化出題</h1>
+    <span class="subtitle-meta">真實案例：技高數學 B1《直線的斜率》例題 ID 4522 → 逐題元件 src_4522 → 學生端實機出題</span>
+  </div>
+
+  <div class="walkthrough-grid">
+    <!-- Left Column: Two Real 16:9 System Screenshots -->
+    <div class="left-screens">
+      <div class="screen-block">
+        <div class="panel-label">① 例題管理中心：技高 B1 匯入例題與 GenCode V3「已上線」狀態</div>
+        <div class="screen-16x9">
+          <img src="images/04_examples_b1.png" alt="例題管理中心顯示技高數學B1已上線狀態">
+        </div>
+      </div>
+
+      <div class="screen-block">
+        <div class="panel-label green">② 學生端實機畫面：由 src_4522 即時參數化生成之練習題</div>
+        <div class="screen-16x9">
+          <img src="images/02_multimodal_handwriting.png" alt="學生端由src_4522生成之斜率求未知數題目">
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Real End-to-End Trace of src_4522 -->
+    <div class="right-trace">
+      <div class="trace-card">
+        <h3>步驟 1｜課本例題與題型規格（ID 4522）</h3>
+        <p>由教材匯入 V3 鎖定來源雜湊後，Phase 1 歸納為「已知斜率反求坐標未知數」，設定呈現型態為短答／選擇、答案契約為代數等價檢核。</p>
+      </div>
+
+      <div class="trace-card">
+        <h3>步驟 2｜逐題元件 src_4522 綁定 Domain</h3>
+        <p>在《直線的斜率》單元的 12 個已發布逐題元件（<code>src_4519</code>～<code>src_4530</code>）中，<code>src_4522</code> 透過已核准之 Registry 版本呼叫直線方程式 Domain 進行精確運算，不再重寫數學求解程式。</p>
+      </div>
+
+      <div class="trace-card green" style="flex: 1;">
+        <h3>步驟 3｜沙盒多種子驗證與實機生成結果</h3>
+        <p>通過 20 組確定性種子沙盒驗證與 Publish Gate 後，同一支元件依不同 seed 即時產出互異題目並同步算出標準解：</p>
+        <div class="seed-box">
+          <div><span class="seed-tag">seed = 1</span>過點 (1, 6) 與 (4, a)，斜率 1/3 → 正解 <strong>a = 7</strong></div>
+          <div style="margin-top: 1.2mm;"><span class="seed-tag">seed = 2</span>過點 (-5, -1) 與 (-4, a)，斜率 -5 → 正解 <strong>a = -6</strong></div>
+          <div style="margin-top: 1.2mm;"><span class="seed-tag live">左圖實機</span>過點 (9, a) 與 (-10−a, 5)，斜率 -1/2 → 正解 <strong>a = -3</strong></div>
+        </div>
+        <p style="margin-top: 1.8mm; font-size: 11pt; color: #475569;">註：驗證係透過獨立 Validator 與有限組種子沙盒測試降低出題錯誤風險，非形式化數學證明；若個別元件未通過驗證則不發布。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="running-footer">
+    <span>AI 自適應數學學習系統說明書（技高數學 B）</span>
+    <span class="page-num">P. 32</span>
+  </div>
+</section>
+
+</body>
+</html>

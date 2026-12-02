@@ -37,6 +37,44 @@ def verified_visual_regions(pdf_path: str | Path, *, curriculum: str, volume: st
     return None
 
 
+def apply_verified_answer_workspaces(notes: dict, specs: list[dict], *, pdf_sha256: str,
+                                     verified_by: str, verified_on: str) -> list[str]:
+    """Reclassify teacher-verified blank drawing grids from required stem figures to answer workspace.
+
+    Only a DOCX stem picture whose SHA-256 is named by a verified spec changes; every other stem picture
+    stays required, so a real figure in the same question still needs an accepted crop. Returns issues;
+    any issue leaves ``notes`` unchanged.
+    """
+    evidence = notes.get("source_evidence") if isinstance(notes.get("source_evidence"), dict) else None
+    pictures = [p for p in ((evidence or {}).get("pictures") or []) if isinstance(p, dict)]
+    if not verified_by or not verified_on or not pdf_sha256:
+        return ["answer_workspace_reviewer_missing"]
+    matched: list[tuple[dict, dict]] = []
+    for spec in specs or []:
+        digest = str((spec or {}).get("docx_picture_sha256") or "")
+        bbox = (spec or {}).get("bbox")
+        if not digest or not isinstance(bbox, list) or len(bbox) != 4 or int(spec.get("page") or 0) < 1:
+            return ["answer_workspace_spec_invalid"]
+        hits = [p for p in pictures if p.get("location") == "stem" and p.get("sha256") == digest]
+        if not hits:
+            return ["answer_workspace_picture_not_found"]
+        matched.extend((p, spec) for p in hits)
+    if not matched:
+        return ["answer_workspace_spec_invalid"]
+    workspaces = []
+    for picture, spec in matched:
+        picture["expected"] = False
+        picture["role"] = "answer_workspace"
+        workspaces.append({
+            "docx_picture_sha256": picture.get("sha256"), "docx_picture_name": picture.get("name"),
+            "page": int(spec["page"]), "bbox": [float(v) for v in spec["bbox"]], "why": str(spec.get("why") or ""),
+            "source_pdf_sha256": pdf_sha256, "verified_by": verified_by, "verified_on": verified_on,
+            "runtime": "handwriting_scratchpad",
+        })
+    notes["answer_workspace"] = workspaces
+    return []
+
+
 def _sha(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as stream:
@@ -138,6 +176,35 @@ def _nearby_pdf_pages(row: Any, rows: list[Any], page_count: int) -> list[int]:
     return list(range(max(1, low - 1), min(page_count, high + 1) + 1)) if high - low <= 3 else []
 
 
+def _unique_full_stem_pages(stem_text: str, stem_chinese: str, pdf_pages: list[str], raw_pages: list[str]) -> list[int]:
+    """Pages whose long stem fragment occurs once in the PDF.
+
+    A repeated phrase is not enough: the fragment must be at least 12 normalized
+    characters, appear on exactly one page, and the full Chinese stem must be in order there.
+    """
+    from core.textbook_pdf_visual import extract_match_phrases, normalize_pdf_text
+
+    phrases = [phrase for phrase in extract_match_phrases(stem_text) if len(phrase) >= 12]
+    if len(stem_chinese) < 6 or not phrases:
+        return []
+    norms = [normalize_pdf_text(text) for text in raw_pages]
+    required = _math_tokens(stem_text)
+    found: list[int] = []
+    for index, (chinese_page, raw, norm) in enumerate(zip(pdf_pages, raw_pages, norms), start=1):
+        if not _ordered_chinese_match(stem_chinese, chinese_page):
+            continue
+        if required - _pdf_tokens(raw):
+            continue
+        hits = [phrase for phrase in phrases if phrase in norm]
+        if not hits:
+            continue
+        longest = max(hits, key=len)
+        if sum(longest in other for other in norms) != 1:
+            continue
+        found.append(index)
+    return found
+
+
 def _pdf_fidelity(row: Any, notes: dict, pdf_pages: list[str], raw_pages: list[str],
                   page_blocks: list[list[tuple]], rows: list[Any]) -> tuple[int, str] | None:
     stem_text = str(getattr(row, "problem_text", "") or "")
@@ -165,9 +232,14 @@ def _pdf_fidelity(row: Any, notes: dict, pdf_pages: list[str], raw_pages: list[s
         return local_matches[0], "localized_chinese_and_math_tokens"
     if len(stem) < 6:
         return None
-    if len(matches) != 1:
-        return None
-    return matches[0], "nearby_chinese_and_math_tokens"
+    if len(matches) == 1:
+        return matches[0], "nearby_chinese_and_math_tokens"
+    # The mapped page and its neighbors lack the stem. A single full-PDF stem
+    # fragment can still verify the page; a repeated phrase cannot.
+    unique_pages = _unique_full_stem_pages(stem_text, stem, pdf_pages, raw_pages)
+    if len(unique_pages) == 1:
+        return unique_pages[0], "unique_stem_across_pdf"
+    return None
 
 
 def _asset_file(asset: dict, roots: list[Path]) -> Path | None:
