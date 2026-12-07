@@ -179,6 +179,7 @@ _B2_CH4_CIRCLE_SKILL_OPERATIONS = {
         "compute_chord_length",
         "solve_line_circle_relation_ranges_multipart",
         "count_line_circle_intersections",
+        "count_line_vs_two_circles_intersections",
         "compute_storm_path_length_in_circle",
         "classify_line_circle_relation_mcq",
         "solve_diameter_chord_parameter_mcq",
@@ -194,7 +195,6 @@ _B2_CH4_CIRCLE_SKILL_OPERATIONS = {
     ),
     "vh_數學B2_SubSection_4_2_4": (
         "compute_tangent_segment_lengths",
-        "count_line_vs_two_circles_intersections",
         "compute_tangent_segment_length_mcq",
     ),
 }

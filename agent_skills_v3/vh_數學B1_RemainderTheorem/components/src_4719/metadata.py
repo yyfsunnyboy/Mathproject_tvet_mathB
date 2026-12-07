@@ -1,22 +1,22 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_11865"
-SKILL_ID: Final[str] = "vh_數學B2_SubSection_4_2_4"
-SOURCE_REF: Final[str] = "src_11865"
-SOURCE_KIND: Final[str] = "example"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 11865
+COMPONENT_ID: Final[str] = "src_4719"
+SKILL_ID: Final[str] = "vh_數學B1_RemainderTheorem"
+SOURCE_REF: Final[str] = "src_4719"
+SOURCE_KIND: Final[str] = "test"
+TEXTBOOK_EXAMPLE_ID: Final[int] = 4719
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 10
-DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "count_line_vs_two_circles_intersections"
+ORDER_WEIGHT: Final[int] = 30
+DIFFICULTY_LEVEL: Final[str] = "hard"
+DOMAIN_OPERATION: Final[str] = "polynomial_remainder_param_solve"
 ANSWER_SCHEMA_KEY: Final[str] = "choice_label"
-LINE_TYPE: Final[str] = "count_line_vs_two_circles_intersections"
+LINE_TYPE: Final[str] = "polynomial_remainder_param_solve"
 
-TARGET_TASK: Final[str] = "count_line_vs_two_circles_intersections"
-TEMPLATE_SLOT: Final[str] = "count_line_vs_two_circles_intersections"
-PROBLEM_TYPE_ID: Final[str] = "count_line_vs_two_circles_intersections"
+TARGET_TASK: Final[str] = "polynomial_remainder_param_solve"
+TEMPLATE_SLOT: Final[str] = "polynomial_remainder_param_solve"
+PROBLEM_TYPE_ID: Final[str] = "polynomial_remainder_param_solve"
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"
@@ -25,7 +25,7 @@ ANSWER_TYPE: Final[str] = "choice"
 LEGACY_ANSWER_TYPE: Final[str] = "choice"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
-    "core.domain.circle_plane_domain.build_circle_plane_matrix",
+    "core.domain.polynomial_domain.build_polynomial_matrix",
 )
 
 ANSWER_VERIFICATION_TYPE: Final[dict[str, str]] = {

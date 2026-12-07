@@ -1,0 +1,53 @@
+{
+  "applied_at": "2026-12-07T22:37:04",
+  "backup": {
+    "backup_path": "C:\\Projects\\Mathproject_tvet_mathB\\instance\\backups\\kumon_math_pre_b2_11865_move_20261207_223704.db",
+    "integrity_check": "ok",
+    "te": {
+      "id": 11865,
+      "skill_id": "vh_數學B2_SubSection_4_2_4"
+    },
+    "tracker": {
+      "component_id": "src_11865",
+      "skill_id": "vh_數學B2_SubSection_4_2_4"
+    },
+    "size": 20692992
+  },
+  "before": {
+    "textbook_examples": {
+      "id": 11865,
+      "skill_id": "vh_數學B2_SubSection_4_2_4"
+    },
+    "tracker": {
+      "id": 3676,
+      "textbook_example_id": 11865,
+      "component_id": "src_11865",
+      "skill_id": "vh_數學B2_SubSection_4_2_4"
+    }
+  },
+  "history_guard": {
+    "notebook_rows": [],
+    "mastery_rows": []
+  },
+  "after": {
+    "textbook_examples": {
+      "id": 11865,
+      "skill_id": "vh_數學B2_SubSection_4_2_2"
+    },
+    "tracker": {
+      "id": 3676,
+      "textbook_example_id": 11865,
+      "component_id": "src_11865",
+      "skill_id": "vh_數學B2_SubSection_4_2_2"
+    }
+  },
+  "payload_patch": {
+    "changed": true,
+    "skill_id": "vh_數學B2_SubSection_4_2_2",
+    "published_component_path": "agent_skills_v3\\vh_數學B2_SubSection_4_2_2\\components\\src_11865\\generate.py"
+  },
+  "leftover_old_tracker": [],
+  "integrity_check": "ok",
+  "foreign_key_check": [],
+  "ok": true
+}

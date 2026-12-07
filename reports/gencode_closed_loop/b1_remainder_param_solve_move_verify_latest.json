@@ -1,0 +1,176 @@
+{
+  "orphans": {
+    "arith_still_has_moved": [],
+    "rem_has_moved": [
+      "src_4627",
+      "src_4628",
+      "src_4719"
+    ],
+    "arith_keys_has_moved": [],
+    "rem_keys_has_moved": [
+      "src_4627",
+      "src_4628",
+      "src_4719"
+    ]
+  },
+  "moved_generate": {
+    "src_4627": {
+      "problem_type_id": "polynomial_remainder_param_solve",
+      "component_id": "src_4627",
+      "presentation_mode": "short_answer",
+      "checker_key": "multi_part_answer_checker",
+      "has_question": true,
+      "answer": {
+        "part_1": "10",
+        "part_2": "9"
+      },
+      "skill_in_constraints": true,
+      "metadata_skill_id": "vh_數學B1_RemainderTheorem"
+    },
+    "src_4628": {
+      "problem_type_id": "polynomial_remainder_param_solve",
+      "component_id": "src_4628",
+      "presentation_mode": "single_choice",
+      "checker_key": "choice_label_checker",
+      "has_question": true,
+      "answer": "A",
+      "skill_in_constraints": true,
+      "metadata_skill_id": "vh_數學B1_RemainderTheorem"
+    },
+    "src_4719": {
+      "problem_type_id": "polynomial_remainder_param_solve",
+      "component_id": "src_4719",
+      "presentation_mode": "single_choice",
+      "checker_key": "choice_label_checker",
+      "has_question": true,
+      "answer": "A",
+      "skill_in_constraints": true,
+      "metadata_skill_id": "vh_數學B1_RemainderTheorem"
+    }
+  },
+  "rulepack": {
+    "loaded_skill_id": "vh_數學B1_RemainderTheorem",
+    "problem_types": [
+      "remainder_theorem_evaluate",
+      "remainder_theorem_state_symbolic",
+      "polynomial_remainder_param_solve"
+    ],
+    "has_family": true,
+    "source_examples": [
+      {
+        "example_id": 4627,
+        "matched_problem_type_id": "polynomial_remainder_param_solve"
+      },
+      {
+        "example_id": 4628,
+        "matched_problem_type_id": "polynomial_remainder_param_solve"
+      },
+      {
+        "example_id": 4719,
+        "matched_problem_type_id": "polynomial_remainder_param_solve"
+      }
+    ]
+  },
+  "inventory_arith": {
+    "required_types": [
+      "polynomial_add_sub",
+      "polynomial_long_division",
+      "polynomial_multiply",
+      "polynomial_product_term_coefficient",
+      "polynomial_shifted_basis_eval",
+      "polynomial_synthetic_division"
+    ],
+    "required_type_count": 6
+  },
+  "inventory_rem": {
+    "required_types": [
+      "polynomial_remainder_param_solve",
+      "remainder_theorem_evaluate",
+      "remainder_theorem_state_symbolic"
+    ],
+    "required_type_count": 3
+  },
+  "sample_arith": {
+    "n": 40,
+    "problem_type_counts": {
+      "polynomial_synthetic_division": 6,
+      "polynomial_long_division": 13,
+      "polynomial_shifted_basis_eval": 2,
+      "polynomial_add_sub": 5,
+      "polynomial_multiply": 4,
+      "polynomial_product_term_coefficient": 10
+    },
+    "moved_component_hits": {},
+    "errors": []
+  },
+  "sample_rem": {
+    "n": 60,
+    "problem_type_counts": {
+      "remainder_theorem_evaluate": 49,
+      "polynomial_remainder_param_solve": 5,
+      "remainder_theorem_state_symbolic": 6
+    },
+    "moved_component_hits": {
+      "src_4627": 1,
+      "src_4628": 1,
+      "src_4719": 3
+    },
+    "errors": []
+  },
+  "db_readonly": {
+    "textbook_examples": [
+      {
+        "id": 4627,
+        "skill_id": "vh_數學B1_RemainderTheorem"
+      },
+      {
+        "id": 4628,
+        "skill_id": "vh_數學B1_RemainderTheorem"
+      },
+      {
+        "id": 4719,
+        "skill_id": "vh_數學B1_RemainderTheorem"
+      }
+    ],
+    "tracker": [
+      {
+        "textbook_example_id": 4627,
+        "component_id": "src_4627",
+        "skill_id": "vh_數學B1_RemainderTheorem",
+        "gencode_status": "verified"
+      },
+      {
+        "textbook_example_id": 4628,
+        "component_id": "src_4628",
+        "skill_id": "vh_數學B1_RemainderTheorem",
+        "gencode_status": "verified"
+      },
+      {
+        "textbook_example_id": 4719,
+        "component_id": "src_4719",
+        "skill_id": "vh_數學B1_RemainderTheorem",
+        "gencode_status": "verified"
+      }
+    ],
+    "mastery_family_rows": []
+  },
+  "fails": [],
+  "pass": true,
+  "mastery_counts": {
+    "vh_數學B1_PolynomialArithmeticOperations": 6,
+    "vh_數學B1_RemainderTheorem": 3,
+    "vh_數學B1_PolynomialArithmeticOperations_types": [
+      "polynomial_add_sub",
+      "polynomial_long_division",
+      "polynomial_multiply",
+      "polynomial_product_term_coefficient",
+      "polynomial_shifted_basis_eval",
+      "polynomial_synthetic_division"
+    ],
+    "vh_數學B1_RemainderTheorem_types": [
+      "polynomial_remainder_param_solve",
+      "remainder_theorem_evaluate",
+      "remainder_theorem_state_symbolic"
+    ]
+  }
+}

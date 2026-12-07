@@ -21,11 +21,12 @@ _SUPPORTED_OPS = frozenset(
         "polynomial_product_term_coefficient",
         "polynomial_long_division",
         "polynomial_synthetic_division",
-        "polynomial_remainder_param_solve",
         "polynomial_shifted_basis_eval",
+        # 3-2 RemainderTheorem (shared algebra.polynomial domain)
+        "polynomial_remainder_param_solve",
+        "remainder_theorem_evaluate",
         # reserved for later chapter-3 expansion
         "polynomial_equality_identity",
-        "remainder_theorem_evaluate",
         "factor_theorem_root_factor",
         "polynomial_factoring",
         "rational_expression_arithmetic",

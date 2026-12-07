@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-07T22:21:56",
+  "db": "C:\\Projects\\Mathproject_tvet_mathB\\instance\\kumon_math.db",
+  "mode": "PROPOSAL_ONLY_NO_WRITE",
+  "scope": {
+    "textbook_example_ids": [
+      4627,
+      4628,
+      4719
+    ],
+    "component_ids": [
+      "src_4627",
+      "src_4628",
+      "src_4719"
+    ],
+    "from_skill": "vh_數學B1_PolynomialArithmeticOperations",
+    "to_skill": "vh_數學B1_RemainderTheorem"
+  },
+  "current_rows": {
+    "textbook_examples": [
+      {
+        "id": 4627,
+        "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+        "problem_type": "advanced_exercise",
+        "source_section": "3-1 多項式的基本概念與四則運算",
+        "source_chapter": "3 式的運算"
+      },
+      {
+        "id": 4628,
+        "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+        "problem_type": "exam_practice",
+        "source_section": "3-1 多項式的基本概念與四則運算",
+        "source_chapter": "3 式的運算"
+      },
+      {
+        "id": 4719,
+        "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+        "problem_type": "self_assessment",
+        "source_section": "3-1 多項式的基本概念與四則運算",
+        "source_chapter": "3 式的運算"
+      }
+    ],
+    "gencode_component_tracker": [
+      {
+        "id": 1718,
+        "textbook_example_id": 4627,
+        "component_id": "src_4627",
+        "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+        "gencode_status": "verified"
+      },
+      {
+        "id": 1721,
+        "textbook_example_id": 4628,
+        "component_id": "src_4628",
+        "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+        "gencode_status": "verified"
+      },
+      {
+        "id": 1751,
+        "textbook_example_id": 4719,
+        "component_id": "src_4719",
+        "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+        "gencode_status": "verified"
+      }
+    ],
+    "student_problem_type_mastery_old_skill_family": [],
+    "mistake_notebook_entries_in_scope": [],
+    "mistake_logs_sample_old_skill": []
+  },
+  "proposed_writes": [
+    {
+      "table": "textbook_examples",
+      "action": "UPDATE skill_id",
+      "where": "id IN (4627,4628,4719) AND skill_id = FROM",
+      "set": {
+        "skill_id": "vh_數學B1_RemainderTheorem"
+      },
+      "row_count_expected": 3
+    },
+    {
+      "table": "gencode_component_tracker",
+      "action": "UPDATE skill_id (+ optional induced_spec_payload.skill_id / published_component_path text refresh)",
+      "where": "component_id IN (src_4627,src_4628,src_4719) AND skill_id = FROM",
+      "set": {
+        "skill_id": "vh_數學B1_RemainderTheorem"
+      },
+      "row_count_expected": 3,
+      "note": "UNIQUE(skill_id, component_id) requires update-in-place, not insert duplicate"
+    }
+  ],
+  "explicit_non_writes": [
+    "student_problem_type_mastery (retain historical rows; do not migrate/delete)",
+    "mistake_logs / mistake_notebook_entries (retain historical skill_id and answers)",
+    "skill_curriculum / skills_info (skill-level chapter binding unchanged)",
+    "skill_family_bridge (no VH B1 remainder rows present; catalog-driven)"
+  ],
+  "preconditions": [
+    "backup instance/kumon_math.db (+ wal/shm)",
+    "code/registry move already applied and verified",
+    "human approval for Spec §3 skill reassignment DB write"
+  ],
+  "impact": {
+    "admin_textbook_skill_filter": "TE 4627/4628/4719 will appear under RemainderTheorem",
+    "runtime_practice_sampling": "already driven by filesystem registry after code move",
+    "mastery_denominator": "Y from runtime inventory; Arithmetic 7->6, Remainder 2->3 after code move",
+    "student_history": "unchanged"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "authoritative_pdf_status": {
+    "path": "C:\\Projects\\Mathproject_tvet_mathB\\textbook_import\\source\\vocational\\math_B1",
+    "exists": true,
+    "file_count": 0,
+    "files": [],
+    "uploaded_sources_b1_hits": [
+      "textbook_import\\uploaded_sources\\general\\數學1\\4189cedc5178c0a056bd7de1de5ab158ee8c8ab34923b068f5556cafb1147f9e.json",
+      "textbook_import\\uploaded_sources\\general\\數學1\\76f8455a7c8b85b263f172ecafcf095b6fe2f48c7a0e7aa6ab19954d5a5f61ac.json",
+      "textbook_import\\uploaded_sources\\general\\數學1\\8a1c1765b10a_單元03-指數.docx",
+      "textbook_import\\uploaded_sources\\general\\數學1\\f48be281b155_單元08-多項式的除法原理.pdf",
+      "textbook_import\\uploaded_sources\\general\\數學2\\12f0850f70a4f4bb1fe149c078a1b9d5f3f9927285122d4c70c09c13eb5a89d6.json",
+      "textbook_import\\uploaded_sources\\general\\數學2\\4787d401efb5582d778fd56875ae892a0b26c93546e0b10e101221ffb0edb21c.json",
+      "textbook_import\\uploaded_sources\\general\\數學2\\9c9b32ac81f815083df42fbe492ec3188f22ab16ba0ef272099b7dee5e3f79ec.json",
+      "textbook_import\\uploaded_sources\\general\\數學2\\abe2e7906ec604d8dccdc5c8b1bbcf4df1beb162230faa454bd0e0fa810f3160.json",
+      "textbook_import\\uploaded_sources\\general\\數學2\\b97671252514b035c9ff84949b16c73582de1ee87d27e27d9be060a95cd15234.json"
+    ]
+  },
+  "db_provenance_rows": [
+    {
+      "id": 4617,
+      "skill_id": "vh_數學B1_PolynomialArithmeticOperations",
+      "source_chapter": "3 式的運算",
+      "source_section": "3-1 多項式的基本概念與四則運算",
+      "source_paragraph": "多項式的四則運算",
+      "source_description": "3-1習題 進階題 10",
+      "problem_type": "advanced_exercise",
+      "preview": "設多項式$2{{x}^{3}}+3{{x}^{2}}-4x+5=a{{\\left( x-1 \\right)}^{3}}+b{{\\left( x-1 \\right)}^{2}}+c\\left( x-1 \\right)+d$，試求a + b + c + d之值。（提示：令$x-1=1$）"
+    },
+    {
+      "id": 4627,
+      "skill_id": "vh_數學B1_RemainderTheorem",
+      "source_chapter": "3 式的運算",
+      "source_section": "3-1 多項式的基本概念與四則運算",
+      "source_paragraph": "多項式的四則運算",
+      "source_description": "3-1習題 進階題 9",
+      "problem_type": "advanced_exercise",
+      "preview": "設${{x}^{2}}+x+1$除$2{{x}^{3}}+3{{x}^{2}}+ax+b$的餘式為−10x + 4，試求實數a、b之值。"
+    },
+    {
+      "id": 4628,
+      "skill_id": "vh_數學B1_RemainderTheorem",
+      "source_chapter": "3 式的運算",
+      "source_section": "3-1 多項式的基本概念與四則運算",
+      "source_paragraph": "多項式的四則運算",
+      "source_description": "110統測B",
+      "problem_type": "exam_practice",
+      "preview": "已知$f\\left( x \\right)={{x}^{2}}+bx+c$為二次多項式。若$f\\left( x \\right)$被${{\\left( x+1 \\right)}^{2}}$除的餘式被$x-1$整除，且$f\\left( x \\right)$被${{\\left( x-1 \\right)}^{2}}$除的餘式被$"
+    },
+    {
+      "id": 4639,
+      "skill_id": "vh_數學B1_RemainderTheorem",
+      "source_chapter": "3 式的運算",
+      "source_section": "3-2 除法原理與餘式定理",
+      "source_paragraph": "餘式定理",
+      "source_description": "例4",
+      "problem_type": "textbook_example",
+      "preview": "求多項式$f\\left( x \\right)={{x}^{100}}-x-2$除以x − 1的餘式與除以x + 1的餘式。"
+    },
+    {
+      "id": 4719,
+      "skill_id": "vh_數學B1_RemainderTheorem",
+      "source_chapter": "3 式的運算",
+      "source_section": "3-1 多項式的基本概念與四則運算",
+      "source_paragraph": "多項式的四則運算",
+      "source_description": "CH1自我評量 題6",
+      "problem_type": "self_assessment",
+      "preview": "已知a、b為實數，若${{x}^{3}}+a{{x}^{2}}+bx-6$可被${{x}^{2}}-x+3$整除，則a + b = (A) −2 (B) 0 (C) 2 (D) 4。"
+    }
+  ],
+  "rebuild_doc_evidence": {
+    "path": "docs/系統SOP/B1_3-1_Gencode_重建與上線紀錄_20260907.md",
+    "quotes": [
+      "範圍：技高數學 B1／第 3 章「式的運算」／3-1「多項式的基本概念與四則運算」",
+      "本輪不重新建立 Skill，也不重新做題目分類。既有 textbook_examples.skill_id 與 classification 視為既定結果。",
+      "沒有修改 skill_id。",
+      "4628 skill_id = vh_數學B1_PolynomialArithmeticOperations（補題當下）"
+    ]
+  },
+  "conclusion_with_available_evidence": [
+    "Local authoritative vocational B1 PDF/DOCX for 3-1/3-2 is ABSENT (math_B1 dir empty).",
+    "DB provenance still records source_section=3-1 and source_paragraph=多項式的四則運算 for TE 4627/4628/4719 (unchanged by skill_id remapping).",
+    "Neighbor RemainderTheorem example TE 4639 is recorded under source_section=3-2.",
+    "B1_3-1 rebuild log states Gencode V3 deliberately did NOT reclassify skill_id; it packaged under existing administrative skill.",
+    "Therefore first wrong Skill attachment for these TEs predates/outside that Gencode rebuild and aligns with Stage1/admin skill binding of 3-1 paragraph, not with a later Registry rewrite inventing 3-1 section labels.",
+    "Cannot verify physical PDF page placement without restoring B1 uploaded source; do not claim PDF page numbers."
+  ]
+}
