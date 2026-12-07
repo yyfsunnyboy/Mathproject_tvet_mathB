@@ -15,6 +15,7 @@ uploads/
 /backups/
 /instance/backups/
 /reports/backups/
+/reports/gencode_rebuild_backup/
 temp/
 reports/gencode_qwen_dryrun/_pytest/
 reports/gencode_capability_candidates/
