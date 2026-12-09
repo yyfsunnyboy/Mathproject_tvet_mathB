@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "single_choice"
-PROBLEM_TYPE_ID = "polynomial_equality_identity"
+PROBLEM_TYPE_ID = "polynomial_equality_power_coeff_sum"
 TEXTBOOK_EXAMPLE_ID = 4717
 DEFAULT_COMPONENT_ID = "src_4717" if TEXTBOOK_EXAMPLE_ID else ""
 

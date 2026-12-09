@@ -884,6 +884,7 @@ register_domain_spec(DomainCapabilitySpec(
         "polynomial_remainder_param_solve",
         "polynomial_shifted_basis_eval",
         "polynomial_equality_identity",
+        "polynomial_equality_power_coeff_sum",
         "remainder_theorem_evaluate",
         "factor_theorem_root_factor",
         "polynomial_factoring",
@@ -977,6 +978,13 @@ register_domain_spec(DomainCapabilitySpec(
             supported_answer_types=("multi_part", "expression", "integer", "single_choice", "choice"),
             supported_presentation_modes=("short_answer", "multiple_inputs", "single_choice"),
             provided_capabilities=("polynomial_equality_identity",),
+        ),
+        "polynomial_equality_power_coeff_sum": _op(
+            "polynomial_equality_power_coeff_sum",
+            "build_polynomial_matrix",
+            supported_answer_types=("single_choice", "choice", "integer"),
+            supported_presentation_modes=("single_choice", "short_answer"),
+            provided_capabilities=("polynomial_equality_power_coeff_sum",),
         ),
         "remainder_theorem_evaluate": _op(
             "remainder_theorem_evaluate",

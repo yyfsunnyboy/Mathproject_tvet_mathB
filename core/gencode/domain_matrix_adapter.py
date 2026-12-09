@@ -4629,6 +4629,16 @@ def convert_domain_matrix_to_question_payload(
         "validation_facts": validation_facts,
         "generator_key": generator_key or component_id,
     }
+    _table_data = matrix.get("table_data") if isinstance(matrix.get("table_data"), dict) else {}
+    if not _table_data and isinstance(normalized.get("table_data"), dict):
+        _table_data = normalized["table_data"]
+    if _table_data:
+        payload_out["table_data"] = _table_data
+        if _table_data.get("type") == "table_fill" and _table_data.get("blank_cells"):
+            _ui_c = dict(answer_contract.get("ui_contract") or {})
+            _ui_c["response_mode"] = "table_fill"
+            _ui_c["inline_table_inputs"] = True
+            answer_contract["ui_contract"] = _ui_c
     if isinstance(answer_contract.get("parts"), list):
         answer_contract["parts"] = _humanize_answer_contract_parts(
             answer_contract.get("parts"),

@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 30
 DIFFICULTY_LEVEL: Final[str] = "hard"
-DOMAIN_OPERATION: Final[str] = "polynomial_equality_identity"
+DOMAIN_OPERATION: Final[str] = "polynomial_equality_power_coeff_sum"
 ANSWER_SCHEMA_KEY: Final[str] = "choice_label"
-LINE_TYPE: Final[str] = "polynomial_equality_identity"
+LINE_TYPE: Final[str] = "polynomial_equality_power_coeff_sum"
 
-TARGET_TASK: Final[str] = "polynomial_equality_identity"
-TEMPLATE_SLOT: Final[str] = "polynomial_equality_identity"
-PROBLEM_TYPE_ID: Final[str] = "polynomial_equality_identity"
+TARGET_TASK: Final[str] = "polynomial_equality_power_coeff_sum"
+TEMPLATE_SLOT: Final[str] = "polynomial_equality_power_coeff_sum"
+PROBLEM_TYPE_ID: Final[str] = "polynomial_equality_power_coeff_sum"
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

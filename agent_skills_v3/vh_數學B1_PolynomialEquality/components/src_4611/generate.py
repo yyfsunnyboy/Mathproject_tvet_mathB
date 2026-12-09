@@ -55,21 +55,29 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         seed=seed,
     )
 
-    # v1.12 topology alignment: ensure multi_part answer_contract.parts
+    # v1.12 topology alignment: ensure multi_part answer_contract.parts (preserve existing labels)
     if isinstance(payload.get("answer"), dict):
         _ans = payload["answer"]
+        _ac = dict(payload.get("answer_contract") or {})
+        _existing_by_key = {
+            str(p.get("key") or ""): p
+            for p in (_ac.get("parts") or [])
+            if isinstance(p, dict) and p.get("key")
+        }
         _parts = []
         for _k, _v in sorted(_ans.items(), key=lambda kv: str(kv[0])):
             _chk = "integer_checker" if str(_v).strip().lstrip("+-").isdigit() else "expression_checker"
+            _prev = _existing_by_key.get(str(_k)) or {}
+            _lbl = str(_prev.get("display_label") or _prev.get("label") or _k)
             _parts.append({
                 "key": str(_k),
-                "label": str(_k),
+                "label": _lbl,
+                "display_label": _lbl,
                 "checker": _chk,
                 "checker_key": _chk,
                 "equivalence_type": "numeric_exact" if _chk == "integer_checker" else "algebraic_equivalent",
                 "expected_answer": _v,
             })
-        _ac = dict(payload.get("answer_contract") or {})
         _ac.update({
             "answer_type": "multi_part",
             "checker": "multi_part_answer_checker",

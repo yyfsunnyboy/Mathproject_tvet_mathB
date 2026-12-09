@@ -27,6 +27,7 @@ _SUPPORTED_OPS = frozenset(
         "remainder_theorem_evaluate",
         # reserved for later chapter-3 expansion
         "polynomial_equality_identity",
+        "polynomial_equality_power_coeff_sum",
         "factor_theorem_root_factor",
         "polynomial_factoring",
         "rational_expression_arithmetic",
@@ -92,12 +93,17 @@ def _term_latex(coeff: Fraction, exp: int, *, first: bool) -> str:
     return f"{sign}{body}"
 
 
-def poly_latex(coeffs: dict[int, Fraction], *, name: str | None = "f") -> str:
+def poly_latex(
+    coeffs: dict[int, Fraction],
+    *,
+    name: str | None = "f",
+    preserve_order: bool = False,
+) -> str:
     cleaned = _trim(coeffs)
     if not cleaned:
         body = "0"
     else:
-        degrees = sorted(cleaned.keys(), reverse=True)
+        degrees = list(cleaned.keys()) if preserve_order else sorted(cleaned.keys(), reverse=True)
         parts: list[str] = []
         for idx, exp in enumerate(degrees):
             parts.append(_term_latex(cleaned[exp], exp, first=(idx == 0)))
@@ -105,6 +111,25 @@ def poly_latex(coeffs: dict[int, Fraction], *, name: str | None = "f") -> str:
     if name:
         return f"{name}(x)={body}"
     return body
+
+
+def _scramble_display_coeffs(
+    rng: random.Random, coeffs: dict[int, Fraction]
+) -> dict[int, Fraction]:
+    """Return a non-descending term ordering when >= 2 nonzero terms exist."""
+    cleaned = _trim(coeffs)
+    keys = list(cleaned.keys())
+    if len(keys) <= 1:
+        return cleaned
+    descending = sorted(keys, reverse=True)
+    order = list(keys)
+    for _ in range(12):
+        rng.shuffle(order)
+        if order != descending:
+            break
+    if order == descending:
+        order = list(reversed(descending))
+    return {d: cleaned[d] for d in order}
 
 
 def poly_plain(coeffs: dict[int, Fraction]) -> str:
@@ -278,15 +303,13 @@ def _rand_poly(
 def _build_descending_power_properties(rng: random.Random) -> dict[str, Any]:
     degree = rng.randint(2, 4)
     coeffs = {d: Fraction(_rand_nonzero(rng)) for d in range(degree + 1)}
-    # scramble display order
-    display_order = list(range(degree + 1))
-    rng.shuffle(display_order)
-    display_coeffs = {d: coeffs[d] for d in display_order}
+    # scramble display order (guaranteed non-descending)
+    display_coeffs = _scramble_display_coeffs(rng, coeffs)
     x0 = rng.choice([-2, -1, 1, 2])
     value = _eval(coeffs, x0)
     descending = poly_plain(coeffs)
     question = (
-        f"設${poly_latex(display_coeffs)}$，試求："
+        f"設${poly_latex(display_coeffs, preserve_order=True)}$，試求："
         f"(1) $f(x)$依降冪排列 "
         f"(2) $\\deg f(x)$ "
         f"(3) $f(x)$的首項係數 "
@@ -298,13 +321,20 @@ def _build_descending_power_properties(rng: random.Random) -> dict[str, Any]:
         "part_3": _frac_plain(_leading(coeffs)),
         "part_4": _frac_plain(value),
     }
+    answer = _answer_bundle("；".join(parts.values()), parts=parts)
+    answer["part_labels"] = {
+        "part_1": "$f(x)$ 依降冪排列",
+        "part_2": "$\\deg f(x)$",
+        "part_3": "$f(x)$ 的首項係數",
+        "part_4": f"$f({x0})$ 之值",
+    }
     return {
         "givens": {
             "question_text": question,
             "coeffs": {str(k): _frac_plain(v) for k, v in coeffs.items()},
             "evaluate_at": x0,
         },
-        "answer": _answer_bundle("；".join(parts.values()), parts=parts),
+        "answer": answer,
         "distractors": [],
         "explanation_steps": [
             "先依次數由高到低排列各項。",
@@ -372,24 +402,53 @@ def _build_descending_power_table(rng: random.Random) -> dict[str, Any]:
     deg_g = rng.randint(2, 4)
     f = {d: Fraction(_rand_nonzero(rng, -5, 5)) for d in range(deg_f + 1)}
     g = {d: Fraction(_rand_nonzero(rng, -5, 5)) for d in range(deg_g + 1)}
-    # scrambled presentation
-    f_order = list(f.keys())
-    g_order = list(g.keys())
-    rng.shuffle(f_order)
-    rng.shuffle(g_order)
-    f_display = {d: f[d] for d in f_order}
-    g_display = {d: g[d] for d in g_order}
+    # scrambled presentation (guaranteed non-descending)
+    f_display = _scramble_display_coeffs(rng, f)
+    g_display = _scramble_display_coeffs(rng, g)
     question = (
-        f"已知${poly_latex(f_display)}$，${poly_latex(g_display, name='g')}$，"
+        f"已知${poly_latex(f_display, preserve_order=True)}$，"
+        f"${poly_latex(g_display, name='g', preserve_order=True)}$，"
         f"試按降冪排列完成下表："
     )
+    # Row-major ordering matching the visible table:
+    # Row 0 (f): part_1=descending, part_2=deg, part_3=leading
+    # Row 1 (g): part_4=descending, part_5=deg, part_6=leading
     parts = {
         "part_1": poly_plain(f),
-        "part_2": poly_plain(g),
-        "part_3": str(_degree(f)),
-        "part_4": str(_degree(g)),
-        "part_5": _frac_plain(_leading(f)),
+        "part_2": str(_degree(f)),
+        "part_3": _frac_plain(_leading(f)),
+        "part_4": poly_plain(g),
+        "part_5": str(_degree(g)),
         "part_6": _frac_plain(_leading(g)),
+    }
+    part_labels = {
+        "part_1": "$f(x)$ 依降冪排列",
+        "part_2": "$\\deg f(x)$",
+        "part_3": "$f(x)$ 的首項係數",
+        "part_4": "$g(x)$ 依降冪排列",
+        "part_5": "$\\deg g(x)$",
+        "part_6": "$g(x)$ 的首項係數",
+    }
+    answer = _answer_bundle("；".join(parts.values()), parts=parts)
+    answer["part_labels"] = part_labels
+    table_data = {
+        "type": "table_fill",
+        "headers": ["多項式", "依降冪排列", "次數", "首項係數"],
+        "rows": [
+            ["$f(x)$", "", "", ""],
+            ["$g(x)$", "", "", ""],
+        ],
+        "blank_cells": [
+            {"row": 0, "col": 1, "field_key": "part_1", "label": part_labels["part_1"], "input_type": "text", "wide": True},
+            {"row": 0, "col": 2, "field_key": "part_2", "label": part_labels["part_2"], "input_type": "text"},
+            {"row": 0, "col": 3, "field_key": "part_3", "label": part_labels["part_3"], "input_type": "text"},
+            {"row": 1, "col": 1, "field_key": "part_4", "label": part_labels["part_4"], "input_type": "text", "wide": True},
+            {"row": 1, "col": 2, "field_key": "part_5", "label": part_labels["part_5"], "input_type": "text"},
+            {"row": 1, "col": 3, "field_key": "part_6", "label": part_labels["part_6"], "input_type": "text"},
+        ],
+        "answer_order": ["part_1", "part_2", "part_3", "part_4", "part_5", "part_6"],
+        "show_blank_labels": False,
+        "blank_label_mode": "complete_table",
     }
     return {
         "givens": {
@@ -397,7 +456,8 @@ def _build_descending_power_table(rng: random.Random) -> dict[str, Any]:
             "f": {str(k): _frac_plain(v) for k, v in f.items()},
             "g": {str(k): _frac_plain(v) for k, v in g.items()},
         },
-        "answer": _answer_bundle("；".join(parts.values()), parts=parts),
+        "answer": answer,
+        "table_data": table_data,
         "distractors": [],
         "explanation_steps": [
             "將 f、g 各自依降冪排列。",
@@ -651,14 +711,10 @@ def _build_long_division(rng: random.Random) -> dict[str, Any]:
         }
     if mode == "recover_quotient":
         # Style: dividend = f(x)*divisor + known linear remainder → ask f(x)
-        rem_display = poly_plain(remainder)
-        # rearrange: dividend = f*divisor - (-remainder) presentation like textbook
-        # textbook: LHS = f*divisor - 4x - 2  ⇒ remainder contribution is -(-4x-2)
-        neg_rem = {e: -c for e, c in remainder.items()}
         lhs = _poly_add(_poly_mul(divisor, quotient), remainder)
         question = (
             f"設$f(x)$為多項式，且${poly_plain(lhs)}=f(x)\\left({poly_plain(divisor)}\\right)"
-            f"{_signed_poly_suffix(neg_rem)}$，則$f(x)=$？"
+            f"{_signed_poly_suffix(remainder)}$，則$f(x)=$？"
         )
         ans = poly_plain(quotient)
         # distractors: nearby linear polys
@@ -719,23 +775,36 @@ def _signed_poly_suffix(poly: dict[int, Fraction]) -> str:
 
 
 def _build_synthetic_division(rng: random.Random) -> dict[str, Any]:
-    f = _rand_poly(rng, deg=rng.choice([2, 3]), coeff_lo=-5, coeff_hi=5, allow_zero_lower=True)
-    # ensure dense descending for synthetic division display
-    for e in range(_degree(f) + 1):
-        f.setdefault(e, Fraction(0))
-    n_cases = rng.choice([1, 2, 2])
-    cs = []
-    while len(cs) < n_cases:
-        c = rng.choice([-3, -2, -1, 1, 2, 3])
-        if c not in cs:
-            cs.append(c)
+    variant = rng.choice(["missing_term", "scrambled"])
+
+    # Textbook-aligned cubic polynomial: either missing-term (zero coeff) or non-descending display.
+    f: dict[int, Fraction] = {
+        3: Fraction(_rand_nonzero(rng, -4, 4)),
+        2: Fraction(_rand_nonzero(rng, -5, 5)),
+        1: Fraction(_rand_nonzero(rng, -5, 5)),
+        0: Fraction(_rand_nonzero(rng, -5, 5)),
+    }
+    if variant == "missing_term":
+        zero_deg = rng.choice([1, 2])
+        f[zero_deg] = Fraction(0)
+        display_poly = poly_latex(f)
+    else:
+        f_display = _scramble_display_coeffs(rng, f)
+        display_poly = poly_latex(f_display, preserve_order=True)
+
+    # Always generate 2 distinct linear divisors (one x-a, one x+b) matching textbook examples.
+    c_pos = rng.choice([1, 2, 3])
+    c_neg = rng.choice([-3, -2, -1])
+    cs = [c_pos, c_neg]
+    if rng.random() < 0.5:
+        cs.reverse()
+
     parts: dict[str, str] = {}
     part_labels: dict[str, str] = {}
     case_texts: list[str] = []
     for i, c in enumerate(cs):
         divisor = {1: Fraction(1), 0: Fraction(-c)}  # x - c
         q, r = _poly_long_division(f, divisor)
-        # pair each case: quotient then remainder
         q_key = f"part_{2 * i + 1}"
         r_key = f"part_{2 * i + 2}"
         parts[q_key] = poly_plain(q)
@@ -745,11 +814,11 @@ def _build_synthetic_division(rng: random.Random) -> dict[str, Any]:
         else:
             g_tex = f"x+{-c}"
         case_texts.append(f"({i + 1}) $g(x)={g_tex}$")
-        # Display-only labels; checker keys remain part_N.
-        part_labels[q_key] = f"({i + 1}) 除以 $g(x)={g_tex}$ 的商式"
-        part_labels[r_key] = f"({i + 1}) 除以 $g(x)={g_tex}$ 的餘式"
+        # Clear display labels matching classroom expectation; checker keys remain part_N.
+        part_labels[q_key] = f"({i + 1}) 商式"
+        part_labels[r_key] = f"({i + 1}) 餘式"
     question = (
-        f"試利用綜合除法，求多項式${poly_latex(f)}$除以$g(x)$的商式及餘式："
+        f"試利用綜合除法，求多項式${display_poly}$除以$g(x)$的商式及餘式："
         + " ".join(case_texts)
     )
     answer = _answer_bundle("；".join(parts.values()), parts=parts)
@@ -759,12 +828,13 @@ def _build_synthetic_division(rng: random.Random) -> dict[str, Any]:
             "question_text": question,
             "f": {str(k): _frac_plain(v) for k, v in _trim(f).items()},
             "roots": cs,
+            "variant": variant,
         },
         "answer": answer,
         "distractors": [],
         "explanation_steps": [
-            "對一次因式 x−c 可用綜合除法。",
-            "最後一列得商式係數，最右為餘式（常數）。",
+            "先將被除式依降冪排列，缺項係數補 0。",
+            "對一次除式 x−c 使用綜合除法，最後一列前段為商式係數、最右為餘式。",
         ],
     }
 
@@ -1159,6 +1229,12 @@ def _build_equality_identity(rng: random.Random) -> dict[str, Any]:
             "part_2": str(b_ans),
             "part_3": str(c_ans),
         }
+        part_labels = {
+            "part_1": "$a$ 之值",
+            "part_2": "$b$ 之值",
+            "part_3": "$c$ 之值",
+        }
+        param_prompt = "$a$、$b$、$c$"
         canonical = f"a={a_ans},b={b_ans},c={c_ans}"
         givens_extra = {"a": a_ans, "b": b_ans, "c": c_ans}
     else:
@@ -1166,19 +1242,26 @@ def _build_equality_identity(rng: random.Random) -> dict[str, Any]:
         const = int(rhs[0])
         left = f"{a_factor}x^{{2}}+{b_factor}x{_term_latex(Fraction(const), 0, first=False)}"
         parts = {"part_1": str(a_ans), "part_2": str(b_ans)}
+        part_labels = {
+            "part_1": "$a$ 之值",
+            "part_2": "$b$ 之值",
+        }
+        param_prompt = "$a$、$b$"
         canonical = f"a={a_ans},b={b_ans}"
         givens_extra = {"a": a_ans, "b": b_ans}
     rhs_body = poly_plain(rhs)
     question = (
-        f"若對所有實數$x$皆有${left}={rhs_body}$，試求實數參數之值。"
+        f"若對所有實數$x$皆有${left}={rhs_body}$，試求實數{param_prompt}之值。"
     )
+    answer = _answer_bundle(canonical, parts=parts)
+    answer["part_labels"] = part_labels
     return {
         "givens": {
             "question_text": question,
             "rhs": {str(k): _frac_plain(v) for k, v in rhs.items()},
             **givens_extra,
         },
-        "answer": _answer_bundle(canonical, parts=parts),
+        "answer": answer,
         "distractors": [],
         "explanation_steps": [
             "恆等式兩邊同次項係數必須相等。",
@@ -2280,6 +2363,7 @@ def build_polynomial_matrix(
         "polynomial_remainder_param_solve": _build_remainder_param_solve,
         "polynomial_shifted_basis_eval": _build_shifted_basis_eval,
         "polynomial_equality_identity": _build_equality_identity,
+        "polynomial_equality_power_coeff_sum": _build_equality_identity,
         "remainder_theorem_evaluate": _build_remainder_theorem,
         "factor_theorem_root_factor": _build_factor_theorem,
         "polynomial_factoring": _build_polynomial_factoring,
@@ -2297,7 +2381,7 @@ def build_polynomial_matrix(
             if _has_unique_choice_distractors(built, count=3):
                 break
             built = builders[op](rng)
-    return {
+    result = {
         "givens": built["givens"],
         "answer": built["answer"],
         "distractors": built.get("distractors") or [],
@@ -2317,3 +2401,6 @@ def build_polynomial_matrix(
         "question_text": built["givens"].get("question_text"),
         "question": built["givens"].get("question_text"),
     }
+    if isinstance(built.get("table_data"), dict) and built["table_data"]:
+        result["table_data"] = built["table_data"]
+    return result

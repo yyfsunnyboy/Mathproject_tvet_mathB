@@ -820,7 +820,8 @@ def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_
                       .replace("{prereq_text}", prereq_text))
             prompt += (
                 "\n\n【抄錄覆寫】由上到下，把白板每一行可見算式都放進 recognized_steps，一行一筆，包含最後一行。"
-                "recognized_answer 只放最後一行完整結果。"
+                "recognized_answer 放最終完整結果；若題目有多個參數或小題（例如 a=-1, b=3 或 (1)... (2)...），必須完整保留全部子答案，不可只留最後一個。"
+                "若題目要求「商式」與「餘式」且畫面為直式多項式長除法或綜合除法，請從除號上方抄錄「商式」、最下方餘項抄錄「餘式」，於 recognized_answer 輸出「商式=<商式>; 餘式=<餘式>」；若結構無法可靠對應，請誠實留空或僅抄錄可見文字，切勿猜測或誤報符號計算錯誤。"
                 "看不清的行不要猜、不要補。不可只回最後一行而把前面的行留空。"
             )
 

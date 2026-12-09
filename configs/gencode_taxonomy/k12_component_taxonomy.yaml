@@ -251,8 +251,16 @@ skills:
       - polynomial_multiply
       - polynomial_product_term_coefficient
       - polynomial_long_division
-      - polynomial_synthetic_division
       - polynomial_shifted_basis_eval
+
+  vh_數學B1_PolynomialSyntheticDivision:
+    fixed_domain_key: algebra.polynomial
+    domain_module: core.domain.polynomial_domain
+    entrypoint: build_polynomial_matrix
+    default_curriculum_profile: vocational_high_b
+    concrete: true
+    allowed_types:
+      - polynomial_synthetic_division
 
   vh_數學B1_PolynomialEquality:
     fixed_domain_key: algebra.polynomial
@@ -262,6 +270,7 @@ skills:
     concrete: true
     allowed_types:
       - polynomial_equality_identity
+      - polynomial_equality_power_coeff_sum
 
   vh_數學B1_RemainderTheorem:
     fixed_domain_key: algebra.polynomial

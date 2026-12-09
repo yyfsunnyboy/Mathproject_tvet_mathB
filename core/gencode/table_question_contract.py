@@ -81,16 +81,18 @@ def _sorted_blank_cells(cells: list[Any]) -> list[dict[str, Any]]:
     for item in cells or []:
         if not isinstance(item, dict):
             continue
-        normalized.append(
-            {
-                "row": int(item.get("row", 0)),
-                "col": int(item.get("col", 0)),
-                "label": str(item.get("label") or "").strip(),
-                "field_key": str(item.get("field_key") or "").strip(),
-                "expected_answer": item.get("expected_answer"),
-                "input_type": str(item.get("input_type") or "number").strip() or "number",
-            }
-        )
+        cell_spec = {
+            "row": int(item.get("row", 0)),
+            "col": int(item.get("col", 0)),
+            "label": str(item.get("label") or "").strip(),
+            "field_key": str(item.get("field_key") or "").strip(),
+            "expected_answer": item.get("expected_answer"),
+            "input_type": str(item.get("input_type") or "number").strip() or "number",
+        }
+        # Layout hint for wide text cells (e.g. polynomial expressions); keep only when declared.
+        if item.get("wide") is True:
+            cell_spec["wide"] = True
+        normalized.append(cell_spec)
     return sorted(normalized, key=lambda cell: (cell["row"], cell["col"]))
 
 
@@ -184,6 +186,8 @@ def normalize_table_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
             "expected_answer": expected,
             "input_type": blank.get("input_type") or "number",
         }
+        if blank.get("wide") is True:
+            enriched["wide"] = True
         enriched_blanks.append(enriched)
         answer_order.append(field_key)
 

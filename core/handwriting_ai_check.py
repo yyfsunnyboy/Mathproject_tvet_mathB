@@ -375,7 +375,145 @@ def _multipart_dict_candidates(index: int, key: str) -> tuple[str, ...]:
     )
 
 
-def normalize_multi_part_handwriting_answer(value: Any, ctx: HandwritingCheckContext) -> Any:
+def _extract_part_variable_names(ctx: HandwritingCheckContext, keys: list[str]) -> dict[str, str]:
+    """Return {lowercase_var_name: part_key} when contract parts label single variables like a, b, c."""
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    parts = contract.get("parts") if isinstance(contract.get("parts"), list) else []
+    var_to_key: dict[str, str] = {}
+    for part in parts:
+        if not isinstance(part, dict):
+            continue
+        key = _clean_text(part.get("key") or part.get("id") or part.get("name"))
+        if key not in keys:
+            continue
+        label = _clean_text(part.get("display_label") or part.get("label") or part.get("prompt") or key)
+        cleaned_label = label.replace("$", "").strip()
+        m = re.match(r"^([a-zA-Z])(?:\s*(?:之值|的值|值|=.*))?$", cleaned_label)
+        if m:
+            var = m.group(1).lower()
+            if var not in var_to_key:
+                var_to_key[var] = key
+    return var_to_key
+
+
+def _parse_named_assignments(text: str) -> list[tuple[str, str]]:
+    """Parse natural variable assignments like 'a=-6, b=5' or 'a = -6\\nb = 5'."""
+    cleaned = _clean_text(text).replace("$", "")
+    if not cleaned or "=" not in cleaned:
+        return []
+    # Split on comma / Chinese comma / semicolon / newline / Chinese dunhao
+    raw_chunks = [
+        chunk.strip(" \t\r\n;；,，、。.")
+        for chunk in re.split(r"[\n\r;；,，、]+", cleaned)
+        if chunk.strip(" \t\r\n;；,，、。.")
+    ]
+    if not raw_chunks:
+        return []
+    pairs: list[tuple[str, str]] = []
+    for chunk in raw_chunks:
+        m = re.match(r"^([a-zA-Z])\s*=\s*(.+)$", chunk)
+        if not m:
+            return []
+        var = m.group(1).lower()
+        val = m.group(2).strip()
+        if not val:
+            return []
+        pairs.append((var, val))
+    return pairs
+
+
+def _map_named_pairs_to_keys(
+    pairs: list[tuple[str, str]],
+    keys: list[str],
+    ctx: HandwritingCheckContext,
+) -> dict[str, str] | None:
+    if not pairs or not keys:
+        return None
+    var_to_key = _extract_part_variable_names(ctx, keys)
+    mapped: dict[str, str] = {key: "" for key in keys}
+    if var_to_key:
+        matched = 0
+        for var, val in pairs:
+            target = var_to_key.get(var)
+            if target:
+                mapped[target] = val
+                matched += 1
+        if matched == len(keys):
+            return mapped
+    if len(pairs) == len(keys):
+        # Fallback: preserve student order (or canonical a, b, c order when keys are part_1..part_N).
+        for key, (_var, val) in zip(keys, pairs):
+            mapped[key] = val
+        return mapped
+    return None
+
+
+def _has_quotient_remainder_parts(ctx: HandwritingCheckContext) -> bool:
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    parts = contract.get("parts") if isinstance(contract.get("parts"), list) else []
+    labels = " ".join(
+        _clean_text(p.get("display_label") or p.get("label") or p.get("prompt"))
+        for p in parts
+        if isinstance(p, dict)
+    )
+    if "商式" in labels and "餘式" in labels:
+        return True
+    q_text = _clean_text(ctx.question_text)
+    return ("商式" in q_text and "餘式" in q_text)
+
+
+def _map_quotient_remainder_text(
+    text: str, keys: list[str], ctx: HandwritingCheckContext
+) -> dict[str, str] | None:
+    """Map Chinese quotient/remainder labels like '商式=-4x+1; 餘式=6x+1' onto part keys."""
+    if not text or len(keys) != 2 or not _has_quotient_remainder_parts(ctx):
+        return None
+    q_match = re.search(
+        r"(?:商式|商)\s*[:：=＝為是]\s*([^\n\r;；,，]+?)(?=\s*(?:[,，;；\n\r]|餘式|餘|$))",
+        text,
+    )
+    r_match = re.search(
+        r"(?:餘式|餘)\s*[:：=＝為是]\s*([^\n\r;；,，]+?)(?=\s*(?:[,，;；\n\r]|商式|商|$))",
+        text,
+    )
+    if not (q_match and r_match):
+        return None
+    q_val = q_match.group(1).strip(" \t\r\n;；,，.")
+    r_val = r_match.group(1).strip(" \t\r\n;；,，.")
+    if not q_val or not r_val:
+        return None
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    parts = contract.get("parts") if isinstance(contract.get("parts"), list) else []
+    q_key, r_key = keys[0], keys[1]
+    for p in parts:
+        if not isinstance(p, dict):
+            continue
+        k = _clean_text(p.get("key") or p.get("id") or p.get("name"))
+        lbl = _clean_text(p.get("display_label") or p.get("label") or p.get("prompt"))
+        if k in keys:
+            if "商" in lbl:
+                q_key = k
+            elif "餘" in lbl:
+                r_key = k
+    if q_key == r_key:
+        q_key, r_key = keys[0], keys[1]
+    return {q_key: q_val, r_key: r_val}
+
+
+def _is_complete_multipart_dict(val: Any, keys: list[str]) -> bool:
+    return (
+        isinstance(val, dict)
+        and bool(keys)
+        and all(_clean_text(val.get(k)) != "" for k in keys)
+    )
+
+
+def normalize_multi_part_handwriting_answer(
+    value: Any,
+    ctx: HandwritingCheckContext,
+    *,
+    allow_unmarked_lines: bool = True,
+) -> Any:
     """Map a fresh numbered transcription onto the current contract's part keys."""
     keys = _multi_part_keys(ctx)
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
@@ -390,11 +528,24 @@ def normalize_multi_part_handwriting_answer(value: Any, ctx: HandwritingCheckCon
     value = _coerce_multipart_ocr_value(value)
     mapped: dict[str, Any] = {key: "" for key in keys}
     if isinstance(value, dict):
+        matched_any = False
         for index, key in enumerate(keys, start=1):
             for candidate in _multipart_dict_candidates(index, key):
                 if candidate in value:
                     mapped[key] = value[candidate]
+                    matched_any = True
                     break
+        if matched_any:
+            return mapped
+        # Support variable-name keyed dicts from OCR like {"a": "-6", "b": "5"}.
+        dict_pairs = [
+            (_clean_text(k).lower(), _clean_text(v))
+            for k, v in value.items()
+            if re.match(r"^[a-zA-Z]$", _clean_text(k))
+        ]
+        named_mapped = _map_named_pairs_to_keys(dict_pairs, keys, ctx)
+        if named_mapped is not None:
+            return named_mapped
         return mapped
     if isinstance(value, (list, tuple)):
         for index, key in enumerate(keys):
@@ -415,17 +566,59 @@ def normalize_multi_part_handwriting_answer(value: Any, ctx: HandwritingCheckCon
         if len(keys) == 1:
             mapped[keys[0]] = text
             return mapped
+        # Named Chinese quotient/remainder labels (e.g. '商式=-4x+1; 餘式=6x+1').
+        qr_mapped = _map_quotient_remainder_text(text, keys, ctx)
+        if qr_mapped is not None:
+            return qr_mapped
+        # Natural variable assignments without (1)(2) markers (e.g. 'a=-6, b=5').
+        named_pairs = _parse_named_assignments(text)
+        named_mapped = _map_named_pairs_to_keys(named_pairs, keys, ctx)
+        if named_mapped is not None:
+            return named_mapped
         # Ordered multi-line / semicolon answers without (1)(2) markers.
-        segments = [
-            part.strip(" \t\r\n;；,")
-            for part in re.split(r"[\n\r;；]+", text)
-            if part.strip(" \t\r\n;；,")
-        ]
-        if len(segments) == len(keys):
-            for key, segment in zip(keys, segments):
-                mapped[key] = segment
-            return mapped
+        if allow_unmarked_lines:
+            segments = [
+                part.strip(" \t\r\n;；,")
+                for part in re.split(r"[\n\r;；]+", text)
+                if part.strip(" \t\r\n;；,")
+            ]
+            if len(segments) == len(keys):
+                for key, segment in zip(keys, segments):
+                    mapped[key] = segment
+                return mapped
         return value
+    # Support 2-subquestion synthetic division pairs: "(1) q1, r1 (2) q2, r2" -> 4 parts.
+    if len(keys) == 4 and len(matches) == 2 and _has_quotient_remainder_parts(ctx):
+        pair_mapped: dict[str, Any] = {}
+        ok_pairs = True
+        for pos, match in enumerate(matches):
+            number_text = next((group for group in match.groups() if group), "")
+            try:
+                sub_idx = int(number_text) - 1
+            except (TypeError, ValueError):
+                ok_pairs = False
+                break
+            if sub_idx not in (0, 1):
+                ok_pairs = False
+                break
+            end = matches[pos + 1].start() if pos + 1 < len(matches) else len(text)
+            segment = text[match.end():end].strip(" \t\r\n;；,，")
+            # Try labeled 商式/餘式 inside segment first, else comma/semicolon split into (q, r)
+            q_m = re.search(r"(?:商式|商)\s*[:：=＝為是]\s*([^\n\r;；,，]+)", segment)
+            r_m = re.search(r"(?:餘式|餘)\s*[:：=＝為是]\s*([^\n\r;；,，]+)", segment)
+            if q_m and r_m:
+                q_val, r_val = q_m.group(1).strip(), r_m.group(1).strip()
+            else:
+                pieces = [p.strip(" \t\r\n;；,，") for p in re.split(r"[,，;；]+", segment) if p.strip(" \t\r\n;；,，")]
+                if len(pieces) != 2:
+                    ok_pairs = False
+                    break
+                q_val, r_val = pieces[0], pieces[1]
+            pair_mapped[keys[2 * sub_idx]] = q_val
+            pair_mapped[keys[2 * sub_idx + 1]] = r_val
+        if ok_pairs and len(pair_mapped) == 4:
+            return {k: pair_mapped[k] for k in keys}
+
     for pos, match in enumerate(matches):
         number_text = next((group for group in match.groups() if group), "")
         try:
@@ -509,9 +702,39 @@ def build_handwriting_check_response(
         }
 
     normalized = normalize_ai_handwriting_result(ai_result)
+    multi_part_keys = _multi_part_keys(ctx)
     normalized["normalized_answer"] = normalize_multi_part_handwriting_answer(
         normalized.get("recognized_answer"), ctx
     )
+    # Multi-part fallback: when VLM puts only the last item in recognized_answer (e.g. "b=3")
+    # while recognized_latex ("a=-1, b=3") or recognized_steps has all parts, recover full mapping.
+    if len(multi_part_keys) > 1 and not _is_complete_multipart_dict(
+        normalized.get("normalized_answer"), multi_part_keys
+    ):
+        candidates: list[str] = []
+        latex_text = _clean_text(normalized.get("recognized_latex"))
+        steps_text = "\n".join(
+            _clean_text(s) for s in (normalized.get("recognized_steps") or []) if _clean_text(s)
+        )
+        ans_text = (
+            _clean_text(normalized.get("recognized_answer"))
+            if not isinstance(normalized.get("recognized_answer"), (dict, list))
+            else ""
+        )
+        for cand in (latex_text, steps_text):
+            if cand and cand not in candidates:
+                candidates.append(cand)
+        for cand in candidates:
+            recovered = normalize_multi_part_handwriting_answer(
+                cand, ctx, allow_unmarked_lines=False
+            )
+            if _is_complete_multipart_dict(recovered, multi_part_keys):
+                normalized["normalized_answer"] = recovered
+                if not ans_text or len(cand) > len(ans_text):
+                    normalized["recognized_answer"] = cand
+                if normalized.get("mode") == "process_only":
+                    normalized["mode"] = "solution_with_steps"
+                break
     if isinstance(ai_result, dict) and ai_result.get("recognition_uncertain") is True:
         return {
             **normalized,
@@ -545,8 +768,27 @@ def build_handwriting_check_response(
         }
 
     process_correct = normalized["process_correct"]
+    is_qr_question = _has_quotient_remainder_parts(ctx)
     if completion_state == "in_progress" or confidence < LOW_CONFIDENCE_THRESHOLD:
         feedback = normalized["feedback"]
+        if (
+            is_qr_question
+            and len(multi_part_keys) > 1
+            and confidence >= LOW_CONFIDENCE_THRESHOLD
+            and not _is_complete_multipart_dict(normalized.get("normalized_answer"), multi_part_keys)
+        ):
+            return {
+                **normalized,
+                "completion_state": "in_progress",
+                "is_correct": False,
+                "final_answer_correct": None,
+                "process_correct": None,
+                "error_type": "multipart_mapping_unclear",
+                "feedback": "已辨識到你的計算過程，但無法自動對應商式與餘式欄位；請在畫布上明確寫出「商式=...、餘式=...」後再按一次「AI檢查」。",
+                "should_record_attempt": False,
+                "is_blank": False,
+                "vision_invoked": True,
+            }
         if process_correct is True:
             feedback = feedback or "目前過程到這裡是正確的，但尚未寫出最後答案。"
         return {
@@ -556,6 +798,44 @@ def build_handwriting_check_response(
             "final_answer_correct": None,
             "process_correct": process_correct,
             "feedback": feedback or "目前還在作答中；下一步可以先確認等號右邊應寫什麼嗎？",
+            "should_record_attempt": False,
+            "is_blank": False,
+            "vision_invoked": True,
+        }
+
+    if len(multi_part_keys) > 1 and not _is_complete_multipart_dict(
+        normalized.get("normalized_answer"), multi_part_keys
+    ):
+        unmapped_feedback = (
+            "已辨識到你的計算過程，但無法自動對應商式與餘式欄位；請在畫布上明確寫出「商式=...、餘式=...」後再按一次「AI檢查」。"
+            if is_qr_question
+            else "已辨識到你的作答，但無法自動對應到各小題；請在畫布上標註 (1)、(2) 題號後再按一次「AI檢查」。"
+        )
+        return {
+            **normalized,
+            "completion_state": "in_progress",
+            "is_correct": False,
+            "final_answer_correct": None,
+            "process_correct": process_correct,
+            "error_type": "multipart_mapping_unclear",
+            "feedback": unmapped_feedback,
+            "should_record_attempt": False,
+            "is_blank": False,
+            "vision_invoked": True,
+        }
+
+    # If this is a multi-part question (>1 parts) and OCR text could not be mapped
+    # into a structured dict, do NOT misreport "計算有誤" — ask the student to label (1), (2).
+    multipart_keys = _multi_part_keys(ctx)
+    if len(multipart_keys) > 1 and not isinstance(normalized.get("normalized_answer"), dict):
+        return {
+            **normalized,
+            "completion_state": "in_progress",
+            "is_correct": False,
+            "final_answer_correct": None,
+            "process_correct": process_correct,
+            "error_type": "multipart_mapping_unclear",
+            "feedback": "已辨識到你的手寫答案，但無法自動對應到各小題；請在畫布上標註 (1)、(2) 題號後再按一次「AI檢查」。",
             "should_record_attempt": False,
             "is_blank": False,
             "vision_invoked": True,

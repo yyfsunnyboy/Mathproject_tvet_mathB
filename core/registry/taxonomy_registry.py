@@ -279,6 +279,13 @@ SKILL_DOMAIN_PROFILE: dict[str, dict[str, Any]] = {
         "registry_revision": REGISTRY_REVISION,
         "mapping_reason": "textbook_skill_polynomial_arithmetic",
     },
+    "vh_數學B1_PolynomialSyntheticDivision": {
+        "fixed_domain_key": "algebra.polynomial",
+        "domain": "algebra",
+        "curriculum_profile": "vocational_high_b",
+        "registry_revision": REGISTRY_REVISION,
+        "mapping_reason": "textbook_skill_polynomial_synthetic_division",
+    },
     "vh_數學B1_PolynomialEquality": {
         "fixed_domain_key": "algebra.polynomial",
         "domain": "algebra",

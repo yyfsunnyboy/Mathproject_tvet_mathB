@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Final
 
 COMPONENT_ID: Final[str] = "src_4637"
-SKILL_ID: Final[str] = "vh_數學B1_PolynomialArithmeticOperations"
+SKILL_ID: Final[str] = "vh_數學B1_PolynomialSyntheticDivision"
 SOURCE_REF: Final[str] = "src_4637"
 SOURCE_KIND: Final[str] = "quiz"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 4637

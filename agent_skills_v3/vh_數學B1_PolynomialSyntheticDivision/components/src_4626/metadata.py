@@ -1,11 +1,11 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_4616"
-SKILL_ID: Final[str] = "vh_數學B1_PolynomialArithmeticOperations"
-SOURCE_REF: Final[str] = "src_4616"
+COMPONENT_ID: Final[str] = "src_4626"
+SKILL_ID: Final[str] = "vh_數學B1_PolynomialSyntheticDivision"
+SOURCE_REF: Final[str] = "src_4626"
 SOURCE_KIND: Final[str] = "example"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 4616
+TEXTBOOK_EXAMPLE_ID: Final[int] = 4626
 IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 10
