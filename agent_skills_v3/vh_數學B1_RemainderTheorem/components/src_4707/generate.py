@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "single_choice"
-PROBLEM_TYPE_ID = "remainder_theorem_evaluate"
+PROBLEM_TYPE_ID = "remainder_theorem_high_deg_value"
 TEXTBOOK_EXAMPLE_ID = 4707
 DEFAULT_COMPONENT_ID = "src_4707" if TEXTBOOK_EXAMPLE_ID else ""
 

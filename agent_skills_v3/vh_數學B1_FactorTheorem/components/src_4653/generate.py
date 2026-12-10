@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "expression"
-PROBLEM_TYPE_ID = "factor_theorem_root_factor"
+PROBLEM_TYPE_ID = "factor_theorem_reconstruct_poly"
 TEXTBOOK_EXAMPLE_ID = 4653
 DEFAULT_COMPONENT_ID = "src_4653" if TEXTBOOK_EXAMPLE_ID else ""
 

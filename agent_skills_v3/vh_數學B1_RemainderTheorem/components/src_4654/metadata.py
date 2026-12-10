@@ -1,22 +1,22 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_4649"
-SKILL_ID: Final[str] = "vh_數學B1_FactorTheorem"
-SOURCE_REF: Final[str] = "src_4649"
+COMPONENT_ID: Final[str] = "src_4654"
+SKILL_ID: Final[str] = "vh_數學B1_RemainderTheorem"
+SOURCE_REF: Final[str] = "src_4654"
 SOURCE_KIND: Final[str] = "example"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 4649
+TEXTBOOK_EXAMPLE_ID: Final[int] = 4654
 IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
 DOMAIN_OPERATION: Final[str] = "factor_theorem_root_factor"
 ANSWER_SCHEMA_KEY: Final[str] = ""
-LINE_TYPE: Final[str] = "factor_theorem_root_factor"
+LINE_TYPE: Final[str] = "remainder_theorem_combined_ops"
 
-TARGET_TASK: Final[str] = "factor_theorem_root_factor"
-TEMPLATE_SLOT: Final[str] = "factor_theorem_root_factor"
-PROBLEM_TYPE_ID: Final[str] = "factor_theorem_root_factor"
+TARGET_TASK: Final[str] = "remainder_theorem_combined_ops"
+TEMPLATE_SLOT: Final[str] = "remainder_theorem_combined_ops"
+PROBLEM_TYPE_ID: Final[str] = "remainder_theorem_combined_ops"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

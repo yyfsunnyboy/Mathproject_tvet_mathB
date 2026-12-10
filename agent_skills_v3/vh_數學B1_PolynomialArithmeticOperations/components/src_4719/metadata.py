@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Final
 
 COMPONENT_ID: Final[str] = "src_4719"
-SKILL_ID: Final[str] = "vh_數學B1_RemainderTheorem"
+SKILL_ID: Final[str] = "vh_數學B1_PolynomialArithmeticOperations"
 SOURCE_REF: Final[str] = "src_4719"
 SOURCE_KIND: Final[str] = "test"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 4719

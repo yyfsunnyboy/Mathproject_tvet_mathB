@@ -508,6 +508,49 @@ def _is_complete_multipart_dict(val: Any, keys: list[str]) -> bool:
     )
 
 
+_FORMULA_PREFIX_RE = re.compile(
+    r"^\s*(?:"
+    r"[a-zA-Z]\s*(?:\\left)?\(\s*[a-zA-Z]\s*(?:\\right)?\)"
+    r"|(?:商式|餘式|商|餘|答案|答)"
+    r"|[a-zA-Z]"
+    r")\s*(?:=|＝|:|：)\s*",
+)
+
+
+def _expected_answer_for_part(ctx: HandwritingCheckContext, key: str) -> str:
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    parts = contract.get("parts")
+    if isinstance(parts, list):
+        for part in parts:
+            if isinstance(part, dict) and _clean_text(part.get("key") or part.get("field_key")) == key:
+                exp = part.get("expected_answer")
+                if exp is not None:
+                    return _clean_text(exp)
+    if isinstance(ctx.correct_answer, dict) and key in ctx.correct_answer:
+        return _clean_text(ctx.correct_answer.get(key))
+    return ""
+
+
+def _strip_leading_formula_prefix(value: Any, expected: Any = "") -> Any:
+    if not isinstance(value, str):
+        return value
+    text = value.strip()
+    if not text:
+        return text
+    exp_text = _clean_text(expected)
+    if "=" in exp_text or "＝" in exp_text:
+        return text
+    stripped = _FORMULA_PREFIX_RE.sub("", text, count=1).strip()
+    return stripped if stripped else text
+
+
+def _clean_multipart_values(mapped: dict[str, Any], ctx: HandwritingCheckContext) -> dict[str, Any]:
+    return {
+        key: _strip_leading_formula_prefix(val, _expected_answer_for_part(ctx, key))
+        for key, val in mapped.items()
+    }
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -523,7 +566,7 @@ def normalize_multi_part_handwriting_answer(
         or bool(keys)
     )
     if not is_multi_part or not keys:
-        return value
+        return _strip_leading_formula_prefix(value, ctx.correct_answer)
 
     value = _coerce_multipart_ocr_value(value)
     mapped: dict[str, Any] = {key: "" for key in keys}
@@ -536,7 +579,7 @@ def normalize_multi_part_handwriting_answer(
                     matched_any = True
                     break
         if matched_any:
-            return mapped
+            return _clean_multipart_values(mapped, ctx)
         # Support variable-name keyed dicts from OCR like {"a": "-6", "b": "5"}.
         dict_pairs = [
             (_clean_text(k).lower(), _clean_text(v))
@@ -545,13 +588,13 @@ def normalize_multi_part_handwriting_answer(
         ]
         named_mapped = _map_named_pairs_to_keys(dict_pairs, keys, ctx)
         if named_mapped is not None:
-            return named_mapped
-        return mapped
+            return _clean_multipart_values(named_mapped, ctx)
+        return _clean_multipart_values(mapped, ctx)
     if isinstance(value, (list, tuple)):
         for index, key in enumerate(keys):
             if index < len(value):
                 mapped[key] = value[index]
-        return mapped
+        return _clean_multipart_values(mapped, ctx)
 
     text = _clean_text(value)
     if not text:
@@ -565,16 +608,16 @@ def normalize_multi_part_handwriting_answer(
         # Single-field multi_part (e.g. area) often arrives as a bare scalar from OCR.
         if len(keys) == 1:
             mapped[keys[0]] = text
-            return mapped
+            return _clean_multipart_values(mapped, ctx)
         # Named Chinese quotient/remainder labels (e.g. '商式=-4x+1; 餘式=6x+1').
         qr_mapped = _map_quotient_remainder_text(text, keys, ctx)
         if qr_mapped is not None:
-            return qr_mapped
+            return _clean_multipart_values(qr_mapped, ctx)
         # Natural variable assignments without (1)(2) markers (e.g. 'a=-6, b=5').
         named_pairs = _parse_named_assignments(text)
         named_mapped = _map_named_pairs_to_keys(named_pairs, keys, ctx)
         if named_mapped is not None:
-            return named_mapped
+            return _clean_multipart_values(named_mapped, ctx)
         # Ordered multi-line / semicolon answers without (1)(2) markers.
         if allow_unmarked_lines:
             segments = [
@@ -585,7 +628,7 @@ def normalize_multi_part_handwriting_answer(
             if len(segments) == len(keys):
                 for key, segment in zip(keys, segments):
                     mapped[key] = segment
-                return mapped
+                return _clean_multipart_values(mapped, ctx)
         return value
     # Support 2-subquestion synthetic division pairs: "(1) q1, r1 (2) q2, r2" -> 4 parts.
     if len(keys) == 4 and len(matches) == 2 and _has_quotient_remainder_parts(ctx):
@@ -617,7 +660,7 @@ def normalize_multi_part_handwriting_answer(
             pair_mapped[keys[2 * sub_idx]] = q_val
             pair_mapped[keys[2 * sub_idx + 1]] = r_val
         if ok_pairs and len(pair_mapped) == 4:
-            return {k: pair_mapped[k] for k in keys}
+            return _clean_multipart_values({k: pair_mapped[k] for k in keys}, ctx)
 
     for pos, match in enumerate(matches):
         number_text = next((group for group in match.groups() if group), "")
@@ -630,7 +673,7 @@ def normalize_multi_part_handwriting_answer(
         end = matches[pos + 1].start() if pos + 1 < len(matches) else len(text)
         segment = text[match.end():end].strip(" \t\r\n;；,")
         mapped[keys[part_index]] = segment
-    return mapped
+    return _clean_multipart_values(mapped, ctx)
 
 
 def _checker_payload(ctx: HandwritingCheckContext) -> dict[str, Any]:

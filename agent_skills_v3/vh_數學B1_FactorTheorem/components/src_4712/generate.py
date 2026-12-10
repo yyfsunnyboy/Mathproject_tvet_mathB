@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "single_choice"
-PROBLEM_TYPE_ID = "factor_theorem_root_factor"
+PROBLEM_TYPE_ID = "factor_theorem_quadratic_factor_params"
 TEXTBOOK_EXAMPLE_ID = 4712
 DEFAULT_COMPONENT_ID = "src_4712" if TEXTBOOK_EXAMPLE_ID else ""
 

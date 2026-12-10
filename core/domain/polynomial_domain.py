@@ -1282,16 +1282,20 @@ def _scalar_bundle(
     explanation: list[str] | None = None,
     extra_givens: dict[str, Any] | None = None,
     parts: dict[str, str] | None = None,
+    part_labels: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     parts = parts or {"part_1": ans}
     canonical = ans if len(parts) == 1 else "；".join(parts.values())
+    answer_obj = _answer_bundle(
+        canonical,
+        parts=parts,
+        value=ans if len(parts) == 1 else parts,
+    )
+    if part_labels:
+        answer_obj["part_labels"] = dict(part_labels)
     return {
         "givens": {"question_text": question, **(extra_givens or {})},
-        "answer": _answer_bundle(
-            canonical,
-            parts=parts,
-            value=ans if len(parts) == 1 else parts,
-        ),
+        "answer": answer_obj,
         "distractors": list(distractors or []),
         "explanation_steps": explanation or ["依餘式定理或因式定理計算。"],
     }
@@ -1519,6 +1523,7 @@ def _build_remainder_interpolate(rng: random.Random, *, prefer_choice: bool) -> 
     return _scalar_bundle(
         question,
         expr,
+        part_labels={"part_1": "餘式"},
         extra_givens={"c": c, "d": d, "r1": r1, "r2": r2, "remainder": expr},
         explanation=["一次餘式 ax+b 滿足 r(c)=r1、r(d)=r2。"],
     )
@@ -1805,8 +1810,10 @@ def _build_factor_common_linear_param(rng: random.Random, *, prefer_choice: bool
 def _build_factor_quadratic_params(rng: random.Random, *, prefer_choice: bool, src: str) -> dict[str, Any]:
     r1 = rng.choice([-2, -1, 1, 2])
     r2 = rng.choice([-3, 1, 2, 3])
-    while r2 == r1:
+    while r2 == r1 or r1 + r2 == 0 or (r1 * r2 * (r1 * r1 - r2 * r2) == 0):
         r2 = rng.choice([-3, 1, 2, 3])
+    det = r1 * r2 * (r1 * r1 - r2 * r2)
+    assert det != 0, f"singular_quadratic_factor_system: r1={r1}, r2={r2}"
     a_true = rng.choice([-2, -1, 1, 2])
     b_true = rng.choice([-4, -2, -1, 1, 2, 3])
     # cubic a x^3 + p x^2 + b x + q with (x-r1)(x-r2) factor
@@ -1853,6 +1860,7 @@ def _build_factor_quadratic_params(rng: random.Random, *, prefer_choice: bool, s
         question,
         f"{a_true}；{_frac_plain(b_coeff)}",
         parts=parts,
+        part_labels={"part_1": "a 之值", "part_2": "b 之值"},
         extra_givens={"a": a_true, "b": _frac_plain(b_coeff)},
         explanation=["兩根分別代入 f(r)=0，解出 a、b。"],
     )
@@ -1879,6 +1887,7 @@ def _build_factor_reconstruct_quadratic(rng: random.Random) -> dict[str, Any]:
     return _scalar_bundle(
         question,
         ans,
+        part_labels={"part_1": "f(x)"},
         extra_givens={"r1": r1, "r2": r2, "s": s, "v": v, "f": ans},
         explanation=["f(x)=k(x-r1)(x-r2)，用已知點求 k。"],
     )
@@ -1896,8 +1905,19 @@ def _build_factor_verify(rng: random.Random) -> dict[str, Any]:
     if rng.random() < 0.5:
         f = _poly_mul(f, {1: Fraction(1), 0: Fraction(-rng.choice([-2, 1, 2]))})
     cand1 = rng.choice([roots[0], rng.choice([-4, -1, 1, 4])])
+    cand1_root = Fraction(cand1, 1)
+    cand2_den_choices = [1, lead] if lead != 1 else [1, 2]
     cand2_num = rng.choice([1, -1])
-    cand2_den = rng.choice([1, lead] if lead != 1 else [1, 2])
+    cand2_den = rng.choice(cand2_den_choices)
+    for _ in range(16):
+        if Fraction(cand2_num, cand2_den) != cand1_root:
+            break
+        cand2_num = rng.choice([1, -1, 2, -2])
+        cand2_den = rng.choice(cand2_den_choices)
+    if Fraction(cand2_num, cand2_den) == cand1_root:
+        cand2_num = -cand2_num
+        if Fraction(cand2_num, cand2_den) == cand1_root:
+            cand2_den = 2 if cand2_den == 1 else 1
     # candidate (1) x-cand1  (2) cand2_den x - cand2_num
     ok1 = _eval(f, cand1) == 0
     root2 = Fraction(cand2_num, cand2_den)
@@ -1914,6 +1934,7 @@ def _build_factor_verify(rng: random.Random) -> dict[str, Any]:
         question,
         f"{a1}；{a2}",
         parts=parts,
+        part_labels={"part_1": "(1)", "part_2": "(2)"},
         extra_givens={"ok1": ok1, "ok2": ok2},
         explanation=["計算 f(根)，為 0 則是因式。"],
     )

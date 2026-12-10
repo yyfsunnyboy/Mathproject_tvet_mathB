@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "expression"
-PROBLEM_TYPE_ID = "remainder_theorem_evaluate"
+PROBLEM_TYPE_ID = "remainder_theorem_quadratic_divisor"
 TEXTBOOK_EXAMPLE_ID = 4645
 DEFAULT_COMPONENT_ID = "src_4645" if TEXTBOOK_EXAMPLE_ID else ""
 

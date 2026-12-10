@@ -8346,32 +8346,43 @@ span[style*="粗細"],
 
         const AI_CHECK_TIMEOUT_MS = 150000;
 
-        async function postJsonWithTimeout(url, payload, timeoutMs) {
-            const controller = typeof AbortController === 'function' ? new AbortController() : null;
-            const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || AI_CHECK_TIMEOUT_MS) : null;
-            let response;
-            try {
-                response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload),
-                    signal: controller ? controller.signal : undefined,
-                });
-            } catch (err) {
-                if (err && err.name === 'AbortError') {
-                    throw new Error('AI 這次回應太久，請再按一次 AI 檢查。');
+        async function postJsonWithTimeout(url, payload, timeoutMs, options) {
+            const maxNetworkRetries = (options && Number.isInteger(options.networkRetries)) ? options.networkRetries : 0;
+            let lastErr = null;
+            for (let attempt = 0; attempt <= maxNetworkRetries; attempt++) {
+                const controller = typeof AbortController === 'function' ? new AbortController() : null;
+                const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || AI_CHECK_TIMEOUT_MS) : null;
+                let response;
+                try {
+                    response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                        signal: controller ? controller.signal : undefined,
+                    });
+                } catch (err) {
+                    if (timer) clearTimeout(timer);
+                    if (err && err.name === 'AbortError') {
+                        throw new Error('AI 這次回應太久，請再按一次 AI 檢查。');
+                    }
+                    lastErr = err;
+                    if (attempt < maxNetworkRetries) {
+                        await new Promise((resolve) => setTimeout(resolve, 400));
+                        continue;
+                    }
+                    throw new Error('網路連線中斷，請確認連線後再按一次 AI 檢查。');
+                } finally {
+                    if (timer) clearTimeout(timer);
                 }
-                throw new Error('網路連線中斷，請確認連線後再按一次 AI 檢查。');
-            } finally {
-                if (timer) clearTimeout(timer);
+                let body = {};
+                try {
+                    body = await response.json();
+                } catch (_err) {
+                    body = {};
+                }
+                return { response, body: body || {} };
             }
-            let body = {};
-            try {
-                body = await response.json();
-            } catch (_err) {
-                body = {};
-            }
-            return { response, body: body || {} };
+            throw lastErr || new Error('網路連線中斷，請確認連線後再按一次 AI 檢查。');
         }
 
         function aiCheckFailureMessage(response, body) {
@@ -8421,7 +8432,9 @@ span[style*="粗細"],
                         stroke_count: null,
                         history_depth: Array.isArray(undoStack) ? Math.max(0, undoStack.length - 1) : null,
                     },
-                });
+                },
+                AI_CHECK_TIMEOUT_MS,
+                { networkRetries: 1 });
             if (isStaleHandwritingSubmission()) {
                 return;
             }
