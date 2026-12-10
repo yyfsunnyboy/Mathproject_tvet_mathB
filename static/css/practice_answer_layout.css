@@ -298,3 +298,53 @@
     max-width: 100%;
   }
 }
+
+/* ── iPad landscape compaction (1024×768, practice left column ≈ 556px) ── */
+
+/* 1. MathJax SVG inside question media / tables (e.g. src_4629 f(x), g(x)).
+ *    The @container (max-width: 559px) rule forces min-width: 560px on every
+ *    svg, which blew table glyphs up to ~560px wide. Apply the same MathJax
+ *    svg contract that .practice-math-surface already uses. */
+#question-media-container mjx-container svg {
+  display: inline !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+}
+
+/* 2. Submit button and ⌨️ 數學鍵盤 / 純文字切換 share one line.
+ *    The generic .practice-answer-block child rule gives the hint row a full
+ *    100% row; size it to its content instead so it sits beside the submit
+ *    button (table and multi-part answers hide the single input). */
+.practice-answer-block > #answer-math-hints {
+  flex: 0 1 auto !important;
+  width: auto !important;
+  max-width: 100%;
+  margin: 0 !important;
+}
+
+/* 3. Handwriting toolbar: no horizontal scrollbar in the iPad landscape column.
+ *    Tighten gaps, tool and action padding and the pen-width slider. */
+@media (min-width: 900px) and (max-width: 1180px) {
+  #scratchpad-controls .scratchpad-tools-primary {
+    gap: 3px !important;
+  }
+
+  #scratchpad-controls .tool-btn {
+    padding: 5px !important;
+  }
+
+  #scratchpad-controls .canvas-actions {
+    gap: 4px !important;
+  }
+
+  #scratchpad-controls .canvas-actions button {
+    padding: 6px 9px !important;
+  }
+
+  #scratchpad-controls #pen-width {
+    width: 44px !important;
+  }
+}

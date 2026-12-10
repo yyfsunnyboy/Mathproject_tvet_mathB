@@ -1,0 +1,424 @@
+/* MathLive WYSIWYG Input, Yes/No Tap Buttons & Bottom Drawer Virtual Math Keyboard
+ * Tap-first design for iPad / Tablet / Mobile:
+ * - Zero system keyboard popups on touch devices
+ * - Fixed bottom drawer (never pushes layout flow or shrinks handwriting canvas)
+ * - Apple HIG touch targets (>= 44px) with compact drawer height (<= 260px tablet, <= 42vh mobile)
+ */
+
+.ml-source-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    pointer-events: none !important;
+}
+
+math-field.ml-practice-field {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: #1e293b;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    vertical-align: middle;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    --caret-color: #2563eb;
+    --selection-background-color: rgba(37, 99, 235, 0.18);
+    --contains-highlight-background-color: rgba(37, 99, 235, 0.08);
+    --placeholder-color: #94a3b8;
+}
+
+math-field.ml-practice-field::part(virtual-keyboard-toggle),
+math-field.ml-practice-field::part(menu-toggle) {
+    display: none !important;
+}
+
+math-field.ml-practice-field:focus-within,
+math-field.ml-practice-field.ml-active-field {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    outline: none;
+}
+
+/* Match #answer-input sizing */
+math-field.ml-practice-field.ml-variant-single {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 160px;
+    min-height: 44px;
+}
+
+/* Match .multi-part-input sizing */
+math-field.ml-practice-field.ml-variant-multipart {
+    flex: 1 1 auto;
+    min-width: 140px;
+    max-width: 100%;
+    min-height: 44px;
+}
+
+/* Match .table-fill-input & .table-fill-input-wide sizing */
+math-field.ml-practice-field.ml-variant-table {
+    width: 6.5rem;
+    min-width: 88px;
+    min-height: 38px;
+    padding: 3px 8px;
+    font-size: 0.98rem;
+}
+
+math-field.ml-practice-field.ml-variant-table.table-fill-input-wide {
+    width: 14rem;
+    min-width: 190px;
+}
+
+/* Preserve grading state borders (green / red / missing) */
+math-field.ml-practice-field.table-fill-correct,
+math-field.ml-practice-field.ml-state-correct {
+    border-color: #16a34a !important;
+    background-color: #f0fdf4 !important;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.16);
+}
+
+math-field.ml-practice-field.table-fill-incorrect,
+math-field.ml-practice-field.ml-state-incorrect {
+    border-color: #dc2626 !important;
+    background-color: #fef2f2 !important;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.16);
+}
+
+math-field.ml-practice-field.table-fill-missing {
+    border-color: #d97706 !important;
+    background-color: #fffbeb !important;
+}
+
+/* Yes / No Tap Buttons (zero Chinese typing) */
+.ml-yesno-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+}
+
+.ml-yesno-btn {
+    flex: 1 1 0;
+    min-width: 72px;
+    max-width: 120px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ml-yesno-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.ml-yesno-btn.selected {
+    background: #2563eb;
+    border-color: #1d4ed8;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+/* Compact single-row trigger bar in #answer-math-hints */
+.ml-toolbar-controls {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ml-toolbar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    min-height: 34px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.ml-toolbar-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.ml-toolbar-btn.ml-btn-active {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+
+.ml-plain-chips-wrap {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Fixed bottom drawer virtual math keyboard (never pushes layout flow) */
+.ml-math-drawer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    max-height: 260px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #f8fafc;
+    border-top: 2px solid #cbd5e1;
+    box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.18);
+    padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    transform: translateY(105%);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.ml-math-drawer.ml-drawer-open {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.ml-drawer-inner {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* Top bar: Smart question chips + tabs + fixed action buttons */
+.ml-drawer-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+    flex-wrap: nowrap;
+}
+
+.ml-drawer-left-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.ml-drawer-left-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.ml-drawer-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.ml-drawer-tab {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ml-drawer-tab.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.ml-smart-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-left: 4px;
+    border-left: 1px solid #cbd5e1;
+    flex-shrink: 0;
+}
+
+.ml-smart-bar:empty {
+    display: none;
+}
+
+.ml-smart-chip {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 4px 9px;
+    border-radius: 8px;
+    border: 1px solid #93c5fd;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ml-smart-chip:active {
+    background: #bfdbfe;
+}
+
+.ml-drawer-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.ml-action-btn {
+    min-height: 36px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ml-action-btn:active {
+    background: #e2e8f0;
+}
+
+.ml-action-btn.ml-action-next {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    color: #1d4ed8;
+}
+
+.ml-action-btn.ml-action-submit {
+    background: #16a34a;
+    border-color: #15803d;
+    color: #ffffff;
+}
+
+.ml-action-btn.ml-action-submit:active {
+    background: #15803d;
+}
+
+/* Main keypad panels */
+.ml-drawer-panel {
+    display: none;
+}
+
+.ml-drawer-panel.active {
+    display: block;
+}
+
+.ml-key-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+
+.ml-key-row:last-child {
+    margin-bottom: 0;
+}
+
+.ml-key {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 4px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 1rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 1px rgba(15, 23, 42, 0.06);
+    transition: background-color 0.08s ease, transform 0.06s ease;
+}
+
+.ml-key:active {
+    background: #dbeafe;
+    transform: translateY(1px);
+}
+
+.ml-key.ml-key-op {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+}
+
+.ml-key.ml-key-fn {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+    font-size: 0.92rem;
+}
+
+.ml-key.ml-key-danger {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.ml-key.ml-key-wide {
+    flex: 1.4 1 0;
+}
+
+/* Mobile compact layout (360px - 430px): drawer <= 42vh, keys >= 44px */
+@media (max-width: 640px) {
+    .ml-math-drawer {
+        max-height: 42vh;
+        padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .ml-drawer-tab,
+    .ml-smart-chip,
+    .ml-action-btn {
+        min-height: 34px;
+        padding: 3px 7px;
+        font-size: 0.78rem;
+    }
+    .ml-key {
+        min-height: 44px;
+        font-size: 0.94rem;
+        padding: 2px 2px;
+    }
+    .ml-key-row {
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+}

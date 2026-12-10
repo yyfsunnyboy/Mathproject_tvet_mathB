@@ -39,6 +39,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Shared practice inline-math typography contract (MathJax SVG baseline). -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_math_typography.css') }}?v=practice-math-typo-1">
+    <!-- Local vendored MathLive + Tap-First Bottom Drawer Math Keyboard (zero external CDN). -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-fonts.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-1">
+    <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-2"></script>
     <style>
         /* === 全局樣式 === */
         * {
@@ -8072,21 +8078,35 @@ span[style*="粗細"],
 
         function setupAnswerMathHints() {
             const hints = document.getElementById('answer-math-hints');
-            const input = document.getElementById('answer-input');
-            if (!hints || !input) return;
+            if (!hints) return;
+            let lastPlainInput = document.getElementById('answer-input');
+            document.addEventListener('focusin', (evt) => {
+                const t = evt.target;
+                if (t && t.tagName === 'INPUT' && (
+                    t.id === 'answer-input' ||
+                    t.classList.contains('multi-part-input') ||
+                    t.classList.contains('table-fill-input')
+                )) {
+                    lastPlainInput = t;
+                }
+            });
             hints.querySelectorAll('.answer-math-chip[data-insert]').forEach((chip) => {
                 chip.addEventListener('click', () => {
-                    if (input.disabled) return;
+                    const target = (window.PracticeMathLive && typeof window.PracticeMathLive.getLastFocusedInput === 'function')
+                        ? window.PracticeMathLive.getLastFocusedInput()
+                        : lastPlainInput;
+                    if (!target || target.disabled) return;
                     const token = String(chip.getAttribute('data-insert') || '');
                     if (!token) return;
-                    const start = input.selectionStart == null ? input.value.length : input.selectionStart;
-                    const end = input.selectionEnd == null ? start : input.selectionEnd;
-                    const before = input.value.slice(0, start);
-                    const after = input.value.slice(end);
-                    input.value = before + token + after;
+                    const start = target.selectionStart == null ? target.value.length : target.selectionStart;
+                    const end = target.selectionEnd == null ? start : target.selectionEnd;
+                    const before = target.value.slice(0, start);
+                    const after = target.value.slice(end);
+                    target.value = before + token + after;
+                    target.dispatchEvent(new Event('input', { bubbles: true }));
                     const caret = start + token.length;
-                    input.focus();
-                    try { input.setSelectionRange(caret, caret); } catch (_err) { /* ignore */ }
+                    target.focus();
+                    try { target.setSelectionRange(caret, caret); } catch (_err) { /* ignore */ }
                 });
             });
         }
