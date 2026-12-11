@@ -681,6 +681,7 @@
                 points: breakpoints,
                 lines: lines,
                 labels: visualSpec.labels || {},
+                show_tiered_axis_guides: scaleMode === SCALE_MODE.CHART_INDEPENDENT_AXES,
                 x_range: computeNumericRange(xs, 0, 10, 0.12),
                 y_range: computeNumericRange(ys, 0, 10, 0.12)
             };
@@ -2139,32 +2140,60 @@
         const yRange = Array.isArray(visualSpec.y_range) && visualSpec.y_range.length >= 2
             ? [Number(visualSpec.y_range[0]), Number(visualSpec.y_range[1])]
             : computeNumericRange(dataPoints.map(function (point) { return point.y; }), 0, 10, 0.08);
-        const plot = buildIndependentAxesPlotMapper(destRect, xRange[0], xRange[1], yRange[0], yRange[1], opts);
+        const tiered = visualSpec.show_tiered_axis_guides === true
+            && typeof context.fillText === 'function';
+        const axisLabels = visualSpec.labels || {};
+        // Reserve space for numbers and unit labels within the figure, not the ink area.
+        const chartRect = tiered ? Object.assign({}, destRect, {
+            x: destRect.x + 22,
+            width: Math.max(1, destRect.width - 22),
+            height: Math.max(1, destRect.height - 20)
+        }) : destRect;
+        const plot = buildIndependentAxesPlotMapper(chartRect, xRange[0], xRange[1], yRange[0], yRange[1], opts);
         const mapX = plot.mapX;
         const mapY = plot.mapY;
         const opacity = opts.visualOpacity;
+        const chartTop = mapY(yRange[1]);
+        const chartRight = mapX(xRange[1]);
+        const xTicks = tiered ? Array.from(new Set(dataPoints.map(point => point.x))) : [];
+        const yTicks = tiered ? Array.from(new Set(dataPoints.map(point => point.y))) : [];
 
         context.strokeStyle = applyFadedColor('#e5e7eb', Math.min(1, opacity + 0.15));
         context.lineWidth = 1;
-        for (let tick = Math.ceil(xRange[0]); tick <= Math.floor(xRange[1]); tick += 1) {
+        function drawVertical(tick) {
             context.beginPath();
-            context.moveTo(mapX(tick), plot.plotTop + plot.padding);
+            context.moveTo(mapX(tick), chartTop);
             context.lineTo(mapX(tick), plot.plotBottom);
             context.stroke();
         }
-        for (let tick = Math.ceil(yRange[0]); tick <= Math.floor(yRange[1]); tick += 1) {
+        function drawHorizontal(tick) {
             context.beginPath();
             context.moveTo(plot.plotLeft, mapY(tick));
-            context.lineTo(plot.plotLeft + plot.usedWidth, mapY(tick));
+            context.lineTo(chartRight, mapY(tick));
             context.stroke();
+        }
+        if (tiered) {
+            // Fees are large relative to the canvas; a grid line on every dollar
+            // makes a solid gray block. Use guides only at graph breakpoints.
+            xTicks.forEach(drawVertical);
+            yTicks.forEach(drawHorizontal);
+        } else {
+            for (let tick = Math.ceil(xRange[0]); tick <= Math.floor(xRange[1]); tick += 1) drawVertical(tick);
+            for (let tick = Math.ceil(yRange[0]); tick <= Math.floor(yRange[1]); tick += 1) drawHorizontal(tick);
         }
 
         context.strokeStyle = applyFadedColor('#374151', opacity);
         context.lineWidth = 1.5;
         context.beginPath();
-        context.moveTo(mapX(xRange[0]), mapY(yRange[0]));
-        context.lineTo(mapX(xRange[0]), mapY(yRange[1]));
-        context.lineTo(mapX(xRange[1]), mapY(yRange[1]));
+        if (tiered) {
+            context.moveTo(plot.plotLeft, chartTop);
+            context.lineTo(plot.plotLeft, plot.plotBottom);
+            context.lineTo(chartRight, plot.plotBottom);
+        } else {
+            context.moveTo(plot.plotLeft, plot.plotBottom);
+            context.lineTo(plot.plotLeft, chartTop);
+            context.lineTo(chartRight, chartTop);
+        }
         context.stroke();
 
         context.strokeStyle = applyFadedColor('#1565c0', opacity);
@@ -2203,14 +2232,39 @@
             context.arc(mapX(point.x), mapY(point.y), destRect.width < 180 ? 2.5 : 3.5, 0, Math.PI * 2);
             context.fill();
         });
-        trackRenderBounds({
-            minX: plot.plotLeft,
-            minY: plot.plotTop,
-            maxX: plot.plotLeft + plot.usedWidth,
-            maxY: plot.plotBottom,
-            width: plot.usedWidth,
-            height: plot.plotBottom - plot.plotTop + 1
-        });
+        if (tiered) {
+            context.save();
+            context.fillStyle = '#334155';
+            const fontSize = destRect.width < 220 ? 11 : 13;
+            context.font = `${fontSize}px sans-serif`;
+            context.textBaseline = 'top';
+            context.textAlign = 'center';
+            xTicks.forEach(tick => context.fillText(formatTickNumber(tick), mapX(tick), plot.plotBottom + 4));
+            context.textBaseline = 'middle';
+            context.textAlign = 'right';
+            yTicks.forEach(tick => context.fillText(formatTickNumber(tick), plot.plotLeft - 5, mapY(tick)));
+            context.textBaseline = 'top';
+            context.textAlign = 'left';
+            context.fillText(axisLabels.y_axis || axisLabels.yAxis || '', destRect.x + 4, destRect.y + 1);
+            context.textAlign = 'right';
+            context.textBaseline = 'bottom';
+            context.fillText(axisLabels.x_axis || axisLabels.xAxis || '', chartRight, destRect.y + destRect.height - 1);
+            context.restore();
+            trackRenderBounds({
+                minX: destRect.x, minY: destRect.y,
+                maxX: destRect.x + destRect.width, maxY: destRect.y + destRect.height,
+                width: destRect.width, height: destRect.height
+            });
+        } else {
+            trackRenderBounds({
+                minX: plot.plotLeft,
+                minY: plot.plotTop,
+                maxX: plot.plotLeft + plot.usedWidth,
+                maxY: plot.plotBottom,
+                width: plot.usedWidth,
+                height: plot.plotBottom - plot.plotTop + 1
+            });
+        }
         recordPlotRenderMeta(plot, visualSpec);
         return true;
     }

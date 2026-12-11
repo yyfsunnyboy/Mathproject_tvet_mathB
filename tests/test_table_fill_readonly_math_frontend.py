@@ -47,8 +47,8 @@ def test_table_fill_readonly_cells_use_shared_math_wrapper():
 def test_wrap_table_cell_for_math_covers_degree_and_pi_without_plain_text(tmp_path: Path):
     node = shutil.which("node")
     source = TEMPLATE.read_text(encoding="utf-8")
-    look = "function looksLikeTexMath" + _function_body(source, "looksLikeTexMath")
-    wrap = "function wrapTableCellForMath" + _function_body(source, "wrapTableCellForMath")
+    look = "function looksLikeTexMath(value)" + _function_body(source, "looksLikeTexMath")
+    wrap = "function wrapTableCellForMath(value)" + _function_body(source, "wrapTableCellForMath")
     if not node:
         assert r"\\[a-zA-Z]+" in look
         assert "${trimmed}" in wrap
@@ -56,7 +56,7 @@ def test_wrap_table_cell_for_math_covers_degree_and_pi_without_plain_text(tmp_pa
 
     js_path = tmp_path / "wrap_table_cell.js"
     js_path.write_text(
-        look
+        "const window = {};\n" + look
         + "\n"
         + wrap
         + """

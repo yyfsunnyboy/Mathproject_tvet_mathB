@@ -325,10 +325,16 @@
   margin: 0 !important;
 }
 
-/* 3. Handwriting toolbar: no horizontal scrollbar in the iPad landscape column.
- *    Tighten gaps, tool and action padding and the pen-width slider. */
-@media (min-width: 900px) and (max-width: 1180px) {
+/* 3. Keep the whole pen-width slider reachable on an iPad in landscape.
+ *    Wrap groups, rather than hiding the last tool behind the action buttons. */
+@media (min-width: 900px) and (max-width: 1280px) and (orientation: landscape) {
+  #scratchpad-controls {
+    flex-wrap: wrap;
+    row-gap: 4px !important;
+  }
+
   #scratchpad-controls .scratchpad-tools-primary {
+    flex: 1 1 auto;
     gap: 3px !important;
   }
 
@@ -345,6 +351,6 @@
   }
 
   #scratchpad-controls #pen-width {
-    width: 44px !important;
+    width: 52px !important;
   }
 }

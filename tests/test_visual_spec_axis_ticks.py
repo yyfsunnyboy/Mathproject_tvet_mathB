@@ -104,3 +104,18 @@ def test_linearfunction_runtime_payload_blank_plane_ticks() -> None:
     assert "O" in captured["texts"]
     # Answer line must not be painted on the blank drawing plane.
     assert payload["visual_spec"].get("blank_drawing_plane") is True or payload["visual_spec"]["kind"] == "cartesian_canvas"
+
+
+def test_b1_phone_fee_graph_shows_units_and_the_values_students_must_read() -> None:
+    from importlib import import_module
+
+    wrapper = import_module("skills.vh_數學B1_LinearFunction")
+    for component_id in ("src_4425", "src_4445"):
+        for seed in (0, 7, 15):
+            payload = wrapper.generate(seed=seed, component_id=component_id)
+            captured = _capture_fill_texts(payload["visual_spec"])
+            assert captured["ok"] is True
+            texts = set(captured["texts"])
+            assert {"時間（分鐘）", "費用（元）"} <= texts
+            assert {str(value) for value in payload["correct_answer"].values()} <= texts
+            assert {str(point["x"]) for point in payload["visual_spec"]["breakpoints"]} <= texts
