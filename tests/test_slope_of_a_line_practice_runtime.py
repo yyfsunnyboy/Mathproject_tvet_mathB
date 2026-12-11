@@ -21,14 +21,14 @@ COMPONENTS = [
     ("src_4519", 4519, "slope_from_two_points"),
     ("src_4520", 4520, "classify_and_compare_figure_slopes"),
     ("src_4521", 4521, "slope_from_two_points"),
-    ("src_4522", 4522, "solve_parameter_from_known_slope"),
-    ("src_4523", 4523, "collinear_three_points_parameter"),
-    ("src_4524", 4524, "collinear_three_points_parameter"),
-    ("src_4529", 4529, "collinear_three_points_parameter"),
+    ("src_4522", 4522, "solve_parameter_from_known_slope_written"),
+    ("src_4523", 4523, "collinear_three_points_parameter_written"),
+    ("src_4524", 4524, "collinear_three_points_parameter_written"),
+    ("src_4529", 4529, "collinear_three_points_parameter_written"),
     ("src_4533", 4533, "slope_from_two_points"),
-    ("src_4534", 4534, "collinear_three_points_parameter"),
-    ("src_4590", 4590, "solve_parameter_from_known_slope"),
-    ("src_4601", 4601, "collinear_three_points_parameter"),
+    ("src_4534", 4534, "collinear_three_points_parameter_written"),
+    ("src_4590", 4590, "solve_parameter_from_known_slope_multiple_choice"),
+    ("src_4601", 4601, "collinear_three_points_parameter_multiple_choice"),
 ]
 
 FOCUS_IDS = {4519, 4520, 4533, 4534, 4601}

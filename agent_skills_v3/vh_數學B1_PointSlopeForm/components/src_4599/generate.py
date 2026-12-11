@@ -31,5 +31,6 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
-    payload["problem_type_id"] = 'write_perpendicular_bisector_from_two_points'
+    payload["problem_type_id"] = "write_perpendicular_bisector_from_two_points_multiple_choice"
+    payload.setdefault("metadata", {})["problem_type_id"] = payload["problem_type_id"]
     return payload

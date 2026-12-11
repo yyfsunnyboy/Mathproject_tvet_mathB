@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_parameter_from_known_slope"
 
 TARGET_TASK: Final[str] = "solve_parameter_from_known_slope"
 TEMPLATE_SLOT: Final[str] = "solve_parameter_from_known_slope"
-PROBLEM_TYPE_ID: Final[str] = 'solve_parameter_from_known_slope'
+PROBLEM_TYPE_ID: Final[str] = 'solve_parameter_from_known_slope_written'
 PRESENTATION_MODE: Final[str] = 'short_answer'
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

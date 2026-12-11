@@ -39,6 +39,7 @@ def _equation_coeffs(text):
 def test_each_chapter_component_routes_to_its_declared_type_and_grades(suffix):
     mod = _skill(suffix)
     specs = {item["component_id"]:item["problem_type_id"] for item in mod.GENERATOR_SPECS}
+    choices_by_type = {}
     for cid in mod.GENERATOR_KEYS:
         for seed in range(16):
             q=mod.generate(component_id=cid,seed=seed)
@@ -46,6 +47,7 @@ def test_each_chapter_component_routes_to_its_declared_type_and_grades(suffix):
             assert q["problem_type_id"]==specs[cid],(cid,seed,q["problem_type_id"],specs[cid])
             ans=q["correct_answer"]
             choices=q.get("choices") or []
+            assert choices_by_type.setdefault(q["problem_type_id"], bool(choices)) == bool(choices), (cid, seed)
             if choices:
                 assert len(choices)==4,(cid,seed)
                 labels=[c["label"] if isinstance(c,dict) else l for l,c in zip("ABCD",choices)]
@@ -140,14 +142,14 @@ def test_intercept_form_requires_form_but_accepts_reordering_and_latex():
 
 
 @pytest.mark.parametrize(("suffix","same","distinct"), [
-    ("SlopeOfALine",(4523,4524,4529,4534,4601),4522),
-    ("PropertiesOfParallelLines",(4525,4530,4535,4600,4602),4559),
+    ("SlopeOfALine",(4523,4524,4529,4534),4601),
+    ("PropertiesOfParallelLines",(4525,4530,4535),4600),
     ("PropertiesOfPerpendicularLines",(4531,4536,4537),4527),
     ("PointSlopeForm",(4540,4546,4549,4556),4543),
     ("PointSlopeForm",(4552,4558,4561),4542),
-    ("DistanceBetweenPointAndLine",(4569,4576,4587,4607),4583),
+    ("DistanceBetweenPointAndLine",(4569,4576,4587),4607),
 ])
-def test_mastery_types_group_method_not_response_format(suffix,same,distinct):
+def test_mastery_types_group_same_method_and_same_response_mode(suffix,same,distinct):
     m=_skill(suffix)
     mapping={item["textbook_example_id"]:item["problem_type_id"] for item in m.GENERATOR_SPECS}
     assert len({mapping[i] for i in same})==1
@@ -212,8 +214,55 @@ def test_isolated_second_chapter_dashboard_and_three_section_grading(tmp_path,mo
 def test_chapter2_mastery_denominator_counts_tasks_not_component_count():
     from core.practice_type_mastery import list_required_problem_types
 
-    expected = (4, 2, 4, 4, 1, 3, 3, 9, 5, 2)
+    expected = (6, 3, 4, 5, 2, 3, 4, 11, 6, 2)
     actual = tuple(len(list_required_problem_types(_skill(suffix).SKILL_ID))
                    for suffix in CHAPTER_SKILLS)
     assert actual == expected
     assert sum(len(_skill(suffix).GENERATOR_KEYS) for suffix in CHAPTER_SKILLS) == 89
+
+
+def test_old_mixed_mastery_does_not_credit_either_new_mode(tmp_path, monkeypatch):
+    from app import create_app
+    from config import Config
+    from core.practice_type_mastery import get_skill_type_progress
+    from models import SkillInfo, StudentProblemTypeMastery, User, db
+
+    monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{tmp_path / 'ch2-modes.db'}")
+    app = create_app()
+    app.config.update(TESTING=True)
+    skill = _skill("SlopeOfALine")
+    old = "solve_parameter_from_known_slope"
+    with app.app_context():
+        user = User(username="ch2_modes", password_hash="x", role="student", curriculum_code="vocational")
+        db.session.add(user)
+        db.session.add(SkillInfo(skill_id=skill.SKILL_ID, skill_en_name=skill.SKILL_ID, skill_ch_name="斜率",
+                                 category="2-1 斜率", description="fixture", gemini_prompt="fixture", is_active=True))
+        db.session.flush()
+        uid = user.id
+        db.session.add(StudentProblemTypeMastery(user_id=uid, skill_id=skill.SKILL_ID, problem_type_id=old,
+                                                status="MASTERED"))
+        db.session.commit()
+        assert get_skill_type_progress(uid, skill.SKILL_ID)["mastered_count"] == 0
+
+    client = app.test_client()
+    with client.session_transaction() as session:
+        session.update(_user_id=str(uid), _fresh=True)
+    earned = set()
+    for cid, mode in (("src_4590", "multiple_choice"), ("src_4522", "written")):
+        response = client.get("/get_next_question", query_string={
+            "skill": skill.SKILL_ID, "component_id": cid, "level": 1, "gen_seed": 0})
+        q = response.get_json()
+        assert response.status_code == 200 and q["problem_type_id"] == f"{old}_{mode}", q
+        assert bool(q.get("choices")) == (mode == "multiple_choice")
+        expected = skill.generate(component_id=cid, seed=0)["correct_answer"]
+        result = client.post("/check_answer", json={
+            "skill_id": skill.SKILL_ID, "question_uid": q["question_uid"],
+            "problem_type_id": q["problem_type_id"], "answer": str(expected)})
+        assert result.status_code == 200 and result.get_json()["correct"] is True, result.get_json()
+        earned.add(q["problem_type_id"])
+        with app.app_context():
+            progress = get_skill_type_progress(uid, skill.SKILL_ID)
+            assert progress["total_types"] == 6
+            assert {v["problem_type_id"] for v in progress["types"] if v["status"] == "MASTERED"} == earned
+            assert StudentProblemTypeMastery.query.filter_by(user_id=uid, skill_id=skill.SKILL_ID,
+                                                             problem_type_id=old).one().status == "MASTERED"

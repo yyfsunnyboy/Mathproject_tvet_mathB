@@ -5,7 +5,7 @@ from core.checkers.choice_label_checker import check_choice_label
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "choice"
-PROBLEM_TYPE_ID = "cartesian_coordinate_quadrant_symbol_reasoning"
+PROBLEM_TYPE_ID = "infer_coordinate_signs_from_quadrant_choice"
 TEXTBOOK_EXAMPLE_ID = 4510
 DEFAULT_COMPONENT_ID = "src_4510"
 
@@ -27,7 +27,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         f"D點$D(-{v1}^2, {v2}^2)$在第二象限",
     ]
     correct_str = options[3]
-    options.sort()
+    rng.shuffle(options)
     
     answer_label = "ABCD"[options.index(correct_str)]
     
@@ -36,7 +36,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     solution_steps = [
         f"點 $P({v1}-{v2}, {v1}{v2})$ 在第四象限，代表其 $x$ 坐標為正，$y$ 坐標為負，即：${v1}-{v2} > 0$ 且 ${v1}{v2} < 0$。",
         f"由 ${v1}{v2} < 0$ 可知 ${v1}$、${v2}$ 異號；由 ${v1}-{v2} > 0$ 即 ${v1} > {v2}$，可知 ${v1} > 0$ 且 ${v2} < 0$。",
-        f"分析選項D：點 $D(-{v1}^2, {v2}^2)$，其 $x$ 坐標 $-{v1}^2 < 0$，$y$ 坐標 ${v2}^2 > 0$，故在第二象限，此敘述正確。"
+        f"分析點 D：點 $D(-{v1}^2, {v2}^2)$，其 $x$ 坐標 $-{v1}^2 < 0$，$y$ 坐標 ${v2}^2 > 0$，故在第二象限，此敘述正確。"
     ]
     
     return {

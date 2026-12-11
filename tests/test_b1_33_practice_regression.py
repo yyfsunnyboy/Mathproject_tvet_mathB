@@ -15,7 +15,7 @@ EMPTY = "vh_數學B1_SubSection332"
 
 
 def test_b1_33_source_registry_is_selectable_and_scoped():
-    for skill, count in [(FACTOR, 10), (NEW, 5), (OLD, 7)]:
+    for skill, count in [(FACTOR, 10), (NEW, 5), (OLD, 9)]:
         assert inventory_skill_generator_problem_types(skill)["usable_problem_type_count"] == count
     assert "src_4701" not in import_module(f"skills.{FACTOR}").GENERATOR_KEYS
     assert "src_4690" not in import_module(f"skills.{OLD}").GENERATOR_KEYS
@@ -24,6 +24,33 @@ def test_b1_33_source_registry_is_selectable_and_scoped():
     assert moved["skill_id"] == NEW
     assert moved["answer_contract"]["checker"] == "multi_part_answer_checker"
     assert moved["problem_type_id"] == "rational_expression_arithmetic_coefficient_identity"
+
+
+def test_rational_equation_mastery_separates_written_work_and_choices():
+    from core.practice_type_rotation import get_practice_type_pool
+
+    expected = {
+        "rational_equation_solve_two_roots_written": ("short_answer", {"src_4687", "src_4698"}),
+        "rational_equation_solve_two_roots_choice": ("single_choice", {"src_4723"}),
+        "rational_equation_solve_exclude_extraneous_root_written": (
+            "short_answer", {"src_4689", "src_4700"},
+        ),
+        "rational_equation_solve_exclude_extraneous_root_choice": ("single_choice", {"src_4724"}),
+    }
+    pool = get_practice_type_pool(OLD)
+    assert "rational_equation_solve_two_roots" not in pool
+    assert "rational_equation_solve_exclude_extraneous_root" not in pool
+    mod = import_module(f"skills.{OLD}")
+    for type_id, (mode, sources) in expected.items():
+        assert {row["component_id"] for row in pool[type_id]} == sources
+        for seed in range(12):
+            payload = mod.generate(seed=seed, problem_type_id=type_id)
+            assert payload["component_id"] in sources
+            assert payload["problem_type_id"] == type_id
+            assert payload["presentation_mode"] == mode
+            answer = payload["correct_answer"]
+            assert bool(payload["choices"]) == (mode == "single_choice")
+            assert mod.check(answer, answer, payload) is True
 
 
 @pytest.mark.parametrize("transcription", ["(1) 1 (2) 2", "（1）1 （２）2", "①1 ②2", "(1)1(2)2"])
@@ -96,7 +123,7 @@ def test_stage_rebind_never_updates_input_or_attempt_history(tmp_path: Path):
 def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path, monkeypatch):
     from app import create_app
     from config import Config
-    from models import SkillCurriculum, SkillInfo, User, db
+    from models import SkillCurriculum, SkillInfo, StudentProblemTypeMastery, User, db
 
     monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{tmp_path / 'practice.db'}")
     app = create_app()
@@ -118,6 +145,11 @@ def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path,
                 skill_id=skill, curriculum="vocational", grade=10, volume="數學B1",
                 chapter="3 式的運算", section="3-3 因式分解與分式", display_order=i,
             ))
+        db.session.flush()
+        db.session.add(StudentProblemTypeMastery(
+            user_id=student.id, skill_id=OLD, problem_type_id="rational_equation_solve_two_roots",
+            status="MASTERED",
+        ))
         db.session.commit()
         student_id, teacher_id, admin_id = student.id, teacher.id, admin.id
 
@@ -133,6 +165,7 @@ def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path,
         html = response.get_data(as_text=True)
         assert all(name in html for name in ("因式分解", "分式的四則運算", "分式方程式"))
         assert EMPTY not in html
+        assert "已掌握題型 0/9" in html  # The old mixed mastery does not credit either new format.
 
     with client.session_transaction() as sess:
         sess["_user_id"] = str(student_id)

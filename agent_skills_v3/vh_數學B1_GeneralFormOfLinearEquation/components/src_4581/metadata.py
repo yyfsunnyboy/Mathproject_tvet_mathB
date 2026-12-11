@@ -13,7 +13,7 @@ LINE_TYPE: Final[str] = "slope_from_general_form"
 
 TARGET_TASK: Final[str] = "slope_from_general_form"
 TEMPLATE_SLOT: Final[str] = "slope_from_general_form"
-PROBLEM_TYPE_ID: Final[str] = "slope_from_general_form"
+PROBLEM_TYPE_ID: Final[str] = "slope_from_general_form_written"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "expression"
 INTERACTION_TYPE: Final[str] = "expression"

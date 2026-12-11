@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "non_triangle_collinear_parameter"
 
 TARGET_TASK: Final[str] = "non_triangle_collinear_parameter"
 TEMPLATE_SLOT: Final[str] = "non_triangle_collinear_parameter"
-PROBLEM_TYPE_ID: Final[str] = 'collinear_three_points_parameter'
+PROBLEM_TYPE_ID: Final[str] = 'collinear_three_points_parameter_written'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

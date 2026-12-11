@@ -12,23 +12,23 @@ DIFFICULTY_LEVEL: Final[str] = "easy"
 DOMAIN_OPERATION: Final[str] = 'reverse_quadratic_inequality_coefficients'
 TARGET_TASK: Final[str] = 'reverse_quadratic_inequality_coefficients'
 TEMPLATE_SLOT: Final[str] = 'reverse_quadratic_inequality_coefficients'
-PROBLEM_TYPE_ID: Final[str] = 'integer_reverse_quadratic_inequality_coefficients'
-PRESENTATION_MODE: Final[str] = 'short_answer'
-RESPONSE_MODE: Final[str] = 'short_answer'
-INTERACTION_TYPE: Final[str] = 'short_answer'
-ANSWER_VALUE_TYPE: Final[str] = 'integer'
-ANSWER_TYPE: Final[str] = 'integer'
-LEGACY_ANSWER_TYPE: Final[str] = 'integer'
+PROBLEM_TYPE_ID: Final[str] = 'integer_reverse_quadratic_inequality_coefficients_multiple_choice'
+PRESENTATION_MODE: Final[str] = 'single_choice'
+RESPONSE_MODE: Final[str] = 'single_choice'
+INTERACTION_TYPE: Final[str] = 'single_choice'
+ANSWER_VALUE_TYPE: Final[str] = 'choice_label'
+ANSWER_TYPE: Final[str] = 'choice_label'
+LEGACY_ANSWER_TYPE: Final[str] = 'choice_label'
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.gencode.slot_generators.generate_from_problem_type_spec",
 )
 ANSWER_VERIFICATION_TYPE: Final[dict[str, str]] = {
-    "checker_key": 'integer_checker',
-    "equivalence_type": 'numeric_exact',
-    "response_mode": 'short_answer',
-    "interaction_type": 'short_answer',
-    "answer_value_type": 'integer',
-    "answer_type": 'integer',
+    "checker_key": 'choice_label_checker',
+    "equivalence_type": 'choice_label',
+    "response_mode": 'single_choice',
+    "interaction_type": 'single_choice',
+    "answer_value_type": 'choice_label',
+    "answer_type": 'choice_label',
     "module": "core.gencode.runtime_skill_wrapper",
 }
 GENERATOR_READINESS: Final[str] = "runtime_ready"

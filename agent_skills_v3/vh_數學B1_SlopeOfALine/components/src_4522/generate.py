@@ -5,7 +5,7 @@ from typing import Any
 from core.gencode.b1_chapter2_source_fidelity import make_source_question
 
 SKILL_ID = 'vh_數學B1_SlopeOfALine'
-PROBLEM_TYPE_ID = 'solve_parameter_from_known_slope'
+PROBLEM_TYPE_ID = 'solve_parameter_from_known_slope_written'
 TEXTBOOK_EXAMPLE_ID = 4522
 DEFAULT_COMPONENT_ID = "src_4522"
 PRESENTATION_MODE = 'short_answer'
