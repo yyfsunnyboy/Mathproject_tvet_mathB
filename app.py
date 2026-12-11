@@ -603,6 +603,11 @@ def create_app(*, production: bool | None = None):
                 },
             )
         
+        def _show_skill_on_dashboard(skill_id):
+            from core.skill_card_mastery import is_known_empty_shell_skill
+
+            return current_user.role != 'student' or not is_known_empty_shell_skill(skill_id)
+
         if view_mode == 'curriculum':
             from core.utils import get_volumes_by_curriculum, get_chapters_by_curriculum_volume, get_skills_by_volume_chapter, textbook_skill_sort_key
             
@@ -610,7 +615,10 @@ def create_app(*, production: bool | None = None):
                 session['current_curriculum'] = curriculum
 
             if curriculum and volume and chapter:
-                skills_raw = get_skills_by_volume_chapter(volume, chapter, curriculum)
+                skills_raw = [
+                    row for row in get_skills_by_volume_chapter(volume, chapter, curriculum)
+                    if _show_skill_on_dashboard(row['skill_id'])
+                ]
                 chapter_display = _clean_chapter_display(chapter)
 
                 card_metrics = _skill_card_metrics([s['skill_id'] for s in skills_raw])
@@ -781,6 +789,7 @@ def create_app(*, production: bool | None = None):
             if selected_category:
                 skills = db.session.query(SkillInfo).filter_by(is_active=True, category=selected_category).order_by(SkillInfo.order_index).all()
 
+                skills = [skill for skill in skills if _show_skill_on_dashboard(skill.skill_id)]
                 card_metrics = _skill_card_metrics([skill.skill_id for skill in skills])
                 
                 dashboard_data = []

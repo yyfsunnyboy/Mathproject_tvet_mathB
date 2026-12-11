@@ -604,6 +604,34 @@ def normalize_multi_part_handwriting_answer(
         flags=re.IGNORECASE,
     )
     matches = list(marker.finditer(text))
+    if ctx.skill_id in {
+        "vh_數學B1_PolynomialFactoring",
+        "vh_數學B1_RationalExpressionArithmeticOperations",
+        "vh_數學B1_RationalEquation",
+    } and len(keys) > 1:
+        # Do not reinterpret ordinary parentheses in a math expression as labels.
+        # Treat non-ASCII markers as labels only in a transcript starting with one;
+        # glued ASCII markers must cover the complete sequence in order.
+        circled = "①②③④⑤⑥⑦⑧⑨⑩"
+        alternate = re.compile(r"(?<![A-Za-z])(?:[（(]\s*([0-9０-９]+)\s*[）)]|([①②③④⑤⑥⑦⑧⑨⑩]))")
+        candidate_text = text.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+        candidates = list(alternate.finditer(candidate_text))
+        labels = [
+            int(item[1]) if item[1] else circled.index(item[2]) + 1 for item in candidates
+        ]
+        if candidates and candidates[0].start() == 0:
+            if labels == list(range(1, len(keys) + 1)):
+                values = [
+                    candidate_text[item.end():candidates[i + 1].start() if i + 1 < len(candidates) else len(candidate_text)].strip(" \t\r\n;；,，")
+                    for i, item in enumerate(candidates)
+                ]
+                # A missing answer is incomplete, not a wrong calculation.
+                return _clean_multipart_values(dict(zip(keys, values)), ctx)
+            explicit = any(item[2] or item[0].startswith("（") for item in candidates)
+            raw_numbers = [int(next(g for g in item.groups() if g)) for item in matches]
+            if explicit or len(raw_numbers) != len(set(raw_numbers)):
+                return _clean_multipart_values(mapped, ctx)
+
     if not matches:
         # Single-field multi_part (e.g. area) often arrives as a bare scalar from OCR.
         if len(keys) == 1:

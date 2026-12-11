@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "rational_equation_solve"
+PROBLEM_TYPE_ID = "rational_equation_solve_mixed_no_solution"
 TEXTBOOK_EXAMPLE_ID = 4678
 DEFAULT_COMPONENT_ID = "src_4678" if TEXTBOOK_EXAMPLE_ID else ""
 
@@ -30,7 +30,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         "fixed_domain_key": "algebra.polynomial",
     }
 
-    constraints = dict({'v3_induced_spec': {'classification_status': 'resolved', 'skill_id': 'vh_數學B1_RationalEquation', 'source_example_id': 4678, 'textbook_example_id': 4678, 'source_hash': '2b029cb98437a2109dd4a578f77b77bb', 'problem_type_id': 'rational_equation_solve', 'required_capabilities': ['rational_equation_solve'], 'classification_source': 'phase1_rule_pack', 'presentation_mode': 'short_answer', 'answer_contract': {'answer_type': 'expression', 'checker_key': 'expression_checker', 'equivalence_type': 'algebraic_equivalent'}, 'answer_type': 'expression'}, 'phase1_classification': {'classification_status': 'resolved', 'skill_id': 'vh_數學B1_RationalEquation', 'source_example_id': 4678, 'textbook_example_id': 4678, 'source_hash': '2b029cb98437a2109dd4a578f77b77bb', 'problem_type_id': 'rational_equation_solve', 'required_capabilities': ['rational_equation_solve'], 'classification_source': 'phase1_rule_pack', 'presentation_mode': 'short_answer', 'answer_contract': {'answer_type': 'expression', 'checker_key': 'expression_checker', 'equivalence_type': 'algebraic_equivalent'}, 'answer_type': 'expression'}, 'problem_type_id': 'rational_equation_solve', 'required_capabilities': ['rational_equation_solve'], 'classification_source': 'phase1_rule_pack', 'source_hash': '2b029cb98437a2109dd4a578f77b77bb', 'presentation_mode': 'short_answer', 'answer_contract': {'answer_type': 'expression', 'checker_key': 'expression_checker', 'equivalence_type': 'algebraic_equivalent'}, 'source_example_id': 4678, 'answer_type': 'expression', 'exact_task_operation': '', 'domain_resolution': {'skill_id': 'vh_數學B1_RationalEquation', 'fixed_domain_key': 'algebra.polynomial', 'resolution_source': 'confirmed_binding', 'binding_status': 'confirmed', 'required_capabilities': ['rational_equation_solve'], 'matched_capabilities': ['rational_equation_solve'], 'selected_operation': 'rational_equation_solve', 'registry_revision': '2026-06-23-v1.8', 'domain_module': 'core.domain.polynomial_domain', 'entrypoint': 'build_polynomial_matrix', 'allowed_operations': ['rational_equation_solve'], 'curriculum_profile': 'vocational_high_b'}, 'skill_id': 'vh_數學B1_RationalEquation'})
+    constraints = dict({'v3_induced_spec': {'classification_status': 'resolved', 'skill_id': 'vh_數學B1_RationalEquation', 'source_example_id': 4678, 'textbook_example_id': 4678, 'source_hash': '2b029cb98437a2109dd4a578f77b77bb', 'problem_type_id': 'rational_equation_solve_mixed_no_solution', 'required_capabilities': ['rational_equation_solve'], 'classification_source': 'phase1_rule_pack', 'presentation_mode': 'short_answer', 'answer_contract': {'answer_type': 'expression', 'checker_key': 'expression_checker', 'equivalence_type': 'algebraic_equivalent'}, 'answer_type': 'expression'}, 'phase1_classification': {'classification_status': 'resolved', 'skill_id': 'vh_數學B1_RationalEquation', 'source_example_id': 4678, 'textbook_example_id': 4678, 'source_hash': '2b029cb98437a2109dd4a578f77b77bb', 'problem_type_id': 'rational_equation_solve_mixed_no_solution', 'required_capabilities': ['rational_equation_solve'], 'classification_source': 'phase1_rule_pack', 'presentation_mode': 'short_answer', 'answer_contract': {'answer_type': 'expression', 'checker_key': 'expression_checker', 'equivalence_type': 'algebraic_equivalent'}, 'answer_type': 'expression'}, 'problem_type_id': 'rational_equation_solve_mixed_no_solution', 'required_capabilities': ['rational_equation_solve'], 'classification_source': 'phase1_rule_pack', 'source_hash': '2b029cb98437a2109dd4a578f77b77bb', 'presentation_mode': 'short_answer', 'answer_contract': {'answer_type': 'expression', 'checker_key': 'expression_checker', 'equivalence_type': 'algebraic_equivalent'}, 'source_example_id': 4678, 'answer_type': 'expression', 'exact_task_operation': '', 'domain_resolution': {'skill_id': 'vh_數學B1_RationalEquation', 'fixed_domain_key': 'algebra.polynomial', 'resolution_source': 'confirmed_binding', 'binding_status': 'confirmed', 'required_capabilities': ['rational_equation_solve'], 'matched_capabilities': ['rational_equation_solve'], 'selected_operation': 'rational_equation_solve', 'registry_revision': '2026-06-23-v1.8', 'domain_module': 'core.domain.polynomial_domain', 'entrypoint': 'build_polynomial_matrix', 'allowed_operations': ['rational_equation_solve'], 'curriculum_profile': 'vocational_high_b'}, 'skill_id': 'vh_數學B1_RationalEquation'})
 
     constraints["source_problem_text"] = SOURCE_PROBLEM_TEXT
     constraints["source_question_text"] = SOURCE_PROBLEM_TEXT
@@ -61,32 +61,6 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         seed=seed,
     )
 
-    # v1.12 topology alignment: ensure multi_part answer_contract.parts
-    if isinstance(payload.get("answer"), dict):
-        _ans = payload["answer"]
-        _parts = []
-        for _k, _v in sorted(_ans.items(), key=lambda kv: str(kv[0])):
-            _chk = "integer_checker" if str(_v).strip().lstrip("+-").isdigit() else "expression_checker"
-            _parts.append({
-                "key": str(_k),
-                "label": str(_k),
-                "checker": _chk,
-                "checker_key": _chk,
-                "equivalence_type": "numeric_exact" if _chk == "integer_checker" else "algebraic_equivalent",
-                "expected_answer": _v,
-            })
-        _ac = dict(payload.get("answer_contract") or {})
-        _ac.update({
-            "answer_type": "multi_part",
-            "checker": "multi_part_answer_checker",
-            "checker_key": "multi_part_answer_checker",
-            "equivalence_type": "multi_part_answer",
-            "parts": _parts,
-        })
-        payload["answer_type"] = "multi_part"
-        payload["answer_contract"] = _ac
-        payload["checker"] = "multi_part_answer_checker"
-        payload["checker_key"] = "multi_part_answer_checker"
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
