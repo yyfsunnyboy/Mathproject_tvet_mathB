@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "collinear_trisection_coordinate"
 
 TARGET_TASK: Final[str] = "collinear_trisection_coordinate"
 TEMPLATE_SLOT: Final[str] = "collinear_trisection_coordinate"
-PROBLEM_TYPE_ID: Final[str] = 'compute_internal_division_point_coordinates'
+PROBLEM_TYPE_ID: Final[str] = 'collinear_trisection_coordinate'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

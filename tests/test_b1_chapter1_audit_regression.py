@@ -285,7 +285,7 @@ def test_all_registered_components_smoke_16_seeds(suffix):
 @pytest.mark.parametrize(("suffix", "same", "different"), [
     ("CartesianCoordinateSystemEstablishment", (4417, 4435, 4510), 4509),
     ("MidpointCoordinates", (4423, 4443, 4514), 4418),
-    ("DivisionPointCoordinates", (4420, 4426, 4427, 4512), 4513),
+    ("DivisionPointCoordinates", (4421, 4427, 4438), 4420),
     ("VertexFormOfQuadraticFunction", (4456, 4504), 4452),
     ("QuadraticFunctionExtremum", (4458, 4464, 4470, 4472), 4454),
     ("QuadraticFunctionGraph", (4460, 4466), 4450),

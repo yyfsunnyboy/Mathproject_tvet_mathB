@@ -263,6 +263,13 @@ def _overline_seg_name(seg: str) -> str:
     return f"\\overline{{{name}}}"
 
 
+def _latex_ratio_multiplier(m: int, n: int) -> str:
+    value = Fraction(m, n)
+    if value.denominator == 1:
+        return str(value.numerator)
+    return rf"\dfrac{{{value.numerator}}}{{{value.denominator}}}"
+
+
 def _ratio_relation_latex(
     variant_id: str,
     left: str,
@@ -280,9 +287,11 @@ def _ratio_relation_latex(
     if variant_id == "ratio_colon_form":
         inner = f"{seg_left}:{seg_right}={m}:{n}"
     elif variant_id == "multiple_form":
-        inner = f"{seg_left}={m}{seg_right}"
+        inner = f"{seg_left}={_latex_ratio_multiplier(m, n)}{seg_right}"
     elif variant_id == "linear_relation_form":
-        inner = f"{m}{seg_left}={n}{seg_right}"
+        left_coeff = "" if n == 1 else str(n)
+        right_coeff = "" if m == 1 else str(m)
+        inner = f"{left_coeff}{seg_left}={right_coeff}{seg_right}"
     else:
         inner = f"{seg_left}:{seg_right}={m}:{n}"
     return _inline_math(inner)
@@ -658,7 +667,7 @@ def _gen_internal_stem(
     ans = _fmt_pair(px, py)
     seg = _on_segment_phrase(p, a, b)
     if variant_id == "word_context_form":
-        k = max(m, n) // max(1, min(m, n))
+        k = _latex_ratio_multiplier(m, n)
         q = (
             f"平面上甲地坐標為 {_point_with_coordinates(a, ax, ay)}，"
             f"乙地坐標為 {_point_with_coordinates(b, bx, by)}。"
@@ -695,7 +704,7 @@ def _gen_section_ratio(spec: dict[str, Any], rng: random.Random) -> dict[str, An
     ans = _fmt_pair(px, py)
     seg = _on_segment_phrase(c, a, b)
     if vid == "word_context_form":
-        k = max(m, n) // max(1, min(m, n))
+        k = _latex_ratio_multiplier(m, n)
         q = (
             f"已知 {_point_with_coordinates(a, ax, ay)}、{_point_with_coordinates(b, bx, by)}，"
             f"某點在 {_overline_segment(a, b)} 上，且到 {_inline_math(a)} 距離是到 {_inline_math(b)} "
@@ -725,9 +734,9 @@ def _gen_internal_division(spec: dict[str, Any], rng: random.Random) -> dict[str
     gc = _gc(spec)
     schema = _schema(gc)
     variant = _weighted_variant(rng, _enabled_variants(gc))
-    vid = str(variant.get("id", "ratio_colon_form"))
+    vid = str(spec.get("preferred_ratio_stem") or variant.get("id", "ratio_colon_form"))
     names = _pick_names(rng, schema, ["A", "B", "P"])
-    m, n = _pick_ratio(rng, schema)
+    m, n = (rng.randint(2, 5), 1) if vid in {"word_context_form", "multiple_form"} else _pick_ratio(rng, schema)
     rational = "rational" in _answer_mode(rng, schema)
     bounds = _coord_bounds(schema)
     row = _gen_ab_for_internal_integer(rng, bounds, m, n, rational_ok=rational)
@@ -735,7 +744,7 @@ def _gen_internal_division(spec: dict[str, Any], rng: random.Random) -> dict[str
         raise RuntimeError("internal_division_generation_failed")
     ax, ay, bx, by, px, py = row
     q, expl = _gen_internal_stem(vid, names, ax, ay, bx, by, px, py, m, n)
-    ratio_form = {"ratio_colon_form": f"AP:PB={m}:{n}", "multiple_form": f"AP={m}PB", "linear_relation_form": f"{m}AP={n}PB"}.get(
+    ratio_form = {"ratio_colon_form": f"AP:PB={m}:{n}", "multiple_form": f"AP={_fmt_num(Fraction(m, n))}PB", "linear_relation_form": f"{n}AP={m}PB"}.get(
         vid, f"AP:PB={m}:{n}"
     )
     return _pack(
@@ -786,7 +795,7 @@ def _gen_section_point_distance_from_origin(
         question = (
             f"已知 {_point_with_coordinates(a_name, ax, ay)}、{_point_with_coordinates(b_name, bx, by)}，"
             f"{_on_segment_phrase(point_name, a_name, b_name)}，且 "
-            f"{_inline_math(f'{n}{_overline_seg_name(a_name + point_name)}={m}{_overline_seg_name(point_name + b_name)}')}，"
+            f"{_ratio_relation_latex('linear_relation_form', a_name, point_name, b_name, m, n)}，"
             f"求 {_inline_math('O' + point_name)}。"
         )
         ratio_form = f"{n}AP={m}PB"
