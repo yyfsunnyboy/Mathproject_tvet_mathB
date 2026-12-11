@@ -12,4 +12,6 @@ ANSWER_TYPE = "coordinate_pair"
 
 
 def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str, Any]:
-    return generate_source_faithful_payload(TEXTBOOK_EXAMPLE_ID, seed)
+    payload = generate_source_faithful_payload(TEXTBOOK_EXAMPLE_ID, seed)
+    payload["problem_type_id"] = 'centroid_coordinate_written'
+    return payload

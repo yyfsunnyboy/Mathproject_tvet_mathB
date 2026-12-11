@@ -31,4 +31,6 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    payload["problem_type_id"] = "line_through_point_perpendicular_to_line_written"
+    payload.setdefault("metadata", {})["problem_type_id"] = payload["problem_type_id"]
     return payload

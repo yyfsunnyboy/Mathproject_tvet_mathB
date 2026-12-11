@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "centroid_coordinate"
 
 TARGET_TASK: Final[str] = "centroid_coordinate"
 TEMPLATE_SLOT: Final[str] = "centroid_coordinate"
-PROBLEM_TYPE_ID: Final[str] = "centroid_coordinate"
+PROBLEM_TYPE_ID: Final[str] = 'centroid_coordinate_multiple_choice'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

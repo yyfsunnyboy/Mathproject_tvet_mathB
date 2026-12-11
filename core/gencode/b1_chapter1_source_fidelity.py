@@ -157,6 +157,25 @@ def generate_source_variant(skill_id, source_id, problem_type_id, seed):
             (a, b), f"兩端點是零點，左式為 $a(x+{u})(x-{v})$。由常數項得 $a={a}$，再展開得 $b={b}$。",
             "multi_part", labels=("(1) a", "(2) b"),
         )
+    elif source_id == 4507:
+        u, v = rng.randint(2, 7), rng.randint(2, 7)
+        a, b = u - v, u * v
+        answer = a + b
+        q = _choice(
+            rng, f"已知不等式 $x^2+ax≤b$ 的解是 ${-u}≤x≤{v}$，求 $a+b$。",
+            str(answer), [str(answer-3), str(answer+2), str(answer+5)],
+            f"兩個端點是方程式的根。由 $(x+{u})(x-{v})=x^2+({a})x-{b}$，"
+            f"可知 $a={a}$、$b={b}$，所以 $a+b={answer}$。",
+        )
+    elif source_id == 4517:
+        d, upper = rng.choice((2, 4, 6, 8)), 2*rng.randint(2, 5)
+        area = upper*(upper+d)//2
+        q = _choice(
+            rng, f"某直角三角形的高度 $h$ 公分比底邊短 {d} 公分，"
+            f"且面積不大於 ${area}$ 平方公分；求 $h$ 的範圍。",
+            f"0<h≤{upper}", [f"0≤h≤{upper}", f"0<h<{upper}", f"0<h≤{upper+2}"],
+            f"底邊為 $h+{d}$，由 $h(h+{d})≤{upper*(upper+d)}$ 且 $h>0$，解得 $0<h≤{upper}$。",
+        )
     elif source_id == 4495:
         h, c = rng.randint(5, 19), rng.randint(2, 14)
         b = c-h

@@ -13,7 +13,7 @@ LINE_TYPE: Final[str] = "perpendicular_bisector_application"
 
 TARGET_TASK: Final[str] = "perpendicular_bisector_application"
 TEMPLATE_SLOT: Final[str] = "perpendicular_bisector_application"
-PROBLEM_TYPE_ID: Final[str] = 'write_perpendicular_bisector_from_two_points'
+PROBLEM_TYPE_ID: Final[str] = 'write_perpendicular_bisector_from_two_points_multiple_choice'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

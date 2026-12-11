@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "distance_from_point_to_line_parameter_single_choice_sca
 
 TARGET_TASK: Final[str] = "distance_from_point_to_line_parameter_single_choice_scalar"
 TEMPLATE_SLOT: Final[str] = "distance_from_point_to_line_parameter_single_choice_scalar"
-PROBLEM_TYPE_ID: Final[str] = 'distance_from_point_to_line_parameter'
+PROBLEM_TYPE_ID: Final[str] = 'distance_from_point_to_line_parameter_multiple_choice'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

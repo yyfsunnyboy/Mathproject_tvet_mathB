@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_parameter_from_known_slope_choice"
 
 TARGET_TASK: Final[str] = "solve_parameter_from_known_slope_choice"
 TEMPLATE_SLOT: Final[str] = "solve_parameter_from_known_slope_choice"
-PROBLEM_TYPE_ID: Final[str] = 'solve_parameter_from_known_slope'
+PROBLEM_TYPE_ID: Final[str] = 'solve_parameter_from_known_slope_multiple_choice'
 PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

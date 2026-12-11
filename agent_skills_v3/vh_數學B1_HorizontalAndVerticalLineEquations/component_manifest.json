@@ -5,6 +5,7 @@
   "components": [
     {
       "component_id": "src_4544",
+      "problem_type_id": "write_line_equation_from_point_slope_written",
       "status": "draft_written",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4544",
@@ -16,6 +17,7 @@
     },
     {
       "component_id": "src_4553",
+      "problem_type_id": "write_line_equation_from_point_slope_written",
       "status": "draft_written",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4553",
@@ -27,6 +29,7 @@
     },
     {
       "component_id": "src_4562",
+      "problem_type_id": "write_line_equation_from_point_slope_written",
       "status": "draft_written",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4562",
@@ -38,6 +41,7 @@
     },
     {
       "component_id": "src_4591",
+      "problem_type_id": "write_line_equation_from_point_slope_multiple_choice",
       "status": "draft_written",
       "presentation_mode": "single_choice",
       "source_kind": "ex_4591",

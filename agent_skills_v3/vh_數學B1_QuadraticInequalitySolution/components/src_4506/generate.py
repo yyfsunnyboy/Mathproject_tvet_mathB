@@ -13,4 +13,4 @@ ANSWER_TYPE = 'single_choice'
 
 
 def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str, Any]:
-    return generate_source_variant(SKILL_ID, TEXTBOOK_EXAMPLE_ID, PROBLEM_TYPE_ID, seed)
+    return generate_source_variant(SKILL_ID, TEXTBOOK_EXAMPLE_ID, 'integer_solve_quadratic_inequality_multiple_choice', seed)

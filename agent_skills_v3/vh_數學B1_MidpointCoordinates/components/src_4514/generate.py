@@ -14,7 +14,9 @@ DEFAULT_COMPONENT_ID = "src_4514" if TEXTBOOK_EXAMPLE_ID else ""
 
 
 def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str, Any]:
-    return generate_source_faithful_payload(TEXTBOOK_EXAMPLE_ID, seed)
+    payload = generate_source_faithful_payload(TEXTBOOK_EXAMPLE_ID, seed)
+    payload["problem_type_id"] = 'centroid_coordinate_multiple_choice'
+    return payload
     from core.gencode.pipeline_orchestrator import _v3_invoke_domain_entrypoint
     from core.gencode.domain_matrix_adapter import normalize_domain_payload_to_v3_matrix
 

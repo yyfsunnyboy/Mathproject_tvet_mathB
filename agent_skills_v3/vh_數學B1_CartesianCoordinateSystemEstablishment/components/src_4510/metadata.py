@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = 'cartesian_coordinate_quadrant_symbol_reasoning'
 
 TARGET_TASK: Final[str] = "quadrant_statement_reasoning_choice"
 TEMPLATE_SLOT: Final[str] = "quadrant_statement_reasoning_choice"
-PROBLEM_TYPE_ID: Final[str] = 'cartesian_coordinate_quadrant_symbol_reasoning'
+PROBLEM_TYPE_ID: Final[str] = 'infer_coordinate_signs_from_quadrant_choice'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "choice"
 INTERACTION_TYPE: Final[str] = "choice"

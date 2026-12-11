@@ -13,7 +13,7 @@ LINE_TYPE: Final[str] = "vertical_line"
 
 TARGET_TASK: Final[str] = "write_line_equation_from_point_slope"
 TEMPLATE_SLOT: Final[str] = "line_equation_from_point_slope"
-PROBLEM_TYPE_ID: Final[str] = "write_line_equation_from_point_slope"
+PROBLEM_TYPE_ID: Final[str] = "write_line_equation_from_point_slope_written"
 PRESENTATION_MODE: Final[str] = "short_answer"
 ANSWER_TYPE: Final[str] = "expression"
 

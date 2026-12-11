@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "parallel_segments_parameter"
 
 TARGET_TASK: Final[str] = "parallel_segments_parameter"
 TEMPLATE_SLOT: Final[str] = "parallel_segments_parameter"
-PROBLEM_TYPE_ID: Final[str] = "parallel_segments_parameter"
+PROBLEM_TYPE_ID: Final[str] = "parallel_segments_parameter_written"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

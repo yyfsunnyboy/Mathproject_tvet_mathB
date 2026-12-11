@@ -13,7 +13,7 @@ LINE_TYPE: Final[str] = "intercept_form_triangle_area"
 
 TARGET_TASK: Final[str] = "intercept_form_triangle_area"
 TEMPLATE_SLOT: Final[str] = "intercept_form_triangle_area"
-PROBLEM_TYPE_ID: Final[str] = "intercept_form_triangle_area"
+PROBLEM_TYPE_ID: Final[str] = "intercept_form_triangle_area_multiple_choice"
 PRESENTATION_MODE: Final[str] = "single_choice"
 ANSWER_TYPE: Final[str] = "single_choice"
 

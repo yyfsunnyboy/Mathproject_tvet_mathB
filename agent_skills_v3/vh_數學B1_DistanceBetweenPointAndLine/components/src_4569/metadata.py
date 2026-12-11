@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "distance_from_point_to_line_parameter"
 
 TARGET_TASK: Final[str] = "distance_from_point_to_line_parameter"
 TEMPLATE_SLOT: Final[str] = "distance_from_point_to_line_parameter"
-PROBLEM_TYPE_ID: Final[str] = "distance_from_point_to_line_parameter"
+PROBLEM_TYPE_ID: Final[str] = "distance_from_point_to_line_parameter_written"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "expression"
 INTERACTION_TYPE: Final[str] = "expression"

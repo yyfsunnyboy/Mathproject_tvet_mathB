@@ -94,7 +94,7 @@ def test_medial_triangle_is_centroid_but_two_distances_are_a_different_type():
     mod = _wrapper("MidpointCoordinates")
     medial = mod.generate(component_id="src_4514", seed=0)
     distances = mod.generate(component_id="src_4418", seed=0)
-    assert medial["problem_type_id"] == "centroid_coordinate"
+    assert medial["problem_type_id"] == "centroid_coordinate_multiple_choice"
     assert distances["problem_type_id"] == "multi_part_midpoint_application"
     assert distances["answer_type"] == "multi_part"
     answer = distances["correct_answer"]
@@ -283,16 +283,16 @@ def test_all_registered_components_smoke_16_seeds(suffix):
 
 
 @pytest.mark.parametrize(("suffix", "same", "different"), [
-    ("CartesianCoordinateSystemEstablishment", (4417, 4435, 4510), 4509),
-    ("MidpointCoordinates", (4423, 4443, 4514), 4418),
+    ("CartesianCoordinateSystemEstablishment", (4417, 4435), 4510),
+    ("MidpointCoordinates", (4423, 4443), 4514),
     ("DivisionPointCoordinates", (4421, 4427, 4438), 4420),
-    ("VertexFormOfQuadraticFunction", (4456, 4504), 4452),
-    ("QuadraticFunctionExtremum", (4458, 4464, 4470, 4472), 4454),
+    ("VertexFormOfQuadraticFunction", (4456,), 4504),
+    ("QuadraticFunctionExtremum", (4458, 4464, 4470), 4472),
     ("QuadraticFunctionGraph", (4460, 4466), 4450),
-    ("QuadraticInequalitySolution", (4477, 4485, 4496, 4508), 4478),
+    ("QuadraticInequalitySolution", (4477, 4485, 4496), 4508),
     ("QuadraticInequalitySolution", (4476, 4488, 4495), 4517),
 ])
-def test_mastery_uses_mathematical_task_not_answer_surface(suffix, same, different):
+def test_mastery_groups_same_mathematical_task_and_response_mode(suffix, same, different):
     mod = _wrapper(suffix)
     by_source = {r["textbook_example_id"]: r["problem_type_id"] for r in mod.GENERATOR_SPECS}
     assert len({by_source[n] for n in same}) == 1

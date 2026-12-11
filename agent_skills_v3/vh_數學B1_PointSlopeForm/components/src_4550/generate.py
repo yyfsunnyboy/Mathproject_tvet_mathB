@@ -44,4 +44,6 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload.setdefault("presentation_mode", PRESENTATION_MODE)
     payload.setdefault("answer_type", ANSWER_TYPE)
     payload.setdefault("line_type", "perpendicular_bisector")
+    payload["problem_type_id"] = "write_perpendicular_bisector_from_two_points_written"
+    payload.setdefault("metadata", {})["problem_type_id"] = payload["problem_type_id"]
     return payload

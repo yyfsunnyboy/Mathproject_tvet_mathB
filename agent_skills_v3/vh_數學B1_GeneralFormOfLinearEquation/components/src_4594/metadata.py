@@ -13,7 +13,7 @@ LINE_TYPE: Final[str] = "line_through_point_perpendicular_to_line"
 
 TARGET_TASK: Final[str] = "line_through_point_perpendicular_to_line"
 TEMPLATE_SLOT: Final[str] = "line_through_point_perpendicular_to_line"
-PROBLEM_TYPE_ID: Final[str] = "line_through_point_perpendicular_to_line"
+PROBLEM_TYPE_ID: Final[str] = "line_through_point_perpendicular_to_line_multiple_choice"
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

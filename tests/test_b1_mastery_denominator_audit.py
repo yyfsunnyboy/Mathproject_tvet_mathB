@@ -164,3 +164,57 @@ def test_division_printed_ratio_agrees_with_the_generated_point(cid, variant):
         if cid == "src_4512":
             answer = next(c["text"] for c in q["choices"] if c["label"] == answer)
         assert parse_coordinate_pair_answer(answer) == expected
+
+
+# The teacher is maintaining 3-1 / 3-2 independently. Their current labels
+# are deliberately not forced into the new policy by this regression.
+_TEACHER_MAINTAINED = {
+    "PolynomialBasicConcepts", "PolynomialEquality", "PolynomialArithmeticOperations",
+    "PolynomialSyntheticDivision", "RemainderTheorem", "FactorTheorem",
+}
+
+
+@pytest.mark.parametrize("skill_id", [
+    sid for sid in SKILLS if sid.rsplit("_",1)[-1] not in _TEACHER_MAINTAINED | {"NumberLine"}
+])
+def test_new_policy_never_uses_one_live_type_for_both_written_and_choice(skill_id):
+    skill = import_module(f"skills.{skill_id}")
+    for pt, templates in get_practice_type_pool(skill_id).items():
+        modes = set()
+        for row in templates:
+            for seed in (0, 7, 15):
+                q = skill.generate(component_id=row["component_id"], seed=seed)
+                modes.add("choice" if q.get("choices") else "written")
+        assert len(modes) == 1, (skill_id, pt, modes)
+
+
+def test_chapter1_forward_inverse_and_response_mode_are_distinct():
+    q = import_module("skills.vh_數學B1_QuadraticInequalitySolution")
+    assert len({q.generate(component_id=f"src_{cid}", seed=7)["problem_type_id"]
+                for cid in (4481, 4505, 4482, 4507)}) == 4
+    coordinate = import_module("skills.vh_數學B1_CartesianCoordinateSystemEstablishment")
+    assert coordinate.generate(component_id="src_4417", seed=7)["problem_type_id"] != (
+        coordinate.generate(component_id="src_4510", seed=7)["problem_type_id"]
+    )
+
+
+def test_chapter1_restored_source_choice_cases_have_correct_values():
+    import re
+    skill = import_module("skills.vh_數學B1_QuadraticInequalitySolution")
+    for seed in range(24):
+        for cid in ("src_4507", "src_4517"):
+            q = skill.generate(component_id=cid, seed=seed)
+            stem = q["question_text"]
+            assert len(q["choices"]) == 4
+            value = next(c["text"] for c in q["choices"] if c["label"] == q["correct_answer"])
+            if cid == "src_4507":
+                lo, hi = map(int, re.search(r"(-\d+)≤x≤(\d+)", stem).groups())
+                assert int(value) == -(lo+hi)-lo*hi
+            else:
+                offset, area = map(int, re.search(r"底邊短 (\d+) 公分，且面積不大於 \$(\d+)\$", stem).groups())
+                upper = int(value.split("≤",1)[1])
+                assert value == f"0<h≤{upper}"
+                assert upper*(upper+offset) == 2*area
+            wrong = next(c["label"] for c in q["choices"] if c["label"] != q["correct_answer"])
+            verdict = skill.check(wrong, q["correct_answer"], q)
+            assert not (verdict.get("correct", False) if isinstance(verdict, dict) else verdict)
