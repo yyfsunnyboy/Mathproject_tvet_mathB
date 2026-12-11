@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Final
 
 COMPONENT_ID: Final[str] = "src_4690"
-SKILL_ID: Final[str] = "vh_數學B1_RationalEquation"
+SKILL_ID: Final[str] = "vh_數學B1_RationalExpressionArithmeticOperations"
 SOURCE_REF: Final[str] = "src_4690"
 SOURCE_KIND: Final[str] = "example"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 4690
@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "rational_equation_solve"
+DOMAIN_OPERATION: Final[str] = "rational_expression_arithmetic"
 ANSWER_SCHEMA_KEY: Final[str] = ""
-LINE_TYPE: Final[str] = "rational_equation_solve"
+LINE_TYPE: Final[str] = "rational_expression_arithmetic"
 
-TARGET_TASK: Final[str] = "rational_equation_solve"
-TEMPLATE_SLOT: Final[str] = "rational_equation_solve"
-PROBLEM_TYPE_ID: Final[str] = "rational_equation_solve"
+TARGET_TASK: Final[str] = "rational_expression_arithmetic_coefficient_identity"
+TEMPLATE_SLOT: Final[str] = "rational_expression_arithmetic_coefficient_identity"
+PROBLEM_TYPE_ID: Final[str] = "rational_expression_arithmetic_coefficient_identity"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

@@ -304,7 +304,7 @@ def check_multi_part_answer(
             continue
         part_contract = dict(raw_part)
         if contract_requires_factorized_form(ac, payload) and not part_contract.get("required_form"):
-            part_contract["required_form"] = "factorized"
+            part_contract["required_form"] = ac.get("required_form") or "factorized"
             part_contract.setdefault(
                 "problem_type_id",
                 ac.get("problem_type_id") or (payload or {}).get("problem_type_id"),

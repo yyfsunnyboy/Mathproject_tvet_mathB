@@ -3757,7 +3757,10 @@ def convert_domain_matrix_to_question_payload(
     semantic_answer = answer.get("value", answer.get("canonical_form"))
     unwrapped_parts = unwrap_multipart_part_map(semantic_answer, answer_block=answer)
     if unwrapped_parts:
-        semantic_answer = unwrapped_parts
+        if op in {"polynomial_factoring", "rational_expression_arithmetic", "rational_equation_solve"} and set(unwrapped_parts) == {"part_1"}:
+            semantic_answer = unwrapped_parts["part_1"]
+        else:
+            semantic_answer = unwrapped_parts
     display_answer = str(answer.get("canonical_form", semantic_answer))
     mode = str(presentation_mode or "short_answer").strip()
     resolved_answer_type = str(answer_type or "integer").strip()
@@ -4354,8 +4357,13 @@ def convert_domain_matrix_to_question_payload(
             )
         )
     )
+    if op == "polynomial_factoring" and not factorized_response_required:
+        # Application prompts, e.g. the cuboid volume, do not prescribe a product.
+        answer_contract["required_form"] = "unrestricted"
     if factorized_response_required:
-        answer_contract["required_form"] = "factorized"
+        answer_contract["required_form"] = "fully_factorized" if op == "polynomial_factoring" else "factorized"
+        if op == "polynomial_factoring":
+            answer_contract["required_form_hint"] = "請在整數係數範圍完成因式分解；因式順序不限。"
         if resolved_answer_type != "multi_part":
             answer_contract["answer_equivalence"] = "required_factorized_form"
             answer_contract["equivalence"] = "required_factorized_form"
@@ -4528,6 +4536,39 @@ def convert_domain_matrix_to_question_payload(
                     }:
                         continue
                     row["group_label"] = None
+
+    if mode != "single_choice" and op == "rational_equation_solve":
+        set_contract = {
+            "checker": "solution_set_checker",
+            "checker_key": "solution_set_checker",
+            "equivalence_type": "unordered_solution_set",
+            "answer_equivalence": "unordered_solution_set",
+            "equivalence": "unordered_solution_set",
+            "solution_members": "exact_rational",
+            "expected_variable": "x",
+        }
+        # This operation is also used for legacy coefficient-identity components.
+        # Explicit mode information distinguishes solving x from comparing coefficients.
+        if not givens.get("coefficient_identity") and "試求$a$、$b$" not in question_text:
+            parts = answer_contract.get("parts")
+            if isinstance(parts, list) and parts:
+                for part in parts:
+                    part.update(set_contract)
+            else:
+                answer_contract.update(set_contract)
+                answer_contract["answer_type"] = "solution_set"
+                resolved_answer_type = "solution_set"
+    if op == "rational_expression_arithmetic" and givens.get("require_reduced_rational"):
+        answer_contract["required_form"] = "reduced_rational_expression"
+        answer_contract["required_form_hint"] = "請約分成最簡式；答案是整數時直接填整數。"
+        for part in answer_contract.get("parts") or []:
+            part.update({
+                "required_form": "reduced_rational_expression",
+                "checker": "expression_checker",
+                "checker_key": "expression_checker",
+                "equivalence_type": "algebraic_equivalent",
+                "answer_equivalence": "algebraic_equivalent",
+            })
 
     answer_contract = _apply_vector_keyboard_answer_shape(
         answer_contract,
