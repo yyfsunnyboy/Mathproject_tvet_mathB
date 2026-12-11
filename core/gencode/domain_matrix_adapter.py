@@ -2269,8 +2269,9 @@ def _build_line_equation_question_text(
         l2 = givens.get("line_2_display") or ""
         param = givens.get("parameter_name") or "k"
         return (
-            f"設直線 L1 通過 {l1} 兩點，直線 L2 通過 {l2} 兩點，"
-            f"若直線 L1 垂直 L2，試求 {param} 之值。"
+            f"設直線 $L_1$ 通過 {', '.join(_latex_dollar(p) for p in l1.split('、'))} 兩點，"
+            f"直線 $L_2$ 通過 {', '.join(_latex_dollar(p) for p in l2.split('、'))} 兩點。"
+            f"若 $L_1$ 垂直 $L_2$，試求 {_coordinate_inline_math(param)} 之值。"
         )
 
     if task_type == "perpendicular_slope_quadrant_choice":
@@ -2376,8 +2377,9 @@ def _build_line_equation_question_text(
         var_name = "k"
         if "a" in eq or "a" in str(givens.get("point")):
             var_name = "a"
+        location = "位於第二象限，且" if givens.get("quadrant") == "II" else ""
         return (
-            f"若點 {pt} 到直線 {_latex_dollar(f'L: {eq}')} 的距離為 {_latex_dollar(dist)}，"
+            f"若點 {pt} {location}到直線 {_latex_dollar(f'L: {eq}')} 的距離為 {_latex_dollar(dist)}，"
             f"試求 {_coordinate_inline_math(var_name)} 的值。"
         )
 

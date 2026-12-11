@@ -3279,7 +3279,9 @@ def _build_perpendicular_two_point_lines_parameter(
             x_d = rng.randint(coord_min, coord_max)
         y_d = rng.randint(coord_min, coord_max)
         m2 = Fraction(y_d - y_c, x_d - x_c)
-        if m2 == 0:
+        # At m2=-1 the coefficient of k cancels; some samples then have
+        # infinitely many answers instead of the single intended parameter.
+        if m2 in (0, -1):
             continue
 
         x_a = rng.randint(coord_min, coord_max)

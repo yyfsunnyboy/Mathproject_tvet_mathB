@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Final
 
 COMPONENT_ID: Final[str] = "src_4583"
-SKILL_ID: Final[str] = "vh_數學B1_DistanceBetweenTwoParallelLines"
+SKILL_ID: Final[str] = "vh_數學B1_DistanceBetweenPointAndLine"
 SOURCE_REF: Final[str] = "src_4583"
 SOURCE_KIND: Final[str] = "example"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 4583
@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "area_using_parallel_distance"
 
 TARGET_TASK: Final[str] = "area_using_parallel_distance"
 TEMPLATE_SLOT: Final[str] = "area_using_parallel_distance"
-PROBLEM_TYPE_ID: Final[str] = "area_using_parallel_distance"
+PROBLEM_TYPE_ID: Final[str] = 'triangle_area_with_point_line_distance'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "expression"
 INTERACTION_TYPE: Final[str] = "expression"

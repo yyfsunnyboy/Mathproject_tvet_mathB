@@ -569,6 +569,23 @@ def normalize_multi_part_handwriting_answer(
         return _strip_leading_formula_prefix(value, ctx.correct_answer)
 
     value = _coerce_multipart_ocr_value(value)
+    if isinstance(value, str) and len(keys) > 1 and ctx.skill_id in {
+        "vh_數學B1_SlopeOfALine", "vh_數學B1_PropertiesOfPerpendicularLines",
+        "vh_數學B1_PointSlopeForm", "vh_數學B1_InterceptForm",
+        "vh_數學B1_SlopeInterceptForm", "vh_數學B1_DistanceBetweenTwoParallelLines",
+    }:
+        # Normalize an unambiguous, complete numbered transcript before the
+        # regular parser. Parentheses in equations/coordinates stay untouched.
+        circled = "①②③④⑤⑥⑦⑧⑨⑩"
+        clean = value.strip().translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+        markers = list(re.finditer(rf"[（(]\s*([0-9]+)\s*[）)]|([{circled}])", clean))
+        labels = [int(m[1]) if m[1] else circled.index(m[2])+1 for m in markers]
+        if markers and markers[0].start() == 0 and labels == list(range(1,len(keys)+1)):
+            chunks = [
+                clean[m.end():(markers[i+1].start() if i+1 < len(markers) else len(clean))].strip()
+                for i,m in enumerate(markers)
+            ]
+            value = " ".join(f"({i}) {s}" for i,s in enumerate(chunks,1))
     mapped: dict[str, Any] = {key: "" for key in keys}
     if isinstance(value, dict):
         matched_any = False

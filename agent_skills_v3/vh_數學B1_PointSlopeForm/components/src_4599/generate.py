@@ -2,19 +2,19 @@ from __future__ import annotations
 
 from typing import Any
 
-from core.domain.coordinate_geometry.parallel_lines_distance_domain import build_parallel_lines_distance_matrix
+from core.domain.coordinate_geometry.line_equation_domain import build_line_equation_matrix
 from core.gencode.domain_matrix_adapter import convert_line_equation_matrix_to_question_payload
 
-PRESENTATION_MODE = "short_answer"
-ANSWER_TYPE = "rational"
-PROBLEM_TYPE_ID = "area_using_parallel_distance"
-TEXTBOOK_EXAMPLE_ID = 4583
+PRESENTATION_MODE = "single_choice"
+ANSWER_TYPE = "single_choice"
+PROBLEM_TYPE_ID = "perpendicular_bisector_application"
+TEXTBOOK_EXAMPLE_ID = 4599
 
 
 def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str, Any]:
-    matrix = build_parallel_lines_distance_matrix(
+    matrix = build_line_equation_matrix(
         seed=seed,
-        domain_operation="area_using_parallel_distance",
+        line_type="perpendicular_bisector_application",
         curriculum_profile="vocational_high_b",
         difficulty_profile="easy",
         constraints={},
@@ -27,10 +27,9 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         problem_type_id=PROBLEM_TYPE_ID,
         component_id=component_id or None,
         textbook_example_id=TEXTBOOK_EXAMPLE_ID or None,
-        answer_schema_key="numeric_scalar",
-        domain_operation="area_using_parallel_distance",
     )
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    payload["problem_type_id"] = 'write_perpendicular_bisector_from_two_points'
     return payload

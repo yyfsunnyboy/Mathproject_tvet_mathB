@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Final
 
 COMPONENT_ID: Final[str] = "src_4525"
-SKILL_ID: Final[str] = "vh_數學B1_SlopeOfALine"
+SKILL_ID: Final[str] = "vh_數學B1_PropertiesOfParallelLines"
 SOURCE_REF: Final[str] = "src_4525"
 SOURCE_KIND: Final[str] = "example"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 4525
