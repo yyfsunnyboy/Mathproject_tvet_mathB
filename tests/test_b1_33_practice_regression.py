@@ -105,7 +105,8 @@ def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path,
     with app.app_context():
         student = User(username="b1_33_student", password_hash="x", role="student", curriculum_code="vocational")
         teacher = User(username="b1_33_teacher", password_hash="x", role="teacher", curriculum_code="vocational")
-        db.session.add_all([student, teacher])
+        admin = User(username="b1_33_admin", password_hash="x", role="admin", curriculum_code="vocational")
+        db.session.add_all([student, teacher, admin])
         for i, (skill, name) in enumerate(names.items()):
             if db.session.get(SkillInfo, skill) is None:
                 db.session.add(SkillInfo(
@@ -118,11 +119,12 @@ def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path,
                 chapter="3 式的運算", section="3-3 因式分解與分式", display_order=i,
             ))
         db.session.commit()
-        ids = (student.id, teacher.id)
+        student_id, teacher_id, admin_id = student.id, teacher.id, admin.id
 
     url = "/dashboard?view=curriculum&curriculum=vocational&volume=數學B1&chapter=3 式的運算"
     client = app.test_client()
-    for user_id, should_show_shell in ((ids[0], False), (ids[1], True)):
+    # The teacher dashboard links directly to /dashboard for student mode.
+    for user_id in (student_id, teacher_id, admin_id):
         with client.session_transaction() as sess:
             sess["_user_id"] = str(user_id)
             sess["_fresh"] = True
@@ -130,10 +132,10 @@ def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path,
         assert response.status_code == 200
         html = response.get_data(as_text=True)
         assert all(name in html for name in ("因式分解", "分式的四則運算", "分式方程式"))
-        assert (EMPTY in html) is should_show_shell
+        assert EMPTY not in html
 
     with client.session_transaction() as sess:
-        sess["_user_id"] = str(ids[0])
+        sess["_user_id"] = str(student_id)
     response = client.get("/get_next_question", query_string={"skill": FACTOR, "component": "src_4701"})
     assert response.status_code == 422
     assert response.json["error_code"] == "B1_33_ITEM_UNAVAILABLE"

@@ -606,7 +606,8 @@ def create_app(*, production: bool | None = None):
         def _show_skill_on_dashboard(skill_id):
             from core.skill_card_mastery import is_known_empty_shell_skill
 
-            return current_user.role != 'student' or not is_known_empty_shell_skill(skill_id)
+            # /dashboard is student mode even when opened by a teacher or admin.
+            return not is_known_empty_shell_skill(skill_id)
 
         if view_mode == 'curriculum':
             from core.utils import get_volumes_by_curriculum, get_chapters_by_curriculum_volume, get_skills_by_volume_chapter, textbook_skill_sort_key
