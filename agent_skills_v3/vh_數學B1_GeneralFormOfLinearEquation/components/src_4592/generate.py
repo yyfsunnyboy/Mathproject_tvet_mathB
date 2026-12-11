@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_line_equation_matrix_to_q
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "single_choice"
-PROBLEM_TYPE_ID = "parallel_line_slope"
+PROBLEM_TYPE_ID = "slope_from_general_form"
 TEXTBOOK_EXAMPLE_ID = 4592
 
 

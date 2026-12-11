@@ -9,7 +9,7 @@ from core.gencode.domain_matrix_adapter import convert_line_equation_matrix_to_q
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "intercept_form_equation_and_triangle_area"
+PROBLEM_TYPE_ID = "intercept_form_triangle_area"
 TEXTBOOK_EXAMPLE_ID = 4547
 
 

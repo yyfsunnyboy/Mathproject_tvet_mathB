@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "expression"
-PROBLEM_TYPE_ID = "slopes_of_named_segments"
+PROBLEM_TYPE_ID = "slope_from_two_points"
 TEXTBOOK_EXAMPLE_ID = 4533
 DEFAULT_COMPONENT_ID = "src_4533" if TEXTBOOK_EXAMPLE_ID else ""
 

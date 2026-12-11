@@ -2335,6 +2335,7 @@ def practice(skill_id):
     pass_target = get_pass_target(skill_id)
     progress_mode = "streak"
     skill_complete = False
+    practice_template_count = 0
     review_next_skill_url = None
     review_next_skill_label = None
     try:
@@ -2353,6 +2354,8 @@ def practice(skill_id):
                 mp = get_skill_type_progress(int(current_user.id), skill_id)
                 consecutive_correct = int(mp.get("mastered_count") or 0)
                 pass_target = int(mp.get("total_types") or 0)
+                if str(skill_id).startswith("vh_數學B1_"):
+                    practice_template_count = int(mp.get("template_count") or 0)
                 skill_complete = bool(mp.get("complete"))
                 if skill_complete:
                     review_nav = resolve_next_b1_practice_skill(
@@ -2413,6 +2416,7 @@ def practice(skill_id):
                            consecutive_correct=consecutive_correct,
                            pass_target=pass_target,
                            progress_mode=progress_mode,
+                           practice_template_count=practice_template_count,
                            skill_complete=skill_complete,
                            review_next_skill_url=review_next_skill_url,
                            review_next_skill_label=review_next_skill_label,

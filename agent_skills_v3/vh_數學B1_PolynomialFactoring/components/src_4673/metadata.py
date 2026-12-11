@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "polynomial_factoring"
 
 TARGET_TASK: Final[str] = "polynomial_factoring_powers_mixed"
 TEMPLATE_SLOT: Final[str] = "polynomial_factoring_powers_mixed"
-PROBLEM_TYPE_ID: Final[str] = "polynomial_factoring_powers_mixed"
+PROBLEM_TYPE_ID: Final[str] = 'polynomial_factoring_formula_mixed'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

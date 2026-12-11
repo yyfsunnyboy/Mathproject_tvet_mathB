@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "polynomial_descending_power_properties"
 
 TARGET_TASK: Final[str] = "polynomial_descending_power_properties"
 TEMPLATE_SLOT: Final[str] = "polynomial_descending_power_properties"
-PROBLEM_TYPE_ID: Final[str] = "polynomial_descending_power_properties"
+PROBLEM_TYPE_ID: Final[str] = 'polynomial_descending_power_table'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"
