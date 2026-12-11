@@ -57,6 +57,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
-    payload["problem_type_id"] = "compute_internal_division_point_coordinates"
     payload.setdefault("metadata", {})["template_variant"] = "trisection_2_to_1"
     return payload

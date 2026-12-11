@@ -70,7 +70,7 @@ def test_4501_asks_for_quadrant_from_expanded_form_and_grades_it():
     assert found == set("ABCD")
 
 
-def test_b1_division_card_shows_seven_templates_but_two_mastery_types(tmp_path, monkeypatch):
+def test_b1_division_card_shows_seven_templates_but_five_mastery_types(tmp_path, monkeypatch):
     from app import create_app
     from config import Config
     from core.practice_type_mastery import get_skill_type_progress
@@ -113,5 +113,54 @@ def test_b1_division_card_shows_seven_templates_but_two_mastery_types(tmp_path, 
         response = client.get(url, query_string=query)
         body = response.get_data(as_text=True)
         assert response.status_code == 200
-        assert "已掌握題型 0/2" in body
+        assert "已掌握題型 0/5" in body
         assert "可練習模板 7 個" in body
+
+
+def test_division_task_and_response_mode_define_five_practice_families():
+    expected = {
+        "division_point_given_ratio_written": {"src_4420"},
+        "division_point_infer_ratio_written": {"src_4421", "src_4427", "src_4438"},
+        "collinear_trisection_coordinate": {"src_4426"},
+        "division_point_given_ratio_choice": {"src_4512"},
+        "compute_section_point_distance_from_origin": {"src_4513"},
+    }
+    pool = get_practice_type_pool(DIVISION)
+    assert {pt: {r["component_id"] for r in rows} for pt, rows in pool.items()} == expected
+
+
+@pytest.mark.parametrize(("cid", "variant"), [
+    ("src_4420", "ratio_colon_form"),
+    ("src_4421", "word_context_form"),
+    ("src_4427", "linear_relation_form"),
+    ("src_4438", "multiple_form"),
+    ("src_4512", "ratio_colon_form"),
+])
+def test_division_printed_ratio_agrees_with_the_generated_point(cid, variant):
+    import re
+    from core.checkers.coordinate_pair_checker import parse_coordinate_pair_answer
+
+    skill = import_module(f"skills.{DIVISION}")
+    for seed in range(32):
+        q = skill.generate(component_id=cid, seed=seed)
+        meta = q["metadata"]
+        assert meta["template_variant"] == variant
+        stem = q["question_text"]
+        ratio = {
+            "ratio_colon_form": r"\\overline\{[A-Z]{2}\}:\\overline\{[A-Z]{2}\}=(\d+):(\d+)",
+            "word_context_form": r"距離的 \$(\d+)\$ 倍",
+            "linear_relation_form": r"(\d*)\\overline\{[A-Z]{2}\}=(\d*)\\overline\{[A-Z]{2}\}",
+            "multiple_form": r"\\overline\{[A-Z]{2}\}=(\d+)\\overline\{[A-Z]{2}\}",
+        }[variant]
+        groups = re.search(ratio, stem)
+        assert groups is not None, stem
+        values = tuple(int(value or "1") for value in groups.groups())
+        m,n = values if variant == "ratio_colon_form" else (
+            tuple(reversed(values)) if variant == "linear_relation_form" else (values[0],1)
+        )
+        a,b = (meta["generation_coords"][k] for k in ("A","B"))
+        expected = tuple((n*Fraction(str(x)) + m*Fraction(str(y))) / (m+n) for x,y in zip(a,b))
+        answer = q["correct_answer"]
+        if cid == "src_4512":
+            answer = next(c["text"] for c in q["choices"] if c["label"] == answer)
+        assert parse_coordinate_pair_answer(answer) == expected

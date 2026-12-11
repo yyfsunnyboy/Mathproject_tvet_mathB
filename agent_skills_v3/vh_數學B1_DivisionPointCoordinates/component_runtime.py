@@ -6,6 +6,13 @@ from core.gencode.division_point_slot_engine import generate_division_point_payl
 from core.gencode.generator_contract_schema import enrich_generator_contract
 
 SKILL_ID = "vh_數學B1_DivisionPointCoordinates"
+_SOURCE_STEM_VARIANTS = {
+    4420: "ratio_colon_form",  # first exercise: given an explicit ratio
+    4421: "word_context_form",
+    4427: "linear_relation_form",
+    4438: "multiple_form",
+    4512: "ratio_colon_form",
+}
 
 
 def generate_component(
@@ -36,12 +43,13 @@ def generate_component(
         "skill_id": SKILL_ID,
         "problem_type_id": problem_type_id,
         "target_task": operation,
+        "preferred_ratio_stem": _SOURCE_STEM_VARIANTS.get(source_id),
         "task_family": "division_point_coordinates_family",
         "answer_contract": answer_contract,
         "generator_contract": enrich_generator_contract(
             operation,
             answer_contract=answer_contract,
-            problem_type_id=problem_type_id,
+            problem_type_id=operation,
         ),
     }
     payload = generate_division_point_payload(
