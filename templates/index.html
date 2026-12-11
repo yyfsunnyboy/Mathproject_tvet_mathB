@@ -42,7 +42,7 @@
     <!-- Local vendored MathLive + Tap-First Bottom Drawer Math Keyboard (zero external CDN). -->
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-2-fit">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-2"></script>
     <style>
@@ -958,10 +958,19 @@
             margin: 6px 0;
         }
         #question-media-container .math-table-scroll-wrap {
+            position: relative;
             width: 100%;
+            max-width: 100%;
+            min-width: 0;
             overflow-x: auto;
+            overscroll-behavior-x: contain;
             margin: 8px 0 4px;
             -webkit-overflow-scrolling: touch;
+        }
+        #question-media-container .math-table-scroll-hint {
+            color: #475569;
+            font-size: 0.85rem;
+            margin: 6px 0 0;
         }
         #question-media-container table.math-table-fill,
         #question-media-container table.math-table-readonly {
@@ -2225,9 +2234,9 @@
         }
     </style>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-7-canvas-strip">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-8-ipad-toolbar">
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
-    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=multi-figure-curves-3-labels"></script>
+    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=tiered-fee-axis-1"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=b2-triangle-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=compact-figure-1"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=tutor-math-1"></script>
@@ -5818,8 +5827,58 @@ span[style*="粗細"],
             return inner;
         }
 
+        let questionTableResizeObserver = null;
+        let questionTableResizeFallback = null;
+
+        function resetQuestionTableScrollHint() {
+            if (questionTableResizeObserver) questionTableResizeObserver.disconnect();
+            if (questionTableResizeFallback) window.removeEventListener('resize', questionTableResizeFallback);
+            questionTableResizeObserver = null;
+            questionTableResizeFallback = null;
+        }
+
+        function addQuestionTableScroller(container, table) {
+            if (!table) return;
+            const wrap = document.createElement('div');
+            wrap.className = 'math-table-scroll-wrap';
+            wrap.setAttribute('role', 'region');
+            wrap.setAttribute('aria-label', '題目表格');
+            const hint = document.createElement('p');
+            hint.className = 'math-table-scroll-hint';
+            hint.id = 'question-table-scroll-hint';
+            hint.textContent = '↔ 左右滑動查看完整表格';
+            hint.hidden = true;
+            const parent = table.parentElement || container;
+            parent.insertBefore(hint, table);
+            parent.insertBefore(wrap, table);
+            wrap.appendChild(table);
+
+            function updateOverflow() {
+                if (!wrap.isConnected) return;
+                const overflowing = wrap.clientWidth > 0 && wrap.scrollWidth > wrap.clientWidth + 2;
+                hint.hidden = !overflowing;
+                if (overflowing) {
+                    wrap.tabIndex = 0;
+                    wrap.setAttribute('aria-describedby', hint.id);
+                } else {
+                    wrap.removeAttribute('tabindex');
+                    wrap.removeAttribute('aria-describedby');
+                }
+            }
+            if (typeof ResizeObserver === 'function') {
+                questionTableResizeObserver = new ResizeObserver(updateOverflow);
+                questionTableResizeObserver.observe(wrap);
+                questionTableResizeObserver.observe(table);
+            } else {
+                questionTableResizeFallback = updateOverflow;
+                window.addEventListener('resize', updateOverflow);
+            }
+            requestAnimationFrame(updateOverflow);
+        }
+
         function renderTableQuestion(container, payload) {
             if (!container) return;
+            resetQuestionTableScrollHint();
             container.innerHTML = '';
             container.className = '';
             const model = getTableQuestionModel(payload);
@@ -5827,6 +5886,7 @@ span[style*="粗細"],
 
             if (model.readonly && td.html) {
                 container.innerHTML = td.html;
+                addQuestionTableScroller(container, container.querySelector('table'));
                 container.classList.add('math-table-readonly');
                 container.style.display = 'block';
                 typesetTableFillMath(container);
@@ -5835,14 +5895,13 @@ span[style*="粗細"],
             if (!model.headers.length && !model.rows.length) {
                 if (td.html) {
                     container.innerHTML = td.html;
+                    addQuestionTableScroller(container, container.querySelector('table'));
                     container.style.display = 'block';
                     typesetTableFillMath(container);
                 }
                 return;
             }
 
-            const scrollWrap = document.createElement('div');
-            scrollWrap.className = 'math-table-scroll-wrap';
             const table = document.createElement('table');
             table.className = 'math-table-fill';
 
@@ -5899,8 +5958,8 @@ span[style*="粗細"],
                 table.appendChild(tfoot);
             }
 
-            scrollWrap.appendChild(table);
-            container.appendChild(scrollWrap);
+            container.appendChild(table);
+            addQuestionTableScroller(container, table);
             container.style.display = 'block';
             typesetTableFillMath(container);
         }
@@ -7345,6 +7404,7 @@ span[style*="粗細"],
                     undoStack = [];
                     redoStack = [];
                     const _qmcEl = document.getElementById('question-media-container');
+                    resetQuestionTableScrollHint();
                     if (_qmcEl) { _qmcEl.innerHTML = ''; _qmcEl.style.display = 'none'; }
 
                     if (isTableFillQuestion(data)) {
@@ -7355,14 +7415,18 @@ span[style*="粗細"],
                         const qmc = document.getElementById('question-media-container');
                         if (qmc) {
                             qmc.innerHTML = data.table_data.html;
+                            addQuestionTableScroller(qmc, qmc.querySelector('table'));
                             qmc.style.display = 'block';
+                            typesetTableFillMath(qmc);
                         }
                         saveState();
                     } else if (data.table_data && data.table_data.html) {
                         const qmc = document.getElementById('question-media-container');
                         if (qmc) {
                             qmc.innerHTML = data.table_data.html;
+                            addQuestionTableScroller(qmc, qmc.querySelector('table'));
                             qmc.style.display = 'block';
+                            typesetTableFillMath(qmc);
                         }
                         saveState();
                     } else if (renderQuestionDiagramSpec(data)) {
