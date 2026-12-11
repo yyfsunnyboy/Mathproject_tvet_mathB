@@ -1,21 +1,21 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "ex_4559"
-SKILL_ID: Final[str] = "vh_數學B1_InterceptForm"
-SOURCE_REF: Final[str] = "ex_4559"
-SOURCE_KIND: Final[str] = "ex_4559"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 4559
+COMPONENT_ID: Final[str] = "ex_4606"
+SKILL_ID: Final[str] = "vh_數學B1_GeneralFormOfLinearEquation"
+SOURCE_REF: Final[str] = "ex_4606"
+SOURCE_KIND: Final[str] = "ex_4606"
+TEXTBOOK_EXAMPLE_ID: Final[int] = 4606
 
 ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-LINE_TYPE: Final[str] = "parabola_secant_parallel_line_choice"
+LINE_TYPE: Final[str] = "point_slope"
 
-TARGET_TASK: Final[str] = "parabola_secant_parallel_line_choice"
-TEMPLATE_SLOT: Final[str] = "parabola_secant_parallel_line_choice"
-PROBLEM_TYPE_ID: Final[str] = "parabola_secant_parallel_line_choice"
-PRESENTATION_MODE: Final[str] = "single_choice"
-ANSWER_TYPE: Final[str] = "single_choice"
+TARGET_TASK: Final[str] = "write_line_equation_from_point_slope"
+TEMPLATE_SLOT: Final[str] = "line_equation_from_point_slope"
+PROBLEM_TYPE_ID: Final[str] = 'solve_general_form_coefficients_from_point_and_slope'
+PRESENTATION_MODE: Final[str] = 'single_choice'
+ANSWER_TYPE: Final[str] = 'single_choice'
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.domain.coordinate_geometry.line_equation_domain.build_line_equation_matrix",

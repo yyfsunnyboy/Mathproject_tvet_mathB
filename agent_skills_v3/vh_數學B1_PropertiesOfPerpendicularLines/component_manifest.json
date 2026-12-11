@@ -62,7 +62,7 @@
       "component_id": "src_4537",
       "textbook_example_id": 4537,
       "status": "verified",
-      "problem_type_id": "perpendicular_two_point_lines_parameter",
+      "problem_type_id": "perpendicular_segments_parameter",
       "domain_operation": "perpendicular_two_point_lines_parameter",
       "presentation_mode": "short_answer",
       "answer_type": "integer",

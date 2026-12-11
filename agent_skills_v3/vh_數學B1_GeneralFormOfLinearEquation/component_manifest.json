@@ -7,7 +7,7 @@
       "component_id": "src_4565",
       "textbook_example_id": 4565,
       "status": "verified",
-      "problem_type_id": "slope_from_general_or_intercept_form",
+      "problem_type_id": "slope_from_general_form",
       "domain_operation": "slope_from_general_or_intercept_form",
       "presentation_mode": "short_answer",
       "answer_type": "expression",
@@ -180,15 +180,17 @@
       "generate_py": "components/src_4598/generate.py"
     },
     {
-      "component_id": "src_4599",
-      "textbook_example_id": 4599,
-      "status": "verified",
-      "problem_type_id": "perpendicular_bisector_application",
-      "domain_operation": "perpendicular_bisector_application",
+      "component_id": "src_4606",
+      "status": "draft_written",
       "presentation_mode": "single_choice",
-      "answer_type": "choice_label",
-      "source_kind": "ex_4599",
-      "generate_py": "components/src_4599/generate.py"
+      "source_kind": "ex_4606",
+      "textbook_example_id": 4606,
+      "line_type": "solve_general_form_coefficients_from_point_and_slope",
+      "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
+      "entrypoint": "build_line_equation_matrix",
+      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4606",
+      "problem_type_id": "solve_general_form_coefficients_from_point_and_slope",
+      "checker_key": "choice_label_checker"
     }
   ]
 }

@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "perpendicular_two_point_lines_parameter"
 
 TARGET_TASK: Final[str] = "perpendicular_two_point_lines_parameter"
 TEMPLATE_SLOT: Final[str] = "perpendicular_two_point_lines_parameter"
-PROBLEM_TYPE_ID: Final[str] = "perpendicular_two_point_lines_parameter"
+PROBLEM_TYPE_ID: Final[str] = 'perpendicular_segments_parameter'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

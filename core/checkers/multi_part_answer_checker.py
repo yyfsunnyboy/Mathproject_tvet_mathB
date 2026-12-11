@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+
 from fractions import Fraction
 from typing import Any
 
@@ -58,6 +60,22 @@ def _value_for_part(answer: Any, key: str, index: int) -> Any:
     if isinstance(answer, (list, tuple)):
         return answer[index] if index < len(answer) else None
     return None
+
+
+def _is_integer_axis_intercept_form(answer: object) -> bool:
+    """Check x/a+y/b=1 (including signed intercepts and reordered terms)."""
+    from core.checkers.math_input_normalization import latex_to_plain
+
+    # The B1 question requesting this form generates nonzero integer intercepts.
+    clean = re.sub(r"[\s()]", "", latex_to_plain(answer)).lower()
+    lhs, sep, rhs = clean.partition("=")
+    if sep and lhs == "1":
+        lhs, rhs = rhs, lhs
+    if not sep or rhs != "1":
+        return False
+    term = r"([xy])(?:/[+-]?[1-9][0-9]*)?"
+    matched = re.fullmatch(rf"[+-]?{term}[+-]{term}", lhs)
+    return bool(matched and set(matched.groups()) == {"x", "y"})
 
 
 def _normalize_scalar(value: Any) -> str:
@@ -223,6 +241,8 @@ def _check_part(
     }:
         from core.checkers.expression_equivalence_checker import check_equation_equivalence_answer
 
+        if part.get("required_form") == "integer_axis_intercept_form" and not _is_integer_axis_intercept_form(student_answer):
+            return False
         return check_equation_equivalence_answer(student_answer, expected_answer)
     if checker_key == "choice_label_checker" or equiv == "choice_label":
         from core.checkers.choice_label_checker import check_choice_label
