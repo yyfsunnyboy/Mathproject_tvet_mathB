@@ -32,9 +32,15 @@ def _verdict(value):
 
 def test_b1_production_inventory_is_runtime_selectable() -> None:
     formal_skills = list((ROOT / "skills").glob("vh_數學B1_*.py"))
-    assert len(formal_skills) == 33
-    assert len(PUBLISHED_SKILLS) == 23
-    assert len(PUBLISHED_COMPONENTS) == 233
+    # These are the full B1 catalog totals, not the historical 23-skill snapshot.
+    assert len(formal_skills) == 35
+    assert len(PUBLISHED_SKILLS) == 32
+    assert len(PUBLISHED_COMPONENTS) == 310
+    by_source = {row["textbook_example_id"]: skill for skill, row in PUBLISHED_COMPONENTS}
+    assert by_source[4558] == by_source[4599] == "vh_數學B1_PointSlopeForm"
+    assert by_source[4606] == "vh_數學B1_GeneralFormOfLinearEquation"
+    assert by_source[4690] == "vh_數學B1_RationalExpressionArithmeticOperations"
+    assert 4701 not in by_source
     for skill_id in PUBLISHED_SKILLS:
         publication = inspect_skill_runtime_publication(skill_id=skill_id, project_root=ROOT)
         assert publication["manifest_valid"] is True
@@ -104,13 +110,17 @@ def test_b1_answer_type_and_required_form_coverage() -> None:
 
     factoring = importlib.import_module("skills.vh_數學B1_PolynomialFactoring")
     payload = factoring.generate(seed=4672, component_id="src_4672")
-    assert payload["answer_contract"]["required_form"] == "factorized"
-    expanded = {
-        "part_1": "x^2-8*x+16",
-        "part_2": "4*a^2+16*a*b+16*b^2",
-        "part_3": "5*x^2-20",
-    }
-    assert _verdict(factoring.check(expanded, payload["correct_answer"], payload)) is False
+    assert payload["answer_contract"]["required_form"] == "fully_factorized"
+    answer = payload["correct_answer"]
+    from sympy import expand
+    from sympy.parsing.sympy_parser import (
+        convert_xor, implicit_multiplication_application, parse_expr, standard_transformations,
+    )
+    transforms = standard_transformations + (implicit_multiplication_application, convert_xor)
+    expanded = {key: str(expand(parse_expr(value, transformations=transforms)))
+                for key, value in answer.items()}
+    assert _verdict(factoring.check(answer, answer, payload)) is True
+    assert _verdict(factoring.check(expanded, answer, payload)) is False
 
 
 def test_b1_question_required_physical_asset_integrity() -> None:

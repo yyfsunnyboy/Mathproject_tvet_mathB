@@ -149,35 +149,56 @@ def _build_single_factor(rng: random.Random) -> dict[str, Any]:
     )
 
 
-def _build_group_multi(rng: random.Random, n_parts: int) -> dict[str, Any]:
+def _source_factoring_parts(src: str, count: int) -> list[str]:
+    """Read each source subproblem separately instead of reusing the first formula."""
+    items = [_compact(item) for item in re.findall(r"\$([^$]+)\$", src)]
+    return (items + [""] * count)[:count]
+
+
+def _factoring_multi_payload(
+    prompt: str, items: list[tuple[str, str]], *, explanation: list[str]
+) -> dict[str, Any]:
+    question = prompt + "　".join(f"({i})${expr}$" for i, (expr, _) in enumerate(items, 1))
+    parts = {f"part_{i}": answer for i, (_, answer) in enumerate(items, 1)}
+    return _bundle_parts(question, parts, extra={"n_parts": len(items)}, explanation=explanation)
+
+
+def _coefficient_label(n: int, term: str) -> str:
+    return term if n == 1 else f"{n}{term}"
+
+
+def _build_group_multi(rng: random.Random, n_parts: int, src: str = "") -> dict[str, Any]:
     n_parts = max(2, min(n_parts, 3))
-    p = int(rng.choice([1, 2, 3]))
-    # (x+p)(x^2+1)
-    f1 = pd._poly_mul(_lin(1, p), {2: Fraction(1), 0: Fraction(1)})
-    a1 = f"({pd._linear_factor_plain(-p)})(x^2+1)" if p != 0 else "x(x^2+1)"
-    a1 = f"(x+{p})(x^2+1)"
-    m = int(rng.choice([2, 3]))
-    n = int(rng.choice([1, 1, 2]))
-    f2 = pd._poly_mul(_lin(m, -n), {2: Fraction(m * m), 0: Fraction(n * n)})
-    a2 = f"({_lin_tex(m, -n)})({_lin_tex(m * m, 0).replace('x', 'x^2')}+{n * n})".replace("x^2^2", "x^2")
-    a2 = f"({m}x-{n})({m * m}x^2+{n * n})"
-    u = int(rng.choice([-2, -1, 1, 2]))
-    k = int(rng.choice([2, 3, 4]))
-    # (x-u)^2 - k(x-u) = (x-u)(x-u-k)
-    t = pd._linear_factor_plain(u)
-    a3 = f"({t})({pd._linear_factor_plain(u + k)})"
-    f3_lead = {1: Fraction(1), 0: Fraction(-u)}
-    f3 = pd._poly_mul(f3_lead, {1: Fraction(1), 0: Fraction(-(u + k))})
-    items = [
-        (pd.poly_latex(f1, name=None), a1),
-        (pd.poly_latex(f2, name=None), a2),
-        (f"{t}^2-{k}({t})", a3),
-    ]
-    used = items[:n_parts]
-    bits = [f"({i + 1})${poly}$" for i, (poly, _) in enumerate(used)]
-    parts = {f"part_{i + 1}": ans for i, (_, ans) in enumerate(used)}
-    question = "因式分解下列多項式：" + "".join(bits)
-    return _bundle_parts(question, parts, extra={"n_parts": n_parts})
+    items = []
+    for expr in _source_factoring_parts(src, n_parts):
+        if expr.startswith("(") or re.match(r"^\d+\(x[+-]", expr):
+            # Repeated binomial as a common factor, before expansion.
+            u = int(rng.choice([-3, -2, -1, 1, 2, 3]))
+            k = int(rng.choice([2, 3, 4, 5]))
+            t = pd._linear_factor_plain(u)
+            t_minus_k = pd._linear_factor_plain(u + k)
+            square = rf"\left({t}\right)^2"
+            common = rf"\left({t}\right)"
+            if expr.startswith("("):
+                items.append((f"{square}-{k}{common}", f"({t})({t_minus_k})"))
+            else:
+                neg_factor = _lin_tex(-1, u + k)
+                items.append((f"{k}{common}-{square}", f"({t})({neg_factor})"))
+        elif re.match(r"^\d+x\^3", expr):
+            # Group a nonmonic four-term cubic into (mx-n)(m²x²+n²).
+            m, n = rng.choice([(2, 1), (3, 1), (3, 2), (4, 1), (4, 3)])
+            f = pd._poly_mul(_lin(m, -n), {2: Fraction(m * m), 0: Fraction(n * n)})
+            items.append((pd.poly_latex(f, name=None), f"({m}x-{n})({m * m}x^2+{n * n})"))
+        else:
+            sign = -1 if expr.startswith("x^3-") else 1
+            p = sign * int(rng.choice([1, 2, 3]))
+            c = int(rng.choice([1, 2, 3, 5]))
+            f = pd._poly_mul(_lin(1, p), {2: Fraction(1), 0: Fraction(c)})
+            items.append((pd.poly_latex(f, name=None), f"({_lin_tex(1, p)})(x^2+{c})"))
+    return _factoring_multi_payload(
+        "因式分解下列多項式：", items,
+        explanation=["若兩項有相同的括號，先把該括號提出；四項式可分成兩組，找出共同因式。"],
+    )
 
 
 def _build_diff_squares_two(rng: random.Random, src: str) -> dict[str, Any]:
@@ -188,7 +209,13 @@ def _build_diff_squares_two(rng: random.Random, src: str) -> dict[str, Any]:
     p1_exp = pd.poly_latex({2: Fraction(1), 0: Fraction(-(k * k))}, name=None)
     p1_ans = f"(x-{k})(x+{k})"
     p2_exp = rf"{{\left( {inner} \right)}}^{{2}}-{m * m}"
-    p2_ans = f"({inner}-{m})({inner}+{m})"
+    if inner == "a+b":
+        p2_ans = f"(a+b-{m})(a+b+{m})"
+    else:
+        shift = int(inner.removeprefix("a+"))
+        left = _lin_tex(1, shift - m).replace("x", "a")
+        right = _lin_tex(1, shift + m).replace("x", "a")
+        p2_ans = f"({left})({right})" if left != "a" else f"a({right})"
     question = (
         "利用乘法公式因式分解下列各式："
         f"(1)${p1_exp}$ (2)${p2_exp}$"
@@ -204,44 +231,52 @@ def _build_diff_squares_two(rng: random.Random, src: str) -> dict[str, Any]:
     )
 
 
-def _build_formula_squares_multi(rng: random.Random, n_parts: int) -> dict[str, Any]:
+def _build_formula_squares_multi(rng: random.Random, n_parts: int, src: str = "") -> dict[str, Any]:
     n_parts = max(2, min(n_parts, 3))
-    a = int(rng.choice([1, 2, 3, 4]))
-    p1_exp = pd.poly_latex({2: Fraction(1), 1: Fraction(-2 * a), 0: Fraction(a * a)}, name=None)
-    p1_ans = f"({pd._linear_factor_plain(a)})^2"
-    p, q = int(rng.choice([2, 3, 4])), int(rng.choice([1, 2, 3]))
-    p2_exp = f"{p * p}a^2+{2 * p * q}ab+{q * q}b^2"
-    p2_ans = f"({p}a+{q}b)^2"
-    k = int(rng.choice([3, 4, 5]))
-    r = int(rng.choice([2, 3, 4]))
-    p3_exp = pd.poly_latex({2: Fraction(k), 0: Fraction(-k * r * r)}, name=None)
-    p3_ans = f"{k}(x-{r})(x+{r})"
-    s = int(rng.choice([2, 3]))
-    p2b_exp = f"(a+{s})^2-9"
-    p2b_ans = f"(a+{s}-3)(a+{s}+3)"
-    items = [(p1_exp, p1_ans), (p2_exp if n_parts == 3 else p2b_exp, p2_ans if n_parts == 3 else p2b_ans), (p3_exp, p3_ans)]
-    used = items[:n_parts]
-    bits = [f"({i + 1})${poly}$" for i, (poly, _) in enumerate(used)]
-    parts = {f"part_{i + 1}": ans for i, (_, ans) in enumerate(used)}
-    question = "利用乘法公式因式分解下列各式：" + "".join(bits)
-    return _bundle_parts(question, parts)
+    items = []
+    for expr in _source_factoring_parts(src, n_parts):
+        if "a^2" in expr and "b^2" in expr:
+            a = int(rng.choice([2, 3, 4]))
+            b = int(rng.choice([1, 2, 3]))
+            a_term, b_term = _coefficient_label(a, "a"), _coefficient_label(b, "b")
+            exp = f"{a*a}a^2+{2*a*b}ab+{_coefficient_label(b*b, 'b^2')}"
+            items.append((exp, f"({a_term}+{b_term})^2"))
+        elif re.fullmatch(r"\d+x\^2-\d+", expr):
+            k = int(rng.choice([3, 4, 5]))
+            r = int(rng.choice([2, 3, 4]))
+            exp = pd.poly_latex({2: Fraction(k), 0: Fraction(-k * r * r)}, name=None)
+            items.append((exp, f"{k}(x-{r})(x+{r})"))
+        else:
+            nonmonic = bool(re.match(r"^\d+x\^2", expr))
+            a = int(rng.choice([2, 3, 4, 5])) if nonmonic else 1
+            b = int(rng.choice([1, 2, 3, 4]))
+            if re.match(r"^\d*x\^2-", expr):
+                b = -b
+            coeffs = {2: Fraction(a*a), 1: Fraction(2*a*b), 0: Fraction(b*b)}
+            items.append((pd.poly_latex(coeffs, name=None), f"({_lin_tex(a, b)})^2"))
+    return _factoring_multi_payload(
+        "利用乘法公式因式分解下列各式：", items,
+        explanation=["三項式先檢查首末項是否為平方，及中間項是否為兩底數乘積的兩倍；兩平方相減則用平方差。"],
+    )
 
 
 def _square_term(term: str) -> str:
-    match = re.fullmatch(r"(-?\d*)x", term)
+    if term.isdigit():
+        return str(int(term) ** 2)
+    match = re.fullmatch(r"(\d*)([abx])", term)
     if match:
         coefficient = int(match.group(1) or "1")
-        coefficient_text = "" if coefficient * coefficient == 1 else str(coefficient * coefficient)
-        return f"{coefficient_text}x^2"
-    return f"{term}^2"
+        return _coefficient_label(coefficient ** 2, f"{match.group(2)}^2")
+    return f"({term})^2"
 
 
 def _product_term(u: str, v: str) -> str:
-    u_match = re.fullmatch(r"(-?\d*)x", u)
-    v_match = re.fullmatch(r"-?\d+", v)
-    if u_match and v_match:
-        coefficient = int(u_match.group(1) or "1") * int(v)
-        return "x" if coefficient == 1 else "-x" if coefficient == -1 else f"{coefficient}x"
+    left = re.fullmatch(r"(\d*)([ax])", u)
+    right = re.fullmatch(r"(\d*)(b?)", v)
+    if left and right:
+        a = int(left.group(1) or "1")
+        b = int(right.group(1) or "1")
+        return _coefficient_label(a * b, left.group(2) + right.group(2))
     return f"({u})({v})"
 
 
@@ -253,37 +288,44 @@ def _cube_diff(u: str, v: str) -> str:
     return f"({u}-{v})({_square_term(u)}+{_product_term(u, v)}+{_square_term(v)})"
 
 
-def _build_formula_cubes_multi(rng: random.Random, n_parts: int) -> dict[str, Any]:
+def _build_formula_cubes_multi(rng: random.Random, n_parts: int, src: str = "") -> dict[str, Any]:
     n_parts = max(2, min(n_parts, 3))
-    a = int(rng.choice([1, 2, 3]))
-    p1 = (pd.poly_latex({3: Fraction(1), 0: Fraction(-(a ** 3))}, name=None), _cube_diff("x", str(a)))
-    b = int(rng.choice([2, 3, 4, 5]))
-    p2 = (pd.poly_latex({3: Fraction(8), 0: Fraction(b ** 3)}, name=None) if False else (f"{(2)**3}x^3+{b ** 3}", _cube_sum("2x", str(b))))
-    c = int(rng.choice([2, 4]))
-    # x^4 - c^4
-    p3 = (pd.poly_latex({4: Fraction(1), 0: Fraction(-(c ** 4))}, name=None), f"(x-{c})(x+{c})(x^2+{c * c})")
-    d = int(rng.choice([2, 3]))
-    p2b = (pd.poly_latex({3: Fraction(1), 0: Fraction(d ** 3)}, name=None), _cube_sum("x", str(d)))
-    items = [p1, p2 if n_parts >= 3 else p2b, p3]
-    used = items[:n_parts]
-    bits = [f"({i + 1})${poly}$" for i, (poly, _) in enumerate(used)]
-    parts = {f"part_{i + 1}": ans for i, (_, ans) in enumerate(used)}
-    question = "利用乘法公式因式分解下列各式：" + "".join(bits)
-    return _bundle_parts(question, parts)
+    items = []
+    for expr in _source_factoring_parts(src, n_parts):
+        if "x^4" in expr:
+            k = int(rng.choice([2, 3, 4]))
+            exp = pd.poly_latex({4: Fraction(1), 0: Fraction(-(k**4))}, name=None)
+            items.append((exp, f"(x-{k})(x+{k})(x^2+{k*k})"))
+            continue
+        left = re.match(r"^\d*", expr).group()
+        right = int(rng.choice([1, 2, 3, 4, 5]))
+        a = int(rng.choice([2, 3, 4, 5])) if left else 1
+        # Preserve whether the source is a sum or difference and bivariate.
+        sign = "-" if "^3-" in expr else "+"
+        if "b^3" in expr:
+            u, v = _coefficient_label(a, "a"), _coefficient_label(right, "b")
+            exp = f"{_coefficient_label(a**3, 'a^3')}{sign}{_coefficient_label(right**3, 'b^3')}"
+        else:
+            u, v = _coefficient_label(a, "x"), str(right)
+            exp = f"{_coefficient_label(a**3, 'x^3')}{sign}{right**3}"
+        items.append((exp, _cube_diff(u, v) if sign == "-" else _cube_sum(u, v)))
+    return _factoring_multi_payload(
+        "利用乘法公式因式分解下列各式：", items,
+        explanation=["立方和、差先找出兩個底數，再套用乘法公式；四次方之差可先用平方差並繼續分解。"],
+    )
 
 
 def _build_cross_param_sum(rng: random.Random) -> dict[str, Any]:
     a = int(rng.choice([2, 3, 4]))
-    r = int(rng.choice([-3, -2, -1, 1, 2, 3]))
+    # If the other root -r/a were an integer, c could describe either root.
+    r = int(rng.choice([value for value in (-3, -2, -1, 1, 2, 3) if value % a]))
     s = int(rng.choice([-3, -2, -1, 1, 2, 3]))
-    while s == 0:
-        s = int(rng.choice([-3, -2, -1, 1, 2, 3]))
     # (a x + r)(x + s) = a x^2 + (a s + r) x + r s
     poly = pd._poly_mul(_lin(a, r), _lin(1, s))
     total = a + r + s
     question = (
         f"利用十字交乘法因式分解${pd.poly_latex(poly, name=None)}$，"
-        f"得其因式分解為$(ax+b)(x+c)$，試求$a+b+c$之值。"
+        f"若它可寫成 $(ax+b)(x+c)$，其中 $a,b,c$ 為整數，求 $a+b+c$。"
     )
     return pd._scalar_bundle(
         question,
@@ -321,9 +363,15 @@ def _build_prime_value(rng: random.Random, src: str) -> dict[str, Any]:
     if _part_count(src) >= 2:
         question += f"試求：(1) {inline_math('x')}之值。(2) 此質數{inline_math('P')}。"
         parts = {"part_1": str(x_true), "part_2": str(p_val)}
-        return _bundle_parts(question, parts, extra={"x": x_true, "P": p_val, "excluded_composite": True})
+        return _bundle_parts(
+            question, parts, extra={"x": x_true, "P": p_val, "excluded_composite": True},
+            explanation=["先把多項式分解；正質數的兩個正整數因式中，有一個必須等於 1。"],
+        )
     question = f"若{inline_math('x')}為正整數，且$P={pd.poly_plain(poly)}$是質數，試求此質數。"
-    return pd._scalar_bundle(question, str(p_val), extra_givens={"x": x_true, "P": p_val})
+    return pd._scalar_bundle(
+        question, str(p_val), extra_givens={"x": x_true, "P": p_val},
+        explanation=["先把多項式分解；正質數的兩個正整數因式中，有一個必須等於 1。"],
+    )
 
 
 def _is_perfect_square(n: int) -> bool:
@@ -370,7 +418,7 @@ def _build_rect_diff_squares_perim(rng: random.Random) -> dict[str, Any]:
     question = (
         f"已知一長方形的面積為${area_tex}$平方單位，"
         f"若其長、寬均為$x$、$y$的一次式且$x$、$y$項的係數均為整數，"
-        f"則此長方形的周長為？"
+        f"且${_expr_ax_plus_b(k, m)}>|y|$，則此長方形的周長為？"
     )
     return pd._scalar_bundle(
         question,
@@ -386,7 +434,7 @@ def _build_rect_diff_squares_perim(rng: random.Random) -> dict[str, Any]:
         },
         explanation=[
             "先寫成完全平方減 y^2，再用平方差得兩邊長。",
-            "周長=2(長+寬)，由係數 k、m 推導，不得寫死常數。",
+            "將兩個正邊長相加，再乘 2 得到周長。",
         ],
     )
 
@@ -411,6 +459,9 @@ def _build_cuboid_volume(rng: random.Random) -> dict[str, Any]:
     a = _lin(1, -e1)
     b = _lin(1, -e2)
     c = _lin(2, e3) if abs(e3) <= 5 else _lin(1, -e3)
+    lower_bound = max(Fraction(e1), Fraction(e2), Fraction(-e3, 2))
+    lower_tex = (str(lower_bound.numerator) if lower_bound.denominator == 1 else
+                 rf"\frac{{{lower_bound.numerator}}}{{{lower_bound.denominator}}}")
     face_ab = pd._poly_mul(a, b)
     face_bc = pd._poly_mul(b, c)
     face_ca = pd._poly_mul(c, a)
@@ -418,7 +469,7 @@ def _build_cuboid_volume(rng: random.Random) -> dict[str, Any]:
     question = (
         f"長方體相鄰三面面積分別為${pd.poly_latex(face_ab, name=None)}$、"
         f"${pd.poly_latex(face_bc, name=None)}$、${pd.poly_latex(face_ca, name=None)}$"
-        f"平方單位，則此長方體體積為多少立方單位？"
+        f"平方單位。已知$x>{lower_tex}$，求此長方體的體積。"
     )
     return pd._scalar_bundle(
         question,
@@ -552,11 +603,11 @@ def build_polynomial_factoring_from_source(rng: random.Random) -> dict[str, Any]
     elif mode == "diff_squares_two":
         built = _build_diff_squares_two(rng, src)
     elif mode == "formula_cubes_multi":
-        built = _build_formula_cubes_multi(rng, n or 2)
+        built = _build_formula_cubes_multi(rng, n or 2, src)
     elif mode == "formula_squares_multi":
-        built = _build_formula_squares_multi(rng, n or 2)
+        built = _build_formula_squares_multi(rng, n or 2, src)
     elif mode == "group_multi":
-        built = _build_group_multi(rng, n or 2)
+        built = _build_group_multi(rng, n or 2, src)
     else:
         built = _build_single_factor(rng)
     return _ensure_choice_distractors(built, rng, src)
@@ -566,17 +617,61 @@ def build_polynomial_factoring_from_source(rng: random.Random) -> dict[str, Any]
 # Rational expressions
 # ---------------------------------------------------------------------------
 
-def _arith_mode(src: str) -> str:
-    if not str(src or "").strip():
-        return "default"
-    n = _part_count(src)
-    if n >= 2:
-        return "multi_arith"
-    if "\\times" in src or r"\times" in src:
-        return "multiply"
-    if "\\div" in src or r"\div" in src:
-        return "divide"
-    return "addsub"
+_ARITH_LABEL_RE = re.compile(r"\$[^$]*\$|[（(]\s*([1-9])\s*[）)]")
+_ARITH_FRAC_RE = re.compile(r"\\(?:dfrac|tfrac|frac)\s*\{")
+
+
+def _arith_source_parts(src: str) -> list[str]:
+    # Parenthesized integers inside inline math are not subpart labels.
+    labels = [m for m in _ARITH_LABEL_RE.finditer(src) if m.group(1)]
+    if len(labels) < 2:
+        return [src]
+    return [
+        src[m.end():labels[i + 1].start() if i + 1 < len(labels) else len(src)]
+        for i, m in enumerate(labels)
+    ]
+
+
+def _arith_fraction_fields(src: str) -> list[tuple[str, int, int]]:
+    def read_group(at: int) -> tuple[str, int] | None:
+        while at < len(src) and src[at].isspace():
+            at += 1
+        if at >= len(src) or src[at] != "{":
+            return None
+        depth = 1
+        for end in range(at + 1, len(src)):
+            depth += (src[end] == "{") - (src[end] == "}")
+            if not depth:
+                return src[at + 1:end], end + 1
+        return None
+
+    fields = []
+    for match in _ARITH_FRAC_RE.finditer(src):
+        if fields and match.start() < fields[-1][2]:
+            continue
+        numerator = read_group(match.end() - 1)
+        denominator = read_group(numerator[1]) if numerator else None
+        if denominator:
+            fields.append((denominator[0], match.start(), denominator[1]))
+    return fields
+
+
+def _arith_source_operation(src: str) -> tuple[str, str]:
+    fields = _arith_fraction_fields(src)
+    if len(fields) >= 2:
+        first, second = fields[:2]
+        operator = src[first[2]:second[1]]
+        if r"\times" in operator or "×" in operator or r"\cdot" in operator:
+            return "multiply", ""
+        if r"\div" in operator or "÷" in operator:
+            return "divide", ""
+        same = _compact(first[0]) == _compact(second[0])
+        return ("same" if same else "different"), "-" if re.search(r"[-−－]", operator) else "+"
+    if r"\times" in src or "×" in src:
+        return "multiply", ""
+    if r"\div" in src or "÷" in src:
+        return "divide", ""
+    return "different", "+"
 
 
 def _frac_tex(num: dict[int, Fraction], den: dict[int, Fraction]) -> str:
@@ -608,57 +703,91 @@ def _build_divide_rational(rng: random.Random) -> tuple[str, str, dict[str, Any]
     return tex, ans, {"excluded": sorted({a, c, d, e})}
 
 
-def _build_addsub_same(rng: random.Random) -> tuple[str, str, dict[str, Any]]:
+def _arith_signed_rhs(tex: str, negative: bool) -> str:
+    return rf"\left({tex}\right)" if negative else tex
+
+
+def _build_addsub_same(rng: random.Random, sign: str) -> tuple[str, str, dict[str, Any]]:
     p = int(rng.choice([-3, -2, -1, 1, 2, 3]))
     r = int(rng.choice([-4, -2, 1, 3, 5]))
     s = int(rng.choice([-5, -3, 2, 4, 6]))
-    while s == r:
-        s = int(rng.choice([-5, -3, 2, 4, 6]))
-    num = _lin(1, r - s)
+    num = _lin(1, r + (s if sign == "+" else -s))
     den = _lin(1, -p)
-    ans = pd._rational_plain(num, den)
-    tex = rf"{_frac_tex(_lin(1, r), den)}-{_frac_tex(_lin(0, s) if False else {0: Fraction(s)}, den)}"
-    tex = rf"\dfrac{{{pd._linear_factor_plain(-r) if False else pd.poly_plain(_lin(1, r))}}}{{{pd.poly_plain(den)}}}-\dfrac{{{s}}}{{{pd.poly_plain(den)}}}"
+    ans = "1" if num == den else pd._rational_plain(num, den)
+    rhs = _arith_signed_rhs(_frac_tex({0: Fraction(s)}, den), s < 0)
+    tex = f"{_frac_tex(_lin(1, r), den)} {sign} {rhs}"
     return tex, ans, {"excluded": [p]}
 
 
-def _build_addsub_diff(rng: random.Random) -> tuple[str, str, dict[str, Any]]:
+def _build_addsub_diff(rng: random.Random, sign: str) -> tuple[str, str, dict[str, Any]]:
     p, q = _distinct_ints(rng, 2, [-4, -3, -2, 1, 2, 3, 4])
     n1, n2 = _lin(1, 1), {0: Fraction(2)}
     den1, den2 = _lin(1, -p), _lin(1, -q)
-    num = pd._poly_add(pd._poly_mul(n1, den2), pd._poly_mul(n2, den1))
+    signed_n2 = {0: Fraction(2 if sign == "+" else -2)}
+    num = pd._poly_add(pd._poly_mul(n1, den2), pd._poly_mul(signed_n2, den1))
     den = pd._poly_mul(den1, den2)
-    ans = pd._rational_plain(num, den)
-    tex = rf"{_frac_tex(n1, den1)}+{_frac_tex(n2, den2)}"
-    return tex, ans, {"excluded": [p, q]}
+    tex = f"{_frac_tex(n1, den1)} {sign} {_frac_tex(n2, den2)}"
+    return tex, pd._rational_plain(num, den), {"excluded": sorted({p, q})}
+
+
+_ARITH_STEPS = {
+    "multiply": "先將分子與分母因式分解，再把相同的因式約掉。",
+    "divide": "先把第二個分式取倒數，改成乘法，再因式分解與約分。原來的除數也不能等於 0。",
+    "same": "分母相同，先保留分母，再將分子依加號或減號合併。最後檢查能不能約分。",
+    "different": "先找公分母，分子和分母同乘缺少的因式。通分後，再依加號或減號合併分子。",
+}
+
+
+def _arith_is_coefficient_identity(source: str) -> bool:
+    asks_for_coefficients = re.search(r"(?:試求|求)\$?a\$?[、，,與和及]\$?b\$?", _compact(source))
+    has_affine_rhs_numerator = re.search(
+        r"[=＝]\s*\\(?:dfrac|tfrac|frac)\s*\{\s*a\s*x\s*\+\s*b\s*\}", source,
+    )
+    return bool(asks_for_coefficients and has_affine_rhs_numerator)
 
 
 def build_rational_expression_from_source(rng: random.Random) -> dict[str, Any]:
-    src = _src(rng)
-    mode = _arith_mode(src)
-    n = _part_count(src)
-    if mode == "multi_arith":
-        t1, a1, g1 = _build_multiply_rational(rng) if "\\times" in src else _build_addsub_same(rng)
-        t2, a2, g2 = _build_addsub_diff(rng) if n >= 2 else _build_divide_rational(rng)
-        if "\\div" in src:
-            t1, a1, g1 = _build_divide_rational(rng)
-            t2, a2, g2 = _build_addsub_diff(rng)
-        elif "\\times" in src:
-            t1, a1, g1 = _build_multiply_rational(rng)
-            t2, a2, g2 = _build_divide_rational(rng)
+    rendered = []
+    answers = {}
+    excluded_by_part = {}
+    explanations = []
+    constraints = getattr(rng, "_constraints", None) or {}
+    # Published wrappers provide the same source under two keys; do not read it twice.
+    source = constraints.get("source_problem_text") or constraints.get("source_question_text")
+    source = str(source or _src(rng))
+    if _arith_is_coefficient_identity(source):
+        return _identity_ab(rng)
+    parts = _arith_source_parts(source)
+    for index, part in enumerate(parts, 1):
+        operation, sign = _arith_source_operation(part)
+        if operation == "multiply":
+            tex, answer, givens = _build_multiply_rational(rng)
+        elif operation == "divide":
+            tex, answer, givens = _build_divide_rational(rng)
+        elif operation == "same":
+            tex, answer, givens = _build_addsub_same(rng, sign)
         else:
-            t1, a1, g1 = _build_addsub_same(rng)
-            t2, a2, g2 = _build_addsub_diff(rng)
-        question = f"化簡下列各式：(1)${t1}$ (2)${t2}$"
-        return _bundle_parts(question, {"part_1": a1, "part_2": a2}, extra={"excluded": g1.get("excluded")})
-    if mode == "multiply":
-        tex, ans, extra = _build_multiply_rational(rng)
-        return pd._scalar_bundle(f"化簡${tex}$。", ans, extra_givens=extra)
-    if mode == "divide":
-        tex, ans, extra = _build_divide_rational(rng)
-        return pd._scalar_bundle(f"化簡${tex}$。", ans, extra_givens=extra)
-    tex, ans, extra = _build_addsub_diff(rng)
-    return pd._scalar_bundle(f"化簡${tex}$。", ans, extra_givens=extra)
+            tex, answer, givens = _build_addsub_diff(rng, sign)
+        key = f"part_{index}"
+        rendered.append(inline_math(tex))
+        answers[key] = answer
+        excluded_by_part[key] = givens["excluded"]
+        restrictions = r",\; ".join(rf"x\ne {value}" for value in givens["excluded"])
+        label = f"({index}) " if len(parts) > 1 else ""
+        explanations.append(f"{label}原式的限制：{inline_math(restrictions)}。{_ARITH_STEPS[operation]}")
+    if len(rendered) == 1:
+        return pd._scalar_bundle(
+            f"將{rendered[0]}化為最簡式。", answers["part_1"],
+            extra_givens={"excluded": excluded_by_part["part_1"], "require_reduced_rational": True},
+            explanation=explanations,
+        )
+    question = "將下列各式化為最簡式：" + " ".join(f"({i}){item}" for i, item in enumerate(rendered, 1))
+    excluded = sorted({value for values in excluded_by_part.values() for value in values})
+    return _bundle_parts(
+        question, answers,
+        extra={"excluded": excluded, "excluded_by_part": excluded_by_part, "require_reduced_rational": True},
+        explanation=explanations,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -666,25 +795,88 @@ def build_rational_expression_from_source(rng: random.Random) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 def _eq_mode(src: str) -> str:
-    if not str(src or "").strip():
-        return "simple"
     compact = _compact(src)
-    if "Q(x)" in compact or "Q\\left" in src:
+    if "Q(x)" in compact:
         return "exam_identity_abc"
-    if ("a、b" in src or "a,b" in compact or "試求a" in compact) and ("ax+b" in compact or "a x+b" in src):
+    if ("a、b" in src or "a,b" in compact or "試求a" in compact) and "ax+b" in compact:
         return "identity_ab"
-    if "(A)" in compact.replace("（", "(") and ("pm" in compact or "\\pm" in src or "sqrt" in compact):
-        return "choice_quadratic"
     if "(A)" in compact.replace("（", "("):
-        return "choice_linear"
+        return "choice_quadratic" if "pm" in compact or "sqrt" in compact else "choice_linear"
     if _part_count(src) >= 2:
         return "multi_solve"
-    if compact.count("frac") >= 2 and src.count("=") >= 1:
-        left_plus = src.split("=")[0].count("+") + src.split("=")[0].count("-")
-        if left_plus == 0:
-            return "proportion"
+    fractions = re.findall(r"\\(?:[dt]?frac)\s*\{([^{}]+)\}", src)
+    if compact.count("frac") == 2 and len(fractions) == 2 and _compact(fractions[0]) == _compact(fractions[1]):
+        return "proportion"
+    if compact.count("frac") >= 3:
+        if len(fractions) >= 2 and all(re.fullmatch(r"[+-]?\d+", value.strip()) for value in fractions[:2]):
+            return "multi_denominator_linear"
         return "clear_denoms"
+    before_eq = src.split("=", 1)[0]
+    outside_term = r"\$\s*x\s*([+-])\s*\\(?:[dt]?frac)"
+    two_roots = re.search(outside_term, before_eq)
+    if two_roots:
+        return "quadratic_subtract" if two_roots.group(1) == "-" else "quadratic_add"
     return "simple"
+
+
+def _eq_excluded(*values: int | Fraction) -> str:
+    return "、".join(str(v) for v in values)
+
+
+def _quadratic_two_roots(rng: random.Random, *, subtract: bool) -> dict[str, Any]:
+    pole = int(rng.choice([-3, -2, -1, 0, 1, 2, 3]))
+    if subtract:
+        offsets = [-int(rng.choice([1, 2, 3, 4])), int(rng.choice([2, 3, 4, 5]))]
+    else:
+        offsets = _distinct_ints(rng, 2, [1, 2, 3, 4, 5])
+    roots = sorted(pole + d for d in offsets)
+    rhs = sum(roots) - pole
+    coefficient = abs(offsets[0] * offsets[1])
+    sign = "-" if subtract else "+"
+    question = rf"解分式方程式$x{sign}\dfrac{{{coefficient}}}{{{pd._linear_factor_plain(pole)}}}={rhs}$，寫出所有解。"
+    answer = " 或 ".join(f"x={root}" for root in roots)
+    return pd._scalar_bundle(
+        question,
+        answer,
+        extra_givens={"excluded": [pole], "solution_sets": {"part_1": roots}},
+        explanation=[
+            f"分母不可為零，先排除 x={pole}。",
+            "等式兩邊同乘分母，得到二次方程式，再因式分解。",
+            f"兩個候選根都沒有讓原分母為零，所以兩個都要保留：{answer}。",
+        ],
+    )
+
+
+def _no_solution_eq(rng: random.Random) -> dict[str, Any]:
+    p, q = _distinct_ints(rng, 2, [-3, -2, -1, 0, 1, 2, 3])
+    a = int(rng.choice([1, 2, 3]))
+    p_tex, q_tex = pd._linear_factor_plain(p), pd._linear_factor_plain(q)
+    constant = a * (p - q)
+    question = rf"解分式方程式$\dfrac{{{a}}}{{{p_tex}}}=\dfrac{{{constant}}}{{({p_tex})({q_tex})}}$。"
+    return pd._scalar_bundle(
+        question,
+        "無解",
+        extra_givens={"excluded": [p, q], "solution_sets": {"part_1": []}},
+        explanation=[f"原分母排除 x={_eq_excluded(p, q)}。去分母後只得到 x={p}，不合原式，因此無解。"],
+    )
+
+
+def _multi_denominator_linear(rng: random.Random) -> dict[str, Any]:
+    p, q, root = _distinct_ints(rng, 3, [-4, -3, -2, -1, 0, 1, 2, 3, 4])
+    a, b = int(rng.choice([1, 2, 3, 4])), int(rng.choice([2, 3, 4, 5]))
+    c = int(rng.choice([v for v in [1, 2, 3, 4, 5] if v != a + b]))
+    d = (a + b - c) * root - a * q - b * p
+    p_tex, q_tex = pd._linear_factor_plain(p), pd._linear_factor_plain(q)
+    question = (
+        rf"解分式方程式$\dfrac{{{a}}}{{{p_tex}}}+\dfrac{{{b}}}{{{q_tex}}}"
+        rf"=\dfrac{{{pd.poly_plain(_lin(c, d))}}}{{({p_tex})({q_tex})}}$。"
+    )
+    return pd._scalar_bundle(
+        question,
+        str(root),
+        extra_givens={"solution": root, "excluded": [p, q]},
+        explanation=[f"先排除 x={_eq_excluded(p, q)}；等式兩邊同乘公分母後，解一次方程式，再驗根。"],
+    )
 
 
 def _simple_prop_eq(rng: random.Random) -> dict[str, Any]:
@@ -723,42 +915,53 @@ def _proportion_common_num(rng: random.Random) -> dict[str, Any]:
     return pd._scalar_bundle(
         question,
         str(r),
-        extra_givens={"solution": r, "excluded": []},
-        explanation=["若分子相同且分母不同，則分子為 0 的根在定義域內即為解。"],
+        extra_givens={"solution": r, "excluded": [str(Fraction(-q, p)), str(Fraction(-s, p))]},
+        explanation=[
+            f"分母不可為零，先排除 x={_eq_excluded(Fraction(-q, p), Fraction(-s, p))}。",
+            "不要直接約掉相同的分子，否則會漏掉分子等於零的情況；先去分母、整理，再驗根。",
+        ],
     )
 
 
-def _clear_denoms_eq(rng: random.Random) -> dict[str, Any]:
-    p, q, c = _distinct_ints(rng, 3, [-4, -3, -2, 1, 2, 3, 4, 5])
-    k = p - c - q
-    den = q - p
-    if den == 0:
-        q = p + 3
-        den = q - p
-        k = p - c - q
-    num = c * q - 3 + k * p
-    if num % den != 0:
-        c = q + 4
-        while c == p:
-            c += 1
-        k = p - c - q
-        num = c * q - 3 + k * p
-        if num % den != 0:
-            # fallback simple: 1/(x-p)+1/(x-q)=something with unique root
-            return _simple_prop_eq(rng)
-    s_coef = num // den
-    r_coef = s_coef + k
-    lhs = (
-        rf"\dfrac{{3}}{{({pd._linear_factor_plain(p)})({pd._linear_factor_plain(q)})}}"
-        rf"+\dfrac{{{pd.poly_plain(_lin(1, r_coef))}}}{{{pd.poly_plain(_lin(1, -q))}}}"
-    )
-    rhs = rf"\dfrac{{{s_coef}}}{{{pd.poly_plain(_lin(1, -p))}}}"
+def _clear_denoms_eq(rng: random.Random, *, mode: str = "choice") -> dict[str, Any]:
+    if mode == "choice":
+        p, q, c = _distinct_ints(rng, 3, [-4, -3, -2, 1, 2, 3, 4, 5])
+        m = int(rng.choice([d for d in [-3, -2, -1, 1, 2, 3] if (q - p) * d > 0 and d != c - p]))
+        # Clearing denominators gives (x-c)(x-q), with x=q extraneous.
+        numerator = (q - p) * m
+        s_coef, r_coef = c - m - p, -m - q
+        p_tex, q_tex = pd._linear_factor_plain(p), pd._linear_factor_plain(q)
+        lhs = rf"\dfrac{{{numerator}}}{{({p_tex})({q_tex})}}+\dfrac{{{pd.poly_plain(_lin(1, r_coef))}}}{{{q_tex}}}"
+        rhs = rf"\dfrac{{{s_coef}}}{{{p_tex}}}"
+    else:
+        q = int(rng.choice([-4, -3, -2, -1, 1, 2, 3, 4]))
+        p = -q
+        c = int(rng.choice([v for v in range(-5, 6) if v not in {p, q}]))
+        p_tex, q_tex = pd._linear_factor_plain(p), pd._linear_factor_plain(q)
+        denominator = pd.poly_plain({2: Fraction(1), 0: Fraction(-q * q)})
+        if mode == "subtract":
+            a, b = rng.choice([
+                (a, a - q + p + c) for a in [-4, -3, -2, -1, 1, 2, 3, 4]
+                if -a * q + (a - q + p + c) * p - c * q != 0
+            ])
+            rhs_constant = -a * q + b * p - c * q
+            lhs = rf"\dfrac{{{pd.poly_plain(_lin(2, a))}}}{{{p_tex}}}-\dfrac{{{pd.poly_plain(_lin(1, b))}}}{{{q_tex}}}"
+            rhs = rf"\dfrac{{{rhs_constant}}}{{{denominator}}}"
+        else:
+            b = int(rng.choice([n for n in [1, 2, 3, 4] if n != -c]))
+            rhs_numerator = pd.poly_plain(_lin(b + c, -b * p - c * q))
+            lhs = rf"\dfrac{{x}}{{{p_tex}}}+\dfrac{{{b}}}{{{q_tex}}}"
+            rhs = rf"\dfrac{{{rhs_numerator}}}{{{denominator}}}"
     question = f"解分式方程式${lhs}={rhs}$。"
     return pd._scalar_bundle(
         question,
         str(c),
         extra_givens={"solution": c, "excluded": [p, q], "extraneous": q},
-        explanation=[f"定義域 x≠{p},{q}。去分母後 {q} 為增根，必須排除。"],
+        explanation=[
+            f"先排除使分母為零的 x={_eq_excluded(p, q)}。",
+            f"等式兩邊同乘公分母，化簡得候選根 x={c}、x={q}。",
+            f"x={q} 使原分母為零，是增根；只有 x={c} 合於原方程式。",
+        ],
     )
 
 
@@ -839,6 +1042,7 @@ def _exam_identity_abc(rng: random.Random) -> dict[str, Any]:
     total = a * a + b * b + c * c
     g_tex = pd.poly_plain({2: Fraction(lead_g), 1: Fraction(a), 0: Fraction(const)})
     const_tex = pd._term_latex(Fraction(const), 0, first=False)
+    pole_factor = pd._linear_factor_plain(p)
     question = (
         r"已知多項式$Q\left( x \right)=ax+b$，"
         r"$f\left( x \right)=\left( 2a-b \right)x^{2}+ax"
@@ -848,13 +1052,13 @@ def _exam_identity_abc(rng: random.Random) -> dict[str, Any]:
         + r"$，且$f\left( x \right)=g\left( x \right)$。"
         r"若分式方程式$\dfrac{x}{Q\left( x \right)}+\dfrac{"
         + str(k)
-        + r"}{x-"
-        + str(p)
+        + r"}{"
+        + pole_factor
         + r"}=\dfrac{"
         + str(m)
-        + r"}{\left( x-"
-        + str(p)
-        + r" \right)Q\left( x \right)}$的解為$x=c$，則$a^{2}+b^{2}+c^{2}=$？"
+        + r"}{\left("
+        + pole_factor
+        + r"\right)Q\left(x\right)}$的解為$x=c$，求$a^{2}+b^{2}+c^{2}$。"
     )
     near = [total + d for d in (-14, -8, -6, 4, 8, 9, 14, 16) if total + d > 0 and total + d != total]
     distractors = [str(v) for v in near[:3]]
@@ -875,8 +1079,8 @@ def _exam_identity_abc(rng: random.Random) -> dict[str, Any]:
         },
         explanation=[
             "由 f=g 比較係數得 a,b，故 Q 確定。",
-            "去分母後回代，使 Q=0 的根必須排除。",
-            "最後以合法解 c 計算 a^2+b^2+c^2，不得寫死常數。",
+            f"先排除分母為零的 x={_eq_excluded(r_q, p)}，再去分母求解。",
+            f"驗根後保留 c={c}，代入 a²+b²+c²。",
         ],
     )
 
@@ -906,27 +1110,41 @@ def _identity_ab(rng: random.Random) -> dict[str, Any]:
 
 
 def _multi_solve(rng: random.Random) -> dict[str, Any]:
-    b1 = _simple_prop_eq(rng)
-    b2 = _proportion_common_num(rng)
-    s1 = str((b1.get("givens") or {}).get("solution"))
-    s2 = str((b2.get("givens") or {}).get("solution"))
-    q1 = str(b1["givens"]["question_text"]).replace("解分式方程式", "").strip("。")
-    q2 = str(b2["givens"]["question_text"]).replace("解分式方程式", "").strip("。")
-    question = f"解下列分式方程式：(1)${q1.strip('$')}$ (2)${q2.strip('$')}$"
-    # recover tex only — keep simple
+    first, second = _simple_prop_eq(rng), _no_solution_eq(rng)
+    first_givens, second_givens = first["givens"], second["givens"]
     question = (
-        f"解下列分式方程式：(1)${b1['givens']['question_text'].split('$')[1]}$ "
-        f"(2)${b2['givens']['question_text'].split('$')[1]}$"
+        f"解下列分式方程式：(1)${first_givens['question_text'].split('$')[1]}$ "
+        f"(2)${second_givens['question_text'].split('$')[1]}$"
     )
     return _bundle_parts(
         question,
-        {"part_1": s1, "part_2": s2},
-        extra={"excluded_1": (b1.get("givens") or {}).get("excluded"), "excluded_2": (b2.get("givens") or {}).get("excluded")},
+        {"part_1": str(first_givens["solution"]), "part_2": "無解"},
+        extra={
+            "excluded_1": first_givens["excluded"],
+            "excluded_2": second_givens["excluded"],
+            "solution_sets": {"part_2": []},
+        },
+        explanation=[f"（1）{first['explanation_steps'][0]}", f"（2）{second['explanation_steps'][0]}"],
     )
 
 
+def _eq_source(rng: random.Random) -> str:
+    """Use one authoritative stem; generated components carry it under both aliases."""
+    constraints = getattr(rng, "_constraints", None)
+    if not isinstance(constraints, dict):
+        return ""
+    envelopes = (constraints, constraints.get("v3_induced_spec"), constraints.get("phase1_classification"))
+    for envelope in envelopes:
+        if isinstance(envelope, dict):
+            for key in ("source_question_text", "source_problem_text"):
+                text = str(envelope.get(key) or "").strip()
+                if text:
+                    return text
+    return ""
+
+
 def build_rational_equation_from_source(rng: random.Random) -> dict[str, Any]:
-    src = _src(rng)
+    src = _eq_source(rng)
     mode = _eq_mode(src)
     if mode == "exam_identity_abc":
         return _exam_identity_abc(rng)
@@ -940,6 +1158,13 @@ def build_rational_equation_from_source(rng: random.Random) -> dict[str, Any]:
         return _multi_solve(rng)
     if mode == "proportion":
         return _proportion_common_num(rng)
+    if mode == "multi_denominator_linear":
+        return _multi_denominator_linear(rng)
     if mode == "clear_denoms":
-        return _clear_denoms_eq(rng)
+        lhs = src.split("=", 1)[0]
+        join = re.search(r"\{[^{}]+\}\s*([+-])\s*\\(?:[dt]?frac)", lhs)
+        style = "subtract" if join and join.group(1) == "-" else "add"
+        return _clear_denoms_eq(rng, mode=style)
+    if mode.startswith("quadratic_"):
+        return _quadratic_two_roots(rng, subtract=mode == "quadratic_subtract")
     return _simple_prop_eq(rng)

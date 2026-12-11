@@ -51,6 +51,29 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         component_id=component_id or None,
         textbook_example_id=TEXTBOOK_EXAMPLE_ID or None,
     )
+    equation = f"{'-' if a < 0 else ''}x/{abs(a)} {'-' if b < 0 else '+'} y/{abs(b)} = 1"
+    for key in ("answer", "correct_answer", "semantic_answer", "display_answer"):
+        payload[key] = {**payload[key], "equation": equation}
+    question = payload["question_text"].replace("將此直線化成截距式，並求與兩坐標軸所圍成的三角形面積。",
+        "(1) 將直線化成截距式；(2) 求與兩坐標軸所圍成的三角形面積。")
+    payload.update(question_text=question, question=question)
+    area = payload["correct_answer"]["area"]
+    steps = [
+        f"令 y=0 得 x 截距 {a}；令 x=0 得 y 截距 {b}。",
+        f"寫成截距式：{equation}。",
+        f"兩軸交點到原點的距離為 {abs(a)} 和 {abs(b)}，所以面積是 {area}。",
+    ]
+    payload["explanation"] = "".join(steps)
+    for key in ("math_core", "metadata"):
+        if isinstance(payload.get(key), dict):
+            payload[key].update(target=payload["correct_answer"], derivation=steps)
+    payload["metadata"].update(line_equation=equation, semantic_answer=payload["semantic_answer"])
+    contract = payload["answer_contract"]
+    contract["semantic_answer"] = payload["semantic_answer"]
+    for part in contract["parts"]:
+        if part["key"] == "equation":
+            part.update(expected_answer=equation, display_answer=equation,
+                        required_form="integer_axis_intercept_form")
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed

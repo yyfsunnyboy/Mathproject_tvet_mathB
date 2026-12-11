@@ -33,4 +33,11 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    payload["problem_type_id"] = 'distance_from_point_to_line_parameter'
+    steps = ["把點的坐標代入點到直線的距離公式，解絕對值方程式。",
+             "題目指定第二象限，故 y 坐標必須為正，只保留正解。"]
+    payload["explanation"] = "".join(steps)
+    for key in ("math_core", "metadata"):
+        if isinstance(payload.get(key), dict):
+            payload[key]["derivation"] = steps
     return payload

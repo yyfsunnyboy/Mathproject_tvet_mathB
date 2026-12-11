@@ -566,9 +566,32 @@ def normalize_multi_part_handwriting_answer(
         or bool(keys)
     )
     if not is_multi_part or not keys:
+        # Solution-set checkers handle variable assignments themselves. Keep the
+        # original notation, in particular x = ±n, for feedback and grading.
+        answer_types = {_clean_text(ctx.answer_type).lower(),
+                        _clean_text(contract.get("answer_type")).lower()}
+        if isinstance(value, str) and "solution_set" in answer_types:
+            return value.strip()
         return _strip_leading_formula_prefix(value, ctx.correct_answer)
 
     value = _coerce_multipart_ocr_value(value)
+    if isinstance(value, str) and len(keys) > 1 and ctx.skill_id in {
+        "vh_數學B1_SlopeOfALine", "vh_數學B1_PropertiesOfPerpendicularLines",
+        "vh_數學B1_PointSlopeForm", "vh_數學B1_InterceptForm",
+        "vh_數學B1_SlopeInterceptForm", "vh_數學B1_DistanceBetweenTwoParallelLines",
+    }:
+        # Normalize an unambiguous, complete numbered transcript before the
+        # regular parser. Parentheses in equations/coordinates stay untouched.
+        circled = "①②③④⑤⑥⑦⑧⑨⑩"
+        clean = value.strip().translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+        markers = list(re.finditer(rf"[（(]\s*([0-9]+)\s*[）)]|([{circled}])", clean))
+        labels = [int(m[1]) if m[1] else circled.index(m[2])+1 for m in markers]
+        if markers and markers[0].start() == 0 and labels == list(range(1,len(keys)+1)):
+            chunks = [
+                clean[m.end():(markers[i+1].start() if i+1 < len(markers) else len(clean))].strip()
+                for i,m in enumerate(markers)
+            ]
+            value = " ".join(f"({i}) {s}" for i,s in enumerate(chunks,1))
     mapped: dict[str, Any] = {key: "" for key in keys}
     if isinstance(value, dict):
         matched_any = False
@@ -604,6 +627,37 @@ def normalize_multi_part_handwriting_answer(
         flags=re.IGNORECASE,
     )
     matches = list(marker.finditer(text))
+    if ctx.skill_id in {
+        "vh_數學B1_NumberLine",
+        "vh_數學B1_MidpointCoordinates",
+        "vh_數學B1_LinearFunction",
+        "vh_數學B1_QuadraticFunctionGraph",
+        "vh_數學B1_VertexFormOfQuadraticFunction",
+        "vh_數學B1_QuadraticFunctionExtremum",
+        "vh_數學B1_QuadraticInequalitySolution",
+        "vh_數學B1_PolynomialFactoring",
+        "vh_數學B1_RationalExpressionArithmeticOperations",
+        "vh_數學B1_RationalEquation",
+    } and len(keys) > 1:
+        # Only infer glued markers when the complete 1..N sequence is present.
+        # Partial OCR must not credit an unanswered field.
+        circled = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
+        alternate = re.compile(
+            rf"(?<![A-Za-z])(?:[（(]\s*([0-9]+)\s*[）)]|([{circled}]))"
+        )
+        candidate_text = text.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+        candidates = list(alternate.finditer(candidate_text))
+        labels = [int(item[1]) if item[1] else circled.index(item[2]) + 1 for item in candidates]
+        if candidates and candidates[0].start() == 0:
+            if labels == list(range(1, len(keys) + 1)):
+                for pos, item in enumerate(candidates):
+                    end = candidates[pos + 1].start() if pos + 1 < len(candidates) else len(text)
+                    mapped[keys[pos]] = candidate_text[item.end():end].strip(" \t\r\n;；,，")
+                return _clean_multipart_values(mapped, ctx)
+            explicit = any(item[2] or item[0].startswith("（") for item in candidates)
+            raw_numbers = [next(group for group in item.groups() if group) for item in matches]
+            if explicit or len(raw_numbers) != len(set(raw_numbers)):
+                return _clean_multipart_values(mapped, ctx)
     if not matches:
         # Single-field multi_part (e.g. area) often arrives as a bare scalar from OCR.
         if len(keys) == 1:

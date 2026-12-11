@@ -1946,7 +1946,6 @@ def _slot_solve_quadratic_inequality_parameter_range(
     """Parameter m/k range from D<0 definite-sign constraints (deterministic Vieta-style)."""
     rng = random.Random(f"{seed}|quad_ineq_param_range|{pt}")
     variant = rng.choice(["always_positive_m", "always_negative_k"])
-    strict = rng.choice([True, False])
 
     if variant == "always_positive_m":
         # x^2 - 2x + m > 0 for all x  →  D = 4 - 4m < 0  →  m > 1
@@ -1959,7 +1958,7 @@ def _slot_solve_quadratic_inequality_parameter_range(
             f"若不等式 ${poly}{op}0$ 對於任意實數 $x$ 均成立，求 ${param}$ 的範圍。",
             f"求使 ${poly}{op}0$ 恆成立之 ${param}$ 的範圍。",
         ]
-        answer = f"({boundary},∞)" if strict else f"[{boundary},∞)"
+        answer = f"({boundary},∞)"
         explanation = (
             f"開口向上且需判別式 $D=4-4{param}<0$，得 ${param}>{boundary}$。"
         )
@@ -1975,13 +1974,13 @@ def _slot_solve_quadratic_inequality_parameter_range(
             f"若不等式 ${poly}{op}0$ 對於任意實數 $x$ 均成立，求 ${param}$ 的範圍。",
             f"求使 ${poly}{op}0$ 恆成立之 ${param}$ 的範圍。",
         ]
-        answer = f"(-∞,{boundary})" if strict else f"(-∞,{boundary}]"
+        answer = f"(-∞,{boundary})"
         explanation = (
             f"開口向下且需判別式 $D=16+8{param}<0$，得 ${param}<{boundary}$。"
         )
         template_variant = "always_negative_k"
 
-    stem = rng.choice(stem_templates)
+    stem = rng.choice(stem_templates) + "可用不等式或區間表示。"
     return {
         "skill_id": skill_id,
         "problem_type_id": pt,
@@ -1996,6 +1995,7 @@ def _slot_solve_quadratic_inequality_parameter_range(
         "answer_contract": {
             "answer_type": "interval",
             "answer_shape": "parameter_interval",
+            "suppress_answer_format_example": True,
             "answer_equivalence": "interval_equivalence",
             "equivalence_type": "interval_equivalence",
             "checker": "interval_checker",
@@ -2416,7 +2416,7 @@ def _slot_quadratic_graph_translation_fill_blank(
     shifted_display = _quadratic_vertex_form_display(a, h, k)
     stem = (
         f"相較於 {base_display}，拋物線 {shifted_display} 如何平移？"
-        "請用「向左 2、向上 3」的格式作答。"
+        "請分別寫出水平、鉛直的平移方向與單位數。"
     )
     h_desc = f"向右 {h}" if h > 0 else f"向左 {abs(h)}"
     k_desc = f"向上 {k}" if k > 0 else f"向下 {abs(k)}"
@@ -2436,7 +2436,7 @@ def _slot_quadratic_graph_translation_fill_blank(
         "answer_type": "text_short",
         "checker_type": "text_short_checker",
         "checker": "text_short_checker",
-        "answer_contract": dict(get_answer_contract(spec)),
+        "answer_contract": {**get_answer_contract(spec), "suppress_answer_format_example": True},
         "explanation": explanation,
         "diagnosis_tags": ["quadratic_translation", "vertex_form_shift"],
         "metadata": {
@@ -2767,6 +2767,17 @@ def _slot_quadratic_vertex_or_parameter_computation(
         )
 
     checker, answer_type, equivalence = _contract_checker_and_type(spec, {"answer": answer_value})
+    if skill_id.startswith("vh_數學B1_") and checker in {"text_checker", "text_short_checker"}:
+        # These questions ask for an exact number, not a prose label. Keep zero
+        # and accept equivalent fractions/terminating decimals.
+        checker, answer_type, equivalence = "rational_checker", "rational", "rational_equivalent"
+        stem += "請以數值作答，可填整數或分數。"
+        ac = {
+            **ac, "answer_type": answer_type, "answer_shape": "rational",
+            "answer_semantics": "numeric_exact", "answer_equivalence": equivalence,
+            "equivalence_type": equivalence, "checker": checker, "checker_key": checker,
+            "selected_checker": checker, "suppress_answer_format_example": True,
+        }
     resolved_answer = answer_value if isinstance(answer_value, int) else str(answer_value)
     return {
         "skill_id": skill_id,
@@ -2809,6 +2820,8 @@ def _slot_quadratic_vertex_form_translation_to_new_function(
         f"且開口係數仍為 ${a}$，所以新函數為 {answer_display}。"
     )
     ac = get_answer_contract(spec)
+    if skill_id == "vh_數學B1_VertexFormOfQuadraticFunction":
+        ac = {**ac, "suppress_answer_format_example": True}
     return {
         "skill_id": skill_id,
         "problem_type_id": pt,

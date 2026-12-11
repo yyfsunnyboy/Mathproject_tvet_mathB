@@ -1,29 +1,37 @@
 {
   "skill_id": "vh_數學B1_PointSlopeForm",
   "compiled_at": "2026-06-17T01:46:11.391671+00:00",
-  "publish_status": "dryrun_manifest_compiled",
+  "publish_status": "production_manifest_compiled",
   "components": [
     {
       "component_id": "src_4540",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4540",
       "textbook_example_id": 4540,
       "line_type": "point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4540"
+      "answer_type": "equation",
+      "problem_type_id": "write_line_equation_from_point_slope",
+      "domain_operation": "write_line_equation_from_point_slope",
+      "checker_key": "linear_equation_equivalent_checker",
+      "generate_py": "components/src_4540/generate.py"
     },
     {
       "component_id": "src_4541",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4541",
       "textbook_example_id": 4541,
       "line_type": "point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4541"
+      "answer_type": "equation",
+      "problem_type_id": "write_line_equation_from_point_slope",
+      "domain_operation": "write_line_equation_from_point_slope",
+      "checker_key": "linear_equation_equivalent_checker",
+      "generate_py": "components/src_4541/generate.py"
     },
     {
       "component_id": "src_4542",
@@ -34,43 +42,56 @@
       "line_type": "point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4542",
       "problem_type_id": "write_perpendicular_bisector_from_two_points",
       "domain_operation": "write_perpendicular_bisector_from_two_points",
-      "answer_type": "equation"
+      "answer_type": "equation",
+      "checker_key": "linear_equation_equivalent_checker",
+      "generate_py": "components/src_4542/generate.py"
     },
     {
       "component_id": "src_4543",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4543",
       "textbook_example_id": 4543,
-      "line_type": "point_slope",
+      "line_type": "write_line_equation_from_two_points",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4543"
+      "problem_type_id": "write_line_equation_from_two_points",
+      "checker_key": "linear_equation_equivalent_checker",
+      "answer_type": "equation",
+      "domain_operation": "write_line_equation_from_two_points",
+      "generate_py": "components/src_4543/generate.py"
     },
     {
       "component_id": "src_4546",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4546",
       "textbook_example_id": 4546,
-      "line_type": "point_slope",
+      "line_type": "write_line_equation_from_point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4546"
+      "problem_type_id": "write_line_equation_from_point_slope",
+      "checker_key": "linear_equation_equivalent_checker",
+      "answer_type": "equation",
+      "domain_operation": "write_line_equation_from_point_slope",
+      "generate_py": "components/src_4546/generate.py"
     },
     {
       "component_id": "src_4549",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4549",
       "textbook_example_id": 4549,
-      "line_type": "point_slope",
+      "line_type": "write_line_equation_from_point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4549"
+      "problem_type_id": "write_line_equation_from_point_slope",
+      "checker_key": "multi_part_answer_checker",
+      "answer_type": "multi_part",
+      "domain_operation": "write_line_equation_from_point_slope",
+      "generate_py": "components/src_4549/generate.py"
     },
     {
       "component_id": "src_4550",
@@ -81,43 +102,56 @@
       "line_type": "point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4550",
       "problem_type_id": "write_perpendicular_bisector_from_two_points",
       "domain_operation": "write_perpendicular_bisector_from_two_points",
-      "answer_type": "equation"
+      "answer_type": "equation",
+      "checker_key": "linear_equation_equivalent_checker",
+      "generate_py": "components/src_4550/generate.py"
     },
     {
       "component_id": "src_4551",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4551",
       "textbook_example_id": 4551,
-      "line_type": "point_slope",
+      "line_type": "write_line_equation_from_two_points",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4551"
+      "problem_type_id": "write_line_equation_from_two_points",
+      "checker_key": "linear_equation_equivalent_checker",
+      "answer_type": "equation",
+      "domain_operation": "write_line_equation_from_two_points",
+      "generate_py": "components/src_4551/generate.py"
     },
     {
       "component_id": "src_4552",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4552",
       "textbook_example_id": 4552,
-      "line_type": "point_slope",
+      "line_type": "write_triangle_median_line_equation",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4552"
+      "problem_type_id": "write_triangle_median_line_equation",
+      "checker_key": "linear_equation_equivalent_checker",
+      "answer_type": "equation",
+      "domain_operation": "write_triangle_median_line_equation",
+      "generate_py": "components/src_4552/generate.py"
     },
     {
       "component_id": "src_4556",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4556",
       "textbook_example_id": 4556,
-      "line_type": "point_slope",
+      "line_type": "write_line_equation_from_point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4556"
+      "problem_type_id": "write_line_equation_from_point_slope",
+      "checker_key": "multi_part_answer_checker",
+      "answer_type": "multi_part",
+      "domain_operation": "write_line_equation_from_point_slope",
+      "generate_py": "components/src_4556/generate.py"
     },
     {
       "component_id": "src_4557",
@@ -128,43 +162,66 @@
       "line_type": "point_slope",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4557",
       "problem_type_id": "write_perpendicular_bisector_from_two_points",
       "domain_operation": "write_perpendicular_bisector_from_two_points",
-      "answer_type": "equation"
+      "answer_type": "equation",
+      "checker_key": "linear_equation_equivalent_checker",
+      "generate_py": "components/src_4557/generate.py"
+    },
+    {
+      "component_id": "src_4558",
+      "textbook_example_id": 4558,
+      "status": "verified",
+      "problem_type_id": "write_triangle_median_line_equation",
+      "domain_operation": "write_triangle_median_line_equation",
+      "presentation_mode": "short_answer",
+      "answer_type": "equation",
+      "source_kind": "ex_4558",
+      "generate_py": "components/src_4558/generate.py",
+      "checker_key": "linear_equation_equivalent_checker"
     },
     {
       "component_id": "src_4560",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4560",
       "textbook_example_id": 4560,
-      "line_type": "point_slope",
+      "line_type": "write_line_equation_from_two_points",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4560"
+      "problem_type_id": "write_line_equation_from_two_points",
+      "checker_key": "linear_equation_equivalent_checker",
+      "answer_type": "equation",
+      "domain_operation": "write_line_equation_from_two_points",
+      "generate_py": "components/src_4560/generate.py"
     },
     {
       "component_id": "src_4561",
-      "status": "draft_written",
+      "status": "verified",
       "presentation_mode": "short_answer",
       "source_kind": "ex_4561",
       "textbook_example_id": 4561,
-      "line_type": "point_slope",
+      "line_type": "write_triangle_median_line_equation",
       "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
       "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4561"
+      "problem_type_id": "write_triangle_median_line_equation",
+      "checker_key": "linear_equation_equivalent_checker",
+      "answer_type": "equation",
+      "domain_operation": "write_triangle_median_line_equation",
+      "generate_py": "components/src_4561/generate.py"
     },
     {
-      "component_id": "src_4606",
-      "status": "draft_written",
+      "component_id": "src_4599",
+      "textbook_example_id": 4599,
+      "status": "verified",
+      "problem_type_id": "write_perpendicular_bisector_from_two_points",
+      "domain_operation": "write_perpendicular_bisector_from_two_points",
       "presentation_mode": "single_choice",
-      "source_kind": "ex_4606",
-      "textbook_example_id": 4606,
-      "line_type": "point_slope",
-      "domain_module": "core.domain.coordinate_geometry.line_equation_domain",
-      "entrypoint": "build_line_equation_matrix",
-      "component_dir": "D:\\Python\\Mathproject_tvet_mathB\\reports\\gencode_v3_dryrun\\vh_數學B1_PointSlopeForm\\components\\src_4606"
+      "answer_type": "single_choice",
+      "source_kind": "ex_4599",
+      "generate_py": "components/src_4599/generate.py",
+      "checker_key": "choice_label_checker"
     }
-  ]
+  ],
+  "component_count": 15
 }

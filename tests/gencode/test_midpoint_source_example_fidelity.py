@@ -10,8 +10,8 @@ from core.gencode.midpoint_source_fidelity import (
 )
 
 
-def test_source_specs_cover_ten_examples_and_required_problem_types() -> None:
-    assert len(SOURCE_SPECS) == 10
+def test_source_specs_cover_eleven_examples_and_required_problem_types() -> None:
+    assert len(SOURCE_SPECS) == 11
     assert {
         "midpoint_coordinate",
         "midpoint_distance_from_origin",

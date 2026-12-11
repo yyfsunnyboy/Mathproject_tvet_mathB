@@ -55,7 +55,7 @@ def solve_absolute_value_inequality(a: int | float, b: int | float, op: str, c: 
     if op == ">":
         return f"(-∞,{lo}) ∪ ({hi},∞)"
     if op == ">=":
-        return f"(-∞,{lo}] ∪ [{hi},∞]"
+        return f"(-∞,{lo}] ∪ [{hi},∞)"
     raise ValueError(f"Unsupported inequality operator: {op}")
 
 

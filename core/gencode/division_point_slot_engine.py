@@ -1129,7 +1129,47 @@ def build_graph_based_tiered_linear_application_multi_part_matrix(
         tier1_rate < tier2_rate
         ans1 / ans2 match the formulas above
     """
-    _ = constraints  # reserved for future sampling constraints
+    cfg = constraints or {}
+    source_id = cfg.get("source_example_id")
+    if source_id in (4425, 4445, "4425", "4445"):
+        rng = random.Random(seed)
+        limit = rng.choice([20, 30, 40, 50])
+        base = rng.choice([100, 150, 200, 250, 300])
+        rate = rng.randint(2, 6)
+        extra = rng.choice([10, 20, 30])
+        duration = limit + extra
+        total = base + rate * extra
+        givens = {"base_fee": base, "limit": limit, "overage_rate": rate, "duration": duration}
+        answer = {"part_1": base, "part_2": total}
+        end = duration + 10
+        stem = (
+            f"圖中為某電信公司的通話費。通話不超過 {limit} 分鐘時只需繳基本費；"
+            f"超過後，總費用隨通話時間呈線型增加。依圖回答："
+            f"（1）基本費為多少元？（2）通話 {duration} 分鐘時，總費用為多少元？"
+        )
+        return {
+            "question": stem, "question_text": stem,
+            "givens": givens, "answer": {"canonical_form": answer},
+            "semantic_answer": answer, "distractors": [],
+            "answer_type": "multi_part", "presentation_mode": "graph_multi_part",
+            "requested": ["part_1", "part_2"],
+            "topology_tags": ["graph_reading", "tiered_linear", "multi_part", "application"],
+            "explanation_steps": [
+                f"讀取水平線段的高度，基本費是 {base} 元。",
+                f"超時費率為每分鐘 {rate} 元，總費用為 {base}+{extra}×{rate}={total} 元。",
+            ],
+            "validation_facts": {**givens, "ans1": base, "ans2": total,
+                                 "domain_operation": "graph_based_tiered_linear_application_multi_part"},
+            "visual_spec": {
+                "kind": "tiered_linear_graph",
+                "breakpoints": [
+                    {"x": 0, "y": base}, {"x": limit, "y": base},
+                    {"x": duration, "y": total},
+                    {"x": end, "y": base + (end - limit)*rate},
+                ],
+                "labels": {"x_axis": "時間（分鐘）", "y_axis": "費用（元）"},
+            },
+        }
     rng = random.Random(seed)
     scenario_idx = rng.randrange(len(_TIERED_LINEAR_SCENARIOS))
     label, unit, question_fn = _TIERED_LINEAR_SCENARIOS[scenario_idx]

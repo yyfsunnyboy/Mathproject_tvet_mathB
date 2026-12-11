@@ -80,11 +80,11 @@ def test_each_internal_division_template_uses_inline_math(
 
 
 @pytest.mark.parametrize("component_id", division_skill.GENERATOR_KEYS)
-def test_all_seven_division_point_components_preserve_answer_and_checker(
+def test_all_division_point_components_preserve_answer_and_checker(
     component_id: str,
 ) -> None:
     expected_variants = {
-        "src_4423": {"direct_triangle_centroid", "worded_triangle_centroid"},
+        "src_4426": {"trisection_2_to_1"},
         "src_4513": {
             "linear_ratio_origin_distance_choice",
             "section_point_origin_distance_choice",

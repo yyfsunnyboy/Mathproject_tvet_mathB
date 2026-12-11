@@ -12,12 +12,12 @@ DIFFICULTY_LEVEL: Final[str] = "easy"
 DOMAIN_OPERATION: Final[str] = 'quadratic_vertex_or_parameter_computation'
 TARGET_TASK: Final[str] = 'quadratic_vertex_or_parameter_computation'
 TEMPLATE_SLOT: Final[str] = 'quadratic_vertex_or_parameter_computation'
-PROBLEM_TYPE_ID: Final[str] = 'integer_quadratic_vertex_or_parameter_computation'
+PROBLEM_TYPE_ID: Final[str] = 'quadratic_graph_features_from_standard_form'
 PRESENTATION_MODE: Final[str] = 'short_answer'
 RESPONSE_MODE: Final[str] = 'short_answer'
 INTERACTION_TYPE: Final[str] = 'short_answer'
-ANSWER_VALUE_TYPE: Final[str] = 'integer'
-ANSWER_TYPE: Final[str] = 'integer'
+ANSWER_VALUE_TYPE: Final[str] = 'multi_part'
+ANSWER_TYPE: Final[str] = 'multi_part'
 LEGACY_ANSWER_TYPE: Final[str] = 'integer'
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.gencode.slot_generators.generate_from_problem_type_spec",

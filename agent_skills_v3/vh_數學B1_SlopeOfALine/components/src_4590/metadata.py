@@ -16,12 +16,12 @@ LINE_TYPE: Final[str] = "solve_parameter_from_known_slope_choice"
 
 TARGET_TASK: Final[str] = "solve_parameter_from_known_slope_choice"
 TEMPLATE_SLOT: Final[str] = "solve_parameter_from_known_slope_choice"
-PROBLEM_TYPE_ID: Final[str] = "solve_parameter_from_known_slope_choice"
-PRESENTATION_MODE: Final[str] = "single_choice"
+PROBLEM_TYPE_ID: Final[str] = 'solve_parameter_from_known_slope'
+PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"
-ANSWER_VALUE_TYPE: Final[str] = "choice"
-ANSWER_TYPE: Final[str] = "choice"
+ANSWER_VALUE_TYPE: Final[str] = 'choice_label'
+ANSWER_TYPE: Final[str] = 'single_choice'
 LEGACY_ANSWER_TYPE: Final[str] = "choice"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (

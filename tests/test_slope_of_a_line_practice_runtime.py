@@ -23,13 +23,12 @@ COMPONENTS = [
     ("src_4521", 4521, "slope_from_two_points"),
     ("src_4522", 4522, "solve_parameter_from_known_slope"),
     ("src_4523", 4523, "collinear_three_points_parameter"),
-    ("src_4524", 4524, "non_triangle_collinear_parameter"),
-    ("src_4525", 4525, "parallel_segments_parameter"),
+    ("src_4524", 4524, "collinear_three_points_parameter"),
     ("src_4529", 4529, "collinear_three_points_parameter"),
     ("src_4533", 4533, "slopes_of_named_segments"),
-    ("src_4534", 4534, "non_triangle_collinear_parameter"),
-    ("src_4590", 4590, "solve_parameter_from_known_slope_choice"),
-    ("src_4601", 4601, "collinear_three_points_parameter_choice"),
+    ("src_4534", 4534, "collinear_three_points_parameter"),
+    ("src_4590", 4590, "solve_parameter_from_known_slope"),
+    ("src_4601", 4601, "collinear_three_points_parameter"),
 ]
 
 FOCUS_IDS = {4519, 4520, 4533, 4534, 4601}
@@ -82,13 +81,13 @@ def test_facade_loads_published_v3_wrapper_not_legacy_candidate():
     assert ".bak" not in facade_path
     assert "generated_candidates" not in facade_path
     assert hasattr(mod, "GENERATOR_KEYS")
-    assert len(mod.GENERATOR_KEYS) == 12
+    assert len(mod.GENERATOR_KEYS) == len(COMPONENTS)
     assert "dispatch_generate" in Path(facade_path).read_text(encoding="utf-8")
     assert "VERIFIED_CANDIDATE_MODULES" not in Path(facade_path).read_text(encoding="utf-8")
 
 
 @pytest.mark.parametrize("component_id,example_id,operation", COMPONENTS)
-def test_formal_wrapper_generates_all_twelve_components(component_id, example_id, operation):
+def test_formal_wrapper_generates_all_slope_components(component_id, example_id, operation):
     payload = _generate_via_facade(component_id)
     assert payload.get("component_id") == component_id
     assert int(payload.get("textbook_example_id") or 0) == example_id

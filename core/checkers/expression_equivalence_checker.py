@@ -212,6 +212,8 @@ def contract_requires_factorized_form(
     ac = answer_contract if isinstance(answer_contract, dict) else {}
     pl = payload if isinstance(payload, dict) else {}
     required = str(ac.get("required_form") or pl.get("required_form") or "").strip().lower()
+    if required == "unrestricted":
+        return False
     if required in _FACTORIZED_FORMS:
         return True
     shape = str(ac.get("answer_shape") or pl.get("answer_shape") or "").strip().lower()
@@ -619,6 +621,26 @@ def _is_fully_factorized_expression(expr: Any) -> bool:
         return False
 
 
+def _is_reduced_rational_expression(user_raw: str) -> bool:
+    """Require one polynomial quotient in lowest terms; allow equivalent sign and product forms."""
+    try:
+        from math import gcd
+        from sympy import Poly, QQ, fraction, gcd as polynomial_gcd, sympify
+
+        tree = _parse_sympy_unevaluated(user_raw)
+        numerator, denominator = fraction(tree, exact=True)
+        x = sympify("x")
+        num_poly = Poly(numerator, x, domain=QQ)
+        den_poly = Poly(denominator, x, domain=QQ)
+        if not den_poly or polynomial_gcd(num_poly, den_poly).degree() > 0:
+            return False
+        nc, dc = num_poly.content(), den_poly.content()
+        # Integer content cancelled from both sides is also simplification.
+        return gcd(int(nc.p), int(dc.p)) == 1
+    except Exception:
+        return False
+
+
 def _is_expanded_answer(user_raw: str, evaluated: Any) -> bool:
     """Written form has no product or power of a sum and its like terms are combined."""
     try:
@@ -828,6 +850,7 @@ def check_expression_equivalence_debug(
             return out
         if (
             (required_form in _FULLY_FACTORIZED_FORMS and not _is_fully_factorized_expression(user_expr))
+            or (required_form == "reduced_rational_expression" and not _is_reduced_rational_expression(ua_raw))
             or (required_form in _EXPANDED_FORMS and not _is_expanded_answer(ua_raw, user_expr))
             or (required_form in _SIMPLEST_RADICAL_FORMS and not _is_simplest_radical_answer(ua_raw, user_expr))
             or (required_form in _RADICAL_NOTATION_FORMS and not _is_radical_notation_answer(ua_raw))

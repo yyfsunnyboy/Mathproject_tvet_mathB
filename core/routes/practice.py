@@ -461,11 +461,21 @@ def _attach_student_image_assets(payload: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _b1_33_textbook_choice_allowed(skill_id: str, example_id: int) -> bool:
+    """Do not reintroduce withdrawn/moved generators via the fixed-stem fallback."""
+    return (skill_id, example_id) not in {
+        ("vh_數學B1_PolynomialFactoring", 4701),
+        ("vh_數學B1_RationalEquation", 4690),
+    }
+
+
 def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = None):
     """Pick a TextbookExample for skill practice. Read-only."""
     from models import TextbookExample
 
     if example_id is not None:
+        if not _b1_33_textbook_choice_allowed(skill_id, int(example_id)):
+            return None
         te = db.session.get(TextbookExample, int(example_id))
         if te is not None and str(te.skill_id) == str(skill_id):
             return te
@@ -477,7 +487,11 @@ def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = N
         .order_by(TextbookExample.id.asc())
         .all()
     )
-    rows = [row for row in rows if not standalone_blocked(resolve_for_model_row(row))]
+    rows = [
+        row for row in rows
+        if _b1_33_textbook_choice_allowed(skill_id, row.id)
+        and not standalone_blocked(resolve_for_model_row(row))
+    ]
     if not rows:
         return None
     seq_key = f"te_seq_{skill_id}"
@@ -2813,6 +2827,21 @@ def next_question():
         requested_component_id = str(review_entry.component_id or review_metadata.get("component_id") or requested_component_id or "").strip() or None
         requested_level = requested_level or review_metadata.get("difficulty") or review_metadata.get("current_level")
 
+    requested_textbook_id = request.args.get("textbook_example_id", type=int)
+    if requested_component_id and re.fullmatch(r"src_\d+", requested_component_id):
+        component_textbook_id = int(requested_component_id[4:])
+    else:
+        component_textbook_id = None
+    if any(
+        not _b1_33_textbook_choice_allowed(skill_id, te_id)
+        for te_id in (requested_textbook_id, component_textbook_id) if te_id is not None
+    ):
+        return jsonify({
+            "success": False,
+            "error_code": "B1_33_ITEM_UNAVAILABLE",
+            "message": "這題目前不在此技能提供練習，請重新選題。",
+        }), 422
+
     # [?桀??粹?] mode=unit嚗??桀???pattern skill
     if mode == 'unit':
         chapter = request.args.get('chapter', '').strip()
@@ -3040,7 +3069,10 @@ def next_question():
             from core.textbook_order_practice import pick_next_in_textbook_order
             from models import TextbookExample as _TextbookExample
 
-            _order_rows = _TextbookExample.query.filter_by(skill_id=skill_id).all()
+            _order_rows = [
+                row for row in _TextbookExample.query.filter_by(skill_id=skill_id).all()
+                if _b1_33_textbook_choice_allowed(skill_id, row.id)
+            ]
             _last_served = session.get("current_textbook_example_id") if str(session.get("current_skill_id", "")).strip() == skill_id else None
             _generator_keys = set(getattr(mod, "GENERATOR_KEYS", ()) or ()) if wrapper_loaded else set()
             _stay = False

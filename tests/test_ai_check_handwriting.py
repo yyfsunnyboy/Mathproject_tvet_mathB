@@ -591,6 +591,24 @@ def test_absolute_value_branches_are_a_correct_process_without_final_or():
     assert "或" in result["main_issue"]
 
 
+@pytest.mark.parametrize("work", [
+    "x + 2 ≥ 4; x ≥ 2",
+    "x + 2 ≥ 5; x ≥ 2; x + 2 ≤ -4; x ≤ -6",
+    "x + 2 > 4; x > 2; x + 2 ≤ -4; x ≤ -6",
+    "x ≥ 2; x ≤ -6; x ≥ 5",
+])
+def test_unjoined_absolute_value_branches_do_not_credit_wrong_or_incomplete_work(work):
+    result = _handwriting_structured_analysis(work, "x ≤ -6 或 x ≥ 2", "|x + 2| ≥ 4", "absolute_value")
+    assert result["process_correct"] is False
+    assert result["issue_tag"] != "missing_final_union"
+
+
+def test_joined_absolute_value_branches_are_a_complete_final_answer():
+    result = _handwriting_structured_analysis("x ≥ 2; x ≤ -6 或 x ≥ 2", "x ≤ -6 或 x ≥ 2",
+                                            "|x + 2| ≥ 4", "absolute_value")
+    assert result["is_correct"] is True
+
+
 def test_blank_does_not_call_checker_or_record_attempt():
     calls = []
     result = _build(None, image="blank", checker=lambda *_args, **_kwargs: calls.append(True))
