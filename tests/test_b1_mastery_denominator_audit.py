@@ -166,17 +166,7 @@ def test_division_printed_ratio_agrees_with_the_generated_point(cid, variant):
         assert parse_coordinate_pair_answer(answer) == expected
 
 
-# The teacher is maintaining 3-1 / 3-2 independently. Their current labels
-# are deliberately not forced into the new policy by this regression.
-_TEACHER_MAINTAINED = {
-    "PolynomialBasicConcepts", "PolynomialEquality", "PolynomialArithmeticOperations",
-    "PolynomialSyntheticDivision", "RemainderTheorem", "FactorTheorem",
-}
-
-
-@pytest.mark.parametrize("skill_id", [
-    sid for sid in SKILLS if sid.rsplit("_",1)[-1] not in _TEACHER_MAINTAINED | {"NumberLine"}
-])
+@pytest.mark.parametrize("skill_id", [sid for sid in SKILLS if not sid.endswith("_NumberLine")])
 def test_new_policy_never_uses_one_live_type_for_both_written_and_choice(skill_id):
     skill = import_module(f"skills.{skill_id}")
     for pt, templates in get_practice_type_pool(skill_id).items():
