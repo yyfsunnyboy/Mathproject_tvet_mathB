@@ -1614,9 +1614,59 @@ def _build_remainder_power_composition(rng: random.Random) -> dict[str, Any]:
     )
 
 
+def _build_remainder_high_degree_value(
+    rng: random.Random, *, example_id: int, prefer_choice: bool,
+) -> dict[str, Any]:
+    degree = {4643: 6, 4657: 5, 4668: 4, 4707: 5}[example_id]
+    root = rng.choice([4, 5, 6, 7, 8])
+    quotient = _rand_poly(rng, deg=degree-1, coeff_lo=-5, coeff_hi=5, allow_zero_lower=True)
+    remainder = _rand_nonzero(rng, -9, 9)
+    poly = _poly_mul(quotient, {1: Fraction(1), 0: Fraction(-root)})
+    poly = _poly_add(poly, {0: Fraction(remainder)})
+    ans = str(remainder)
+    display = f"設${poly_latex(poly)}$，請利用綜合除法"
+    two_parts = example_id == 4643
+    if two_parts:
+        question = display + f"求：(1) $f({root})$ 的值 (2) $f(x)$ 除以${_linear_factor_tex(root)}$的餘式。"
+    else:
+        question = display + f"求$f({root})$的值。"
+    return _scalar_bundle(
+        question,
+        ans,
+        parts={"part_1": ans, "part_2": ans} if two_parts else None,
+        part_labels={"part_1": f"f({root})", "part_2": "餘式"} if two_parts else None,
+        distractors=_numeric_distractors(rng, ans) if prefer_choice else None,
+        extra_givens={"c": root, "f": {str(k): _frac_plain(v) for k, v in poly.items()}},
+        explanation=[f"以 {root} 做綜合除法，末項為 {remainder}，等於 f({root})。"],
+    )
+
+
+def _build_remainder_parity_choice(rng: random.Random) -> dict[str, Any]:
+    odd = rng.randrange(21, 104, 2)
+    other = odd - rng.randrange(2, 16, 2)
+    even = rng.randrange(2, 14, 2)
+    b, c, d = (_rand_nonzero(rng, -9, 9) for _ in range(3))
+    poly = {odd: Fraction(1), other: Fraction(b), even: Fraction(c), 0: Fraction(d)}
+    rem = _eval(poly, -1)
+    ans = _frac_plain(rem)
+    return _scalar_bundle(
+        f"設${poly_latex(poly)}$，則$f(x)$除以$x+1$的餘式為？",
+        ans,
+        distractors=_numeric_distractors(rng, ans),
+        extra_givens={"c": -1, "f": {str(k): _frac_plain(v) for k, v in poly.items()}},
+        explanation=["代入 −1：偶次方為 1，奇次方為 −1。"],
+    )
+
+
 def _build_remainder_theorem(rng: random.Random) -> dict[str, Any]:
     src = _constraint_source_text(rng)
     prefer_choice = bool(getattr(rng, "_prefer_choice", False))
+    example_ids = _constraint_example_ids(rng)
+    for example_id in (4643, 4657, 4668, 4707):
+        if example_id in example_ids:
+            return _build_remainder_high_degree_value(rng, example_id=example_id, prefer_choice=prefer_choice)
+    if 4721 in example_ids:
+        return _build_remainder_parity_choice(rng)
     mode = _remainder_source_mode(src)
     if prefer_choice:
         if "餘式" in src and "因式" in src:
