@@ -7,7 +7,7 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 from core.gencode.midpoint_source_fidelity import generate_source_faithful_payload
 
 PRESENTATION_MODE = "short_answer"
-ANSWER_TYPE = "multi_part_scalar"
+ANSWER_TYPE = "multi_part"
 PROBLEM_TYPE_ID = "multi_part_midpoint_application"
 TEXTBOOK_EXAMPLE_ID = 4418
 DEFAULT_COMPONENT_ID = "src_4418" if TEXTBOOK_EXAMPLE_ID else ""

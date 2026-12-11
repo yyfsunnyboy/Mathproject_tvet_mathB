@@ -2,7 +2,7 @@ from __future__ import annotations
 from typing import Final
 
 COMPONENT_ID: Final[str] = "src_4426"
-SKILL_ID: Final[str] = "vh_數學B1_LinearFunction"
+SKILL_ID: Final[str] = "vh_數學B1_DivisionPointCoordinates"
 SOURCE_REF: Final[str] = "src_4426"
 SOURCE_KIND: Final[str] = "example"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 4426
@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "collinear_trisection_coordinate"
 
 TARGET_TASK: Final[str] = "collinear_trisection_coordinate"
 TEMPLATE_SLOT: Final[str] = "collinear_trisection_coordinate"
-PROBLEM_TYPE_ID: Final[str] = "collinear_trisection_coordinate"
+PROBLEM_TYPE_ID: Final[str] = 'compute_internal_division_point_coordinates'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

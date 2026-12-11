@@ -8,7 +8,7 @@ from core.gencode.midpoint_source_fidelity import generate_source_faithful_paylo
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "choice"
-PROBLEM_TYPE_ID = "multi_part_midpoint_application"
+PROBLEM_TYPE_ID = "centroid_coordinate"
 TEXTBOOK_EXAMPLE_ID = 4514
 DEFAULT_COMPONENT_ID = "src_4514" if TEXTBOOK_EXAMPLE_ID else ""
 

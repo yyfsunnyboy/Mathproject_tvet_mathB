@@ -30,7 +30,7 @@ FIXTURES = [
     ("vh_數學B1_LinearFunction", "src_4424", "coordinate_line_graph", "visual_spec"),
     ("vh_數學B1_LinearFunction", "src_4445", "tiered_linear_graph", "visual_spec"),
     ("vh_數學B1_LinearFunction", "src_4442", "linear_application_graph", "visual_spec"),
-    ("vh_數學B1_LinearFunction", "src_4426", "collinear_points", "visual_spec"),
+    ("vh_數學B1_DivisionPointCoordinates", "src_4426", "collinear_points", "visual_spec"),
     ("vh_數學B1_LinearFunction", "src_4433", "cartesian_canvas", "none"),
     ("vh_數學B1_LinearFunction", "src_4516", "line_graph_choices", "none"),
     ("vh_數學B4_StatisticalChartReading", "src_3884", "cumulative_frequency_polygon", "visual_spec"),

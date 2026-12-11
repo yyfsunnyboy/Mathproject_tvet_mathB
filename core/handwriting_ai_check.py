@@ -604,6 +604,32 @@ def normalize_multi_part_handwriting_answer(
         flags=re.IGNORECASE,
     )
     matches = list(marker.finditer(text))
+    if ctx.skill_id in {
+        "vh_數學B1_NumberLine",
+        "vh_數學B1_MidpointCoordinates",
+        "vh_數學B1_LinearFunction",
+        "vh_數學B1_QuadraticFunctionGraph",
+        "vh_數學B1_VertexFormOfQuadraticFunction",
+        "vh_數學B1_QuadraticFunctionExtremum",
+        "vh_數學B1_QuadraticInequalitySolution",
+    } and len(keys) > 1:
+        # Only infer glued markers when the complete 1..N sequence is present.
+        # Partial OCR must not credit an unanswered field.
+        circled = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫"
+        alternate = re.compile(
+            rf"(?<![A-Za-z])(?:[（(]\s*([0-9]+)\s*[）)]|([{circled}]))"
+        )
+        candidate_text = text.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+        candidates = list(alternate.finditer(candidate_text))
+        labels = [int(item[1]) if item[1] else circled.index(item[2]) + 1 for item in candidates]
+        if candidates and candidates[0].start() == 0:
+            if labels == list(range(1, len(keys) + 1)):
+                for pos, item in enumerate(candidates):
+                    end = candidates[pos + 1].start() if pos + 1 < len(candidates) else len(text)
+                    mapped[keys[pos]] = candidate_text[item.end():end].strip(" \t\r\n;；,，")
+                return _clean_multipart_values(mapped, ctx)
+            if any(item[2] or item[0].startswith("（") for item in candidates):
+                return _clean_multipart_values(mapped, ctx)
     if not matches:
         # Single-field multi_part (e.g. area) often arrives as a bare scalar from OCR.
         if len(keys) == 1:

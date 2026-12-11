@@ -52,4 +52,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload["problem_type_id"] = PROBLEM_TYPE_ID
     payload["presentation_mode"] = PRESENTATION_MODE
     payload["answer_type"] = ANSWER_TYPE
+    payload["problem_type_id"] = "quadratic_inequality_bounded_geometry"
     return payload

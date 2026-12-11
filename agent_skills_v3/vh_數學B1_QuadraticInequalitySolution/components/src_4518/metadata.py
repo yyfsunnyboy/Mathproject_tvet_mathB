@@ -12,12 +12,12 @@ DIFFICULTY_LEVEL: Final[str] = "easy"
 DOMAIN_OPERATION: Final[str] = 'solve_quadratic_inequality_special_cases'
 TARGET_TASK: Final[str] = 'solve_quadratic_inequality_special_cases'
 TEMPLATE_SLOT: Final[str] = 'solve_quadratic_inequality_special_cases'
-PROBLEM_TYPE_ID: Final[str] = 'rational_solve_quadratic_inequality_special_cases'
-PRESENTATION_MODE: Final[str] = 'short_answer'
+PROBLEM_TYPE_ID: Final[str] = 'integer_solve_quadratic_inequality_parameter_range'
+PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = 'short_answer'
 INTERACTION_TYPE: Final[str] = 'short_answer'
-ANSWER_VALUE_TYPE: Final[str] = 'text_short'
-ANSWER_TYPE: Final[str] = 'text_short'
+ANSWER_VALUE_TYPE: Final[str] = 'choice_label'
+ANSWER_TYPE: Final[str] = 'single_choice'
 LEGACY_ANSWER_TYPE: Final[str] = 'text_short'
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.gencode.slot_generators.generate_from_problem_type_spec",

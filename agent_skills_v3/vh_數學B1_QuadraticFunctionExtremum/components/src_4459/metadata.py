@@ -16,8 +16,8 @@ PROBLEM_TYPE_ID: Final[str] = 'integer_compute_quadratic_vertex'
 PRESENTATION_MODE: Final[str] = 'short_answer'
 RESPONSE_MODE: Final[str] = 'short_answer'
 INTERACTION_TYPE: Final[str] = 'short_answer'
-ANSWER_VALUE_TYPE: Final[str] = 'integer'
-ANSWER_TYPE: Final[str] = 'integer'
+ANSWER_VALUE_TYPE: Final[str] = 'multi_part'
+ANSWER_TYPE: Final[str] = 'multi_part'
 LEGACY_ANSWER_TYPE: Final[str] = 'integer'
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.gencode.slot_generators.generate_from_problem_type_spec",

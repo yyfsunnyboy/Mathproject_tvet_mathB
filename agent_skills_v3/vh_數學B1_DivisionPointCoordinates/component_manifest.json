@@ -26,15 +26,15 @@
       "generate_py": "components/src_4421/generate.py"
     },
     {
-      "component_id": "src_4423",
-      "textbook_example_id": 4423,
+      "component_id": "src_4426",
+      "textbook_example_id": 4426,
       "status": "verified",
-      "problem_type_id": "compute_centroid_coordinates",
-      "domain_operation": "compute_centroid_coordinates",
+      "problem_type_id": "compute_internal_division_point_coordinates",
+      "domain_operation": "collinear_trisection_coordinate",
       "presentation_mode": "short_answer",
       "answer_type": "coordinate_pair",
       "source_kind": "example",
-      "generate_py": "components/src_4423/generate.py"
+      "generate_py": "components/src_4426/generate.py"
     },
     {
       "component_id": "src_4427",

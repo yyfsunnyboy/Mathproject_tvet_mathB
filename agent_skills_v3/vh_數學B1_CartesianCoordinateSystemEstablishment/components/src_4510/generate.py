@@ -5,7 +5,7 @@ from core.checkers.choice_label_checker import check_choice_label
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "choice"
-PROBLEM_TYPE_ID = "quadrant_statement_reasoning_choice"
+PROBLEM_TYPE_ID = "cartesian_coordinate_quadrant_symbol_reasoning"
 TEXTBOOK_EXAMPLE_ID = 4510
 DEFAULT_COMPONENT_ID = "src_4510"
 
