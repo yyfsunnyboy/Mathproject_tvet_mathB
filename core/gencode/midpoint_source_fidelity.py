@@ -31,6 +31,14 @@ SOURCE_SPECS: dict[int, dict[str, Any]] = {
         "answer_schema": "coordinate_pair",
         "presentation_mode": "short_answer",
     },
+    4423: {
+        "problem_type_id": "centroid_coordinate",
+        "required_givens": ["triangle_three_vertices"],
+        "requested_quantity": ["centroid_coordinate"],
+        "topology_tags": ["triangle", "three_vertices", "centroid_formula"],
+        "answer_schema": "coordinate_pair",
+        "presentation_mode": "short_answer",
+    },
     4428: {
         "problem_type_id": "midpoint_distance_from_origin",
         "required_givens": ["endpoint_a", "endpoint_b", "midpoint_relation", "origin"],
@@ -88,7 +96,7 @@ SOURCE_SPECS: dict[int, dict[str, Any]] = {
         "presentation_mode": "single_choice",
     },
     4514: {
-        "problem_type_id": "multi_part_midpoint_application",
+        "problem_type_id": "centroid_coordinate",
         "required_givens": ["triangle_three_vertices", "three_side_midpoints"],
         "requested_quantity": ["medial_triangle_centroid_coordinate"],
         "topology_tags": ["triangle", "three_midpoints", "medial_triangle", "centroid"],
@@ -132,6 +140,17 @@ def _distinct_points(rng: random.Random, count: int) -> list[tuple[int, int]]:
         if point not in points:
             points.append(point)
     return points
+
+
+def _noncollinear(a: tuple[int, int], b: tuple[int, int], c: tuple[int, int]) -> bool:
+    return (b[0] - a[0]) * (c[1] - a[1]) != (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _noncollinear_points(rng: random.Random) -> tuple[tuple[int, int], ...]:
+    while True:
+        a, b, c = _distinct_points(rng, 3)
+        if _noncollinear(a, b, c):
+            return a, b, c
 
 
 def _pair(point: tuple[int, int]) -> str:
@@ -221,13 +240,27 @@ def _base_payload(
 ) -> dict[str, Any]:
     spec = get_source_spec(source_example_id)
     mode = spec["presentation_mode"]
-    if mode == "single_choice":
-        answer = correct_label
-    elif isinstance(semantic_answer, dict):
-        answer = "; ".join(f"({key}) {value}" for key, value in semantic_answer.items())
-    else:
-        answer = semantic_answer
-    answer_type = "single_choice" if mode == "single_choice" else spec["answer_schema"]
+    multipart = isinstance(semantic_answer, dict) and mode != "single_choice"
+    answer = correct_label if mode == "single_choice" else semantic_answer
+    answer_type = "single_choice" if mode == "single_choice" else ("multi_part" if multipart else spec["answer_schema"])
+    checker = "choice_label_checker" if mode == "single_choice" else (
+        "multi_part_answer_checker" if multipart else "exact_string_checker"
+    )
+    equivalence = "choice_label" if mode == "single_choice" else ("multi_part_answer" if multipart else "exact")
+    answer_contract = {
+        "presentation_mode": mode, "answer_type": answer_type, "answer_schema": spec["answer_schema"],
+        "checker": checker, "checker_key": checker, "semantic_answer": semantic_answer,
+    }
+    if multipart:
+        answer_contract.update(
+            answer_shape="multi_part",
+            equivalence_type=equivalence,
+            parts=[
+                {"key": key, "label": label, "checker": "expression_equivalence_checker",
+                 "answer_equivalence": "algebraic_equivalent"}
+                for key, label in zip(semantic_answer, ("(1) AB 的長度", "(2) PC 的長度"))
+            ],
+        )
     source_trace = {
         "skill_id": SKILL_ID,
         "source_id": source_example_id,
@@ -268,14 +301,14 @@ def _base_payload(
         "correct_answer": answer,
         "correct_value": semantic_answer,
         "semantic_answer": semantic_answer,
-        "display_answer": answer,
+        "display_answer": "; ".join(str(value) for value in answer.values()) if multipart else answer,
         "choices": choices or [],
         "options": [choice["text"] for choice in choices or []],
         "presentation_mode": mode,
         "answer_type": answer_type,
-        "checker": "choice_label_checker" if mode == "single_choice" else "exact_string_checker",
-        "checker_type": "choice_label_checker" if mode == "single_choice" else "exact_string_checker",
-        "equivalence": "choice_label" if mode == "single_choice" else "exact",
+        "checker": checker,
+        "checker_type": checker,
+        "equivalence": equivalence,
         "explanation": explanation,
         "metadata": metadata,
         "math_core": {
@@ -284,13 +317,7 @@ def _base_payload(
             "topology_tags": spec["topology_tags"],
         },
         "visual_spec": visual_spec,
-        "answer_contract": {
-            "presentation_mode": mode,
-            "answer_type": answer_type,
-            "answer_schema": spec["answer_schema"],
-            "checker": "choice_label_checker" if mode == "single_choice" else "exact_string_checker",
-            "semantic_answer": semantic_answer,
-        },
+        "answer_contract": answer_contract,
         "seed": seed,
         "source": "midpoint_source_topology_generator",
     }
@@ -307,7 +334,7 @@ def generate_source_faithful_payload(
         a, b, c = _distinct_points(rng, 3)
         p = ((a[0] + b[0]) // 2, (a[1] + b[1]) // 2)
         a = (2 * p[0] - b[0], 2 * p[1] - b[1])
-        answers = {"1": _distance_answer(a, b), "2": _distance_answer(p, c)}
+        answers = {"part_1": _distance_answer(a, b), "part_2": _distance_answer(p, c)}
         question = (
             f"若 {inline_math('P')} 為 {_math_point('A', a)} 與 {_math_point('B', b)} 兩點之中點，"
             f"{_math_point('C', c)}，試求：(1) 線段 {overline_segment('A', 'B')} 的長度；"
@@ -315,12 +342,12 @@ def generate_source_faithful_payload(
         )
         return _base_payload(
             source_example_id, seed, question, answers,
-            f"先由 A、B 求中點 P，再分別使用距離公式求 AB 與 PC，答案為 {answers}。",
+            f"先由 A、B 求中點 P，再用距離公式得 AB={answers['part_1']}、PC={answers['part_2']}。",
             {"A": a, "B": b, "P": p, "C": c},
         )
 
     if problem_type == "parallelogram_fourth_vertex":
-        a, b, c = _distinct_points(rng, 3)
+        a, b, c = _noncollinear_points(rng)
         d = (a[0] + c[0] - b[0], a[1] + c[1] - b[1])
         question = (
             f"設 {_math_point('A', a)}、{_math_point('B', b)}、{_math_point('C', c)} "
@@ -349,9 +376,8 @@ def generate_source_faithful_payload(
             {"A": a, "B": b, "P": p, "O": (0, 0)},
         )
 
-    if problem_type == "centroid_coordinate":
-        g = _point(rng)
-        a, b = _distinct_points(rng, 2)
+    if problem_type == "centroid_coordinate" and source_example_id != 4514:
+        a, b, g = _noncollinear_points(rng)
         c = (3 * g[0] - a[0] - b[0], 3 * g[1] - a[1] - b[1])
         question = (
             f"設三角形 {_triangle_name('A', 'B', 'C')} 的三頂點為 {_math_point('A', a)}、"
@@ -364,7 +390,7 @@ def generate_source_faithful_payload(
         )
 
     if problem_type == "inverse_centroid_vertex":
-        a, b, g = _distinct_points(rng, 3)
+        a, b, g = _noncollinear_points(rng)
         c = (3 * g[0] - a[0] - b[0], 3 * g[1] - a[1] - b[1])
         question = (
             f"已知 {_math_point('A', a)}、{_math_point('B', b)}，且 {_math_point('G', g)} "
@@ -377,7 +403,7 @@ def generate_source_faithful_payload(
         )
 
     if problem_type == "triangle_median_length":
-        a, b, c = _distinct_points(rng, 3)
+        a, b, c = _noncollinear_points(rng)
         midpoint = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
         square_times_four = (
             (2 * c[0] - a[0] - b[0]) ** 2
@@ -403,7 +429,10 @@ def generate_source_faithful_payload(
 
     if source_example_id == 4514:
         g = _point(rng)
-        u, v = _distinct_points(rng, 2)
+        while True:
+            u, v = _distinct_points(rng, 2)
+            if _noncollinear((0, 0), u, v):
+                break
         a = (g[0] + 2 * u[0], g[1] + 2 * u[1])
         b = (g[0] + 2 * v[0], g[1] + 2 * v[1])
         c = (g[0] - 2 * u[0] - 2 * v[0], g[1] - 2 * u[1] - 2 * v[1])

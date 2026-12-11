@@ -20,8 +20,8 @@ PROBLEM_TYPE_ID: Final[str] = "multi_part_midpoint_application"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"
-ANSWER_VALUE_TYPE: Final[str] = "multi_part_scalar"
-ANSWER_TYPE: Final[str] = "multi_part_scalar"
+ANSWER_VALUE_TYPE: Final[str] = "multi_part"
+ANSWER_TYPE: Final[str] = "multi_part"
 LEGACY_ANSWER_TYPE: Final[str] = "coordinate_pair"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (

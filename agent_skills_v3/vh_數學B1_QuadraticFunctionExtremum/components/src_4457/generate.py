@@ -21,7 +21,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         raise RuntimeError(f"missing_problem_type_spec:{PROBLEM_TYPE_ID}")
     spec = dict(spec)
     spec["presentation_variant"] = PRESENTATION_VARIANT
-    payload = generate_from_problem_type_spec(SKILL_ID, spec, seed=seed)
+    payload = generate_from_problem_type_spec(SKILL_ID, {**spec, "preferred_scenario": "farmer_fence"}, seed=seed)
     component_id = str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID or "")
     if component_id:
         payload["component_id"] = component_id

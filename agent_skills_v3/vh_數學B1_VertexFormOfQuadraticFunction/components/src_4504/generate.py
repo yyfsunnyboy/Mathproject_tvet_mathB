@@ -26,4 +26,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload.setdefault("problem_type_id", PROBLEM_TYPE_ID)
     payload.setdefault("presentation_mode", PRESENTATION_MODE)
     payload.setdefault("answer_type", ANSWER_TYPE)
+    payload["problem_type_id"] = "numeric_quadratic_vertex_or_parameter_computation_short_answer"
     return payload
