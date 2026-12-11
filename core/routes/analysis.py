@@ -972,6 +972,51 @@ def _handwriting_multipart_oracle_match(recognized_expression, trusted_question)
     return deterministic_final_answer_check(mapped, ctx)
 
 
+def _handwriting_has_unjoined_absolute_value_branches(expression, expected, question, family):
+    """Recognize two completed outer branches without crediting a final answer."""
+    import unicodedata
+    from fractions import Fraction
+
+    from sympy import Interval, S, Union
+    from core.checkers.inequality_solution_checker import parse_real_solution_set
+
+    if family != "absolute_value" or "|" not in unicodedata.normalize("NFKC", question):
+        return False
+    # Only the two-ray case uses OR. Do not apply this shortcut to bounded
+    # intersections, other families, or incompletely solved single branches.
+    goal = parse_real_solution_set(expected)
+    if not isinstance(goal, Union) or len(goal.args) != 2:
+        return False
+    if not all(isinstance(ray, Interval) for ray in goal.args):
+        return False
+    if not any(ray.start == S.NegativeInfinity for ray in goal.args):
+        return False
+    if not any(ray.end == S.Infinity for ray in goal.args):
+        return False
+
+    # Accept only a narrow, verifiable sequence of x+b comparisons. Every
+    # supplied line must match one of the actual rays, and both rays must
+    # appear in solved x form. An incorrect intermediate or final line fails.
+    text = unicodedata.normalize("NFKC", str(expression))
+    lines = [re.sub(r"\s+", "", line).replace("−", "-")
+             for line in re.split(r"[;；\r\n]+", text) if line.strip()]
+    number = r"(?:[0-9]{1,12}(?:/[1-9][0-9]{0,11}|\.[0-9]{1,12})?)"
+    pattern = rf"[xX](?P<shift>[+-]{number})?(?P<operator><=|>=|[<>≤≥])(?P<limit>[+-]?{number})"
+    solved_branches = set()
+    for line in lines:
+        match = re.fullmatch(pattern, line)
+        if match is None:
+            return False
+        shift = match["shift"]
+        limit = Fraction(match["limit"]) - Fraction(shift or "0")
+        ray = parse_real_solution_set(f"x{match['operator']}{limit}")
+        if ray not in goal.args:
+            return False
+        if shift is None:
+            solved_branches.add(ray)
+    return solved_branches == set(goal.args)
+
+
 def _handwriting_structured_analysis(
     recognized_expression,
     expected_answer,
@@ -1072,6 +1117,18 @@ def _handwriting_structured_analysis(
                 }
             )
             return base
+
+    if _handwriting_has_unjoined_absolute_value_branches(
+        recognized_expression, exp, qt, str(family_id or "").strip()
+    ):
+        base.update({
+            "process_correct": True,
+            "status": "partially_correct",
+            "main_issue": "兩個分支都算對了，請用「或」把它們合寫成最後答案。",
+            "issue_tag": "missing_final_union",
+            "step_focus": "combine_solution_branches",
+        })
+        return base
 
     primary = candidates[0]
     status = "incorrect"

@@ -12,11 +12,11 @@ ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
 DOMAIN_OPERATION: Final[str] = "quadrant_statement_reasoning_choice"
 ANSWER_SCHEMA_KEY: Final[str] = ""
-LINE_TYPE: Final[str] = "quadrant_statement_reasoning_choice"
+LINE_TYPE: Final[str] = 'cartesian_coordinate_quadrant_symbol_reasoning'
 
 TARGET_TASK: Final[str] = "quadrant_statement_reasoning_choice"
 TEMPLATE_SLOT: Final[str] = "quadrant_statement_reasoning_choice"
-PROBLEM_TYPE_ID: Final[str] = "quadrant_statement_reasoning_choice"
+PROBLEM_TYPE_ID: Final[str] = 'cartesian_coordinate_quadrant_symbol_reasoning'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "choice"
 INTERACTION_TYPE: Final[str] = "choice"

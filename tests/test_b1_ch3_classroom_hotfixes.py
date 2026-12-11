@@ -12,6 +12,15 @@ from agent_skills_v3.vh_數學B1_PolynomialSyntheticDivision.components.src_4626
 from agent_skills_v3.vh_數學B1_PolynomialArithmeticOperations.components.src_4718.generate import (
     generate as gen_long_div_choice_4718,
 )
+from agent_skills_v3.vh_數學B1_PolynomialArithmeticOperations.components.src_4720.generate import (
+    generate as gen_long_div_choice_4720,
+)
+from agent_skills_v3.vh_數學B1_PolynomialArithmeticOperations.components.src_4612.generate import (
+    generate as gen_add_sub_mul_4612,
+)
+from agent_skills_v3.vh_數學B1_PolynomialBasicConcepts.components.src_4716.generate import (
+    generate as gen_degree_4716,
+)
 from agent_skills_v3.vh_數學B1_PolynomialBasicConcepts.components.src_4609.generate import (
     generate as gen_desc_props_4609,
 )
@@ -86,13 +95,10 @@ def test_src_4609_non_descending_and_preserves_labels():
 
 def test_long_division_choice_recover_quotient_identity_holds():
     x = sp.Symbol("x")
-    checked = 0
-    for seed in range(1, 60):
-        payload = gen_long_div_choice_4718(seed=seed)
+    for seed in range(60):
+        payload = gen_long_div_choice_4720(seed=seed)
         qt = str(payload.get("question_text") or "")
-        if "設$f(x)$為多項式" not in qt:
-            continue
-        checked += 1
+        assert "設$f(x)$為多項式" in qt
         # Extract equation: $<lhs>=f(x)\left(<div\right)<rem_suffix>$
         m = re.search(r"且\$([^=]+)=f\(x\)\\left\(([^)]+)\\right\)([^$]*)\$", qt)
         assert m is not None, f"seed={seed} could not parse stem: {qt}"
@@ -114,7 +120,39 @@ def test_long_division_choice_recover_quotient_identity_holds():
         assert sp.expand(lhs_expr - (q_expr * div_expr + rem_expr)) == 0, (
             f"seed={seed} equation mismatch: {qt} | answer={choice_text}"
         )
-    assert checked >= 5, "Expected at least 5 recover_quotient seeds to be tested"
+
+def test_3_1_sources_keep_their_mathematical_tasks_and_unique_answers():
+    x = sp.Symbol("x")
+
+    def parse(text: str):
+        return sp.sympify(re.sub(r"(\d)(x)", r"\1*\2", text.replace("^", "**")), locals={"x": x})
+
+    def marked_choice(payload):
+        return next(c["text"] for c in payload["choices"] if c["label"] == payload["answer"])
+
+    for seed in range(60):
+        payload = gen_degree_4716(seed=seed)
+        stem = payload["question_text"]
+        deg_f, deg_g = map(int, re.findall(r"為(\d+)次多項式", stem))
+        assert deg_f != deg_g
+        assert "a-b=" in stem
+        assert int(marked_choice(payload)) == min(deg_f, deg_g)
+
+        payload = gen_long_div_choice_4718(seed=seed)
+        stem = payload["question_text"]
+        dividend, divisor = map(parse, re.search(r"多項式\$([^$]+)\$除以\$([^$]+)\$", stem).groups())
+        assert "餘式為$ax+b$" in stem and "a+b=" in stem
+        assert sp.degree(dividend, x) == 4 and sp.degree(divisor, x) == 2
+        rem = sp.rem(dividend, divisor, x)
+        assert sp.degree(rem, x) == 1
+        assert int(marked_choice(payload)) == rem.subs(x, 1)
+
+        payload = gen_add_sub_mul_4612(seed=seed)
+        assert r"$f(x)\times g(x)$" in payload["question_text"]
+        assert set(payload["answer"]) == {"part_1", "part_2", "part_3"}
+        parts = payload["answer_contract"]["parts"]
+        assert {part["key"] for part in parts} == set(payload["answer"])
+
 
 
 def test_synthetic_division_and_equality_preserve_part_labels():

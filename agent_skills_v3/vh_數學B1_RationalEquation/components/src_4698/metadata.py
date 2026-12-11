@@ -14,14 +14,14 @@ DOMAIN_OPERATION: Final[str] = "rational_equation_solve"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = "rational_equation_solve"
 
-TARGET_TASK: Final[str] = "rational_equation_solve"
-TEMPLATE_SLOT: Final[str] = "rational_equation_solve"
-PROBLEM_TYPE_ID: Final[str] = "rational_equation_solve"
+TARGET_TASK: Final[str] = "rational_equation_solve_two_roots"
+TEMPLATE_SLOT: Final[str] = "rational_equation_solve_two_roots"
+PROBLEM_TYPE_ID: Final[str] = "rational_equation_solve_two_roots"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"
-ANSWER_VALUE_TYPE: Final[str] = "expression"
-ANSWER_TYPE: Final[str] = "expression"
+ANSWER_VALUE_TYPE: Final[str] = "solution_set"
+ANSWER_TYPE: Final[str] = "solution_set"
 LEGACY_ANSWER_TYPE: Final[str] = "expression"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
@@ -29,12 +29,12 @@ DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
 )
 
 ANSWER_VERIFICATION_TYPE: Final[dict[str, str]] = {
-    "checker_key": "expression_checker",
-    "equivalence_type": "algebraic_equivalent",
+    "checker_key": "solution_set_checker",
+    "equivalence_type": "unordered_solution_set",
     "response_mode": "short_answer",
     "interaction_type": "short_answer",
-    "answer_value_type": "expression",
-    "answer_type": "expression",
+    "answer_value_type": "solution_set",
+    "answer_type": "solution_set",
     "module": "core.checkers.structured_text_checker",
 }
 

@@ -49,7 +49,7 @@ def _build_commodity_profit(P: int) -> dict[str, Any]:
     return {
         "text": (
             f"某商店販售一款文具，若每件定價 {P} 元，每天可賣出 200 件。"
-            "已知定價每調升 1 元，每天銷售量就減少 2 件。試求此商品的最大利潤為何？"
+            "已知定價每調升 1 元，每天銷售量就減少 2 件。假設每天依該銷量全部售出，試求每日最大銷售收入為何？"
         ),
         "answer": Fraction((200 + 2 * P) ** 2, 8),
         "answer_type": "integer",

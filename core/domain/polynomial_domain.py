@@ -510,13 +510,20 @@ def _build_zero_polynomial(rng: random.Random) -> dict[str, Any]:
 def _build_degree_product_sum(rng: random.Random) -> dict[str, Any]:
     deg_f = rng.randint(2, 4)
     deg_g = rng.randint(2, 5)
+    source_4716 = 4716 in _constraint_example_ids(rng)
+    if source_4716:
+        # The source compares product and sum degrees of different-degree polynomials.
+        while deg_g == deg_f:
+            deg_g = rng.randint(2, 5)
     # product degree always deg_f + deg_g
     # sum degree is max unless cancellation; assume no cancellation of leading terms
     deg_h = deg_f + deg_g
     deg_k = max(deg_f, deg_g)
     # ask a+b / a-b / a,b depending on seed
     prefer_choice = bool(getattr(rng, "_prefer_choice", False))
-    if prefer_choice:
+    if source_4716:
+        mode = "diff"
+    elif prefer_choice:
         mode = rng.choice(["diff", "diff", "sum", "product_only"])
     else:
         mode = rng.choice(["sum", "pair", "product_only"])
@@ -531,10 +538,11 @@ def _build_degree_product_sum(rng: random.Random) -> dict[str, Any]:
         canonical = ans
         distractors = _numeric_distractors(rng, ans)
     elif mode == "diff":
+        no_cancellation = "且首項不互相消去，" if deg_f == deg_g else ""
         question = (
             f"設$f(x)$為{deg_f}次多項式，$g(x)$為{deg_g}次多項式，"
             f"$h(x)=f(x)\\times g(x)$，$k(x)=f(x)+g(x)$，"
-            f"且$h(x)$為$a$次多項式，$k(x)$為$b$次多項式，則$a-b=$？"
+            f"{no_cancellation}$h(x)$為$a$次多項式，$k(x)$為$b$次多項式，則$a-b=$？"
         )
         ans = str(deg_h - deg_k)
         parts = {"part_1": ans}
@@ -586,7 +594,11 @@ def _build_add_sub(rng: random.Random) -> dict[str, Any]:
     g = _rand_poly(rng, deg_lo=1, deg_hi=3)
     s = _poly_add(f, g)
     d = _poly_sub(f, g)
-    mode = rng.choice(["add_sub", "add_sub", "add_sub_mul"])
+    mode = (
+        "add_sub_mul"
+        if 4612 in _constraint_example_ids(rng)
+        else rng.choice(["add_sub", "add_sub", "add_sub_mul"])
+    )
     question = (
         f"已知${poly_latex(f)}$，${poly_latex(g, name='g')}$，試求："
         f"(1) $f(x)+g(x)$ (2) $f(x)-g(x)$"
@@ -667,13 +679,18 @@ def _build_product_term_coefficient(rng: random.Random) -> dict[str, Any]:
 
 
 def _build_long_division(rng: random.Random) -> dict[str, Any]:
-    # monic quadratic divisor keeps quotient/remainder integer-friendly
+    source_ids = _constraint_example_ids(rng)
+    # Keep the source degrees: 4718 is quartic divided by quadratic;
+    # 4720 recovers a linear quotient from an identity with a non-monic divisor.
     divisor = {
-        2: Fraction(1),
+        2: Fraction(2 if 4720 in source_ids else 1),
         1: Fraction(rng.randint(-3, 3)),
         0: Fraction(_rand_nonzero(rng, -3, 3)),
     }
-    quotient = _rand_poly(rng, deg=1, coeff_lo=-4, coeff_hi=4, allow_zero_lower=False)
+    quotient_degree = 2 if 4718 in source_ids else 1
+    quotient = _rand_poly(
+        rng, deg=quotient_degree, coeff_lo=-4, coeff_hi=4, allow_zero_lower=False
+    )
     remainder = {
         1: Fraction(_rand_nonzero(rng, -8, 8)),
         0: Fraction(rng.randint(-8, 8)),
@@ -687,6 +704,10 @@ def _build_long_division(rng: random.Random) -> dict[str, Any]:
         if bool(getattr(rng, "_prefer_choice", False))
         else "quotient_remainder"
     )
+    if 4718 in source_ids:
+        mode = "remainder_ab_sum"
+    elif 4720 in source_ids:
+        mode = "recover_quotient"
     if mode == "remainder_ab_sum" and 1 in r:
         a = int(r.get(1, Fraction(0)))
         b = int(r.get(0, Fraction(0)))

@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "collinear_three_points_parameter_choice"
 
 TARGET_TASK: Final[str] = "collinear_three_points_parameter_choice"
 TEMPLATE_SLOT: Final[str] = "collinear_three_points_parameter_choice"
-PROBLEM_TYPE_ID: Final[str] = "collinear_three_points_parameter_choice"
+PROBLEM_TYPE_ID: Final[str] = 'collinear_three_points_parameter'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

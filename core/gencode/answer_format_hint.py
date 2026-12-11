@@ -491,7 +491,7 @@ _CONTRACT_SHAPE_EXAMPLES: dict[str, str] = {
 def answer_format_example_for_contract(answer_contract: dict[str, Any] | None) -> str:
     """Return a static, contract-shaped answer example for UI suffix hints."""
     ac = answer_contract if isinstance(answer_contract, dict) else {}
-    if _is_linear_equation_contract(ac):
+    if ac.get("suppress_answer_format_example") is True or _is_linear_equation_contract(ac):
         return ""
     reason = str(ac.get("checker_selection_reason") or "").strip()
     if reason in _QUADRATIC_INEQUALITY_HINT_REASONS:

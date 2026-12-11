@@ -13,9 +13,9 @@ LINE_TYPE: Final[str] = "point_slope"
 
 TARGET_TASK: Final[str] = "write_line_equation_from_point_slope"
 TEMPLATE_SLOT: Final[str] = "line_equation_from_point_slope"
-PROBLEM_TYPE_ID: Final[str] = "write_line_equation_from_point_slope"
-PRESENTATION_MODE: Final[str] = "short_answer"
-ANSWER_TYPE: Final[str] = "expression"
+PROBLEM_TYPE_ID: Final[str] = 'write_line_equation_from_two_points'
+PRESENTATION_MODE: Final[str] = 'short_answer'
+ANSWER_TYPE: Final[str] = 'equation'
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.domain.coordinate_geometry.line_equation_domain.build_line_equation_matrix",

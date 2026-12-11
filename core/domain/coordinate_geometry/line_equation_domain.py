@@ -3279,7 +3279,9 @@ def _build_perpendicular_two_point_lines_parameter(
             x_d = rng.randint(coord_min, coord_max)
         y_d = rng.randint(coord_min, coord_max)
         m2 = Fraction(y_d - y_c, x_d - x_c)
-        if m2 == 0:
+        # At m2=-1 the coefficient of k cancels; some samples then have
+        # infinitely many answers instead of the single intended parameter.
+        if m2 in (0, -1):
             continue
 
         x_a = rng.randint(coord_min, coord_max)
@@ -4118,7 +4120,7 @@ def build_graph_intercepts_and_linear_equation_matrix(
             "equation": equation,
         },
         "visual_spec": visual_spec,
-        "question": "依圖回答：(1) 求 x、y 截距；(2) 求此直線的方程式。",
+        "question": "依圖回答：(1) 求 x 截距；(2) 求 y 截距；(3) 求此直線的方程式。",
         "semantic_answer": canonical_answer,
         "answer_type": "multi_part",
         "presentation_mode": "graph_multi_part",
