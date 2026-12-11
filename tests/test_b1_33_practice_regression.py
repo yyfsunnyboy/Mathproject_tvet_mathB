@@ -15,7 +15,7 @@ EMPTY = "vh_數學B1_SubSection332"
 
 
 def test_b1_33_source_registry_is_selectable_and_scoped():
-    for skill, count in [(FACTOR, 9), (NEW, 5), (OLD, 7)]:
+    for skill, count in [(FACTOR, 10), (NEW, 5), (OLD, 7)]:
         assert inventory_skill_generator_problem_types(skill)["usable_problem_type_count"] == count
     assert "src_4701" not in import_module(f"skills.{FACTOR}").GENERATOR_KEYS
     assert "src_4690" not in import_module(f"skills.{OLD}").GENERATOR_KEYS

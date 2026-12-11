@@ -248,6 +248,8 @@ def build_skill_card_mastery(
             mastered = int(mp.get("mastered_count") or 0)
             card["progress_mode"] = "problem_type_mastery"
             card["pass_target"] = total
+            if str(skill_id).startswith("vh_數學B1_"):
+                card["template_count"] = int(mp.get("template_count") or 0)
             card["current_streak"] = mastered
             if is_known_empty_shell_skill(skill_id):
                 card["binding_issue"] = True

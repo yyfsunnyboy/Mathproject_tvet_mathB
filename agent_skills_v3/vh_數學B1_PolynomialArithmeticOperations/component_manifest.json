@@ -183,7 +183,7 @@
       "component_id": "src_4720",
       "textbook_example_id": 4720,
       "status": "verified",
-      "problem_type_id": "polynomial_long_division",
+      "problem_type_id": "polynomial_quotient_from_division_identity",
       "domain_operation": "polynomial_long_division",
       "presentation_mode": "single_choice",
       "answer_type": "choice",

@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "polynomial_long_division"
 
 TARGET_TASK: Final[str] = "polynomial_long_division"
 TEMPLATE_SLOT: Final[str] = "polynomial_long_division"
-PROBLEM_TYPE_ID: Final[str] = "polynomial_long_division"
+PROBLEM_TYPE_ID: Final[str] = 'polynomial_quotient_from_division_identity'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

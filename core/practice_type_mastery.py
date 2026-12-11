@@ -162,7 +162,10 @@ def list_required_problem_types(skill_id: str) -> list[str]:
         inventory_skill_generator_problem_types,
     )
 
-    inv = inventory_skill_generator_problem_types(skill_id)
+    return _required_types_from_inventory(inventory_skill_generator_problem_types(skill_id))
+
+
+def _required_types_from_inventory(inv: dict[str, Any]) -> list[str]:
     if inv.get("is_outline"):
         return []
     ids = inv.get("usable_problem_type_ids") or []
@@ -553,8 +556,25 @@ def _row_query(user_id: int, skill_id: str, problem_type_id: str):
     )
 
 
+# Only true merges may carry forward an old mastery record. Old broad types
+# that were split do not grant mastery automatically to the new narrower types.
+_MERGED_B1_MASTERY_IDS: dict[str, dict[str, str]] = {
+    "vh_數學B1_SlopeOfALine": {"slopes_of_named_segments": "slope_from_two_points"},
+    "vh_數學B1_GeneralFormOfLinearEquation": {"parallel_line_slope": "slope_from_general_form"},
+    "vh_數學B1_PolynomialBasicConcepts": {
+        "polynomial_descending_power_properties": "polynomial_descending_power_table",
+    },
+    "vh_數學B1_PolynomialFactoring": {
+        "polynomial_factoring_powers_mixed": "polynomial_factoring_formula_mixed",
+    },
+}
+
+
 def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
-    required = list_required_problem_types(skill_id)
+    from core.gencode.services.generator_problem_type_inventory import inventory_skill_generator_problem_types
+
+    inventory = inventory_skill_generator_problem_types(skill_id)
+    required = _required_types_from_inventory(inventory)
     total = len(required)
     rows_by_type: dict[str, Any] = {}
     if total and user_id:
@@ -567,8 +587,14 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
                 .all()
             )
             for row in rows:
-                pt = normalize_type_id(row.problem_type_id)
-                if pt:
+                raw_pt = normalize_type_id(row.problem_type_id)
+                pt = _MERGED_B1_MASTERY_IDS.get(skill_id, {}).get(raw_pt, raw_pt)
+                previous = rows_by_type.get(pt)
+                if pt and (
+                    previous is None
+                    or (previous.status != STATUS_MASTERED
+                        and (row.status == STATUS_MASTERED or raw_pt == pt))
+                ):
                     rows_by_type[pt] = row
         except OperationalError:
             # Table not yet migrated in this process — treat as empty progress.
@@ -597,6 +623,7 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
         "skill_id": skill_id,
         "mastered_count": mastered,
         "total_types": total,
+        "template_count": int(inventory.get("usable_generator_count") or 0),
         "complete": complete,
         "types": type_states,
         "display_label": (

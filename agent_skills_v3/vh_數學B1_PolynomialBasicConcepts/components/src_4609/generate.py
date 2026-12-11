@@ -93,4 +93,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    payload["problem_type_id"] = 'polynomial_descending_power_table'
     return payload

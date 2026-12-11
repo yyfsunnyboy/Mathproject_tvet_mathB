@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "polynomial_factoring"
 
 TARGET_TASK: Final[str] = "polynomial_factoring_application"
 TEMPLATE_SLOT: Final[str] = "polynomial_factoring_application"
-PROBLEM_TYPE_ID: Final[str] = "polynomial_factoring_application"
+PROBLEM_TYPE_ID: Final[str] = 'polynomial_factoring_prime_application'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

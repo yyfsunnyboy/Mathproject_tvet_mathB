@@ -156,6 +156,7 @@ def inventory_skill_generator_problem_types(
         "package_exists": package_init.is_file(),
         "generator_impl_count": 0,
         "registered_generator_count": 0,
+        "usable_generator_count": 0,
         "usable_problem_type_count": 0,
         "defined_problem_type_count": 0,
         "not_runtime_problem_type_count": 0,
@@ -294,6 +295,7 @@ def inventory_skill_generator_problem_types(
     family_ids: set[str] = set()
     unknown_rows = 0
     registered_components: set[str] = set()
+    usable_components: set[str] = set()
 
     def _is_v3_component_id(component_id: str) -> bool:
         cid = str(component_id or "").strip()
@@ -326,6 +328,7 @@ def inventory_skill_generator_problem_types(
                     str(p.get("component_id") or "").strip() == component_id for p in package_specs
                 )
             if generate_ok and in_keys and ready and in_package_specs:
+                usable_components.add(component_id)
                 usable_by_norm.setdefault(norm, raw_pt)
             else:
                 not_runtime_by_norm.setdefault(norm, raw_pt)
@@ -363,6 +366,7 @@ def inventory_skill_generator_problem_types(
     else:
         base["registered_generator_count"] = len(registered_components)
 
+    base["usable_generator_count"] = len(usable_components)
     base["defined_problem_type_ids"] = sorted(defined_by_norm.values())
     base["usable_problem_type_ids"] = sorted(usable_by_norm.values())
     base["not_runtime_problem_type_ids"] = sorted(not_runtime_by_norm.values())

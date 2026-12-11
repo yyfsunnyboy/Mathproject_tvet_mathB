@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "slopes_of_named_segments"
 
 TARGET_TASK: Final[str] = "slopes_of_named_segments"
 TEMPLATE_SLOT: Final[str] = "slopes_of_named_segments"
-PROBLEM_TYPE_ID: Final[str] = "slopes_of_named_segments"
+PROBLEM_TYPE_ID: Final[str] = "slope_from_two_points"
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

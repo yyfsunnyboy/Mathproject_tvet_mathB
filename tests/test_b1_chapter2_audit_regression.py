@@ -207,3 +207,13 @@ def test_isolated_second_chapter_dashboard_and_three_section_grading(tmp_path,mo
         if isinstance(raw,dict):body["answers"]=raw
         result=client.post("/check_answer",json=body)
         assert result.status_code==200 and result.get_json()["correct"] is True,result.get_json()
+
+
+def test_chapter2_mastery_denominator_counts_tasks_not_component_count():
+    from core.practice_type_mastery import list_required_problem_types
+
+    expected = (4, 2, 4, 4, 1, 3, 3, 9, 5, 2)
+    actual = tuple(len(list_required_problem_types(_skill(suffix).SKILL_ID))
+                   for suffix in CHAPTER_SKILLS)
+    assert actual == expected
+    assert sum(len(_skill(suffix).GENERATOR_KEYS) for suffix in CHAPTER_SKILLS) == 89

@@ -49,4 +49,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload.setdefault("problem_type_id", PROBLEM_TYPE_ID)
     payload.setdefault("presentation_mode", PRESENTATION_MODE)
     payload["answer_type"] = ANSWER_TYPE
+    payload["problem_type_id"] = 'quadratic_extremum_build_model'
     return payload

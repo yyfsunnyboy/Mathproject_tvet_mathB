@@ -17,7 +17,7 @@
                 style="width: {{ skill_card.recent_accuracy }}%"></div>
         </div>
         {% if skill_card.progress_mode == 'problem_type_mastery' %}
-        <small data-mastery-field="streak" title="已掌握的題型數／本題型總數">{% if skill_card.binding_issue %}暫無可練習題型{% else %}已掌握題型 {{ skill_card.current_streak }}/{{ skill_card.pass_target }}{% endif %}</small>
+        <small data-mastery-field="streak" title="已掌握的題型數／本題型總數">{% if skill_card.binding_issue %}暫無可練習題型{% else %}已掌握題型 {{ skill_card.current_streak }}/{{ skill_card.pass_target }}{% if skill_card.template_count %} · 可練習模板 {{ skill_card.template_count }} 個{% endif %}{% endif %}</small>
         {% elif skill_card.binding_issue %}
         <small data-mastery-field="streak">連續答對 {{ skill_card.current_streak }} / 暫無門檻</small>
         {% else %}

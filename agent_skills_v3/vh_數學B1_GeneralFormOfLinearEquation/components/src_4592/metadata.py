@@ -13,7 +13,7 @@ LINE_TYPE: Final[str] = "parallel_line_slope"
 
 TARGET_TASK: Final[str] = "parallel_line_slope"
 TEMPLATE_SLOT: Final[str] = "parallel_line_slope"
-PROBLEM_TYPE_ID: Final[str] = "parallel_line_slope"
+PROBLEM_TYPE_ID: Final[str] = "slope_from_general_form"
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"
