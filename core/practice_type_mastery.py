@@ -4,7 +4,7 @@
 Non-B1 curricula keep the legacy consecutive-correct streak. This module is the
 authoritative source for B1 practice-page ``X/Y`` progress where:
   X = distinct MASTERED problem_type_id values
-  Y = runtime-usable problem_type_id count from generator inventory
+  Y = runtime-usable required problem_type_id count from generator inventory
 """
 
 from __future__ import annotations
@@ -156,24 +156,65 @@ def clear_question_assisted(session: Any, question_uid: str) -> None:
         pass
 
 
+# Remainder Theorem checks eight different capabilities. Other published
+# presentation modes / advanced techniques stay selectable, but do not gate mastery.
+_REMAINDER_SKILL_ID = "vh_數學B1_RemainderTheorem"
+_REMAINDER_CORE_TYPES = frozenset({
+    "remainder_theorem_state_symbolic",
+    "remainder_theorem_direct_eval_written",
+    "remainder_theorem_find_single_param_choice",
+    "remainder_theorem_find_params_written",
+    "remainder_theorem_quadratic_divisor",
+    "remainder_theorem_combined_ops_choice",
+    "division_algorithm_reconstruct_eval",
+    "remainder_theorem_shifted_eval_written",
+})
+_REMAINDER_OPTIONAL_LABELS = {
+    "polynomial_remainder_param_solve_written": "已知二次式的餘式，反求係數",
+    "polynomial_remainder_of_square_divisibility_choice": "平方除式與餘式的整除條件（選擇）",
+    "remainder_theorem_high_deg_value_written": "綜合除法求高次多項式的值（填答）",
+    "remainder_theorem_high_deg_value_choice": "綜合除法求高次多項式的值（選擇）",
+    "remainder_theorem_power_composition_written": "先求底數的餘式，再取冪",
+    "remainder_theorem_parity_eval_choice": "代入 −1 判斷奇偶次方（選擇）",
+    "remainder_theorem_find_params_choice": "用兩個餘式條件反求係數（選擇）",
+    "remainder_theorem_combined_ops_written": "由兩個已知餘式求冪次和的餘式",
+}
+
+
+def has_optional_practice(skill_id: str) -> bool:
+    return str(skill_id or "").strip() == _REMAINDER_SKILL_ID
+
+
+def optional_practice_types(skill_id: str) -> dict[str, str]:
+    if not has_optional_practice(skill_id):
+        return {}
+    from core.gencode.services.generator_problem_type_inventory import inventory_skill_generator_problem_types
+
+    available = {normalize_type_id(pt) for pt in (
+        inventory_skill_generator_problem_types(skill_id).get("usable_problem_type_ids") or []
+    )}
+    return {pt: label for pt, label in _REMAINDER_OPTIONAL_LABELS.items() if pt in available}
+
+
 def list_required_problem_types(skill_id: str) -> list[str]:
     """Runtime-usable problem_type_id list for the skill (deduped, normalized)."""
     from core.gencode.services.generator_problem_type_inventory import (
         inventory_skill_generator_problem_types,
     )
 
-    return _required_types_from_inventory(inventory_skill_generator_problem_types(skill_id))
+    return _required_types_from_inventory(skill_id, inventory_skill_generator_problem_types(skill_id))
 
 
-def _required_types_from_inventory(inv: dict[str, Any]) -> list[str]:
+def _required_types_from_inventory(skill_id: str, inv: dict[str, Any]) -> list[str]:
     if inv.get("is_outline"):
         return []
     ids = inv.get("usable_problem_type_ids") or []
     out: list[str] = []
     seen: set[str] = set()
+    required_subset = _REMAINDER_CORE_TYPES if has_optional_practice(skill_id) else None
     for raw in ids:
         pt = normalize_type_id(str(raw or ""))
-        if not pt or pt in seen:
+        if not pt or pt in seen or (required_subset is not None and pt not in required_subset):
             continue
         seen.add(pt)
         out.append(pt)
@@ -574,7 +615,7 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     from core.gencode.services.generator_problem_type_inventory import inventory_skill_generator_problem_types
 
     inventory = inventory_skill_generator_problem_types(skill_id)
-    required = _required_types_from_inventory(inventory)
+    required = _required_types_from_inventory(skill_id, inventory)
     total = len(required)
     rows_by_type: dict[str, Any] = {}
     if total and user_id:

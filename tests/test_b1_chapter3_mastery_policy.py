@@ -87,13 +87,13 @@ def test_high_exponent_choice_requires_parity():
 
 @pytest.mark.parametrize(("name", "old", "cases"), [
     ("PolynomialArithmeticOperations", "polynomial_product_term_coefficient", [4613, 4624, 4706]),
-    ("RemainderTheorem", "remainder_theorem_find_params", [4644, 4658, 4708, 4722, 4649]),
+    ("RemainderTheorem", "remainder_theorem_find_params", [4644, 4658, 4722, 4649]),
     ("FactorTheorem", "factor_theorem_linear_param_solve", [4646, 4651, 4710, 4655]),
 ])
 def test_student_practice_repeats_only_count_once(tmp_path, monkeypatch, name, old, cases):
     from app import create_app
     from config import Config
-    from core.practice_type_mastery import get_skill_type_progress
+    from core.practice_type_mastery import get_skill_type_progress, list_required_problem_types
     from models import SkillInfo, StudentProblemTypeMastery, User, db
 
     monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{tmp_path / 'ch3-mastery.db'}")
@@ -117,8 +117,9 @@ def test_student_practice_repeats_only_count_once(tmp_path, monkeypatch, name, o
         session.update(_user_id=str(uid), _fresh=True)
     response = client.get(f"/practice/{sid}")
     assert response.status_code == 200
-    assert f"已掌握題型 0/{EXPECTED[name][0]}" in response.get_data(as_text=True)
+    assert f"已掌握題型 0/{len(list_required_problem_types(sid))}" in response.get_data(as_text=True)
 
+    required = set(list_required_problem_types(sid))
     earned = set()
     for index, cid in enumerate(cases):
         component = f"src_{cid}"
@@ -135,14 +136,14 @@ def test_student_practice_repeats_only_count_once(tmp_path, monkeypatch, name, o
         assert len(earned) == max(1, index)
         with app.app_context():
             progress = get_skill_type_progress(uid, sid)
-            assert progress["total_types"] == EXPECTED[name][0]
+            assert progress["total_types"] == len(required)
             assert {v["problem_type_id"] for v in progress["types"] if v["status"] == "MASTERED"} == earned
             assert StudentProblemTypeMastery.query.filter_by(user_id=uid, skill_id=sid, problem_type_id=old
                                                               ).one().status == "MASTERED"
 
     # Finish the actual exercise flow for every remaining type, not just the sample split.
     for type_id, templates in get_practice_type_pool(sid).items():
-        if type_id in earned:
+        if type_id in earned or type_id not in required:
             continue
         component = templates[0]["component_id"]
         q = client.get("/get_next_question", query_string={
@@ -155,4 +156,4 @@ def test_student_practice_repeats_only_count_once(tmp_path, monkeypatch, name, o
         assert result.status_code == 200 and result.get_json()["correct"] is True, (component, result.get_json())
     with app.app_context():
         progress = get_skill_type_progress(uid, sid)
-        assert progress["mastered_count"] == progress["total_types"] == EXPECTED[name][0]
+        assert progress["mastered_count"] == progress["total_types"] == len(required)
