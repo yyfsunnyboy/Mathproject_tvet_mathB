@@ -116,7 +116,7 @@ def test_student_progress_and_revisiting_multiple_stages(practice_session):
             client = app.test_client()
             with client.session_transaction() as sess:
                 sess.update(_user_id=str(uid), _fresh=True)
-            assert "基礎 5/5（已完成）" in client.get(page).get_data(as_text=True)
+            assert "基礎 5/5 ✓" in client.get(page).get_data(as_text=True)
             before = out["mastered_types"]
             q, review_out = _grade(client, skill, _next(client, review_stage="basic"))
             assert q["practice_stage"] == "basic" and review_out["mastered_types"] == before
