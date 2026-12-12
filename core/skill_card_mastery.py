@@ -251,6 +251,11 @@ def build_skill_card_mastery(
             if str(skill_id).startswith("vh_數學B1_"):
                 card["template_count"] = int(mp.get("template_count") or 0)
             card["current_streak"] = mastered
+            if mp.get("stages"):
+                card["practice_stage_label"] = "｜".join(
+                    f"{stage['label']} {stage['mastered']}/{stage['total']}"
+                    for stage in mp["stages"]
+                )
             if is_known_empty_shell_skill(skill_id):
                 card["binding_issue"] = True
                 card["binding_issue_code"] = "empty_shell_no_runtime"

@@ -784,16 +784,7 @@ def _practice_type_rotation_pool(
     if module is None:
         return None
     try:
-        pool = load_section_pool(skill_id, module=module)
-        from core.practice_type_mastery import has_optional_practice, list_required_problem_types, normalize_type_id
-
-        if has_optional_practice(skill_id):
-            required = set(list_required_problem_types(skill_id))
-            pool["types"] = {
-                key: rows for key, rows in pool["types"].items()
-                if normalize_type_id(key) in required
-            }
-        return pool
+        return load_section_pool(skill_id, module=module)
     except Exception:
         current_app.logger.exception("[PRACTICE type_rotation] pool build failed skill_id=%s", skill_id)
         return None
@@ -1515,8 +1506,8 @@ def _emit_check_result(
                     record_type_attempt,
                 )
 
-                if is_b1_type_mastery_skill(skill_id):
-                    cq = ctx.get("current_question") if isinstance(ctx.get("current_question"), dict) else {}
+                cq = ctx.get("current_question") if isinstance(ctx.get("current_question"), dict) else {}
+                if is_b1_type_mastery_skill(skill_id) and not cq.get("remainder_stage_review"):
                     meta = cq.get("metadata") if isinstance(cq.get("metadata"), dict) else {}
                     pt = str(
                         cq.get("problem_type_id")
@@ -1604,6 +1595,8 @@ def _emit_check_result(
                 out["volume_just_completed"] = bool(completion.get("volume_just_completed"))
                 out["celebration_kind"] = str(completion.get("celebration_kind") or "skill")
                 out["progress_display"] = str(mp.get("display_label") or "")
+                if mp.get("stages"):
+                    out["practice_stages"] = mp["stages"]
                 next_skill = completion.get("next_nav") or completion.get("next_skill")
                 out["dashboard_url"] = url_for("dashboard")
                 if isinstance(next_skill, dict):
@@ -2415,13 +2408,25 @@ def practice(skill_id):
     from models import TextbookExample
 
     streak_without_target = skill_has_selfcheck_rows(TextbookExample.query.filter_by(skill_id=skill_id).all())
-    from core.practice_type_mastery import optional_practice_types
+    from core.remainder_practice_stages import SKILL_ID as REMAINDER_SKILL, pick_stage
 
-    optional_types = optional_practice_types(skill_id) if not chapter_review else {}
-    selected_optional_type = request.args.get("optional_type", "").strip()
+    stages = []
+    selected_review = ""
+    active_stage = None
+    if skill_id == REMAINDER_SKILL and not chapter_review:
+        from core.practice_type_mastery import get_skill_type_progress
+
+        user_id = int(current_user.id) if current_user.is_authenticated and not is_guest_demo() else 0
+        stages = get_skill_type_progress(user_id, skill_id)["stages"]
+        desired_review = request.args.get("review_stage", "").strip()
+        if desired_review and not pick_stage(stages, desired_review):
+            return redirect(url_for("practice.practice", skill_id=skill_id))
+        selected_review = desired_review
+        active_stage = pick_stage(stages, selected_review)
     return render_template('index.html',
-                           optional_practice_types=optional_types,
-                           selected_optional_label=optional_types.get(selected_optional_type, ""),
+                           remainder_stages=stages,
+                           remainder_active_stage=active_stage,
+                           remainder_review_stage=selected_review,
                            streak_without_target=streak_without_target,
                            chapter_review=chapter_review,
                            skill_id=skill_id,
@@ -2828,18 +2833,31 @@ def next_question():
     current_app.logger.info("[GENCODE WEB RUNTIME] skill_id=%s", request.args.get('skill', ''))
     current_app.logger.info("[GENCODE WEB RUNTIME] decoded_skill_id=%s", skill_id)
     problem_type = request.args.get('problem_type', '')
-    from core.practice_type_mastery import has_optional_practice, optional_practice_types
-
-    optional_type = request.args.get("optional_type", "").strip()
-    if optional_type:
-        if request.args.get("chapter_review") or optional_type not in optional_practice_types(skill_id):
-            return jsonify({"error": "這個選練題型目前無法使用。"}), 400
-        problem_type = optional_type
     requested_component_id = (
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
-    if optional_type and (requested_component_id or request.args.get("textbook_example_id") or request.args.get("mistake_id")):
-        return jsonify({"error": "選練不能與指定例題或錯題複習合用。"}), 400
+    from core.remainder_practice_stages import SKILL_ID as REMAINDER_SKILL, pick_stage
+
+    review_stage = request.args.get("review_stage", "").strip()
+    explicit_request = (
+        problem_type or requested_component_id or request.args.get("textbook_example_id")
+        or request.args.get("mistake_id") or request.args.get("chapter_review")
+    )
+    if review_stage and (skill_id != REMAINDER_SKILL or explicit_request):
+        return jsonify({"error": "這個複習段落目前無法使用。"}), 400
+    selected_stage = None
+    if skill_id == REMAINDER_SKILL and not explicit_request and (mode == "type_rotation" or review_stage):
+        from core.practice_type_mastery import get_skill_type_progress
+
+        user_id = 0 if is_guest_demo() else int(current_user.id)
+        stages = get_skill_type_progress(user_id, skill_id)["stages"]
+        selected_stage = pick_stage(stages, review_stage)
+        if not selected_stage:
+            return jsonify({"error": "這個複習段落目前無法使用。"}), 400
+        if review_stage or selected_stage["complete"]:
+            problem_type = random.choice(selected_stage["types"])
+        else:
+            problem_type = selected_stage["pending"][0]
     variant = request.args.get('variant', B4_TREE_DIAGRAM_DEFAULT_VARIANT)
     tree_diagram_index = request.args.get('tree_diagram_index', type=int)
     pascal_triangle_index = request.args.get('pascal_triangle_index', type=int)
@@ -3089,7 +3107,6 @@ def next_question():
         if (
             request.args.get("mode", "").strip() == "type_rotation"
             and request.args.get("chapter_review", "").strip() != "1"
-            and not has_optional_practice(skill_id)
             and not requested_component_id
             and not str(problem_type or "").strip()
             and review_entry is None
@@ -3373,7 +3390,7 @@ def next_question():
                         # mode=type_rotation (student practice page) serves one question per
                         # practice type; it falls back to curriculum_sequence (the default)
                         # when the section has no reliable type metadata.
-                        p_mode = "type_rotation" if optional_type else request.args.get("mode", "").strip()
+                        p_mode = "type_rotation" if selected_stage else request.args.get("mode", "").strip()
                         picked_component_id = None
                         if (
                             p_mode == "type_rotation"
@@ -3400,10 +3417,6 @@ def next_question():
                             finally:
                                 raw_conn.close()
 
-                            if has_optional_practice(skill_id) and not requested_component_id and not str(problem_type or "").strip():
-                                core_pool = _practice_type_rotation_pool(skill_id, mod) or {}
-                                core_components = {row["component_id"] for rows in core_pool.get("types", {}).values() for row in rows}
-                                sorted_keys = [key for key in sorted_keys if key in core_components]
                             if sorted_keys:
                                 session_key = f"v3_sequence_{skill_id}"
                                 seq_data = session.get(session_key)
@@ -3499,6 +3512,9 @@ def next_question():
                 type_rotation_pick["type_key"] if type_rotation_pick else ""
             )
 
+        if selected_stage:
+            session_data["remainder_stage"] = selected_stage["id"]
+            session_data["remainder_stage_review"] = bool(review_stage)
         set_current(skill_id, session_data)
         stored_current = get_current()
         session_data["question_uid"] = stored_current.get("question_uid", "")
@@ -3532,6 +3548,7 @@ def next_question():
             "consecutive_correct": consecutive,
             "pass_target": pass_target_for_payload,
             "progress_mode": progress_mode_for_payload,
+            "remainder_stage": selected_stage["id"] if selected_stage else None,
             "mastered_types": consecutive if progress_mode_for_payload == "problem_type_mastery" else None,
             "total_types": pass_target_for_payload if progress_mode_for_payload == "problem_type_mastery" else None,
             "current_level": difficulty_level,
