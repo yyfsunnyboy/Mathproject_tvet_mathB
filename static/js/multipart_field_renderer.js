@@ -57,7 +57,7 @@
         const normalizeGroupMarker = (raw) => {
             const text = String(raw || "").trim();
             if (!text) return "";
-            const generic = text.match(GENERIC_PART_LABEL);
+            const generic = genericPartMarker(text);
             return generic ? `(${Number(generic[1])})` : text;
         };
         if (Array.isArray(ui.field_groups) && ui.field_groups.length > 0) {
@@ -91,13 +91,17 @@
 
     // Positional names such as part_1 / Part 1 / 欄位 1 / 第（1）小題 carry no
     // meaning for students; they are shown as (1).  Semantic labels pass through.
-    const GENERIC_PART_LABEL = /^(?:part|欄位|第)?[\s_\-]*[\(（]?\s*(\d{1,2})\s*[\)）]?[\s_\-]*(?:小題|題)?$/i;
+    const GENERIC_PART_LABEL = /^(?:part|欄位|小題|第)?[\s_-]*\(?\s*(\d{1,2})\s*\)?[\s_-]*(?:小題|題)?$/i;
     const SIGNED_PART_LABEL = /^part[\s_\-]*(\d{1,2})[\s_\-]+(pos|neg)$/i;
+
+    function genericPartMarker(text) {
+        return String(text || "").trim().normalize("NFKC").match(GENERIC_PART_LABEL);
+    }
 
     function studentLabel(text, fallbackIndex) {
         const raw = String(text == null ? "" : text).trim();
         if (!raw) return `(${fallbackIndex + 1})`;
-        const generic = raw.match(GENERIC_PART_LABEL);
+        const generic = genericPartMarker(raw);
         if (generic) return `(${Number(generic[1])})`;
         const signed = raw.match(SIGNED_PART_LABEL);
         if (signed) return `(${Number(signed[1])}) ${signed[2].toLowerCase() === "pos" ? "正" : "負"}`;
@@ -337,13 +341,17 @@
         return marker ? marker[1] + " \\(" + marker[2] + "\\)" : "\\(" + raw + "\\)";
     }
 
-    function appendField(container, part, index, groupLabel) {
+    function appendField(container, part, index, groupLabel, singleAnswer) {
         const row = document.createElement("div");
         row.className = "multi-part-row" + (part.input_type === "canvas" ? " multi-part-row--canvas" : "");
         const fieldKey = String(part.key || part.field_key || `part_${index + 1}`);
         const prompt = figureSlotDisplayLabel(part, index);
         const control = createControl(part, index);
-        if (groupLabel && prompt === groupLabel) {
+        if (singleAnswer && !/^(?:fig|cmp)\d+$/i.test(fieldKey) && genericPartMarker(prompt)) {
+            // Leave the single answer control/answer key intact and keep a
+            // name for assistive technology without wasting a visual label.
+            control.setAttribute("aria-label", groupLabel || "答案");
+        } else if (groupLabel && prompt === groupLabel) {
             control.setAttribute("aria-label", prompt);
         } else {
             const label = document.createElement("label");
@@ -357,9 +365,9 @@
 
     // Consecutive independent canvases share one strip: side by side while they fit, wrapping below each other,
     // and always on a line of their own so numeric fields never float beside a canvas.
-    function appendPartField(container, part, index, groupLabel) {
+    function appendPartField(container, part, index, groupLabel, singleAnswer) {
         if (part.input_type !== "canvas") {
-            appendField(container, part, index, groupLabel);
+            appendField(container, part, index, groupLabel, singleAnswer);
             return;
         }
         let strip = container.lastElementChild;
@@ -368,7 +376,7 @@
             strip.className = "multi-part-canvas-strip";
             container.appendChild(strip);
         }
-        appendField(strip, part, index, groupLabel);
+        appendField(strip, part, index, groupLabel, singleAnswer);
     }
 
     function render(container, payload) {
@@ -388,7 +396,11 @@
                 { label: "(2) 看下方計算紙圖①、圖②，比較 m1 與 m2", fields: cmpParts },
             ]
             : null;
-        const groups = autoGroups || buildGroups(payload, parts);
+        const singleAnswer = parts.length === 1;
+        const groups = (autoGroups || buildGroups(payload, parts)).map((group) => ({
+            ...group,
+            label: singleAnswer && genericPartMarker(group.label) ? "" : group.label,
+        }));
         const useGroupedLayout = groups.length > 1
             || (groups[0] && groups[0].label)
             || (groups[0] && groups[0].fields && groups[0].fields.length > 1);
@@ -404,13 +416,13 @@
                     groupWrap.appendChild(groupLabel);
                 }
                 group.fields.forEach((sq) => {
-                    appendPartField(groupWrap, sq, globalIndex, group.label);
+                    appendPartField(groupWrap, sq, globalIndex, group.label, singleAnswer);
                     globalIndex += 1;
                 });
                 container.appendChild(groupWrap);
             });
         } else {
-            parts.forEach((part, index) => appendPartField(container, part, index));
+            parts.forEach((part, index) => appendPartField(container, part, index, "", singleAnswer));
         }
         return { fields: parts, groups };
     }

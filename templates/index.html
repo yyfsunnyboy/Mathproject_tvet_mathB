@@ -2240,7 +2240,7 @@
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=b2-triangle-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=compact-figure-1"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=tutor-math-1"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-6-trig-labels"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-7-part-markers"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-mathjax-ready-20261119"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
@@ -6305,17 +6305,19 @@ span[style*="粗細"],
             subquestionsContainer.style.display = 'none';
         }
 
+        function genericPracticePartMarker(value) {
+            return String(value || '').trim().normalize('NFKC')
+                .match(/^(?:part|欄位|小題|第)?[\s_-]*\(?\s*(\d{1,2})\s*\)?[\s_-]*(?:小題|題)?$/i);
+        }
+
         function buildMultiPartFieldGroups(payload, subqs) {
             const ui = (payload && payload.ui_contract)
                 || ((payload && payload.answer_contract && payload.answer_contract.ui_contract) || {});
             const normalizeGroupMarker = (raw) => {
                 const text = String(raw || '').trim();
                 if (!text) return '';
-                if (/^[\(（]\s*\d+\s*[\)）]$/.test(text)) {
-                    return `(${text.replace(/[^\d]/g, '')})`;
-                }
-                if (/^\d+$/.test(text)) return `(${text})`;
-                return text;
+                const generic = genericPracticePartMarker(text);
+                return generic ? `(${Number(generic[1])})` : text;
             };
             if (Array.isArray(ui.field_groups) && ui.field_groups.length > 0) {
                 return ui.field_groups.map((group) => {
@@ -6363,7 +6365,7 @@ span[style*="粗細"],
             const raw = String(
                 (part && (part.display_label || part.math_label || part.label || part.prompt)) || key || ''
             ).trim();
-            const generic = raw.match(/^(?:part|欄位|第)?[\s_\-]*[\(（]?\s*(\d{1,2})\s*[\)）]?[\s_\-]*(?:小題|題)?$/i);
+            const generic = genericPracticePartMarker(raw);
             return !raw ? `(${fallbackIndex + 1})` : (generic ? `(${Number(generic[1])})` : raw);
         }
 
@@ -6407,20 +6409,26 @@ span[style*="粗細"],
             return input;
         }
 
-        function appendMultiPartField(container, part, index) {
+        function appendMultiPartField(container, part, index, singleAnswer, groupLabel = "") {
             const row = document.createElement('div');
             row.className = 'multi-part-row';
-            const label = document.createElement('label');
-            const fieldKey = String(part.key || part.field_key || `part_${index + 1}`);
             const prompt = figureSlotDisplayLabel(part, index);
-            label.textContent = prompt;
-            label.setAttribute('for', `multi-part-input-${fieldKey}`);
-            row.appendChild(label);
-            row.appendChild(createMultiPartControl(part, index));
+            const input = createMultiPartControl(part, index);
+            if (singleAnswer && /^\(\d{1,2}\)$/.test(prompt)) {
+                input.setAttribute('aria-label', groupLabel || '答案');
+            } else if (groupLabel && prompt === groupLabel) {
+                input.setAttribute('aria-label', prompt);
+            } else {
+                const label = document.createElement('label');
+                label.textContent = prompt;
+                label.setAttribute('for', input.id);
+                row.appendChild(label);
+            }
+            row.appendChild(input);
             container.appendChild(row);
         }
 
-        function renderGroupedMultiPartInputs(payload, groups) {
+        function renderGroupedMultiPartInputs(payload, groups, singleAnswer) {
             let globalIndex = 0;
             groups.forEach((group) => {
                 const groupWrap = document.createElement('div');
@@ -6432,7 +6440,7 @@ span[style*="粗細"],
                     groupWrap.appendChild(groupLabel);
                 }
                 group.fields.forEach((sq) => {
-                    appendMultiPartField(groupWrap, sq, globalIndex);
+                    appendMultiPartField(groupWrap, sq, globalIndex, singleAnswer, group.label);
                     globalIndex += 1;
                 });
                 subquestionsContainer.appendChild(groupWrap);
@@ -6476,16 +6484,21 @@ span[style*="粗細"],
                 ]
                 : null;
             const legacySubqs = Array.isArray(payload.subquestions) ? payload.subquestions : [];
-            const groups = autoGroups
-                || buildMultiPartFieldGroups(payload, parts.length ? parts : legacySubqs);
+            const singleAnswer = parts.length === 1;
+            const groups = (autoGroups
+                || buildMultiPartFieldGroups(payload, parts.length ? parts : legacySubqs))
+                .map(group => ({
+                    ...group,
+                    label: singleAnswer && genericPracticePartMarker(group.label) ? '' : group.label,
+                }));
             const useGroupedLayout = groups.length > 1
                 || (groups[0] && groups[0].label)
                 || (groups[0] && groups[0].fields && groups[0].fields.length > 1);
             if (useGroupedLayout) {
-                renderGroupedMultiPartInputs(payload, groups);
+                renderGroupedMultiPartInputs(payload, groups, singleAnswer);
             } else {
                 parts.forEach((part, index) => {
-                    appendMultiPartField(subquestionsContainer, part, index);
+                    appendMultiPartField(subquestionsContainer, part, index, singleAnswer);
                 });
             }
             if (answerInput) {
