@@ -42,9 +42,9 @@
     <!-- Local vendored MathLive + Tap-First Bottom Drawer Math Keyboard (zero external CDN). -->
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-2-fit">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-3-fit">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-2"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-3"></script>
     <style>
         /* === 全局樣式 === */
         * {
@@ -1910,8 +1910,8 @@
 
             .container {
                 flex: 1 1 auto;
-                height: calc(100dvh - var(--app-navbar-h));
-                max-height: calc(100dvh - var(--app-navbar-h));
+                height: calc(100dvh - var(--app-navbar-h) - var(--ml-drawer-space, 0px));
+                max-height: calc(100dvh - var(--app-navbar-h) - var(--ml-drawer-space, 0px));
                 overflow: hidden;
             }
 
@@ -2234,7 +2234,7 @@
         }
     </style>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-8-ipad-toolbar">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-9-phone-toolbar">
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=tiered-fee-axis-1"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=b2-triangle-1-ios12"></script>

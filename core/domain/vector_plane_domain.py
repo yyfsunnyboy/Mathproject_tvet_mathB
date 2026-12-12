@@ -979,21 +979,33 @@ def build_vector_plane_matrix(
         explanation = [r"垂直條件：$\vec{a}\cdot\vec{b}=0$。"]
 
     elif op == COSINE_FROM_DOT_OP:
-        if payload.get("angle_choice"):
-            angle, direction = rng.choice([(0,(1,0)),(45,(1,1)),(90,(0,1)),(135,(-1,1)),(180,(-1,0))])
-            scale_a, scale_b = rng.randint(1, 6), rng.randint(1, 6)
-            # Quarter turns keep the angle but vary all four quadrants.
-            ax, ay = scale_a, 0
-            bx, by = scale_b * direction[0], scale_b * direction[1]
-            for _ in range(rng.randrange(4)):
-                ax, ay, bx, by = -ay, ax, -by, bx
-            payload.update(a=[ax, ay], b=[bx, by], angle_degrees=angle)
-            answer_value = rf"{angle}^\circ"
-            options = [rf"{i}^\circ" for i in (0, 45, 90, 135, 180) if i != angle]
-            choice_meta = _choice_payload(answer_value, rng.sample(options, 3), rng)
+        if payload.get("angle_choice") or payload.get("angle_written"):
+            if "a" not in payload or "b" not in payload:
+                direction = rng.choice([(1,0),(1,1),(0,1),(-1,1),(-1,0)])
+                scale_a, scale_b = rng.randint(1, 6), rng.randint(1, 6)
+                # Quarter turns keep the angle but vary all four quadrants.
+                ux, uy = (rng.choice(((1, 2), (1, 3), (2, 1), (3, 2)))
+                          if payload.get("angle_written") else (1, 0))
+                ax, ay = scale_a * ux, scale_a * uy
+                bx = scale_b * (direction[0] * ux - direction[1] * uy)
+                by = scale_b * (direction[0] * uy + direction[1] * ux)
+                for _ in range(rng.randrange(4)):
+                    ax, ay, bx, by = -ay, ax, -by, bx
+                payload.update(a=[ax, ay], b=[bx, by])
+            ax, ay = _as_pair(payload["a"])
+            bx, by = _as_pair(payload["b"])
+            cosine = compute_cosine_of_angle_from_dot(a=payload["a"], b=payload["b"])
+            angle = sp.simplify(sp.deg(sp.acos(sp.sympify(cosine["canonical"]))))
+            payload["angle_degrees"] = int(angle) if angle.is_Integer else angle
+            answer_value = canonical_exact(angle)
+            answer_type = "expression"
+            if payload.get("angle_choice"):
+                answer_value = rf"{angle}^\circ"
+                options = [rf"{i}^\circ" for i in (0, 45, 90, 135, 180) if i != angle]
+                choice_meta = _choice_payload(answer_value, rng.sample(options, 3), rng)
             question = (
                 f"已知 $\\vec{{a}}={latex_pair(ax, ay)}$、$\\vec{{b}}={latex_pair(bx, by)}$，"
-                "試求兩向量的夾角。"
+                "試求兩向量的夾角。角度以度為單位。"
             )
             parts = {"angle": answer_value}
             result = {"canonical": answer_value, "angle_degrees": angle}

@@ -154,3 +154,12 @@ def test_student_http_grades_shown_figure_and_native_option(tmp_path, monkeypatc
             body["answers"]=expected
         grade=client.post("/check_answer", json=body)
         assert grade.status_code==200 and grade.get_json()["correct"], grade.get_json()
+
+
+@pytest.mark.parametrize("eid, precisions", [(11561, [9, 8]), (11571, [8, 8])])
+def test_calculator_items_show_their_checker_rounding_precision(eid, precisions):
+    q = item("CalculatingFunctionValuesUsingCalculator", eid)
+    parts = q["answer_contract"]["parts"]
+    assert [p["precision"] for p in parts] == precisions
+    for precision in set(precisions):
+        assert f"小數點後第 {precision} 位" in q["question_text"]

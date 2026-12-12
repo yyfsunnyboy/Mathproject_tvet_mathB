@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
+import sympy as sp
+
 from core.domain.trigonometry_law_of_cosines_domain import (
     SIDE_BY_COSINES_OP,
     build_trigonometry_law_of_cosines_matrix,
@@ -58,6 +60,12 @@ def _triangle_diagram_spec(operation: str, givens: dict[str, Any]) -> dict[str, 
     }
 
 
+def _sines_givens_are_oblique(givens: dict[str, Any]) -> bool:
+    a = sp.Rational(str(givens["known_angle_degrees"]))
+    c = sp.Rational(str(givens["target_angle_degrees"]))
+    return 90 not in (a, 180 - a - c, c)
+
+
 def build_trigonometry_oblique_triangle_measurement_matrix(
     *,
     operation: str | None = None,
@@ -78,13 +86,22 @@ def build_trigonometry_oblique_triangle_measurement_matrix(
     raw.pop("composition_skill", None)
 
     if op == SIDE_BY_SINES_OP:
-        matrix = build_trigonometry_law_of_sines_matrix(
-            operation=op,
-            seed=seed,
-            curriculum_profile=curriculum_profile,
-            difficulty_profile=difficulty_profile,
-            **raw,
-        )
+        explicit = {"known_angle_degrees", "target_angle_degrees"} <= raw.keys()
+        if explicit and not _sines_givens_are_oblique(raw):
+            raise ValueError("oblique_triangle_requires_nonright_angles")
+        for offset in range(24):
+            candidate = build_trigonometry_law_of_sines_matrix(
+                operation=op,
+                seed=(seed if seed is not None else 0) + offset,
+                curriculum_profile=curriculum_profile,
+                difficulty_profile=difficulty_profile,
+                **raw,
+            )
+            if _sines_givens_are_oblique(candidate["givens"]):
+                matrix = candidate
+                break
+        else:
+            raise RuntimeError("oblique_triangle_non_right_sample_exhausted")
     else:
         matrix = None
         for offset in range(24):
@@ -111,7 +128,7 @@ def build_trigonometry_oblique_triangle_measurement_matrix(
     if not raw.get("question_text"):
         q = str(matrix.get("question_text") or matrix.get("question") or "")
         rewritten = (
-            q.replace("已知△ABC中", "測量非直角△ABC，已知")
+            q.replace("已知△ABC中，", "測量非直角△ABC，已知 ")
             .replace("在△ABC中，已知", "測量非直角△ABC，已知")
             .replace("設△ABC的三邊長", "測量非直角△ABC，三邊長")
         )
@@ -127,7 +144,7 @@ def validate_trigonometry_oblique_triangle_measurement_matrix(matrix: dict[str, 
         # Strip facade-only facts for delegate validate rebuild equality.
         # Delegate validators rebuild from givens+operation and compare answers.
         if op == SIDE_BY_SINES_OP:
-            return validate_trigonometry_law_of_sines_matrix(matrix)
+            return _sines_givens_are_oblique(matrix["givens"]) and validate_trigonometry_law_of_sines_matrix(matrix)
         if op == SIDE_BY_COSINES_OP:
             return validate_trigonometry_law_of_cosines_matrix(matrix)
         return False
