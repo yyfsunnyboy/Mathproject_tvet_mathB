@@ -805,13 +805,20 @@ def dispatch_generate(
     **kwargs: Any,
 ) -> dict[str, Any]:
     """Thin-facade entry: delegate generate to sandbox V3 skill router."""
+    from core.b2_mastery_taxonomy import PREFIX as B2_PREFIX, apply_b2_mastery_payload, apply_b2_mastery_specs
+
     _ = difficulty
+    b2 = skill_id.startswith(B2_PREFIX)
+    requested_cid = component_id or kwargs.pop("component_id", None)
+    requested_type = problem_type_id or kwargs.pop("problem_type_id", None)
+    if b2:
+        # Select the public mastery type, but send the chosen component—not the
+        # new teaching ID—to the private mathematical generator.
+        specs = apply_b2_mastery_specs(skill_id, generator_specs)
+    else:
+        specs = generator_specs
     resolved_component_id = resolve_component_dispatch(
-        generator_specs,
-        generator_keys,
-        component_id=component_id or kwargs.pop("component_id", None),
-        problem_type_id=problem_type_id or kwargs.pop("problem_type_id", None),
-        seed=seed,
+        specs, generator_keys, component_id=requested_cid, problem_type_id=requested_type, seed=seed,
     )
     router = _load_v3_skill_router(skill_id, v3_package_root)
     generate_fn = getattr(router, "generate", None)
@@ -821,13 +828,14 @@ def dispatch_generate(
     if resolved_component_id:
         router_kwargs["component_id"] = resolved_component_id
     effective_problem_type_id = str(problem_type_id or router_kwargs.pop("problem_type_id", "") or "").strip()
-    if effective_problem_type_id:
+    if effective_problem_type_id and not b2:
         router_kwargs["problem_type_id"] = effective_problem_type_id
     payload = generate_fn(level=level, seed=seed, **router_kwargs)
     if isinstance(payload, dict):
         # The production facade owns the skill identity. Individual component
         # generators may omit it, but every outward payload must carry it.
         payload.setdefault("skill_id", skill_id)
+        payload = apply_b2_mastery_payload(skill_id, payload)
         selected_component_id = str(payload.get("component_id") or "")
         selected_problem_type_id = str(payload.get("problem_type_id") or "")
         selected_index = -1

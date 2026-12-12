@@ -537,6 +537,30 @@ def build_gap_matrix(
         answer_type = "multi_part"
         explanation = ["比較方向與長度（或坐標比）決定實數倍數。"]
 
+    elif op == SECTION_POINT_OP and payload.get("collinear_section"):
+        # Source 11748: the endpoint differences lie on one oriented segment.
+        positions = {"A": 0, "C": 1, "D": 2, "B": 3}
+        base = rng.choice(("AC", "AB"))
+        targets = ("AD", "BD") if base == "AC" else ("AC", "BC")
+        target = rng.choice(targets)
+        name = "a" if base == "AC" else "b"
+        step = positions[base[1]] - positions[base[0]]
+        delta = positions[target[1]] - positions[target[0]]
+        expression = sp.Rational(delta, step) * sp.Symbol(name)
+        answer_value = sp.sstr(expression)
+        result = {"canonical": answer_value, "base": base, "target": target}
+        visual = build_figure_visual_spec(
+            kind="collinear_section",
+            points={letter: [float(x), 0.0] for letter, x in positions.items()},
+            include_points=list(positions), edges=[("A", "B")], show_axes=False,
+        )
+        question = (
+            rf"在 $\overline{{AB}}$ 上依序有四點 $A,C,D,B$，且 $AC=CD=DB$。"
+            rf"若 ${_latex_vec_name(base).strip('$')}=\vec{{{name}}}$，"
+            rf"試以 $\vec{{{name}}}$ 表示 ${_latex_vec_name(target).strip('$')}$。"
+        )
+        explanation = ["比較有向線段跨過的等分格數，並以與基底同向或反向判斷係數正負。"]
+
     elif op == SECTION_POINT_OP:
         a_name = "a"
         b_name = "b"

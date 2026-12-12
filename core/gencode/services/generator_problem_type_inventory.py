@@ -301,9 +301,17 @@ def inventory_skill_generator_problem_types(
         cid = str(component_id or "").strip()
         return bool(cid) and (cid.startswith("src_") or cid.startswith("cmp_"))
 
+    from core.b2_mastery_taxonomy import resolve_b2_mastery_type
+
+    def row_type(row: dict[str, Any]) -> str:
+        return resolve_b2_mastery_type(
+            skill_key, str(row.get("component_id") or row.get("generator_key") or "").strip(),
+            str(row.get("problem_type_id") or "").strip(), project_root=root,
+        )
+
     for row in primary_specs:
         component_id = str(row.get("component_id") or row.get("generator_key") or "").strip()
-        raw_pt = str(row.get("problem_type_id") or "").strip()
+        raw_pt = row_type(row)
         family = _family_id_from_row(row)
         if family:
             family_ids.add(family)
@@ -345,7 +353,7 @@ def inventory_skill_generator_problem_types(
     # Types only present on the other side (package vs facade) still count as defined/not-runtime.
     secondary_specs = package_specs if primary_specs is facade_specs else facade_specs
     for row in secondary_specs:
-        raw_pt = str(row.get("problem_type_id") or "").strip()
+        raw_pt = row_type(row)
         family = _family_id_from_row(row)
         if family:
             family_ids.add(family)

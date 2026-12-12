@@ -19,7 +19,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SKILL_COMPONENT_COUNTS = {
     "vh_數學B2_RatioAndRatioValue": 2,
     "vh_數學B2_TrigonometricFunctionsOfAcuteAngles": 10,
-    "vh_數學B2_TrigonometricValuesOfSpecialAngles": 6,
+    "vh_數學B2_TrigonometricValuesOfSpecialAngles": 5,
+    "vh_數學B2_ArcLengthAndAreaOfSector": 1,
     "vh_數學B2_CalculatingFunctionValuesUsingCalculator": 2,
     "vh_數學B2_FundamentalTrigonometricIdentities": 10,
 }
@@ -58,12 +59,16 @@ def test_published_wrapper_manifest_and_facade_are_exact(
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 
     assert len(expected_ids) == expected_count
-    assert wrapper.GENERATOR_KEYS == expected_ids
+    # A skill can also serve verified sources from a different lesson; do not
+    # count those toward the section 1-2 denominator or lose them in the facade.
+    section_ids = set(expected_ids)
+    assert [cid for cid in wrapper.GENERATOR_KEYS if cid in section_ids] == expected_ids
+    assert facade.GENERATOR_KEYS == wrapper.GENERATOR_KEYS
     assert len(wrapper.GENERATOR_KEYS) == len(set(wrapper.GENERATOR_KEYS))
-    assert len(wrapper.GENERATOR_SPECS) == expected_count
+    assert len(wrapper.GENERATOR_SPECS) == len(wrapper.GENERATOR_KEYS)
     assert manifest["publish_status"] == "production_manifest_compiled"
-    assert manifest["component_count"] == expected_count
-    assert [row["component_id"] for row in manifest["components"]] == expected_ids
+    assert manifest["component_count"] == len(wrapper.GENERATOR_KEYS)
+    assert [row["component_id"] for row in manifest["components"]] == wrapper.GENERATOR_KEYS
     assert all(row["status"] == "verified" for row in manifest["components"])
     assert callable(facade.generate) and callable(facade.check) and callable(facade.get_hint)
 
@@ -140,7 +145,7 @@ def test_decimal_precision_and_tolerance_runtime(component_id: str) -> None:
 
 
 def test_11583_chord_arc_shared_delegate_equivalence_and_hint_runtime() -> None:
-    facade = _facade("vh_數學B2_TrigonometricFunctionsOfAcuteAngles")
+    facade = _facade("vh_數學B2_ArcLengthAndAreaOfSector")
     payload = facade.generate(seed=11, component_id="src_11583")
     assert payload["correct_answer"] == {"chord_length": "2", "arc_length": "2*pi/3"}
     assert (

@@ -139,6 +139,8 @@ def test_pure_b2_merges_preserve_evidence_without_migrating_records(student_app)
 
 
 @pytest.mark.parametrize(("eid", "old", "new"), [
+    (11583, "TrigonometricFunctionsOfAcuteAngles", "ArcLengthAndAreaOfSector"),
+    (11584, "TrigonometricValuesOfSpecialAngles", "TrigonometricFunctionsOfAcuteAngles"),
     (11655, "SubSection_1_4_3", "SubSection_1_4_4"),
     (11671, "SubSection_1_4_4", "SubSection_1_4_3"),
     (11673, "SubSection_1_4_4", "CalculatingFunctionValuesUsingCalculator"),
@@ -167,3 +169,155 @@ def test_old_direct_practice_link_follows_published_owner(student_app, eid, old,
     assert api.status_code == 200 and api.get_json()["component_id"] == f"src_{eid}"
     with app.app_context():
         assert db.session.get(TextbookExample, eid).skill_id == B2+old
+
+
+def test_b2_mastery_overlay_keeps_generator_and_checker_unchanged(student_app, monkeypatch):
+    from core import b2_mastery_taxonomy as taxonomy
+    from core.practice_type_rotation import get_practice_type_pool
+    from models import StudentProblemTypeMastery, db
+
+    sid = B2 + "TrigonometricFunctionsOfAcuteAngles"
+    old = "solve_acute_trig_constraints"
+    renamed = {
+        f"src_{eid}": "acute_one_ratio_to_others" if eid in {11558, 11568} else "acute_constraint_combination"
+        for eid in (11558, 11568, 11577, 11579, 11582)
+    }
+    orig = taxonomy.load_b2_mastery_overrides
+    monkeypatch.setattr(taxonomy, "load_b2_mastery_overrides", lambda *a: {**orig(*a), **renamed})
+    app, client, uid = student_app
+    with app.app_context():
+        db.session.add(StudentProblemTypeMastery(user_id=uid, skill_id=sid, problem_type_id=old, status="MASTERED"))
+        db.session.commit()
+        progress = get_skill_type_progress(uid, sid)
+        assert progress["mastered_count"] == 0
+        assert old not in {row["problem_type_id"] for row in progress["types"]}
+        assert StudentProblemTypeMastery.query.filter_by(user_id=uid, skill_id=sid).one().problem_type_id == old
+
+    pool = get_practice_type_pool(sid)
+    assert {r["component_id"] for r in pool["acute_one_ratio_to_others"]} == {"src_11558", "src_11568"}
+    mod = import_module("skills." + sid)
+    generated = mod.generate(problem_type_id="acute_one_ratio_to_others", seed=7)
+    assert generated["component_id"] in renamed
+    assert generated["problem_type_id"] == generated["metadata"]["problem_type_id"] == "acute_one_ratio_to_others"
+    assert generated["answer_contract"]["checker"]
+    response = client.get("/get_next_question", query_string={
+        "skill": sid, "component_id": generated["component_id"], "gen_seed": 7,
+    })
+    assert response.status_code == 200
+    question = response.get_json()
+    assert question["component_id"] == generated["component_id"]
+    assert question["problem_type_id"] == generated["problem_type_id"]
+    verdict = client.post("/check_answer", json={
+        "skill_id": sid, "question_uid": question["question_uid"],
+        "problem_type_id": question["problem_type_id"], "answer": generated["correct_answer"],
+    }).get_json()
+    assert verdict["correct"]
+
+
+def test_every_b2_template_matches_effective_family_and_is_reachable(student_app):
+    from collections import defaultdict
+    from core.b2_mastery_taxonomy import load_b2_mastery_overrides
+    from core.practice_type_rotation import get_practice_type_pool
+
+    _, client, _ = student_app
+    all_components = set()
+    for sid in SKILLS:
+        pool = get_practice_type_pool(sid)
+        families = defaultdict(set)
+        for pt, rows in pool.items():
+            mod = import_module("skills." + sid)
+            for row in rows:
+                cid = row["component_id"]
+                assert cid not in all_components, cid
+                all_components.add(cid)
+                generated = mod.generate(component_id=cid, seed=7)
+                assert generated["component_id"] == cid
+                assert normalize_type_id(generated["problem_type_id"]) == normalize_type_id(pt)
+                presentation = generated.get("presentation_mode") or generated.get("metadata", {}).get("presentation_mode")
+                contract = generated.get("answer_contract") or {}
+                mode = (
+                    "choice" if presentation in {"multiple_choice", "single_choice", "choice", "mcq"}
+                    or (contract.get("answer_type") in {"single_choice", "multiple_choice", "choice"})
+                    else "drawing" if presentation in {"drawing", "vector_drawing"} else "written"
+                )
+                families[pt].add(mode)
+                response = client.get("/get_next_question", query_string={"skill": sid, "component_id": cid, "gen_seed": 7})
+                actual = response.get_json() or {}
+                assert response.status_code == 200, (cid, actual)
+                assert actual["component_id"] == cid
+                assert normalize_type_id(actual["problem_type_id"]) == normalize_type_id(pt)
+        assert all(len(modes) == 1 for modes in families.values()), (sid, families)
+    assert set(load_b2_mastery_overrides()) <= all_components
+    assert "src_11575" not in all_components  # incomplete historical source token; do not enable by counting
+
+
+def test_reclassified_b2_templates_keep_source_components_and_answer_contracts():
+    from core.b2_mastery_taxonomy import load_b2_mastery_overrides
+    from core.gencode.runtime_skill_wrapper import _load_v3_skill_router
+    from core.practice_type_rotation import get_practice_type_pool
+
+    root = str(Path(__file__).resolve().parents[1] / "agent_skills_v3")
+    changes = load_b2_mastery_overrides()
+    assert changes, "the published audit must contain reviewed overrides"
+    for sid in SKILLS:
+        facade = import_module("skills." + sid)
+        router = _load_v3_skill_router(sid, root)
+        for new, rows in get_practice_type_pool(sid).items():
+            for row in rows:
+                cid = row["component_id"]
+                if cid not in changes:
+                    continue
+                assert new == changes[cid]
+                for seed in (0, 17, 41):
+                    raw = router.generate(component_id=cid, seed=seed)
+                    q = facade.generate(component_id=cid, seed=seed)
+                    assert q["problem_type_id"] == new
+                    assert q["component_id"] == raw["component_id"] == cid
+                    for key in ("question_text", "question", "correct_answer", "answer_contract", "choices"):
+                        assert q.get(key) == raw.get(key), (sid, cid, seed, key)
+
+
+def test_b2_revised_denominators_match_the_audit():
+    from collections import Counter
+    from core.practice_type_rotation import get_practice_type_pool
+
+    by_chapter = Counter()
+    for sid in SKILLS:
+        chapter = int(sid.split("SubSection_", 1)[1][0]) if "SubSection_" in sid else 1
+        by_chapter[chapter] += len(list_required_problem_types(sid))
+    assert by_chapter == {1: 44, 2: 27, 3: 53, 4: 38}
+
+    def ids(name):
+        return {row["textbook_example_id"]: pt
+                for pt, rows in get_practice_type_pool(B2 + name).items() for row in rows}
+
+    acute = ids("TrigonometricFunctionsOfAcuteAngles")
+    assert acute[11558] == acute[11568]
+    assert acute[11577] == acute[11579]
+    assert len({acute[11558], acute[11577], acute[11582]}) == 3
+    circles = ids("SubSection_4_2_2")
+    assert circles[11853] == circles[11869]
+    assert circles[11855] == circles[11868] and circles[11868] != circles[11883]
+    vector = ids("SubSection_3_1_4")
+    assert vector[11748] != vector[11751]
+
+
+def test_b2_safe_circle_merges_keep_old_progress(student_app):
+    from models import StudentProblemTypeMastery, db
+
+    app, _, uid = student_app
+    sid = B2 + "SubSection_4_2_2"
+    old_to_current = {
+        "count_line_circle_intersections": "classify_line_circle_relation_written",
+        "compute_storm_path_length_in_circle": "compute_chord_length",
+        "solve_axis_tangent_parameter": "solve_line_circle_tangent_parameter_written",
+        "solve_line_circle_relation_ranges_multipart": "solve_line_circle_parameter_range",
+    }
+    with app.app_context():
+        for old in old_to_current:
+            db.session.add(StudentProblemTypeMastery(user_id=uid, skill_id=sid, problem_type_id=old, status="MASTERED"))
+        db.session.commit()
+        p = get_skill_type_progress(uid, sid)
+        assert p["mastered_count"] == len(old_to_current)
+        assert {r["problem_type_id"] for r in p["types"] if r["status"] == "MASTERED"} == set(old_to_current.values())
+        assert {r.problem_type_id for r in StudentProblemTypeMastery.query.filter_by(user_id=uid, skill_id=sid)} == set(old_to_current)

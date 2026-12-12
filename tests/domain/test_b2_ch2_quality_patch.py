@@ -51,7 +51,7 @@ def test_two_elevation_shift_stem_defines_unique_collinear_direction():
 def test_river_width_stem_defines_points_perpendicular_and_width_segment():
     matrix = build_trigonometry_solid_measurement_matrix(operation=TOWER_RIVER_OP, seed=4)
     stem = matrix["question_text"]
-    for phrase in ("塔底為 C", "A、B 為地面觀測點", "AC 垂直河岸", "AB 沿河岸", "AC\\perp AB", "AB 代表河寬"):
+    for phrase in ("塔底為 C", "A、B 為地面觀測點", "AC 沿河岸", "AB 垂直河岸", "AC\\perp AB", "A、C 位於同岸", "B 位於對岸", "AB 代表河寬"):
         assert phrase in stem
 
 

@@ -93,6 +93,8 @@ _ASSESSMENT_KINDS = frozenset({"test", "self_assessment", "assessment", "compreh
 # active textbook rows and archived source descriptions are ambiguous or absent.
 _B2_ADVANCED_TYPES = frozenset({
     "compute_chord_and_arc_length", "solve_acute_trig_constraints",
+    "solve_acute_trig_combinations_from_ratio",
+    "solve_acute_trig_product_difference_from_sum",
     "solve_signed_trig_constraints", "classify_trig_derived_point_quadrant",
     "solve_arbitrary_angle_vertical_projection", "solve_trig_value_quadratic_constraint",
     "classify_trig_expression_sign_change", "analyze_affine_transformed_trig_graph",
