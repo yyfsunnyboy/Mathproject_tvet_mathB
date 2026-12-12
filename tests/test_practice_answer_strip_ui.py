@@ -96,6 +96,23 @@ def test_generic_multipart_labels_show_numbers_but_keep_internal_keys_and_order(
             assert not re.search(r"(?i)part", row["label"] + row["group"])
 
 
+def test_chinese_placeholder_labels_are_numbered_only_when_needed() -> None:
+    generic_single = _parts("小題 1")
+    group_single = {"answer_contract": {"parts": [
+        {"key": "part_1", "display_label": "欄位 1", "group_label": "小題 1"}
+    ]}}
+    payloads = [_parts("小題 1", "小題２"), _parts("小題 (3)", "第（4）小題"),
+                generic_single, group_single, _parts("餘式"),
+                {"answer_contract": {"parts": [{"key": "fig1", "label": "①"}]}}]
+    multiple, explicit, single, grouped, semantic, figure = _run(payloads)["render"]
+    assert [row["label"] for row in multiple] == ["(1)", "(2)"]
+    assert [row["label"] for row in explicit] == ["(3)", "(4)"]
+    assert all(rows[0]["label"] == rows[0]["group"] == "" for rows in (single, grouped))
+    assert all(rows[0]["aria"] == "答案" and rows[0]["key"] == "part_1" for rows in (single, grouped))
+    assert semantic[0]["label"] == "餘式"
+    assert figure[0]["label"] == "①"
+
+
 def test_signed_generic_labels_keep_sign_meaning() -> None:
     payload = {"answer_contract": {"parts": [
         {"key": k, "label": k} for k in ("part_1_pos", "part_1_neg", "part_2_pos", "part_2_neg")
