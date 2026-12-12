@@ -667,6 +667,7 @@ agent_skills_v3/
 2. **`metadata.py`**：
    - 記錄 `textbook_example_id`、`problem_type_id`、`answer_type`、`presentation_mode`、`generation_mode` 等。
    - 包含政策狀態標籤（如 `GENERATOR_READINESS = "verified"` 或 `"blocked"`，以及阻斷原因 `BLOCK_REASON`）。
+   - **技高 B1／B2 題型分類必查**：先判教材歸屬，再依實際解題任務與作答方式決定題型，不用 Domain operation 或原 ID 直接合併。正向與反推、填答與選擇、不同關鍵推理要分開；換數字、情境或同法小題數不另外拆。先重算學生端可練的題型分母，再分基礎／進階／評量。拆合對照表、未上架紀錄與發布驗收，依 [技高練習契約 §12.2](../../VOCATIONAL_PRACTICE_RUNTIME_CONTRACT.md#122-problem-type-countingxy-的-y)。
 3. **`get_hint.py`**：
    - 實作 `get_hint(step, question_payload)`，提供至少 2 階引導提示。
 
