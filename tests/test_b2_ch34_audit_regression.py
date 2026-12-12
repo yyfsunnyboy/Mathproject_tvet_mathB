@@ -142,7 +142,7 @@ def test_circle_general_card_uses_general_form_as_input():
 @pytest.mark.parametrize(("suffix", "written", "choice"), [
     ("3_2_2","compute_vector_sum_difference_written","compute_vector_sum_difference_choice"),
     ("3_2_6","compute_scaled_direction_vector_written","compute_scaled_direction_vector_choice"),
-    ("3_3_1","compute_cosine_of_angle_from_dot_written","compute_angle_from_vectors_choice"),
+    ("3_3_1","compute_angle_from_vectors_written","compute_angle_from_vectors_choice"),
     ("3_3_5","compute_dot_product_from_magnitudes_angle_written","compute_norm_of_vector_difference_choice"),
     ("4_2_2","solve_line_circle_tangent_parameter_written","solve_line_circle_tangent_parameter_choice"),
 ])

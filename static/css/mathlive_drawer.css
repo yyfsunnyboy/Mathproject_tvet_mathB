@@ -403,6 +403,11 @@ math-field.ml-practice-field.table-fill-missing {
     flex: 1.4 1 0;
 }
 
+/* Keep the last controls scrollable above the dock on non-locked layouts. */
+@media (max-width: 899px) {
+    body { padding-bottom: var(--ml-drawer-space, 0px); }
+}
+
 /* Mobile compact layout (360px - 430px): drawer <= 42vh, keys >= 44px */
 @media (max-width: 640px) {
     .ml-math-drawer {

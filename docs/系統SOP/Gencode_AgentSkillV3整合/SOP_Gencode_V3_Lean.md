@@ -296,6 +296,7 @@ Stage 1 封板、Capability Promotion、正式 Publish 仍執行所有必要 Gat
     6. 正式發布及學生端狀態（第 10 點三級）。
 
     Generator 覆蓋率與教材可用率分開表示；覆蓋率未達 100% 不得直接等同單元不可用。
+14. 技高 B1／B2 逐冊驗收及 B3 放行，依 [技高練習契約 §13](../../VOCATIONAL_PRACTICE_RUNTIME_CONTRACT.md#13-b1b2-分階段驗收與-b3-放行) 執行；必要 Gate、正式站複驗、裝置證據與待測項分開記錄。
 
 ## 8. 依需求查閱的詳細契約
 

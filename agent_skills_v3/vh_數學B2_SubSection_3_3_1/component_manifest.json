@@ -7,7 +7,7 @@
       "component_id": "src_11799",
       "textbook_example_id": 11799,
       "status": "verified",
-      "problem_type_id": "compute_cosine_of_angle_from_dot_written",
+      "problem_type_id": "compute_angle_from_vectors_written",
       "domain_operation": "compute_cosine_of_angle_from_dot",
       "presentation_mode": "short_answer",
       "answer_type": "expression",

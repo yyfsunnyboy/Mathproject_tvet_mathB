@@ -1,6 +1,7 @@
 """B2 reuses the tested B1 stage UI without changing the mastery ledger schema."""
 from importlib import import_module
 from pathlib import Path
+import re
 
 import pytest
 
@@ -350,7 +351,9 @@ def test_tangent_pair_student_submission_accepts_both_orders(student_app, compon
     assert submit({"切線一": first, "切線二": second})["correct"]
 
 
-def test_tangent_graph_reference_is_served_as_static_png(student_app):
+def test_tangent_graph_reference_excludes_answer_curve_and_grades_period(student_app):
+    from xml.etree import ElementTree
+
     _, client, _ = student_app
     sid = B2 + "SubSection_1_4_3"
     issued = client.get("/get_next_question", query_string={
@@ -364,13 +367,25 @@ def test_tangent_graph_reference_is_served_as_static_png(student_app):
     assert visual["asset_path"].startswith("/static/question_assets/")
     assert issued["visual_aids"][0]["asset_path"] == visual["asset_path"]
     response = client.get(visual["asset_path"])
-    assert response.status_code == 200 and response.mimetype == "image/png"
-    assert response.data.startswith(b"\x89PNG\r\n\x1a\n")
-    verdict = client.post("/check_answer", json={
-        "skill_id": sid, "question_uid": issued["question_uid"],
-        "problem_type_id": issued["problem_type_id"], "answer": {"period": "π"},
+    assert response.status_code == 200 and response.mimetype == "image/svg+xml"
+    svg = ElementTree.fromstring(response.data)
+    title = svg.find("{http://www.w3.org/2000/svg}title").text
+    assert title == "y = tan x 的參考圖"
+    assert b"|tan" not in response.data and b"abs(" not in response.data
+    # Each original tangent branch rises through zero; no absolute-value curve.
+    curve_paths = [x for x in svg if x.get("stroke") == "#18738b"]
+    assert len(curve_paths) == 3
+    assert all(float(x.get("d").split()[1]) > 147 > float(x.get("d").split()[-1]) for x in curve_paths)
+    def submit(question, period):
+        return client.post("/check_answer", json={
+            "skill_id": sid, "question_uid": question["question_uid"],
+            "problem_type_id": question["problem_type_id"], "answer": {"period": period},
+        }).get_json()
+    assert not submit(issued, "2π")["correct"]
+    fresh = client.get("/get_next_question", query_string={
+        "skill": sid, "component_id": "src_11671", "gen_seed": 7,
     }).get_json()
-    assert verdict["correct"]
+    assert submit(fresh, "π")["correct"]
 
 
 def test_circle_grouped_ocr_to_student_submission(student_app, monkeypatch):
@@ -451,3 +466,68 @@ def test_circle_tutor_reports_missing_field_without_misgrading_correct_radius(
     assert not data["correct"] and not data["next_question"] and not data["is_process_correct"]
     with app.app_context():
         assert get_skill_type_progress(uid, sid)["mastered_count"] == 0
+
+
+def test_student_receives_nonright_triangle_and_matches_diagram_and_choice(student_app):
+    """The learner must not get A=30°, C=60° while the stem says 非直角."""
+    _, client, _ = student_app
+    import sympy as sp
+    from sympy.parsing.sympy_parser import (
+        implicit_multiplication_application, parse_expr, standard_transformations,
+    )
+    from core.checkers.math_input_normalization import latex_to_plain
+
+    sid = B2 + "SubSection_2_2_4"
+    for seed in range(12):
+        response = client.get("/get_next_question", query_string={
+            "skill": sid, "component_id": "src_11702", "gen_seed": seed,
+        })
+        q = response.get_json()
+        assert response.status_code == 200 and q["component_id"] == "src_11702"
+        assert "非直角" in q["question_text"]
+        diagram = q["diagram_spec"]["parameters"]
+        a = sp.Rational(str(diagram["angles_deg"]["A"]))
+        c = sp.Rational(str(diagram["angles_deg"]["C"]))
+        assert 90 not in (a, c, 180 - a - c)
+        assert 0 < a + c < 180
+        known = sp.sympify(diagram["sides"]["a"])
+        expected = sp.simplify(known * sp.sin(sp.rad(c)) / sp.sin(sp.rad(a)))
+        parse_choice = lambda text: parse_expr(
+            latex_to_plain(text),
+            transformations=standard_transformations + (implicit_multiplication_application,),
+        )
+        options = [o["label"] for o in q["choices"]
+                   if sp.simplify(parse_choice(o["text"]) - expected) == 0]
+        assert len(options) == 1
+        verdict = client.post("/check_answer", json={
+            "skill_id": sid, "question_uid": q["question_uid"],
+            "problem_type_id": q["problem_type_id"], "answer": options[0],
+        })
+        assert verdict.status_code == 200 and verdict.get_json()["correct"]
+
+
+def test_student_11799_is_graded_as_angle_not_cosine(student_app):
+    _, client, _ = student_app
+    import sympy as sp
+    from core.checkers.math_input_normalization import latex_to_plain
+
+    sid = B2 + "SubSection_3_3_1"
+    for seed in (0, 3, 7, 8):
+        q = client.get("/get_next_question", query_string={
+            "skill": sid, "component_id": "src_11799", "gen_seed": seed,
+        }).get_json()
+        assert q["component_id"] == "src_11799"
+        assert q["problem_type_id"] == "compute_angle_from_vectors_written"
+        assert "試求兩向量的夾角" in q["question_text"] and "度為單位" in q["question_text"]
+        assert not q.get("choices")
+        pairs = re.findall(r"\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)",
+                                         latex_to_plain(q["question_text"]))
+        assert len(pairs) == 2, q["question_text"]
+        a, b = (sp.Matrix([int(v) for v in row]) for row in pairs)
+        cosine = sp.simplify(a.dot(b) / (a.norm() * b.norm()))
+        angle = sp.simplify(sp.deg(sp.acos(cosine)))
+        body = {"skill_id": sid, "question_uid": q["question_uid"], "problem_type_id": q["problem_type_id"]}
+        wrong = client.post("/check_answer", json={**body, "answer": str(cosine)})
+        assert wrong.status_code == 200 and not wrong.get_json()["correct"]
+        right = client.post("/check_answer", json={**body, "answer": f"{angle}°"})
+        assert right.status_code == 200 and right.get_json()["correct"]

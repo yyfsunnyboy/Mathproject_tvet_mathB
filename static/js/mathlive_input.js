@@ -188,6 +188,7 @@
         s = s.replace(/\\(?:geq|ge)\b/g, '>=');
         s = s.replace(/\\(?:neq|ne)\b/g, '!=');
         s = s.replace(/\\infty\b/g, 'oo');
+        s = s.replace(/\\(?:emptyset|varnothing)\b/g, '∅');
         s = s.replace(/\\pi\b/g, 'pi');
         s = s.replace(/\\theta\b/g, 'theta');
         s = s.replace(/\\(sin|cos|tan|cot|sec|csc|log|ln)\b/g, '$1');
@@ -208,6 +209,7 @@
         let s = String(plain).trim();
         if (!s) return '';
         s = s.replace(/\bpi\b/g, '\\pi');
+        s = s.replace(/∅/g, '\\emptyset ');
         s = s.replace(/\btheta\b/g, '\\theta');
         s = s.replace(/sqrt\(([^()]+)\)/g, '\\sqrt{$1}');
         s = s.replace(/\^\(([^()]+)\)/g, '^{$1}');
@@ -762,6 +764,7 @@
         btn.type = 'button';
         btn.className = 'ml-key' + (spec.cls ? ` ${spec.cls}` : '');
         btn.textContent = spec.label;
+        if (spec.title) btn.title = spec.title;
         if (spec.isPrimaryVar) {
             STATE.primaryVarKeyBtn = btn;
         }
@@ -928,6 +931,7 @@
                 { label: '≠', latex: '\\ne', plain: '!=', cls: 'ml-key-op' },
                 { label: '±', latex: '\\pm', plain: '+-', cls: 'ml-key-op' },
                 { label: '∞', latex: '\\infty', plain: 'oo', cls: 'ml-key-op' },
+                { label: '∅', title: '空集合（無解）', latex: '\\emptyset', plain: '∅', cls: 'ml-key-op' },
                 { label: '⌫', cmd: 'backspace', cls: 'ml-key-danger' },
             ],
             [
@@ -945,6 +949,12 @@
         drawer.appendChild(inner);
         document.body.appendChild(drawer);
         STATE.drawerEl = drawer;
+        if (typeof ResizeObserver === 'function') {
+            STATE.drawerSizeObserver = new ResizeObserver(syncDrawerSpace);
+            STATE.drawerSizeObserver.observe(drawer);
+        } else {
+            window.addEventListener('resize', syncDrawerSpace);
+        }
         return drawer;
     }
 
@@ -959,11 +969,20 @@
         });
     }
 
+    function syncDrawerSpace() {
+        if (STATE.drawerOpen && STATE.drawerEl) {
+            document.body.style.setProperty('--ml-drawer-space', STATE.drawerEl.offsetHeight + 'px');
+        } else {
+            document.body.style.removeProperty('--ml-drawer-space');
+        }
+    }
+
     function openDrawer() {
         ensureDrawerBuilt();
         refreshSmartBar();
         STATE.drawerOpen = true;
         STATE.drawerEl.classList.add('ml-drawer-open');
+        syncDrawerSpace();
         updateToolbarState();
     }
 
@@ -972,6 +991,7 @@
         if (STATE.drawerEl) {
             STATE.drawerEl.classList.remove('ml-drawer-open');
         }
+        syncDrawerSpace();
         updateToolbarState();
     }
 
@@ -1045,6 +1065,7 @@
             if (STATE.drawerOpen) {
                 STATE.drawerOpen = false;
                 if (STATE.drawerEl) STATE.drawerEl.classList.remove('ml-drawer-open');
+                syncDrawerSpace();
             }
             return;
         }
