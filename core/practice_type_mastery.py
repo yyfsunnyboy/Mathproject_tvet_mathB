@@ -618,9 +618,9 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
         )
 
     complete = bool(total > 0 and mastered >= total)
-    from core.remainder_practice_stages import SKILL_ID as REMAINDER_SKILL, practice_stages
+    from core.b1_practice_stages import practice_stages
 
-    stages = practice_stages(type_states) if skill_id == REMAINDER_SKILL else []
+    stages = practice_stages(skill_id, type_states)
     return {
         "mode": "problem_type_mastery",
         "skill_id": skill_id,

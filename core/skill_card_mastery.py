@@ -114,6 +114,8 @@ def build_skill_card_mastery(
         return {}
     limit = max(1, int(recent_limit))
 
+    from core.b1_practice_stages import is_staged_skill, stage_progress_label
+
     reference_counts = get_pass_targets(ids)
     if student_id is None:
         # Anonymous/Guest Demo has no student identity. Return before any
@@ -140,6 +142,16 @@ def build_skill_card_mastery(
                 "card_status_label": "展示模式／尚無個人學習紀錄",
                 "card_color": STATUS_COLORS["unpracticed"],
             }
+            if is_staged_skill(skill_id):
+                from core.practice_type_mastery import get_skill_type_progress
+
+                mp = get_skill_type_progress(0, skill_id)
+                if mp["stages"]:
+                    guest_cards[skill_id].update(
+                        progress_mode="problem_type_mastery", pass_target=mp["total_types"],
+                        practice_stage_label=stage_progress_label(mp["stages"]),
+                        binding_issue=False, binding_issue_code=None, binding_issue_label=None,
+                    )
         return guest_cards
 
     normalized_student_id = int(student_id)
@@ -252,10 +264,7 @@ def build_skill_card_mastery(
                 card["template_count"] = int(mp.get("template_count") or 0)
             card["current_streak"] = mastered
             if mp.get("stages"):
-                card["practice_stage_label"] = "｜".join(
-                    f"{stage['label']} {stage['mastered']}/{stage['total']}"
-                    for stage in mp["stages"]
-                )
+                card["practice_stage_label"] = stage_progress_label(mp["stages"])
             if is_known_empty_shell_skill(skill_id):
                 card["binding_issue"] = True
                 card["binding_issue_code"] = "empty_shell_no_runtime"

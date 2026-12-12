@@ -256,8 +256,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "chapter_review_run_id": str(data.get("chapter_review_run_id") or "").strip(),
         "chapter_review_type_key": str(data.get("chapter_review_type_key") or "").strip(),
     }
-    if data.get("remainder_stage_review") is True:
-        stored["remainder_stage_review"] = True
+    if data.get("practice_stage_review") is True or data.get("remainder_stage_review") is True:
+        stored["practice_stage_review"] = True
     # Server-issued rubric fields used by the shared handwriting route. Keep
     # these bounded so special question types never need to trust POST values.
     for field in ("expected_paths", "expected_row", "expected_terms"):

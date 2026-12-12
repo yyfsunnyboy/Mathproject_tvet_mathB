@@ -3518,32 +3518,32 @@ span[style*="粗細"],
                     }}){% endif %}
                     <span id="level-indicator"
                         style="background: #1abc9c; color: white; padding: 4px 10px; font-size: 0.7em; border-radius: 12px; vertical-align: middle;">等級：1</span><span
-                        id="streak-counter"{% if is_similar_practice or remainder_stages %} style="display:none;"{% endif %}>{% if (progress_mode or 'streak') == 'problem_type_mastery' %}{% if (pass_target or 0) | int > 0 %}✅ 已掌握題型 {{ (consecutive_correct or 0) | int }}/{{ (pass_target or 0) | int }}{% else %}✅ 暫無可練習題型{% endif %}{% elif streak_without_target %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} 題{% elif (pass_target or 0) | int > 0 %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} / {{ (pass_target or 0) | int }} 題{% else %}🔥 連續答對：暫無門檻{% endif %}</span>{% if practice_template_count and not remainder_stages %} <small class="level-badge" title="同一精熟題型可由多個出題模板輪替">可練習模板 {{ practice_template_count }} 個</small>{% endif %}</h1>
-                {% if remainder_stages %}
-                <section id="remainder-stage-panel" style="margin: .5rem 0;" aria-label="練習分段"
-                         data-review="{{ remainder_review_stage }}" data-stages='{{ remainder_stages | tojson | forceescape }}'>
+                        id="streak-counter"{% if is_similar_practice or b1_stages %} style="display:none;"{% endif %}>{% if (progress_mode or 'streak') == 'problem_type_mastery' %}{% if (pass_target or 0) | int > 0 %}✅ 已掌握題型 {{ (consecutive_correct or 0) | int }}/{{ (pass_target or 0) | int }}{% else %}✅ 暫無可練習題型{% endif %}{% elif streak_without_target %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} 題{% elif (pass_target or 0) | int > 0 %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} / {{ (pass_target or 0) | int }} 題{% else %}🔥 連續答對：暫無門檻{% endif %}</span>{% if practice_template_count and not b1_stages %} <small class="level-badge" title="同一精熟題型可由多個出題模板輪替">可練習模板 {{ practice_template_count }} 個</small>{% endif %}</h1>
+                {% if b1_stages %}
+                <section id="b1-stage-panel" style="margin: .5rem 0;" aria-label="練習分段"
+                         data-review="{{ b1_review_stage }}" data-stages='{{ b1_stages | tojson | forceescape }}'>
                     <div aria-live="polite">
-                        {% for stage in remainder_stages %}
-                        <span data-remainder-counter="{{ stage.id }}">{{ stage.label }} {{ stage.mastered }}/{{ stage.total }}{% if stage.complete %}（已完成）{% endif %}</span>{% if not loop.last %} · {% endif %}
+                        {% for stage in b1_stages %}
+                        <span data-b1-stage-counter="{{ stage.id }}">{{ stage.label }} {{ stage.mastered }}/{{ stage.total }}{% if stage.complete %}（已完成）{% endif %}</span>{% if not loop.last %} · {% endif %}
                         {% endfor %}
                     </div>
-                    {% if remainder_review_stage %}
-                    <p>複習：{{ remainder_active_stage.label }}（不計入進度）
+                    {% if b1_review_stage %}
+                    <p>複習：{{ b1_active_stage.label }}（不計入進度）
                         <a href="{{ url_for('practice.practice', skill_id=skill_id) }}">繼續練習</a>
                     </p>
                     {% endif %}
                     <details>
                         <summary>複習</summary>
                         <div style="display:flex; flex-wrap:wrap; gap:.75rem;">
-                        {% for stage in remainder_stages %}
-                        <a data-remainder-review-link="{{ stage.id }}" {% if not stage.unlocked %}hidden{% endif %}
+                        {% for stage in b1_stages if stage.total %}
+                        <a data-b1-review-link="{{ stage.id }}" {% if not stage.unlocked %}hidden{% endif %}
                            href="{{ url_for('practice.practice', skill_id=skill_id, review_stage=stage.id) }}">{{ stage.label }}</a>
                         {% endfor %}
                         </div>
                     </details>
-                    <div id="remainder-stage-stop" hidden>
-                        <p id="remainder-stage-message" role="status"></p>
-                        <button type="button" id="remainder-stage-continue" class="level-button">繼續練習</button>
+                    <div id="b1-stage-stop" hidden>
+                        <p id="b1-stage-message" role="status"></p>
+                        <button type="button" id="b1-stage-continue" class="level-button">繼續練習</button>
                         <a href="{{ url_for('dashboard') }}">下次再練</a>
                     </div>
                 </section>
@@ -5197,7 +5197,7 @@ span[style*="粗細"],
 
         function renderStreakProgress(streak, passTarget) {
             if (!streakCounter) return;
-            if (PRACTICE_MODE !== 'standard' || document.getElementById('remainder-stage-panel')) {
+            if (PRACTICE_MODE !== 'standard' || document.getElementById('b1-stage-panel')) {
                 streakCounter.style.display = 'none';
                 return;
             }
@@ -5398,28 +5398,28 @@ span[style*="粗細"],
             return true;
         }
 
-        function updateRemainderPracticeStages(data) {
-            const panel = document.getElementById('remainder-stage-panel');
+        function updateB1PracticeStages(data) {
+            const panel = document.getElementById('b1-stage-panel');
             if (!panel || !Array.isArray(data?.practice_stages)) return false;
             const previous = JSON.parse(panel.dataset.stages);
             const stages = data.practice_stages;
             panel.dataset.stages = JSON.stringify(stages);
             for (const stage of stages) {
-                const counter = [...panel.querySelectorAll('[data-remainder-counter]')]
-                    .find(el => el.dataset.remainderCounter === stage.id);
+                const counter = [...panel.querySelectorAll('[data-b1-stage-counter]')]
+                    .find(el => el.dataset.b1StageCounter === stage.id);
                 if (counter) counter.textContent = `${stage.label} ${stage.mastered}/${stage.total}${stage.complete ? '（已完成）' : ''}`;
-                const link = [...panel.querySelectorAll('[data-remainder-review-link]')]
-                    .find(el => el.dataset.remainderReviewLink === stage.id);
+                const link = [...panel.querySelectorAll('[data-b1-review-link]')]
+                    .find(el => el.dataset.b1ReviewLink === stage.id);
                 if (link) link.hidden = !stage.unlocked;
             }
             if (panel.dataset.review || !data.correct) return false;
             const finished = stages.find(s => s.complete && previous.some(p => p.id === s.id && !p.complete));
-            const next = stages.find(s => !s.complete);
+            const next = stages.find(s => s.total > 0 && !s.complete);
             if (!finished || !next) return false;
             if (pendingNextQuestionTimer) clearTimeout(pendingNextQuestionTimer);
-            const stop = document.getElementById('remainder-stage-stop');
-            const button = document.getElementById('remainder-stage-continue');
-            document.getElementById('remainder-stage-message').textContent =
+            const stop = document.getElementById('b1-stage-stop');
+            const button = document.getElementById('b1-stage-continue');
+            document.getElementById('b1-stage-message').textContent =
                 `${finished.label}已完成（${finished.mastered}/${finished.total}）！`;
             button.textContent = `繼續練${next.label}`;
             button.onclick = () => {
@@ -5432,7 +5432,7 @@ span[style*="粗細"],
         }
 
         function handleCorrectAnswer(checkPayload) {
-            if (updateRemainderPracticeStages(checkPayload)) {
+            if (updateB1PracticeStages(checkPayload)) {
                 return Promise.resolve();
             }
             return window.PracticeCorrectAnswerFlow.handleCorrectAnswer({
@@ -7332,7 +7332,7 @@ span[style*="粗細"],
         }
 
         function loadQuestion() {
-            const stageStop = document.getElementById('remainder-stage-stop');
+            const stageStop = document.getElementById('b1-stage-stop');
             if (stageStop) stageStop.hidden = true;
             const skill = getSkillId();
             if (pendingNextQuestionTimer) {
@@ -7374,9 +7374,9 @@ span[style*="粗細"],
             params.set('mode', 'type_rotation');
             if (CHAPTER_REVIEW) params.set('chapter_review', '1');
             const currentParams = new URLSearchParams(window.location.search);
-            const remainderPanel = document.getElementById('remainder-stage-panel');
-            if (remainderPanel && remainderPanel.dataset.review) {
-                params.set('review_stage', remainderPanel.dataset.review);
+            const b1StagePanel = document.getElementById('b1-stage-panel');
+            if (b1StagePanel && b1StagePanel.dataset.review) {
+                params.set('review_stage', b1StagePanel.dataset.review);
             }
             const mistakeId = currentParams.get('mistake_id');
             const reviewComponentId = currentParams.get('component_id');
