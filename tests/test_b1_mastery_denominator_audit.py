@@ -70,10 +70,11 @@ def test_4501_asks_for_quadrant_from_expanded_form_and_grades_it():
     assert found == set("ABCD")
 
 
-def test_b1_division_card_shows_seven_templates_but_five_mastery_types(tmp_path, monkeypatch):
+def test_b1_division_card_shows_clean_stage_counts_without_losing_templates(tmp_path, monkeypatch):
     from app import create_app
     from config import Config
     from core.practice_type_mastery import get_skill_type_progress
+    from core.b1_practice_stages import stage_progress_label
     from models import SkillCurriculum, SkillInfo, StudentProblemTypeMastery, User, db
 
     monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{tmp_path / 'types.db'}")
@@ -102,6 +103,10 @@ def test_b1_division_card_shows_seven_templates_but_five_mastery_types(tmp_path,
         assert get_skill_type_progress(uid, "vh_數學B1_SlopeOfALine")["mastered_count"] == 1
         assert get_skill_type_progress(uid, "vh_數學B1_PolynomialFactoring")["mastered_count"] == 0
         assert StudentProblemTypeMastery.query.count() == 3
+        division = get_skill_type_progress(uid, DIVISION)
+        stages = division["stages"]
+        assert division["template_count"] == 7 and division["total_types"] == 5
+        label = stage_progress_label(stages)
 
     client = app.test_client()
     with client.session_transaction() as sess:
@@ -113,8 +118,11 @@ def test_b1_division_card_shows_seven_templates_but_five_mastery_types(tmp_path,
         response = client.get(url, query_string=query)
         body = response.get_data(as_text=True)
         assert response.status_code == 200
-        assert "已掌握題型 0/5" in body
-        assert "可練習模板 7 個" in body
+        for stage in stages:
+            assert f"{stage['label']} 0/{stage['total']}" in body
+        assert "可練習模板 7 個" not in body
+        if url == "/dashboard":
+            assert label in body
 
 
 def test_division_task_and_response_mode_define_five_practice_families():

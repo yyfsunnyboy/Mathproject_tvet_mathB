@@ -16,7 +16,7 @@ PUBLIC_TOP_LEVEL = frozenset({
     "chapter_just_completed", "volume_just_completed", "celebration_kind",
     "progress_display", "next_skill_id", "next_skill_name", "next_skill_url",
     "next_nav_kind", "next_button_label", "next_target_url", "dashboard_url",
-    "current_level", "mode", "remainder_stage",
+    "current_level", "mode", "practice_stage",
     "choices", "choices_display", "subquestions", "table", "table_title", "table_data", "table_question",
     "image_base64", "image_assets", "visual_spec", "diagram_spec", "visual_aids", "visual_backed", "visual_asset_type",
     "answer_type", "answer_input_type", "answer_contract", "answer_shape", "presentation_mode", "interaction_type",

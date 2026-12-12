@@ -1,0 +1,192 @@
+"""Staged B1 student practice without duplicating skills, templates or mastery rows."""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+B1_PREFIX = "vh_數學B1_"
+REMAINDER_SKILL_ID = B1_PREFIX + "RemainderTheorem"
+LABELS = {
+    "basic": "基礎",
+    "advanced": "進階",
+    "assessment": "評量",
+}
+# Default when the current textbook database does not contain an unambiguous
+# tier label. These are teaching defaults, not invented source attributions.
+REMAINDER_DEFAULTS = {
+    "basic": (
+        "remainder_theorem_state_symbolic",
+        "remainder_theorem_direct_eval_written",
+        "remainder_theorem_power_composition_written",
+        "division_algorithm_reconstruct_eval",
+        "remainder_theorem_find_params_written",
+    ),
+    "advanced": (
+        "remainder_theorem_shifted_eval_written",
+        "remainder_theorem_high_deg_value_written",
+        "remainder_theorem_quadratic_divisor",
+        "polynomial_remainder_param_solve_written",
+        "polynomial_remainder_of_square_divisibility_choice",
+        "remainder_theorem_combined_ops_written",
+    ),
+    "assessment": (
+        "remainder_theorem_parity_eval_choice",
+        "remainder_theorem_find_single_param_choice",
+        "remainder_theorem_high_deg_value_choice",
+        "remainder_theorem_find_params_choice",
+        "remainder_theorem_combined_ops_choice",
+    ),
+}
+
+
+# Teaching fallbacks for groups with no reliable textbook title. Selection is
+# by the extra mathematical step (inverse setting, modelling or construction),
+# never merely by the presence or number of answer options.
+_ADVANCED_TYPES = frozenset({
+    "infer_coordinate_signs_from_quadrant_choice",
+    "solve_unknown_coordinate_from_two_point_distance",
+    "compute_section_point_distance_from_origin",
+    "parallelogram_fourth_vertex", "inverse_centroid_vertex",
+    "graph_based_tiered_linear_application_multi_part",
+    "graph_based_linear_application_inverse", "robust_budget_feasibility_choice",
+    "piecewise_utility_bill_savings_choice", "quadratic_translation_and_vertex_features",
+    "text_quadratic_vertex_form_translation_to_new_function_short_answer",
+    "numeric_quadratic_vertex_or_parameter_computation_written",
+    "numeric_quadratic_vertex_or_parameter_computation_multiple_choice",
+    "quadratic_extremum_build_model",
+    "integer_quadratic_vertex_or_parameter_computation_written",
+    "integer_quadratic_vertex_or_parameter_computation_multiple_choice",
+    "integer_reverse_quadratic_inequality_coefficients_written",
+    "integer_reverse_quadratic_inequality_coefficients_multiple_choice",
+    "integer_applied_quadratic_inequality_problem",
+    "integer_solve_quadratic_inequality_parameter_range_written",
+    "integer_solve_quadratic_inequality_parameter_range_multiple_choice",
+    "quadratic_inequality_bounded_geometry_multiple_choice",
+    "solve_parameter_from_known_slope_written", "collinear_three_points_parameter_written",
+    "parabola_secant_parallel_line_choice", "triangle_right_angle_verification",
+    "perpendicular_segments_parameter",
+    "write_perpendicular_bisector_from_two_points_written",
+    "write_perpendicular_bisector_from_two_points_multiple_choice",
+    "write_triangle_median_line_equation",
+    "intercept_form_from_intercept_sum_and_slope", "intercept_form_equation_and_triangle_area",
+    "perpendicular_condition_parameter", "line_through_intersection_parallel_to_line",
+    "solve_general_form_coefficients_from_point_and_slope",
+    "compare_line_slopes", "line_through_point_perpendicular_to_line_multiple_choice",
+    "compare_point_to_line_distances", "distance_from_point_to_line_parameter_written",
+    "triangle_area_with_point_line_distance", "slope_and_point_line_distance_parameter_choice",
+    "solve_parameter_from_parallel_distance",
+    "polynomial_param_degree_constraint", "polynomial_shifted_basis_eval",
+    "factor_theorem_quadratic_factor_params_written", "factor_theorem_reconstruct_poly",
+    "factor_theorem_evaluate_from_factor_and_remainder_choice",
+    "polynomial_factoring_prime_application", "polynomial_factoring_formula_mixed",
+    "rational_expression_arithmetic_coefficient_identity",
+    "rational_equation_solve_application", "rational_equation_solve_two_roots_written",
+    "rational_equation_solve_exclude_extraneous_root_written",
+})
+_ASSESSMENT_KINDS = frozenset({"test", "self_assessment", "assessment", "comprehensive", "exam_practice"})
+
+
+def is_staged_skill(skill_id: str) -> bool:
+    from core.practice_type_mastery import is_b1_type_mastery_skill
+
+    return str(skill_id or "").startswith(B1_PREFIX) and is_b1_type_mastery_skill(skill_id)
+
+
+def stage_progress_label(stages: list[dict[str, Any]]) -> str:
+    return "｜".join(f"{row['label']} {row['mastered']}/{row['total']}" for row in stages)
+
+
+def source_stage(title: str, source_type: str = "") -> str | None:
+    """Read explicit textbook labels; generic 'test', '習題' or options are not evidence."""
+    title = str(title or "").partition("|")[0].strip()
+    source_type = str(source_type or "").strip().lower()
+    if "自我評量" in title or "綜合練習" in title:
+        return "assessment"
+    if "基礎題" in title or "基礎練習" in title:
+        return "basic"
+    if "進階題" in title or "進階練習" in title:
+        return "advanced"
+    if not any(word in title for word in ("模擬", "仿", "補給站", "類題")) and re.search(
+        r"(?:(?<!\d)\d{2,3}\s*(?:學年度|年度|年)?\s*統測|^統測歷屆|^歷屆統測|^統測題(?:\s|$))", title
+    ):
+        return "exam"
+    return {
+        "basic_exercise": "basic", "advanced_exercise": "advanced",
+        "self_assessment": "assessment",
+    }.get(source_type)
+
+
+def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    from flask import has_app_context
+    from sqlalchemy.exc import OperationalError
+    from core.practice_type_rotation import get_practice_type_pool
+    from core.practice_type_mastery import STATUS_MASTERED, normalize_type_id
+    from models import TextbookExample, db
+
+    states = {row["problem_type_id"]: row for row in type_states}
+    if not states or not is_staged_skill(skill_id):
+        return []
+    pool: dict[str, list[dict[str, Any]]] = {}
+    for key, templates in get_practice_type_pool(skill_id).items():
+        pool.setdefault(normalize_type_id(key), []).extend(templates)
+    evidence_types: dict[str, set[str]] = {}
+    if has_app_context():
+        by_id = {
+            int(row["textbook_example_id"]): pt
+            for pt, templates in pool.items()
+            for row in templates if row.get("textbook_example_id")
+        }
+        if by_id:
+            try:
+                records = db.session.query(
+                    TextbookExample.id, TextbookExample.source_description, TextbookExample.problem_type,
+                ).filter(TextbookExample.skill_id == skill_id, TextbookExample.id.in_(by_id)).all()
+                for eid, title, source_type in records:
+                    if label := source_stage(title, source_type):
+                        evidence_types.setdefault(by_id[int(eid)], set()).add(label)
+            except OperationalError:
+                pass
+
+    # The pilot order is preserved; the rest follows the published generator
+    # order (which normally follows textbook order). Mastery IDs remain unique.
+    preferred = (
+        {pt: stage for stage, types in REMAINDER_DEFAULTS.items() for pt in types}
+        if skill_id == REMAINDER_SKILL_ID else {}
+    )
+    order = dict.fromkeys([*preferred, *pool, *states])
+    grouped: dict[str, list[str]] = {key: [] for key in LABELS}
+    for pt in order:
+        if pt not in states:
+            continue
+        candidates = pool.get(pt, [])
+        could_assess = bool(candidates) and all(
+            str(row.get("source_kind") or "").lower() in _ASSESSMENT_KINDS for row in candidates
+        )
+        default = preferred.get(pt, "assessment" if could_assess else (
+            "advanced" if pt in _ADVANCED_TYPES else "basic"
+        ))
+        evidence = {"assessment" if stage == "exam" else stage for stage in evidence_types.get(pt, set())}
+        # Conflicting labels don't split a single type across two counters.
+        stage = next(iter(evidence)) if len(evidence) == 1 else default
+        grouped[stage].append(pt)
+
+    result = []
+    unlocked = True
+    for key, label in LABELS.items():
+        types = grouped[key]
+        mastered = [pt for pt in types if states[pt]["status"] == STATUS_MASTERED]
+        result.append({
+            "id": key, "label": label, "mastered": len(mastered), "total": len(types),
+            "complete": bool(types) and len(mastered) == len(types), "unlocked": bool(types) and unlocked,
+            "types": types, "pending": [pt for pt in types if pt not in mastered],
+        })
+        if types and len(mastered) != len(types):
+            unlocked = False
+    return result
+
+
+def pick_stage(stages: list[dict[str, Any]], review_id: str = "") -> dict[str, Any] | None:
+    actual = [stage for stage in stages if stage["total"]]
+    if review_id:
+        return next((stage for stage in actual if stage["id"] == review_id and stage["unlocked"]), None)
+    return next((stage for stage in actual if not stage["complete"]), actual[-1] if actual else None)

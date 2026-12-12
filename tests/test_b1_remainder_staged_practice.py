@@ -5,7 +5,7 @@ import pytest
 
 from core.practice_type_mastery import get_skill_type_progress, list_required_problem_types
 from core.practice_type_rotation import get_practice_type_pool
-from core.remainder_practice_stages import SKILL_ID, source_stage
+from core.b1_practice_stages import REMAINDER_SKILL_ID as SKILL_ID, source_stage
 
 CHAPTER = "3 多項式的運算"
 SECTION = "3-2 餘式定理與因式定理"
@@ -104,7 +104,7 @@ def test_student_progress_and_revisiting_multiple_stages(practice_session):
     for stage in start["stages"]:
         for i in range(stage["total"]):
             q, out = _grade(client, skill, _next(client))
-            assert q["remainder_stage"] == stage["id"]
+            assert q["practice_stage"] == stage["id"]
             assert q["problem_type_id"] in set(stage["types"]) - completed
             completed.add(q["problem_type_id"])
             updated = next(s for s in out["practice_stages"] if s["id"] == stage["id"])
@@ -119,10 +119,10 @@ def test_student_progress_and_revisiting_multiple_stages(practice_session):
             assert "基礎 5/5（已完成）" in client.get(page).get_data(as_text=True)
             before = out["mastered_types"]
             q, review_out = _grade(client, skill, _next(client, review_stage="basic"))
-            assert q["remainder_stage"] == "basic" and review_out["mastered_types"] == before
+            assert q["practice_stage"] == "basic" and review_out["mastered_types"] == before
         if stage["id"] == "advanced":
             q, review_out = _grade(client, skill, _next(client, review_stage="advanced"))
-            assert q["remainder_stage"] == "advanced" and review_out["mastered_types"] == 11
+            assert q["practice_stage"] == "advanced" and review_out["mastered_types"] == 11
     assert "評量 5/5" in client.get("/dashboard", query_string=dash).get_data(as_text=True)
 
 

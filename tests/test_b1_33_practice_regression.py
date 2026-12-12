@@ -165,7 +165,15 @@ def test_student_dashboard_keeps_three_cards_but_rejects_explicit_4701(tmp_path,
         html = response.get_data(as_text=True)
         assert all(name in html for name in ("因式分解", "分式的四則運算", "分式方程式"))
         assert EMPTY not in html
-        assert "已掌握題型 0/9" in html  # The old mixed mastery does not credit either new format.
+        # The old mixed mastery does not credit either new format.
+        from core.b1_practice_stages import stage_progress_label
+        from core.practice_type_mastery import get_skill_type_progress
+
+        with app.app_context():
+            progress = get_skill_type_progress(user_id, OLD)
+            assert progress["total_types"] == 9 and progress["mastered_count"] == 0
+            label = stage_progress_label(progress["stages"])
+        assert label in html
 
     with client.session_transaction() as sess:
         sess["_user_id"] = str(student_id)
