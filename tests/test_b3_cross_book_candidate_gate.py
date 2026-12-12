@@ -12,7 +12,7 @@ ROWS = inventory()
 
 def test_curriculum_candidate_inventory():
     assert list(summary(ROWS)) == [
-        (1, 9, 74, 28, 36),
+        (1, 9, 74, 36, 36),
         (2, 6, 68, 26, 34),
         (3, 8, 85, 26, 34),
         (4, 11, 146, 51, 67),
@@ -49,6 +49,8 @@ def test_every_b3_component_generates_and_grades_both_directions(chapter):
             case = (row["skill"], row["component"], seed)
             question = skill.generate(level=1, seed=seed, component_id=row["component"])
             assert question.get("component_id") == row["component"], case
+            if chapter == 1:
+                assert question.get("problem_type_id") == row["existing_type_id"], case
             assert str(question.get("question_text") or question.get("problem_text") or "").strip(), case
             answer = question.get("answer")
             if answer in (None, "", [], {}):

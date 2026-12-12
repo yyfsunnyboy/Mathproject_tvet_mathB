@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = 'arithmetic_insert_terms'
 
 TARGET_TASK: Final[str] = 'arithmetic_insert_terms'
 TEMPLATE_SLOT: Final[str] = 'arithmetic_insert_terms'
-PROBLEM_TYPE_ID: Final[str] = 'arithmetic_insert_terms'
+PROBLEM_TYPE_ID: Final[str] = 'arithmetic_insert_terms__choice'
 PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = 'single_choice'
 INTERACTION_TYPE: Final[str] = 'single_choice'

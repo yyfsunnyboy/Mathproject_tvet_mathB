@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = 'geometric_series_sum_given'
 
 TARGET_TASK: Final[str] = 'geometric_series_sum_given'
 TEMPLATE_SLOT: Final[str] = 'geometric_series_sum_given'
-PROBLEM_TYPE_ID: Final[str] = 'geometric_series_sum_given'
+PROBLEM_TYPE_ID: Final[str] = 'geometric_series_sum_given__choice'
 PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = 'single_choice'
 INTERACTION_TYPE: Final[str] = 'single_choice'
