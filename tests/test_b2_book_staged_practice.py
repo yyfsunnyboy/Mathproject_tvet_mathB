@@ -351,7 +351,9 @@ def test_tangent_pair_student_submission_accepts_both_orders(student_app, compon
     assert submit({"切線一": first, "切線二": second})["correct"]
 
 
-def test_tangent_graph_reference_is_served_as_static_png(student_app):
+def test_tangent_graph_reference_excludes_answer_curve_and_grades_period(student_app):
+    from xml.etree import ElementTree
+
     _, client, _ = student_app
     sid = B2 + "SubSection_1_4_3"
     issued = client.get("/get_next_question", query_string={
@@ -365,13 +367,25 @@ def test_tangent_graph_reference_is_served_as_static_png(student_app):
     assert visual["asset_path"].startswith("/static/question_assets/")
     assert issued["visual_aids"][0]["asset_path"] == visual["asset_path"]
     response = client.get(visual["asset_path"])
-    assert response.status_code == 200 and response.mimetype == "image/png"
-    assert response.data.startswith(b"\x89PNG\r\n\x1a\n")
-    verdict = client.post("/check_answer", json={
-        "skill_id": sid, "question_uid": issued["question_uid"],
-        "problem_type_id": issued["problem_type_id"], "answer": {"period": "π"},
+    assert response.status_code == 200 and response.mimetype == "image/svg+xml"
+    svg = ElementTree.fromstring(response.data)
+    title = svg.find("{http://www.w3.org/2000/svg}title").text
+    assert title == "y = tan x 的參考圖"
+    assert b"|tan" not in response.data and b"abs(" not in response.data
+    # Each original tangent branch rises through zero; no absolute-value curve.
+    curve_paths = [x for x in svg if x.get("stroke") == "#18738b"]
+    assert len(curve_paths) == 3
+    assert all(float(x.get("d").split()[1]) > 147 > float(x.get("d").split()[-1]) for x in curve_paths)
+    def submit(question, period):
+        return client.post("/check_answer", json={
+            "skill_id": sid, "question_uid": question["question_uid"],
+            "problem_type_id": question["problem_type_id"], "answer": {"period": period},
+        }).get_json()
+    assert not submit(issued, "2π")["correct"]
+    fresh = client.get("/get_next_question", query_string={
+        "skill": sid, "component_id": "src_11671", "gen_seed": 7,
     }).get_json()
-    assert verdict["correct"]
+    assert submit(fresh, "π")["correct"]
 
 
 def test_circle_grouped_ocr_to_student_submission(student_app, monkeypatch):
