@@ -213,6 +213,19 @@ def test_every_family_is_bound_and_every_op_is_registered():
     assert set(domain.operations) == set(OPS)
 
 
+def _expected_mastery_type(example_id: int) -> str:
+    spec = SOURCE_SPECS[example_id]
+    has_written_variant = any(
+        variant["skill_id"] == spec["skill_id"]
+        and variant["op"] == spec["op"]
+        and variant["presentation"] == "short_answer"
+        for variant in SOURCE_SPECS.values()
+    )
+    if spec["presentation"] == "single_choice" and has_written_variant:
+        return f"{spec['op']}__choice"
+    return spec["op"]
+
+
 def test_packages_match_source_specs():
     for skill in SKILLS:
         manifest = json.loads((ROOT / "agent_skills_v3" / skill / "component_manifest.json").read_text(encoding="utf-8"))
@@ -225,7 +238,8 @@ def test_packages_match_source_specs():
         for row in rows:
             spec = SOURCE_SPECS[row["textbook_example_id"]]
             assert row["status"] == "verified"
-            assert row["problem_type_id"] == spec["op"]
+            assert row["problem_type_id"] == _expected_mastery_type(row["textbook_example_id"])
+            assert row["domain_operation"] == spec["op"]
             assert row["presentation_mode"] == spec["presentation"]
             assert (ROOT / "agent_skills_v3" / skill / row["generate_py"]).is_file()
 
@@ -1019,7 +1033,7 @@ def test_runtime_get_next_and_check(auth_client, example_id):
     client, _app = auth_client
     question = _get_question(client, example_id, 4)
     assert question.get("component_id") == f"src_{example_id}"
-    assert question.get("problem_type_id") == SOURCE_SPECS[example_id]["op"]
+    assert question.get("problem_type_id") == _expected_mastery_type(example_id)
     stem = question.get("question_text") or ""
     assert _stem_violations(stem) == []
     for text in _payload_display_texts(question):

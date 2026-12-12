@@ -7,7 +7,8 @@ from core.gencode.linear_inequality_planning_capability_adapter import adapt_lin
 
 PRESENTATION_MODE = 'single_choice'
 ANSWER_TYPE = 'single_choice'
-PROBLEM_TYPE_ID = 'feasible_area'
+PROBLEM_TYPE_ID = 'feasible_area__choice'
+DOMAIN_OPERATION = 'feasible_area'
 TEXTBOOK_EXAMPLE_ID = 12113
 DEFAULT_COMPONENT_ID = "src_12113"
 
@@ -24,7 +25,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     )
     payload = adapt_linear_inequality_planning_matrix(
         matrix,
-        domain_operation=PROBLEM_TYPE_ID,
+        domain_operation=DOMAIN_OPERATION,
         presentation_mode=PRESENTATION_MODE,
         answer_type=ANSWER_TYPE,
         component_id=str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID),
@@ -35,4 +36,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload["seed"] = seed
     payload["domain_matrix"] = matrix
     payload["skill_id"] = 'vh_數學B3_SubSection_3_3_1'
+    payload["problem_type_id"] = PROBLEM_TYPE_ID
     return payload

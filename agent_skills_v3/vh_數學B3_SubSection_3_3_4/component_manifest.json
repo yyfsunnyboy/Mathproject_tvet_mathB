@@ -51,7 +51,7 @@
       "component_id": "src_12096",
       "textbook_example_id": 12096,
       "status": "verified",
-      "problem_type_id": "lp_application",
+      "problem_type_id": "lp_application__choice",
       "domain_operation": "lp_application",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",

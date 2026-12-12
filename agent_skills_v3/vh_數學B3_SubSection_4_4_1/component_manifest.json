@@ -150,7 +150,7 @@
       "component_id": "src_12261",
       "textbook_example_id": 12261,
       "status": "verified",
-      "problem_type_id": "log_compare_values",
+      "problem_type_id": "log_compare_values__choice",
       "domain_operation": "log_compare_values",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",

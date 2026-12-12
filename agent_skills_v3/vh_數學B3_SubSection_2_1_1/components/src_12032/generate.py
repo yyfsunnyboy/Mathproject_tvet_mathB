@@ -7,7 +7,8 @@ from core.gencode.equation_solving_capability_adapter import adapt_equation_solv
 
 PRESENTATION_MODE = 'single_choice'
 ANSWER_TYPE = 'single_choice'
-PROBLEM_TYPE_ID = 'linear_solve_general'
+PROBLEM_TYPE_ID = 'linear_solve_general__choice'
+DOMAIN_OPERATION = 'linear_solve_general'
 TEXTBOOK_EXAMPLE_ID = 12032
 DEFAULT_COMPONENT_ID = "src_12032"
 
@@ -23,15 +24,15 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     constraints = {
         "skill_id": 'vh_數學B3_SubSection_2_1_1',
         "problem_type_id": PROBLEM_TYPE_ID,
-        "required_capabilities": [PROBLEM_TYPE_ID],
+        "required_capabilities": [DOMAIN_OPERATION],
         "source_example_id": TEXTBOOK_EXAMPLE_ID,
         "textbook_example_id": TEXTBOOK_EXAMPLE_ID,
         "presentation_mode": PRESENTATION_MODE,
         "answer_type": ANSWER_TYPE,
     }
     matrix = build_equation_solving_matrix(
-        operation=PROBLEM_TYPE_ID,
-        domain_operation=PROBLEM_TYPE_ID,
+        operation=DOMAIN_OPERATION,
+        domain_operation=DOMAIN_OPERATION,
         constraints=constraints,
         seed=seed,
         curriculum_profile="vocational_high_b",
@@ -39,7 +40,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     )
     payload = adapt_equation_solving_matrix(
         matrix,
-        domain_operation=PROBLEM_TYPE_ID,
+        domain_operation=DOMAIN_OPERATION,
         presentation_mode=PRESENTATION_MODE,
         answer_type=ANSWER_TYPE,
         component_id=str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID),
@@ -49,4 +50,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload["component_id"] = str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID)
     payload["seed"] = seed
     payload["domain_matrix"] = matrix
+    payload["problem_type_id"] = PROBLEM_TYPE_ID
     return payload
