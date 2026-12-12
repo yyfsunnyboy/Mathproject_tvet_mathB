@@ -5,6 +5,9 @@ import re
 
 _B2 = "vh_數學B2_"
 _MOVES = {
+    # Previously published moves: support old book/database bookmarks as well.
+    11583: ("TrigonometricFunctionsOfAcuteAngles", "ArcLengthAndAreaOfSector"),
+    11584: ("TrigonometricValuesOfSpecialAngles", "TrigonometricFunctionsOfAcuteAngles"),
     **{n: ("SubSection_1_4_3", "SubSection_1_4_4") for n in range(11655, 11663)},
     11671: ("SubSection_1_4_4", "SubSection_1_4_3"),
     11673: ("SubSection_1_4_4", "CalculatingFunctionValuesUsingCalculator"),

@@ -163,7 +163,7 @@ def test_line_circle_written_single_and_multiple_items_share_one_type():
     skill = _skill("4_2_2")
     pool = get_practice_type_pool(skill.SKILL_ID,module=skill)
     assert {r["component_id"] for r in pool["classify_line_circle_relation_written"]} == {
-        "src_11853","src_11854","src_11867",
+        "src_11853","src_11854","src_11867","src_11869",
     }
     assert "classify_lines_vs_circle_multipart" not in pool
 
@@ -196,3 +196,24 @@ def test_student_route_can_request_the_new_vector_type(tmp_path, monkeypatch):
     assert payload["component_id"] == "src_11825"
     assert payload["presentation_mode"] == "single_choice"
     assert "correct_answer" not in payload
+
+
+def test_collinear_section_source_keeps_oriented_one_basis_task():
+    skill = _skill("3_1_4")
+    positions = dict(A=0, C=1, D=2, B=3)
+    cases = set()
+    for seed in range(25):
+        q = skill.generate(component_id="src_11748", seed=seed)
+        assert q["presentation_mode"] == "short_answer"
+        assert "AC=CD=DB" in q["question_text"]
+        giv, target = re.findall(r"\\overrightarrow\{([A-D]{2})\}", q["question_text"])
+        a, b = (positions[x[1]] - positions[x[0]] for x in (giv,target))
+        expected = sp.Rational(b,a) * sp.Symbol("a" if giv == "AC" else "b")
+        assert sp.sympify(q["correct_answer"]) == expected
+        for candidate,is_correct in ((expected,True),(-expected,False)):
+            verdict = skill.check(str(candidate),q["correct_answer"],q)
+            assert (verdict.get("correct") if isinstance(verdict,dict) else verdict) is is_correct
+        cases.add((giv,target))
+    assert cases == {("AC","AD"),("AC","BD"),("AB","AC"),("AB","BC")}
+    peer = skill.generate(component_id="src_11741",seed=0)
+    assert "三等分點" in peer["question_text"] and "AC=CD=DB" not in peer["question_text"]

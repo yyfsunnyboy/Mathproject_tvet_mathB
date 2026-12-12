@@ -574,6 +574,10 @@ _MERGED_MASTERY_IDS: dict[str, dict[str, str]] = {
     "vh_數學B2_SubSection_4_2_2": {
         "classify_line_circle_relation": "classify_line_circle_relation_written",
         "classify_lines_vs_circle_multipart": "classify_line_circle_relation_written",
+        "count_line_circle_intersections": "classify_line_circle_relation_written",
+        "compute_storm_path_length_in_circle": "compute_chord_length",
+        "solve_axis_tangent_parameter": "solve_line_circle_tangent_parameter_written",
+        "solve_line_circle_relation_ranges_multipart": "solve_line_circle_parameter_range",
     },
 }
 

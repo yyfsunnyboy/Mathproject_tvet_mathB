@@ -95,16 +95,17 @@ def test_source_routes_only_to_its_updated_owner(source, new, old):
 
 
 @pytest.mark.parametrize("name,denominator", [
-    ("AngleMeasurementAndConversion",2),("CoterminalAngles",3),("FundamentalTrigonometricIdentities",4),
+    ("AngleMeasurementAndConversion",2),("CoterminalAngles",3),("FundamentalTrigonometricIdentities",5),
     ("SubSection_1_3_4",4),("SubSection_1_4_3",1),("SubSection_1_4_4",7),
     ("CalculatingFunctionValuesUsingCalculator",1),("SubSection_2_2_3",11),("SubSection_2_2_4",3),("SubSection_2_2_5",2),
 ])
 def test_registry_and_emitted_types_match_one_answer_mode(name,denominator):
+    from core.b2_mastery_taxonomy import apply_b2_mastery_specs
     from core.practice_type_mastery import list_required_problem_types
     m = skill(name)
     assert len(list_required_problem_types(m.SKILL_ID)) == denominator
     modes = {}
-    for spec in m.GENERATOR_SPECS:
+    for spec in apply_b2_mastery_specs(m.SKILL_ID, m.GENERATOR_SPECS):
         q = m.generate(component_id=spec["component_id"], seed=7)
         assert q["problem_type_id"] == spec["problem_type_id"]
         mode = bool(q.get("choices"))

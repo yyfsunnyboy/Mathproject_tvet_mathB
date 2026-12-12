@@ -98,7 +98,9 @@ def load_section_pool(
         if module is None:
             module = importlib.import_module(f"skills.{section}")
         specs = _runtime_specs(module)
-    return build_type_pool(specs)
+    from core.b2_mastery_taxonomy import apply_b2_mastery_specs
+
+    return build_type_pool(apply_b2_mastery_specs(section, list(specs)))
 
 
 def get_practice_type_pool(
