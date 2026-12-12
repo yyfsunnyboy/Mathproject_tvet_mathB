@@ -225,7 +225,7 @@ def build_trigonometry_solid_measurement_matrix(
             f"塔底為 C，塔高 ${canonical_exact(result['tower_height'])}$ 公尺。A、B 為地面觀測點，"
             f"在 A 點測得塔頂仰角 ${canonical_exact(result['near_elevation_degrees'])}^\\circ$，"
             f"在 B 點測得塔頂仰角 ${canonical_exact(result['far_elevation_degrees'])}^\\circ$。"
-            "已知 AC 垂直河岸，AB 沿河岸，且 $AC\\perp AB$；A、C 位於同岸，B 位於對岸，"
+            "已知 AC 沿河岸，AB 垂直河岸，且 $AC\\perp AB$；A、C 位於同岸，B 位於對岸，"
             "線段 AB 代表河寬。試求 AC、BC 與河寬 AB。"
         )
         answer_value = result["canonical"]

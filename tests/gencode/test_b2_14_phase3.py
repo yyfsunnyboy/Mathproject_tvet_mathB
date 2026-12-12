@@ -23,7 +23,7 @@ from core.question_image_assets import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-COUNTS = {"vh_數學B2_SubSection_1_4_3": 8, "vh_數學B2_SubSection_1_4_4": 13}
+COUNTS = {"vh_數學B2_SubSection_1_4_3": 1, "vh_數學B2_SubSection_1_4_4": 19}
 ALL_SKILLS = [f"vh_數學B2_SubSection_1_4_{index}" for index in range(1, 5)]
 
 

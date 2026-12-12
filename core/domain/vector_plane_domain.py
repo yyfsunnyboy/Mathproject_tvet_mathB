@@ -563,6 +563,12 @@ def _sample_pair(rng: random.Random, *, nonzero: bool = True) -> tuple[int, int]
     return 3, 4
 
 
+def _noncollinear(a: Any, b: Any) -> bool:
+    ax, ay = _as_pair(a)
+    bx, by = _as_pair(b)
+    return sp.simplify(ax * by - ay * bx) != 0
+
+
 def _choice_payload(canonical: str, distractors: list[str], rng: random.Random) -> dict[str, Any]:
     options = [canonical]
     for d in distractors:
@@ -701,9 +707,13 @@ def build_vector_plane_matrix(
 
     elif op == PARALLELOGRAM_VERTEX_OP:
         if not {"a", "b", "c"} <= set(payload):
-            payload["a"] = list(_sample_pair(rng, nonzero=False))
-            payload["b"] = list(_sample_pair(rng, nonzero=False))
-            payload["c"] = list(_sample_pair(rng, nonzero=False))
+            for _ in range(40):
+                a, b, c = (_sample_pair(rng, nonzero=False) for _ in range(3))
+                if _noncollinear((b[0]-a[0], b[1]-a[1]), (c[0]-a[0], c[1]-a[1])):
+                    break
+            else:
+                a, b, c = (0, 0), (1, 0), (1, 1)
+            payload.update(a=list(a), b=list(b), c=list(c))
         result = solve_parallelogram_fourth_vertex(
             a=payload["a"], b=payload["b"], c=payload["c"], missing=str(payload.get("missing") or "D")
         )
@@ -915,16 +925,27 @@ def build_vector_plane_matrix(
             mag_b=payload["mag_b"],
             angle_degrees=payload["angle_degrees"],
         )
-        question = (
+        given = (
             f"設 $\\left|\\vec{{a}}\\right|={canonical_exact(payload['mag_a'])}$、"
             f"$\\left|\\vec{{b}}\\right|={canonical_exact(payload['mag_b'])}$，"
             f"且兩向量夾角為 ${canonical_exact(payload['angle_degrees'])}^\\circ$，"
-            f"試求 $\\vec{{a}}\\cdot\\vec{{b}}$。"
         )
-        answer_value = result["canonical"]
-        parts = {"dot": result["canonical"]}
-        answer_type = "expression"
-        explanation = [r"$\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta$。"]
+        if payload.get("norm_difference"):
+            ma, mb = sp.sympify(payload["mag_a"]), sp.sympify(payload["mag_b"])
+            dot = sp.sympify(result["canonical"])
+            norm2 = sp.simplify(ma**2 + 4 * mb**2 - 4 * dot)
+            answer_value = canonical_exact(sp.sqrt(norm2))
+            question = given + r"試求 $\left|\vec{a}-2\vec{b}\right|$。"
+            distractors = [canonical_exact(sp.sqrt(norm2 + i)) for i in (1, 4, 9)]
+            choice_meta = _choice_payload(answer_value, distractors, rng)
+            parts = {"norm": answer_value}
+            explanation = [r"先求 $\vec{a}\cdot\vec{b}$，再用 $|\vec{a}-2\vec{b}|^2=|\vec{a}|^2+4|\vec{b}|^2-4\vec{a}\cdot\vec{b}$。"]
+        else:
+            question = given + r"試求 $\vec{a}\cdot\vec{b}$。"
+            answer_value = result["canonical"]
+            parts = {"dot": answer_value}
+            answer_type = "expression"
+            explanation = [r"$\vec{a}\cdot\vec{b}=|\vec{a}||\vec{b}|\cos\theta$。"]
 
     elif op == PERPENDICULAR_PARAM_OP:
         if "a" not in payload or "b" not in payload:
@@ -958,20 +979,40 @@ def build_vector_plane_matrix(
         explanation = [r"垂直條件：$\vec{a}\cdot\vec{b}=0$。"]
 
     elif op == COSINE_FROM_DOT_OP:
-        if "a" not in payload or "b" not in payload:
-            payload["a"] = list(_sample_pair(rng))
-            payload["b"] = list(_sample_pair(rng))
-        result = compute_cosine_of_angle_from_dot(a=payload["a"], b=payload["b"])
-        ax, ay = _as_pair(payload["a"])
-        bx, by = _as_pair(payload["b"])
-        question = (
-            f"已知 $\\vec{{a}}={latex_pair(ax, ay)}$、$\\vec{{b}}={latex_pair(bx, by)}$，"
-            f"試求 $\\cos\\theta$，其中 $\\theta$ 為兩向量夾角。"
-        )
-        answer_value = result["canonical"]
-        parts = {"cosine": result["canonical"]}
-        answer_type = "expression"
-        explanation = [r"$\cos\theta=(\vec{a}\cdot\vec{b})/(|\vec{a}||\vec{b}|)$。"]
+        if payload.get("angle_choice"):
+            angle, direction = rng.choice([(0,(1,0)),(45,(1,1)),(90,(0,1)),(135,(-1,1)),(180,(-1,0))])
+            scale_a, scale_b = rng.randint(1, 6), rng.randint(1, 6)
+            # Quarter turns keep the angle but vary all four quadrants.
+            ax, ay = scale_a, 0
+            bx, by = scale_b * direction[0], scale_b * direction[1]
+            for _ in range(rng.randrange(4)):
+                ax, ay, bx, by = -ay, ax, -by, bx
+            payload.update(a=[ax, ay], b=[bx, by], angle_degrees=angle)
+            answer_value = rf"{angle}^\circ"
+            options = [rf"{i}^\circ" for i in (0, 45, 90, 135, 180) if i != angle]
+            choice_meta = _choice_payload(answer_value, rng.sample(options, 3), rng)
+            question = (
+                f"已知 $\\vec{{a}}={latex_pair(ax, ay)}$、$\\vec{{b}}={latex_pair(bx, by)}$，"
+                "試求兩向量的夾角。"
+            )
+            parts = {"angle": answer_value}
+            result = {"canonical": answer_value, "angle_degrees": angle}
+            explanation = [r"求出 $\cos\theta=(\vec{a}\cdot\vec{b})/(|\vec{a}||\vec{b}|)$，再由 $0^\circ\leq\theta\leq180^\circ$ 判定夾角。"]
+        else:
+            if "a" not in payload or "b" not in payload:
+                payload["a"] = list(_sample_pair(rng))
+                payload["b"] = list(_sample_pair(rng))
+            result = compute_cosine_of_angle_from_dot(a=payload["a"], b=payload["b"])
+            ax, ay = _as_pair(payload["a"])
+            bx, by = _as_pair(payload["b"])
+            question = (
+                f"已知 $\\vec{{a}}={latex_pair(ax, ay)}$、$\\vec{{b}}={latex_pair(bx, by)}$，"
+                f"試求 $\\cos\\theta$，其中 $\\theta$ 為兩向量夾角。"
+            )
+            answer_value = result["canonical"]
+            parts = {"cosine": answer_value}
+            answer_type = "expression"
+            explanation = [r"$\cos\theta=(\vec{a}\cdot\vec{b})/(|\vec{a}||\vec{b}|)$。"]
 
     elif op == LINEAR_COMBO_OP:
         if "terms" not in payload:
@@ -1028,20 +1069,32 @@ def build_vector_plane_matrix(
 
     elif op == TRIANGLE_CHAIN_OP:
         if "ab" not in payload or "bc" not in payload:
-            payload["ab"] = list(_sample_pair(rng))
-            payload["bc"] = list(_sample_pair(rng))
+            for _ in range(40):
+                ab, bc = _sample_pair(rng), _sample_pair(rng)
+                if _noncollinear(ab, bc):
+                    break
+            else:
+                ab, bc = (3, 0), (0, 4)
+            payload["ab"], payload["bc"] = list(ab), list(bc)
         result = compute_triangle_chain_and_perimeter(ab=payload["ab"], bc=payload["bc"])
         abx, aby = _as_pair(payload["ab"])
         bcx, bcy = _as_pair(payload["bc"])
+        parts = dict(result["canonical"])
+        if payload.get("infer_bc"):
+            parts = {"BC": format_pair(bcx, bcy), "perimeter": parts["perimeter"]}
+            given = f"$\\overrightarrow{{AC}}={latex_pair(abx+bcx, aby+bcy)}$"
+            target = r"$\overrightarrow{BC}$"
+            explanation = [r"$\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}$，周長為三邊長和。"]
+        else:
+            given = f"$\\overrightarrow{{BC}}={latex_pair(bcx, bcy)}$"
+            target = r"$\overrightarrow{AC}$"
+            explanation = [r"$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}$，周長為三邊長和。"]
         question = (
             f"$\\triangle ABC$ 中，已知 $\\overrightarrow{{AB}}={latex_pair(abx, aby)}$、"
-            f"$\\overrightarrow{{BC}}={latex_pair(bcx, bcy)}$，試求："
-            f"(1) $\\overrightarrow{{AC}}$；(2) $\\triangle ABC$ 之周長。"
+            f"{given}，試求：(1) {target}；(2) $\\triangle ABC$ 之周長。"
         )
-        parts = dict(result["canonical"])
         answer_value = parts
         answer_type = "multi_part"
-        explanation = [r"$\overrightarrow{AC}=\overrightarrow{AB}+\overrightarrow{BC}$，周長為三邊長和。"]
 
     else:
         raise ValueError(f"unsupported_vector_plane_operation:{op}")

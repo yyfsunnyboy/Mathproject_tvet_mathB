@@ -1,0 +1,357 @@
+{
+  "baseline": "d0e467b",
+  "source": "Tracked B2 archive reports; no local or production database export.",
+  "stages": {
+    "11576": [
+      "basic"
+    ],
+    "11577": [
+      "basic"
+    ],
+    "11578": [
+      "basic"
+    ],
+    "11579": [
+      "basic"
+    ],
+    "11580": [
+      "basic"
+    ],
+    "11581": [
+      "basic"
+    ],
+    "11582": [
+      "basic"
+    ],
+    "11583": [
+      "advanced"
+    ],
+    "11584": [
+      "advanced"
+    ],
+    "11585": [
+      "assessment"
+    ],
+    "11615": [
+      "assessment"
+    ],
+    "11616": [
+      "basic"
+    ],
+    "11617": [
+      "basic"
+    ],
+    "11618": [
+      "basic"
+    ],
+    "11619": [
+      "basic"
+    ],
+    "11620": [
+      "basic"
+    ],
+    "11621": [
+      "basic"
+    ],
+    "11622": [
+      "basic"
+    ],
+    "11623": [
+      "basic"
+    ],
+    "11624": [
+      "advanced"
+    ],
+    "11625": [
+      "advanced"
+    ],
+    "11686": [
+      "assessment"
+    ],
+    "11743": [
+      "assessment"
+    ],
+    "11744": [
+      "basic"
+    ],
+    "11745": [
+      "basic"
+    ],
+    "11746": [
+      "basic"
+    ],
+    "11747": [
+      "basic"
+    ],
+    "11748": [
+      "basic"
+    ],
+    "11749": [
+      "basic"
+    ],
+    "11750": [
+      "basic"
+    ],
+    "11751": [
+      "basic"
+    ],
+    "11752": [
+      "advanced"
+    ],
+    "11753": [
+      "advanced"
+    ],
+    "11774": [
+      "assessment"
+    ],
+    "11775": [
+      "basic"
+    ],
+    "11776": [
+      "basic"
+    ],
+    "11777": [
+      "basic"
+    ],
+    "11778": [
+      "basic"
+    ],
+    "11779": [
+      "basic"
+    ],
+    "11780": [
+      "basic"
+    ],
+    "11781": [
+      "basic"
+    ],
+    "11782": [
+      "basic"
+    ],
+    "11783": [
+      "advanced"
+    ],
+    "11784": [
+      "advanced"
+    ],
+    "11795": [
+      "assessment"
+    ],
+    "11796": [
+      "basic"
+    ],
+    "11797": [
+      "basic"
+    ],
+    "11798": [
+      "basic"
+    ],
+    "11799": [
+      "basic"
+    ],
+    "11800": [
+      "basic"
+    ],
+    "11801": [
+      "basic"
+    ],
+    "11802": [
+      "basic"
+    ],
+    "11803": [
+      "basic"
+    ],
+    "11804": [
+      "advanced"
+    ],
+    "11805": [
+      "advanced"
+    ],
+    "11806": [
+      "assessment"
+    ],
+    "11807": [
+      "assessment"
+    ],
+    "11808": [
+      "assessment"
+    ],
+    "11809": [
+      "assessment"
+    ],
+    "11810": [
+      "assessment"
+    ],
+    "11811": [
+      "assessment"
+    ],
+    "11812": [
+      "assessment"
+    ],
+    "11813": [
+      "assessment"
+    ],
+    "11814": [
+      "assessment"
+    ],
+    "11815": [
+      "assessment"
+    ],
+    "11816": [
+      "assessment"
+    ],
+    "11817": [
+      "assessment"
+    ],
+    "11818": [
+      "assessment"
+    ],
+    "11819": [
+      "assessment"
+    ],
+    "11820": [
+      "assessment"
+    ],
+    "11821": [
+      "assessment"
+    ],
+    "11822": [
+      "assessment"
+    ],
+    "11823": [
+      "assessment"
+    ],
+    "11824": [
+      "assessment"
+    ],
+    "11825": [
+      "assessment"
+    ],
+    "11840": [
+      "assessment"
+    ],
+    "11841": [
+      "basic"
+    ],
+    "11842": [
+      "basic"
+    ],
+    "11843": [
+      "basic"
+    ],
+    "11844": [
+      "basic"
+    ],
+    "11845": [
+      "basic"
+    ],
+    "11846": [
+      "basic"
+    ],
+    "11847": [
+      "basic"
+    ],
+    "11848": [
+      "basic"
+    ],
+    "11849": [
+      "advanced"
+    ],
+    "11850": [
+      "advanced"
+    ],
+    "11865": [
+      "assessment"
+    ],
+    "11866": [
+      "basic"
+    ],
+    "11867": [
+      "basic"
+    ],
+    "11868": [
+      "basic"
+    ],
+    "11869": [
+      "basic"
+    ],
+    "11870": [
+      "basic"
+    ],
+    "11871": [
+      "basic"
+    ],
+    "11872": [
+      "basic"
+    ],
+    "11873": [
+      "basic"
+    ],
+    "11874": [
+      "advanced"
+    ],
+    "11875": [
+      "advanced"
+    ],
+    "11876": [
+      "assessment"
+    ],
+    "11877": [
+      "assessment"
+    ],
+    "11878": [
+      "assessment"
+    ],
+    "11879": [
+      "assessment"
+    ],
+    "11880": [
+      "assessment"
+    ],
+    "11881": [
+      "assessment"
+    ],
+    "11882": [
+      "assessment"
+    ],
+    "11883": [
+      "assessment"
+    ],
+    "11884": [
+      "assessment"
+    ],
+    "11885": [
+      "assessment"
+    ],
+    "11886": [
+      "assessment"
+    ],
+    "11887": [
+      "assessment"
+    ],
+    "11888": [
+      "assessment"
+    ],
+    "11889": [
+      "assessment"
+    ],
+    "11890": [
+      "assessment"
+    ],
+    "11891": [
+      "assessment"
+    ],
+    "11892": [
+      "assessment"
+    ],
+    "11893": [
+      "assessment"
+    ],
+    "11894": [
+      "assessment"
+    ],
+    "11895": [
+      "assessment"
+    ]
+  }
+}

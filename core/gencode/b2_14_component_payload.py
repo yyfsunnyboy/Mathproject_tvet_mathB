@@ -33,7 +33,9 @@ def _part(call:dict[str,Any],matrix:dict[str,Any],source_key:str,key:str)->dict[
     elif operation=="evaluate_trig_decimal": checker,equiv="decimal_tolerance_checker","decimal_tolerance"; extra.update({"precision":6,"rounding_policy":"ROUND_HALF_UP","tolerance":"0.0000005"})
     elif operation=="count_sine_cosine_intersections": checker,equiv="expression_checker","algebraic_equivalent"
     if source_key=="period": extra["required_form"]="positive_minimum_period"
-    return {"key":key,"field_key":key,"label":key,"expected_answer":_canonical(value),"checker":checker,"checker_key":checker,"equivalence_type":equiv,**extra}
+    labels = {"period": "週期", "maximum": "最大值", "minimum": "最小值"}
+    label = labels.get(key, f"小題 {key[5:]}" if key.startswith("part_") else key)
+    return {"key":key,"field_key":key,"label":label,"display_label":label,"expected_answer":_canonical(value),"checker":checker,"checker_key":checker,"equivalence_type":equiv,**extra}
 
 def generate_b2_14_component_payload(*,spec:dict[str,Any],textbook_example_id:int,seed:int|None,component_id:str)->dict[str,Any]:
     children=[_dispatch(call,seed) for call in spec["calls"]]
@@ -51,7 +53,7 @@ def generate_b2_14_component_payload(*,spec:dict[str,Any],textbook_example_id:in
         canonical=parts[0]["expected_answer"]; mode="short_answer"; contract={"presentation_mode":mode,"answer_type":"short_answer","answer_shape":"scalar","checker":parts[0]["checker"],"checker_key":parts[0]["checker_key"],"answer_equivalence":parts[0]["equivalence_type"],"equivalence_type":parts[0]["equivalence_type"],"canonical_answer":canonical,"fixed_domain_key":DOMAIN_KEY,**({"required_form":parts[0]["required_form"]} if parts[0].get("required_form") else {})}
     else:
         canonical={part["key"]:part["expected_answer"] for part in parts}; mode="multiple_inputs"; contract={"presentation_mode":mode,"answer_type":"multi_part","answer_shape":"multi_part","checker":"multi_part_answer_checker","checker_key":"multi_part_answer_checker","answer_equivalence":"multi_part_answer","equivalence_type":"multi_part_answer","parts":parts,"fixed_domain_key":DOMAIN_KEY}
-    payload.update({"skill_id":str(spec["skill_id"]),"component_id":component_id,"generator_key":component_id,"textbook_example_id":textbook_example_id,"problem_type_id":str(spec["operation"]),"domain_operation":str(spec["operation"]),"source_kind":"example" if spec["oracle_source"]=="source_provided" else "exercise","question_text":str(spec["question"]),"question":str(spec["question"]),"answer":canonical,"correct_answer":canonical,"display_answer":str(canonical),"presentation_mode":mode,"answer_type":answer_type,"checker":contract["checker"],"checker_key":contract["checker_key"],"equivalence":contract["equivalence_type"],"equivalence_type":contract["equivalence_type"],"answer_contract":contract})
+    payload.update({"skill_id":str(spec["skill_id"]),"component_id":component_id,"generator_key":component_id,"textbook_example_id":textbook_example_id,"problem_type_id":str(spec.get("problem_type_id") or spec["operation"]),"domain_operation":str(spec["operation"]),"source_kind":"example" if spec["oracle_source"]=="source_provided" else "exercise","question_text":str(spec["question"]),"question":str(spec["question"]),"answer":canonical,"correct_answer":canonical,"display_answer":str(canonical),"presentation_mode":mode,"answer_type":answer_type,"checker":contract["checker"],"checker_key":contract["checker_key"],"equivalence":contract["equivalence_type"],"equivalence_type":contract["equivalence_type"],"answer_contract":contract})
     metadata={"skill_id":str(spec["skill_id"]),"component_id":component_id,"textbook_example_id":textbook_example_id,"domain_operation":str(spec["operation"]),"source_fidelity":"pass","oracle_source":str(spec["oracle_source"]),"exact_capability_readiness":"pass","generator_readiness":"verified"}
     visual=str(spec.get("visual_asset") or "")
     if visual:

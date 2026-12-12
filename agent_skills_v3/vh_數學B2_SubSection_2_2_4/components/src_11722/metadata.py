@@ -17,11 +17,11 @@ LINE_TYPE: Final[str] = "solve_side_by_law_of_sines"
 TARGET_TASK: Final[str] = "solve_side_by_law_of_sines"
 TEMPLATE_SLOT: Final[str] = "solve_side_by_law_of_sines"
 PROBLEM_TYPE_ID: Final[str] = "solve_side_by_law_of_sines"
-PRESENTATION_MODE: Final[str] = "short_answer"
+PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"
 ANSWER_VALUE_TYPE: Final[str] = "expression"
-ANSWER_TYPE: Final[str] = "expression"
+ANSWER_TYPE: Final[str] = "single_choice"
 LEGACY_ANSWER_TYPE: Final[str] = "expression"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (

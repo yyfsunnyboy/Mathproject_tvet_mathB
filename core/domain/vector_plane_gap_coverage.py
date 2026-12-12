@@ -422,6 +422,10 @@ def build_gap_matrix(
             ["BA", "+", "AC"],
             ["AB", "+", "BD", "-", "CD"],
         ]
+        if payload.get("path_mode") == "addition":
+            path_catalog = [path for path in path_catalog if "-" not in path]
+        elif payload.get("path_mode") == "subtraction":
+            path_catalog = [["AB","-","AC"],["AC","-","DC"],["DB","-","DA"],["BC","-","AC"],["AB","+","BD","-","CD"]]
         tokens = payload.get("tokens") or list(rng.choice(path_catalog))
         result = simplify_vector_path_expression(tokens=list(tokens))
         segs = [t for t in tokens if isinstance(t, str) and len(t) == 2 and t.isalpha()]
@@ -733,15 +737,18 @@ def build_gap_matrix(
                 distractors.append(pair)
         distractors = distractors[:3]
         result = {"canonical": correct}
-        choice_meta = _choice_payload(correct, distractors, rng)
         question = (
             f"設 $\\overrightarrow{{PQ}}={latex_pair(*pq)}$、"
             f"$\\overrightarrow{{QR}}={latex_pair(*qr)}$、"
             f"$\\overrightarrow{{RS}}={latex_pair(*rs)}$，則 $\\overrightarrow{{SP}}$ 為何？"
         )
         answer_value = correct
-        presentation = "single_choice"
-        answer_type = "single_choice"
+        if payload.get("answer_as_written"):
+            parts = {"SP": correct}
+        else:
+            choice_meta = _choice_payload(correct, distractors, rng)
+            presentation = "single_choice"
+            answer_type = "single_choice"
         explanation = [r"封閉折線：$\overrightarrow{SP}=-(\overrightarrow{PQ}+\overrightarrow{QR}+\overrightarrow{RS})$。"]
 
     elif op == SOLVE_POINT_COMBO_OP:
@@ -960,23 +967,18 @@ def build_gap_matrix(
         A = payload.get("A") or [rng.choice([8, 10, 12, 15]), rng.choice([3, 4, 5, 6])]
         B = payload.get("B") or [rng.choice([1, 2, 3, 4]), rng.choice([1, 2, 3, 5])]
         result = {"canonical": {"A": format_pair(*A), "B": format_pair(*B)}}
+        # Show an unlabeled plotting frame rather than plotting the answers.
         visual = {
-            "kind": "coordinate_plane",
-            "render_required": True,
-            "points": [
-                {"x": 0, "y": 0, "label": "O"},
-                {"x": float(A[0]), "y": float(A[1]), "label": "A"},
-                {"x": float(B[0]), "y": float(B[1]), "label": "B"},
-            ],
-            "arrows": [{"from": "A", "to": "B", "label": ""}],
-            "lines": [],
-            "x_range": [-1, max(A[0], B[0]) + 1],
-            "y_range": [-1, max(A[1], B[1]) + 1],
-            "required_entities": ["O", "A", "B"],
+            "kind": "coordinate_plane", "render_required": True,
+            "points": [{"x": 0, "y": 0, "label": "O"}], "lines": [], "arrows": [],
+            "x_range": [-1, max(A[0], B[0]) + 1], "y_range": [-1, max(A[1], B[1]) + 1],
+            "required_entities": ["O"],
         }
         question = (
-            f"以港口為原點 $O(0,0)$，標示 $A{latex_pair(*A)}$ 與航標 $B{latex_pair(*B)}$ 的坐標。"
-            "試寫出 $A$、$B$ 坐標。"
+            f"以港口為原點 $O(0,0)$，正東為 $x$ 軸正方向，正北為 $y$ 軸正方向。"
+            f"船位於港口東方 ${A[0]}$ 公里、北方 ${A[1]}$ 公里的 $A$ 處；"
+            f"航標 $B$ 位於港口東方 ${B[0]}$ 公里、北方 ${B[1]}$ 公里處。"
+            "試寫出 $A$、$B$ 的坐標。"
         )
         parts = dict(result["canonical"])
         answer_value = parts

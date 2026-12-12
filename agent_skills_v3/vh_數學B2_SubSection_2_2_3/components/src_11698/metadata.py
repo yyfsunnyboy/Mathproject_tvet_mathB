@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_height_decimal_from_sight_line_elevation"
 
 TARGET_TASK: Final[str] = "solve_height_decimal_from_sight_line_elevation"
 TEMPLATE_SLOT: Final[str] = "solve_height_decimal_from_sight_line_elevation"
-PROBLEM_TYPE_ID: Final[str] = "solve_height_decimal_from_sight_line_elevation"
+PROBLEM_TYPE_ID: Final[str] = 'solve_height_from_sight_line_elevation'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

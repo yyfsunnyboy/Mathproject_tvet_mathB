@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "coterminal_angles"
 
 TARGET_TASK: Final[str] = "coterminal_angles"
 TEMPLATE_SLOT: Final[str] = "coterminal_angles"
-PROBLEM_TYPE_ID: Final[str] = "coterminal_angles"
+PROBLEM_TYPE_ID: Final[str] = 'locate_clock_hand_by_coterminal_angle_multiple_choice'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

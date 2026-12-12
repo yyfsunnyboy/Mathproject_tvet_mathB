@@ -67,7 +67,8 @@ def _selected_parts(call: dict[str, Any], payload: dict[str, Any]) -> list[dict[
         })
         if "$" in label or r"\(" in label:
             part["math_label"] = label
-        if call.get("operation") in {"classify_standard_position_angle", "classify_trig_derived_point_quadrant"}:
+        if (call.get("operation") in {"classify_standard_position_angle", "classify_trig_derived_point_quadrant"}
+                or (call.get("operation") == "solve_signed_trig_constraints" and source == "quadrant")):
             part.update({
                 "expected_answer": angle_location_label(part.get("expected_answer")),
                 "checker": "quadrant_checker",
@@ -125,7 +126,7 @@ def generate_b2_13_component_payload(*, spec: dict[str, Any], textbook_example_i
                 label_context={"question_text": str(spec.get("question") or "")},
             )
             contract = {"presentation_mode":mode,"answer_type":"multi_part","answer_shape":"multi_part","checker":"multi_part_answer_checker","checker_key":"multi_part_answer_checker","answer_equivalence":"multi_part_answer","equivalence_type":"multi_part_answer","parts":parts,"fixed_domain_key":"trigonometry.arbitrary_angle"}
-    payload.update({"skill_id":str(spec["skill_id"]),"component_id":component_id,"generator_key":component_id,"textbook_example_id":textbook_example_id,"problem_type_id":str(spec["operation"]),"domain_operation":str(spec["operation"]),"source_kind":"example" if spec["oracle_source"]=="source_provided" else "exercise","question_text":str(spec["question"]),"question":str(spec["question"]),"answer":canonical,"correct_answer":canonical,"display_answer":str(canonical),"presentation_mode":mode,"answer_type":answer_type,"checker":contract["checker"],"checker_key":contract["checker_key"],"equivalence":contract["equivalence_type"],"equivalence_type":contract["equivalence_type"],"answer_contract":contract})
+    payload.update({"skill_id":str(spec["skill_id"]),"component_id":component_id,"generator_key":component_id,"textbook_example_id":textbook_example_id,"problem_type_id":str(spec.get("problem_type_id") or spec["operation"]),"domain_operation":str(spec["operation"]),"source_kind":"example" if spec["oracle_source"]=="source_provided" else "exercise","question_text":str(spec["question"]),"question":str(spec["question"]),"answer":canonical,"correct_answer":canonical,"display_answer":str(canonical),"presentation_mode":mode,"answer_type":answer_type,"checker":contract["checker"],"checker_key":contract["checker_key"],"equivalence":contract["equivalence_type"],"equivalence_type":contract["equivalence_type"],"answer_contract":contract})
     metadata = dict(payload.get("metadata") or {})
     metadata.update({"skill_id":str(spec["skill_id"]),"component_id":component_id,"textbook_example_id":textbook_example_id,"domain_operation":str(spec["operation"]),"source_fidelity":"pass","oracle_source":str(spec["oracle_source"]),"exact_capability_readiness":"pass","generator_readiness":"verified"})
     payload["metadata"] = metadata

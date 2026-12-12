@@ -57,4 +57,6 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    payload["problem_type_id"] = "solve_side_by_law_of_cosines_multiple_choice"
+    payload.setdefault("metadata", {})["problem_type_id"] = payload["problem_type_id"]
     return payload

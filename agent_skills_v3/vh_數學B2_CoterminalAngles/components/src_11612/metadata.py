@@ -16,12 +16,12 @@ LINE_TYPE: Final[str] = "coterminal_angles"
 
 TARGET_TASK: Final[str] = "coterminal_angles"
 TEMPLATE_SLOT: Final[str] = "coterminal_angles"
-PROBLEM_TYPE_ID: Final[str] = "coterminal_angles"
-PRESENTATION_MODE: Final[str] = "short_answer"
+PROBLEM_TYPE_ID: Final[str] = 'identify_coterminal_angle_multiple_choice'
+PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"
 ANSWER_VALUE_TYPE: Final[str] = "short_answer"
-ANSWER_TYPE: Final[str] = "short_answer"
+ANSWER_TYPE: Final[str] = "single_choice"
 LEGACY_ANSWER_TYPE: Final[str] = "solution_set"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (

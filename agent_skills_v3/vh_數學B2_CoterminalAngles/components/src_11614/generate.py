@@ -6,7 +6,7 @@ from core.gencode.trigonometry_angle_payload import generate_trigonometry_angle_
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "coterminal_angles"
+PROBLEM_TYPE_ID = 'find_positive_and_negative_coterminal_angles_written'
 TEXTBOOK_EXAMPLE_ID = 11614
 DEFAULT_COMPONENT_ID = "src_11614"
 DOMAIN_OPERATION = "coterminal_angles"

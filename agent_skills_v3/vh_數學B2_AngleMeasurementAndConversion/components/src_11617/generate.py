@@ -6,7 +6,7 @@ from core.gencode.trigonometry_angle_payload import generate_trigonometry_angle_
 
 PRESENTATION_MODE = "short_answer"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "convert_angle_measure"
+PROBLEM_TYPE_ID = 'convert_degrees_to_radians_written'
 TEXTBOOK_EXAMPLE_ID = 11617
 DEFAULT_COMPONENT_ID = "src_11617"
 DOMAIN_OPERATION = "convert_angle_measure"

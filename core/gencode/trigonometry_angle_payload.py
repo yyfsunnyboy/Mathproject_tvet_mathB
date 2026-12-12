@@ -119,6 +119,8 @@ def generate_trigonometry_angle_payload(
     kwargs = kwargs or {}
     constraints = dict(extra_constraints or {})
     constraints["skill_id"] = skill_id
+    if domain_operation == "coterminal_angles" and constraints.get("variant") == "identify_which":
+        constraints["native_choice"] = presentation_mode == "single_choice"
 
     norm_context = {
         "skill_id": skill_id,
@@ -217,6 +219,16 @@ def generate_trigonometry_angle_payload(
                     equiv = "algebraic_equivalent"
                 key_text = str(key)
                 label = str(part_labels.get(key_text) or "").strip()
+                if not label and domain_operation == "convert_angle_measure":
+                    variant_name = str(constraints.get("variant") or "two_way")
+                    number = key_text.removeprefix("part_")
+                    radians = variant_name == "deg_to_rad_list" or (variant_name == "two_way" and number == "1")
+                    label = f"({number}) {'弧度' if radians else '度'}"
+                if not label and domain_operation == "coterminal_angles":
+                    tokens = key_text.split("_")
+                    if len(tokens) == 3 and tokens[1].isdigit() and tokens[2] in {"pos", "neg"}:
+                        term = "最小正同界角" if tokens[2] == "pos" else "最大負同界角"
+                        label = f"({tokens[1]}) {term}"
                 if not label:
                     # Order-aware fallback for "弧長 then 面積" stems.
                     if key_text == "part_1" and "弧長" in stem and stem.find("弧長") < stem.find("面積"):

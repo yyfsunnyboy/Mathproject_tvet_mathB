@@ -4,9 +4,9 @@ from typing import Any
 
 from core.gencode.trigonometry_angle_payload import generate_trigonometry_angle_payload
 
-PRESENTATION_MODE = "short_answer"
-ANSWER_TYPE = "solution_set"
-PROBLEM_TYPE_ID = "coterminal_angles"
+PRESENTATION_MODE = "single_choice"
+ANSWER_TYPE = "single_choice"
+PROBLEM_TYPE_ID = 'identify_coterminal_angle_multiple_choice'
 TEXTBOOK_EXAMPLE_ID = 11621
 DEFAULT_COMPONENT_ID = "src_11621"
 DOMAIN_OPERATION = "coterminal_angles"

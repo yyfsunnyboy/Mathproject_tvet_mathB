@@ -57,4 +57,9 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    for part in (payload.get("answer_contract") or {}).get("parts", ()):
+        key = part.get("key")
+        if key in {"AC", "BC", "AB"}:
+            label = rf"$\overline{{{key}}}$（公尺）"
+            part.update(label=label, display_label=label, math_label=label)
     return payload
