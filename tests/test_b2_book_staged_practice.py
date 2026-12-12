@@ -321,3 +321,82 @@ def test_b2_safe_circle_merges_keep_old_progress(student_app):
         assert p["mastered_count"] == len(old_to_current)
         assert {r["problem_type_id"] for r in p["types"] if r["status"] == "MASTERED"} == set(old_to_current.values())
         assert {r.problem_type_id for r in StudentProblemTypeMastery.query.filter_by(user_id=uid, skill_id=sid)} == set(old_to_current)
+
+
+@pytest.mark.parametrize("component_id", ["src_11861", "src_11862", "src_11872"])
+def test_tangent_pair_student_submission_accepts_both_orders(student_app, component_id):
+    _, client, _ = student_app
+    sid = B2 + "SubSection_4_2_3"
+    query = {"skill": sid, "component_id": component_id, "gen_seed": 0}
+    generated = import_module("skills." + sid).generate(component_id=component_id, seed=0)
+    first, second = generated["correct_answer"].values()
+
+    def submit(answer):
+        resp = client.get("/get_next_question", query_string=query)
+        assert resp.status_code == 200
+        issued = resp.get_json()
+        assert issued["component_id"] == component_id
+        assert "順序不限" in issued["question_text"]
+        sent = client.post("/check_answer", json={
+            "skill_id": sid, "question_uid": issued["question_uid"],
+            "problem_type_id": issued["problem_type_id"], "answer": answer,
+        })
+        assert sent.status_code == 200
+        return sent.get_json()
+
+    assert not submit({"切線一": second, "切線二": second})["correct"]
+    assert not submit({"切線一": second, "切線二": ""})["correct"]
+    assert submit({"切線一": second, "切線二": first})["correct"]
+    assert submit({"切線一": first, "切線二": second})["correct"]
+
+
+def test_tangent_graph_reference_is_served_as_static_png(student_app):
+    _, client, _ = student_app
+    sid = B2 + "SubSection_1_4_3"
+    issued = client.get("/get_next_question", query_string={
+        "skill": sid, "component_id": "src_11671", "gen_seed": 7,
+    }).get_json()
+    assert issued["component_id"] == "src_11671"
+    assert "最小正週期" in issued["question_text"]
+    assert "依來源圖" not in issued["question_text"]
+    visual = issued["visual_spec"]
+    assert visual["required"] and visual["usage"] == "practice_scratchpad_background"
+    assert visual["asset_path"].startswith("/static/question_assets/")
+    assert issued["visual_aids"][0]["asset_path"] == visual["asset_path"]
+    response = client.get(visual["asset_path"])
+    assert response.status_code == 200 and response.mimetype == "image/png"
+    assert response.data.startswith(b"\x89PNG\r\n\x1a\n")
+    verdict = client.post("/check_answer", json={
+        "skill_id": sid, "question_uid": issued["question_uid"],
+        "problem_type_id": issued["problem_type_id"], "answer": {"period": "π"},
+    }).get_json()
+    assert verdict["correct"]
+
+
+def test_circle_grouped_ocr_to_student_submission(student_app, monkeypatch):
+    from core.routes import adaptive_api
+
+    _, client, _ = student_app
+    sid = B2 + "SubSection_4_1_1"
+    issued = client.get("/get_next_question", query_string={
+        "skill": sid, "component_id": "src_11826", "gen_seed": 0,
+    }).get_json()
+    assert issued["component_id"] == "src_11826"
+    monkeypatch.setattr(adaptive_api, "_call_ai_handwriting_checker", lambda payload, ctx: {
+        "mode": "final_answer_only", "confidence": 0.99,
+        "recognized_answer": "（2）半徑3，圓心(3,-4)（1）圓心(0,0)，半徑5（3）(4,0)，2/3",
+    })
+    ocr = client.post("/api/practice/ai-check-handwriting", json={
+        "question_uid": issued["question_uid"],
+        "image_base64": "data:image/png;base64,fake-test-image",
+    })
+    assert ocr.status_code == 200
+    result = ocr.get_json()
+    assert result["normalized_answer"]["(2)圓心"] == "(3,-4)"
+    assert result["normalized_answer"]["(3)半徑"] == "2/3"
+    assert result["is_correct"]
+    checked = client.post("/check_answer", json={
+        "skill_id": sid, "question_uid": issued["question_uid"],
+        "problem_type_id": issued["problem_type_id"], "answer": result["normalized_answer"],
+    })
+    assert checked.status_code == 200 and checked.get_json()["correct"]

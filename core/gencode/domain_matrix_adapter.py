@@ -4539,6 +4539,11 @@ def convert_domain_matrix_to_question_payload(
                         continue
                     row["group_label"] = None
 
+    if op in {"tangents_parallel_to_line", "tangents_perpendicular_to_line"}:
+        parts = answer_contract.get("parts")
+        if isinstance(parts, list) and len(parts) == 2:
+            answer_contract["part_order"] = "interchangeable_pair"
+
     if mode != "single_choice" and op == "rational_equation_solve":
         set_contract = {
             "checker": "solution_set_checker",

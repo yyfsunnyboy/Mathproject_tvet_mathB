@@ -1024,7 +1024,7 @@ def build_gap_matrix(
             if not (payload["h"] == 0 and payload["k"] == 0)
             else f"x^{{2}}+y^{{2}}={canonical_exact(sp.Integer(payload['r'])**2)}"
         )
-        question = f"試求{verb}${ref}$且與圓 ${circle_eq}$ 相切的直線方程式。"
+        question = f"試求{verb}${ref}$且與圓 ${circle_eq}$ 相切的兩條直線方程式（順序不限）。"
         result = {"lines": lines}
         explanation = ["設平行／垂直直線族，由圓心距離等於半徑解出兩解。"]
         visual_spec = {
