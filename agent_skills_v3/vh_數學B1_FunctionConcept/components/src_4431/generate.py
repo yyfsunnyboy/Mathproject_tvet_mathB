@@ -3,7 +3,7 @@ from typing import Any
 from core.domain.function_concept_domain import generate_function_concept_payload
 
 SKILL_ID = 'vh_數學B1_FunctionConcept'
-PROBLEM_TYPE_ID = 'piecewise_utility_bill_savings_choice'
+PROBLEM_TYPE_ID = 'hooke_force_from_reference_choice'
 TEXTBOOK_EXAMPLE_ID = 4431
 DEFAULT_COMPONENT_ID = 'src_4431'
 PRESENTATION_MODE = "single_choice"

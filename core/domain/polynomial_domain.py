@@ -1575,8 +1575,8 @@ def _build_remainder_reconstruct_qr(rng: random.Random) -> dict[str, Any]:
     question = (
         f"(1) 已知$f(x)$除以${poly_plain(d_poly)}$，得商式為${poly_plain(q_poly)}$，"
         f"餘式為${_frac_plain(r_const)}$，試求$f(x)$。"
-        f"(2) 設多項式除以${poly_plain(_poly_mul({1: Fraction(1), 0: Fraction(-u)}, {1: Fraction(1), 0: Fraction(-v)}))}$"
-        f"得餘式為${_axb_plain(aa, bb)}$，試求該多項式在$x={u}$之值。"
+        f"(2) 另設多項式$f(x)$除以${poly_plain(_poly_mul({1: Fraction(1), 0: Fraction(-u)}, {1: Fraction(1), 0: Fraction(-v)}))}$"
+        f"得餘式為${_axb_plain(aa, bb)}$，試求$f({u})$之值。"
     )
     parts = {"part_1": f_s, "part_2": str(val)}
     return _scalar_bundle(

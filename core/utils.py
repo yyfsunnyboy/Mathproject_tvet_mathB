@@ -291,6 +291,57 @@ def textbook_skill_sort_key(item):
     )
 
 
+def verified_b1_function_concept_card(volume, chapter, curriculum):
+    """Recover an unbound active card only from its matching textbook records."""
+    if volume != "數學B1" or normalize_curriculum(curriculum) != "vocational":
+        return None
+    if chapter != "1 坐標系與函數圖形":
+        return None
+
+    from core.practice_type_mastery import list_required_problem_types
+    from models import TextbookExample
+
+    skill_id = "vh_數學B1_FunctionConcept"
+    skill = SkillInfo.query.filter_by(skill_id=skill_id, is_active=True).one_or_none()
+    # An existing binding (including in another chapter/curriculum) is an
+    # explicit placement; don't override it or create a duplicate card.
+    if skill is None or SkillCurriculum.query.filter_by(skill_id=skill_id).first():
+        return None
+
+    allowed_sections = {"1-2 平面坐標系與線型函數", "1-2"}
+    sources = db.session.query(
+        TextbookExample.id, TextbookExample.source_curriculum,
+        TextbookExample.source_volume, TextbookExample.source_chapter,
+        TextbookExample.source_section,
+    ).filter(
+        TextbookExample.skill_id == skill_id, TextbookExample.id.in_((4430, 4431)),
+    ).all()
+    if (
+        len(sources) != 2
+        or any(
+            normalize_curriculum(source.source_curriculum) != "vocational"
+            or source.source_volume != volume or source.source_chapter != chapter
+            or source.source_section not in allowed_sections
+            for source in sources
+        )
+        or not list_required_problem_types(skill_id)
+    ):
+        return None
+
+    section = next(
+        (item.source_section for item in sources if item.source_section != "1-2"),
+        "1-2 平面坐標系與線型函數",
+    )
+    return {
+        "curriculum": "vocational", "grade": 10, "volume": volume, "chapter": chapter,
+        "section": section, "paragraph": None, "skill_id": skill_id,
+        "display_order": skill.order_index,
+        "skill_ch_name": skill.skill_ch_name, "skill_en_name": skill.skill_en_name,
+        "description": skill.description,
+        "consecutive_correct_required": skill.consecutive_correct_required,
+    }
+
+
 def get_skills_by_volume_chapter(volume, chapter, curriculum=None):
     """取得指定冊、章的所有技能（包含進度）；依教材段落順序排列。"""
     # 使用 ORM 進行 JOIN 查詢
@@ -320,6 +371,16 @@ def get_skills_by_volume_chapter(volume, chapter, curriculum=None):
         'description': si.description,
         'consecutive_correct_required': si.consecutive_correct_required
     } for sc, si in results]
+    if fallback := verified_b1_function_concept_card(volume, chapter, curriculum):
+        # Match the actual chapter grouping when an imported book uses the short
+        # section name; retain the original section order.
+        section_matches = {
+            row["section"] for row in rows
+            if re.match(r"^1-2(?:\s|$)", str(row["section"]))
+        }
+        if len(section_matches) == 1:
+            fallback["section"] = section_matches.pop()
+        rows.append(fallback)
     rows.sort(key=textbook_skill_sort_key)
     return rows
 

@@ -53,7 +53,7 @@ _ADVANCED_TYPES = frozenset({
     "parallelogram_fourth_vertex", "inverse_centroid_vertex",
     "graph_based_tiered_linear_application_multi_part",
     "graph_based_linear_application_inverse", "robust_budget_feasibility_choice",
-    "piecewise_utility_bill_savings_choice", "quadratic_translation_and_vertex_features",
+    "hooke_force_from_reference_choice", "quadratic_translation_and_vertex_features",
     "text_quadratic_vertex_form_translation_to_new_function_short_answer",
     "numeric_quadratic_vertex_or_parameter_computation_written",
     "numeric_quadratic_vertex_or_parameter_computation_multiple_choice",

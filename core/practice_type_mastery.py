@@ -253,7 +253,7 @@ def _b1_curriculum_anchor(skill_id: str):
     from models import SkillCurriculum, db
 
     sid = str(skill_id or "").strip()
-    return (
+    row = (
         db.session.query(SkillCurriculum)
         .filter(SkillCurriculum.skill_id == sid)
         .order_by(
@@ -263,6 +263,14 @@ def _b1_curriculum_anchor(skill_id: str):
         )
         .first()
     )
+    if row is not None or sid != "vh_數學B1_FunctionConcept":
+        return row
+
+    from types import SimpleNamespace
+    from core.utils import verified_b1_function_concept_card
+
+    fallback = verified_b1_function_concept_card("數學B1", "1 坐標系與函數圖形", "vocational")
+    return SimpleNamespace(**fallback) if fallback else None
 
 
 def list_practiceable_b1_skills_in_chapter(
@@ -311,6 +319,14 @@ def list_practiceable_b1_skills_in_chapter(
                 "display_order": int(getattr(row, "display_order", 0) or 0),
             }
         )
+    from core.utils import verified_b1_function_concept_card
+
+    if fallback := verified_b1_function_concept_card(volume, chapter, curriculum):
+        out.append({
+            key: fallback[key]
+            for key in ("skill_id", "skill_ch_name", "volume", "chapter", "section", "display_order")
+        })
+        out.sort(key=lambda row: _section_order_key(row["section"], row["display_order"], row["skill_id"]))
     return out
 
 

@@ -111,6 +111,36 @@ def build_function_concept_matrix(
         )
         return {"answer": {"canonical_form": payload["correct_answer"]}, "payload": payload, **payload}
 
+    if op == "hooke_force_from_reference_choice":
+        # The source is a worked concept, not an original multiple-choice
+        # item. Turn Hooke's proportional relation into a transfer exercise.
+        constant = rng.choice([3, 4, 5, 6])
+        initial, target = sorted(rng.sample([2, 3, 4, 5, 6, 7, 8], 2))
+        force, value = constant * initial, constant * target
+        payload = _choice_payload(
+            skill_id=skill_id, problem_type_id=op, seed=seed,
+            stem=(
+                "在彈性限度內，依虎克定律，外力 $F(x)=kx$，其中 "
+                "$x$ 是彈簧的伸長量（公分），$k$ 是常數。"
+                f"若伸長量為 ${initial}$ 公分時，外力為 ${force}$ 牛頓，"
+                f"則伸長量為 ${target}$ 公分時，外力為多少牛頓？"
+            ),
+            correct=str(value),
+            wrongs=[str(force), str(force + target - initial), str(value + constant)],
+            explanation=(
+                f"先由 ${force}={initial}k$ 求得 $k={constant}$，"
+                f"再算 $F({target})={constant}\\cdot{target}={value}$。"
+            ),
+            metadata={
+                "givens": [f"initial={initial}", f"force={force}", f"target={target}"],
+                "target": str(value),
+                "derivation": [f"k={force}/{initial}", f"F({target})={value}"],
+                "template_slot": op,
+                "source_adaptation": "source_concept_application",
+            },
+        )
+        return {"answer": {"canonical_form": payload["correct_answer"]}, "payload": payload, **payload}
+
     if op in {"piecewise_utility_bill_savings_choice", "function_concept_piecewise_evaluation"}:
         # Simplified piecewise: f(x)=3x if x<=100 else 5x-200
         x1 = rng.choice([120, 140, 160, 180])
