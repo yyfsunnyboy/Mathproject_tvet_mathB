@@ -320,7 +320,7 @@ def _extract_jsonlike_numbered_parts(text: str) -> dict[str, str] | None:
     """
     pairs: dict[str, str] = {}
     patterns = (
-        re.compile(r'"\((\d+)\)"\s*:\s*"([^"]*)"'),
+        re.compile(r'"[（(](\d+)[）)]"\s*:\s*"([^"]*)"'),
         re.compile(r'"part[_\s-]*(\d+)"\s*:\s*"([^"]*)"', flags=re.IGNORECASE),
         re.compile(r'"(\d+)"\s*:\s*"([^"]*)"'),
     )
@@ -551,6 +551,78 @@ def _clean_multipart_values(mapped: dict[str, Any], ctx: HandwritingCheckContext
     }
 
 
+_OCR_NUMBER_WIDTH = str.maketrans("０１２３４５６７８９", "0123456789")
+_OCR_CIRCLE_FIELD = re.compile(r"(圓心|圆心|半徑|半径)\s*(?:(?:[OCrR]\s*)?[：:=＝]\s*|為\s*|是\s*)?")
+_OCR_CIRCLE_COORDINATE = re.compile(r"^\s*([（(][^()（）]*[,，][^()（）]*[）)])\s*(.*)$", re.DOTALL)
+
+
+def _circle_grouped_transcript(value: Any, keys: list[str]) -> dict[str, Any] | None:
+    """Use the subquestion number AND the field meaning for grouped circle answers."""
+    groups: dict[int, dict[str, str]] = {}
+    for key in keys:
+        match = re.fullmatch(r"\((\d+)\)\s*(圓心|半徑)", key)
+        if not match:
+            return None
+        groups.setdefault(int(match[1]), {})[match[2]] = key
+    if not groups or any(set(fields) != {"圓心", "半徑"} for fields in groups.values()):
+        return None
+
+    if isinstance(value, dict):
+        # Fully qualified keys should take precedence over grouped values.
+        if any(re.fullmatch(r"[（(]\d+[）)]\s*(圓心|圆心|半徑|半径)", str(k).translate(_OCR_NUMBER_WIDTH)) for k in value):
+            return None
+        entries = []
+        for raw_key, raw_answer in value.items():
+            label = str(raw_key).translate(_OCR_NUMBER_WIDTH).strip()
+            match = re.fullmatch(r"(?:[（(](\d+)[）)]|(?:part[_ -]?)?(\d+))", label, re.I)
+            if match:
+                entries.append((int(match[1] or match[2]), raw_answer))
+        if not entries:
+            return None
+    elif isinstance(value, str):
+        text = value.translate(_OCR_NUMBER_WIDTH)
+        markers = list(re.finditer(r"(?:(?<![A-Za-z_^*/\\])（\s*(\d+)\s*）|(?<![A-Za-z0-9_^*/\\])\(\s*(\d+)\s*\))", text))
+        if not markers or text[:markers[0].start()].strip():
+            return None
+        entries = [
+            (int(mark[1] or mark[2]), text[mark.end():markers[i+1].start() if i+1 < len(markers) else len(text)])
+            for i, mark in enumerate(markers)
+        ]
+    else:
+        return None
+
+    out: dict[str, Any] = dict.fromkeys(keys, "")
+    seen: set[int] = set()
+    for number, answer in entries:
+        fields = groups.get(number)
+        if not fields or number in seen:
+            # Duplicate/unknown labels can't be resolved by shifting later answers.
+            return dict.fromkeys(keys, "")
+        seen.add(number)
+        if isinstance(answer, dict):
+            for name, item in answer.items():
+                label = {"圆心": "圓心", "半径": "半徑"}.get(str(name), str(name))
+                if label in fields:
+                    out[fields[label]] = item
+            continue
+        text = _clean_text(answer).strip(" ,，、;；:：")
+        labels = list(_OCR_CIRCLE_FIELD.finditer(text))
+        if labels:
+            leading = _OCR_CIRCLE_COORDINATE.fullmatch(text[:labels[0].start()].strip(" ,，、;；:："))
+            if leading and not leading[2]:
+                out[fields["圓心"]] = leading[1]
+            for i, mark in enumerate(labels):
+                end = labels[i+1].start() if i+1 < len(labels) else len(text)
+                label = "圓心" if mark[1] in {"圓心", "圆心"} else "半徑"
+                out[fields[label]] = text[mark.end():end].strip(" ,，、;；")
+        else:
+            coord = _OCR_CIRCLE_COORDINATE.fullmatch(text)
+            if coord:
+                out[fields["圓心"]] = coord[1]
+                out[fields["半徑"]] = coord[2].strip(" ,，、;；")
+    return out
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -575,6 +647,9 @@ def normalize_multi_part_handwriting_answer(
         return _strip_leading_formula_prefix(value, ctx.correct_answer)
 
     value = _coerce_multipart_ocr_value(value)
+    grouped_circles = _circle_grouped_transcript(value, keys)
+    if grouped_circles is not None:
+        return _clean_multipart_values(grouped_circles, ctx)
     if isinstance(value, str) and len(keys) > 1 and ctx.skill_id in {
         "vh_數學B1_SlopeOfALine", "vh_數學B1_PropertiesOfPerpendicularLines",
         "vh_數學B1_PointSlopeForm", "vh_數學B1_InterceptForm",
@@ -594,6 +669,12 @@ def normalize_multi_part_handwriting_answer(
             value = " ".join(f"({i}) {s}" for i,s in enumerate(chunks,1))
     mapped: dict[str, Any] = {key: "" for key in keys}
     if isinstance(value, dict):
+        # Normalize only keys; preserve the mathematical contents of OCR values.
+        value = {
+            str(k).translate(_OCR_NUMBER_WIDTH).replace("（", "(").replace("）", ")")
+            .replace("圆心", "圓心").replace("半径", "半徑"): v
+            for k, v in value.items()
+        }
         matched_any = False
         for index, key in enumerate(keys, start=1):
             for candidate in _multipart_dict_candidates(index, key):
@@ -622,8 +703,9 @@ def normalize_multi_part_handwriting_answer(
     text = _clean_text(value)
     if not text:
         return mapped
+    text = text.translate(_OCR_NUMBER_WIDTH)
     marker = re.compile(
-        r"(?:^|[\s;；])(?:\(\s*(\d+)\s*\)|part[_\s-]*(\d+)|(\d+)[.、:：)])\s*",
+        r"(?:(?<![A-Za-z_^*/\\])（\s*(\d+)\s*）|(?:^|[\s;；])(?:\(\s*(\d+)\s*\)|part[_\s-]*(\d+)|(\d+)[.、:：)]))\s*",
         flags=re.IGNORECASE,
     )
     matches = list(marker.finditer(text))
@@ -656,7 +738,7 @@ def normalize_multi_part_handwriting_answer(
                 return _clean_multipart_values(mapped, ctx)
             explicit = any(item[2] or item[0].startswith("（") for item in candidates)
             raw_numbers = [next(group for group in item.groups() if group) for item in matches]
-            if explicit or len(raw_numbers) != len(set(raw_numbers)):
+            if (explicit and not matches) or len(raw_numbers) != len(set(raw_numbers)):
                 return _clean_multipart_values(mapped, ctx)
     if not matches:
         # Single-field multi_part (e.g. area) often arrives as a bare scalar from OCR.

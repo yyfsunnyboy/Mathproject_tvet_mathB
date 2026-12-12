@@ -407,6 +407,38 @@ def check_multi_part_answer(
         if not correct:
             failed_parts.append(key)
 
+    # Only fields explicitly marked interchangeable by the generator may swap.
+    # Compare whole pairings, never let one correct equation fill both fields.
+    if (
+        ac.get("part_order") == "interchangeable_pair"
+        and failed_parts
+        and len(parts) == len(per_part_results) == 2
+        and all(row["reason"] != "unsupported_part_checker" for row in per_part_results)
+    ):
+        alternative = []
+        for index, row in enumerate(per_part_results):
+            expected = per_part_results[1 - index]["expected_answer"]
+            alternative.append(
+                row["reason"] != "missing_part"
+                and _check_part(
+                    student_answer=row["student_answer"],
+                    expected_answer=expected,
+                    checker=row["checker"],
+                    equivalence_type=row["equivalence_type"],
+                    part={**parts[index], "expected_answer": expected},
+                )
+            )
+        if sum(alternative) > sum(row["correct"] for row in per_part_results):
+            expected_pair = [row["expected_answer"] for row in reversed(per_part_results)]
+            failed_parts = []
+            for row, correct, expected in zip(per_part_results, alternative, expected_pair):
+                row["expected_answer"] = normalized_correct[row["key"]] = expected
+                row["correct"] = correct
+                if row["reason"] != "missing_part":
+                    row["reason"] = "correct" if correct else "incorrect"
+                if not correct:
+                    failed_parts.append(row["key"])
+
     overall_correct = bool(parts) and not failed_parts and len(per_part_results) == len(parts)
     return {
         "overall_correct": overall_correct,

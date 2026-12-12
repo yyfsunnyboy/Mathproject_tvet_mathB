@@ -21,7 +21,7 @@ VIS={
 11662:"uploads/question_assets/vocational/longteng/數學B2/ch01_三角函數/sec_1-4_正弦餘弦函數的圖形/in_class_practice_隨堂練習4_vocation_fig1.png",
 11669:"uploads/question_assets/vocational/longteng/數學B2/ch01_三角函數/sec_1-4_正弦餘弦函數的圖形/textbook_exercise_1-4習題_基礎題4_vocation_fig1.png",
 11670:"uploads/question_assets/vocational/longteng/數學B2/ch01_三角函數/sec_1-4_正弦餘弦函數的圖形/textbook_exercise_1-4習題_基礎題5_vocation_fig1.png",
-11671:"uploads/question_assets/vocational/longteng/數學B2/ch01_三角函數/sec_1-4_正弦餘弦函數的圖形/textbook_exercise_1-4習題_基礎題6_vocation_fig1.png",
+11671:"/static/question_assets/vocational/longteng/數學B2/ch01_三角函數/sec_1-4_正弦餘弦函數的圖形/textbook_exercise_1-4習題_基礎題6_vocation_fig1.png",
 11675:"uploads/question_assets/vocational/longteng/數學B2/ch01_三角函數/sec_1-4_正弦餘弦函數的圖形/advanced_exercise_1-4習題_進階題10_vocation_fig1.png"}
 
 SPECS={
@@ -41,7 +41,7 @@ SPECS={
 11668:{"skill_id":S4,"answer_type":"short_answer","question":"若 2cos²θ+5sinθ−4=0，求 sinθ。","calls":[call(QUAD,{"function":"sin","coefficients":[-2,5,-2]},[("unique_root","value")])]},
 11669:{"skill_id":S4,"answer_type":"multi_part","question":"依來源圖描繪 y=2sinx，並求週期、最大值與最小值。","calls":[graph("sin",A=2)]},
 11670:{"skill_id":S4,"answer_type":"multi_part","question":"依來源圖描繪 y=−cosx，並求週期、最大值與最小值。","calls":[graph("cos",A=-1)]},
-11671:{"skill_id":S3,"answer_type":"multi_part","question":"依來源圖描繪 y=|tanx|，並求其週期。","calls":[call(TANABS,{"A":1,"B":1,"C":0,"D":0},[("period","period")])]},
+11671:{"skill_id":S3,"answer_type":"multi_part","question":"把正切函數圖形中位於 $x$ 軸下方的部分翻到上方，畫出 $y=|\\tan x|$，並求它的最小正週期。","calls":[call(TANABS,{"A":1,"B":1,"C":0,"D":0},[("period","period")])]},
 11672:{"skill_id":S4,"answer_type":"multi_part","question":"求 y=−sin3x+2 與 y=3cos(−2x−1) 的週期。","calls":[call(PERIOD,{"function":"sin","B":3,"C":0},[("period","part_1")]),call(PERIOD,{"function":"cos","B":-2,"C":-1},[("period","part_2")])]},
 11673:{"skill_id":'vh_數學B2_CalculatingFunctionValuesUsingCalculator',"answer_type":"multi_part","question":"利用計算機求 sin224° 與 tan185°25′，答案四捨五入至小數點後第 6 位。","calls":[call(DEC,{"requests":[{"function":"sin","degrees":224,"precision":6},{"function":"tan","degrees":185,"minutes":25,"precision":6}]},[("part_1","part_1"),("part_2","part_2")])]},
 11674:{"skill_id":S4,"answer_type":"short_answer","question":"−π≤x≤2π 時，y=sinx 與 y=cosx 共有幾個交點？","calls":[call(INTER,{"B":1,"C":0,"interval":[-sp.pi,2*sp.pi]},[("count","value")])]},
