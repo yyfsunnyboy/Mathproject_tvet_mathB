@@ -3393,6 +3393,74 @@ span[style*="粗細"],
   color: var(--text-muted) !important;
 }
 
+/* Keep staged progress on the heading row instead of taking space from the question. */
+.practice-compact-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-bottom: 4px;
+}
+.practice-compact-header #skill-title {
+    margin: 0 !important;
+    min-width: 0;
+}
+.practice-compact-header .level-selector {
+    display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
+    width: auto !important;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 0 auto !important;
+}
+.practice-compact-header .level-button { white-space: nowrap; }
+.b1-stage-toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: .82em;
+}
+.b1-stage-counters { display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+.b1-stage-counter { white-space: nowrap; }
+.b1-stage-counter[data-complete="true"] { color: var(--ok-text, #236445); }
+.b1-stage-review { position: relative; flex: 0 0 auto; }
+.b1-stage-review summary { cursor: pointer; white-space: nowrap; padding: 3px 0; }
+.b1-stage-review-menu {
+    position: absolute;
+    z-index: 20;
+    top: 100%;
+    inset-inline-end: 0;
+    min-width: 7rem;
+    padding: 4px;
+    border: 1px solid var(--border-default, #cbd6cd);
+    border-radius: 8px;
+    background: var(--bg-elevated, #fff);
+    box-shadow: 0 4px 12px #0002;
+}
+.b1-stage-review-menu a:not([hidden]) { display: block; white-space: nowrap; padding: 5px 8px; }
+#b1-stage-stop:not([hidden]) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin: 4px 0;
+}
+#b1-stage-message { margin: 0; font-size: .85em; }
+@media (max-width: 600px) {
+    .practice-compact-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 3px 8px;
+    }
+    .practice-compact-header #skill-title { grid-column: 1; grid-row: 1; }
+    .practice-compact-header .level-selector { grid-column: 2; grid-row: 1; }
+    .practice-compact-header .level-button { padding: 4px 7px !important; }
+    .practice-compact-header .input-group select { max-width: 7rem; }
+    .b1-stage-toolbar { grid-column: 1 / -1; grid-row: 2; min-width: 0; gap: 6px; }
+    .b1-stage-review { margin-inline-start: auto; }
+}
+
 /* Chapter review keeps the shared practice runtime but removes repeated header rows. */
 .chapter-review-page .practice-header-block {
   gap: 4px !important;
@@ -3510,6 +3578,7 @@ span[style*="粗細"],
                     {% include '_bug_report_trigger.html' %}
                 </div>
             {% else %}
+                {% if b1_stages %}<div class="practice-compact-header">{% endif %}
                 <h1 id="skill-title"> {{
                     skill_ch_name or skill_id
                     }}{% if not is_similar_practice and (not skill_ch_name or skill_ch_name == skill_id) %}
@@ -3520,32 +3589,27 @@ span[style*="粗細"],
                         style="background: #1abc9c; color: white; padding: 4px 10px; font-size: 0.7em; border-radius: 12px; vertical-align: middle;">等級：1</span><span
                         id="streak-counter"{% if is_similar_practice or b1_stages %} style="display:none;"{% endif %}>{% if (progress_mode or 'streak') == 'problem_type_mastery' %}{% if (pass_target or 0) | int > 0 %}✅ 已掌握題型 {{ (consecutive_correct or 0) | int }}/{{ (pass_target or 0) | int }}{% else %}✅ 暫無可練習題型{% endif %}{% elif streak_without_target %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} 題{% elif (pass_target or 0) | int > 0 %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} / {{ (pass_target or 0) | int }} 題{% else %}🔥 連續答對：暫無門檻{% endif %}</span>{% if practice_template_count and not b1_stages %} <small class="level-badge" title="同一精熟題型可由多個出題模板輪替">可練習模板 {{ practice_template_count }} 個</small>{% endif %}</h1>
                 {% if b1_stages %}
-                <section id="b1-stage-panel" style="margin: .5rem 0;" aria-label="練習分段"
+                <section id="b1-stage-panel" class="b1-stage-toolbar" aria-label="練習分段"
                          data-review="{{ b1_review_stage }}" data-stages='{{ b1_stages | tojson | forceescape }}'>
-                    <div aria-live="polite">
+                    <div class="b1-stage-counters" aria-live="polite">
                         {% for stage in b1_stages %}
-                        <span data-b1-stage-counter="{{ stage.id }}">{{ stage.label }} {{ stage.mastered }}/{{ stage.total }}{% if stage.complete %}（已完成）{% endif %}</span>{% if not loop.last %} · {% endif %}
+                        <span class="b1-stage-counter" data-b1-stage-counter="{{ stage.id }}"
+                              data-complete="{{ 'true' if stage.complete else 'false' }}"
+                              {% if stage.complete %}title="{{ stage.label }}已完成"{% endif %}>{{ stage.label }} {{ stage.mastered }}/{{ stage.total }}{% if stage.complete %} ✓{% endif %}</span>{% if not loop.last %}<span aria-hidden="true">·</span>{% endif %}
                         {% endfor %}
                     </div>
-                    {% if b1_review_stage %}
-                    <p>複習：{{ b1_active_stage.label }}（不計入進度）
-                        <a href="{{ url_for('practice.practice', skill_id=skill_id) }}">繼續練習</a>
-                    </p>
-                    {% endif %}
-                    <details>
-                        <summary>複習</summary>
-                        <div style="display:flex; flex-wrap:wrap; gap:.75rem;">
-                        {% for stage in b1_stages if stage.total %}
-                        <a data-b1-review-link="{{ stage.id }}" {% if not stage.unlocked %}hidden{% endif %}
-                           href="{{ url_for('practice.practice', skill_id=skill_id, review_stage=stage.id) }}">{{ stage.label }}</a>
-                        {% endfor %}
+                    <details class="b1-stage-review">
+                        <summary{% if b1_review_stage %} title="複習不計入進度"{% endif %}>複習{% if b1_review_stage %}：{{ b1_active_stage.label }}{% endif %}</summary>
+                        <div class="b1-stage-review-menu">
+                            {% if b1_review_stage %}
+                            <a href="{{ url_for('practice.practice', skill_id=skill_id) }}">繼續練習</a>
+                            {% endif %}
+                            {% for stage in b1_stages if stage.total %}
+                            <a data-b1-review-link="{{ stage.id }}" {% if not stage.unlocked %}hidden{% endif %}
+                               href="{{ url_for('practice.practice', skill_id=skill_id, review_stage=stage.id) }}">{{ stage.label }}</a>
+                            {% endfor %}
                         </div>
                     </details>
-                    <div id="b1-stage-stop" hidden>
-                        <p id="b1-stage-message" role="status"></p>
-                        <button type="button" id="b1-stage-continue" class="level-button">繼續練習</button>
-                        <a href="{{ url_for('dashboard') }}">下次再練</a>
-                    </div>
                 </section>
                 {% endif %}
                 <!-- 新增：難度選擇器 -->
@@ -3591,6 +3655,14 @@ span[style*="粗細"],
                     {% endif %}
 
                 </div>
+                {% if b1_stages %}
+                </div>
+                <div id="b1-stage-stop" hidden>
+                    <p id="b1-stage-message" role="status"></p>
+                    <button type="button" id="b1-stage-continue" class="level-button">繼續練習</button>
+                    <a href="{{ url_for('dashboard') }}">下次再練</a>
+                </div>
+                {% endif %}
             {% endif %}
             </div>
             <div class="practice-question-block">
@@ -5407,7 +5479,12 @@ span[style*="粗細"],
             for (const stage of stages) {
                 const counter = [...panel.querySelectorAll('[data-b1-stage-counter]')]
                     .find(el => el.dataset.b1StageCounter === stage.id);
-                if (counter) counter.textContent = `${stage.label} ${stage.mastered}/${stage.total}${stage.complete ? '（已完成）' : ''}`;
+                if (counter) {
+                    counter.textContent = `${stage.label} ${stage.mastered}/${stage.total}${stage.complete ? ' ✓' : ''}`;
+                    counter.dataset.complete = String(stage.complete);
+                    if (stage.complete) counter.title = `${stage.label}已完成`;
+                    else counter.removeAttribute('title');
+                }
                 const link = [...panel.querySelectorAll('[data-b1-review-link]')]
                     .find(el => el.dataset.b1ReviewLink === stage.id);
                 if (link) link.hidden = !stage.unlocked;
