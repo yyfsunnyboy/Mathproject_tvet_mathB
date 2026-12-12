@@ -8729,9 +8729,12 @@ span[style*="粗細"],
                 return;
             }
             if (recognition.completion_state === 'in_progress') {
-                const partialWork = String(normalizedAnswer || '').trim();
+                const partialWork = normalizedAnswer;
+                const hasAnswer = partialWork && typeof partialWork === 'object'
+                    ? Object.values(partialWork).some(value => value != null && String(value).trim() !== '')
+                    : Boolean(String(partialWork || '').trim());
                 const hasSteps = Array.isArray(submission.recognizedSteps) && submission.recognizedSteps.length > 0;
-                if (!partialWork && !hasSteps) {
+                if (!hasAnswer && !hasSteps) {
                     resultDisplay.textContent = recognition.feedback || '目前看不清楚白板上的字，請把算式寫大一點再按一次 AI 檢查。';
                     resultDisplay.className = '';
                     return;

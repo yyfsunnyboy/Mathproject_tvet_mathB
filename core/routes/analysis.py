@@ -972,6 +972,81 @@ def _handwriting_multipart_oracle_match(recognized_expression, trusted_question)
     return deterministic_final_answer_check(mapped, ctx)
 
 
+def _handwriting_labeled_parts(answer, trusted_question):
+    """Preserve only recognized fields from the server-issued multipart contract."""
+    if not isinstance(answer, dict):
+        return []
+    contract = trusted_question.get("answer_contract")
+    parts = contract.get("parts") if isinstance(contract, dict) else None
+    if not isinstance(parts, list):
+        return []
+    fields = []
+    for part in parts:
+        if not isinstance(part, dict):
+            continue
+        key = part.get("key") or part.get("id") or part.get("field_key")
+        if not isinstance(key, str) or not key:
+            continue
+        group = str(part.get("group_label") or "").strip()
+        label = str(part.get("display_label") or part.get("label") or key).strip()
+        if group and label.startswith(group):
+            label = label[len(group):].strip()
+        value = answer.get(key)
+        if not isinstance(value, (str, int, float)):
+            value = ""
+        fields.append((key, group, label or key, str(value).strip()))
+    return fields
+
+
+def _handwriting_missing_part_feedback(fields, trusted_question):
+    """For identified unfinished fields, report omissions using the formal checker."""
+    if not fields or not any(value for _, _, _, value in fields):
+        return None
+    if not any(not value for _, _, _, value in fields):
+        return None
+    contract = trusted_question["answer_contract"]
+    # Do not treat drawings or table rows as scalar fields.
+    if contract.get("checker_key", contract.get("checker")) != "multi_part_answer_checker":
+        return None
+    from core.checkers.multi_part_answer_checker import check_multi_part_answer
+
+    correct = trusted_question.get("correct_answer")
+    if correct in (None, ""):
+        correct = trusted_question.get("answer")
+    verdict = check_multi_part_answer(
+        {key: value for key, _, _, value in fields},
+        correct,
+        answer_contract=contract,
+        payload=trusted_question,
+    )
+    rows = verdict["per_part_results"]
+    if len(rows) != len(fields) or any(
+        row["reason"] not in {"correct", "missing_part", "incorrect"}
+        or row.get("expected_answer") in (None, "", "[expected_drawing_spec]")
+        for row in rows
+    ):
+        return None
+
+    def describe(keys):
+        selected = []
+        for key, group, label, _ in fields:
+            if key not in keys:
+                continue
+            whole_group = group and all(k in keys for k, g, _, _ in fields if g == group)
+            name = f"第 {group} 小題" if whole_group else f"{group} {label}".strip()
+            if name not in selected:
+                selected.append(name)
+        return "、".join(selected)
+
+    missing = describe({row["key"] for row in rows if row["reason"] == "missing_part"})
+    if not missing:
+        return None
+    incorrect = describe({row["key"] for row in rows if row["reason"] == "incorrect"})
+    if incorrect:
+        return f"還沒辨識到{missing}的答案。請補上，並核對{incorrect}的寫法或數值。"
+    return f"已辨識到的答案都對。還沒辨識到{missing}的答案，請補上再檢查。"
+
+
 def _handwriting_has_unjoined_absolute_value_branches(expression, expected, question, family):
     """Recognize two completed outer branches without crediting a final answer."""
     import unicodedata
@@ -3214,8 +3289,40 @@ def analyze_handwriting():
             recognition_is_last_line_only,
         )
         recognized_steps = data.get("recognized_steps") if isinstance(data.get("recognized_steps"), list) else []
-        supplied_normalized_answer = str(data.get("normalized_answer") or "").strip()
+        supplied_answer = data.get("normalized_answer")
+        fields = _handwriting_labeled_parts(supplied_answer, trusted_question)
+        if isinstance(supplied_answer, dict):
+            supplied_normalized_answer = "\n".join(
+                f"{group} {label}：{value}".strip()
+                for _, group, label, value in fields
+                if value
+            )
+        else:
+            supplied_normalized_answer = str(supplied_answer or "").strip()
         student_work = join_recognized_work(supplied_normalized_answer, recognized_steps)
+        partial_reply = _handwriting_missing_part_feedback(fields, trusted_question)
+        if partial_reply:
+            result = {
+                "reply": partial_reply,
+                "success": True,
+                "correct": False,
+                "is_process_correct": False,
+                "next_question": False,
+                "auto_next": False,
+                "error_type": "handwriting_partial",
+                "handwriting_status": "partially_correct",
+                "handwriting_submission_id": handwriting_submission_id,
+                "handwriting_analysis": {
+                    "status": "partially_correct",
+                    "recognized_expression": student_work,
+                    "analysis_source": "multipart_missing_fields",
+                },
+            }
+            return _finish_handwriting_tutor_result(
+                result, question_uid=requested_uid, question_text=question_text,
+                image_bytes=img_data, submission_id=handwriting_submission_id,
+                correct_answer=expected_answer, teaching_round=teaching_round,
+            )
         if recognition_is_last_line_only(student_work, ink_band_count(img_data)):
             if temp_path and os.path.exists(temp_path):
                 os.unlink(temp_path)

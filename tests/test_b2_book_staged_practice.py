@@ -400,3 +400,54 @@ def test_circle_grouped_ocr_to_student_submission(student_app, monkeypatch):
         "problem_type_id": issued["problem_type_id"], "answer": result["normalized_answer"],
     })
     assert checked.status_code == 200 and checked.get_json()["correct"]
+
+
+@pytest.mark.parametrize("second_radius", ["3", "7"])
+def test_circle_tutor_reports_missing_field_without_misgrading_correct_radius(
+    student_app, monkeypatch, second_radius,
+):
+    from core.routes import adaptive_api, analysis
+
+    app, client, uid = student_app
+    sid = B2 + "SubSection_4_1_1"
+    issued = client.get("/get_next_question", query_string={
+        "skill": sid, "component_id": "src_11826", "gen_seed": 45,
+    }).get_json()
+    assert issued["component_id"] == "src_11826"
+    assert "9\\left( x+4" in issued["question_text"]
+    transcription = rf"（2）圓心(3,3)，半徑{second_radius}（3）圓心(-4,0)，半徑\frac{{2}}{{3}}"
+    monkeypatch.setattr(adaptive_api, "_call_ai_handwriting_checker", lambda payload, ctx: {
+        "mode": "process_only", "confidence": 0.99, "recognized_answer": transcription,
+    })
+    def unexpected_model(*args, **kwargs):
+        raise AssertionError("Partial, structured answers must not be reassessed by the tutor model.")
+    monkeypatch.setattr(analysis, "call_ai", unexpected_model)
+    monkeypatch.setattr(analysis, "call_google_model", unexpected_model)
+    image = "data:image/png;base64,ZmFrZV9pbmtfOTo5"
+    ocr = client.post("/api/practice/ai-check-handwriting", json={
+        "question_uid": issued["question_uid"], "image_base64": image,
+    })
+    assert ocr.status_code == 200
+    recognized = ocr.get_json()
+    assert recognized["completion_state"] == "in_progress"
+    assert recognized["normalized_answer"]["(1)半徑"] == ""
+    assert recognized["normalized_answer"]["(3)半徑"] == r"\frac{2}{3}"
+    response = client.post("/analyze_handwriting", json={
+        "question_uid": issued["question_uid"], "image_data_url": image,
+        "normalized_answer": recognized["normalized_answer"],
+    })
+    assert response.status_code == 200
+    data = response.get_json()
+    assert "第 (1) 小題" in data["reply"]
+    if second_radius == "7":
+        assert "核對(2) 半徑" in data["reply"]
+    else:
+        assert "已辨識到的答案都對" in data["reply"]
+    assert "(3)" not in data["reply"]
+    assert "第九題" not in str(data["suggested_questions"])
+    assert "[object Object]" not in str(data)
+    assert data["handwriting_analysis"]["analysis_source"] == "multipart_missing_fields"
+    assert "(3) 半徑" in data["handwriting_analysis"]["recognized_expression"]
+    assert not data["correct"] and not data["next_question"] and not data["is_process_correct"]
+    with app.app_context():
+        assert get_skill_type_progress(uid, sid)["mastered_count"] == 0
