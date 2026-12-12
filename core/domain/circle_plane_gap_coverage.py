@@ -982,7 +982,8 @@ def build_gap_matrix(
                 _visual_point(payload["h"], payload["k"], "O"),
                 _visual_point(payload["px"], payload["py"], "P"),
             ],
-            "lines": [_visual_line(tan["A"], tan["B"], tan["C"], "切線")],
+            # The circle and the given point are enough; the tangent is the answer.
+            "lines": [],
             "circles": [_visual_circle(payload["h"], payload["k"], sp.sqrt(payload["r2"]))],
             "implemented": True,
         }
@@ -1031,7 +1032,10 @@ def build_gap_matrix(
             "kind": "coordinate_plane_spec",
             "render_required": True,
             "points": [_visual_point(payload["h"], payload["k"], "O")],
-            "lines": [_visual_line(L["A"], L["B"], L["C"], f"L{i}") for i, L in enumerate(lines, 1)],
+            # Show only the reference line printed in the stem, not either answer.
+            "lines": [_visual_line(payload["a"], payload["b"], payload.get(
+                "c_ref", -3 if op == TANGENTS_PERP_OP else 5
+            ), "已知直線")],
             "circles": [_visual_circle(payload["h"], payload["k"], payload["r"])],
             "implemented": True,
         }

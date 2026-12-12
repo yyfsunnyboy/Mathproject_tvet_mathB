@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-labelledby="title desc">
+  <title id="title">塔與河岸位置示意（非按比例）</title>
+  <desc id="desc">A、C 在同一側河岸，B 在對岸。AB 垂直河岸 AC。D 在 C 正上方，A 和 B 各向 D 觀測。</desc>
+  <rect width="560" height="300" fill="#fff"/>
+  <path d="M45 183 L440 183 L530 259 L135 259 Z" fill="#e3f4fc"/>
+  <path d="M45 183 H440 M135 259 H530" stroke="#477fa0" stroke-width="2.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M177 183 L267 259 L413 183 Z" stroke="#24394d" stroke-width="3"/>
+    <path d="M413 183 V53" stroke="#7b4020" stroke-width="4"/>
+    <path d="M177 183 L413 53 L267 259" stroke="#654687" stroke-width="2.5" stroke-dasharray="7 6"/>
+    <path d="M195 183 L207 193 L189 193" stroke="#24394d" stroke-width="2"/>
+  </g>
+  <g fill="#24394d">
+    <circle cx="177" cy="183" r="4"/><circle cx="267" cy="259" r="4"/>
+    <circle cx="413" cy="183" r="4"/><circle cx="413" cy="53" r="4"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#152638" font-size="19">
+    <text x="150" y="177">A</text><text x="257" y="284">B</text>
+    <text x="424" y="178">C</text><text x="424" y="58">D</text>
+    <text x="429" y="116" font-size="16">塔</text>
+    <text x="70" y="225" font-size="16" fill="#305f7a">河面</text>
+    <text x="24" y="31" font-size="17">塔與河岸位置示意（非按比例）</text>
+  </g>
+</svg>

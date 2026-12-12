@@ -57,6 +57,14 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    # A topology-only diagram for this generated question; it is not a source scan.
+    payload["visual_spec"] = {
+        "kind": "image",
+        "required": True,
+        "asset_path": "/static/question_assets/vocational/b2/src_11695_tower_river.svg",
+        "alt": "A、C 同岸，B 在對岸；AB 垂直 AC，塔頂在 C 正上方。",
+        "usage": "practice_scratchpad_background",
+    }
     for part in (payload.get("answer_contract") or {}).get("parts", ()):
         key = part.get("key")
         if key in {"AC", "BC", "AB"}:
