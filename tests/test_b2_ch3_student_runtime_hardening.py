@@ -177,15 +177,15 @@ def test_explicit_display_label_survives_serialization():
     assert labels["dot2"] != "dot2"
 
 
-def test_chain_closure_mcq_runtime_schema():
+def test_chain_closure_written_textbook_runtime_schema():
     matrix = build_vector_plane_matrix(domain_operation="compute_chain_closure_vector_mcq", seed=7)
     assert matrix.get("choices") and matrix.get("correct_label")
     from skills.vh_數學B2_SubSection_3_2_2 import generate
 
     payload = generate(seed=7, component_id="src_11821")
-    assert payload.get("answer_type") in {"single_choice", "choice"}
-    assert len(payload.get("choices") or []) == 4
-    assert payload.get("presentation_mode") == "single_choice"
+    assert not payload.get("choices")
+    assert payload.get("presentation_mode") == "short_answer"
+    assert payload.get("problem_type_id") == "compute_chain_closure_vector_written"
 
 
 def test_angle_from_mag_avoids_parallel_degeneracy_by_default():

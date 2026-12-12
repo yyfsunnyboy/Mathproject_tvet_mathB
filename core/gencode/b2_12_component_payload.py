@@ -296,6 +296,11 @@ def generate_b2_12_component_payload(
             "alt": "教材題目示意圖",
         }
         payload["visual_aids"] = [payload["visual_spec"]]
+    if textbook_example_id in {11565, 11574, 11585}:
+        payload["problem_type_id"] = (
+            "acute_trig_product_range_multiple_choice" if textbook_example_id == 11585
+            else "solve_acute_trig_constraints_written"
+        )
     payload["metadata"] = metadata
     return payload
 

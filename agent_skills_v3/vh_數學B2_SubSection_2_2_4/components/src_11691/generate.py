@@ -5,8 +5,8 @@ from typing import Any
 from core.domain.trigonometry_oblique_triangle_measurement_domain import build_trigonometry_oblique_triangle_measurement_matrix
 from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question_payload
 
-PRESENTATION_MODE = "short_answer"
-ANSWER_TYPE = "expression"
+PRESENTATION_MODE = "single_choice"
+ANSWER_TYPE = "single_choice"
 PROBLEM_TYPE_ID = "solve_side_by_law_of_sines"
 TEXTBOOK_EXAMPLE_ID = 11691
 DEFAULT_COMPONENT_ID = "src_11691" if TEXTBOOK_EXAMPLE_ID else ""

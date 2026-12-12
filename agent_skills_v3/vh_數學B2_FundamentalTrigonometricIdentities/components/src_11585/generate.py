@@ -11,7 +11,7 @@ SPEC = get_b2_12_component_spec(TEXTBOOK_EXAMPLE_ID)
 DOMAIN_OPERATION = str(SPEC["operation"])
 ANSWER_TYPE = str(SPEC["answer_type"])
 PRESENTATION_MODE = "single_choice" if ANSWER_TYPE == "single_choice" else ("multiple_inputs" if ANSWER_TYPE == "multi_part" else "short_answer")
-PROBLEM_TYPE_ID = DOMAIN_OPERATION
+PROBLEM_TYPE_ID = 'acute_trig_product_range_multiple_choice'
 
 
 def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str, Any]:

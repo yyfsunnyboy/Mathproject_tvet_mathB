@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_two_elevation_horizontal_shift"
 
 TARGET_TASK: Final[str] = "solve_two_elevation_horizontal_shift"
 TEMPLATE_SLOT: Final[str] = "solve_two_elevation_horizontal_shift"
-PROBLEM_TYPE_ID: Final[str] = "solve_two_elevation_horizontal_shift"
+PROBLEM_TYPE_ID: Final[str] = 'solve_two_elevation_horizontal_shift_written'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

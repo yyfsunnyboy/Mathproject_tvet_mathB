@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_opposite_from_adjacent_elevation"
 
 TARGET_TASK: Final[str] = "solve_opposite_from_adjacent_elevation"
 TEMPLATE_SLOT: Final[str] = "solve_opposite_from_adjacent_elevation"
-PROBLEM_TYPE_ID: Final[str] = "solve_opposite_from_adjacent_elevation"
+PROBLEM_TYPE_ID: Final[str] = 'solve_opposite_from_adjacent_elevation_multiple_choice'
 PRESENTATION_MODE: Final[str] = "single_choice"
 RESPONSE_MODE: Final[str] = "single_choice"
 INTERACTION_TYPE: Final[str] = "single_choice"

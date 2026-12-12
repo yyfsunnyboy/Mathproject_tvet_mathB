@@ -558,7 +558,7 @@ def _row_query(user_id: int, skill_id: str, problem_type_id: str):
 
 # Only true merges may carry forward an old mastery record. Old broad types
 # that were split do not grant mastery automatically to the new narrower types.
-_MERGED_B1_MASTERY_IDS: dict[str, dict[str, str]] = {
+_MERGED_MASTERY_IDS: dict[str, dict[str, str]] = {
     "vh_數學B1_SlopeOfALine": {"slopes_of_named_segments": "slope_from_two_points"},
     "vh_數學B1_GeneralFormOfLinearEquation": {"parallel_line_slope": "slope_from_general_form"},
     "vh_數學B1_PolynomialBasicConcepts": {
@@ -566,6 +566,14 @@ _MERGED_B1_MASTERY_IDS: dict[str, dict[str, str]] = {
     },
     "vh_數學B1_PolynomialFactoring": {
         "polynomial_factoring_powers_mixed": "polynomial_factoring_formula_mixed",
+    },
+    "vh_數學B2_SubSection_2_2_3": {
+        "solve_height_decimal_from_sight_line_elevation": "solve_height_from_sight_line_elevation",
+        "solve_horizontal_from_height_depression": "solve_horizontal_from_height_elevation",
+    },
+    "vh_數學B2_SubSection_4_2_2": {
+        "classify_line_circle_relation": "classify_line_circle_relation_written",
+        "classify_lines_vs_circle_multipart": "classify_line_circle_relation_written",
     },
 }
 
@@ -588,7 +596,7 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
             )
             for row in rows:
                 raw_pt = normalize_type_id(row.problem_type_id)
-                pt = _MERGED_B1_MASTERY_IDS.get(skill_id, {}).get(raw_pt, raw_pt)
+                pt = _MERGED_MASTERY_IDS.get(skill_id, {}).get(raw_pt, raw_pt)
                 previous = rows_by_type.get(pt)
                 if pt and (
                     previous is None

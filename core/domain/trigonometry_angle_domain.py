@@ -468,12 +468,16 @@ def _build_coterminal(rng: random.Random, constraints: dict[str, Any]) -> dict[s
     variant = str(constraints.get("variant") or "identify_which").strip()
     if variant == "clock_choice":
         degrees = int(constraints.get("degrees") or rng.choice([2019, 1819, 2219, 1080, 2190, 1470]))
+        remainder = degrees % 360
         low, high = clock_hour_interval_clockwise(degrees)
-        correct_text = f"分針指在{low} 跟{high} 之間"
+        if remainder % 30 == 0:
+            correct_text = f"分針正好指在數字 {remainder // 30 or 12}"
+        else:
+            correct_text = f"分針指在數字 {low} 和 {high} 之間"
         intervals = [(9, 10), (7, 8), (5, 6), (3, 4), (11, 12), (1, 2), (4, 5), (8, 9)]
         distractors: list[str] = []
         for a, b in intervals:
-            text = f"分針指在{a} 跟{b} 之間"
+            text = f"分針指在數字 {a} 和 {b} 之間"
             if {a, b} != {low, high} and text not in distractors:
                 distractors.append(text)
             if len(distractors) >= 3:
@@ -492,8 +496,8 @@ def _build_coterminal(rng: random.Random, constraints: dict[str, Any]) -> dict[s
             "answer": _answer_bundle(correct_text, value=correct_text),
             "distractors": distractors,
             "explanation_steps": [
-                "鐘面上每格 6°；最小正同界角為該轉角除以 360° 的餘數。",
-                f"{degrees}° 的最小正同界角落在 {low} 點與 {high} 點之間。",
+                "鐘面上相鄰小時數字相差 30°。轉滿一圈是 360°。",
+                f"{degrees}° 除以 360° 的餘數為 {remainder}°，所以{correct_text}。",
             ],
         }
 
@@ -529,21 +533,22 @@ def _build_coterminal(rng: random.Random, constraints: dict[str, Any]) -> dict[s
             "answer": _answer_bundle(canonical, parts=parts, value=parts),
             "explanation_steps": [
                 "度度量以 360° 為週期；弧度量以 2π 為週期。",
-                "最小正同界角 ∈ (0, 360°] 或 (0, 2π]；最大負同界角 = 最小正同界角 − 一週期。",
+                "最小正同界角 ∈ (0, 360°] 或 (0, 2π]；通常減一週期得到最大負同界角，若得到 0 則再減一週期。",
             ],
         }
 
     # identify_which
     unit = str(constraints.get("unit") or "deg").strip()
     candidates = constraints.get("candidates")
+    native_choice = bool(constraints.get("native_choice"))
     if unit == "rad":
         ref = _frac(constraints.get("pi_coeff") or _sample_pi_coeff(rng))
         if not isinstance(candidates, list) or len(candidates) < 3:
             k = rng.choice([1, 2, 3, 4, 5, 6, -1, -2])
             good = ref + 2 * k
             bad1 = ref + 1
-            bad2 = -ref
-            candidates = [bad1, good, bad2]
+            bad2 = ref + Fraction(1, 2)
+            candidates = [bad1, good, bad2] + ([ref - Fraction(1, 2)] if native_choice else [])
             rng.shuffle(candidates)
         hits = [i + 1 for i, c in enumerate(candidates) if is_coterminal_pi(ref, c)]
         ref_tex = _pi_latex(ref)
@@ -555,13 +560,32 @@ def _build_coterminal(rng: random.Random, constraints: dict[str, Any]) -> dict[s
             good = ref + 360 * k
             bad = ref + 120
             other = ref + 360 * k + 40
-            candidates = [good, other, bad]
+            candidates = [good, other, bad] + ([ref - 80] if native_choice else [])
             rng.shuffle(candidates)
         hits = [i + 1 for i, c in enumerate(candidates) if is_coterminal_degrees(ref, c)]
         ref_tex = f"{_deg_plain(ref)}^\\circ"
         cand_tex = " ".join(
             f"({i}) ${_deg_plain(_frac(c))}^\\circ$" for i, c in enumerate(candidates, start=1)
         )
+    if native_choice:
+        if len(hits) != 1 or len(candidates) != 4:
+            raise ValueError("coterminal_single_choice_requires_four_options_and_one_correct")
+        tex = _pi_latex if unit == "rad" else lambda value: f"{_deg_plain(value)}^\\circ"
+        choices = [f"${tex(_frac(value))}$" for value in candidates]
+        answer = choices[hits[0] - 1]
+        return {
+            "givens": {
+                "question_text": f"下列何者與 ${ref_tex}$ 互為同界角？",
+                "variant": "identify_which",
+                "unit": unit,
+                "reference": str(ref),
+                "candidates": [str(c) for c in candidates],
+                "source_choices": choices,
+            },
+            "answer": _answer_bundle(answer, value=answer),
+            "distractors": [choice for choice in choices if choice != answer],
+            "explanation_steps": ["兩角為同界角若且唯若其差為 360° 或 2π 的整數倍。"],
+        }
     hit_str = ",".join(str(i) for i in hits) if hits else ""
     question = f"下列何者與 ${ref_tex}$ 互為同界角？\n{cand_tex}"
     return {

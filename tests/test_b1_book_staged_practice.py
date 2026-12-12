@@ -93,12 +93,12 @@ def test_student_page_and_delivery_in_each_chapter(tmp_path, monkeypatch, skill)
             assert get_skill_type_progress(uid, sid)["stages"][0]["complete"]
 
 
-def test_non_b1_groups_are_unchanged():
+def test_other_volumes_and_shells_are_unchanged():
     from core.b1_practice_stages import is_staged_skill, practice_stages
 
-    assert not is_staged_skill("vh_數學B2_RatioAndRatioValue")
+    assert not is_staged_skill("vh_數學B3_SubSection_4_1_1")
     assert not is_staged_skill("vh_數學B1_SubSection332")
-    assert practice_stages("vh_數學B2_RatioAndRatioValue", [
+    assert practice_stages("vh_數學B3_SubSection_4_1_1", [
         {"problem_type_id": "sample", "status": "MASTERED"},
     ]) == []
 

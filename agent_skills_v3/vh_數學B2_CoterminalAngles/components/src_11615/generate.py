@@ -6,7 +6,7 @@ from core.gencode.trigonometry_angle_payload import generate_trigonometry_angle_
 
 PRESENTATION_MODE = "single_choice"
 ANSWER_TYPE = "single_choice"
-PROBLEM_TYPE_ID = "coterminal_angles"
+PROBLEM_TYPE_ID = 'locate_clock_hand_by_coterminal_angle_multiple_choice'
 TEXTBOOK_EXAMPLE_ID = 11615
 DEFAULT_COMPONENT_ID = "src_11615"
 DOMAIN_OPERATION = "coterminal_angles"

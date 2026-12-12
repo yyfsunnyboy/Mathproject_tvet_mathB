@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "convert_angle_measure"
 
 TARGET_TASK: Final[str] = "convert_angle_measure"
 TEMPLATE_SLOT: Final[str] = "convert_angle_measure"
-PROBLEM_TYPE_ID: Final[str] = "convert_angle_measure"
+PROBLEM_TYPE_ID: Final[str] = 'convert_degrees_to_radians_written'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

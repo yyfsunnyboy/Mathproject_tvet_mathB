@@ -169,25 +169,15 @@ def _intersection_count(d: Any, r: Any) -> int:
     return {"相離": 0, "相切": 1, "相交": 2}[rel]
 
 
-def _format_line(a: Any, b: Any, c: Any) -> str:
-    aa, bb, cc = sp.Integer(sp.sympify(a)), sp.Integer(sp.sympify(b)), sp.Integer(sp.sympify(c))
-    g = sp.gcd(sp.gcd(abs(aa), abs(bb)), abs(cc)) or 1
-    aa, bb, cc = aa // g, bb // g, cc // g
-    if aa < 0 or (aa == 0 and bb < 0):
-        aa, bb, cc = -aa, -bb, -cc
-    body = ""
-    if aa != 0:
-        body += "x" if aa == 1 else ("-x" if aa == -1 else f"{aa}x")
-    if bb != 0:
-        if bb == 1:
-            body += "+y" if body else "y"
-        elif bb == -1:
-            body += "-y"
-        else:
-            body += f"+{bb}y" if bb > 0 and body else f"{bb}y"
-    if cc != 0:
-        body += f"+{cc}" if cc > 0 else str(cc)
-    return f"{body}=0"
+def _format_line(a: Any, b: Any, c: Any, *, normalize: bool = True) -> str:
+    aa, bb, cc = map(sp.sympify, (a, b, c))
+    if normalize:
+        aa, bb, cc = _normalize_line_coeffs(aa, bb, cc)
+    body = _coeff_term(aa, "x") + _coeff_term(bb, "y")
+    if cc:
+        constant = canonical_exact(cc)
+        body += constant if constant.startswith("-") else "+" + constant
+    return body.lstrip("+") + "=0"
 
 
 def _line_semantic_key(a: Any, b: Any, c: Any) -> str:
@@ -199,14 +189,12 @@ def _latex_line(a: Any, b: Any, c: Any) -> str:
 
 
 def _normalize_line_coeffs(a: Any, b: Any, c: Any) -> tuple[sp.Expr, sp.Expr, sp.Expr]:
-    aa, bb, cc = sp.simplify(sp.sympify(a)), sp.simplify(sp.sympify(b)), sp.simplify(sp.sympify(c))
-    # Prefer integers when possible
-    try:
-        nums = [sp.Integer(x) for x in (aa, bb, cc)]
-        g = sp.gcd(sp.gcd(abs(nums[0]), abs(nums[1])), abs(nums[2])) or 1
-        aa, bb, cc = nums[0] // g, nums[1] // g, nums[2] // g
-    except Exception:
-        pass
+    aa, bb, cc = (sp.simplify(value) for value in (a, b, c))
+    if all(v.is_Rational for v in (aa, bb, cc)):
+        scale = sp.ilcm(*(v.q for v in (aa, bb, cc)))
+        aa, bb, cc = (v * scale for v in (aa, bb, cc))
+        g = sp.gcd(sp.gcd(abs(aa), abs(bb)), abs(cc)) or 1
+        aa, bb, cc = (v / g for v in (aa, bb, cc))
     if aa < 0 or (aa == 0 and bb < 0):
         aa, bb, cc = -aa, -bb, -cc
     return aa, bb, cc
@@ -232,20 +220,7 @@ def _parallel_tangents(h: Any, k: Any, r: Any, a: Any, b: Any) -> list[dict[str,
     cs = [sp.simplify(-base + sp.sympify(r) * denom), sp.simplify(-base - sp.sympify(r) * denom)]
     out = []
     for c in cs:
-        # Clear radicals when denom is integer
-        if denom.is_rational:
-            A, B, C = _normalize_line_coeffs(aa, bb, c)
-        else:
-            # Multiply by denom to clear: a*d x + b*d y + (-base*d ± r*d^2)=0 wait
-            # Better: ah+bk+c = ± r*s where s=sqrt(a^2+b^2)
-            # Keep exact with cleared form when a^2+b^2 perfect square
-            s2 = aa**2 + bb**2
-            if sp.integer_nthroot(int(s2), 2)[1]:
-                s = sp.Integer(sp.integer_nthroot(int(s2), 2)[0])
-                A, B, C = _normalize_line_coeffs(aa, bb, c)
-            else:
-                A, B, C = aa, bb, c
-                A, B, C = _normalize_line_coeffs(A, B, sp.simplify(C))
+        A, B, C = _normalize_line_coeffs(aa, bb, c)
         out.append({"A": A, "B": B, "C": C, "equation": _format_line(A, B, C)})
     out.sort(key=lambda d: d["equation"])
     return out
@@ -519,17 +494,19 @@ def build_gap_matrix(
             ineq = sp.Eq(d2, r2)
             label = "圓上"
         sol = sp.solve_univariate_inequality(ineq, p, relational=False) if relation != "on" else sp.solve(sp.Eq(d2, r2), p)
+        radius_limit = sp.simplify((dd**2 + ee**2) / 4 - sp.sympify(payload.get("f_const", 0)))
         if relation == "on":
-            answer_value = canonical_exact(sol[0]) if isinstance(sol, list) and sol else canonical_exact(sol)
+            real_solutions = [value for value in sol if value < radius_limit]
+            answer_value = canonical_exact(real_solutions[0]) if real_solutions else "無解"
         else:
-            answer_value = _format_interval(sol, param)
+            answer_value = _format_interval(sol.intersect(sp.Interval.open(-sp.oo, radius_limit)), param)
         question = (
             f"若點 ${latex_pair(px, py)}$ 在圓 $x^{{2}}+y^{{2}}"
             f"{_coeff_term(dd, 'x')}{_coeff_term(ee, 'y')}+{param}=0$ 的{label}，"
             f"試求 ${param}$ 值的範圍。"
         )
         result = {"solution": answer_value, "relation": relation}
-        explanation = [f"由 $d^2$ {'>' if relation=='outside' else '<' if relation=='inside' else '='} $r^2$ 解不等式。"]
+        explanation = [f"由 $d^2$ {'>' if relation=='outside' else '<' if relation=='inside' else '='} $r^2$ 求解，且圓必須滿足 $r^2>0$。"]
 
     elif op == IDENTIFY_POINT_ON_CIRCLE_MCQ_OP:
         if "h" not in payload:
@@ -606,7 +583,7 @@ def build_gap_matrix(
         result = {"relation": rel, "distance": canonical_exact(d)}
         explanation = ["比較圓心到直線距離與半徑。"]
         if op == CLASSIFY_LINE_CIRCLE_MCQ_OP:
-            distractors = [x for x in ("相離", "相切", "相交", "直線過圓心") if x != rel]
+            distractors = [x for x in ("相離", "相切", "相交", "整條直線位於圓內") if x != rel]
             pack = _mcq_pack(rel, distractors, rng)
             choices, correct_label, semantic_answer = pack["choices"], pack["correct_label"], pack["semantic_answer"]
             answer_type, presentation = "single_choice", "single_choice"
@@ -827,12 +804,9 @@ def build_gap_matrix(
         sol_out = sp.solve_univariate_inequality(sp.StrictGreaterThan(d, r), p, relational=False)
         sol_sec = sp.solve_univariate_inequality(sp.StrictLessThan(d, r), p, relational=False)
         parts = {"(1)不相交": _format_interval(sol_out, param), "(2)相割": _format_interval(sol_sec, param)}
-        line_tex = _format_line(a, b, 0).replace("=0", f"+{param}=0")
-        if f"+{param}" not in line_tex and param not in line_tex:
-            # _format_line with c=0 may omit constant; rebuild
-            a_disp, b_disp = canonical_exact(a), canonical_exact(b)
-            b_term = "" if b == 0 else (f"+{b_disp}y" if b > 0 else f"{b_disp}y")
-            line_tex = f"{a_disp}x{b_term}+{param}=0"
+        # The coefficient of k is fixed at 1, so reducing x/y coefficients
+        # before inserting k would change the very equation we solve.
+        line_tex = _format_line(a, b, 0, normalize=False).replace("=0", f"+{param}=0")
         question = (
             f"(1) 若直線 $L:{line_tex}$ 與圓 $x^{{2}}+y^{{2}}={canonical_exact(payload['r2'])}$ 不相交，試求 $k$ 的範圍。\n"
             f"(2) 若直線 $L:{line_tex}$ 與同一圓相割，試求 $k$ 的範圍。"
@@ -1097,10 +1071,18 @@ def build_gap_matrix(
         if "point" not in payload:
             c1 = _sample_circle(rng)
             c2 = _sample_circle(rng)
-            pt = _sample_external_point(rng, c1["h"], c1["k"], c1["r"])
-            # ensure external to both
-            if (pt[0] - c2["h"]) ** 2 + (pt[1] - c2["k"]) ** 2 <= c2["r2"]:
-                pt = _sample_external_point(rng, c2["h"], c2["k"], c2["r"])
+            def external_to_both(point):
+                return all(
+                    (point[0] - c["h"]) ** 2 + (point[1] - c["k"]) ** 2 > c["r2"]
+                    for c in (c1, c2)
+                )
+
+            for _ in range(30):
+                pt = _sample_external_point(rng, c1["h"], c1["k"], c1["r"])
+                if external_to_both(pt):
+                    break
+            else:
+                pt = [max(int(c["h"] + c["r"]) for c in (c1, c2)) + 2, 0]
             payload.update(
                 {
                     "point": pt,
@@ -1127,8 +1109,7 @@ def build_gap_matrix(
             pc2 = (px - h) ** 2 + (py - k) ** 2
             t2 = sp.simplify(pc2 - r2)
             if t2 <= 0:
-                # nudge point outward for generation safety
-                t2 = sp.Integer(4)
+                raise ValueError("tangent_segment_requires_external_point")
             parts[f"({idx})"] = canonical_exact(sp.sqrt(t2))
         stem_items = []
         for idx, circ in enumerate(payload["circles"], 1):

@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "coterminal_angles"
 
 TARGET_TASK: Final[str] = "coterminal_angles"
 TEMPLATE_SLOT: Final[str] = "coterminal_angles"
-PROBLEM_TYPE_ID: Final[str] = "coterminal_angles"
+PROBLEM_TYPE_ID: Final[str] = 'find_positive_and_negative_coterminal_angles_written'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

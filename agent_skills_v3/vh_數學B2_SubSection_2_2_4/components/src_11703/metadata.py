@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_side_by_law_of_cosines"
 
 TARGET_TASK: Final[str] = "solve_side_by_law_of_cosines"
 TEMPLATE_SLOT: Final[str] = "solve_side_by_law_of_cosines"
-PROBLEM_TYPE_ID: Final[str] = "solve_side_by_law_of_cosines"
+PROBLEM_TYPE_ID: Final[str] = 'solve_side_by_law_of_cosines_written'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

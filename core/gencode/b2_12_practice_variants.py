@@ -223,7 +223,7 @@ def apply_b2_12_practice_variants(
         out.update({"question_text": q, "calls": c, "visual_asset": asset or "", "visual_spec": vs})
         return out
 
-    if op == RIGHT and int(textbook_example_id or 0) in {11557, 11567, 11576}:
+    if op == RIGHT and int(textbook_example_id or 0) in {11557, 11576}:
         q, c, _, _ = _variant_right_triangle(seed, question_text, calls)
         out.update({"question_text": q, "calls": c})
         return out

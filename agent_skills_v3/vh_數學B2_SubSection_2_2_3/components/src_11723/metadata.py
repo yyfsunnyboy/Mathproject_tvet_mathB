@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = "solve_horizontal_from_height_depression"
 
 TARGET_TASK: Final[str] = "solve_horizontal_from_height_depression"
 TEMPLATE_SLOT: Final[str] = "solve_horizontal_from_height_depression"
-PROBLEM_TYPE_ID: Final[str] = "solve_horizontal_from_height_depression"
+PROBLEM_TYPE_ID: Final[str] = 'solve_horizontal_from_height_elevation'
 PRESENTATION_MODE: Final[str] = "short_answer"
 RESPONSE_MODE: Final[str] = "short_answer"
 INTERACTION_TYPE: Final[str] = "short_answer"

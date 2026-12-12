@@ -2302,6 +2302,18 @@ def practice(skill_id):
             return redirect(url_for("dashboard"))
     except Exception:
         current_app.logger.exception("[PRACTICE page] empty-shell gate failed skill_id=%s", skill_id)
+    from core.b2_practice_ownership import b2_moved_component
+
+    if not request.args.get("mistake_id") and not request.args.get("chapter_review"):
+        moved = b2_moved_component(
+            skill_id, request.args.get("component_id") or request.args.get("component"),
+            request.args.get("textbook_example_id", type=int),
+        )
+        if moved and moved[0] != skill_id:
+            query = {key: request.args[key] for key in ("level", "gen_seed", "variant")
+                     if key in request.args}
+            query["component_id"] = moved[1]
+            return redirect(url_for("practice.practice", skill_id=moved[0], **query))
     switch_info = _prepare_skill_switch(skill_id)
     _log_practice_page_entry(skill_id, switch_info)
     requested_problem_type = (request.args.get("problem_type") or "").strip()
@@ -2837,6 +2849,21 @@ def next_question():
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
     from core.b1_practice_stages import is_staged_skill, pick_stage
+    from core.b2_practice_ownership import b2_moved_component
+
+    moved = None
+    if not request.args.get("mistake_id") and not request.args.get("chapter_review"):
+        moved = b2_moved_component(
+            skill_id, requested_component_id, request.args.get("textbook_example_id", type=int),
+        )
+        if moved and moved[0] != skill_id:
+            return jsonify({
+                "error": "這道題已移到正確的技能，請從新連結開啟。",
+                "error_code": "B2_COMPONENT_MOVED",
+                "practice_url": url_for("practice.practice", skill_id=moved[0], component_id=moved[1]),
+            }), 409
+        if moved:
+            requested_component_id = moved[1]
 
     review_stage = request.args.get("review_stage", "").strip()
     explicit_request = (
@@ -3083,7 +3110,7 @@ def next_question():
 
         # No generator module: serve existing TextbookExample stems (read-only).
         # Supports optional ?textbook_example_id= for verifying a specific TE.
-        _te_id_raw = request.args.get("textbook_example_id", type=int)
+        _te_id_raw = None if moved else request.args.get("textbook_example_id", type=int)
         _need_te_fallback = (
             route_mode == "unavailable"
             or (route_decision is not None and not wrapper_loaded and mod is None)

@@ -1,10 +1,14 @@
-"""Staged B1 student practice without duplicating skills, templates or mastery rows."""
+"""Staged B1 and B2 practice without duplicating skills, templates or mastery rows."""
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 B1_PREFIX = "vh_數學B1_"
+B2_PREFIX = "vh_數學B2_"
 REMAINDER_SKILL_ID = B1_PREFIX + "RemainderTheorem"
 LABELS = {
     "basic": "基礎",
@@ -85,11 +89,54 @@ _ADVANCED_TYPES = frozenset({
 })
 _ASSESSMENT_KINDS = frozenset({"test", "self_assessment", "assessment", "comprehensive", "exam_practice"})
 
+# B2 fallbacks by actual additional mathematical operation, only when
+# active textbook rows and archived source descriptions are ambiguous or absent.
+_B2_ADVANCED_TYPES = frozenset({
+    "compute_chord_and_arc_length", "solve_acute_trig_constraints",
+    "solve_signed_trig_constraints", "classify_trig_derived_point_quadrant",
+    "solve_arbitrary_angle_vertical_projection", "solve_trig_value_quadratic_constraint",
+    "classify_trig_expression_sign_change", "analyze_affine_transformed_trig_graph",
+    "analyze_tangent_absolute_graph_period", "count_sine_cosine_intersections",
+    "solve_side_and_circumradius_by_sines", "compute_circumradius_from_three_sides",
+    "solve_detour_extra_distance_by_cosines", "solve_two_elevation_horizontal_shift",
+    "solve_two_elevation_unknown_height", "solve_broken_tree_original_height",
+    "solve_building_height_with_flagpole_elevations", "solve_tower_two_elevation_path_and_river_width",
+    "solve_height_from_two_elevation_tan_ratios", "solve_height_from_isosceles_bearing_walk_elevation",
+    "solve_section_coefficient_pair", "express_section_point_vector",
+    "solve_parallelogram_fourth_vertex", "compute_triangle_perimeter_from_two_vectors",
+    "compute_triangle_chain_and_perimeter", "solve_point_from_vector_combination",
+    "solve_unknown_vector_linear_equation", "solve_parallel_then_magnitude",
+    "solve_navigation_heading_correction", "compute_regular_polygon_edge_dot",
+    "compute_dot_identity_multipart", "compute_midpoint_dot_product",
+    "solve_perpendicular_composite_parameter", "expand_perpendicular_dot_product",
+    "solve_angle_from_magnitude_identity", "circle_origin_through_lines_intersection",
+    "circle_center_on_axis_area", "circle_through_three_points", "circle_center_tangent_to_line",
+    "solve_circle_parameter_range", "solve_point_circle_parameter_range",
+    "solve_line_circle_parameter_range", "solve_line_circle_relation_ranges_multipart",
+    "solve_line_circle_tangent_parameter", "solve_axis_tangent_parameter",
+    "count_line_vs_two_circles_intersections", "compute_storm_path_length_in_circle",
+    "compute_triangle_center_chord_area", "tangents_parallel_to_line",
+    "tangents_perpendicular_to_line", "compute_tangents_from_point_quad_area",
+})
+
+
+@lru_cache(maxsize=1)
+def _b2_archived_stages() -> dict[int, frozenset[str]]:
+    source = Path(__file__).with_name("b2_practice_stage_sources.json")
+    records = json.loads(source.read_text(encoding="utf-8"))["stages"]
+    return {int(eid): frozenset(stages) for eid, stages in records.items()}
+
+
+def _is_b2_advanced(pt: str) -> bool:
+    base = re.sub(r"_(?:multiple_choice|single_choice|mcq|choice|written)$", "", pt)
+    return base in _B2_ADVANCED_TYPES
+
+
 
 def is_staged_skill(skill_id: str) -> bool:
     from core.practice_type_mastery import is_b1_type_mastery_skill
 
-    return str(skill_id or "").startswith(B1_PREFIX) and is_b1_type_mastery_skill(skill_id)
+    return str(skill_id or "").startswith((B1_PREFIX, B2_PREFIX)) and is_b1_type_mastery_skill(skill_id)
 
 
 def stage_progress_label(stages: list[dict[str, Any]]) -> str:
@@ -130,12 +177,14 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
     for key, templates in get_practice_type_pool(skill_id).items():
         pool.setdefault(normalize_type_id(key), []).extend(templates)
     evidence_types: dict[str, set[str]] = {}
+    by_id = {
+        int(row["textbook_example_id"]): pt
+        for pt, templates in pool.items()
+        for row in templates if row.get("textbook_example_id")
+    }
+    b2 = skill_id.startswith(B2_PREFIX)
+    explicit_ids: set[int] = set()
     if has_app_context():
-        by_id = {
-            int(row["textbook_example_id"]): pt
-            for pt, templates in pool.items()
-            for row in templates if row.get("textbook_example_id")
-        }
         if by_id:
             try:
                 records = db.session.query(
@@ -143,9 +192,16 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
                 ).filter(TextbookExample.skill_id == skill_id, TextbookExample.id.in_(by_id)).all()
                 for eid, title, source_type in records:
                     if label := source_stage(title, source_type):
+                        explicit_ids.add(int(eid))
                         evidence_types.setdefault(by_id[int(eid)], set()).add(label)
             except OperationalError:
                 pass
+
+    if b2:
+        archived = _b2_archived_stages()
+        for eid in by_id.keys() - explicit_ids:
+            if eid in archived:
+                evidence_types.setdefault(by_id[eid], set()).update(archived[eid])
 
     # The pilot order is preserved; the rest follows the published generator
     # order (which normally follows textbook order). Mastery IDs remain unique.
@@ -163,7 +219,7 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
             str(row.get("source_kind") or "").lower() in _ASSESSMENT_KINDS for row in candidates
         )
         default = preferred.get(pt, "assessment" if could_assess else (
-            "advanced" if pt in _ADVANCED_TYPES else "basic"
+            "advanced" if pt in _ADVANCED_TYPES or (b2 and _is_b2_advanced(pt)) else "basic"
         ))
         evidence = {"assessment" if stage == "exam" else stage for stage in evidence_types.get(pt, set())}
         # Conflicting labels don't split a single type across two counters.

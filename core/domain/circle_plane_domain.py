@@ -984,8 +984,14 @@ def build_circle_plane_matrix(
         result = make_circle(h=new_h, k=new_k, r=new_r)
         form = str(payload.get("answer_form") or "standard")
         answer_value = result["general_form"] if form == "general" else result["standard_form"]
+        old_circle = make_circle(h=h0, k=k0, r=r0)
+        old_equation = (
+            latex_general_equation(old_circle["D"], old_circle["E"], old_circle["F"])
+            if payload.get("base_form") == "general"
+            else latex_standard_equation(h0, k0, old_circle["r2"])
+        )
         question = (
-            f"圓方程式為 ${latex_standard_equation(h0, k0, sp.Integer(r0) ** 2)}$。"
+            f"圓方程式為 ${old_equation}$。"
             f"圓心平移至 ${latex_pair(new_h, new_k)}$，半徑變為原來的 ${canonical_exact(factor)}$ 倍，"
             f"試求新圓方程式"
             + ("（一般式）。" if form == "general" else "。")

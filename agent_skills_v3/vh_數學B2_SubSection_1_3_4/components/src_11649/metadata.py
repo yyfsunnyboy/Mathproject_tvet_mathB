@@ -10,7 +10,7 @@ SOURCE_REF: Final[str] = COMPONENT_ID
 SOURCE_KIND: Final[str] = "example" if SPEC["oracle_source"] == "source_provided" else "exercise"
 DOMAIN_OPERATION: Final[str] = str(SPEC["operation"])
 LINE_TYPE: Final[str] = DOMAIN_OPERATION
-PROBLEM_TYPE_ID: Final[str] = DOMAIN_OPERATION
+PROBLEM_TYPE_ID: Final[str] = 'solve_signed_trig_sum_difference_written'
 ANSWER_TYPE: Final[str] = str(SPEC["answer_type"])
 PRESENTATION_MODE: Final[str] = "table_fill" if ANSWER_TYPE == "table_fill" else ("single_choice" if ANSWER_TYPE == "single_choice" else ("multiple_inputs" if ANSWER_TYPE == "multi_part" else "short_answer"))
 RESPONSE_MODE: Final[str] = ANSWER_TYPE

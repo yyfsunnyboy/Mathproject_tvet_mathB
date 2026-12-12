@@ -46,7 +46,7 @@ def test_exactly_one_component_per_sealed_example():
         assert {p.name for p in directory.iterdir() if p.is_file()}=={"generate.py","metadata.py","get_hint.py"}
 
 def test_skill_answer_type_oracle_and_visual_counts():
-    assert Counter(s["skill_id"] for s in SPECS.values())=={"vh_數學B2_SubSection_1_4_3":8,"vh_數學B2_SubSection_1_4_4":13}
+    assert Counter(s["skill_id"] for s in SPECS.values())=={"vh_數學B2_SubSection_1_4_3":1,"vh_數學B2_SubSection_1_4_4":19,"vh_數學B2_CalculatingFunctionValuesUsingCalculator":1}
     assert Counter(s["answer_type"] for s in SPECS.values())=={"short_answer":4,"single_choice":2,"multi_part":15}
     assert Counter(s["oracle_source"] for s in SPECS.values())=={"source_provided":6,"domain_operation":15}
     production_paths=[production_question_asset_relpath(path) for path in VIS.values()]
