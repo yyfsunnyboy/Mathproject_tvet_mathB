@@ -21,7 +21,7 @@ PROD = ROOT / "agent_skills_v3"
 SKILL = "vh_數學B1_FunctionConcept"
 TARGETS = {
     4430: "free_fall_function_value_choice",
-    4431: "piecewise_utility_bill_savings_choice",
+    4431: "hooke_force_from_reference_choice",
 }
 
 HINT = '''from __future__ import annotations
@@ -32,10 +32,10 @@ def get_hint(step: int, question_payload: dict[str, Any] | None = None) -> str:
     if step == 1:
         return "先辨識自變數與應變數，確認這是函數求值題。"
     if step == 2:
-        return "依定義域選對應公式，再代入數值。"
+        return "依題意代入已知條件；若有待求的比例常數，先由已知數值求出。"
     if step == 3:
         der = meta.get("derivation") or []
-        return " → ".join(str(x) for x in der) if der else "代入後計算差額或函數值。"
+        return " → ".join(str(x) for x in der) if der else "代入後求出函數值。"
     return ""
 '''
 
