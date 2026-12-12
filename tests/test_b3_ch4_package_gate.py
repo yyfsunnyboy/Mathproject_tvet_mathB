@@ -693,7 +693,12 @@ def test_curve_visual_renders_polylines_and_labels():
 
 def test_template_loads_curve_capable_visual_runtime():
     text = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
-    assert "visual_spec.js') }}?v=exp-log-curves-1" in text
+    # Cache-busting tokens change for unrelated visual updates; verify the
+    # actual script entry and its curve capability, not one historical token.
+    assert re.search(
+        r"""<script\s+src=["']\{\{\s*url_for\('static',\s*filename='js/visual_spec\.js'\)\s*\}\}\?v=[\w.-]+["']""",
+        text,
+    )
     js = (ROOT / "static" / "js" / "visual_spec.js").read_text(encoding="utf-8")
     assert "visualSpec.curves" in js and "label_at" in js
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import sqlite3
 from pathlib import Path
 
@@ -176,7 +177,18 @@ def test_deeplink_is_consumed_once():
 
 def test_answer_layout_does_not_stretch_labels():
     css = (ROOT / "static" / "css" / "practice_answer_layout.css").read_text(encoding="utf-8")
-    assert "flex: 1 1 auto" not in css
+    # The landscape scratchpad toolbar may grow; answer labels and rows must not.
+    for selector in (
+        ".multi-part-row label",
+        ".practice-answer-block.has-multi-part-fields .multi-part-row",
+    ):
+        rules = re.findall(rf"(?m)^\s*{re.escape(selector)}\s*\{{([^}}]*)\}}", css)
+        assert rules, selector
+        declarations = [
+            value for rule in rules
+            for value in re.findall(r"(?:^|;)\s*flex\s*:\s*([^;]+)", rule)
+        ]
+        assert declarations and all(v.split()[0] == "0" for v in declarations), selector
 
 
 def test_practice_bootstrap_script_has_get_next_question():
