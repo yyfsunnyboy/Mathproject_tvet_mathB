@@ -3519,6 +3519,21 @@ span[style*="粗細"],
                     <span id="level-indicator"
                         style="background: #1abc9c; color: white; padding: 4px 10px; font-size: 0.7em; border-radius: 12px; vertical-align: middle;">等級：1</span><span
                         id="streak-counter"{% if is_similar_practice %} style="display:none;"{% endif %}>{% if (progress_mode or 'streak') == 'problem_type_mastery' %}{% if (pass_target or 0) | int > 0 %}✅ 已掌握題型 {{ (consecutive_correct or 0) | int }}/{{ (pass_target or 0) | int }}{% else %}✅ 暫無可練習題型{% endif %}{% elif streak_without_target %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} 題{% elif (pass_target or 0) | int > 0 %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} / {{ (pass_target or 0) | int }} 題{% else %}🔥 連續答對：暫無門檻{% endif %}</span>{% if practice_template_count %} <small class="level-badge" title="同一精熟題型可由多個出題模板輪替">可練習模板 {{ practice_template_count }} 個</small>{% endif %}</h1>
+                {% if optional_practice_types %}
+                {% if selected_optional_label %}
+                <p data-optional-practice>選練・{{ selected_optional_label }}（不影響過關進度）
+                    <a href="{{ url_for('practice.practice', skill_id=skill_id) }}">回到 8 種必練</a>
+                </p>
+                {% endif %}
+                <details style="margin: .5rem 0;">
+                    <summary>進階選練（{{ optional_practice_types|length }} 種，不影響過關）</summary>
+                    <ul>
+                        {% for type_id, label in optional_practice_types.items() %}
+                        <li><a href="{{ url_for('practice.practice', skill_id=skill_id, optional_type=type_id) }}">{{ label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+                {% endif %}
                 <!-- 新增：難度選擇器 -->
                 <!-- 新增：難度選擇器 -->
                 <div class="level-selector">
@@ -7307,6 +7322,7 @@ span[style*="粗細"],
             params.set('mode', 'type_rotation');
             if (CHAPTER_REVIEW) params.set('chapter_review', '1');
             const currentParams = new URLSearchParams(window.location.search);
+            if (currentParams.get('optional_type')) params.set('optional_type', currentParams.get('optional_type'));
             const mistakeId = currentParams.get('mistake_id');
             const reviewComponentId = currentParams.get('component_id');
             if (mistakeId) params.set('mistake_id', mistakeId);

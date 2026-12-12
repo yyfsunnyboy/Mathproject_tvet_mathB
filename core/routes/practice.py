@@ -784,7 +784,16 @@ def _practice_type_rotation_pool(
     if module is None:
         return None
     try:
-        return load_section_pool(skill_id, module=module)
+        pool = load_section_pool(skill_id, module=module)
+        from core.practice_type_mastery import has_optional_practice, list_required_problem_types, normalize_type_id
+
+        if has_optional_practice(skill_id):
+            required = set(list_required_problem_types(skill_id))
+            pool["types"] = {
+                key: rows for key, rows in pool["types"].items()
+                if normalize_type_id(key) in required
+            }
+        return pool
     except Exception:
         current_app.logger.exception("[PRACTICE type_rotation] pool build failed skill_id=%s", skill_id)
         return None
@@ -2406,7 +2415,13 @@ def practice(skill_id):
     from models import TextbookExample
 
     streak_without_target = skill_has_selfcheck_rows(TextbookExample.query.filter_by(skill_id=skill_id).all())
-    return render_template('index.html', 
+    from core.practice_type_mastery import optional_practice_types
+
+    optional_types = optional_practice_types(skill_id) if not chapter_review else {}
+    selected_optional_type = request.args.get("optional_type", "").strip()
+    return render_template('index.html',
+                           optional_practice_types=optional_types,
+                           selected_optional_label=optional_types.get(selected_optional_type, ""),
                            streak_without_target=streak_without_target,
                            chapter_review=chapter_review,
                            skill_id=skill_id,
@@ -2813,9 +2828,18 @@ def next_question():
     current_app.logger.info("[GENCODE WEB RUNTIME] skill_id=%s", request.args.get('skill', ''))
     current_app.logger.info("[GENCODE WEB RUNTIME] decoded_skill_id=%s", skill_id)
     problem_type = request.args.get('problem_type', '')
+    from core.practice_type_mastery import has_optional_practice, optional_practice_types
+
+    optional_type = request.args.get("optional_type", "").strip()
+    if optional_type:
+        if request.args.get("chapter_review") or optional_type not in optional_practice_types(skill_id):
+            return jsonify({"error": "這個選練題型目前無法使用。"}), 400
+        problem_type = optional_type
     requested_component_id = (
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
+    if optional_type and (requested_component_id or request.args.get("textbook_example_id") or request.args.get("mistake_id")):
+        return jsonify({"error": "選練不能與指定例題或錯題複習合用。"}), 400
     variant = request.args.get('variant', B4_TREE_DIAGRAM_DEFAULT_VARIANT)
     tree_diagram_index = request.args.get('tree_diagram_index', type=int)
     pascal_triangle_index = request.args.get('pascal_triangle_index', type=int)
@@ -3065,6 +3089,7 @@ def next_question():
         if (
             request.args.get("mode", "").strip() == "type_rotation"
             and request.args.get("chapter_review", "").strip() != "1"
+            and not has_optional_practice(skill_id)
             and not requested_component_id
             and not str(problem_type or "").strip()
             and review_entry is None
@@ -3348,7 +3373,7 @@ def next_question():
                         # mode=type_rotation (student practice page) serves one question per
                         # practice type; it falls back to curriculum_sequence (the default)
                         # when the section has no reliable type metadata.
-                        p_mode = request.args.get("mode", "").strip()
+                        p_mode = "type_rotation" if optional_type else request.args.get("mode", "").strip()
                         picked_component_id = None
                         if (
                             p_mode == "type_rotation"
@@ -3375,6 +3400,10 @@ def next_question():
                             finally:
                                 raw_conn.close()
 
+                            if has_optional_practice(skill_id) and not requested_component_id and not str(problem_type or "").strip():
+                                core_pool = _practice_type_rotation_pool(skill_id, mod) or {}
+                                core_components = {row["component_id"] for rows in core_pool.get("types", {}).values() for row in rows}
+                                sorted_keys = [key for key in sorted_keys if key in core_components]
                             if sorted_keys:
                                 session_key = f"v3_sequence_{skill_id}"
                                 seq_data = session.get(session_key)

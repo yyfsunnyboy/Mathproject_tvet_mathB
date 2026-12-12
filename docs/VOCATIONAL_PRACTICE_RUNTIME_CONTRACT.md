@@ -415,11 +415,12 @@ Legacy assets 若缺少 `visual_status`，為相容視為 accepted（不得倒�
 
 ### 12.2 Problem-type counting（X/Y 的 Y）
 
-- Y＝該 Skill **Runtime 實際可用**、去重後的 `problem_type_id` 數（`usable_problem_type_ids`）。
+- Y＝該 Skill **Runtime 實際可用且列為必練**、去重後的 `problem_type_id` 數。預設所有 `usable_problem_type_ids` 皆必練；餘式定理另有指定的 8 種必練，其他類型從「進階選練」進入，不影響過關。
 - **禁止**用教材例題數、Generator Python 檔案數、component 檔案數、V3 eligible 來源數或舊「連續答對門檻」冒充 Y。
 - 相同 `problem_type_id` 的多個 component 只算一種題型。
 - B1 第一冊全冊共同規則：同解題任務且同作答方式才可共用精熟題型。由條件正向計算與由結果反求參數，各自計為不同題型；同任務的計算填答（含手寫）與單選各自計數。數值、題號或小題數差異不另外算一型。
 - 此規則覆蓋第一冊各章，含 3-1、3-2 與 3-3。只有實際可出題、可批改的類別才列入分母。
+- 餘式定理的平常與章節輪練只輪 8 種必練，既有選練明細保留。其他技能的必練集合不變。
 - 舊的共用題型若拆成填答與單選，既有作答紀錄保留；沒有能證明作答方式的紀錄，不自動授予任一新類別的精熟。
 - 學生端不可選用的題型不得計入目前過關分母。
 
