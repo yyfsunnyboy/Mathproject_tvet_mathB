@@ -130,6 +130,7 @@
 
     function controlKind(part) {
         const checker = String((part && (part.checker || part.checker_key)) || "").toLowerCase();
+        if (["text_checker", "text_short_checker"].includes(checker)) return "text";
         const expected = String((part && part.expected_answer) || "");
         if (checker.includes("inequality") || /[<>≤≥]|\\le|\\ge/.test(expected)) return "inequality";
         if (expected.includes("=") && /[xyk]/i.test(expected)) return "equation";

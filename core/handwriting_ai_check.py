@@ -556,6 +556,56 @@ _OCR_CIRCLE_FIELD = re.compile(r"(圓心|圆心|半徑|半径)\s*(?:(?:[OCrR]\s*
 _OCR_CIRCLE_COORDINATE = re.compile(r"^\s*([（(][^()（）]*[,，][^()（）]*[）)])\s*(.*)$", re.DOTALL)
 
 
+# Require an explicit line boundary before splitting a bundled OCR field.
+# Inline (2), coordinate pairs, and LaTeX parentheses are not new subquestions.
+_OCR_LINE_PART = re.compile(r"^[ \t]*[（(][ \t]*([0-9]+)[ \t]*[）)][ \t]*", re.MULTILINE)
+_OCR_ESCAPED_PART_BREAK = re.compile(r"\\n(?=[ \t]*[（(][ \t]*[0-9]+[ \t]*[）)])")
+
+
+def _explicit_numbered_lines(value: str, keys: list[str], *, owner: int | None = None) -> dict[str, str] | None:
+    """Recover unambiguous line-labelled answers without inventing missing parts."""
+    text = value.translate(_OCR_NUMBER_WIDTH).replace("\r\n", "\n").strip()
+    text = _OCR_ESCAPED_PART_BREAK.sub("\n", text)
+    marks = list(_OCR_LINE_PART.finditer(text))
+    if not marks:
+        return None
+    prefix = text[:marks[0].start()].strip()
+    indices = [int(mark[1]) - 1 for mark in marks]
+    if any(not 0 <= index < len(keys) for index in indices) or len(indices) != len(set(indices)):
+        return None
+    if owner is None and prefix:
+        return None
+    if owner is not None:
+        if (prefix and owner in indices) or (not prefix and indices[0] != owner):
+            return None
+        if len(indices) == 1 and not prefix:
+            return None
+    out = {keys[owner]: prefix} if owner is not None and prefix else {}
+    for pos, mark in enumerate(marks):
+        end = marks[pos + 1].start() if pos + 1 < len(marks) else len(text)
+        segment = text[mark.end():end].strip()
+        if segment:
+            out[keys[indices[pos]]] = segment
+    return out or None
+
+
+def _unbundle_numbered_fields(mapped: dict[str, Any], keys: list[str]) -> dict[str, Any]:
+    result = dict(mapped)
+    for owner, key in enumerate(keys):
+        value = mapped.get(key)
+        if not isinstance(value, str):
+            continue
+        recovered = _explicit_numbered_lines(value, keys, owner=owner)
+        if not recovered or key not in recovered:
+            continue
+        # Never overwrite a distinct answer already recognized for another field.
+        if any(other != key and _clean_text(result.get(other)) not in ("", answer)
+               for other, answer in recovered.items()):
+            continue
+        result.update(recovered)
+    return result
+
+
 def _circle_grouped_transcript(value: Any, keys: list[str]) -> dict[str, Any] | None:
     """Use the subquestion number AND the field meaning for grouped circle answers."""
     groups: dict[int, dict[str, str]] = {}
@@ -683,7 +733,7 @@ def normalize_multi_part_handwriting_answer(
                     matched_any = True
                     break
         if matched_any:
-            return _clean_multipart_values(mapped, ctx)
+            return _clean_multipart_values(_unbundle_numbered_fields(mapped, keys), ctx)
         # Support variable-name keyed dicts from OCR like {"a": "-6", "b": "5"}.
         dict_pairs = [
             (_clean_text(k).lower(), _clean_text(v))
@@ -703,7 +753,7 @@ def normalize_multi_part_handwriting_answer(
     text = _clean_text(value)
     if not text:
         return mapped
-    text = text.translate(_OCR_NUMBER_WIDTH)
+    text = _OCR_ESCAPED_PART_BREAK.sub("\\n", text.translate(_OCR_NUMBER_WIDTH))
     marker = re.compile(
         r"(?:(?<![A-Za-z_^*/\\])（\s*(\d+)\s*）|(?:^|[\s;；])(?:\(\s*(\d+)\s*\)|part[_\s-]*(\d+)|(\d+)[.、:：)]))\s*",
         flags=re.IGNORECASE,
@@ -907,13 +957,30 @@ def build_handwriting_check_response(
             recovered = normalize_multi_part_handwriting_answer(
                 cand, ctx, allow_unmarked_lines=False
             )
-            if _is_complete_multipart_dict(recovered, multi_part_keys):
-                normalized["normalized_answer"] = recovered
-                if not ans_text or len(cand) > len(ans_text):
-                    normalized["recognized_answer"] = cand
-                if normalized.get("mode") == "process_only":
-                    normalized["mode"] = "solution_with_steps"
-                break
+            current = normalized.get("normalized_answer")
+            # A partial transcript may still be useful: trust explicitly labelled
+            # lines only when they preserve the answers already recognized.
+            if not _is_complete_multipart_dict(recovered, multi_part_keys):
+                labelled = _explicit_numbered_lines(cand, multi_part_keys)
+                if labelled and isinstance(current, dict):
+                    candidate = _clean_multipart_values(dict.fromkeys(multi_part_keys, "") | labelled, ctx)
+                    populated = {
+                        key: _clean_text(current.get(key))
+                        for key in multi_part_keys
+                        if _clean_text(current.get(key))
+                    }
+                    if (
+                        sum(bool(_clean_text(v)) for v in candidate.values()) > len(populated)
+                        and all(_clean_text(candidate.get(key)) == answer for key, answer in populated.items())
+                    ):
+                        normalized["normalized_answer"] = candidate
+                continue
+            normalized["normalized_answer"] = recovered
+            if not ans_text or len(cand) > len(ans_text):
+                normalized["recognized_answer"] = cand
+            if normalized.get("mode") == "process_only":
+                normalized["mode"] = "solution_with_steps"
+            break
     if isinstance(ai_result, dict) and ai_result.get("recognition_uncertain") is True:
         return {
             **normalized,

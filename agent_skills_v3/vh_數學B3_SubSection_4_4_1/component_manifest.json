@@ -106,11 +106,11 @@
       "component_id": "src_12212",
       "textbook_example_id": 12212,
       "status": "verified",
-      "problem_type_id": "graph_property_choice",
-      "domain_operation": "graph_property_choice",
-      "presentation_mode": "single_choice",
-      "answer_type": "single_choice",
-      "source_kind": "textbook_exercise",
+      "problem_type_id": "graph_property_fill",
+      "domain_operation": "graph_property_fill",
+      "presentation_mode": "short_answer",
+      "answer_type": "multi_part",
+      "source_kind": "basic_exercise",
       "generate_py": "components/src_12212/generate.py"
     },
     {

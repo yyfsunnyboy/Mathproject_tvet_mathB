@@ -431,3 +431,19 @@ math-field.ml-practice-field.table-fill-missing {
         margin-bottom: 4px;
     }
 }
+
+/* Keep unit shortcuts in one independent row; the fixed keypad never reflows. */
+.ml-smart-bar {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    flex-wrap: nowrap;
+    border: 1px solid #bbd9c0;
+    border-radius: 8px;
+    padding: 3px;
+    margin-bottom: 5px;
+    background: #f0f7ef;
+}
+.ml-smart-chip { flex: 0 0 auto; min-width: 44px; background: #e3f2e2; border-color: #b5d7b5; color: #173e2c; }
+.ml-smart-chip:active { background: #c8e4cc; }
+.ml-unit-label { flex: 0 0 auto; padding: 0 6px; font-size: .82rem; font-weight: 700; white-space: nowrap; color: #234633; }

@@ -44,7 +44,7 @@
       "domain_operation": "shade_to_inequality",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",
-      "source_kind": "textbook_exercise",
+      "source_kind": "basic_exercise",
       "generate_py": "components/src_12069/generate.py"
     },
     {
@@ -88,7 +88,7 @@
       "domain_operation": "shade_to_inequality",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",
-      "source_kind": "textbook_exercise",
+      "source_kind": "advanced_exercise",
       "generate_py": "components/src_12075/generate.py"
     },
     {

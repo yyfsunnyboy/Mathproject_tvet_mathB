@@ -1,7 +1,7 @@
 {
   "skill_id": "vh_數學B3_SubSection_4_2_1",
   "publish_status": "package_ready",
-  "component_count": 14,
+  "component_count": 15,
   "components": [
     {
       "component_id": "src_12146",
@@ -92,6 +92,17 @@
       "generate_py": "components/src_12153/generate.py"
     },
     {
+      "component_id": "src_12160",
+      "textbook_example_id": 12160,
+      "status": "verified",
+      "problem_type_id": "exp_graph_identify_choice",
+      "domain_operation": "exp_graph_identify_choice",
+      "presentation_mode": "single_choice",
+      "answer_type": "single_choice",
+      "source_kind": "exam_practice",
+      "generate_py": "components/src_12160/generate.py"
+    },
+    {
       "component_id": "src_12161",
       "textbook_example_id": 12161,
       "status": "verified",
@@ -106,11 +117,11 @@
       "component_id": "src_12162",
       "textbook_example_id": 12162,
       "status": "verified",
-      "problem_type_id": "graph_property_choice",
-      "domain_operation": "graph_property_choice",
-      "presentation_mode": "single_choice",
-      "answer_type": "single_choice",
-      "source_kind": "textbook_exercise",
+      "problem_type_id": "graph_property_fill",
+      "domain_operation": "graph_property_fill",
+      "presentation_mode": "short_answer",
+      "answer_type": "multi_part",
+      "source_kind": "basic_exercise",
       "generate_py": "components/src_12162/generate.py"
     },
     {

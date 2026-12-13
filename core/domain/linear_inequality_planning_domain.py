@@ -108,7 +108,8 @@ _bind(
     [12066, 12067, 12068, 12070, 12071, 12076, 12077, 12078, 12081, 12082, 12083],
     SKILL_323, HALFPLANE_REGION, "single_choice", "textbook_example",
 )
-_bind([12069, 12075], SKILL_323, SHADE_TO_INEQUALITY, "single_choice", "textbook_exercise")
+_bind([12069], SKILL_323, SHADE_TO_INEQUALITY, "single_choice", "basic_exercise")
+_bind([12075], SKILL_323, SHADE_TO_INEQUALITY, "single_choice", "advanced_exercise")
 _bind([12074], SKILL_323, SHADE_TO_INEQUALITY, "short_answer", "advanced_exercise")
 _bind([12072, 12079, 12084], SKILL_324, SAME_SIDE_TEST, "short_answer", "textbook_example")
 _bind([12073, 12080, 12085], SKILL_324, SAME_SIDE_PARAMETER, "short_answer", "textbook_example")

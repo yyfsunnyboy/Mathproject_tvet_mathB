@@ -15,7 +15,7 @@ def test_curriculum_candidate_inventory():
         (1, 9, 74, 36, 36),
         (2, 6, 68, 34, 34),
         (3, 8, 85, 34, 34),
-        (4, 11, 146, 67, 67),
+        (4, 11, 146, 69, 69),
     ]
     by_id = {row["source_id"]: row for row in ROWS}
     assert by_id[11899]["candidate_mode_split"] == by_id[11900]["candidate_mode_split"]

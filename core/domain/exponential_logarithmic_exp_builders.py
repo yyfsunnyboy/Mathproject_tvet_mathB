@@ -885,6 +885,47 @@ def _pair_statements(base: Fraction) -> list[tuple[str, bool]]:
     ]
 
 
+
+def build_graph_property_fill(rng: random.Random, spec: dict[str, Any]) -> dict[str, Any]:
+    # Preserve all six prompts, including questions with two blanks.
+    pool = spec["pool"]
+    exponential = pool == "exp"
+    formula = r"y=f(x)=a^x,\ a>0,\ a\ne1" if exponential else r"y=f(x)=\log_a x,\ a>0,\ a\ne1,\ x>0"
+    texts = [
+        "圖形只分布在哪兩個象限？（填阿拉伯數字，由小到大）",
+        "圖形必通過哪一點？漸近線的方程式為何？",
+        f"當 {m('a>1')} 時，函數為遞增或遞減？",
+        f"當 {m('0<a<1')} 時，函數為遞增或遞減？",
+    ]
+    texts[1] = texts[1].replace("漸近線", "水平漸近線" if exponential else "垂直漸近線")
+    answers = {"(1) 第一個象限": "1", "(1) 第二個象限": "2" if exponential else "4",
+               "(2) 必經點": "(0,1)" if exponential else "(1,0)",
+               "(2) 漸近線": "y=0" if exponential else "x=0",
+               "(3)": "遞增", "(4)": "遞減"}
+    checkers = {"(1) 第一個象限": "integer_checker", "(1) 第二個象限": "integer_checker",
+                "(2) 必經點": "coordinate_pair_checker", "(2) 漸近線": "equation_checker",
+                "(3)": "text_checker", "(4)": "text_checker"}
+    if exponential:
+        texts.extend([
+            "函數的定義域與值域為何？（填區間）",
+            f"{m('y=a^x')} 與 {m(r'y=(1/a)^x')} 的圖形對稱於哪條直線？（填方程式）",
+        ])
+        answers.update({"(5) 定義域": "(-oo,oo)", "(5) 值域": "(0,oo)", "(6)": "x=0"})
+        checkers.update({"(5) 定義域": "interval_checker", "(5) 值域": "interval_checker", "(6)": "equation_checker"})
+    else:
+        texts.extend([
+            f"{m(r'y=\log_a x')} 與 {m(r'y=\log_{1/a}x')} 的圖形對稱於哪條直線？（填方程式）",
+            f"{m(r'y=\log_a x')} 與 {m('y=a^x')} 的圖形對稱於哪條直線？（填方程式）",
+        ])
+        answers.update({"(5)": "y=0", "(6)": "y=x"})
+        checkers.update({"(5)": "equation_checker", "(6)": "equation_checker"})
+    labels = {k:k for k in answers}
+    return pack(spec["op"], prompt=f"關於 {m(formula)} 的圖形性質，試回答：",
+                items=_items(texts), answer=answers, part_checkers=checkers, part_labels=labels,
+                params={"pool": pool},
+                explanation="先判斷函數的定義域、值域與底數，再由倒數底數、反函數的關係判斷對稱。")
+
+
 def build_graph_property_choice(rng: random.Random, spec: dict[str, Any]) -> dict[str, Any]:
     pool = spec.get("pool", "exp")
     mode = spec.get("mode") or rng.choice(["correct", "incorrect"])

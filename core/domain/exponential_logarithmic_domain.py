@@ -38,6 +38,7 @@ GRAPH_SKETCH_TABLE = "graph_sketch_table"
 EXP_COMPARE_SAME_BASE = "exp_compare_same_base"
 EXP_MODEL_FROM_GRAPH = "exp_model_from_graph"
 GRAPH_PROPERTY_CHOICE = "graph_property_choice"
+GRAPH_PROPERTY_FILL = "graph_property_fill"
 EXP_GRAPH_IDENTIFY_CHOICE = "exp_graph_identify_choice"
 EXP_EQUATION_SAME_BASE = "exp_equation_same_base"
 EXP_EQUATION_CONVERT_BASE = "exp_equation_convert_base"
@@ -89,6 +90,7 @@ _BUILDERS: dict[str, Callable[[random.Random, dict[str, Any]], dict[str, Any]]] 
     EXP_COMPARE_SAME_BASE: E.build_exp_compare_same_base,
     EXP_MODEL_FROM_GRAPH: E.build_exp_model_from_graph,
     GRAPH_PROPERTY_CHOICE: E.build_graph_property_choice,
+    GRAPH_PROPERTY_FILL: E.build_graph_property_fill,
     EXP_GRAPH_IDENTIFY_CHOICE: E.build_exp_graph_identify_choice,
     EXP_EQUATION_SAME_BASE: E.build_exp_equation_same_base,
     EXP_EQUATION_CONVERT_BASE: E.build_exp_equation_convert_base,
@@ -224,7 +226,7 @@ _bind(12163, SKILL_421, EXP_COMPARE_SAME_BASE, parts=[("down", 4), ("sqrt", 4)])
 _bind(12249, SKILL_421, EXP_COMPARE_SAME_BASE, MC)
 _bind(12152, SKILL_421, EXP_MODEL_FROM_GRAPH, variant="growth")
 _bind(12153, SKILL_421, EXP_MODEL_FROM_GRAPH, variant="decay")
-_bind(12162, SKILL_421, GRAPH_PROPERTY_CHOICE, MC, pool="exp")
+_bind(12162, SKILL_421, GRAPH_PROPERTY_FILL, pool="exp")
 _bind(12170, SKILL_421, GRAPH_PROPERTY_CHOICE, MC, pool="exp", fname="f")
 _bind(12269, SKILL_421, GRAPH_PROPERTY_CHOICE, MC, pool="pair")
 # 4-2-2 exponential equations
@@ -242,7 +244,7 @@ _bind(12169, SKILL_422, EXP_EQUATION_QUADRATIC_SUB, variant="divide")
 _bind(12272, SKILL_422, EXP_EQUATION_QUADRATIC_SUB, MC, variant="square_base")
 _bind(12167, SKILL_422, EXP_EQUATION_FACTOR_COMMON)
 _bind(12270, SKILL_422, EXP_POWER_SUBSTITUTION_VALUE, MC)
-_bind(12160, SKILL_422, EXP_GRAPH_IDENTIFY_CHOICE, MC)
+_bind(12160, SKILL_421, EXP_GRAPH_IDENTIFY_CHOICE, MC)
 # 4-3-1 logarithm definition
 for _id in (12171, 12172):
     _bind(_id, SKILL_431, LOG_DEFINITION_EVAL)
@@ -290,7 +292,7 @@ _bind(12219, SKILL_441, LOG_COMPARE_VALUES, parts=["convert", "convert"])
 _bind(12261, SKILL_441, LOG_COMPARE_VALUES, MC)
 _bind(12204, SKILL_441, LOG_DECIBEL_APPLICATION, mode="both")
 _bind(12205, SKILL_441, LOG_DECIBEL_APPLICATION, mode="forward")
-_bind(12212, SKILL_441, GRAPH_PROPERTY_CHOICE, MC, pool="log")
+_bind(12212, SKILL_441, GRAPH_PROPERTY_FILL, pool="log")
 _bind(12257, SKILL_441, GRAPH_PROPERTY_CHOICE, MC, pool="mixed", mode="incorrect")
 # 4-4-2 logarithmic equations
 for _id in (12206, 12207, 12214):
@@ -375,7 +377,7 @@ _HINT_GROUP = {
         EXP_RATIONAL_POWER_COMBO, EXP_GROWTH_DECAY_MODEL_CHOICE, EXP_SOLVE_EXPONENT_RADICAL, EXP_POWER_SUBSTITUTION_VALUE,
     )},
     **{op: "graph" for op in (
-        GRAPH_SKETCH_TABLE, EXP_COMPARE_SAME_BASE, EXP_MODEL_FROM_GRAPH, GRAPH_PROPERTY_CHOICE,
+        GRAPH_SKETCH_TABLE, EXP_COMPARE_SAME_BASE, EXP_MODEL_FROM_GRAPH, GRAPH_PROPERTY_CHOICE, GRAPH_PROPERTY_FILL,
         EXP_GRAPH_IDENTIFY_CHOICE, LOG_COMPARE_VALUES,
     )},
     **{op: "exp_equation" for op in (
