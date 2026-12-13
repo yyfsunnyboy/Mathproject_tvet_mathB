@@ -52,6 +52,7 @@ def test_requires_the_matching_server_issued_task_and_consistent_expected_value(
 
 @pytest.mark.parametrize(("issued", "steps", "answer"), [
     (_issued(), [r"10 + 7 \times 5 = 45"], "45"),
+    (_issued(-8, 3, 9), [r"-8+9\times3=19"], "19"),
     (_issued(-2, -4, 11), ["-2+11×(-4)", "=-46"], "-46"),
 ])
 def test_analyze_handwriting_honors_checker_and_skips_model_for_exact_hint(

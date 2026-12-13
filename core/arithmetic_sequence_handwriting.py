@@ -21,7 +21,7 @@ _FEEDBACK = (
 def _compact_math(value: str) -> str:
     text = unicodedata.normalize("NFKC", value).replace("−", "-")
     text = re.sub(r"\\(?:left|right)\b|\\[()[\],;!]", "", text)
-    text = re.sub(r"\\(?:times|cdot)\b", "*", text)
+    text = re.sub(r"\\(?:times|cdot)(?![A-Za-z])", "*", text)
     return re.sub(r"\s+", "", text).replace("×", "*").replace("·", "*")
 
 

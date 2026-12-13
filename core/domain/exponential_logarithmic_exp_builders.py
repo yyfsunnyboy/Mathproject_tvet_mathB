@@ -913,9 +913,11 @@ def build_graph_property_fill(rng: random.Random, spec: dict[str, Any]) -> dict[
         answers.update({"(5) 定義域": "(-oo,oo)", "(5) 值域": "(0,oo)", "(6)": "x=0"})
         checkers.update({"(5) 定義域": "interval_checker", "(5) 值域": "interval_checker", "(6)": "equation_checker"})
     else:
+        log_form = m(r"y=\log_a x")
+        inverse_base_log_form = m(r"y=\log_{1/a}x")
         texts.extend([
-            f"{m(r'y=\log_a x')} 與 {m(r'y=\log_{1/a}x')} 的圖形對稱於哪條直線？（填方程式）",
-            f"{m(r'y=\log_a x')} 與 {m('y=a^x')} 的圖形對稱於哪條直線？（填方程式）",
+            f"{log_form} 與 {inverse_base_log_form} 的圖形對稱於哪條直線？（填方程式）",
+            f"{log_form} 與 {m('y=a^x')} 的圖形對稱於哪條直線？（填方程式）",
         ])
         answers.update({"(5)": "y=0", "(6)": "y=x"})
         checkers.update({"(5)": "equation_checker", "(6)": "equation_checker"})
