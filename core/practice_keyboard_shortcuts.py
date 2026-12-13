@@ -10,7 +10,7 @@ from typing import Any
 
 
 _VOCATIONAL = re.compile(r"^vh_數學B[1234]_")
-_NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "drawing", "graph_drawing", "handwriting", "handwriting_drawing"}
+_NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "multi_choice", "drawing", "graph_drawing", "handwriting", "handwriting_drawing"}
 _TRIG = re.compile(r"(?<![A-Za-z])(?:a?(?:sin|cos|tan)|cot|sec|csc|theta|pi|deg|rad)(?![A-Za-z])|[πθ°∠]|角度|弧度|三角")
 _LOG = re.compile(r"(?<![A-Za-z])(?:log|ln)(?![A-Za-z])|對數")
 _REL = re.compile(r"[<>≤≥≠]|\\(?:leq?|geq?|lt|gt|neq?)\b")
@@ -39,7 +39,7 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         for source in (question, contract)
         for k in ("presentation_mode", "response_mode", "answer_type", "answer_input_type")
     }
-    if modes & {"choice", "single_choice", "multiple_choice"} or (
+    if modes & {"choice", "single_choice", "multiple_choice", "multi_choice"} or (
         modes & _NO_KEYBOARD and not contract.get("parts")
     ):
         return []
@@ -62,9 +62,15 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     is_b4 = skill.startswith("vh_數學B4_")
     # Expansions need a complete, stable set of powers; coefficient questions
     # on the very same card still answer with a number, not a polynomial.
+    required_forms = {str(contract.get("required_form") or "").strip().lower()}
+    if isinstance(parts, list):
+        required_forms.update(
+            str(part.get("required_form") or "").strip().lower()
+            for part in parts[:40] if isinstance(part, dict)
+        )
     is_binomial_expansion = is_b4 and skill.endswith("_BinomialTheorem") and (
         question.get("problem_type_id") == "binomial_full_expansion_written"
-        or str(contract.get("required_form", "")).lower() in {"expanded", "expanded_polynomial"}
+        or bool(required_forms & {"expanded", "expanded_polynomial"})
     )
     # Never key the UI on a particular solution sign, direction or endpoint.
     has_relation = is_planning or bool(_REL.search(answer_text)) or "inequality" in str(question.get("answer_type", "")) or "不等式" in prompt

@@ -584,6 +584,22 @@ def _fill_chapter_section_from_outline_or_lines(
         ).strip()
         _, section = _canonical_outline_section_title(section_code, section_hint)
 
+    # B4 filenames carry only 第N章. In a catalog with full chapter names,
+    # inserting a bare outline ("1") later fails the strict leaf chapter guard.
+    if (
+        str(info.get("curriculum") or "") == "vocational"
+        and str(info.get("volume") or "") == "數學B4"
+        and source_scope in {"section_textbook", "chapter_self_assessment"}
+        and (not chapter or re.fullmatch(r"(?:第\s*)?\d+(?:\s*章)?", chapter))
+    ):
+        catalog_chapter = _resolve_catalog_chapter_title(
+            curriculum="vocational", volume="數學B4",
+            chapter_index=_coerce_chapter_index(chapter_index),
+            chapter_label=chapter_label,
+        )
+        if catalog_chapter:
+            chapter = catalog_chapter
+
     if not chapter and source_scope == "chapter_self_assessment":
         # Chapter-level self-assessment has no document section_code; resolve
         # the catalog chapter from curriculum/volume/chapter_index (+ label).

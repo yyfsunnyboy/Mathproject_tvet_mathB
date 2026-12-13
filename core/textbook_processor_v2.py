@@ -2092,6 +2092,7 @@ def phase2_mathb_chapter_self_assessment_slice(
     problem_lines: list[str] = []
     source_line_indices: set[int] = set()
     started = False
+    previous_question = 0
 
     def flush_one() -> None:
         nonlocal cur_key, cur_anchor, problem_lines, source_line_indices
@@ -2153,11 +2154,22 @@ def phase2_mathb_chapter_self_assessment_slice(
         if not started:
             continue
         qn = _parse_boundary_question_number(line)
+        payload = trigger_payload if trigger_hit else line
+        m_num = _QUESTION_BOUNDARY_NUM_RE.match(payload)
+        if qn is None and cur_key and previous_question:
+            # Some source Word files omit the delimiter, e.g. 「18已知…」.
+            # Limit recovery to the next consecutive number and a clear stem opener;
+            # percentage, age, formula, and list continuations are not headings.
+            compact = re.match(r"^(\d{1,2})((?:已知|假設|試問|試求).+)$", line, re.DOTALL)
+            if compact and int(compact.group(1)) == previous_question + 1:
+                qn = int(compact.group(1))
+                m_num = compact
         if qn is not None:
-            payload = trigger_payload if trigger_hit else line
-            m_num = _QUESTION_BOUNDARY_NUM_RE.match(payload)
-            body = str(m_num.group(2) or "").strip() if m_num else payload
+            # Word soft line breaks remain inside a single paragraph. The
+            # boundary regex stops at the first break; keep the full remainder.
+            body = payload[m_num.start(2):].strip() if m_num else payload
             start_question(int(qn), body)
+            previous_question = int(qn)
             continue
         if cur_key:
             problem_lines.append(line)

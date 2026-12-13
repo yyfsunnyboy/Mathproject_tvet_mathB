@@ -29,7 +29,13 @@ def _assert_latex_format(payload: dict) -> None:
     text = f"{payload['question_text']} {payload['explanation']}"
     assert "$" in text
     assert re.search(r"\^\{[^}]+\}", text)
-    assert "$(" in text and ")^{" in text
+    if payload["problem_type_id"] == "binomial_odd_even_coefficient_sum":
+        n = payload["parameters"]["n"]
+        first = 1 if payload["parameters"]["parity"] == "odd" else 0
+        assert f"C^{{{n}}}_{{{first}}}" in payload["question_text"]
+        assert f"C^{{{n}}}_{{{first + 1}}}" not in payload["question_text"]
+    else:
+        assert "$(" in text and ")^{" in text
     assert "C(n,r)" not in text
     assert "P(n,r)" not in text
     assert re.search(r"\b\d+\^\d+\b", text) is None
@@ -102,9 +108,10 @@ def test_odd_even_sum_answer_correct() -> None:
     _assert_contract(payload)
     assert payload["choices"] == []
     p = payload["parameters"]
-    coeffs = binomial_expansion_coefficients(p["a"], p["b"], p["n"])
-    target_mod = 1 if p["target_parity"] == "odd" else 0
-    expected = sum(coeffs[p["n"] - k] for k in range(p["n"] + 1) if k % 2 == target_mod)
+    from math import comb
+
+    target_mod = 1 if p["parity"] == "odd" else 0
+    expected = sum(comb(p["n"], k) for k in range(target_mod, p["n"] + 1, 2))
     assert payload["answer"] == expected
 
 
@@ -225,9 +232,8 @@ def test_middle_term_raises_after_50_retries_when_space_exhausted() -> None:
 
 def test_odd_even_raises_after_50_retries_when_space_exhausted() -> None:
     seen = {
-        ("binomial_odd_even_coefficient_sum", 1, b, n, parity)
-        for b in range(1, 5)
-        for n in range(2, 6)
+        ("binomial_odd_even_coefficient_sum", n, parity)
+        for n in range(3, 8)
         for parity in ["odd", "even"]
     }
     with pytest.raises(ValueError):

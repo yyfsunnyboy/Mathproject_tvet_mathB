@@ -43,6 +43,11 @@ def load_entries() -> dict[int, dict[str, Any]]:
 
 def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
+    from core.b4_reviewed_textbook_written import resolve_b4_written_entry
+
+    b4_entry = resolve_b4_written_entry(row)
+    if b4_entry:
+        return b4_entry
     entry = load_entries().get(int(getattr(row, "id", 0) or 0))
     if not entry:
         return None

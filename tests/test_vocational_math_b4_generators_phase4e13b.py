@@ -77,7 +77,7 @@ def _assert_choices(payload):
 
 def _exhausted_difficulty_one_tuples(generator):
     if generator is binomial_coefficient_sum:
-        return {("binomial_coefficient_sum", 1, b, n) for b in range(1, 5) for n in range(2, 6)}
+        return {("binomial_coefficient_sum", n) for n in range(3, 8)}
     if generator is binomial_specific_term_coefficient:
         return {
             ("binomial_specific_term_coefficient", a, b, n, k)
@@ -115,9 +115,14 @@ def test_payload_contract_common_fields(generator):
 
 
 def test_binomial_coefficient_sum_answer_uses_coefficients():
+    from math import comb
+
     payload = _payload(binomial_coefficient_sum, seed=2)
     params = payload["parameters"]
-    expected = sum(binomial_expansion_coefficients(params["a"], params["b"], params["n"]))
+    n = params["n"]
+    expected = sum(comb(n, k) for k in range(n + 1))
+    assert f"C^{{{n}}}_{{0}}" in payload["question_text"]
+    assert f"C^{{{n}}}_{{{n}}}" in payload["question_text"]
     assert payload["problem_type_id"] == "binomial_coefficient_sum"
     assert payload["generator_key"] == "b4.binomial.binomial_coefficient_sum"
     assert payload["answer"] == expected

@@ -217,6 +217,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
             "template_variant",
             "ratio_values",
             "source_dependency",
+            "b4_verified_original_choices",
+            "b4_verified_original_written",
         )
         if k in meta
     }
@@ -232,6 +234,7 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "question": str(data.get("question_text", data.get("question", ""))).strip()[:2000],
         "component_id": str(data.get("component_id", meta.get("component_id", ""))).strip(),
         "textbook_example_id": data.get("textbook_example_id", meta.get("textbook_example_id", "")),
+        "b4_generator_source": data.get("b4_generator_source"),
         "presentation_mode": str(data.get("presentation_mode", meta.get("presentation_mode", ""))).strip(),
         "answer": data.get("answer"),
         "correct_answer": data.get("correct_answer", data.get("answer")),

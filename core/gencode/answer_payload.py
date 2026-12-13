@@ -223,7 +223,17 @@ def refresh_runtime_question_session(payload: dict[str, Any], *, skill_id: str =
     out = normalize_single_choice_payload(out)
     from core.gencode.vocational_choice_contract import normalize_legacy_vocational_choices
 
-    out = normalize_legacy_vocational_choices(out, skill_id=sid)
+    meta = out.get("metadata")
+    # The B4 textbook delivery route sets this on source-hash-verified rows;
+    # its server-side question store retains it for submission and feedback.
+    if not (
+        sid.startswith("vh_數學B4_")
+        and out.get("textbook_example_id")
+        and not out.get("component_id")
+        and isinstance(meta, dict)
+        and meta.get("b4_verified_original_choices") is True
+    ):
+        out = normalize_legacy_vocational_choices(out, skill_id=sid)
     ac = resolve_answer_contract_for_runtime(out, skill_id=sid)
     if ac:
         out["answer_contract"] = ac
