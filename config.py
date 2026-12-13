@@ -22,7 +22,6 @@ class Config:
     """
     ENABLE_VISION_OCR_FALLBACK = True
     # Opt-in for an isolated B3 validation instance; never switch production by default.
-    B3_STAGED_PRACTICE_PILOT = os.getenv("MATHPROJECT_B3_STAGED_PILOT") == "1"
     
 
     # ==========================================

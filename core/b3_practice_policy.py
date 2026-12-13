@@ -1,4 +1,4 @@
-"""Opt-in B3 pilot policy, sharing the B1/B2 ledger and progression."""
+"""B3 staged practice policy, sharing the B1/B2 ledger and progression."""
 from __future__ import annotations
 
 import json
@@ -21,14 +21,8 @@ def b3_pilot_sources():
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def is_b3_pilot_skill(skill_id: str) -> bool:
-    from flask import current_app, has_app_context
-
-    return (
-        has_app_context()
-        and current_app.config.get("B3_STAGED_PRACTICE_PILOT", False) is True
-        and skill_id in b3_pilot_sources()["skills"]
-    )
+def is_b3_staged_skill(skill_id: str) -> bool:
+    return skill_id in b3_pilot_sources()["skills"]
 
 
 def stage_from_label(label: str = "", kind: str = "") -> str | None:
