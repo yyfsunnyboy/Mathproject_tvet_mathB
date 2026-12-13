@@ -10,7 +10,7 @@ from typing import Any
 
 
 _VOCATIONAL = re.compile(r"^vh_數學B[1234]_")
-_NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "drawing", "graph_drawing"}
+_NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "drawing", "graph_drawing", "handwriting", "handwriting_drawing"}
 _TRIG = re.compile(r"(?<![A-Za-z])(?:a?(?:sin|cos|tan)|cot|sec|csc|theta|pi|deg|rad)(?![A-Za-z])|[πθ°∠]|角度|弧度|三角")
 _LOG = re.compile(r"(?<![A-Za-z])(?:log|ln)(?![A-Za-z])|對數")
 _REL = re.compile(r"[<>≤≥≠]|\\(?:leq?|geq?|lt|gt|neq?)\b")
@@ -34,7 +34,11 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return None
     contract = question.get("answer_contract")
     contract = contract if isinstance(contract, dict) else {}
-    modes = {str(question.get(k, "")) for k in ("presentation_mode", "response_mode", "answer_type")}
+    modes = {
+        str(source.get(k) or "").strip().lower()
+        for source in (question, contract)
+        for k in ("presentation_mode", "response_mode", "answer_type", "answer_input_type")
+    }
     if modes & {"choice", "single_choice", "multiple_choice"} or (
         modes & _NO_KEYBOARD and not contract.get("parts")
     ):
@@ -55,6 +59,13 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     is_log = bool(re.match(r"^vh_數學B3_SubSection_4_[345]_", skill))
     is_circle = bool(re.match(r"^vh_數學B2_SubSection_4_[12]_", skill))
     is_polynomial = bool(re.match(r"^vh_數學B1_(?:Polynomial\w*|FactorTheorem|RemainderTheorem|RationalExpressionArithmeticOperations)$", skill))
+    is_b4 = skill.startswith("vh_數學B4_")
+    # Expansions need a complete, stable set of powers; coefficient questions
+    # on the very same card still answer with a number, not a polynomial.
+    is_binomial_expansion = is_b4 and skill.endswith("_BinomialTheorem") and (
+        question.get("problem_type_id") == "binomial_full_expansion_written"
+        or str(contract.get("required_form", "")).lower() in {"expanded", "expanded_polynomial"}
+    )
     # Never key the UI on a particular solution sign, direction or endpoint.
     has_relation = is_planning or bool(_REL.search(answer_text)) or "inequality" in str(question.get("answer_type", "")) or "不等式" in prompt
     if has_relation:
@@ -69,12 +80,14 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         groups.append("log")
     if is_circle:
         groups.append("circle")
+    elif is_binomial_expansion:
+        groups.append("binomial")
     elif is_polynomial:
         groups.append("polynomial")
     if is_circle or is_polynomial or answer_text:
         words = re.findall(r"\\[A-Za-z]+|[A-Za-z]+", answer_text)
         letters = set("".join(w for w in words if re.fullmatch(r"[abcdxyfnkmrsptuv]{1,3}", w)))
-        if not is_circle and not is_polynomial and (letters & set("xy") or is_planning):
+        if not (is_circle or is_polynomial or is_binomial_expansion) and (letters & set("xy") or is_planning):
             groups.append("coordinates")
         if letters & set("abcd"):
             groups.append("coefficients")
@@ -88,7 +101,9 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         groups.append("inverse_trig")
     if "solution_set" in modes or re.search(r"無解|∅|\\emptyset", prompt_and_answer) or has_relation:
         groups.append("sets")
-    if re.search(r"\b(?:dB|rad|cm|mm|kg)\b|%", answer_text):
+    if is_b4 and ("%" in answer_text or "％" in answer_text):
+        groups.append("percent")
+    if re.search(r"\b(?:dB|rad|cm|mm|kg)\b", answer_text) or (not is_b4 and "%" in answer_text):
         groups.append("units")
     if "\\overrightarrow" in answer_text:
         groups.append("vector")

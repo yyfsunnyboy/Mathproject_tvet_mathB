@@ -231,8 +231,8 @@
     }
 
 
-    // Profiles use public curriculum IDs only. Never inspect a question's
-    // answer, variants, or stems to select or reorder shortcuts.
+    // The client only resolves approved groups supplied by the server.
+    // It never receives the answer to choose keys itself.
     const squareGroup = { label: '(　)²', latex: '\\left(#0\\right)^{2}', plain: '()^2', plainCaret: 1, title: '插入括號平方，游標在括號內' };
     const symbolKey = (letter) => ({ label: letter, latex: letter, plain: letter });
     const powerKey = (letter, power) => ({
@@ -268,6 +268,9 @@
         coordinates: literalKeys('x', 'y'),
         circle: KEYBOARD_SHORTCUTS.circle,
         polynomial: KEYBOARD_SHORTCUTS.polynomial,
+        binomial: [symbolKey('x'), symbolKey('y'), powerKey('x', 2), powerKey('y', 2),
+            ...[3, 4, 5].map((n) => powerKey('x', n)), squareGroup],
+        percent: [namedKey('%', '\\%', '%')],
         coefficients: literalKeys('a', 'b', 'c', 'd'),
         parameters: literalKeys('n', 'k', 'm'),
         other_variables: literalKeys('p', 'r', 's', 't', 'u', 'v'),

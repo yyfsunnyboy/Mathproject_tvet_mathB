@@ -91,6 +91,8 @@ def test_each_published_b4_type_is_served_and_checkable(staged_app, sid):
         assert stored_question(q)["mastery_problem_type_id"] == key
         assert key not in seen and q["practice_stage"] == stage_types[key], (sid, key, seen)
         assert "answer" not in q and "correct_answer" not in q
+        if sid == _B4 + "BinomialTheorem":
+            assert q.get("keyboard_groups") == (["binomial"] if key == "binomial_full_expansion_written" else [])
         seen.add(key)
         if len(seen) == 1:
             if key == "binomial_full_expansion_written":
