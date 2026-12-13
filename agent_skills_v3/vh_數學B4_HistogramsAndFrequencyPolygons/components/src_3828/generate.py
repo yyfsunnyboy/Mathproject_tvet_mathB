@@ -17,7 +17,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         domain_operation="frequency_distribution_chart_construction",
         curriculum_profile="vocational_high_b",
         difficulty_profile="easy",
-        constraints={},
+        constraints={'categories': ['40～45', '45～50', '50～55', '55～60', '60～65', '65～70', '70～75'], 'frequencies': [2, 7, 11, 10, 5, 3, 2], 'bin_edges': [40, 45, 50, 55, 60, 65, 70, 75], 'measurement_label': '體重（公斤）'},
     )
     component_id = str(kwargs.get("component_id") or "")
     payload = convert_domain_matrix_to_question_payload(

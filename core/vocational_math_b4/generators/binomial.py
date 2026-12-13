@@ -1252,3 +1252,55 @@ def binomial_laurent_specific_power_coefficient(
     seen.add(parameter_tuple)
     return payload
 
+
+
+def binomial_full_expansion_written(
+    *, skill_id, subskill_id, difficulty=1, seed=None,
+    seen_parameter_tuples=None, multiple_choice=False,
+):
+    # B4 1-5: expand the whole polynomial, not just its coefficient list.
+    type_id = "binomial_full_expansion_written"
+    originals = [(3, 2, 4), (2, -3, 5), (1, 2, 4), (1, -1, 5)]
+    pool = originals + [
+        (a, b, n) for a in (1, 2, 3) for b in (-3, -2, -1, 1, 2, 3)
+        for n in (3, 4, 5) if (a, b, n) not in originals
+    ]
+    rng = random.Random(seed)
+    rng.shuffle(pool)
+    seen = seen_parameter_tuples if seen_parameter_tuples is not None else set()
+    a, b, n = next((row for row in pool if (type_id, *row) not in seen), pool[0])
+    params = (type_id, a, b, n)
+    seen.add(params)
+    terms = []
+    for r, coeff in enumerate(binomial_expansion_coefficients(a, b, n)):
+        exponent = n - r
+        variable = "x" if exponent == 1 else (f"x^{exponent}" if exponent else "")
+        magnitude = str(abs(coeff)) if abs(coeff) != 1 or not variable else ""
+        prefix = "-" if coeff < 0 else ("+" if terms else "")
+        terms.append(prefix + magnitude + variable)
+    answer = "".join(terms)
+    target = f"{_format_binomial(a, b)}^{{{n}}}"
+    contract = {
+        "presentation_mode": "short_answer", "answer_type": "expression",
+        "checker": "expression_checker", "checker_key": "expression_checker",
+        "answer_equivalence": "algebraic_equivalent",
+        "required_form": "expanded",
+    }
+    payload = {
+        "question_text": f"請用二項式定理將 ${target}$ 完全展開，並寫出整個多項式。",
+        "answer": answer, "answer_type": "expression", "choices": [],
+        "answer_contract": contract, "presentation_mode": "short_answer",
+        "explanation": (
+            f"從 $r=0$ 到 $r={n}$ 逐項算 "
+            f"$\\binom{{{n}}}{{r}}({a}x)^{{{n}-r}}({b})^r$，"
+            f"保留每項的正負號，得到 ${answer}$。"
+        ),
+        "skill_id": skill_id, "subskill_id": subskill_id,
+        "problem_type_id": type_id, "generator_key": f"b4.binomial.{type_id}",
+        "difficulty": difficulty, "diagnosis_tags": ["binomial_full_expansion"],
+        "remediation_candidates": [],
+        "source_style_refs": ["textbook_example_3656", "textbook_example_3659"],
+        "parameters": {"a": a, "b": b, "n": n, "parameter_tuple": params},
+    }
+    _validate_and_finalize(payload, False)
+    return payload

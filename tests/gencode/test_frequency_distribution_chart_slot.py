@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import importlib.util
 import inspect
+
+import pytest
 from pathlib import Path
 
 from core.gencode.constraint_evaluator import evaluate_hard_constraints
@@ -21,9 +23,9 @@ def _spec() -> dict:
     return spec
 
 
-def _component():
-    path = Path("agent_skills_v3") / SKILL_ID / "components" / "src_3826" / "generate.py"
-    module_spec = importlib.util.spec_from_file_location("src_3826_generate", path)
+def _component(cid: int):
+    path = Path("agent_skills_v3") / SKILL_ID / "components" / f"src_{cid}" / "generate.py"
+    module_spec = importlib.util.spec_from_file_location(f"src_{cid}_generate", path)
     assert module_spec is not None and module_spec.loader is not None
     module = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(module)
@@ -71,16 +73,27 @@ def test_registered_slot_signature_and_seed_zero_compiled_path():
     assert failures == []
 
 
-def test_seed_zero_matches_src_3826_and_is_reproducible():
+def test_generic_seed_zero_is_reproducible():
     spec = _spec()
-    first = generate_from_problem_type_spec(SKILL_ID, spec, seed=0)
-    second = generate_from_problem_type_spec(SKILL_ID, spec, seed=0)
-    component = _component().generate(seed=0)
+    assert _core(generate_from_problem_type_spec(SKILL_ID, spec, seed=0)) == _core(
+        generate_from_problem_type_spec(SKILL_ID, spec, seed=0)
+    )
 
-    assert _core(first) == _core(second)
-    assert _core(first) == _core(component)
-    assert first["correct_answer"] == component["correct_answer"]
-    assert first["answer_contract"] == component["answer_contract"]
+
+@pytest.mark.parametrize(("cid", "first_bin", "last_bin", "frequencies"), [
+    (3826, "30～40", "90～100", [2, 4, 8, 12, 8, 4, 2]),
+    (3827, "50～60", "90～100", [5, 10, 15, 10, 5]),
+    (3828, "40～45", "70～75", [2, 7, 11, 10, 5, 3, 2]),
+])
+def test_textbook_components_use_verified_frequencies_and_require_drawing(cid, first_bin, last_bin, frequencies):
+    q = _component(cid).generate(seed=0, component_id=f"src_{cid}")
+    categories, raw_values, total, expected = _core(q)
+    assert (categories[0], categories[-1]) == (first_bin, last_bin)
+    assert raw_values == expected == frequencies
+    assert total == sum(frequencies)
+    assert q["answer_type"] == "drawing"
+    assert q["auto_checkable"] is False and q["choices"] == []
+    assert q["image_base64"]
 
 
 def test_twenty_fixed_seeds_use_compiled_slot_successfully():
