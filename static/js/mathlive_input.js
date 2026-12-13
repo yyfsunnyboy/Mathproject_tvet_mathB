@@ -157,6 +157,9 @@
         return out;
     }
 
+    const EXPLICIT_SPACE = '\uE000';
+    const SPACE_LATEX = '\\enspace';
+
     function mathliveLatexToPlain(latex) {
         if (latex == null) return '';
         let s = String(latex).trim();
@@ -165,6 +168,7 @@
         // Strip placeholders and display directives
         s = s.replace(/\\placeholder\{[^}]*\}/g, '');
         s = s.replace(/\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle)\b/g, '');
+        s = s.replace(/\\enspace(?![A-Za-z])/g, EXPLICIT_SPACE);
         s = s.replace(/\\(?:quad|qquad|,|;|!|:|\s)/g, ' ');
         s = s.replace(/~/g, ' ');
 
@@ -206,12 +210,12 @@
         // Clean stray grouping braces when no LaTeX commands remain
         s = s.replace(/\{([^{}]+)\}/g, '$1');
         s = s.replace(/\s+/g, '');
-        return s;
+        return s.replaceAll(EXPLICIT_SPACE, ' ');
     }
 
     function plainToMathliveLatex(plain) {
         if (plain == null) return '';
-        let s = String(plain).trim();
+        let s = String(plain).replace(/ /g, EXPLICIT_SPACE);
         if (!s) return '';
         s = s.replace(/\bpi\b/g, '\\pi');
         s = s.replace(/∅/g, '\\emptyset ');
@@ -223,7 +227,7 @@
         s = s.replace(/<=/g, '\\le ').replace(/>=/g, '\\ge ').replace(/!=/g, '\\ne ');
         s = s.replace(/\+-/g, '\\pm ');
         s = s.replace(/\*/g, '\\cdot ');
-        return s;
+        return s.replaceAll(EXPLICIT_SPACE, SPACE_LATEX + ' ');
     }
 
 
@@ -287,6 +291,18 @@
         return [...unique.values()];
     }
 
+    function splitQuestionShortcuts(skillId, groups) {
+        const all = getQuestionShortcuts(skillId, groups);
+        if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
+        const primary = new Set();
+        for (const group of groups) {
+            if (!Object.hasOwn(QUESTION_GROUPS, group)) continue;
+            const labels = QUESTION_GROUPS[group].map(key => key.label).filter(label => !primary.has(label));
+            if (primary.size + labels.length <= 8) labels.forEach(label => primary.add(label));
+        }
+        return [all.filter(key => primary.has(key.label)), all.filter(key => !primary.has(key.label))];
+    }
+
     function getKeyboardProfile(skillId) {
         const match = /^vh_數學B([123])_(.+)$/.exec(String(skillId || ''));
         if (!match) return 'general';
@@ -304,7 +320,7 @@
 
     // Allow CommonJS import in tests if present
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { mathliveLatexToPlain, plainToMathliveLatex, getKeyboardProfile, KEYBOARD_SHORTCUTS, getQuestionShortcuts };
+        module.exports = { mathliveLatexToPlain, plainToMathliveLatex, getKeyboardProfile, KEYBOARD_SHORTCUTS, getQuestionShortcuts, splitQuestionShortcuts };
     }
 
     if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -332,6 +348,7 @@
         drawerEl: null,
         smartBarEl: null,
         questionKeyboardGroups: null,
+        shortcutsExpanded: false,
         observer: null,
         initialized: false,
     };
@@ -454,6 +471,7 @@
 
     function setQuestionKeyboardGroups(groups) {
         STATE.questionKeyboardGroups = Array.isArray(groups) ? groups : null;
+        STATE.shortcutsExpanded = false;
         if (STATE.drawerEl && STATE.activeTab !== 'poly') switchDrawerTab('poly');
         refreshSmartBar();
     }
@@ -463,22 +481,15 @@
         const skillId = document.body.dataset.practiceSkillId || getCurrentQuestionPayload()?.skill_id;
         const groups = STATE.questionKeyboardGroups;
         const profile = getKeyboardProfile(skillId);
-        const keys = getQuestionShortcuts(skillId, groups);
-        const signature = JSON.stringify([Boolean(groups), ...keys.map((key) => key.label)]);
+        const [primary, extra] = splitQuestionShortcuts(skillId, groups);
+        const signature = JSON.stringify([Boolean(groups), STATE.shortcutsExpanded, primary, extra]);
         if (STATE.smartKey === signature) return;
         STATE.smartKey = signature;
         STATE.smartBarEl.dataset.profile = groups ? 'question' : profile;
-        if (!keys.length) {
-            STATE.smartBarEl.replaceChildren();
-            return;
-        }
-        const label = document.createElement('span');
-        label.className = 'ml-unit-label';
-        label.textContent = groups ? '本題' : '本單元';
-        const buttons = keys.map((item) => {
+        const createKey = (item, fixed = false) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'ml-smart-chip';
+            btn.className = fixed ? 'ml-smart-chip ml-separator-chip' : 'ml-smart-chip';
             btn.textContent = item.label;
             if (item.title) btn.title = item.title;
             const insert = () => insertIntoActiveTarget(item.latex, item.plain, item.plainCaret);
@@ -490,8 +501,30 @@
                 if (e.detail === 0) insert(); // keyboard activation
             });
             return btn;
-        });
-        STATE.smartBarEl.replaceChildren(label, ...buttons);
+        };
+        const fixed = [
+            createKey({ label: '逗號 ,', latex: ',', plain: ',', title: '同一格有多個答案時，用逗號分開' }, true),
+            createKey({ label: '空白 ␣', latex: SPACE_LATEX, plain: ' ', title: '插入一個空白' }, true),
+        ];
+        const children = [...fixed, ...primary.map(item => createKey(item))];
+        if (extra.length) {
+            const more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'ml-smart-chip ml-more-chip';
+            more.textContent = STATE.shortcutsExpanded ? '收起' : '更多';
+            more.setAttribute('aria-expanded', String(STATE.shortcutsExpanded));
+            more.title = '顯示或收起本題其他符號';
+            more.addEventListener('pointerdown', e => e.preventDefault());
+            more.addEventListener('click', () => {
+                const hadFocus = document.activeElement === more;
+                STATE.shortcutsExpanded = !STATE.shortcutsExpanded;
+                refreshSmartBar();
+                if (hadFocus) STATE.smartBarEl.querySelector('.ml-more-chip')?.focus({ preventScroll: true });
+            });
+            children.push(more);
+            if (STATE.shortcutsExpanded) children.push(...extra.map(item => createKey(item)));
+        }
+        STATE.smartBarEl.replaceChildren(...children);
     }
 
     // -------------------------------------------------------------------------
@@ -655,7 +688,7 @@
 
         // Compare in PLAIN space (native input is the source of truth).
         // Comparing LaTeX here would rewrite e.g. "x^2" -> "x^{2}" and reset the caret.
-        const currentPlain = String(input.value || '').trim();
+        const currentPlain = String(input.value || '');
         if (!hasPendingFieldWrite(mf) && mathliveLatexToPlain(mf.value || '') !== currentPlain) {
             try {
                 mf.setValue(plainToMathliveLatex(currentPlain), { silenceNotifications: true });
@@ -1254,7 +1287,7 @@
             const mf = STATE.inputToField.get(inp);
             if (!mf || hasPendingFieldWrite(mf)) return;
             const targetLatex = plainToMathliveLatex(inp.value || '');
-            if (mathliveLatexToPlain(mf.value || '') !== String(inp.value || '').trim()) {
+            if (mathliveLatexToPlain(mf.value || '') !== String(inp.value || '')) {
                 try {
                     mf.setValue(targetLatex, { silenceNotifications: true });
                 } catch (_e) {

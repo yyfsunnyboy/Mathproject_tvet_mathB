@@ -445,4 +445,6 @@ math-field.ml-practice-field.table-fill-missing {
 }
 .ml-smart-chip { flex: 0 0 auto; min-width: 44px; background: #e3f2e2; border-color: #b5d7b5; color: #173e2c; }
 .ml-smart-chip:active { background: #c8e4cc; }
+.ml-smart-chip.ml-separator-chip { background: #fff; border-color: #aabac9; color: #243b53; }
+.ml-smart-chip.ml-more-chip { background: #f1f5f9; border-color: #b3c4d3; color: #23435c; }
 .ml-unit-label { flex: 0 0 auto; padding: 0 6px; font-size: .82rem; font-weight: 700; white-space: nowrap; color: #234633; }
