@@ -185,8 +185,9 @@
         s = s.replace(/\\(?:cdot|times)\b/g, '*');
         s = s.replace(/\\div\b/g, '/');
         s = s.replace(/\\pm\b/g, '+-');
-        s = s.replace(/\\(?:leq|le)\b/g, '<=');
-        s = s.replace(/\\(?:geq|ge)\b/g, '>=');
+        s = s.replace(/\\(?:leq|le)(?![A-Za-z])|≤/g, '<=');
+        s = s.replace(/\\(?:geq|ge)(?![A-Za-z])|≥/g, '>=');
+        s = s.replace(/\\lt(?![A-Za-z])/g, '<').replace(/\\gt(?![A-Za-z])/g, '>');
         s = s.replace(/\\(?:neq|ne)\b/g, '!=');
         s = s.replace(/\\infty\b/g, 'oo');
         s = s.replace(/\\(?:emptyset|varnothing)\b/g, '∅');
@@ -231,7 +232,13 @@
         label: letter + '⁰¹²³⁴⁵'[power], latex: letter + '^{' + power + '}', plain: letter + '^' + power,
     });
     const trigKey = (name) => ({ label: name + '(　)', latex: '\\' + name + '\\left(#0\\right)', plain: name + '()', plainCaret: name.length + 1 });
+    const inequalityKeys = [
+        symbolKey('<'), symbolKey('>'),
+        { label: '≤', latex: '\\le', plain: '<=' },
+        { label: '≥', latex: '\\ge', plain: '>=' },
+    ];
     const KEYBOARD_SHORTCUTS = {
+        inequality: [symbolKey('x'), ...inequalityKeys],
         circle: [symbolKey('x'), symbolKey('y'), powerKey('x', 2), powerKey('y', 2), squareGroup],
         polynomial: [symbolKey('x'), ...[2, 3, 4, 5].map((n) => powerKey('x', n)), squareGroup],
         trig: [trigKey('sin'), trigKey('cos'), trigKey('tan'),
@@ -241,9 +248,11 @@
     };
 
     function getKeyboardProfile(skillId) {
-        const match = /^vh_數學B([12])_(.+)$/.exec(String(skillId || ''));
+        const match = /^vh_數學B([123])_(.+)$/.exec(String(skillId || ''));
         if (!match) return 'general';
         const [, volume, topic] = match;
+        if (volume === '1' && /^(AbsoluteValueInequality(?:ExpansionAndGeometricMeaning)?|QuadraticInequality(?:AndFactoring|Solution))$/.test(topic)) return 'inequality';
+        if (volume === '3' && topic === 'SubSection_2_1_2') return 'inequality';
         if (volume === '1' && /^(Polynomial\w*|FactorTheorem|RemainderTheorem|RationalEquation|RationalExpressionArithmeticOperations)$/.test(topic)) return 'polynomial';
         if (volume === '2' && /^SubSection_4_[12]_\d+$/.test(topic)) return 'circle';
         if (volume === '2' && /^(SubSection_1_[34]_\d+|Trigonometric\w*|FundamentalTrigonometricIdentities|AngleMeasurementAndConversion|CoterminalAngles|ArcLengthAndAreaOfSector|CalculatingFunctionValuesUsingCalculator)$/.test(topic)) return 'trig';
@@ -987,8 +996,7 @@
                 { label: 'log', latex: '\\log(#0)', plain: 'log(', cls: 'ml-key-fn' },
             ],
             [
-                { label: '≤', latex: '\\le', plain: '<=', cls: 'ml-key-op' },
-                { label: '≥', latex: '\\ge', plain: '>=', cls: 'ml-key-op' },
+                ...inequalityKeys.map((key) => ({ ...key, cls: 'ml-key-op' })),
                 { label: '≠', latex: '\\ne', plain: '!=', cls: 'ml-key-op' },
                 { label: '±', latex: '\\pm', plain: '+-', cls: 'ml-key-op' },
                 { label: '∞', latex: '\\infty', plain: 'oo', cls: 'ml-key-op' },
