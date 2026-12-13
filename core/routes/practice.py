@@ -185,18 +185,18 @@ def _b4_chap3_public_payload_validation_message(deny_reason: str | None) -> str:
 
 
 MANUAL_REVIEW_SKILLS = {
-    "vh_?詨飛B4_PascalTriangle": {
-        "display_name": "撌湔?∩?閫耦",
+    "vh_數學B4_PascalTriangle": {
+        "display_name": "巴斯卡三角形",
         "reason": "Pascal triangle items require handwriting/free-response review and are excluded from deterministic int-answer runtime.",
         "future_path": "future_ai_judged / teacher review / structured derivation",
     },
 }
 
-B4_TREE_DIAGRAM_FREE_RESPONSE_SKILL_ID = "vh_?詨飛B4_TreeDiagramCounting"
+B4_TREE_DIAGRAM_FREE_RESPONSE_SKILL_ID = "vh_數學B4_TreeDiagramCounting"
 B4_TREE_DIAGRAM_PROBLEM_TYPE = "tree_diagram_listing"
 B4_TREE_DIAGRAM_DEFAULT_VARIANT = "early_stopping_game"
 B4_TREE_DIAGRAM_VARIANTS = ("early_stopping_game", "fixed_stage_binary_tree")
-B4_PASCAL_TRIANGLE_FREE_RESPONSE_SKILL_ID = "vh_?詨飛B4_PascalTriangle"
+B4_PASCAL_TRIANGLE_FREE_RESPONSE_SKILL_ID = "vh_數學B4_PascalTriangle"
 B4_PASCAL_TRIANGLE_PROBLEM_TYPE = "pascal_triangle_handwriting"
 B4_PASCAL_TRIANGLE_VARIANTS = ("pascal_row_listing", "pascal_binomial_expansion")
 
@@ -206,7 +206,7 @@ B4_PASCAL_TRIANGLE_VARIANTS = ("pascal_row_listing", "pascal_binomial_expansion"
 
 def get_skill(skill_id, *, reload_module: bool = False):
     """??頛??賣芋蝯?(skills/xxx.py)"""
-    if skill_id in {"vh_?詨飛B4_TreeDiagramCounting", "vh_?詨飛B4_PascalTriangle"}:
+    if skill_id in {"vh_數學B4_TreeDiagramCounting", "vh_數學B4_PascalTriangle"}:
         return None
     try:
         module_path = f"skills.{skill_id}"
@@ -1510,6 +1510,8 @@ def _emit_check_result(
                 if is_b1_type_mastery_skill(skill_id) and not (cq.get("practice_stage_review") or cq.get("remainder_stage_review")):
                     meta = cq.get("metadata") if isinstance(cq.get("metadata"), dict) else {}
                     pt = str(
+                        cq.get("mastery_problem_type_id") or ""
+                    ) if skill_id.startswith("vh_數學B4_") else str(
                         cq.get("problem_type_id")
                         or meta.get("problem_type_id")
                         or cr_type_key
@@ -1793,11 +1795,11 @@ def _resolve_b4_chapter_adaptive_entry(
     normalized_skill_ids = str(skill_ids or "").strip()
 
     # --- B4 Chapter 1 (??蝯?) ---
-    legacy_hit = normalized_mode == "single" and normalized_skill_ids == "1 ??蝯?"
+    legacy_hit = normalized_mode == "single" and normalized_skill_ids == "1 排列組合"
     chapter1_hit = (
         normalized_mode == "chapter"
         and normalized_curriculum == "vocational"
-        and normalized_volume == "?詨飛B4"
+        and normalized_volume == "數學B4"
         and normalized_chapter_id == "1"
     )
     if legacy_hit or chapter1_hit:
@@ -1808,12 +1810,12 @@ def _resolve_b4_chapter_adaptive_entry(
             {
                 "entry_mode": "chapter",
                 "compat_path_used": legacy_hit,
-                "unit_name": "?桀?蝺渡?嚗? ??蝯?",
+                "unit_name": "技高數學：排列組合",
                 "unit_skill_ids": unit_skill_ids,
                 "bootstrap_unit_skill_ids": starter_pool,
                 "starter_skill_id": starter_skill_id,
                 "chapter_id": "1",
-                "volume": "?詨飛B4",
+                "volume": "數學B4",
                 "curriculum": "vocational",
             },
             True,
@@ -1823,7 +1825,7 @@ def _resolve_b4_chapter_adaptive_entry(
     chapter2_hit = (
         normalized_mode == "chapter"
         and normalized_curriculum == "vocational"
-        and normalized_volume == "?詨飛B4"
+        and normalized_volume == "數學B4"
         and normalized_chapter_id == "2"
     )
     if chapter2_hit:
@@ -1833,12 +1835,12 @@ def _resolve_b4_chapter_adaptive_entry(
             {
                 "entry_mode": "chapter",
                 "compat_path_used": False,
-                "unit_name": "?桀?蝺渡?嚗? 璈?",
+                "unit_name": "技高數學：機率",
                 "unit_skill_ids": unit_skill_ids,
                 "bootstrap_unit_skill_ids": unit_skill_ids,
                 "starter_skill_id": starter_skill_id,
                 "chapter_id": "2",
-                "volume": "?詨飛B4",
+                "volume": "數學B4",
                 "curriculum": "vocational",
                 "b4_chap2_chapter_mode": True,
                 "diagnostic_total_steps": B4_CHAP2_CHAPTER_DIAGNOSTIC_TOTAL_STEPS,
@@ -2277,7 +2279,7 @@ def adaptive_learning_entry_page():
 @practice_bp.route('/practice')
 def practice_query_entry():
     # Phase 6C-1R: URL-decode skill_id so that
-    # vh_%E6%95%B8%E5%AD%B8B4_ProbabilityDefinition ??vh_?詨飛B4_ProbabilityDefinition
+    # vh_%E6%95%B8%E5%AD%B8B4_ProbabilityDefinition ??vh_數學B4_ProbabilityDefinition
     # Already-decoded IDs pass through unchanged (unquote is idempotent).
     skill_id = _url_unquote((request.args.get("skill") or "").strip())
     if not skill_id:
@@ -2873,6 +2875,8 @@ def next_question():
     if review_stage and (not is_staged_skill(skill_id) or explicit_request):
         return jsonify({"error": "這個複習段落目前無法使用。"}), 400
     selected_stage = None
+    b4_mastery_type = ""
+    b4_approved_components: dict[str, str] = {}
     if is_staged_skill(skill_id) and not explicit_request and (mode == "type_rotation" or review_stage):
         from core.practice_type_mastery import get_skill_type_progress
 
@@ -2887,13 +2891,25 @@ def next_question():
             else:
                 pending_types = selected_stage["pending"]
                 previous = get_current() or {}
-                previous_type = previous.get("problem_type_id") if previous.get("skill_id") == skill_id else None
+                previous_type = (
+                    previous.get("mastery_problem_type_id") or previous.get("problem_type_id")
+                ) if previous.get("skill_id") == skill_id else None
                 if previous_type not in pending_types or previous.get("practice_stage_review"):
                     problem_type = pending_types[0]
                 elif request.args.get("resume") == "1":
                     problem_type = previous_type
                 else:
                     problem_type = pending_types[(pending_types.index(previous_type) + 1) % len(pending_types)]
+            if skill_id.startswith("vh_數學B4_"):
+                from core.b4_practice_policy import b4_staged_route
+
+                b4_mastery_type = problem_type
+                problem_type, b4_approved_components = b4_staged_route(skill_id, b4_mastery_type)
+                if b4_approved_components:
+                    previous_component = (get_current() or {}).get("component_id")
+                    options = [cid for cid in b4_approved_components if cid != previous_component]
+                    requested_component_id = random.choice(options or list(b4_approved_components))
+                    problem_type = b4_approved_components[requested_component_id]
     variant = request.args.get('variant', B4_TREE_DIAGRAM_DEFAULT_VARIANT)
     tree_diagram_index = request.args.get('tree_diagram_index', type=int)
     pascal_triangle_index = request.args.get('pascal_triangle_index', type=int)
@@ -3113,7 +3129,10 @@ def next_question():
         _te_id_raw = None if moved else request.args.get("textbook_example_id", type=int)
         _need_te_fallback = (
             route_mode == "unavailable"
-            or (route_decision is not None and not wrapper_loaded and mod is None)
+            or (
+                route_decision is not None and not wrapper_loaded and mod is None
+                and not (b4_mastery_type and route_mode == "b4_phase7b")
+            )
         )
         if _need_te_fallback or _te_id_raw:
             te_row = _select_textbook_example_for_skill(skill_id, example_id=_te_id_raw)
@@ -3302,7 +3321,10 @@ def next_question():
                                 type_rotation_pick["type_key"] if type_rotation_pick else problem_type or None
                             ),
                         )
-                        ok_p, deny_r = validate_b4_chap2_phase6c1_generator_payload(skill_id, chap2_payload)
+                        ok_p, deny_r = validate_b4_chap2_phase6c1_generator_payload(
+                            skill_id, chap2_payload,
+                            staged_runtime_type=problem_type if b4_mastery_type else "",
+                        )
                         if not ok_p:
                             current_app.logger.error(
                                 "[Chap2 Phase6C1R] payload blocked skill=%s reason=%s", skill_id, deny_r
@@ -3523,6 +3545,12 @@ def next_question():
                     data = _canonicalize_route_payload(data)
                     candidate = _prepare_runtime_session_payload(data, skill_id, prereq_info_for_ai)
                     delivery_errors = _question_delivery_errors(candidate)
+                    if b4_mastery_type:
+                        if candidate.get("problem_type_id") != problem_type:
+                            delivery_errors.append("b4_staged_type_mismatch")
+                        if b4_approved_components and candidate.get("component_id") != requested_component_id:
+                            delivery_errors.append("b4_staged_component_mismatch")
+                        candidate["mastery_problem_type_id"] = b4_mastery_type
                     if not delivery_errors:
                         session_data = candidate
                         break
@@ -3584,6 +3612,7 @@ def next_question():
             "pass_target": pass_target_for_payload,
             "progress_mode": progress_mode_for_payload,
             **({"practice_stage": selected_stage["id"]} if selected_stage else {}),
+            **({"mastery_problem_type_id": b4_mastery_type} if b4_mastery_type else {}),
             "mastered_types": consecutive if progress_mode_for_payload == "problem_type_mastery" else None,
             "total_types": pass_target_for_payload if progress_mode_for_payload == "problem_type_mastery" else None,
             "current_level": difficulty_level,
@@ -3797,11 +3826,11 @@ def check_answer():
         "review_mode",
     }:
         skill_specific_message = "This item is in AI/Review mode and cannot be checked by deterministic grading."
-        if skill_id == "vh_?詨飛B4_StatisticalChartReading":
+        if skill_id == "vh_數學B4_StatisticalChartReading":
             skill_specific_message = (
                 "This chart-reading item requires AI/Review workflow for checking."
             )
-        elif skill_id == "vh_?詨飛B4_CumulativeFrequencyTablesAndGraphs":
+        elif skill_id == "vh_數學B4_CumulativeFrequencyTablesAndGraphs":
             skill_specific_message = "This cumulative-frequency item requires AI/Review workflow for checking."
         return jsonify(
             {
@@ -4076,7 +4105,8 @@ def check_answer():
 
         # Chapter review answers are saved as practice_attempts rows instead, so the
         # visibility audit log does not count the same answer a second time.
-        if not is_guest_demo() and not current.get("chapter_review_run_id"):
+        b4_staged_attempt = bool(current.get("mastery_problem_type_id"))
+        if not is_guest_demo() and not current.get("chapter_review_run_id") and not b4_staged_attempt:
             try:
                 persist_b4_chap2_deterministic_answer_event(
                     skill_id=skill_id,
@@ -4099,7 +4129,7 @@ def check_answer():
                 "result": "答對了！" if is_correct_chap2 else f"答錯了，正確答案是 {correct_ans}",
             },
             attempt_context=attempt_ctx,
-            skip_practice_attempt=True,
+            skip_practice_attempt=not b4_staged_attempt,
         )
 
     # ?寞???嚗?敶ａ?

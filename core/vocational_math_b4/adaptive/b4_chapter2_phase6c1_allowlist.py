@@ -154,6 +154,8 @@ def is_b4_chapter2_excluded_problem_type(problem_type_id: str) -> bool:
 def validate_b4_chap2_phase6c1_generator_payload(
     skill_id: str,
     payload: dict,
+    *,
+    staged_runtime_type: str = "",
 ) -> tuple[bool, str | None]:
     """Validate that a Chap2 payload is well-formed and in the 6C-1/6C-2/6D allowlist.
 
@@ -169,7 +171,8 @@ def validate_b4_chap2_phase6c1_generator_payload(
     if pid in B4_CHAPTER_2_EXCLUDED_DETERMINISTIC_PROBLEM_TYPES:
         return False, f"excluded_handwriting_problem_type:{pid}"
 
-    if pid not in B4_CHAPTER_2_PHASE6C1_ALLOWED_PROBLEM_TYPES:
+    # Only the server-selected, reviewed staged route can opt a new task in.
+    if pid != staged_runtime_type and pid not in B4_CHAPTER_2_PHASE6C1_ALLOWED_PROBLEM_TYPES:
         return False, f"not_in_phase6c1_allowlist:{pid}"
 
     sid = str(skill_id or "").strip()

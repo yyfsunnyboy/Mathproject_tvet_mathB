@@ -38,9 +38,9 @@ def _assert_primary_payload(payload: dict) -> None:
     assert payload["skill_id"] == SKILL_ID
     assert isinstance(payload["answer"], int)
     assert payload["correct_answer"] == payload["answer"]
-    assert len(payload["choices"]) == 4
-    assert len(set(payload["choices"])) == 4
-    assert payload["answer"] in payload["choices"]
+    # The chapter router normalizes this type to numeric fill-in, rather than
+    # changing answer mode simply because the generator can produce choices.
+    assert payload["choices"] == []
     assert "可重複使用" not in payload["question_text"]
     assert "每位可重複" not in payload["question_text"]
     assert "每次可重複選" not in payload["question_text"]

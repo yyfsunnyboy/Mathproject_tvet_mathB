@@ -122,7 +122,12 @@ def persist_practice_attempt(
         return None
     source = str(source or SOURCE_GENERAL_PRACTICE)
     if source != SOURCE_CHAPTER_REVIEW and is_b4_chapter2_phase6c1_deterministic_skill(sid):
-        return None
+        from core.b4_practice_policy import b4_staged_types
+
+        issued = current_question or {}
+        stage_type = str(issued.get("mastery_problem_type_id") or "")
+        if not stage_type or stage_type not in b4_staged_types(sid):
+            return None
     if not getattr(current_user, "is_authenticated", False):
         return None
     try:

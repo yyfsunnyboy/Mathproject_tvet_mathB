@@ -1005,6 +1005,33 @@ items:
     verified_at: null
     notes: ""
 
+  - skill_id: "vh_數學B4_ProbabilityDefinition"
+    skill_name: "機率的定義"
+    curriculum: "vocational"
+    volume: "數學B4"
+    chapter: "2"
+    section: "2-2"
+    subskill_id: "b4_ch2_prob_def_duty_avoidance_01"
+    problem_type_id: "duty_schedule_avoidance_probability"
+    generator_key: "b4.chap2.duty_schedule_avoidance_probability"
+    module_path: "core.vocational_math_b4.generators.chap2_probability_basic"
+    function_name: "duty_schedule_avoidance_probability"
+    answer_type: "rational"
+    checker_type: "check_rational_answer"
+    validator_contract: "validate_problem_payload_contract"
+    status: "runtime_ready"
+    manual_review: false
+    future_ai_judged: false
+    adaptive_allowlisted: true
+    adaptive_allowlist_source: "core/vocational_math_b4/adaptive/b4_chapter2_phase6c1_allowlist.py:B4_CHAPTER_2_PHASE6C1_ADAPTIVE_SKILL_ALLOWLIST"
+    router_registry_source: "_CHAP2_PHASE6C1_REGISTRY"
+    runtime_callable: true
+    source: "textbook_example_3722"
+    version: "0.1.0"
+    verified_by: null
+    verified_at: null
+    notes: "2-2 進階題9；僅供三階段明確指定題型，不加入舊版隨機選題。"
+
   - skill_id: "vh_數學B4_ProbabilityProperties"
     skill_name: "機率的性質"
     curriculum: "vocational"

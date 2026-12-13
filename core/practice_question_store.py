@@ -256,6 +256,9 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "chapter_review_run_id": str(data.get("chapter_review_run_id") or "").strip(),
         "chapter_review_type_key": str(data.get("chapter_review_type_key") or "").strip(),
     }
+    mastery_type = str(data.get("mastery_problem_type_id") or "").strip()
+    if mastery_type:
+        stored["mastery_problem_type_id"] = mastery_type[:128]
     if data.get("practice_stage_review") is True or data.get("remainder_stage_review") is True:
         stored["practice_stage_review"] = True
     # Server-issued rubric fields used by the shared handwriting route. Keep

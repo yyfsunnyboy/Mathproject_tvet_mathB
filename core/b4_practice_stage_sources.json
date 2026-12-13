@@ -1,0 +1,402 @@
+{
+  "skills": {
+    "vh_數學B4_AdditionPrinciple": {
+      "basic": [
+        "add_principle_mutually_exclusive_choice"
+      ],
+      "advanced": [],
+      "assessment": [
+        "add_principle_single_pick_assessment_choice"
+      ]
+    },
+    "vh_數學B4_MultiplicationPrinciple": {
+      "basic": [
+        "mult_principle_independent_choices",
+        "divisor_count_prime_factorization"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_FactorialNotation": {
+      "basic": [
+        "factorial_evaluation",
+        "factorial_equation_solve_n"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_PermutationOfDistinctObjects": {
+      "basic": [
+        "permutation_full_arrangement",
+        "permutation_formula_evaluation",
+        "permutation_role_assignment",
+        "permutation_digit_parity",
+        "permutation_adjacent_block",
+        "permutation_non_adjacent_arrangement"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_PermutationOfNonDistinctObjects": {
+      "basic": [
+        "non_distinct_objects_arrangement"
+      ],
+      "advanced": [],
+      "assessment": [
+        "non_distinct_digit_arrangement_assessment_choice"
+      ]
+    },
+    "vh_數學B4_RepeatedPermutation": {
+      "basic": [
+        "repeated_permutation_digits"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_CombinationDefinition": {
+      "basic": [
+        "combination_definition_basic"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_CombinationProperties": {
+      "basic": [
+        "combination_properties_simplification"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_CombinationApplications": {
+      "basic": [
+        "combination_required_excluded_person",
+        "combination_group_selection",
+        "combination_polygon_count"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_BinomialTheorem": {
+      "basic": [
+        "binomial_specific_term_coefficient",
+        "binomial_two_variable_specific_coefficient",
+        "binomial_laurent_specific_power_coefficient"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_BinomialCoefficientIdentities": {
+      "basic": [
+        "binomial_coefficient_sum"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_BasicConceptsOfSets": {
+      "basic": [
+        "set_operation_count",
+        "inclusion_exclusion_count"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_SampleSpaceAndEvents": {
+      "basic": [
+        "sample_space_count_numeric"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_ProbabilityDefinition": {
+      "basic": [
+        "classical_probability_fraction",
+        "dice_coin_probability_count"
+      ],
+      "advanced": [
+        "duty_schedule_avoidance_probability"
+      ],
+      "assessment": []
+    },
+    "vh_數學B4_ProbabilityProperties": {
+      "basic": [
+        "complement_probability",
+        "union_intersection_probability"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_ConditionalProbability": {
+      "basic": [
+        "conditional_probability_basic"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_IndependentEvents": {
+      "basic": [
+        "independent_at_least_one_probability"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_MathematicalExpectationDefinition": {
+      "basic": [
+        "expectation_discrete_basic",
+        "expectation_from_distribution"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_MathematicalExpectation": {
+      "basic": [],
+      "advanced": [],
+      "assessment": [
+        "expectation_assessment_numeric"
+      ]
+    },
+    "vh_數學B4_SamplingMethods": {
+      "basic": [
+        "sampling_methods_classification_choice"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_SamplingSurvey": {
+      "basic": [
+        "sampling_survey_foundation_identification"
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_CumulativeFrequencyTablesAndGraphs": {
+      "basic": [
+        {
+          "id": "cumulative_frequency_graph_reading",
+          "runtime_type": "cumulative_frequency_graph_reading",
+          "components": [
+            "src_3830",
+            "src_3832",
+            "src_3833"
+          ]
+        },
+        {
+          "id": "cumulative_frequency_table_construction",
+          "runtime_type": "cumulative_frequency_table_construction",
+          "components": [
+            "src_3831"
+          ]
+        },
+        {
+          "id": "class_frequency_from_cumulative_difference",
+          "runtime_type": "class_frequency_from_cumulative_difference",
+          "components": [
+            "src_3834"
+          ]
+        }
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_StatisticalChartReading": {
+      "basic": [],
+      "advanced": [],
+      "assessment": [
+        {
+          "id": "cumulative_above_fail_count",
+          "runtime_type": "cumulative_above_fail_count",
+          "components": [
+            "src_3884"
+          ]
+        },
+        {
+          "id": "cumulative_interval_count",
+          "runtime_type": "cumulative_above_interval_count",
+          "components": [
+            "src_3885",
+            "src_3886"
+          ],
+          "component_routes": {
+            "src_3886": "cumulative_below_interval_count"
+          }
+        }
+      ]
+    },
+    "vh_數學B4_CentralTendencyMeasures": {
+      "basic": [
+        {
+          "id": "compute_arithmetic_mean_from_raw_values",
+          "runtime_type": "compute_arithmetic_mean_from_raw_values",
+          "components": [
+            "src_3835",
+            "src_3838",
+            "src_3839"
+          ]
+        },
+        {
+          "id": "compute_median_from_raw_values",
+          "runtime_type": "compute_median_from_raw_values",
+          "components": [
+            "src_3836"
+          ]
+        },
+        {
+          "id": "compute_mode_from_raw_values",
+          "runtime_type": "compute_mode_from_raw_values",
+          "components": [
+            "src_3837"
+          ]
+        }
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_WeightedMean": {
+      "basic": [
+        {
+          "id": "compute_weighted_mean",
+          "runtime_type": "compute_weighted_mean",
+          "components": [
+            "src_3842",
+            "src_3843",
+            "src_3844"
+          ]
+        }
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_DispersionMeasures": {
+      "basic": [
+        {
+          "id": "compute_quartiles_and_iqr",
+          "runtime_type": "compute_quartiles_and_iqr",
+          "components": [
+            "src_3845"
+          ]
+        },
+        {
+          "id": "compare_dispersion",
+          "runtime_type": "compare_dispersion",
+          "components": [
+            "src_3846",
+            "src_3847"
+          ]
+        }
+      ],
+      "advanced": [],
+      "assessment": [
+        {
+          "id": "conceptual_dispersion_judgment",
+          "runtime_type": "conceptual_dispersion_judgment",
+          "components": [
+            "src_3891"
+          ]
+        }
+      ]
+    },
+    "vh_數學B4_VarianceAndStandardDeviation": {
+      "basic": [
+        {
+          "id": "compute_population_standard_deviation",
+          "runtime_type": "compute_population_standard_deviation",
+          "components": [
+            "src_3848",
+            "src_3849"
+          ]
+        },
+        {
+          "id": "compute_population_variance_and_sd",
+          "runtime_type": "compute_population_standard_deviation",
+          "components": [
+            "src_3850"
+          ]
+        },
+        {
+          "id": "compute_sample_standard_deviation",
+          "runtime_type": "compute_sample_standard_deviation",
+          "components": [
+            "src_3851"
+          ]
+        }
+      ],
+      "advanced": [],
+      "assessment": []
+    },
+    "vh_數學B4_LinearTransformationOfData": {
+      "basic": [
+        {
+          "id": "linear_transform_mean_and_sd_written",
+          "runtime_type": "compute_population_standard_deviation",
+          "components": [
+            "src_3852",
+            "src_3853",
+            "src_3854"
+          ]
+        },
+        {
+          "id": "linear_transform_mean_and_sd_choice",
+          "runtime_type": "compute_population_standard_deviation",
+          "components": [
+            "src_3855"
+          ]
+        }
+      ],
+      "advanced": [],
+      "assessment": [
+        {
+          "id": "compute_linear_transform_median_and_range",
+          "runtime_type": "compute_linear_transform_median_and_range",
+          "components": [
+            "src_3893"
+          ]
+        },
+        {
+          "id": "linear_transform_original_sd_choice",
+          "runtime_type": "compute_population_standard_deviation",
+          "components": [
+            "src_3895"
+          ]
+        },
+        {
+          "id": "linear_transform_new_sd_choice",
+          "runtime_type": "compute_population_standard_deviation",
+          "components": [
+            "src_3896"
+          ]
+        }
+      ]
+    },
+    "vh_數學B4_NormalDistributionAndEmpiricalRule": {
+      "basic": [
+        {
+          "id": "empirical_rule_population_count_written",
+          "runtime_type": "empirical_rule_population_count",
+          "components": [
+            "src_3856",
+            "src_3857",
+            "src_3858"
+          ]
+        }
+      ],
+      "advanced": [
+        {
+          "id": "compare_distribution_spread",
+          "runtime_type": "compare_distribution_spread",
+          "components": [
+            "src_3859"
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "empirical_rule_population_count_choice",
+          "runtime_type": "empirical_rule_population_count",
+          "components": [
+            "src_3897",
+            "src_3898"
+          ]
+        }
+      ]
+    }
+  }
+}

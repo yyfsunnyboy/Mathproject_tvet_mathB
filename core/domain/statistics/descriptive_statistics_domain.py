@@ -422,6 +422,18 @@ def _infer_count(
     return fallback
 
 
+def _add_stddev_rounding_instruction(
+    question: str,
+    constraints: dict[str, Any],
+    policy: dict[str, Any],
+) -> str:
+    if not constraints.get("show_rounding_instruction") or constraints.get("presentation_mode") == "single_choice":
+        return question
+    places = int(policy["decimal_places"])
+    precision = "整數" if places == 0 else f"小數點後 {places} 位"
+    return f"{question} 計算過程不要先取近似值，最後答案四捨五入至{precision}。"
+
+
 def _build_stddev(rng: random.Random, constraints: dict[str, Any], op: str) -> dict[str, Any]:
     raw = constraints.get("raw_values")
     q_tmpl_s = str(constraints.get("question_text") or "")
@@ -453,6 +465,7 @@ def _build_stddev(rng: random.Random, constraints: dict[str, Any], op: str) -> d
         question = q_updated if q_updated != q_template else q_template
     else:
         question = f"資料 {values_text}，求母體標準差。"
+    question = _add_stddev_rounding_instruction(question, constraints, rounding)
     presentation_mode = str(constraints.get("presentation_mode") or "short_answer")
     # multi_part when question explicitly requests both variance and standard deviation
     wants_both = bool(re.search(r"變異數.*標準差|標準差.*變異數", question))
@@ -618,6 +631,7 @@ def _build_sample_stddev(rng: random.Random, constraints: dict[str, Any], op: st
         question = q_up3 if q_up3 != q_tmpl3 else q_tmpl3
     else:
         question = f"\u8cc7\u6599 {values_text}\uff0c\u6c42\u6a23\u672c\u6a19\u6e96\u5dee\u3002"
+    question = _add_stddev_rounding_instruction(question, constraints, rounding)
     presentation_mode = str(constraints.get("presentation_mode") or "short_answer")
     wants_both_s = bool(re.search(r"\u6a23\u672c\u8b8a\u7570\u6578.*\u6a23\u672c\u6a19\u6e96\u5dee|\u6a23\u672c\u6a19\u6e96\u5dee.*\u6a23\u672c\u8b8a\u7570\u6578", question))
     if wants_both_s:
@@ -787,7 +801,8 @@ def _build_multi_group_range_iqr(
     answer_map: dict[str, Any] = {}
     for index, dataset in enumerate(datasets[:2], start=1):
         values = [float(v) for v in dataset.get("raw_values") or generate_raw_values(rng)]
-        summary = range_and_iqr_summary(values, rounding_policy=rounding)
+        quartile_method = str(constraints.get("quartile_method") or "median_halves_inclusive")
+        summary = range_and_iqr_summary(values, rounding_policy=rounding, quartile_method=quartile_method)
         group_label = str(dataset.get("label") or f"第{index}組")
         range_key = f"group_{index}_range"
         iqr_key = f"group_{index}_iqr"
@@ -857,6 +872,7 @@ def _build_multi_group_range_iqr(
         givens={
             "datasets": summaries,
             "target_measure": "range_and_iqr",
+            "quartile_method": quartile_method,
             "rounding_policy": rounding,
             "question_text": question,
             "field_specs": field_specs,
