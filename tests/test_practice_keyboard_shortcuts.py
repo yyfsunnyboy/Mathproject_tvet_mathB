@@ -62,6 +62,8 @@ def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
     const parts = k.splitQuestionShortcuts('vh_test', groups).map(labels);
     console.log(JSON.stringify({
         parts, all: labels(k.getQuestionShortcuts('vh_test', groups)),
+        binomial: k.splitQuestionShortcuts('vh_test', ['binomial']).map(labels),
+        percent: k.getQuestionShortcuts('vh_test', ['percent']).map(k1 => [k1.label, k.mathliveLatexToPlain('75'+k1.latex)]),
         spaces: [k.mathliveLatexToPlain('2,\\enspace 7'),
                  k.mathliveLatexToPlain(k.plainToMathliveLatex('2, 7')),
                  k.mathliveLatexToPlain('2 , 7'),
@@ -74,6 +76,8 @@ def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
     assert primary.isdisjoint(extra) and primary | extra == set(output["all"])
     assert {"<", ">", "≤", "≥"} <= primary
     assert output["spaces"] == ["2, 7", "2, 7", "2,7", "2, "]
+    assert output["binomial"] == [["x", "y", "x²", "y²", "x³", "x⁴", "x⁵", "(　)²"], []]
+    assert output["percent"] == [["%", "75%"]]
 
 
 def test_same_input_accepts_a_comma_separated_solution_pair():
@@ -84,3 +88,23 @@ def test_same_input_accepts_a_comma_separated_solution_pair():
     assert check_solution_set_answer("7, 1", expected, answer_contract=contract)
     assert not check_solution_set_answer("7", expected, answer_contract=contract)
     assert not check_solution_set_answer("7 1", expected, answer_contract=contract)
+
+
+def test_b4_keeps_numeric_and_drawing_prompts_free_of_irrelevant_shortcuts():
+    def b4(skill, **trusted):
+        return student_question_payload(
+            {"skill_id": "vh_數學B4_" + skill}, keyboard_source=trusted
+        )
+
+    expected = b4("BinomialTheorem",
+                  problem_type_id="binomial_full_expansion_written", answer="x^4-4x^3+6x^2-4x+1")
+    assert expected["keyboard_groups"] == ["binomial"]
+    assert b4("BinomialTheorem", problem_type_id="binomial_specific_term_coefficient",
+              question_text="求 (x+2)^4 中 x^3 的係數", answer="8")["keyboard_groups"] == []
+    assert b4("ConditionalProbability", question_text="求機率", answer="1/3")["keyboard_groups"] == []
+    assert b4("StatisticalChartReading", answer="75%")["keyboard_groups"] == ["percent"]
+    assert b4("StatisticalChartReading", answer="38", question_text="圖中 A 組 80% 的人數")["keyboard_groups"] == []
+    for mode in ("single_choice", "drawing", "handwriting"):
+        assert b4("BinomialTheorem", answer="x^2-2x+1",
+                  answer_contract={"answer_type": mode, "required_form": "expanded"})["keyboard_groups"] == []
+    assert "answer" not in expected
