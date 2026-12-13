@@ -2823,6 +2823,34 @@ def _materialize_question_image(raw_image: str) -> str:
         return raw_image
 
 
+def _omit_duplicate_primary_image_aids(aids, primary):
+    """Do not send an inline copy alongside its generated-cache URL."""
+    if not isinstance(aids, list) or not isinstance(primary, str) or not primary:
+        return aids
+
+    def inline_image(value):
+        if not isinstance(value, str):
+            return None
+        value = value.strip()
+        if value.startswith("data:image/") and ";base64," in value:
+            return "".join(value.split(",", 1)[1].split())
+        if value.startswith(("iVBORw0KGgo", "/9j/", "R0lGOD", "UklGR")):
+            return "".join(value.split())
+        return None
+
+    primary_inline = inline_image(primary)
+    if primary_inline is None:
+        return aids
+    return [
+        aid for aid in aids
+        if not (
+            isinstance(aid, dict)
+            and str(aid.get("type", "")).startswith("image/")
+            and inline_image(aid.get("value")) == primary_inline
+        )
+    ]
+
+
 @practice_bp.route('/get_next_question')
 @login_required
 def next_question():
@@ -3619,7 +3647,9 @@ def next_question():
             "image_base64": _materialize_question_image(data.get("image_base64", "")),
             "visual_spec": data.get("visual_spec", {}),
             "diagram_spec": data.get("diagram_spec"),
-            "visual_aids": session_data.get("visual_aids", data.get("visual_aids", [])),
+            "visual_aids": _omit_duplicate_primary_image_aids(
+                session_data.get("visual_aids", data.get("visual_aids", [])), data.get("image_base64", "")
+            ),
             "table_data": session_data.get("table_data", data.get("table_data", {})),
             "table_question": session_data.get("table_question", data.get("table_question", {})),
             "subquestions": session_data.get("subquestions", data.get("subquestions", [])),

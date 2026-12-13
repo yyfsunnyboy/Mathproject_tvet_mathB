@@ -554,3 +554,34 @@ def test_practice_templates_keep_background_below_ink_and_clear_only_ink() -> No
     assert "z-index: 2 !important" in index_html
     assert "#drawing-background-canvas { z-index:1; pointer-events:none; }" in adaptive_html
     assert "#handwriting-canvas { z-index:2;" in adaptive_html
+
+
+def test_b4_drawing_deduplicates_inline_figure_and_uses_full_canvas():
+    script = r"""
+    const layers=require(process.argv[1]);
+    const png='iVBORw0KGgoAAA1==';
+    const sources = layers.extractImagesFromPayload({
+        image_base64:'data:image/png;base64,'+png,
+        visual_aids:[{type:'image/png',value:png}]
+    });
+    const results=[];
+    for(const w of [745,545,342]) {
+        const calls=[];
+        const ctx={canvas:{clientWidth:w,clientHeight:500},
+            clearRect(){},fillRect(){},save(){},restore(){},
+            drawImage(img,x,y,w,h){calls.push({x,y,w,h});}};
+        layers.setCompactQuestionFigure(false);
+        layers.setImagesBackground(sources.map(()=>({naturalWidth:1200,naturalHeight:540})),sources,ctx,w,500);
+        results.push(calls);
+    }
+    process.stdout.write(JSON.stringify({sources,results}));
+    """
+    result = json.loads(_run_node(script, str(SCRATCHPAD_LAYERS_PATH)))
+    assert len(result["sources"]) == 1
+    for width, calls in zip((745, 545, 342), result["results"], strict=True):
+        assert len(calls) == 1
+        box = calls[0]
+        assert width - 60 < box["w"] <= width
+        assert 0 <= box["x"] and box["x"] + box["w"] <= width
+        assert 0 <= box["y"] and box["y"] + box["h"] <= 500
+        assert abs(box["w"] / box["h"] - 1200 / 540) < 0.001

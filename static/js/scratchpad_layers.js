@@ -266,7 +266,7 @@
             return false;
         }
         const isMulti = images.length > 1;
-        const region = isMulti
+        const region = isMulti || !compactQuestionFigure
             ? computeFullCanvasRegion(cssWidth, cssHeight)
             : computeQuestionFigureRegion(cssWidth, cssHeight);
         const grid = isMulti ? computeImageGrid(images.length, cssWidth, cssHeight) : null;
@@ -474,7 +474,11 @@
         function add(value) {
             const source = String(value || '').trim();
             if (!source) return;
-            const key = source.replace(/^\/+/, '');
+            // Inline assets may be repeated as a raw image or a data URL.
+            const inline = /^data:image\/[^;,]+;base64,(.*)$/is.exec(source);
+            const bareImage = /^(?:iVBORw0KGgo|\/9j\/|R0lGOD|UklGR)[A-Za-z0-9+/\s]*={0,2}$/.test(source);
+            const key = inline ? inline[1].replace(/\s/g, '')
+                : bareImage ? source.replace(/\s/g, '') : source.replace(/^\/+/, '');
             if (!candidates.some(function (item) { return item.key === key; })) {
                 candidates.push({ key: key, source: source });
             }

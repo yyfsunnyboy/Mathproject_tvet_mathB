@@ -69,6 +69,14 @@
         return /^(?:\d+(?:\.\d+)?|[a-zA-Z])$/.test(s);
     }
 
+    function readFractionArgument(str, startIndex) {
+        const grouped = readBracedGroup(str, startIndex);
+        if (grouped) return grouped;
+        // MathLive serializes lone digit arguments without braces, e.g. \frac27.
+        const digit = str[startIndex] || '';
+        return /^\d$/.test(digit) ? { content: digit, end: startIndex + 1 } : null;
+    }
+
     function replaceFractions(str) {
         let out = '';
         let i = 0;
@@ -77,11 +85,11 @@
             if (m) {
                 let pos = i + m[0].length;
                 while (pos < str.length && str[pos] === ' ') pos += 1;
-                const numGrp = readBracedGroup(str, pos);
+                const numGrp = readFractionArgument(str, pos);
                 if (numGrp) {
                     let pos2 = numGrp.end;
                     while (pos2 < str.length && str[pos2] === ' ') pos2 += 1;
-                    const denGrp = readBracedGroup(str, pos2);
+                    const denGrp = readFractionArgument(str, pos2);
                     if (denGrp) {
                         const num = mathliveLatexToPlain(numGrp.content).trim();
                         const den = mathliveLatexToPlain(denGrp.content).trim();
@@ -874,7 +882,15 @@
         if (mf && !STATE.plainMode && isMathLiveAvailable()) {
             try {
                 mf.focus();
-                mf.executeCommand(['insert', latexSnippet, { insertionMode: 'replaceSelection', selectionMode: 'placeholder' }]);
+                // When the whole field is a number, a/b moves it into the numerator.
+                const prior = String(mf.value || '').trim();
+                const carryNumerator = latexSnippet === '\\frac{#@}{#0}'
+                    && mf.selectionIsCollapsed === true && mf.position === mf.lastOffset
+                    && /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(prior);
+                mf.executeCommand(['insert', carryNumerator ? '\\frac{' + prior + '}{#0}' : latexSnippet, {
+                    insertionMode: carryNumerator ? 'replaceAll' : 'replaceSelection',
+                    selectionMode: 'placeholder',
+                }]);
                 // Sync immediately in case executeCommand doesn't fire input synchronously
                 const plain = mathliveLatexToPlain(mf.value || '');
                 setNativeInputValue(input, plain);
