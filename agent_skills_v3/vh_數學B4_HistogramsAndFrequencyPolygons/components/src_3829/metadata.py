@@ -17,33 +17,33 @@ LINE_TYPE: Final[str] = "histogram_distribution_update"
 TARGET_TASK: Final[str] = "histogram_distribution_update"
 TEMPLATE_SLOT: Final[str] = "histogram_distribution_update"
 PROBLEM_TYPE_ID: Final[str] = "histogram_distribution_update"
-PRESENTATION_MODE: Final[str] = "single_choice"
-RESPONSE_MODE: Final[str] = "choice"
-INTERACTION_TYPE: Final[str] = "single_choice"
-ANSWER_VALUE_TYPE: Final[str] = "choice_label"
-ANSWER_TYPE: Final[str] = "choice_label"
-LEGACY_ANSWER_TYPE: Final[str] = "choice_label"
+PRESENTATION_MODE: Final[str] = "short_answer"
+RESPONSE_MODE: Final[str] = "drawing"
+INTERACTION_TYPE: Final[str] = "handwriting_drawing"
+ANSWER_VALUE_TYPE: Final[str] = "drawing"
+ANSWER_TYPE: Final[str] = "drawing"
+LEGACY_ANSWER_TYPE: Final[str] = "drawing"
 
 DOMAIN_LIBRARY: Final[tuple[str, ...]] = (
     "core.domain.statistics.frequency_distribution_domain.build_frequency_distribution_table_matrix",
 )
 
 ANSWER_VERIFICATION_TYPE: Final[dict[str, str]] = {
-    "checker_key": "choice_label_checker",
-    "equivalence_type": "choice_label",
-    "response_mode": "choice",
-    "interaction_type": "single_choice",
-    "answer_value_type": "choice_label",
-    "answer_type": "choice_label",
-    "module": "core.checkers.choice_label_checker",
+    "checker_key": "free_response_drawing_checker",
+    "equivalence_type": "drawing_equivalence",
+    "response_mode": "drawing",
+    "interaction_type": "handwriting_drawing",
+    "answer_value_type": "drawing",
+    "answer_type": "drawing",
+    "module": "core.checkers.free_response_drawing_checker",
 }
 
 GENERATOR_READINESS: Final[str] = "draft"
 
 SEMANTIC_REQUIRED_CONCEPTS: Final[tuple[str, ...]] = (
-    "斜率", "直線方程式",
+    "組界", "次數", "直方圖",
 )
 MATH_OBJECTS: Final[tuple[str, ...]] = (
-    "coordinate_point", "linear_equation",
+    "histogram", "frequency",
 )
-TAXONOMY_PATH: Final[str] = "coordinate_geometry:line_equation"
+TAXONOMY_PATH: Final[str] = "statistics:histogram"

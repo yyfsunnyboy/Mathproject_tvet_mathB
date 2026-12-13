@@ -114,7 +114,8 @@
         "dice_coin_probability_count"
       ],
       "advanced": [
-        "duty_schedule_avoidance_probability"
+        "duty_schedule_avoidance_probability",
+        "ordered_switch_event_probability"
       ],
       "assessment": []
     },
