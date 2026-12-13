@@ -1285,6 +1285,7 @@ def binomial_full_expansion_written(
         "checker": "expression_checker", "checker_key": "expression_checker",
         "answer_equivalence": "algebraic_equivalent",
         "required_form": "expanded",
+        "required_form_hint": "請寫出完整展開後的多項式，不要只抄原式。",
     }
     payload = {
         "question_text": f"請用二項式定理將 ${target}$ 完全展開，並寫出整個多項式。",

@@ -84,6 +84,8 @@ def test_src_3827_get_next_question_to_check_answer_dispatches_drawing(logged_cl
     # Grading details stay on the server, not in the student response.
     assert "expected_drawing_spec" not in question.get("answer_contract", {})
     assert "mastery_problem_type_id" not in question
+    assert question["image_base64"]
+    assert not question.get("visual_aids"), "a cached primary image must not be painted a second time"
     with logged_client.session_transaction() as sess:
         trusted = _STORE[f"user:{sess['_user_id']}"][question["question_uid"]]
         assert trusted["answer_contract"]["expected_drawing_spec"]["expected_values"] == [5, 10, 15, 10, 5]

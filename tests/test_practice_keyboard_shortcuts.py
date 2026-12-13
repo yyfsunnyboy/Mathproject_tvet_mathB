@@ -62,6 +62,7 @@ def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
     const parts = k.splitQuestionShortcuts('vh_test', groups).map(labels);
     console.log(JSON.stringify({
         parts, all: labels(k.getQuestionShortcuts('vh_test', groups)),
+        fractions: ['\\frac27','\\frac2{17}','\\frac{12}7','\\frac{12}{17}'].map(k.mathliveLatexToPlain),
         binomial: k.splitQuestionShortcuts('vh_test', ['binomial']).map(labels),
         percent: k.getQuestionShortcuts('vh_test', ['percent']).map(k1 => [k1.label, k.mathliveLatexToPlain('75'+k1.latex)]),
         spaces: [k.mathliveLatexToPlain('2,\\enspace 7'),
@@ -78,6 +79,7 @@ def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
     assert output["spaces"] == ["2, 7", "2, 7", "2,7", "2, "]
     assert output["binomial"] == [["x", "y", "x²", "y²", "x³", "x⁴", "x⁵", "(　)²"], []]
     assert output["percent"] == [["%", "75%"]]
+    assert output["fractions"] == ["2/7", "2/17", "12/7", "12/17"]
 
 
 def test_same_input_accepts_a_comma_separated_solution_pair():
