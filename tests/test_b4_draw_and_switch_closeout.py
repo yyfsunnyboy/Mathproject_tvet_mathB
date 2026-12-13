@@ -24,8 +24,8 @@ def test_ordered_switches_are_counted_without_replacement():
 
 @pytest.mark.parametrize("seed", [0, 3829, 123])
 def test_redraw_checks_all_bars_and_rejects_original_or_missing_bars(seed):
-    from skills import vh_數學B4_HistogramsAndFrequencyPolygons as hist
-    p = hist.generate(seed=seed, component_id="src_3829")
+    from agent_skills_v3.vh_數學B4_HistogramsAndFrequencyPolygons.components.src_3829.generate import generate
+    p = generate(seed=seed)
     spec = p["expected_drawing_spec"]
     before = p["validation_facts"]["original_frequencies"]
     after = spec["expected_values"]

@@ -461,8 +461,10 @@ def _attach_student_image_assets(payload: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
-def _b1_33_textbook_choice_allowed(skill_id: str, example_id: int) -> bool:
+def _textbook_choice_allowed(skill_id: str, example_id: int) -> bool:
     """Do not reintroduce withdrawn/moved generators via the fixed-stem fallback."""
+    if _is_withheld_b4_drawing(textbook_example_id=example_id):
+        return False
     return (skill_id, example_id) not in {
         ("vh_數學B1_PolynomialFactoring", 4701),
         ("vh_數學B1_RationalEquation", 4690),
@@ -474,7 +476,7 @@ def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = N
     from models import TextbookExample
 
     if example_id is not None:
-        if not _b1_33_textbook_choice_allowed(skill_id, int(example_id)):
+        if not _textbook_choice_allowed(skill_id, int(example_id)):
             return None
         te = db.session.get(TextbookExample, int(example_id))
         if te is not None and str(te.skill_id) == str(skill_id):
@@ -489,7 +491,7 @@ def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = N
     )
     rows = [
         row for row in rows
-        if _b1_33_textbook_choice_allowed(skill_id, row.id)
+        if _textbook_choice_allowed(skill_id, row.id)
         and not standalone_blocked(resolve_for_model_row(row))
     ]
     if not rows:
@@ -2851,6 +2853,26 @@ def _omit_duplicate_primary_image_aids(aids, primary):
     ]
 
 
+# B4 #3829 is withheld from student practice: vision falsely accepted an omitted bar.
+def _is_withheld_b4_drawing(component_id=None, textbook_example_id=None, problem_type=None):
+    return (
+        str(component_id or "").strip() == "src_3829"
+        or str(textbook_example_id or "").strip() == "3829"
+        or str(problem_type or "").strip() == "histogram_distribution_update"
+    )
+
+
+def _withheld_b4_drawing_response():
+    message = "這題目前不開放練習，請改選其他題目。"
+    return jsonify({
+        "success": False,
+        "error_code": "B4_ITEM_UNAVAILABLE",
+        "error": message,
+        "message": message,
+        "result": message,
+    }), 422
+
+
 @practice_bp.route('/get_next_question')
 @login_required
 def next_question():
@@ -2954,12 +2976,14 @@ def next_question():
         requested_level = requested_level or review_metadata.get("difficulty") or review_metadata.get("current_level")
 
     requested_textbook_id = request.args.get("textbook_example_id", type=int)
+    if _is_withheld_b4_drawing(requested_component_id, requested_textbook_id, problem_type):
+        return _withheld_b4_drawing_response()
     if requested_component_id and re.fullmatch(r"src_\d+", requested_component_id):
         component_textbook_id = int(requested_component_id[4:])
     else:
         component_textbook_id = None
     if any(
-        not _b1_33_textbook_choice_allowed(skill_id, te_id)
+        not _textbook_choice_allowed(skill_id, te_id)
         for te_id in (requested_textbook_id, component_textbook_id) if te_id is not None
     ):
         return jsonify({
@@ -3200,7 +3224,7 @@ def next_question():
 
             _order_rows = [
                 row for row in _TextbookExample.query.filter_by(skill_id=skill_id).all()
-                if _b1_33_textbook_choice_allowed(skill_id, row.id)
+                if _textbook_choice_allowed(skill_id, row.id)
             ]
             _last_served = session.get("current_textbook_example_id") if str(session.get("current_skill_id", "")).strip() == skill_id else None
             _generator_keys = set(getattr(mod, "GENERATOR_KEYS", ()) or ()) if wrapper_loaded else set()
@@ -3573,6 +3597,10 @@ def next_question():
                     data = _canonicalize_route_payload(data)
                     candidate = _prepare_runtime_session_payload(data, skill_id, prereq_info_for_ai)
                     delivery_errors = _question_delivery_errors(candidate)
+                    if _is_withheld_b4_drawing(
+                        candidate.get("component_id"), candidate.get("textbook_example_id"), candidate.get("problem_type_id")
+                    ):
+                        delivery_errors.append("withheld_b4_drawing")
                     if b4_mastery_type:
                         if candidate.get("problem_type_id") != problem_type:
                             delivery_errors.append("b4_staged_type_mismatch")
@@ -3604,6 +3632,10 @@ def next_question():
                 type_rotation_pick["type_key"] if type_rotation_pick else ""
             )
 
+        if _is_withheld_b4_drawing(
+            session_data.get("component_id"), session_data.get("textbook_example_id"), session_data.get("problem_type_id")
+        ):
+            return _withheld_b4_drawing_response()
         if selected_stage:
             session_data["practice_stage_review"] = bool(review_stage)
         set_current(skill_id, session_data)
@@ -3783,6 +3815,10 @@ def check_answer():
 
     skill_id = str(current.get('skill_id', current.get('skill', ''))).strip()
     question_uid = str(current.get('question_uid', body.get('question_uid', ''))).strip()
+    if _is_withheld_b4_drawing(
+        current.get("component_id"), current.get("textbook_example_id"), current.get("problem_type_id")
+    ):
+        return _withheld_b4_drawing_response()
     for _image_key in ("composite_image_data_url", "student_strokes_image_data_url", "image_data_url", "image_base64", "canvas_image", "drawing_image", "handwriting_image"):
         if body.get(_image_key):
             current[_image_key] = body.get(_image_key)
