@@ -1,4 +1,4 @@
-"""B3 pilot exercises the existing student routes against a test-only DB."""
+"""B3 staged practice exercises production-mode student routes with a test-only DB."""
 from collections import defaultdict
 
 import pytest
@@ -21,9 +21,11 @@ def student_app(tmp_path, monkeypatch):
     from models import SkillCurriculum, SkillInfo, User, db
 
     monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{tmp_path / 'b3-pilot.db'}")
-    monkeypatch.setattr(Config, "B3_STAGED_PRACTICE_PILOT", True)
-    app = create_app()
-    app.config["TESTING"] = True
+    monkeypatch.setenv("SECRET_KEY", "test-only-b3-staged-production-key-0123456789abcdef")
+    monkeypatch.delenv("MATHPROJECT_B3_STAGED_PILOT", raising=False)
+    monkeypatch.delenv("MATHPROJECT_B3_STAGED_RELEASE", raising=False)
+    app = create_app(production=True)
+    app.config.update(TESTING=True, SESSION_COOKIE_SECURE=False)
     with app.app_context():
         user = User(username="staged_b3", password_hash="unused", role="student", curriculum_code="vocational")
         db.session.add(user)
@@ -55,15 +57,15 @@ def _answer(client, skill, question, answer=None):
     }).get_json()
 
 
-def test_default_off_and_no_blank_skill_activated(student_app):
+def test_production_stages_are_enabled_without_a_switch_and_no_blank_skill_is_activated(student_app):
     app, client, _ = student_app
-    app.config["B3_STAGED_PRACTICE_PILOT"] = False
+    assert app.config["MATHPROJECT_ENV"] == "production"
     with app.app_context():
-        assert not is_staged_skill(SKILLS[0])
+        assert is_staged_skill(SKILLS[0])
         assert not is_staged_skill("vh_數學B3_SubSection_4_5_2")
         assert is_staged_skill("vh_數學B2_SubSection_4_1_1")
     body = client.get(f"/practice/{SKILLS[0]}").get_data(as_text=True)
-    assert 'id="b1-stage-panel"' not in body
+    assert 'id="b1-stage-panel"' in body
 
 
 def test_student_pages_and_first_draw_for_every_skill_match_audit(student_app):
