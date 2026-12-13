@@ -266,7 +266,8 @@ def validate_descriptive_statistics_payload(payload: dict[str, Any]) -> list[str
                     values = [float(v) for v in (item.get("raw_values") or [])]
                     if not values:
                         continue
-                    summary = range_and_iqr_summary(values)
+                    quartile_method = str(givens.get("quartile_method") or "median_halves_inclusive")
+                    summary = range_and_iqr_summary(values, quartile_method=quartile_method)
                     if abs(float(item.get("range", summary["range"])) - float(summary["range"])) > 1e-6:
                         errors.append("range_consistency: grouped range mismatch")
                     if abs(float(item.get("iqr", summary["iqr"])) - float(summary["iqr"])) > 1e-6:

@@ -509,3 +509,10 @@ Legacy assets 若缺少 `visual_status`，為相容視為 accepted（不得倒�
 
 - 在報告逐列記 `冊／章／Skill → 元件／題型 → 環境與版本 → 測試模式／裝置 → 預期 → 實際 → PASS／FAIL／NOT_TESTED／DEFERRED → 證據／負責步驟`。逐冊彙總按 Lean SOP §7 區分 Published、Runtime Verified、Live Accepted。
 - **B1 和 B2 均 Live Accepted 才開 B3**：A–D 所列必要案例實際通過，無未解釋缺卡／分母差異、阻礙作答／判分／掌握或誤導學生的 FAIL；上架範圍內的必要 NOT_TESTED 不視為通過。已依既有 Gate 核准不發布的非阻斷題可列 DEFERRED，必須記原因、影響和可用替代，不得默默當成通過。依 §12.8，B3 開工後仍走獨立來源盤點及必要 Gate，不將 B1／B2 結果直接套用。
+
+
+## 14. B4 分階段與舊路徑界線
+
+- B4 的普通題不能從教材列數、過往覆蓋報告或 legacy 選項數直接推得分母；必須以受驗題型及實際可達的判分方式計算。已驗證的 Skill／階段／元件在 `core/b4_practice_stage_sources.json`，來源限制見 `reports/b4_staged_acceptance.md`。
+- V3 台前分階段挑題只選對照過的元件；需要時以不同掌握 ID 分開填答與評量。兩個表徵若仍是同一數學任務，可共用掌握 ID，但明確連結各自的 generator 路由。
+- 樹狀圖、巴斯卡三角形、完整作圖或僅有人工／AI 複核的題目不混入普通自動掌握。缺原題圖、存在題源爭議或生成器改變教材任務時，保留現有可用路徑，未驗者不發布、不將顯式複習題代替一般進度測試。跨 Skill 搬題須先有教師確認；不以修正分母為由改教材 DB。

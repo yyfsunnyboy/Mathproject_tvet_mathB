@@ -12,6 +12,8 @@ from core.vocational_math_b4.generators import permutation as permutation_genera
 
 # --- Deterministic Multiple Choice Allowlist ---
 ALLOW_MULTIPLE_CHOICE_PROBLEM_TYPES: set[str] = {
+    "add_principle_single_pick_assessment_choice",
+    "non_distinct_digit_arrangement_assessment_choice",
     # Conceptual / Statistical Sampling / Chart Reading
     "chart_mode_bar_reading",
     "frequency_table_mean_reading",
@@ -249,6 +251,7 @@ _REGISTRY: dict[str, list[dict[str, object]]] = {
         {
             "subskill_id": "b4_ch1_perm_non_distinct_repeated_digits_01",
             "problem_type_id": "repeated_permutation_digits",
+            "staged_exclude_pending_review": True,
             "generator_key": "b4.counting.repeated_permutation_digits",
             "generator_fn": _repeated_permutation_digits,
         }
@@ -406,6 +409,74 @@ def _select_entry(
     return rng.choice(skill_entries), "seed_based_selection"
 
 
+def _source_assessment(*, source_id, problem_type_id, stem, choices, answer, explanation):
+    generator_key = f"b4.chap1.{problem_type_id}"
+
+    def generate(*, skill_id, subskill_id, difficulty, **_kwargs):
+        return {
+            "question_text": stem,
+            "answer": answer,
+            "choices": list(choices),
+            "explanation": explanation,
+            "skill_id": skill_id,
+            "subskill_id": subskill_id,
+            "problem_type_id": problem_type_id,
+            "generator_key": generator_key,
+            "difficulty": difficulty,
+            "diagnosis_tags": [],
+            "remediation_candidates": [],
+            "source_style_refs": [f"src_{source_id}", "self_assessment"],
+            "parameters": {"source_id": source_id},
+        }
+
+    return {
+        "subskill_id": f"b4_ch1_self_assessment_{source_id}",
+        "problem_type_id": problem_type_id,
+        "generator_key": generator_key,
+        "generator_fn": generate,
+    }
+
+
+_CHAP1_ASSESSMENT_REGISTRY = {
+    "vh_數學B4_AdditionPrinciple": _source_assessment(
+        source_id=3668,
+        problem_type_id="add_principle_single_pick_assessment_choice",
+        stem="社團有男生 5 人、女生 8 人。從中選一人擔任社長，一共有幾種選法？",
+        choices=(40, 20, 13, 5),
+        answer=13,
+        explanation="只能選一人，選男生或選女生是互斥情況。依加法原理，共有 5 + 8 = 13 種。",
+    ),
+    "vh_數學B4_PermutationOfNonDistinctObjects": _source_assessment(
+        source_id=3679,
+        problem_type_id="non_distinct_digit_arrangement_assessment_choice",
+        stem="將 1、1、2、2、3、3、3 排成一列，一共能排出多少個不同的七位數？",
+        choices=(140, 210, 350, 420),
+        answer=210,
+        explanation="相同數字互換不會產生新排列。共有 7! ÷ (2! × 2! × 3!) = 210 種。",
+    ),
+}
+
+
+def _chap1_assessment_entries(skill_id: str) -> list[dict[str, object]]:
+    entry = _CHAP1_ASSESSMENT_REGISTRY.get(skill_id)
+    return [entry] if entry else []
+
+
+def chap1_problem_type_specs(skill_id: str) -> list[dict[str, str]]:
+    """Chapter 1 staged mastery candidates; existing default draws remain unchanged."""
+    skill_id = str(skill_id or "").strip()
+    return [
+        {
+            "component_id": str(entry["generator_key"]),
+            "generator_key": str(entry["generator_key"]),
+            "problem_type_id": str(entry["problem_type_id"]),
+        }
+        for entry in _REGISTRY.get(skill_id, []) + _ENRICHMENT_REGISTRY.get(skill_id, [])
+        + _chap1_assessment_entries(skill_id)
+        if not entry.get("staged_exclude_pending_review")
+    ]
+
+
 def generate_for_skill(
     *,
     skill_id: str,
@@ -421,6 +492,8 @@ def generate_for_skill(
         raise ValueError("Unsupported skill_id.")
 
     entries = _REGISTRY[skill_id] + _ENRICHMENT_REGISTRY.get(skill_id, [])
+    if problem_type_id is not None:
+        entries += _chap1_assessment_entries(skill_id)
     
     if excluded_problem_type_ids:
         entries = [e for e in entries if e["problem_type_id"] not in excluded_problem_type_ids]
@@ -511,6 +584,13 @@ _CHAP2_PHASE6C1_REGISTRY: dict[str, list[dict[str, object]]] = {
             "problem_type_id": "dice_coin_probability_count",
             "generator_key": "b4.chap2.dice_coin_probability_count",
             "generator_fn": _chap2_prob.dice_coin_probability_count,
+        },
+        {
+            "subskill_id": "b4_ch2_prob_def_duty_avoidance_01",
+            "problem_type_id": "duty_schedule_avoidance_probability",
+            "generator_key": "b4.chap2.duty_schedule_avoidance_probability",
+            "generator_fn": _chap2_prob.duty_schedule_avoidance_probability,
+            "explicit_only": True,
         },
     ],
     "vh_數學B4_ProbabilityProperties": [
@@ -638,6 +718,7 @@ def chap2_problem_type_specs(skill_id: str) -> list[dict[str, str]]:
             "problem_type_id": str(entry["problem_type_id"]),
         }
         for entry in _CHAP2_PHASE6C1_REGISTRY.get(str(skill_id or "").strip(), [])
+        if not entry.get("explicit_only")
     ]
 
 
@@ -687,6 +768,8 @@ def generate_for_chap2_skill(
         raise ValueError(f"generate_for_chap2_skill: unsupported skill_id '{skill_id}'.")
 
     entries = _CHAP2_PHASE6C1_REGISTRY[skill_id]
+    if problem_type_id is None:
+        entries = [entry for entry in entries if not entry.get("explicit_only")]
 
     selected_entry, selection_reason = _select_entry(
         entries, seed, problem_type_id, skill_id=skill_id

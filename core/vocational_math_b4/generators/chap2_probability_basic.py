@@ -21,6 +21,7 @@ Answer format:
 
 from __future__ import annotations
 
+import itertools
 import math
 import random
 
@@ -276,6 +277,64 @@ def classical_probability_fraction(
 
     if seen_parameter_tuples is not None:
         seen_parameter_tuples.add(parameter_tuple)
+    return payload
+
+
+def duty_schedule_avoidance_probability(
+    *,
+    skill_id: str,
+    subskill_id: str,
+    difficulty: int = 1,
+    seed: int | None = None,
+    seen_parameter_tuples: set[tuple] | None = None,
+    multiple_choice: bool = True,
+) -> dict:
+    """B4 2-2 進階題9: probability that two assigned weekdays avoid a restriction."""
+    rng = random.Random(seed)
+    type_id = "duty_schedule_avoidance_probability"
+    weekdays = ("星期一", "星期二", "星期三", "星期四", "星期五")
+    pool = [
+        days for count in (1, 2, 3)
+        for days in itertools.combinations(weekdays, count)
+    ]
+    rng.shuffle(pool)
+    seen = seen_parameter_tuples if seen_parameter_tuples is not None else set()
+    forbidden = next((days for days in pool if (type_id, days) not in seen), pool[0])
+    parameter_tuple = (type_id, forbidden)
+    allowed = len(weekdays) - len(forbidden)
+    answer = _fraction_str(allowed * (allowed - 1), 20)
+    payload = {
+        "question_text": (
+            "甲、乙、丙、丁、戊五位同學由星期一到星期五輪流當值日生，"
+            "每人一天、每天一人，所有排班方式等可能。"
+            f"甲、乙兩人都不在{'、'.join(forbidden)}當值日生的機率為何？"
+        ),
+        "answer": answer,
+        "answer_type": "rational_fraction",
+        "choices": [],
+        "explanation": (
+            "只看甲、乙的值日順序：甲有 5 天可排，乙有 4 天可排，共 20 種等可能安排。"
+            f"排除指定日後，甲可選 {allowed} 天，乙剩 {allowed - 1} 天，"
+            f"所以機率為 {allowed} × {allowed - 1} ÷ 20 = {answer}。"
+        ),
+        "skill_id": skill_id,
+        "subskill_id": subskill_id,
+        "problem_type_id": type_id,
+        "generator_key": f"b4.chap2.{type_id}",
+        "difficulty": difficulty,
+        "diagnosis_tags": ["classical_probability", "restricted_assignment"],
+        "remediation_candidates": [],
+        "source_style_refs": ["textbook_example_3722"],
+        "parameters": {
+            "weekdays": weekdays,
+            "forbidden_days": forbidden,
+            "parameter_tuple": parameter_tuple,
+        },
+    }
+    validate_problem_payload_contract(payload)
+    validate_no_unfilled_placeholder(payload["question_text"])
+    validate_no_unfilled_placeholder(payload["explanation"])
+    seen.add(parameter_tuple)
     return payload
 
 

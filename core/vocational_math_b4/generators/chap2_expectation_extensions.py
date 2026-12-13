@@ -407,7 +407,10 @@ def _build_game_fee_payload(
         if key in seen:
             continue
 
-        reward_lines = "、".join(r[0] for r in rewards)
+        reward_lines = "、".join(
+            f"{text}（機率為 $\\dfrac{{{numerator}}}{{{denominator}}}$）"
+            for text, _reward, (numerator, denominator) in rewards
+        )
         question_text = f"{tpl['lead']}{reward_lines}。{tpl['ask_phrase']}"
 
         evs = _str_from_fraction(ev)

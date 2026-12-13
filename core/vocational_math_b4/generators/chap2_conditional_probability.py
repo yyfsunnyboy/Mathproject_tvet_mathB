@@ -420,7 +420,7 @@ def without_replacement_conditional_probability(
             question_text = (
                 f"袋中裝有 ${n_red}$ 顆{color_a}與 ${n_other}$ 顆{color_b}，共 ${n_total}$ 顆。"
                 f"不放回連取兩顆，已知第一顆為{first_color}，"
-                f"第二顆也是{ask_color}的機率為？"
+                f"第二顆為{ask_color}的機率為？"
             )
             explanation = (
                 f"第一顆取出{first_color}後，袋中剩 ${n_total - 1}$ 顆，"
@@ -478,7 +478,7 @@ def without_replacement_conditional_probability(
             question_text = (
                 f"將 $1$ 到 ${N}$ 的 ${N}$ 張號碼牌不放回地依序各抽一張。"
                 f"已知第一張為{cond_type}號碼牌，"
-                f"第二張也是{ask_type}號碼牌的機率為？"
+                f"第二張為{ask_type}號碼牌的機率為？"
             )
             explanation = (
                 f"$1$ 至 ${N}$ 共 ${N}$ 張，{cond_type}號碼牌有 ${n_cond}$ 張。\n"

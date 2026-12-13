@@ -97,6 +97,9 @@ def is_b1_type_mastery_skill(skill_id: str) -> bool:
     if sid.startswith("vh_數學B3_"):
         from core.b3_practice_policy import is_b3_staged_skill
         return is_b3_staged_skill(sid)
+    if sid.startswith("vh_數學B4_"):
+        from core.b4_practice_policy import is_b4_staged_skill
+        return is_b4_staged_skill(sid)
     if not sid.startswith("vh_數學B1_"):
         return False
     if sid.startswith("outline_") or "SubSection" in sid:
@@ -165,6 +168,9 @@ def list_required_problem_types(skill_id: str) -> list[str]:
         inventory_skill_generator_problem_types,
     )
 
+    if str(skill_id or "").startswith("vh_數學B4_"):
+        from core.b4_practice_policy import b4_staged_types
+        return list(b4_staged_types(skill_id))
     return _required_types_from_inventory(inventory_skill_generator_problem_types(skill_id))
 
 
@@ -605,7 +611,8 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     from core.gencode.services.generator_problem_type_inventory import inventory_skill_generator_problem_types
 
     inventory = inventory_skill_generator_problem_types(skill_id)
-    required = _required_types_from_inventory(inventory)
+    b4 = str(skill_id or "").startswith("vh_數學B4_")
+    required = list_required_problem_types(skill_id) if b4 else _required_types_from_inventory(inventory)
     total = len(required)
     rows_by_type: dict[str, Any] = {}
     if total and user_id:
@@ -652,12 +659,16 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     from core.b1_practice_stages import practice_stages
 
     stages = practice_stages(skill_id, type_states)
+    template_count = int(inventory.get("usable_generator_count") or 0)
+    if b4:
+        from core.b4_practice_policy import b4_staged_route
+        template_count = sum(max(1, len(b4_staged_route(skill_id, pt)[1])) for pt in required)
     return {
         "mode": "problem_type_mastery",
         "skill_id": skill_id,
         "mastered_count": mastered,
         "total_types": total,
-        "template_count": int(inventory.get("usable_generator_count") or 0),
+        "template_count": template_count,
         "complete": complete,
         "types": type_states,
         "stages": stages,
@@ -713,8 +724,9 @@ def record_type_attempt(
 
     required = set(list_required_problem_types(skill_id))
     if required and pt not in required:
-        # Still track off-pool types for evidence, but they do not count toward Y.
-        pass
+        # B4 teacher-review and superseded tasks must not create mastery rows.
+        if str(skill_id or "").startswith("vh_數學B4_"):
+            return {"skipped": True, "reason": "outside_b4_staged_practice"}
 
     now = datetime.utcnow()
     row = _row_query(user_id, skill_id, pt)

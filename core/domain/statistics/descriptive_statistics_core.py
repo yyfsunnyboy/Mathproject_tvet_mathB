@@ -122,15 +122,22 @@ def _median_sorted(ordered: list[float]) -> float:
     return (ordered[mid - 1] + ordered[mid]) / 2.0
 
 
-def quartiles_from_values(values: list[float]) -> tuple[float, float, float]:
-    """Return (Q1, Q3, IQR) using the inclusive median split used in TW textbooks."""
+def quartiles_from_values(
+    values: list[float], *, method: str = "median_halves_inclusive"
+) -> tuple[float, float, float]:
+    """Return (Q1, Q3, IQR), with the median-of-halves convention explicit."""
+    if method not in {"median_halves_inclusive", "median_halves_exclusive"}:
+        raise ValueError(f"unsupported_quartile_method:{method}")
     ordered = sorted(float(v) for v in values)
     n = len(ordered)
     if n < 2:
         raise ValueError("insufficient_values")
     if n % 2 == 1:
-        lower = ordered[: n // 2 + 1]
-        upper = ordered[n // 2 :]
+        mid = n // 2
+        if method == "median_halves_exclusive":
+            lower, upper = ordered[:mid], ordered[mid + 1 :]
+        else:
+            lower, upper = ordered[: mid + 1], ordered[mid:]
     else:
         lower = ordered[: n // 2]
         upper = ordered[n // 2 :]
@@ -139,11 +146,16 @@ def quartiles_from_values(values: list[float]) -> tuple[float, float, float]:
     return q1, q3, q3 - q1
 
 
-def range_and_iqr_summary(values: list[float], *, rounding_policy: dict[str, Any] | None = None) -> dict[str, str | float]:
+def range_and_iqr_summary(
+    values: list[float],
+    *,
+    rounding_policy: dict[str, Any] | None = None,
+    quartile_method: str = "median_halves_inclusive",
+) -> dict[str, str | float]:
     policy = dict(rounding_policy or {"decimal_places": 0, "prefer_integer": True})
     ordered = sorted(float(v) for v in values)
     r = range_from_values(ordered)
-    q1, q3, iqr = quartiles_from_values(ordered)
+    q1, q3, iqr = quartiles_from_values(ordered, method=quartile_method)
     return {
         "range": r,
         "q1": q1,

@@ -9,7 +9,7 @@ import re
 from typing import Any
 
 
-_VOCATIONAL = re.compile(r"^vh_數學B[123]_")
+_VOCATIONAL = re.compile(r"^vh_數學B[1234]_")
 _NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "drawing", "graph_drawing"}
 _TRIG = re.compile(r"(?<![A-Za-z])(?:a?(?:sin|cos|tan)|cot|sec|csc|theta|pi|deg|rad)(?![A-Za-z])|[πθ°∠]|角度|弧度|三角")
 _LOG = re.compile(r"(?<![A-Za-z])(?:log|ln)(?![A-Za-z])|對數")

@@ -897,8 +897,11 @@ class TestAuditVisibilityRegression:
         )
         assert r.status_code == 200, r.get_data(as_text=True)
         body = r.get_json() or {}
-        qid = body.get("question_id")
-        correct = body.get("correct_answer") or body.get("answer")
+        from _practice_served_question import stored_answer
+
+        assert "answer" not in body and "correct_answer" not in body
+        question_uid = body["question_uid"]
+        correct = stored_answer(body)
 
         app = logged_client.application
         with app.app_context():
@@ -914,8 +917,8 @@ class TestAuditVisibilityRegression:
         ck = logged_client.post(
             "/check_answer",
             json={
-                "question_id": qid,
-                "user_answer": str(correct),
+                "question_uid": question_uid,
+                "answer": str(correct),
                 "skill_id": SKILL_PROB_OPS,
                 "problem_type_id": EVENT_OPERATION_PROBABILITY_PROBLEM_TYPE_ID,
             },
