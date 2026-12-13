@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from core.practice_keyboard_shortcuts import keyboard_shortcut_groups
+
 PUBLIC_TOP_LEVEL = frozenset({
     "skill_id", "question_uid", "question_text_hash", "question_id", "question_text", "new_question_text", "message",
     "context_string", "inequality_string", "consecutive_correct", "pass_target",
@@ -119,7 +121,9 @@ def _public_contract(contract: Any) -> Any:
     return out
 
 
-def student_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
+def student_question_payload(
+    payload: dict[str, Any], *, keyboard_source: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Return a new dict safe to send before the student submits; ``payload`` and its nested objects are not modified."""
     source = payload or {}
     out = _scrub({k: v for k, v in source.items() if k in PUBLIC_TOP_LEVEL and k not in _PROGRESS_KEYS})
@@ -137,4 +141,7 @@ def student_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
     for key in _TABLE_KEYS:
         if isinstance(out.get(key), dict):
             _blank_table_rows(out[key])
+    groups = keyboard_shortcut_groups({**source, **(keyboard_source or {}), 'skill_id': source.get('skill_id')})
+    if groups is not None:
+        out['keyboard_groups'] = groups
     return out
