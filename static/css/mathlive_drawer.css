@@ -2,7 +2,7 @@
  * Tap-first design for iPad / Tablet / Mobile:
  * - Zero system keyboard popups on touch devices
  * - Fixed bottom drawer (never pushes layout flow or shrinks handwriting canvas)
- * - Apple HIG touch targets (>= 44px) with compact drawer height (<= 260px tablet, <= 42vh mobile)
+ * - Apple HIG touch targets (>= 44px) with viewport-bounded drawer height (55dvh tablet, 42vh mobile)
  */
 
 .ml-source-hidden {
@@ -190,7 +190,8 @@ math-field.ml-practice-field.table-fill-missing {
     max-width: 100%;
     box-sizing: border-box;
     z-index: 1200;
-    max-height: 260px;
+    /* Four touch rows plus shortcuts and tabs need more than 260px. */
+    max-height: 55dvh;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
