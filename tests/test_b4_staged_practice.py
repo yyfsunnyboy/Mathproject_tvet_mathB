@@ -93,14 +93,33 @@ def test_each_published_b4_type_is_served_and_checkable(staged_app, sid):
         assert "answer" not in q and "correct_answer" not in q
         seen.add(key)
         if len(seen) == 1:
-            wrong = _grade(client, sid, q, "__wrong__")
+            if key == "binomial_full_expansion_written":
+                assert q.get("presentation_mode") == "short_answer" and not q.get("choices")
+                assert q["answer_contract"]["required_form"] == "expanded"
+                stem = q.get("new_question_text") or q["question_text"]
+                wrong_form = stem.split(chr(36))[1]
+                wrong = _grade(client, sid, q, wrong_form)
+            else:
+                wrong = _grade(client, sid, q, "__wrong__")
             assert wrong and wrong.get("correct") is False, (sid, key, wrong)
             response = client.get("/get_next_question", query_string={
                 "skill": sid, "mode": "type_rotation", "level": 1, "gen_seed": 41, "resume": 1,
             })
             q = response.get_json()
             assert q["mastery_problem_type_id"] == key, (sid, q)
-        graded = _grade(client, sid, q, _correct_client_value(q))
+        submitted = _correct_client_value(q)
+        if key == "binomial_full_expansion_written":
+            import re
+
+            # A reordered expanded polynomial remains a valid real student answer.
+            terms = re.findall(r"[+-]?[^+-]+", submitted)
+            reordered = "".join(
+                term if term.startswith(("+", "-")) else "+" + term
+                for term in reversed(terms)
+            ).removeprefix("+")
+            assert reordered != submitted
+            submitted = reordered
+        graded = _grade(client, sid, q, submitted)
         assert graded and graded.get("correct") is True, (sid, key, graded)
         assert graded["mastered_types"] == len(seen), (sid, key, graded)
     assert seen == set(stage_types)

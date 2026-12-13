@@ -78,6 +78,7 @@
     },
     "vh_數學B4_BinomialTheorem": {
       "basic": [
+        "binomial_full_expansion_written",
         "binomial_specific_term_coefficient",
         "binomial_two_variable_specific_coefficient",
         "binomial_laurent_specific_power_coefficient"

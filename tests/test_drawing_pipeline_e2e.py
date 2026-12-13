@@ -81,7 +81,12 @@ def test_src_3827_get_next_question_to_check_answer_dispatches_drawing(logged_cl
     assert question.get("question_uid")
     assert question.get("component_id") == "src_3827"
     assert question.get("answer_contract", {}).get("checker") == "free_response_drawing_checker"
-    assert question.get("answer_contract", {}).get("expected_drawing_spec", {}).get("expected_values")
+    # Grading details stay on the server, not in the student response.
+    assert "expected_drawing_spec" not in question.get("answer_contract", {})
+    assert "mastery_problem_type_id" not in question
+    with logged_client.session_transaction() as sess:
+        trusted = _STORE[f"user:{sess['_user_id']}"][question["question_uid"]]
+        assert trusted["answer_contract"]["expected_drawing_spec"]["expected_values"] == [5, 10, 15, 10, 5]
     assert question.get("answer_contract", {}).get("ui_contract", {}).get("response_mode") == "drawing"
     assert question.get("answer_contract", {}).get("ui_contract", {}).get("text_input_enabled") is False
 
@@ -155,14 +160,14 @@ def test_src_3827_analyzer_success_returns_score_and_features(logged_client, mon
                 },
                 "histogram": {
                     "detected": True,
-                    "bar_count": 4,
+                    "bar_count": 5,
                     "estimated_values": expected_values,
                     "category_order_correct": True,
                     "baseline_correct": True,
                 },
                 "frequency_polygon": {
                     "detected": True,
-                    "point_count": 4,
+                    "point_count": 5,
                     "estimated_values": expected_values,
                     "connected_in_order": True,
                     "points_near_category_centers": True,
@@ -178,7 +183,7 @@ def test_src_3827_analyzer_success_returns_score_and_features(logged_client, mon
 
     monkeypatch.setattr(svc, "_call_vision_analyzer", fake_call)
     question = _get_src_3827_question(logged_client)
-    expected_values = question.get("answer_contract", {}).get("expected_drawing_spec", {}).get("expected_values", [])
+    expected_values = [5, 10, 15, 10, 5]  # verified textbook fixture
 
     result = logged_client.post(
         "/check_answer",

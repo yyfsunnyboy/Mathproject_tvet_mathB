@@ -500,6 +500,14 @@ def generate_for_skill(
         if not entries:
             raise ValueError(f"No available problem types for skill {skill_id} after exclusions.")
 
+    if skill_id == "vh_數學B4_BinomialTheorem" and problem_type_id == "binomial_full_expansion_written":
+        entries = entries + [{
+            "subskill_id": "b4_ch1_binomial_full_expansion_written",
+            "problem_type_id": "binomial_full_expansion_written",
+            "generator_key": "b4.binomial.binomial_full_expansion_written",
+            "generator_fn": binomial_generators.binomial_full_expansion_written,
+        }]
+
     selected_entry, selection_reason = _select_entry(
         entries, seed, problem_type_id, skill_id=skill_id
     )

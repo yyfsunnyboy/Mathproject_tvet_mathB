@@ -847,7 +847,8 @@ def build_frequency_distribution_table_matrix(
             ax_tbl.axis("off")
             tbl_title = str(constraints.get("title") or "次數分配表")
             ax_tbl.set_title(tbl_title, fontsize=12, fontweight="bold", pad=10)
-            headers = ["組別", "次數"]
+            measure = str(constraints.get("measurement_label") or "組別")
+            headers = [measure, "次數"]
             rows_data = [[label, f"{frequency_map[label]} 人"] for label in categories]
             tbl = ax_tbl.table(cellText=rows_data, colLabels=headers, loc="center", cellLoc="center")
             tbl.auto_set_font_size(False)
@@ -858,12 +859,19 @@ def build_frequency_distribution_table_matrix(
             ax_grid.set_title("請在此繪製直方圖與折線圖", fontsize=11, fontweight="bold", pad=10)
             # Determine suitable limits
             y_max = max(frequencies) + 2
-            ax_grid.set_xlim(-0.5, len(categories) - 0.5)
+            if edges := constraints.get("bin_edges"):
+                width = edges[1] - edges[0]
+                # Leave room to close the frequency polygon at zero at both ends.
+                ax_grid.set_xlim(edges[0] - width, edges[-1] + width)
+                ax_grid.set_xticks([edges[0] - width / 2, *edges, edges[-1] + width / 2])
+                ax_grid.tick_params(axis="x", labelsize=8)
+            else:
+                ax_grid.set_xlim(-0.5, len(categories) - 0.5)
+                ax_grid.set_xticks(range(len(categories)))
+                ax_grid.set_xticklabels(categories, fontsize=9)
             ax_grid.set_ylim(0, y_max)
-            ax_grid.set_xticks(range(len(categories)))
-            ax_grid.set_xticklabels(categories, fontsize=9)
             ax_grid.set_ylabel("次數 (人)", fontsize=10)
-            ax_grid.set_xlabel("組別", fontsize=10)
+            ax_grid.set_xlabel(measure, fontsize=10)
             ax_grid.grid(True, which="both", linestyle="--", alpha=0.5)
             ax_grid.set_axisbelow(True)
 
