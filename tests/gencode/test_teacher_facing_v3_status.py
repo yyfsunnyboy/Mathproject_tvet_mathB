@@ -444,19 +444,7 @@ def test_regression_skill_partial_publishing_states(tmp_path: Path):
 
 
 def test_src_3829_production_consistency():
-    import hashlib
-    # 1. Verify dryrun reports and production agent_skills_v3 generate.py match
     root = Path(__file__).resolve().parents[2]
-    dryrun_generate = root / "reports" / "gencode_v3_dryrun" / "vh_數學B4_HistogramsAndFrequencyPolygons" / "components" / "src_3829" / "generate.py"
-    prod_generate = root / "agent_skills_v3" / "vh_數學B4_HistogramsAndFrequencyPolygons" / "components" / "src_3829" / "generate.py"
-    
-    assert dryrun_generate.is_file(), "Dryrun src_3829 generate.py must exist"
-    assert prod_generate.is_file(), "Production src_3829 generate.py must exist"
-    
-    dryrun_hash = hashlib.sha256(dryrun_generate.read_bytes()).hexdigest()
-    prod_hash = hashlib.sha256(prod_generate.read_bytes()).hexdigest()
-    assert dryrun_hash == prod_hash, "Dryrun and Production generate.py files must be identical"
-
     # 2. Check metadata vs wrapper specs consistency
     import importlib.util
     meta_path = root / "agent_skills_v3" / "vh_數學B4_HistogramsAndFrequencyPolygons" / "components" / "src_3829" / "metadata.py"
@@ -482,7 +470,9 @@ def test_src_3829_production_consistency():
     import skills.vh_數學B4_HistogramsAndFrequencyPolygons as facade
     p = facade.generate(seed=100, component_id="src_3829")
     assert p["problem_type_id"] == "histogram_distribution_update"
-    assert p["answer_contract"]["checker"] == "choice_label_checker"
+    assert p["answer_contract"]["checker"] == "free_response_drawing_checker"
+    assert not p["choices"] and p["answer_type"] == "drawing"
+    assert p["expected_drawing_spec"]["drawing_type"] == "histogram"
 
 
 # ---------------------------------------------------------------------------

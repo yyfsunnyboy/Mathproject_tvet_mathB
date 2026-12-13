@@ -242,6 +242,10 @@ def build_drawing_analysis_prompt(
         "- Rectangle left/right boundaries are not a frequency polygon.\n"
         "- A frequency polygon connects the frequency points above category centers, in category order.\n"
         "- Estimate histogram bar heights from the y-axis scale.\n"
+        + ("- Grade only the right-hand answer grid. Ignore the filled reference histogram on the left completely. "
+           "If the right-hand grid is empty, report no student histogram, even if the reference has bars.\n"
+           if expected_drawing_spec.get("answer_region") == "right_only" else "")
+        +
         "- Do not require perfectly closed shapes.\n"
         "- Ignore small stroke wobble, thick strokes, and minor horizontal offset when the mathematical values are clear.\n"
         "- Do not lower mathematical correctness because the drawing is unattractive.\n"
@@ -593,10 +597,18 @@ def evaluate_histogram_and_frequency_polygon(
 def evaluate_histogram(recognized_features: dict[str, Any], expected_drawing_spec: dict[str, Any]) -> dict[str, Any]:
     adapted = dict(recognized_features)
     req = dict(adapted.get("required_elements") or {})
-    req.setdefault("frequency_polygon", True)
+    req["frequency_polygon"] = True
     adapted["required_elements"] = req
-    adapted.setdefault("frequency_polygon", {"detected": True, "point_count": len(expected_drawing_spec.get("expected_values", [])), "estimated_values": expected_drawing_spec.get("expected_values", []), "connected_in_order": True, "points_near_category_centers": True})
-    return evaluate_histogram_and_frequency_polygon(adapted, expected_drawing_spec)
+    # A histogram-only question never requires a frequency polygon.
+    expected = expected_drawing_spec.get("expected_values", [])
+    adapted["frequency_polygon"] = {
+        "detected": True, "point_count": len(expected), "estimated_values": expected,
+        "connected_in_order": True, "points_near_category_centers": True,
+    }
+    result = evaluate_histogram_and_frequency_polygon(adapted, expected_drawing_spec)
+    if result.get("is_correct") is True:
+        result["feedback"] = "圖形作答正確，各組柱高與直方圖的位置都符合題目。"
+    return result
 
 
 def evaluate_frequency_polygon(recognized_features: dict[str, Any], expected_drawing_spec: dict[str, Any]) -> dict[str, Any]:

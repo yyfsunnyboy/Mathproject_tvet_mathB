@@ -600,6 +600,13 @@ _CHAP2_PHASE6C1_REGISTRY: dict[str, list[dict[str, object]]] = {
             "generator_fn": _chap2_prob.duty_schedule_avoidance_probability,
             "explicit_only": True,
         },
+        {
+            "subskill_id": "b4_ch2_prob_def_ordered_switch_01",
+            "problem_type_id": "ordered_switch_event_probability",
+            "generator_key": "b4.chap2.ordered_switch_event_probability",
+            "generator_fn": _chap2_prob.ordered_switch_event_probability,
+            "explicit_only": True,
+        },
     ],
     "vh_數學B4_ProbabilityProperties": [
         {

@@ -1005,3 +1005,39 @@ def dice_coin_probability_count(
     if seen_parameter_tuples is not None:
         seen_parameter_tuples.add(parameter_tuple)
     return payload
+
+
+def ordered_switch_event_probability(
+    *, skill_id, subskill_id, difficulty=1, seed=None,
+    seen_parameter_tuples=None, multiple_choice=False,
+):
+    # Source #3723 remains under its existing skill; generalize only counts.
+    type_id = "ordered_switch_event_probability"
+    rng = random.Random(seed)
+    pool = [(2, 1), (3, 1), (4, 1), (2, 2), (3, 2), (4, 2), (2, 3), (3, 3)]
+    if seed not in (None, 3723):
+        rng.shuffle(pool)
+    seen = seen_parameter_tuples if seen_parameter_tuples is not None else set()
+    lights, fans = next((row for row in pool if (type_id, *row) not in seen), pool[0])
+    seen.add((type_id, lights, fans))
+    total = lights + fans
+    answer = _fraction_str(lights * fans, total * (total - 1))
+    payload = {
+        "question_text": (
+            f"有 {lights} 個電燈開關和 {fans} 個吊扇開關，每個開關各控制一個設備，一開始全都關著。"
+            "從中等可能地依序按兩個不同開關。先開電燈、再開吊扇的機率是多少？"
+        ),
+        "answer": answer, "answer_type": "rational_fraction", "choices": [],
+        "explanation": (
+            f"第一次有 {lights}/{total} 的機率選到電燈。若第一次選到電燈，餘下 {total-1} 個開關"
+            f"中有 {fans} 個是吊扇，因此所求為 {lights}/{total} × {fans}/{total-1} = {answer}。"
+        ),
+        "skill_id": skill_id, "subskill_id": subskill_id, "problem_type_id": type_id,
+        "generator_key": f"b4.chap2.{type_id}", "difficulty": difficulty,
+        "diagnosis_tags": ["ordered_events", "without_replacement"],
+        "remediation_candidates": [], "source_style_refs": ["textbook_example_3723"],
+        "parameters": {"lights": lights, "fans": fans, "parameter_tuple": (type_id, lights, fans)},
+    }
+    validate_problem_payload_contract(payload)
+    validate_no_unfilled_placeholder(payload["question_text"])
+    return payload
