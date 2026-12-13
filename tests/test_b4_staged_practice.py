@@ -193,3 +193,41 @@ def test_b4_chapter_entry_resolves_canonical_titles_and_original_alias():
         mode="single", curriculum="", volume="", chapter_id="", skill_ids="1 排列組合",
     )
     assert hit and resolved["compat_path_used"]
+
+
+@pytest.mark.parametrize("selector", [
+    {"component_id": "src_3829"}, {"component": "src_3829"},
+    {"textbook_example_id": "3829"}, {"problem_type": "histogram_distribution_update"},
+])
+def test_withheld_b4_histogram_is_not_issued(staged_app, selector):
+    app, uid = staged_app
+    client = _session(app, uid)
+    sid = _B4 + "HistogramsAndFrequencyPolygons"
+    r = client.get("/get_next_question", query_string={"skill": sid, **selector})
+    assert r.status_code == 422 and r.get_json()["error_code"] == "B4_ITEM_UNAVAILABLE"
+
+
+def test_other_histograms_still_issue_and_withheld_type_is_not_a_denominator(staged_app):
+    app, uid = staged_app
+    client = _session(app, uid)
+    sid = _B4 + "HistogramsAndFrequencyPolygons"
+    for component in ("src_3826", "src_3827", "src_3828"):
+        r = client.get("/get_next_question", query_string={"skill": sid, "component_id": component, "gen_seed": 19})
+        assert r.status_code == 200 and r.get_json()["component_id"] == component
+    assert "histogram_distribution_update" not in b4_staged_types(sid)
+
+
+
+def test_previously_loaded_b4_histogram_does_not_reach_ai(staged_app, monkeypatch):
+    from core.routes import practice
+
+    app, uid = staged_app
+    client = _session(app, uid)
+    sid = _B4 + "HistogramsAndFrequencyPolygons"
+    assert not practice._textbook_choice_allowed(sid, 3829)
+    assert practice._textbook_choice_allowed(sid, 3828)
+    monkeypatch.setattr(practice, "resolve_check_context", lambda _: ({
+        "skill_id": sid, "component_id": "src_3829", "question_uid": "old-drawing",
+    }, None))
+    r = client.post("/check_answer", json={"skill_id": sid, "question_uid": "old-drawing", "answer": "[drawing]"})
+    assert r.status_code == 422 and r.get_json()["error_code"] == "B4_ITEM_UNAVAILABLE"

@@ -443,36 +443,16 @@ def test_regression_skill_partial_publishing_states(tmp_path: Path):
         conn.close()
 
 
-def test_src_3829_production_consistency():
-    root = Path(__file__).resolve().parents[2]
-    # 2. Check metadata vs wrapper specs consistency
-    import importlib.util
-    meta_path = root / "agent_skills_v3" / "vh_數學B4_HistogramsAndFrequencyPolygons" / "components" / "src_3829" / "metadata.py"
-    assert meta_path.is_file(), "Metadata file must exist"
-    spec = importlib.util.spec_from_file_location("test_meta_3829", meta_path)
-    meta_mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(meta_mod)
-    
-    from agent_skills_v3.vh_數學B4_HistogramsAndFrequencyPolygons import GENERATOR_SPECS
-    matching_spec = None
-    for row in GENERATOR_SPECS:
-        if row.get("component_id") == "src_3829":
-            matching_spec = row
-            break
-            
-    assert matching_spec is not None, "Wrapper GENERATOR_SPECS must contain src_3829"
-    assert matching_spec["problem_type_id"] == meta_mod.PROBLEM_TYPE_ID
-    assert matching_spec["line_type"] == meta_mod.LINE_TYPE
-    assert matching_spec["answer_type"] == meta_mod.ANSWER_TYPE
-    assert matching_spec["problem_type_id"] == "histogram_distribution_update"
+def test_src_3829_is_archived_but_not_registered_for_students():
+    from agent_skills_v3 import vh_數學B4_HistogramsAndFrequencyPolygons as package
+    from skills import vh_數學B4_HistogramsAndFrequencyPolygons as facade
 
-    # 3. Reload module check
-    import skills.vh_數學B4_HistogramsAndFrequencyPolygons as facade
-    p = facade.generate(seed=100, component_id="src_3829")
-    assert p["problem_type_id"] == "histogram_distribution_update"
-    assert p["answer_contract"]["checker"] == "free_response_drawing_checker"
-    assert not p["choices"] and p["answer_type"] == "drawing"
-    assert p["expected_drawing_spec"]["drawing_type"] == "histogram"
+    for module in (package, facade):
+        assert module.GENERATOR_KEYS == ["src_3826", "src_3827", "src_3828"]
+        assert {row["component_id"] for row in module.GENERATOR_SPECS} == set(module.GENERATOR_KEYS)
+    assert "src_3829" not in package._COMPONENT_DISPATCH
+    root = Path(__file__).resolve().parents[2]
+    assert (root / "agent_skills_v3" / package.SKILL_ID / "components" / "src_3829" / "generate.py").is_file()
 
 
 # ---------------------------------------------------------------------------
