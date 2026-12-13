@@ -79,7 +79,25 @@ def get_sorted_component_ids_for_skill(conn: sqlite3.Connection, skill_id: str, 
         return []
 
     cursor = conn.cursor()
-    
+
+    if skill_id.startswith("vh_數學B4_"):
+        from types import SimpleNamespace
+        from core.textbook_order_practice import b4_textbook_order_key
+
+        # The database ID joins a component to its source; it does not order it.
+        cursor.execute(
+            """SELECT id, source_chapter, source_section, source_description, notes
+               FROM textbook_examples WHERE skill_id = ? AND source_curriculum = ? AND source_volume = ?""",
+            (skill_id, "vocational", "數學B4"),
+        )
+        source = {}
+        for eid, chapter, section, desc, notes in cursor.fetchall():
+            source[f"src_{eid}"] = b4_textbook_order_key(SimpleNamespace(
+                source_chapter=chapter, source_section=section, source_description=desc, notes=notes,
+            ))
+        unknown = b4_textbook_order_key(SimpleNamespace())
+        return sorted(verified_component_ids, key=lambda cid: source.get(cid, unknown))
+
     # Try to fetch columns including curriculum_order / display_order
     curriculum_order_field = "id"
     # Inspect schema to check if curriculum_order, display_order, or similar exists

@@ -14,6 +14,8 @@ Nothing here writes to the database.
 from __future__ import annotations
 
 import json
+import re
+import unicodedata
 from typing import Any
 
 from core.fixed_textbook_practice import entry_for_row
@@ -31,10 +33,56 @@ def reading_order_key(row: Any) -> tuple[int, int]:
     return order, int(getattr(row, "id", 0) or 0)
 
 
+def b4_textbook_order_key(row: Any) -> tuple[int, int, int, int, int, int, str]:
+    """Order B4 source rows by chapter/section and printed labels, never by a row ID."""
+    def normalize(value: Any) -> str:
+        return unicodedata.normalize("NFKC", str(value or "")).strip()
+
+    chapter = normalize(getattr(row, "source_chapter", ""))
+    section = normalize(getattr(row, "source_section", ""))
+    label = normalize(getattr(row, "source_description", "")).split(" [", 1)[0]
+    def tokens(regex: str, text: str) -> re.Match[str] | None:
+        return re.search(regex, text)
+
+    sec = tokens(r"(\d+)\s*[-–－]\s*(\d+)", section) or tokens(
+        r"(?<!\d)(\d+)\s*[-–－]\s*(\d+)\s*習題", label
+    )
+    ch = tokens(r"(?:第\s*)?(\d+)", chapter) or tokens(r"^CH(\d+)", label)
+    chapter_no = int(ch.group(1)) if ch else int(sec.group(1)) if sec else _LAST
+    section_no = int(sec.group(2)) if sec else _LAST
+    kind, number, secondary = 4, _LAST, 0
+    for pattern, priority, pair in (
+        (r"自我評量\s*(?:第|題)?\s*(\d+)", 3, 0),
+        (r"(?:基礎|進階)\s*題\s*(\d+)(?:\s*\((\d+)\))?", 1, 0),
+        (r"隨堂練習\s*(\d+)", 0, 1),
+        (r"^例(?:題)?\s*(\d+)", 0, 0),
+        (r"(\d+)\s*統測", 2, 0),
+    ):
+        hit = tokens(pattern, label)
+        if hit:
+            kind, number = priority, int(hit.group(1))
+            secondary = int(hit.group(2)) if hit.lastindex and hit.lastindex > 1 else pair
+            break
+    if kind == 3:
+        section_no = _LAST  # Chapter review follows the chapter's teaching sections.
+    try:
+        anchor = json.loads(getattr(row, "notes", None) or "{}").get("question_anchor") or {}
+        source_order = int(anchor.get("source_order") or _LAST)
+    except (TypeError, ValueError, AttributeError):
+        source_order = _LAST
+    return chapter_no, section_no, kind, number, secondary, source_order, label
+
+
+def sort_textbook_rows(rows: list[Any], *, skill_id: str) -> list[Any]:
+    key = b4_textbook_order_key if skill_id.startswith("vh_數學B4_") else reading_order_key
+    return sorted(rows, key=key)
+
+
 def textbook_sequence(rows: list[Any], generator_keys: set[str] | frozenset[str]) -> list[dict[str, Any]]:
     """Practisable rows in textbook order with the way each one is served."""
     items: list[dict[str, Any]] = []
-    for row in sorted(rows, key=reading_order_key):
+    skill_id = str(getattr(rows[0], "skill_id", "") or "") if rows else ""
+    for row in sort_textbook_rows(rows, skill_id=skill_id):
         component_id = f"src_{row.id}"
         if component_id in generator_keys:
             items.append({"row": row, "kind": "dynamic", "component_id": component_id})

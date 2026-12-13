@@ -200,3 +200,26 @@ def test_resolve_catalog_chapter_title_uses_identity_not_hardcode():
             chapter_label="第2章",
         )
     assert title == "第2章 三角函數的應用"
+
+
+@pytest.mark.parametrize("source_scope", ["section_textbook", "chapter_self_assessment"])
+@patch("core.textbook_processor_v2._lookup_outline_section_curriculum_row", return_value=None)
+@patch("core.textbook_importer_v3_pipeline._resolve_catalog_chapter_title", return_value="1 排列組合")
+def test_b4_bare_chapter_uses_catalog_title_for_outline(mock_catalog, mock_outline, source_scope):
+    def run():
+        info = {
+            "curriculum": "vocational", "volume": "數學B4", "grade": 11,
+            "source_scope": source_scope, "chapter": "第1章", "chapter_index": 1,
+            "section_code": "1-1" if source_scope == "section_textbook" else "",
+            "section_title": "1-1 加法原理與乘法原理",
+            "filename_meta": {"chapter_index": 1, "chapter_label": "第1章"},
+        }
+        result = _fill_chapter_section_from_outline_or_lines(info, [])
+        assert result["chapter"] == "1 排列組合"
+        mock_catalog.assert_called_once_with(
+            curriculum="vocational", volume="數學B4", chapter_index=1, chapter_label="第1章",
+        )
+        if source_scope == "chapter_self_assessment":
+            assert not result["section_code"]
+
+    _with_app_context(run)

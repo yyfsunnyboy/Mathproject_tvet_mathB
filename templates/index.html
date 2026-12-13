@@ -7860,20 +7860,31 @@ span[style*="粗細"],
                 return;
             }
             const skillId = String((payload && payload.skill_id) || PAGE_SKILL_ID || '');
-            if (skillId.startsWith('vh_') && choices.length !== 4) {
+            if (skillId.startsWith('vh_') && choices.length !== 4 && payload.fixed_textbook_practice !== 'graded') {
                 console.warn('[PRACTICE] Invalid vocational choice count', skillId, choices.length);
             }
             questionChoices.style.display = '';
             questionChoices.classList.add('choice-list');
+            const multiSelect = String((payload && payload.presentation_mode) || '') === 'multi_choice';
+            const selected = new Set();
             choices.forEach((choice, idx) => {
                 const rawText = extractChoiceText(choice).trim();
                 const label = extractChoiceLabel(choice, idx);
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'choice-option';
+                if (multiSelect) button.setAttribute('aria-pressed', 'false');
                 button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx);
                 button.addEventListener('click', () => {
                     if (isProcessing) return;
+                    if (multiSelect) {
+                        if (selected.has(label)) selected.delete(label);
+                        else selected.add(label);
+                        button.classList.toggle('selected', selected.has(label));
+                        button.setAttribute('aria-pressed', String(selected.has(label)));
+                        if (answerInput) answerInput.value = Array.from(selected).sort().join(',');
+                        return;
+                    }
                     if (answerInput) {
                         answerInput.value = label;
                     }

@@ -484,11 +484,18 @@ def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = N
         return None
     from core.textbook_source_dependency import resolve_for_model_row, standalone_blocked
 
-    rows = (
-        TextbookExample.query.filter_by(skill_id=skill_id)
-        .order_by(TextbookExample.id.asc())
-        .all()
-    )
+    from core.textbook_order_practice import sort_textbook_rows
+
+    query = TextbookExample.query.filter_by(skill_id=skill_id)
+    if skill_id.startswith("vh_數學B4_"):
+        from core.b4_textbook_catalog import filter_active_b4_textbook_rows
+
+        query = query.filter_by(source_curriculum="vocational", source_volume="數學B4")
+        rows = sort_textbook_rows(
+            filter_active_b4_textbook_rows(db.session, skill_id, query.all()), skill_id=skill_id,
+        )
+    else:
+        rows = query.order_by(TextbookExample.id.asc()).all()
     rows = [
         row for row in rows
         if _textbook_choice_allowed(skill_id, row.id)
@@ -561,7 +568,36 @@ def _build_textbook_example_practice_response(
         input_type = str((fixed.get("answer_contract") or {}).get("answer_type") or input_type)
     ungraded = bool(fixed and fixed["mode"] == "ungraded") or (skill_id in UNGRADED_SELF_STUDY_SKILLS and not str(answer).strip())
     # A continuing row's stored answer was never checked against the example data it now shows: only a reviewed graded entry may grade it.
-    no_verified_answer = depends and not fixed_graded
+    # The B4 source rebuild stages textbook stems before their independently
+    # reviewed answers. An explicit original-question request must not create
+    # a graded wrong attempt just because that answer is still blank.
+    b4_unanswered_source = (
+        str(getattr(te, "source_curriculum", "") or "") == "vocational"
+        and str(getattr(te, "source_volume", "") or "") == "數學B4"
+        and not str(answer).strip()
+    )
+    from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice
+
+    b4_review_required, b4_choice = resolve_reviewed_b4_choice(te, stem)
+    choice_fields: dict[str, Any] = {}
+    if b4_choice is not None:
+        stem = b4_choice["stem"]
+        answer = b4_choice["correct_answer"]
+        input_type = b4_choice["answer_type"]
+        choice_fields = {
+            "choices": b4_choice["choices"],
+            "presentation_mode": input_type,
+            "fixed_textbook_practice": "graded",
+            "answer_contract": {
+                "answer_type": input_type,
+                "checker_key": b4_choice["checker_key"],
+                "equivalence_type": b4_choice["equivalence_type"],
+                "presentation_mode": input_type,
+            },
+        }
+    no_verified_answer = b4_choice is None and (
+        depends or b4_unanswered_source or b4_review_required
+    ) and not fixed_graded
     ungraded = ungraded or no_verified_answer
     fixed_extra: dict[str, Any] = {}
     if fixed:
@@ -573,7 +609,12 @@ def _build_textbook_example_practice_response(
             input_type = preferred_input
         if fixed_graded:
             fixed_extra["answer_contract"] = dict(fixed["answer_contract"])
-            fixed_extra["presentation_mode"] = "short_answer"
+            fixed_extra["presentation_mode"] = fixed.get("presentation_mode", "short_answer")
+            if fixed.get("table_data"):
+                fixed_extra["table_data"] = dict(fixed["table_data"])
+                # The audited original image remains linked on the source;
+                # only the fillable rendering is displayed in practice.
+                assets = []
     data = {
         "question_text": stem,
         "new_question_text": stem,
@@ -584,6 +625,7 @@ def _build_textbook_example_practice_response(
         **({"check_mode": UNGRADED_SELF_STUDY_MODE, "grading_mode": UNGRADED_SELF_STUDY_MODE} if ungraded else {}),
         **({"ungraded_reason": "no_verified_answer"} if no_verified_answer else {}),
         **fixed_extra,
+        **choice_fields,
         "textbook_example_id": te.id,
         "question_id": te.id,
         "source_kind": "textbook_example",
@@ -595,6 +637,8 @@ def _build_textbook_example_practice_response(
             "textbook_example_id": te.id,
             "source_kind": "textbook_example",
             "source_description": getattr(te, "source_description", "") or "",
+            **({"b4_verified_original_choices": True} if b4_choice is not None else {}),
+            **({"b4_verified_original_written": True} if fixed_graded and fixed.get("b4_reviewed_original_written") is True else {}),
             **({"source_dependency": {k: dependency[k] for k in ("kind", "example_title", "example_id", "needs", "provenance")}}
                if depends else {}),
         },
@@ -612,8 +656,9 @@ def _build_textbook_example_practice_response(
             "question_text_hash": stored.get("question_text_hash", ""),
             "question_text": stem,
             "new_question_text": stem,
-            "correct_answer": "" if fixed_graded else answer,  # the canonical answer stays server-side until the student has submitted
-            "answer": "" if fixed_graded else answer,
+            "correct_answer": "" if fixed_graded or b4_review_required else answer,  # reviewed answers stay server-side
+            "answer": "" if fixed_graded or b4_review_required else answer,
+            **choice_fields,
             "context_string": "",
             "consecutive_correct": consecutive,
             "current_level": difficulty_level,
@@ -630,6 +675,11 @@ def _build_textbook_example_practice_response(
             "route_reason": "no_generator_serve_textbook_example",
             **({"check_mode": UNGRADED_SELF_STUDY_MODE, "grading_mode": UNGRADED_SELF_STUDY_MODE, "graded": False} if ungraded else {}),
             **{k: v for k, v in fixed_extra.items() if k in ("fixed_textbook_practice", "practice_scaffold", "answer_contract", "presentation_mode")},
+            **({
+                k: session_data[k]
+                for k in ("table_data", "table_question", "ui_contract", "subquestions")
+                if fixed.get("table_data") and k in session_data
+            } if fixed else {}),
             "wrapper_loaded": False,
             "question_source": "db_textbook_example",
             "source_kind": "textbook_example",
@@ -3222,8 +3272,12 @@ def next_question():
             from core.textbook_order_practice import pick_next_in_textbook_order
             from models import TextbookExample as _TextbookExample
 
+            from core.b4_textbook_catalog import filter_active_b4_textbook_rows
+
             _order_rows = [
-                row for row in _TextbookExample.query.filter_by(skill_id=skill_id).all()
+                row for row in filter_active_b4_textbook_rows(
+                    db.session, skill_id, _TextbookExample.query.filter_by(skill_id=skill_id).all()
+                )
                 if _textbook_choice_allowed(skill_id, row.id)
             ]
             _last_served = session.get("current_textbook_example_id") if str(session.get("current_skill_id", "")).strip() == skill_id else None
@@ -3608,6 +3662,12 @@ def next_question():
                             delivery_errors.append("b4_staged_component_mismatch")
                         candidate["mastery_problem_type_id"] = b4_mastery_type
                     if not delivery_errors:
+                        if skill_id.startswith("vh_數學B4_") and candidate.get("component_id"):
+                            from core.b4_textbook_catalog import active_b4_generator_source
+
+                            provenance = active_b4_generator_source(db.session, skill_id, str(candidate["component_id"]))
+                            if provenance:
+                                candidate["b4_generator_source"] = provenance
                         session_data = candidate
                         break
                     rejected_attempts.append(_log_rejected_question(
@@ -3906,6 +3966,22 @@ def check_answer():
             }
         )
 
+    if (
+        skill_id.startswith("vh_數學B4_")
+        and (current.get("metadata") or {}).get("b4_verified_original_choices") is True
+        and current.get("presentation_mode") == "multi_choice"
+    ):
+        from core.b4_reviewed_textbook_choice import reviewed_choice_set_matches
+
+        expected_set = current.get("correct_answer") or current.get("answer")
+        is_correct_set = reviewed_choice_set_matches(user_ans, expected_set)
+        return _emit_check_result(
+            question_uid, skill_id,
+            {"correct": is_correct_set,
+             "result": "答對了！" if is_correct_set else f"答錯了，正確選項是 {expected_set}"},
+            attempt_context=attempt_ctx,
+        )
+
     # Choice questions are graded by normalized label (A/B/C/...), not raw string.
     if _is_choice_question(current):
         choices = current.get("choices") or current.get("options") or []
@@ -4135,7 +4211,9 @@ def check_answer():
         )
 
     # Phase 6C-1R2: deterministic Chap2 BEFORE legacy skills.<id> import (get_skill loads module).
-    if is_b4_chapter2_phase6c1_deterministic_skill(skill_id):
+    if is_b4_chapter2_phase6c1_deterministic_skill(skill_id) and not (
+        (current.get("metadata") or {}).get("b4_verified_original_written") is True
+    ):
         correct_ans = str(current.get("correct_answer", current.get("answer", ""))).strip()
         is_correct_chap2 = False
         chap2_checker_name = "check_rational_answer"
