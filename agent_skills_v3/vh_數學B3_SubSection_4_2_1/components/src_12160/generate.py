@@ -16,7 +16,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     matrix = build_exponential_logarithmic_matrix(
         seed,
         {
-            "skill_id": 'vh_數學B3_SubSection_4_2_2',
+            "skill_id": 'vh_數學B3_SubSection_4_2_1',
             "problem_type_id": PROBLEM_TYPE_ID,
             "textbook_example_id": TEXTBOOK_EXAMPLE_ID,
             "presentation": PRESENTATION_MODE,
@@ -34,5 +34,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     payload["component_id"] = str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID)
     payload["seed"] = seed
     payload["domain_matrix"] = matrix
-    payload["skill_id"] = 'vh_數學B3_SubSection_4_2_2'
+    payload["skill_id"] = 'vh_數學B3_SubSection_4_2_1'
     return payload

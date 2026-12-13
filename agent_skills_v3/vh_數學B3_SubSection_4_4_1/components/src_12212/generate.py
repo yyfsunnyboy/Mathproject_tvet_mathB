@@ -5,9 +5,9 @@ from typing import Any
 from core.domain.exponential_logarithmic_domain import build_exponential_logarithmic_matrix
 from core.gencode.exponential_logarithmic_capability_adapter import adapt_exponential_logarithmic_matrix
 
-PRESENTATION_MODE = 'single_choice'
-ANSWER_TYPE = 'single_choice'
-PROBLEM_TYPE_ID = 'graph_property_choice'
+PRESENTATION_MODE = 'short_answer'
+ANSWER_TYPE = 'multi_part'
+PROBLEM_TYPE_ID = 'graph_property_fill'
 TEXTBOOK_EXAMPLE_ID = 12212
 DEFAULT_COMPONENT_ID = "src_12212"
 

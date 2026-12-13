@@ -178,6 +178,7 @@
         // Recursively handle fractions, roots, exponents
         s = replaceFractions(s);
         s = replaceRoots(s);
+        s = s.replace(/\^(?:\{\\circ\}|\\circ\b)/g, '°');
         s = replaceExponents(s);
 
         // Operators, constants, functions, relations
@@ -211,6 +212,7 @@
         s = s.replace(/\bpi\b/g, '\\pi');
         s = s.replace(/∅/g, '\\emptyset ');
         s = s.replace(/\btheta\b/g, '\\theta');
+        s = s.replace(/°/g, '^{\\circ}');
         s = s.replace(/sqrt\(([^()]+)\)/g, '\\sqrt{$1}');
         s = s.replace(/\^\(([^()]+)\)/g, '^{$1}');
         s = s.replace(/\^([0-9a-zA-Z]+)/g, '^{$1}');
@@ -220,12 +222,40 @@
         return s;
     }
 
+
+    // Profiles use public curriculum IDs only. Never inspect a question's
+    // answer, variants, or stems to select or reorder shortcuts.
+    const squareGroup = { label: '(　)²', latex: '\\left(#0\\right)^{2}', plain: '()^2', plainCaret: 1, title: '插入括號平方，游標在括號內' };
+    const symbolKey = (letter) => ({ label: letter, latex: letter, plain: letter });
+    const powerKey = (letter, power) => ({
+        label: letter + '⁰¹²³⁴⁵'[power], latex: letter + '^{' + power + '}', plain: letter + '^' + power,
+    });
+    const trigKey = (name) => ({ label: name + '(　)', latex: '\\' + name + '\\left(#0\\right)', plain: name + '()', plainCaret: name.length + 1 });
+    const KEYBOARD_SHORTCUTS = {
+        circle: [symbolKey('x'), symbolKey('y'), powerKey('x', 2), powerKey('y', 2), squareGroup],
+        polynomial: [symbolKey('x'), ...[2, 3, 4, 5].map((n) => powerKey('x', n)), squareGroup],
+        trig: [trigKey('sin'), trigKey('cos'), trigKey('tan'),
+            { label: 'θ', latex: '\\theta', plain: 'theta' }, { label: 'π', latex: '\\pi', plain: 'pi' },
+            { label: '°', latex: '^{\\circ}', plain: '°' }],
+        general: [symbolKey('x'), symbolKey('y'), powerKey('x', 2), squareGroup],
+    };
+
+    function getKeyboardProfile(skillId) {
+        const match = /^vh_數學B([12])_(.+)$/.exec(String(skillId || ''));
+        if (!match) return 'general';
+        const [, volume, topic] = match;
+        if (volume === '1' && /^(Polynomial\w*|FactorTheorem|RemainderTheorem|RationalEquation|RationalExpressionArithmeticOperations)$/.test(topic)) return 'polynomial';
+        if (volume === '2' && /^SubSection_4_[12]_\d+$/.test(topic)) return 'circle';
+        if (volume === '2' && /^(SubSection_1_[34]_\d+|Trigonometric\w*|FundamentalTrigonometricIdentities|AngleMeasurementAndConversion|CoterminalAngles|ArcLengthAndAreaOfSector|CalculatingFunctionValuesUsingCalculator)$/.test(topic)) return 'trig';
+        return 'general';
+    }
+
     global.mathliveLatexToPlain = mathliveLatexToPlain;
     global.plainToMathliveLatex = plainToMathliveLatex;
 
     // Allow CommonJS import in tests if present
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { mathliveLatexToPlain, plainToMathliveLatex };
+        module.exports = { mathliveLatexToPlain, plainToMathliveLatex, getKeyboardProfile, KEYBOARD_SHORTCUTS };
     }
 
     if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -246,11 +276,12 @@
         inputToField: new WeakMap(),
         inputToYesNo: new WeakMap(),
         fieldToInput: new WeakMap(),
+        nativeTabIndex: new WeakMap(),
+        pendingKeyboardFocus: null,
+        pendingFieldWrites: new WeakMap(),
         isSyncingFromField: false,
         drawerEl: null,
         smartBarEl: null,
-        primaryVarKeyBtn: null,
-        primaryVar: 'x',
         observer: null,
         initialized: false,
     };
@@ -328,6 +359,10 @@
         return false;
     }
 
+    function usesNativeText(input) {
+        return input.classList.contains('control-text');
+    }
+
     function getAllActiveAnswerInputs() {
         const list = [];
         const single = document.getElementById('answer-input');
@@ -364,76 +399,36 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. Smart Context Scanner (extracts variables/functions from question stem)
+    // 3. Fixed unit shortcuts
     // -------------------------------------------------------------------------
-
-    function detectSmartChipsFromStem() {
-        const stem = getQuestionStemText();
-        const chips = [];
-        const seen = new Set();
-        const add = (label, latex, plain) => {
-            if (seen.has(label)) return;
-            seen.add(label);
-            chips.push({ label, latex, plain });
-        };
-
-        if (/f\s*(?:\\left)?\s*\(/.test(stem)) add('f(', 'f(#0)', 'f(');
-        if (/g\s*(?:\\left)?\s*\(/.test(stem)) add('g(', 'g(#0)', 'g(');
-        if (/P\s*(?:\\left)?\s*\(/.test(stem)) add('P(', 'P(#0)', 'P(');
-
-        // Scan for common secondary variables beyond x
-        const varCandidates = ['y', 't', 'a', 'b', 'c', 'k', 'n', 'm'];
-        let primaryVar = 'x';
-        const hasX = /(?<![a-zA-Z\\])x(?![a-zA-Z])/.test(stem);
-        const hasY = /(?<![a-zA-Z\\])y(?![a-zA-Z])/.test(stem);
-        const hasT = /(?<![a-zA-Z\\])t(?![a-zA-Z])/.test(stem);
-        if (!hasX && hasY) primaryVar = 'y';
-        else if (!hasX && hasT) primaryVar = 't';
-
-        varCandidates.forEach((v) => {
-            if (v === primaryVar) return;
-            const re = new RegExp(`(?<![a-zA-Z\\\\])${v}(?![a-zA-Z])`);
-            if (re.test(stem)) {
-                add(v, v, v);
-            }
-        });
-
-        if (/\\pi|π/.test(stem)) add('π', '\\pi', 'pi');
-        if (/\\sqrt|√/.test(stem)) add('√', '\\sqrt{#0}', 'sqrt(');
-
-        return { primaryVar, chips: chips.slice(0, 6) };
-    }
 
     function refreshSmartBar() {
         if (!STATE.smartBarEl) return;
-        const { primaryVar, chips } = detectSmartChipsFromStem();
-        STATE.primaryVar = primaryVar;
-
-        // Only rebuild when the stem-derived content actually changed.
-        const key = `${primaryVar}|${chips.map((c) => c.label).join(',')}`;
-        if (STATE.smartKey === key) return;
-        STATE.smartKey = key;
-
-        if (STATE.primaryVarKeyBtn) {
-            STATE.primaryVarKeyBtn.textContent = primaryVar;
-            STATE.primaryVarKeyBtn.dataset.latex = primaryVar;
-            STATE.primaryVarKeyBtn.dataset.plain = primaryVar;
-        }
-
-        STATE.smartBarEl.innerHTML = '';
-        chips.forEach((item) => {
+        const skillId = document.body.dataset.practiceSkillId || getCurrentQuestionPayload()?.skill_id;
+        const profile = getKeyboardProfile(skillId);
+        if (STATE.smartKey === profile) return;
+        STATE.smartKey = profile;
+        STATE.smartBarEl.dataset.profile = profile;
+        const label = document.createElement('span');
+        label.className = 'ml-unit-label';
+        label.textContent = '本單元';
+        const buttons = KEYBOARD_SHORTCUTS[profile].map((item) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'ml-smart-chip';
             btn.textContent = item.label;
-            btn.dataset.latex = item.latex;
-            btn.dataset.plain = item.plain;
+            if (item.title) btn.title = item.title;
+            const insert = () => insertIntoActiveTarget(item.latex, item.plain, item.plainCaret);
             btn.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
-                insertIntoActiveTarget(item.latex, item.plain);
+                insert();
             });
-            STATE.smartBarEl.appendChild(btn);
+            btn.addEventListener('click', (e) => {
+                if (e.detail === 0) insert(); // keyboard activation
+            });
+            return btn;
         });
+        STATE.smartBarEl.replaceChildren(label, ...buttons);
     }
 
     // -------------------------------------------------------------------------
@@ -510,7 +505,7 @@
 
     function mountMathField(input) {
         unmountYesNoButtons(input);
-        if (STATE.plainMode || !isMathLiveAvailable() || input.disabled) {
+        if (STATE.plainMode || !isMathLiveAvailable() || usesNativeText(input) || input.disabled || input.readOnly) {
             unmountMathField(input);
             return;
         }
@@ -540,7 +535,16 @@
                 mf.dataset.fieldKey = input.dataset.fieldKey;
             }
 
-            mf.addEventListener('input', () => {
+            mf.addEventListener('beforeinput', (e) => {
+                if (e.composedPath()[0] === mf) {
+                    // MathLive updates its model now, but dispatches its input event
+                    // later. Do not replace the new model with the old proxy value.
+                    STATE.pendingFieldWrites.set(mf, performance.now() + 180);
+                }
+            });
+            mf.addEventListener('input', (e) => {
+                if (e.composedPath()[0] !== mf) return; // ignore shadow-sink browser events
+                STATE.pendingFieldWrites.delete(mf);
                 STATE.isSyncingFromField = true;
                 try {
                     const plain = mathliveLatexToPlain(mf.value || '');
@@ -550,19 +554,14 @@
                 }
             });
 
-            mf.addEventListener('focus', () => {
-                setActiveTarget(input, mf);
-                if (isTouchDevice()) {
-                    openDrawer();
-                }
-            });
-
-            mf.addEventListener('pointerdown', () => {
-                setActiveTarget(input, mf);
-                if (isTouchDevice()) {
-                    openDrawer();
-                }
-            });
+            mf.addEventListener('focus', () => activateAnswerInput(input, mf));
+            // A second tap must also reopen a manually collapsed drawer.
+            mf.addEventListener('pointerdown', (e) => {
+                if (e.button !== 0) return;
+                armFirstKeystroke(mf);
+                if (document.activeElement !== mf) focusMathField(mf);
+                activateAnswerInput(input, mf);
+            }, { capture: true });
 
             mf.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -585,17 +584,26 @@
             input.parentNode.insertBefore(mf, input.nextSibling);
         }
         setClassIfChanged(input, 'ml-source-hidden', true);
+        // The visually hidden submitted value is not a second Tab stop.
+        if (!STATE.nativeTabIndex.has(input)) {
+            STATE.nativeTabIndex.set(input, input.getAttribute('tabindex'));
+        }
+        input.tabIndex = -1;
 
         // Compare in PLAIN space (native input is the source of truth).
         // Comparing LaTeX here would rewrite e.g. "x^2" -> "x^{2}" and reset the caret.
         const currentPlain = String(input.value || '').trim();
-        if (mathliveLatexToPlain(mf.value || '') !== currentPlain) {
+        if (!hasPendingFieldWrite(mf) && mathliveLatexToPlain(mf.value || '') !== currentPlain) {
             try {
                 mf.setValue(plainToMathliveLatex(currentPlain), { silenceNotifications: true });
             } catch (_e) {
                 mf.value = plainToMathliveLatex(currentPlain);
             }
         }
+    }
+
+    function hasPendingFieldWrite(field) {
+        return (STATE.pendingFieldWrites.get(field) || 0) > performance.now();
     }
 
     function unmountMathField(input) {
@@ -614,25 +622,44 @@
             STATE.fieldToInput.delete(mf);
         }
         setClassIfChanged(input, 'ml-source-hidden', false);
+        if (STATE.nativeTabIndex.has(input)) {
+            const old = STATE.nativeTabIndex.get(input);
+            if (old === null) input.removeAttribute('tabindex');
+            else input.setAttribute('tabindex', old);
+            STATE.nativeTabIndex.delete(input);
+        }
+        if (STATE.pendingKeyboardFocus?.field === mf) STATE.pendingKeyboardFocus = null;
     }
 
     function setActiveTarget(input, mf) {
         if (STATE.activeMathField && STATE.activeMathField !== mf) {
-            STATE.activeMathField.classList.remove('ml-active-field');
+            setClassIfChanged(STATE.activeMathField, 'ml-active-field', false);
         }
         STATE.activeInput = input || null;
         STATE.lastFocusedInput = input || STATE.lastFocusedInput;
         STATE.activeMathField = mf || (input ? STATE.inputToField.get(input) || null : null);
         if (STATE.activeMathField) {
-            STATE.activeMathField.classList.add('ml-active-field');
+            setClassIfChanged(STATE.activeMathField, 'ml-active-field', true);
         }
     }
 
+    function activateAnswerInput(input, mf) {
+        if (!input || !input.isConnected || input.disabled || input.readOnly
+            || isSingleChoiceQuestion() || isYesNoQuestion(input)) return;
+        setActiveTarget(input, mf);
+        if (usesNativeText(input)) {
+            if (STATE.drawerOpen) closeDrawer();
+            return;
+        }
+        if (!STATE.plainMode && !STATE.drawerOpen) openDrawer();
+    }
+
     function ensureActiveTarget() {
-        if (STATE.activeInput && STATE.activeInput.isConnected && !STATE.activeInput.disabled) {
+        const eligible = (input) => input && input.isConnected && !input.disabled && !input.readOnly && !usesNativeText(input);
+        if (eligible(STATE.activeInput)) {
             return { input: STATE.activeInput, mf: STATE.inputToField.get(STATE.activeInput) || null };
         }
-        const inputs = getAllActiveAnswerInputs();
+        const inputs = getAllActiveAnswerInputs().filter(eligible);
         if (inputs.length > 0) {
             const first = inputs[0];
             const mf = STATE.inputToField.get(first) || null;
@@ -648,13 +675,71 @@
         const idx = STATE.activeInput ? inputs.indexOf(STATE.activeInput) : -1;
         const nextIdx = (idx + 1) % inputs.length;
         const nextInput = inputs[nextIdx];
-        const nextMf = STATE.inputToField.get(nextInput) || null;
-        setActiveTarget(nextInput, nextMf);
-        if (nextMf) {
-            try { nextMf.focus(); } catch (_e) { /* ignore */ }
-        } else {
-            try { nextInput.focus(); } catch (_e) { /* ignore */ }
+        focusAnswerControl(nextInput);
+    }
+
+    function focusAnswerControl(input) {
+        const field = STATE.inputToField.get(input);
+        if (input.tagName === 'INPUT') activateAnswerInput(input, field || null);
+        if (field) armFirstKeystroke(field);
+        else STATE.pendingKeyboardFocus = null;
+        if (field) focusMathField(field);
+        else input.focus();
+    }
+
+    function focusMathField(field) {
+        // Establish the host as the real keyboard target immediately; MathLive
+        // subsequently delegates focus to its internal keyboard sink.
+        HTMLElement.prototype.focus.call(field, { preventScroll: true });
+        field.focus();
+    }
+
+    function handleAnswerTab(e) {
+        if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+        const current = STATE.fieldToInput.get(e.target) || e.target;
+        const container = current.closest?.('#subquestions-container, #question-media-container');
+        if (!container) return;
+        if (!current.matches('.multi-part-input, .table-fill-input')) return;
+        const controls = [...container.querySelectorAll('input.multi-part-input, select.multi-part-input, input.table-fill-input')]
+            .filter((input) => !input.disabled && !input.readOnly && input.type !== 'hidden'
+                && (STATE.inputToField.get(input) || input).getClientRects().length > 0
+                && !STATE.inputToYesNo.has(input));
+        const at = controls.indexOf(current);
+        const next = at >= 0 && controls[at + (e.shiftKey ? -1 : 1)];
+        if (!next) return; // natural navigation out of the answer group
+        e.preventDefault();
+        e.stopPropagation(); // bypass MathLive's internal Tab/MathJax focus handling
+        focusAnswerControl(next);
+    }
+
+    function armFirstKeystroke(field) {
+        // MathLive moves focus to its keyboard sink asynchronously. Until
+        // then, a genuine click-then-type can dispatch to the previous target.
+        STATE.pendingKeyboardFocus = {
+            field, previous: document.activeElement, expires: performance.now() + 180,
+        };
+    }
+
+    function catchEarlyMathKeystroke(e) {
+        const pending = STATE.pendingKeyboardFocus;
+        if (!pending || !pending.field.isConnected || performance.now() > pending.expires) {
+            STATE.pendingKeyboardFocus = null;
+            return;
         }
+        const { field, previous } = pending;
+        const source = e.composedPath()[0];
+        if (e.target === field && source !== field) {
+            STATE.pendingKeyboardFocus = null; // actual MathLive sink receives it
+            return;
+        }
+        if (e.target !== field && e.target !== previous && e.target !== document.body) return;
+        if (e.defaultPrevented || e.isComposing || e.altKey || e.ctrlKey || e.metaKey
+            || !/^[\x20-\x7e]$/.test(e.key)) return;
+        if (field.executeCommand(['typedText', e.key]) === false) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const input = STATE.fieldToInput.get(field);
+        if (input) setNativeInputValue(input, mathliveLatexToPlain(field.value || ''));
     }
 
     function triggerSubmit() {
@@ -669,7 +754,7 @@
     // 6. Insert / Command Helpers (works in both MathLive & Plain modes)
     // -------------------------------------------------------------------------
 
-    function insertPlainIntoInput(input, token) {
+    function insertPlainIntoInput(input, token, caretOffset) {
         if (!input || input.disabled) return;
         const start = input.selectionStart == null ? input.value.length : input.selectionStart;
         const end = input.selectionEnd == null ? start : input.selectionEnd;
@@ -677,14 +762,14 @@
         const after = input.value.slice(end);
         const nextVal = before + token + after;
         setNativeInputValue(input, nextVal);
-        const caret = start + token.length;
+        const caret = start + (caretOffset ?? token.length);
         try {
             input.focus();
             input.setSelectionRange(caret, caret);
         } catch (_e) { /* ignore */ }
     }
 
-    function insertIntoActiveTarget(latexSnippet, plainSnippet) {
+    function insertIntoActiveTarget(latexSnippet, plainSnippet, plainCaret) {
         const { input, mf } = ensureActiveTarget();
         if (!input) return;
         if (mf && !STATE.plainMode && isMathLiveAvailable()) {
@@ -695,10 +780,10 @@
                 const plain = mathliveLatexToPlain(mf.value || '');
                 setNativeInputValue(input, plain);
             } catch (_e) {
-                insertPlainIntoInput(input, plainSnippet != null ? plainSnippet : mathliveLatexToPlain(latexSnippet));
+                insertPlainIntoInput(input, plainSnippet != null ? plainSnippet : mathliveLatexToPlain(latexSnippet), plainCaret);
             }
         } else {
-            insertPlainIntoInput(input, plainSnippet != null ? plainSnippet : mathliveLatexToPlain(latexSnippet));
+            insertPlainIntoInput(input, plainSnippet != null ? plainSnippet : mathliveLatexToPlain(latexSnippet), plainCaret);
         }
     }
 
@@ -727,6 +812,8 @@
                     mf.executeCommand('moveToPreviousChar');
                 } else if (cmd === 'right') {
                     mf.executeCommand('moveToNextChar');
+                } else if (cmd === 'up' || cmd === 'down') {
+                    mf.executeCommand(cmd === 'up' ? 'moveUp' : 'moveDown');
                 }
                 const plain = mathliveLatexToPlain(mf.value || '');
                 setNativeInputValue(input, plain);
@@ -765,9 +852,6 @@
         btn.className = 'ml-key' + (spec.cls ? ` ${spec.cls}` : '');
         btn.textContent = spec.label;
         if (spec.title) btn.title = spec.title;
-        if (spec.isPrimaryVar) {
-            STATE.primaryVarKeyBtn = btn;
-        }
         btn.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             if (spec.cmd) {
@@ -812,7 +896,7 @@
         const tabs = document.createElement('div');
         tabs.className = 'ml-drawer-tabs';
         const tabDefs = [
-            { id: 'poly', label: '多項式' },
+            { id: 'poly', label: '常用' },
             { id: 'abc', label: 'ABC' },
             { id: 'fn', label: '函數/符號' },
         ];
@@ -832,9 +916,8 @@
 
         const smartBar = document.createElement('div');
         smartBar.className = 'ml-smart-bar';
-        smartBar.setAttribute('aria-label', '本題快捷變數');
+        smartBar.setAttribute('aria-label', '本單元快捷鍵');
         STATE.smartBarEl = smartBar;
-        leftBar.appendChild(smartBar);
 
         const actions = document.createElement('div');
         actions.className = 'ml-drawer-actions';
@@ -857,42 +940,20 @@
         topbar.appendChild(leftBar);
         topbar.appendChild(actions);
         inner.appendChild(topbar);
+        inner.appendChild(smartBar);
 
-        // Panel 1: Polynomial / Numbers (default)
+        // Panel 1: same base keys and positions for every unit.
         const panelPoly = document.createElement('div');
         panelPoly.className = 'ml-drawer-panel active';
         panelPoly.dataset.panel = 'poly';
+        const op = (label, latex = label, plain = latex) => ({ label, latex, plain, cls: 'ml-key-op' });
+        const nav = (label, cmd) => ({ label, cmd, cls: 'ml-key-fn' });
+        const digits = (n) => [...n].map(symbolKey);
         buildKeyRows(panelPoly, [
-            [
-                { label: '7', latex: '7', plain: '7' },
-                { label: '8', latex: '8', plain: '8' },
-                { label: '9', latex: '9', plain: '9' },
-                { label: 'x', latex: 'x', plain: 'x', cls: 'ml-key-op', isPrimaryVar: true },
-                { label: 'x²', latex: 'x^{2}', plain: 'x^2', cls: 'ml-key-op' },
-                { label: 'x³', latex: 'x^{3}', plain: 'x^3', cls: 'ml-key-op' },
-                { label: '□ⁿ', latex: '^{#0}', plain: '^', cls: 'ml-key-op' },
-                { label: '⌫', cmd: 'backspace', cls: 'ml-key-danger' },
-            ],
-            [
-                { label: '4', latex: '4', plain: '4' },
-                { label: '5', latex: '5', plain: '5' },
-                { label: '6', latex: '6', plain: '6' },
-                { label: '+', latex: '+', plain: '+', cls: 'ml-key-op' },
-                { label: '−', latex: '-', plain: '-', cls: 'ml-key-op' },
-                { label: 'a/b', latex: '\\frac{#@}{#0}', plain: '/', cls: 'ml-key-op' },
-                { label: '√', latex: '\\sqrt{#0}', plain: 'sqrt(', cls: 'ml-key-op' },
-                { label: '(', latex: '(', plain: '(', cls: 'ml-key-fn' },
-            ],
-            [
-                { label: '1', latex: '1', plain: '1' },
-                { label: '2', latex: '2', plain: '2' },
-                { label: '3', latex: '3', plain: '3' },
-                { label: '0', latex: '0', plain: '0' },
-                { label: ',', latex: ',', plain: ',', cls: 'ml-key-fn' },
-                { label: ')', latex: ')', plain: ')', cls: 'ml-key-fn' },
-                { label: '←', cmd: 'left', cls: 'ml-key-fn' },
-                { label: '→', cmd: 'right', cls: 'ml-key-fn' },
-            ],
+            [...digits('789'), op('÷', '\\div', '/'), nav('↑', 'up'), op('('), op(')')],
+            [...digits('456'), op('×', '\\cdot', '*'), nav('↓', 'down'), op('a/b', '\\frac{#@}{#0}', '/'), op('√', '\\sqrt{#0}', 'sqrt(')],
+            [...digits('123'), op('−', '-'), nav('←', 'left'), op('□ⁿ', '^{#0}', '^'), { label: '⌫', cmd: 'backspace', cls: 'ml-key-danger' }],
+            [...digits('0.'), op('='), op('+'), nav('→', 'right'), op(','), op('±', '\\pm', '+-')],
         ]);
         inner.appendChild(panelPoly);
 
@@ -1059,8 +1120,8 @@
         if (!hints) return;
 
         const inputs = getAllActiveAnswerInputs();
-        const allYesNo = inputs.length > 0 && inputs.every((inp) => isYesNoQuestion(inp));
-        if (isSingleChoiceQuestion() || allYesNo || inputs.length === 0) {
+        const hasMathInput = inputs.some((inp) => !usesNativeText(inp) && !isYesNoQuestion(inp) && !inp.readOnly);
+        if (isSingleChoiceQuestion() || !hasMathInput) {
             hints.style.display = 'none';
             if (STATE.drawerOpen) {
                 STATE.drawerOpen = false;
@@ -1129,7 +1190,7 @@
                 return;
             }
             const mf = STATE.inputToField.get(inp);
-            if (!mf) return;
+            if (!mf || hasPendingFieldWrite(mf)) return;
             const targetLatex = plainToMathliveLatex(inp.value || '');
             if (mathliveLatexToPlain(mf.value || '') !== String(inp.value || '').trim()) {
                 try {
@@ -1164,12 +1225,18 @@
     }
 
     function attachGlobalListeners() {
+        document.addEventListener('pointerdown', () => { STATE.pendingKeyboardFocus = null; }, true);
         document.addEventListener('focusin', (e) => {
-            if (isManagedInput(e.target)) {
-                STATE.lastFocusedInput = e.target;
-                STATE.activeInput = e.target;
-            }
-        });
+            const pending = STATE.pendingKeyboardFocus;
+            if (pending && e.target !== pending.field) STATE.pendingKeyboardFocus = null;
+        }, true);
+        document.addEventListener('keydown', handleAnswerTab, true);
+        document.addEventListener('keydown', catchEarlyMathKeystroke, true);
+        const activateNativeInput = (e) => {
+            if (isManagedInput(e.target)) activateAnswerInput(e.target, null);
+        };
+        document.addEventListener('focusin', activateNativeInput);
+        document.addEventListener('pointerdown', activateNativeInput);
 
         // Observe dynamic rendering of subquestions / tables / question text
         const watchIds = ['subquestions-container', 'question-media-container', 'question-text', 'choices-container'];

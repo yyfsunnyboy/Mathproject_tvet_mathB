@@ -13,13 +13,13 @@ class StageDenominatorAuditTest(unittest.TestCase):
     def test_each_skill_type_lands_once(self):
         source = inventory()
         lines = classify(source)
-        self.assertEqual(len(lines), 171)
-        self.assertEqual(len({(x["skill"], x["type"]) for x in lines}), 171)
+        self.assertEqual(len(lines), 173)
+        self.assertEqual(len({(x["skill"], x["type"]) for x in lines}), 173)
         self.assertEqual({(x["skill"], x["type"]) for x in lines},
                          {(x["skill"], x["existing_type_id"]) for x in source})
         totals = summarize(lines)
         self.assertEqual(len(totals), 34)
-        self.assertEqual(tuple(sum(x[k] for x in totals) for k in ("基礎", "進階", "評量")), (91, 13, 67))
+        self.assertEqual(tuple(sum(x[k] for x in totals) for k in ("基礎", "進階", "評量")), (93, 13, 67))
 
     def test_choice_mode_does_not_decide_stage(self):
         rows = {x["type"]: x for x in classify(inventory())}
@@ -53,7 +53,7 @@ class StageDenominatorAuditTest(unittest.TestCase):
 
     def test_unknown_label_is_flagged_as_tentative(self):
         rows = [x for x in classify(inventory()) if x["confidence"].startswith("暫")]
-        self.assertEqual(len(rows), 14)
+        self.assertEqual(len(rows), 11)
         self.assertIn("12167", [x["unresolved_sources"] for x in rows])
 
 

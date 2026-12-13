@@ -42,9 +42,9 @@
     <!-- Local vendored MathLive + Tap-First Bottom Drawer Math Keyboard (zero external CDN). -->
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-3-fit">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-5">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-3"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-6"></script>
     <style>
         /* === 全局樣式 === */
         * {
@@ -2240,7 +2240,7 @@
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=b2-triangle-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=compact-figure-1"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=tutor-math-1"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-7-part-markers"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-8-native-text"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-mathjax-ready-20261119"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
@@ -3535,7 +3535,7 @@ span[style*="粗細"],
 </style>
 </head>
 
-<body{% if chapter_review %} class="chapter-review-page"{% endif %}>
+<body data-practice-skill-id="{{ skill_id or '' }}"{% if chapter_review %} class="chapter-review-page"{% endif %}>
     {% set is_similar_practice = practice_mode == 'similar_practice' %}
     {% set development_notice = is_similar_practice %}
     {% include '_student_navbar.html' %}

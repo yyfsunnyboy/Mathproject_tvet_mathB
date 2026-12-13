@@ -44,6 +44,7 @@ from core.ai_conversation_context import current_teaching_round
 from core.ai_conversation_context import format_for_prompt as format_ai_context_for_prompt
 from core.ai_conversation_context import normalize_suggested_questions
 from core.ai_tutor_disclosure import find_answer_disclosure
+from core.arithmetic_sequence_handwriting import diagnose_nth_term_off_by_one
 from core.ai_tutor_pedagogy import (
     TUTOR_PEDAGOGICAL_CONTRACT,
     classify_tutor_intent,
@@ -1147,6 +1148,15 @@ def _handwriting_structured_analysis(
         base["main_issue"] = "目前缺少可對照的標準答案，無法完成穩定批改。"
         base["skill_focus"] = skill_focus or "依題目重點進行化簡與整理"
         base["analysis_source"] = "generic_handwriting_analysis"
+        return base
+
+    nth_term_diagnosis = diagnose_nth_term_off_by_one(
+        recognized_expression, exp, trusted_question
+    )
+    if nth_term_diagnosis:
+        base.update(nth_term_diagnosis)
+        # This hint does not need the answer, even in the client analysis payload.
+        base.pop("expected_answer", None)
         return base
 
     candidates = [final_expr] if final_expr else []
@@ -3437,8 +3447,16 @@ def analyze_handwriting():
         }
 
         hw_status = analysis_result.get("status")
-        if hw_status in ("unknown", "correct"):
-            reply_text = _handwriting_rule_based_reply(analysis_result)
+        exact_nth_hint = (
+            analysis_result.get("analysis_source") == "arithmetic_nth_term_rule"
+            and hw_status in ("incorrect", "partially_correct")
+        )
+        if hw_status in ("unknown", "correct") or exact_nth_hint:
+            # Do not let a model overrule an exact diagnosis of the written work.
+            reply_text = (
+                analysis_result["main_issue"] if exact_nth_hint
+                else _handwriting_rule_based_reply(analysis_result)
+            )
             is_hw_correct = hw_status == "correct"
             result = {
                 "reply": enforce_strict_mode(reply_text),

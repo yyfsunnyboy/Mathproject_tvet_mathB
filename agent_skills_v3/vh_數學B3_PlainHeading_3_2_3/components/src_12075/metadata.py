@@ -4,7 +4,7 @@ from typing import Final
 COMPONENT_ID: Final[str] = "src_12075"
 SKILL_ID: Final[str] = 'vh_數學B3_PlainHeading_3_2_3'
 SOURCE_REF: Final[str] = "src_12075"
-SOURCE_KIND: Final[str] = 'textbook_exercise'
+SOURCE_KIND: Final[str] = 'advanced_exercise'
 TEXTBOOK_EXAMPLE_ID: Final[int] = 12075
 IS_REQUIRED_CORE: Final[bool] = True
 ORDER_WEIGHT: Final[int] = 10

@@ -24,6 +24,9 @@ _PART_EQUIVALENCE = {
     "text_checker": "exact_string",
     "expression_checker": "algebraic_equivalent",
     "integer_checker": "numeric_exact",
+    "coordinate_pair_checker": "coordinate_pair_equivalence",
+    "equation_checker": "equation_equivalent",
+    "interval_checker": "interval_equivalence",
 }
 
 

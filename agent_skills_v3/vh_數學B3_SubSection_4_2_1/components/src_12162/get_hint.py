@@ -3,7 +3,7 @@ from typing import Any
 
 from core.domain.exponential_logarithmic_domain import hint_steps
 
-PROBLEM_TYPE_ID = 'graph_property_choice'
+PROBLEM_TYPE_ID = 'graph_property_fill'
 
 
 def get_hint(step: int = 1, question_payload: dict[str, Any] | None = None) -> str:
