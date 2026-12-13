@@ -94,6 +94,9 @@ def is_b1_type_mastery_skill(skill_id: str) -> bool:
     sid = str(skill_id or "").strip()
     if sid in B2_TYPE_MASTERY_PILOT_SKILL_IDS:
         return True
+    if sid.startswith("vh_數學B3_"):
+        from core.b3_practice_policy import is_b3_pilot_skill
+        return is_b3_pilot_skill(sid)
     if not sid.startswith("vh_數學B1_"):
         return False
     if sid.startswith("outline_") or "SubSection" in sid:

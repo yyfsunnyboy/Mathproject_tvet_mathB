@@ -139,7 +139,7 @@
       "component_id": "src_12123",
       "textbook_example_id": 12123,
       "status": "verified",
-      "problem_type_id": "system_parameter_unique",
+      "problem_type_id": "system_parameter_unique__choice",
       "domain_operation": "system_parameter_unique",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",

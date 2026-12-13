@@ -40,7 +40,7 @@
       "component_id": "src_12250",
       "textbook_example_id": 12250,
       "status": "verified",
-      "problem_type_id": "log_domain_validity_choice",
+      "problem_type_id": "log_domain_validity_choice__choice",
       "domain_operation": "log_domain_validity_choice",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",

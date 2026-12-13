@@ -57,9 +57,15 @@ def test_50_sample_core_family(op: str):
         assert payload.get("question_text") or payload.get("problem_text")
         ans = payload.get("answer")
         assert ans not in (None, "", [], {})
-        # Shell answer is always a structured dict after adapter
-        if isinstance(ans, dict):
-            assert ans.get("canonical_form") not in (None, "") or ans.get("parts") or ans.get("value") not in (None, "")
+        # The multipart adapter publishes a plain field-keyed answer map.
+        if payload.get("answer_type") == "multi_part":
+            parts = payload["answer_contract"]["parts"]
+            expected = {part["key"]: part["expected_answer"] for part in parts}
+            assert len(parts) >= 2 and len(expected) == len(parts)
+            assert all(value not in (None, "") for value in expected.values())
+            assert ans == expected
+        elif isinstance(ans, dict):
+            assert ans.get("canonical_form") not in (None, "") or ans.get("value") not in (None, "")
     assert crashes == 0
     assert invalid == 0
     assert empty_q == 0

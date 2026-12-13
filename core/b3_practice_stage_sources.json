@@ -1,0 +1,608 @@
+{
+  "skills": [
+    "vh_數學B3_PlainHeading_3_2_2",
+    "vh_數學B3_PlainHeading_3_2_3",
+    "vh_數學B3_PlainHeading_3_2_4",
+    "vh_數學B3_SubSection_1_1_1",
+    "vh_數學B3_SubSection_1_1_2",
+    "vh_數學B3_SubSection_1_1_3",
+    "vh_數學B3_SubSection_1_1_4",
+    "vh_數學B3_SubSection_1_1_5",
+    "vh_數學B3_SubSection_1_2_1",
+    "vh_數學B3_SubSection_1_2_2",
+    "vh_數學B3_SubSection_1_2_3",
+    "vh_數學B3_SubSection_1_2_4",
+    "vh_數學B3_SubSection_2_1_1",
+    "vh_數學B3_SubSection_2_1_2",
+    "vh_數學B3_SubSection_2_2_1",
+    "vh_數學B3_SubSection_2_2_2",
+    "vh_數學B3_SubSection_2_2_3",
+    "vh_數學B3_SubSection_2_2_4",
+    "vh_數學B3_SubSection_3_1_2",
+    "vh_數學B3_SubSection_3_1_3",
+    "vh_數學B3_SubSection_3_3_1",
+    "vh_數學B3_SubSection_3_3_3",
+    "vh_數學B3_SubSection_3_3_4",
+    "vh_數學B3_SubSection_4_1_1",
+    "vh_數學B3_SubSection_4_1_2",
+    "vh_數學B3_SubSection_4_1_3",
+    "vh_數學B3_SubSection_4_2_1",
+    "vh_數學B3_SubSection_4_2_2",
+    "vh_數學B3_SubSection_4_3_1",
+    "vh_數學B3_SubSection_4_3_2",
+    "vh_數學B3_SubSection_4_4_1",
+    "vh_數學B3_SubSection_4_4_2",
+    "vh_數學B3_SubSection_4_5_1",
+    "vh_數學B3_SubSection_4_5_3"
+  ],
+  "labels": {
+    "11896": {
+      "skill": "vh_數學B3_SubSection_1_1_1",
+      "label": "例1"
+    },
+    "11897": {
+      "skill": "vh_數學B3_SubSection_1_1_1",
+      "label": "隨堂練習1"
+    },
+    "11899": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "例2"
+    },
+    "11900": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "隨堂練習2"
+    },
+    "11901": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "例3"
+    },
+    "11902": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "例4"
+    },
+    "11903": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "隨堂練習4"
+    },
+    "11904": {
+      "skill": "vh_數學B3_SubSection_1_1_3",
+      "label": "例5"
+    },
+    "11905": {
+      "skill": "vh_數學B3_SubSection_1_1_3",
+      "label": "隨堂練習5"
+    },
+    "11906": {
+      "skill": "vh_數學B3_SubSection_1_1_4",
+      "label": "例6"
+    },
+    "11907": {
+      "skill": "vh_數學B3_SubSection_1_1_4",
+      "label": "隨堂練習6"
+    },
+    "11908": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "例7"
+    },
+    "11909": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "隨堂練習7"
+    },
+    "11910": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "例8"
+    },
+    "11911": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "隨堂練習8"
+    },
+    "11912": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "111統測B"
+    },
+    "11913": {
+      "skill": "vh_數學B3_SubSection_1_1_1",
+      "label": "1-1習題 基礎題1"
+    },
+    "11914": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "1-1習題 基礎題2"
+    },
+    "11915": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "1-1習題 基礎題3"
+    },
+    "11916": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "1-1習題 基礎題4"
+    },
+    "11917": {
+      "skill": "vh_數學B3_SubSection_1_1_4",
+      "label": "1-1習題 基礎題5"
+    },
+    "11918": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "1-1習題 基礎題6"
+    },
+    "11919": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "1-1習題 基礎題7"
+    },
+    "11920": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "1-1習題 基礎題8"
+    },
+    "11921": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "1-1習題 進階題9"
+    },
+    "11922": {
+      "skill": "vh_數學B3_SubSection_1_1_4",
+      "label": "1-1習題 進階題10"
+    },
+    "11923": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "隨堂練習3"
+    },
+    "11924": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "例1"
+    },
+    "11925": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "隨堂練習1"
+    },
+    "11926": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "例2"
+    },
+    "11927": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "隨堂練習2"
+    },
+    "11928": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "例3"
+    },
+    "11929": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "隨堂練習3"
+    },
+    "11930": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "例4"
+    },
+    "11931": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "隨堂練習4"
+    },
+    "11932": {
+      "skill": "vh_數學B3_SubSection_1_2_2",
+      "label": "例5"
+    },
+    "11933": {
+      "skill": "vh_數學B3_SubSection_1_2_2",
+      "label": "隨堂練習5"
+    },
+    "11934": {
+      "skill": "vh_數學B3_SubSection_1_2_3",
+      "label": "例6"
+    },
+    "11935": {
+      "skill": "vh_數學B3_SubSection_1_2_3",
+      "label": "隨堂練習6"
+    },
+    "11936": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "例7"
+    },
+    "11937": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "隨堂練習7"
+    },
+    "11938": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "例8"
+    },
+    "11939": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "隨堂練習8"
+    },
+    "11940": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "110統測A"
+    },
+    "11941": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "1-2習題 基礎題1"
+    },
+    "11942": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "1-2習題 基礎題2"
+    },
+    "11943": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "1-2習題 基礎題3"
+    },
+    "11944": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "1-2習題 基礎題4"
+    },
+    "11945": {
+      "skill": "vh_數學B3_SubSection_1_2_2",
+      "label": "1-2習題 基礎題5"
+    },
+    "11946": {
+      "skill": "vh_數學B3_SubSection_1_2_3",
+      "label": "1-2習題 基礎題6"
+    },
+    "11947": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "1-2習題 基礎題7"
+    },
+    "11948": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "1-2習題 基礎題8"
+    },
+    "11949": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "1-2習題 進階題9"
+    },
+    "11950": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "1-2習題 進階題10"
+    },
+    "11951": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "CH1自我評量 題1"
+    },
+    "11952": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "CH1自我評量 題10"
+    },
+    "11953": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "CH1自我評量 題11"
+    },
+    "11954": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "CH1自我評量 題12"
+    },
+    "11955": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "CH1自我評量 題13"
+    },
+    "11956": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "CH1自我評量 題14"
+    },
+    "11957": {
+      "skill": "vh_數學B3_SubSection_1_2_1",
+      "label": "CH1自我評量 題15"
+    },
+    "11958": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "CH1自我評量 題16"
+    },
+    "11959": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "CH1自我評量 題17"
+    },
+    "11960": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "CH1自我評量 題18"
+    },
+    "11961": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "CH1自我評量 題2"
+    },
+    "11962": {
+      "skill": "vh_數學B3_SubSection_1_1_4",
+      "label": "CH1自我評量 題3"
+    },
+    "11963": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "CH1自我評量 題4"
+    },
+    "11964": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "CH1自我評量 題5"
+    },
+    "11965": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "CH1自我評量 題6"
+    },
+    "11966": {
+      "skill": "vh_數學B3_SubSection_1_1_2",
+      "label": "CH1自我評量 題7"
+    },
+    "11967": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "CH1自我評量 題8"
+    },
+    "11968": {
+      "skill": "vh_數學B3_SubSection_1_1_5",
+      "label": "CH1自我評量 題9"
+    },
+    "11969": {
+      "skill": "vh_數學B3_SubSection_1_2_4",
+      "label": "CH1自我評量 題19"
+    },
+    "11970": {
+      "skill": "vh_數學B3_SubSection_1_2_2",
+      "label": "CH1自我評量 題20"
+    },
+    "11971": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "例1"
+    },
+    "11972": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "隨堂練習1"
+    },
+    "11973": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "例2"
+    },
+    "11974": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "隨堂練習2"
+    },
+    "11975": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "例3"
+    },
+    "11976": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "隨堂練習3"
+    },
+    "11977": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "例4"
+    },
+    "11978": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "隨堂練習4"
+    },
+    "11979": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "例5"
+    },
+    "11980": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "隨堂練習5"
+    },
+    "11981": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "例6"
+    },
+    "11982": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "隨堂練習6"
+    },
+    "11986": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "111統測B"
+    },
+    "11987": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 基礎題 1"
+    },
+    "11988": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 基礎題 2"
+    },
+    "11989": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 基礎題 3"
+    },
+    "11990": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 基礎題 4"
+    },
+    "11991": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 基礎題 5"
+    },
+    "11992": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 基礎題 6"
+    },
+    "11993": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "2-1習題 基礎題 7"
+    },
+    "11994": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "2-1習題 基礎題 8"
+    },
+    "11995": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 進階題 9"
+    },
+    "11996": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "2-1習題 進階題 10"
+    },
+    "11997": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "例1"
+    },
+    "11998": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "隨堂練習1"
+    },
+    "11999": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "例2"
+    },
+    "12000": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "隨堂練習2"
+    },
+    "12001": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "例3"
+    },
+    "12002": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "隨堂練習3"
+    },
+    "12003": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "例4"
+    },
+    "12004": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "隨堂練習4"
+    },
+    "12005": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "例5"
+    },
+    "12006": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "隨堂練習5"
+    },
+    "12007": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "例6"
+    },
+    "12008": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "隨堂練習6"
+    },
+    "12009": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "例7"
+    },
+    "12010": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "隨堂練習7"
+    },
+    "12011": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "108統測B"
+    },
+    "12012": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "2-2習題 基礎題 1"
+    },
+    "12013": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "2-2習題 基礎題 2"
+    },
+    "12014": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "2-2習題 基礎題 3"
+    },
+    "12015": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "2-2習題 基礎題 4"
+    },
+    "12016": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "2-2習題 基礎題 5"
+    },
+    "12017": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "2-2習題 基礎題 6"
+    },
+    "12018": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "2-2習題 基礎題 7"
+    },
+    "12019": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "2-2習題 基礎題 8"
+    },
+    "12020": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "2-2習題 進階題 9"
+    },
+    "12021": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "2-2習題 進階題 10"
+    },
+    "12022": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "CH2自我評量 題1"
+    },
+    "12023": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "CH2自我評量 題10"
+    },
+    "12024": {
+      "skill": "vh_數學B3_SubSection_2_2_1",
+      "label": "CH2自我評量 題11"
+    },
+    "12025": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "CH2自我評量 題12"
+    },
+    "12026": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "CH2自我評量 題13"
+    },
+    "12027": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "CH2自我評量 題14"
+    },
+    "12028": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "CH2自我評量 題15"
+    },
+    "12029": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "CH2自我評量 題16"
+    },
+    "12030": {
+      "skill": "vh_數學B3_SubSection_2_2_3",
+      "label": "CH2自我評量 題17"
+    },
+    "12031": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "CH2自我評量 題18"
+    },
+    "12032": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "CH2自我評量 題2"
+    },
+    "12033": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "CH2自我評量 題3"
+    },
+    "12034": {
+      "skill": "vh_數學B3_SubSection_2_1_1",
+      "label": "CH2自我評量 題4"
+    },
+    "12035": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "CH2自我評量 題5"
+    },
+    "12036": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "CH2自我評量 題6"
+    },
+    "12037": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "CH2自我評量 題7"
+    },
+    "12038": {
+      "skill": "vh_數學B3_SubSection_2_1_2",
+      "label": "CH2自我評量 題8"
+    },
+    "12039": {
+      "skill": "vh_數學B3_SubSection_2_2_2",
+      "label": "CH2自我評量 題9"
+    },
+    "12040": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "CH2自我評量 題19"
+    },
+    "12041": {
+      "skill": "vh_數學B3_SubSection_2_2_4",
+      "label": "CH2自我評量 題20"
+    }
+  }
+}

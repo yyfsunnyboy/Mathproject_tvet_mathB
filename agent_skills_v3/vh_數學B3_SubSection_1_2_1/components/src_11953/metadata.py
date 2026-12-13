@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = 'geometric_nth_from_a1_r'
 
 TARGET_TASK: Final[str] = 'geometric_nth_from_a1_r'
 TEMPLATE_SLOT: Final[str] = 'geometric_nth_from_a1_r'
-PROBLEM_TYPE_ID: Final[str] = 'geometric_nth_from_a1_r'
+PROBLEM_TYPE_ID: Final[str] = 'geometric_nth_from_a1_r__choice'
 PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = 'single_choice'
 INTERACTION_TYPE: Final[str] = 'single_choice'

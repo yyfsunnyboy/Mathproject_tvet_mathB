@@ -16,7 +16,7 @@ LINE_TYPE: Final[str] = 'geometric_ratio_from_shifted_pair_sums'
 
 TARGET_TASK: Final[str] = 'geometric_ratio_from_shifted_pair_sums'
 TEMPLATE_SLOT: Final[str] = 'geometric_ratio_from_shifted_pair_sums'
-PROBLEM_TYPE_ID: Final[str] = 'geometric_ratio_from_shifted_pair_sums'
+PROBLEM_TYPE_ID: Final[str] = 'geometric_ratio_from_shifted_pair_sums__choice'
 PRESENTATION_MODE: Final[str] = 'single_choice'
 RESPONSE_MODE: Final[str] = 'single_choice'
 INTERACTION_TYPE: Final[str] = 'single_choice'

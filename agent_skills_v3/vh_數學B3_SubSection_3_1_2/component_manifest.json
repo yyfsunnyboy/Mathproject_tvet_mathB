@@ -150,7 +150,7 @@
       "component_id": "src_12117",
       "textbook_example_id": 12117,
       "status": "verified",
-      "problem_type_id": "system_ordered_pair",
+      "problem_type_id": "system_ordered_pair__choice",
       "domain_operation": "system_ordered_pair",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",

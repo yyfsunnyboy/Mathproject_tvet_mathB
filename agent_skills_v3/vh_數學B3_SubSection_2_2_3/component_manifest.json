@@ -73,7 +73,7 @@
       "component_id": "src_12028",
       "textbook_example_id": 12028,
       "status": "verified",
-      "problem_type_id": "quadratic_parameter_equal_roots",
+      "problem_type_id": "quadratic_parameter_equal_roots__choice",
       "domain_operation": "quadratic_parameter_equal_roots",
       "presentation_mode": "single_choice",
       "answer_type": "single_choice",

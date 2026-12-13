@@ -7,7 +7,8 @@ from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question
 
 PRESENTATION_MODE = 'single_choice'
 ANSWER_TYPE = 'single_choice'
-PROBLEM_TYPE_ID = 'geometric_from_two_terms'
+PROBLEM_TYPE_ID = 'geometric_from_two_terms__choice'
+DOMAIN_OPERATION = 'geometric_from_two_terms'
 TEXTBOOK_EXAMPLE_ID = 11954
 DEFAULT_COMPONENT_ID = "src_11954"
 EXTRA_CONSTRAINTS = {}
@@ -40,7 +41,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     constraints = {
         "skill_id": 'vh_數學B3_SubSection_1_2_1',
         "problem_type_id": PROBLEM_TYPE_ID,
-        "required_capabilities": [PROBLEM_TYPE_ID],
+        "required_capabilities": [DOMAIN_OPERATION],
         "source_example_id": TEXTBOOK_EXAMPLE_ID,
         "textbook_example_id": TEXTBOOK_EXAMPLE_ID,
         "presentation_mode": PRESENTATION_MODE,
@@ -48,7 +49,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         "domain_resolution": {
             "skill_id": 'vh_數學B3_SubSection_1_2_1',
             "fixed_domain_key": "sequence.series",
-            "selected_operation": PROBLEM_TYPE_ID,
+            "selected_operation": DOMAIN_OPERATION,
             "domain_module": "core.domain.sequence_series_domain",
             "entrypoint": "build_sequence_series_matrix",
         },
@@ -58,7 +59,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     matrix = _v3_invoke_domain_entrypoint(
         build_sequence_series_matrix,
         entrypoint_name="build_sequence_series_matrix",
-        domain_operation=PROBLEM_TYPE_ID,
+        domain_operation=DOMAIN_OPERATION,
         seed=seed,
         curriculum_profile="vocational_high_b",
         difficulty_profile=difficulty_profile,
@@ -75,7 +76,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         component_id=component_id or None,
         textbook_example_id=TEXTBOOK_EXAMPLE_ID or None,
         answer_schema_key="",
-        domain_operation=PROBLEM_TYPE_ID,
+        domain_operation=DOMAIN_OPERATION,
         seed=seed,
     )
     if component_id:

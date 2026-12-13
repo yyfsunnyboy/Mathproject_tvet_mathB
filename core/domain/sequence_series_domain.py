@@ -1057,9 +1057,12 @@ def _build_geo_r_from_a1_an(rng: random.Random, payload: dict[str, Any]) -> dict
     n = int(payload.get("n") or rng.choice([4, 5, 6]))
     an = geometric_nth(a1, r, n)
     recovered = geometric_ratio_from_two(a1, 1, an, n)
+    # An even exponent admits both signs; retain the scalar contract by
+    # stating the positive-ratio premise only in that case.
+    ratio_condition = "且公比為正，" if (n - 1) % 2 == 0 else ""
     q = (
         f"設一等比數列首項為{_fmt_math(a1)}，第{n}項為{_fmt_math(an)}，"
-        f"試求其公比。"
+        f"{ratio_condition}試求其公比。"
     )
     return _matrix_base(
         GEOMETRIC_R_FROM_A1_AN,
@@ -1153,7 +1156,7 @@ def _build_geo_mean_solve(rng: random.Random, payload: dict[str, Any]) -> dict[s
         m_rat = Fraction(_sample_int(rng, 2, 8))
         mean = sp.sympify(m_rat)
         x = geometric_mean_solve_other(a, mean)
-    q = f"已知{_fmt_math(a)}與\\(x\\)的等比中項為\\(\\pm {_fmt_math(mean)}\\)，試求\\(x\\)值。"
+    q = f"已知{_fmt_math(a)}與\\(x\\)的等比中項為\\(\\pm {canonical_exact(mean)}\\)，試求\\(x\\)值。"
     return _matrix_base(
         GEOMETRIC_MEAN_SOLVE_X,
         question_text=q,

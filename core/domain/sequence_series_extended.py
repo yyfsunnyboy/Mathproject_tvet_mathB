@@ -406,7 +406,7 @@ def _build_geo_threshold(rng: random.Random, payload: dict[str, Any]) -> dict[st
         f"已知某種傳染病的特性是感染者經由接觸其他未感染者後，最多傳染{infect_extra}人，"
         f"也就是一個感染者經由第一輪接觸他人後，連同自己最多{_fmt_math(r)}人感染，"
         f"這些感染者經由第二輪接觸他人後，最多共有{_fmt_math(a1 * r * r)}位感染者，以此類推；"
-        f"則從第一個感染者開始，最快經由幾輪傳播後，感染者會達到{_fmt_math(thr)}人？"
+        f"則從第一個感染者開始，最少經過幾輪，累計感染人數才有可能達到{_fmt_math(thr)}人或以上？"
     )
     return _matrix_base(
         GEOMETRIC_FIRST_THRESHOLD_CROSSING,
