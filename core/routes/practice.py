@@ -643,7 +643,7 @@ def _build_textbook_example_practice_response(
         len(assets),
     )
     _log_get_next_question_response(payload)
-    return jsonify(student_question_payload(payload))
+    return jsonify(student_question_payload(payload, keyboard_source=data))
 
 
 def _v3_runtime_contract_api_fields(data: dict[str, Any]) -> dict[str, Any]:
@@ -3649,7 +3649,7 @@ def next_question():
             skill_id,
             response_payload.get("question_uid", ""),
         )
-        return jsonify(student_question_payload(response_payload))
+        return jsonify(student_question_payload(response_payload, keyboard_source=session_data))
     except Exception as e:
         import traceback
         current_app.logger.error(f"[RUNTIME ERROR] skill_id={skill_id} exception={str(e)}\ntraceback={traceback.format_exc()}")

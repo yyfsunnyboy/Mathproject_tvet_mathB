@@ -1,0 +1,103 @@
+"""Derive a small input palette from a trusted, server-side question.
+
+The browser gets only predefined groups of keys, never the answer, digits
+from it, the direction of a relation, or a filled-in expression.
+"""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+
+_VOCATIONAL = re.compile(r"^vh_數學B[123]_")
+_NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "drawing", "graph_drawing"}
+_TRIG = re.compile(r"(?<![A-Za-z])(?:a?(?:sin|cos|tan)|cot|sec|csc|theta|pi|deg|rad)(?![A-Za-z])|[πθ°∠]|角度|弧度|三角")
+_LOG = re.compile(r"(?<![A-Za-z])(?:log|ln)(?![A-Za-z])|對數")
+_REL = re.compile(r"[<>≤≥≠]|\\(?:leq?|geq?|lt|gt|neq?)\b")
+_INTERVAL = re.compile(r"[∞∪∩\[\]]|(?<![A-Za-z])(?:oo|inf)(?![A-Za-z])|\\(?:cup|cap|infty)\b")
+
+
+def _leaves(value: Any):
+    if isinstance(value, dict):
+        for item in value.values():
+            yield from _leaves(item)
+    elif isinstance(value, (list, tuple)):
+        for item in value:
+            yield from _leaves(item)
+    elif isinstance(value, (str, int, float)):
+        yield str(value)
+
+
+def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
+    skill = str(question.get("skill_id") or "")
+    if not _VOCATIONAL.match(skill):
+        return None
+    contract = question.get("answer_contract")
+    contract = contract if isinstance(contract, dict) else {}
+    modes = {str(question.get(k, "")) for k in ("presentation_mode", "response_mode", "answer_type")}
+    if modes & {"choice", "single_choice", "multiple_choice"} or (
+        modes & _NO_KEYBOARD and not contract.get("parts")
+    ):
+        return []
+    answer_text = "\n".join(s[:1000] for s in _leaves(
+        {k: question[k] for k in ("answer", "correct_answer", "accepted_answers") if k in question}
+    ))[:8000]
+    parts = contract.get("parts")
+    if isinstance(parts, list):
+        answer_text += "\n" + "\n".join(
+            str(p.get("expected_answer", ""))[:1000] for p in parts[:40] if isinstance(p, dict)
+        )
+    prompt = str(question.get("question_text") or question.get("problem_text") or "")[:5000]
+    prompt_and_answer = f"{prompt}\n{answer_text}"
+    groups: list[str] = []
+    is_planning = bool(re.fullmatch(r"vh_數學B3_(?:PlainHeading_3_2_[234]|SubSection_3_3_[134])", skill))
+    is_trig = bool(re.match(r"^vh_數學B2_(?:Trigonometric|FundamentalTrigonometric|AngleMeasurement|CoterminalAngles|ArcLengthAndAreaOfSector)", skill))
+    is_log = bool(re.match(r"^vh_數學B3_SubSection_4_[345]_", skill))
+    is_circle = bool(re.match(r"^vh_數學B2_SubSection_4_[12]_", skill))
+    is_polynomial = bool(re.match(r"^vh_數學B1_(?:Polynomial\w*|FactorTheorem|RemainderTheorem|RationalExpressionArithmeticOperations)$", skill))
+    # Never key the UI on a particular solution sign, direction or endpoint.
+    has_relation = is_planning or bool(_REL.search(answer_text)) or "inequality" in str(question.get("answer_type", "")) or "不等式" in prompt
+    if has_relation:
+        groups.append("relation")
+    if _INTERVAL.search(answer_text) or (has_relation and re.search(r"\b(?:or|and)\b|或|且", answer_text)) or "值域" in prompt or "定義域" in prompt:
+        groups.append("interval")
+    if is_trig or _TRIG.search(prompt_and_answer):
+        groups.append("angle")
+    if is_trig or re.search(r"(?<![A-Za-z])(?:sin|cos|tan|cot|sec|csc)(?![A-Za-z])", prompt_and_answer):
+        groups.append("trig")
+    if is_log or _LOG.search(prompt_and_answer):
+        groups.append("log")
+    if is_circle:
+        groups.append("circle")
+    elif is_polynomial:
+        groups.append("polynomial")
+    if is_circle or is_polynomial or answer_text:
+        words = re.findall(r"\\[A-Za-z]+|[A-Za-z]+", answer_text)
+        letters = set("".join(w for w in words if re.fullmatch(r"[abcdxyfnkmrsptuv]{1,3}", w)))
+        if not is_circle and not is_polynomial and (letters & set("xy") or is_planning):
+            groups.append("coordinates")
+        if letters & set("abcd"):
+            groups.append("coefficients")
+        if letters & set("nkm"):
+            groups.append("parameters")
+        if letters & set("rstuvp"):
+            groups.append("other_variables")
+        if "f" in letters:
+            groups.append("function")
+    if re.search(r"(?:\b(?:acos|asin|atan|arccos|arcsin|arctan)\b)", answer_text):
+        groups.append("inverse_trig")
+    if "solution_set" in modes or re.search(r"無解|∅|\\emptyset", prompt_and_answer) or has_relation:
+        groups.append("sets")
+    if re.search(r"\b(?:dB|rad|cm|mm|kg)\b|%", answer_text):
+        groups.append("units")
+    if "\\overrightarrow" in answer_text:
+        groups.append("vector")
+    if re.search(r"\bL\s*_?[0-9]", answer_text):
+        groups.append("line_label")
+    if re.search(r"(?<![A-Za-z])[Ii](?![A-Za-z])", answer_text):
+        groups.append("imaginary")
+    if "≠" in answer_text or r"\ne" in answer_text or "!=" in answer_text:
+        groups.append("not_equal")
+    if "|" in answer_text or "\\lvert" in answer_text:
+        groups.append("absolute")
+    return groups

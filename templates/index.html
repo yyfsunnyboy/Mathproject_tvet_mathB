@@ -42,9 +42,9 @@
     <!-- Local vendored MathLive + Tap-First Bottom Drawer Math Keyboard (zero external CDN). -->
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-fonts.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-6">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-7">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-7"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-8"></script>
     <style>
         /* === 全局樣式 === */
         * {
@@ -5799,6 +5799,7 @@ span[style*="粗細"],
                 skill_id: skillId,
                 question_uid: payload.question_uid || '',
                 question_text_hash: payload.question_text_hash || '',
+                keyboard_groups: Array.isArray(payload.keyboard_groups) ? payload.keyboard_groups.slice() : null,
                 question_text: questionTextValue,
                 new_question_text: questionTextValue,
                 current_level: responseLevel,
@@ -7337,6 +7338,7 @@ span[style*="粗細"],
                 return;
             }
             currentQuestion = snapshot;
+            window.PracticeMathLive?.setQuestionKeyboardGroups(currentQuestion?.keyboard_groups);
             window.currentProblemTypeId = currentQuestion ? currentQuestion.problem_type_id : '';
             window.currentExpectedAnswer = currentQuestion
                 ? String(currentQuestion.display_answer || currentQuestion.correct_answer || '')

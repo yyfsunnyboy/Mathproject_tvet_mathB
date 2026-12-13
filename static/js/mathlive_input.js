@@ -189,7 +189,10 @@
         s = s.replace(/\\(?:geq|ge)(?![A-Za-z])|≥/g, '>=');
         s = s.replace(/\\lt(?![A-Za-z])/g, '<').replace(/\\gt(?![A-Za-z])/g, '>');
         s = s.replace(/\\(?:neq|ne)\b/g, '!=');
-        s = s.replace(/\\infty\b/g, 'oo');
+        s = s.replace(/\\(?:infty|infin)(?![A-Za-z])/g, '∞');
+        s = s.replace(/\\cup(?![A-Za-z])/g, '∪').replace(/\\cap(?![A-Za-z])/g, '∩');
+        s = s.replace(/\\mathbb\{R\}/g, 'ℝ').replace(/\\%/g, '%');
+        s = s.replace(/\\(?:overrightarrow|vec)\{([A-Za-z]+)\}/g, '$1');
         s = s.replace(/\\(?:emptyset|varnothing)\b/g, '∅');
         s = s.replace(/\\pi\b/g, 'pi');
         s = s.replace(/\\theta\b/g, 'theta');
@@ -229,7 +232,7 @@
     const squareGroup = { label: '(　)²', latex: '\\left(#0\\right)^{2}', plain: '()^2', plainCaret: 1, title: '插入括號平方，游標在括號內' };
     const symbolKey = (letter) => ({ label: letter, latex: letter, plain: letter });
     const powerKey = (letter, power) => ({
-        label: letter + '⁰¹²³⁴⁵'[power], latex: letter + '^{' + power + '}', plain: letter + '^' + power,
+        label: letter + '⁰¹²³⁴⁵⁶'[power], latex: letter + '^{' + power + '}', plain: letter + '^' + power,
     });
     const trigKey = (name) => ({ label: name + '(　)', latex: '\\' + name + '\\left(#0\\right)', plain: name + '()', plainCaret: name.length + 1 });
     const inequalityKeys = [
@@ -240,12 +243,49 @@
     const KEYBOARD_SHORTCUTS = {
         inequality: [symbolKey('x'), ...inequalityKeys],
         circle: [symbolKey('x'), symbolKey('y'), powerKey('x', 2), powerKey('y', 2), squareGroup],
-        polynomial: [symbolKey('x'), ...[2, 3, 4, 5].map((n) => powerKey('x', n)), squareGroup],
+        polynomial: [symbolKey('x'), ...[2, 3, 4, 5, 6].map((n) => powerKey('x', n)), squareGroup],
         trig: [trigKey('sin'), trigKey('cos'), trigKey('tan'),
             { label: 'θ', latex: '\\theta', plain: 'theta' }, { label: 'π', latex: '\\pi', plain: 'pi' },
             { label: '°', latex: '^{\\circ}', plain: '°' }],
         general: [symbolKey('x'), symbolKey('y'), powerKey('x', 2), squareGroup],
     };
+
+    const literalKeys = (...values) => values.map(symbolKey);
+    const namedKey = (label, latex, plain) => ({ label, latex, plain });
+    const QUESTION_GROUPS = {
+        relation: inequalityKeys,
+        interval: [...literalKeys('[', ']'), namedKey('∞', '\\infty', '∞'),
+            namedKey('∪', '\\cup', '∪'), namedKey('∩', '\\cap', '∩')],
+        angle: [namedKey('θ', '\\theta', 'theta'), namedKey('π', '\\pi', 'pi'),
+            namedKey('°', '^{\\circ}', '°'), namedKey('rad', '\\mathrm{rad}', 'rad')],
+        trig: KEYBOARD_SHORTCUTS.trig.slice(0, 3),
+        inverse_trig: ['arcsin', 'arccos', 'arctan'].map(trigKey),
+        log: ['log', 'ln'].map(trigKey).concat(symbolKey('e')),
+        coordinates: literalKeys('x', 'y'),
+        circle: KEYBOARD_SHORTCUTS.circle,
+        polynomial: KEYBOARD_SHORTCUTS.polynomial,
+        coefficients: literalKeys('a', 'b', 'c', 'd'),
+        parameters: literalKeys('n', 'k', 'm'),
+        other_variables: literalKeys('p', 'r', 's', 't', 'u', 'v'),
+        function: literalKeys('f'),
+        sets: [namedKey('∅', '\\emptyset', '∅'), namedKey('ℝ', '\\mathbb{R}', 'ℝ')],
+        units: [namedKey('%', '\\%', '%'), ...['dB', 'rad', 'cm', 'mm', 'kg'].map(u => namedKey(u, '\\mathrm{' + u + '}', u))],
+        vector: literalKeys('A', 'B', 'C', 'D', 'O', 'P', 'Q', 'R'),
+        line_label: [symbolKey('L'), namedKey('□ₙ', '_{#0}', '_')],
+        imaginary: [namedKey('i', 'I', 'I')],
+        not_equal: [namedKey('≠', '\\ne', '!=')],
+        absolute: [{ label: '|　|', latex: '\\left|#0\\right|', plain: '||', plainCaret: 1 }],
+    };
+
+    function getQuestionShortcuts(skillId, groups) {
+        if (!Array.isArray(groups)) return KEYBOARD_SHORTCUTS[getKeyboardProfile(skillId)];
+        const unique = new Map();
+        for (const group of groups) {
+            if (!Object.hasOwn(QUESTION_GROUPS, group)) continue;
+            for (const key of QUESTION_GROUPS[group]) if (!unique.has(key.label)) unique.set(key.label, key);
+        }
+        return [...unique.values()];
+    }
 
     function getKeyboardProfile(skillId) {
         const match = /^vh_數學B([123])_(.+)$/.exec(String(skillId || ''));
@@ -264,7 +304,7 @@
 
     // Allow CommonJS import in tests if present
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { mathliveLatexToPlain, plainToMathliveLatex, getKeyboardProfile, KEYBOARD_SHORTCUTS };
+        module.exports = { mathliveLatexToPlain, plainToMathliveLatex, getKeyboardProfile, KEYBOARD_SHORTCUTS, getQuestionShortcuts };
     }
 
     if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -291,6 +331,7 @@
         isSyncingFromField: false,
         drawerEl: null,
         smartBarEl: null,
+        questionKeyboardGroups: null,
         observer: null,
         initialized: false,
     };
@@ -411,17 +452,30 @@
     // 3. Fixed unit shortcuts
     // -------------------------------------------------------------------------
 
+    function setQuestionKeyboardGroups(groups) {
+        STATE.questionKeyboardGroups = Array.isArray(groups) ? groups : null;
+        if (STATE.drawerEl && STATE.activeTab !== 'poly') switchDrawerTab('poly');
+        refreshSmartBar();
+    }
+
     function refreshSmartBar() {
         if (!STATE.smartBarEl) return;
         const skillId = document.body.dataset.practiceSkillId || getCurrentQuestionPayload()?.skill_id;
+        const groups = STATE.questionKeyboardGroups;
         const profile = getKeyboardProfile(skillId);
-        if (STATE.smartKey === profile) return;
-        STATE.smartKey = profile;
-        STATE.smartBarEl.dataset.profile = profile;
+        const keys = getQuestionShortcuts(skillId, groups);
+        const signature = JSON.stringify([Boolean(groups), ...keys.map((key) => key.label)]);
+        if (STATE.smartKey === signature) return;
+        STATE.smartKey = signature;
+        STATE.smartBarEl.dataset.profile = groups ? 'question' : profile;
+        if (!keys.length) {
+            STATE.smartBarEl.replaceChildren();
+            return;
+        }
         const label = document.createElement('span');
         label.className = 'ml-unit-label';
-        label.textContent = '本單元';
-        const buttons = KEYBOARD_SHORTCUTS[profile].map((item) => {
+        label.textContent = groups ? '本題' : '本單元';
+        const buttons = keys.map((item) => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'ml-smart-chip';
@@ -1317,6 +1371,7 @@
         init,
         refreshAllInputs,
         syncFromInputs,
+        setQuestionKeyboardGroups,
         openDrawer,
         closeDrawer,
         toggleDrawer,
