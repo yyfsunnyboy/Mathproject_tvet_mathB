@@ -42,3 +42,45 @@ def test_choice_and_untrusted_keyboard_groups_never_supply_a_palette():
     })
     assert result["keyboard_groups"] == []
     assert "answer" not in result
+
+
+def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
+    import json
+    from pathlib import Path
+    import shutil
+    import subprocess
+
+    import pytest
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node is required to test the production MathLive bridge")
+    bridge = Path(__file__).resolve().parents[1] / "static/js/mathlive_input.js"
+    code = r"""
+    const k = require(process.argv[1]);
+    const groups = ['relation', 'coordinates', 'angle', 'trig', 'units', 'interval'];
+    const labels = a => a.map(item => item.label);
+    const parts = k.splitQuestionShortcuts('vh_test', groups).map(labels);
+    console.log(JSON.stringify({
+        parts, all: labels(k.getQuestionShortcuts('vh_test', groups)),
+        spaces: [k.mathliveLatexToPlain('2,\\enspace 7'),
+                 k.mathliveLatexToPlain(k.plainToMathliveLatex('2, 7')),
+                 k.mathliveLatexToPlain('2 , 7'),
+                 k.mathliveLatexToPlain(k.plainToMathliveLatex('2, '))]
+    }));
+    """
+    output = json.loads(subprocess.check_output([node, "-e", code, str(bridge)], encoding="utf8"))
+    primary, extra = map(set, output["parts"])
+    assert len(primary) <= 8 and extra
+    assert primary.isdisjoint(extra) and primary | extra == set(output["all"])
+    assert {"<", ">", "≤", "≥"} <= primary
+    assert output["spaces"] == ["2, 7", "2, 7", "2,7", "2, "]
+
+
+def test_same_input_accepts_a_comma_separated_solution_pair():
+    from core.checkers.solution_set_checker import EXACT_RATIONAL_MEMBERS, check_solution_set_answer
+
+    contract = {"solution_members": EXACT_RATIONAL_MEMBERS, "expected_variable": "x"}
+    expected = "x=1 或 x=7"
+    assert check_solution_set_answer("7, 1", expected, answer_contract=contract)
+    assert not check_solution_set_answer("7", expected, answer_contract=contract)
+    assert not check_solution_set_answer("7 1", expected, answer_contract=contract)
