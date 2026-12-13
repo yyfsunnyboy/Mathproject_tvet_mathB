@@ -138,7 +138,7 @@ def _is_b2_advanced(pt: str) -> bool:
 def is_staged_skill(skill_id: str) -> bool:
     from core.practice_type_mastery import is_b1_type_mastery_skill
 
-    return str(skill_id or "").startswith((B1_PREFIX, B2_PREFIX)) and is_b1_type_mastery_skill(skill_id)
+    return is_b1_type_mastery_skill(skill_id)
 
 
 def stage_progress_label(stages: list[dict[str, Any]]) -> str:
@@ -185,14 +185,20 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
         for row in templates if row.get("textbook_example_id")
     }
     b2 = skill_id.startswith(B2_PREFIX)
+    b3 = skill_id.startswith("vh_數學B3_")
     explicit_ids: set[int] = set()
+    b3_source_labels: dict[int, tuple[str, str]] = {}
     if has_app_context():
         if by_id:
             try:
-                records = db.session.query(
+                query = db.session.query(
                     TextbookExample.id, TextbookExample.source_description, TextbookExample.problem_type,
-                ).filter(TextbookExample.skill_id == skill_id, TextbookExample.id.in_(by_id)).all()
-                for eid, title, source_type in records:
+                ).filter(TextbookExample.skill_id == skill_id, TextbookExample.id.in_(by_id))
+                if b3:
+                    query = query.filter(TextbookExample.source_volume == "數學B3")
+                for eid, title, source_type in query.all():
+                    if b3:
+                        b3_source_labels[int(eid)] = (title, source_type)
                     if label := source_stage(title, source_type):
                         explicit_ids.add(int(eid))
                         evidence_types.setdefault(by_id[int(eid)], set()).add(label)
@@ -217,6 +223,12 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
         if pt not in states:
             continue
         candidates = pool.get(pt, [])
+        if b3:
+            from core.b3_practice_policy import stage_for_b3_type
+
+            stage = stage_for_b3_type(skill_id, candidates, b3_source_labels)
+            grouped[stage].append(pt)
+            continue
         could_assess = bool(candidates) and all(
             str(row.get("source_kind") or "").lower() in _ASSESSMENT_KINDS for row in candidates
         )

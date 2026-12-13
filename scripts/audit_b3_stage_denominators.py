@@ -9,27 +9,9 @@ from contextlib import closing
 from pathlib import Path
 
 from scripts.audit_b3_type_candidates import inventory
-from core.b1_practice_stages import source_stage
+from core.b3_practice_policy import SOURCE_KINDS as EXPLICIT_KIND, STAGE_ORDER as STAGES, stage_from_label as _stage
 
-STAGES = ("basic", "advanced", "assessment")
 LABEL = dict(zip(STAGES, ("基礎", "進階", "評量"), strict=True))
-EXPLICIT_KIND = {
-    "example": "basic", "textbook_example": "basic", "quiz": "basic",
-    "in_class_practice": "basic", "basic_exercise": "basic",
-    "advanced_exercise": "advanced", "self_assessment": "assessment",
-    "exam_practice": "assessment",
-}
-
-
-def _stage(label: str, kind: str = "") -> str | None:
-    found = source_stage(label, kind)
-    if found == "exam":
-        return "assessment"
-    if found:
-        return found
-    if label.startswith(("例", "隨堂")):
-        return "basic"
-    return None
 
 
 def from_database(path: Path | None):
