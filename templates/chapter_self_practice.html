@@ -34,7 +34,10 @@
       {% if unavailable %}
         <p>這題的完整資料尚未核對，可以先練下一題。</p>
       {% else %}
-        <p class="stem">{{ stem }}</p>
+        {% if prior_image %}<figure><figcaption>接續題共用資料（上一題）</figcaption><img src="{{ prior_image }}" alt="上一題的共用資料"></figure>{% endif %}
+        {% if original_image %}
+          <figure><img src="{{ original_image }}" alt="{{ stem }}"></figure>
+        {% else %}<p class="stem">{{ stem }}</p>{% endif %}
         {% for asset in assets %}<figure><img src="{{ asset.url }}" alt="本題附圖 {{ loop.index }}"></figure>{% endfor %}
         <form method="post">
           <input type="hidden" name="row" value="{{ row_id }}">
