@@ -67,7 +67,8 @@ def run(db_path,bank):
 
     legacy.bank_directory=lambda:bank
     app=create_app(production=True)
-    app.config.update(TESTING=True,SESSION_COOKIE_SECURE=False,CHAPTER_GENERATED_ASSESSMENT=True)
+    app.config.update(TESTING=True,SESSION_COOKIE_SECURE=False)
+    assert app.config["CHAPTER_GENERATED_ASSESSMENT"], "Chapter variants disabled in the production application"
     with app.app_context():
         row=User(username="chapter-release-generator-audit",password_hash="unused",role="student",curriculum_code="vocational")
         db.session.add(row);db.session.commit()
