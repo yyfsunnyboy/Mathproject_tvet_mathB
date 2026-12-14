@@ -858,12 +858,14 @@ def _practice_type_rotation_pool(
 
         if skill_id in B4_REFERENCE_ONLY_SKILLS:
             return None
+        from core.b4_curriculum_variants import is_variant
+
         mastery_types = b4_staged_types(skill_id)
         if mastery_types:
             specs = []
             originals = b4_staged_originals(skill_id)
             for mastery in mastery_types:
-                if mastery in originals:
+                if mastery in originals and not is_variant(skill_id, mastery):
                     ids = [f"original:{row_id}" for row_id in originals[mastery][1]]
                 else:
                     _, components = b4_staged_route(skill_id, mastery)
@@ -3003,6 +3005,8 @@ def next_question():
     ).strip() or None
     from core.b1_practice_stages import is_staged_skill, pick_stage
     from core.b2_practice_ownership import b2_moved_component
+    from core.b4_curriculum_variants import generate as generate_curriculum_variant
+    from core.b4_curriculum_variants import is_assessment_variant, is_variant as is_curriculum_variant
 
     moved = None
     if not request.args.get("mistake_id") and not request.args.get("chapter_review"):
@@ -3080,7 +3084,10 @@ def next_question():
 
                 b4_mastery_type = problem_type
                 original = b4_staged_originals(skill_id).get(b4_mastery_type)
-                if original:
+                original_or_variant = is_curriculum_variant(skill_id, b4_mastery_type) or (
+                    not review_stage and is_assessment_variant(skill_id, b4_mastery_type)
+                )
+                if original and not original_or_variant:
                     b4_original_rows = original[1]
                     if review_source and review_source[1].startswith("original:"):
                         b4_review_original_id = int(review_source[1].split(":", 1)[1])
@@ -3346,7 +3353,9 @@ def next_question():
         # No generator module: serve existing TextbookExample stems (read-only).
         # Supports optional ?textbook_example_id= for verifying a specific TE.
         _te_id_raw = None if moved or b4_chapter_review else request.args.get("textbook_example_id", type=int)
-        _need_te_fallback = not b4_chapter_review and (
+        _need_te_fallback = not b4_chapter_review and not (
+            is_curriculum_variant(skill_id, problem_type) or is_assessment_variant(skill_id, problem_type)
+        ) and (
             route_mode == "unavailable"
             or (
                 route_decision is not None and not wrapper_loaded and mod is None
@@ -3506,6 +3515,16 @@ def next_question():
                     elif resolved_mode == "unavailable" and is_b4_chapter3_phase7b_runtime_skill(skill_id):
                         resolved_mode = "b4_phase7b"
 
+        curated_variant = is_curriculum_variant(skill_id, problem_type) or (
+            not b4_chapter_review and is_assessment_variant(
+                skill_id, problem_type, include_existing=bool(selected_stage and not review_stage)
+            )
+        )
+        if curated_variant:
+            resolved_mode = "b4_curriculum_variant"
+            route_mode = resolved_mode
+            route_source = resolved_mode
+
         # Handle legacy route separately (strictly no retry loop, single call, only pass level)
         if resolved_mode == "legacy":
             # final route log
@@ -3553,7 +3572,12 @@ def next_question():
                     "problem_type_id": problem_type or None,
                 }
                 try:
-                    if _is_b4_tree_diagram_request(skill_id, problem_type):
+                    if curated_variant:
+                        gen_seed = request.args.get("gen_seed", type=int)
+                        if gen_seed is None:
+                            gen_seed = random.randrange(10_000_001)
+                        data = generate_curriculum_variant(skill_id, problem_type, gen_seed + attempt * _RETRY_SEED_STRIDE)
+                    elif _is_b4_tree_diagram_request(skill_id, problem_type):
                         data = _build_b4_tree_diagram_runtime_payload(variant, tree_diagram_index)
                     elif _is_b4_pascal_triangle_request(skill_id, problem_type):
                         data = _build_b4_pascal_triangle_runtime_payload(pascal_triangle_index)
@@ -3817,7 +3841,16 @@ def next_question():
                         if b4_approved_components and candidate.get("component_id") != requested_component_id:
                             delivery_errors.append("b4_staged_component_mismatch")
                         candidate["mastery_problem_type_id"] = b4_mastery_type
-                    if not delivery_errors and b4_completed_basic_review and not b4_approved_components and attempt + 1 < max_retries:
+                    if (not delivery_errors and curated_variant and request.args.get("resume") != "1"
+                            and request.args.get("gen_seed") is None and attempt + 1 < max_retries):
+                        previous = get_current() or {}
+                        if previous.get("skill_id") == skill_id and all(
+                            previous.get(field) == candidate.get(field)
+                            for field in ("question_text", "table_data", "visual_spec")
+                        ):
+                            continue
+                    if (not delivery_errors and not curated_variant and b4_completed_basic_review
+                            and not b4_approved_components and attempt + 1 < max_retries):
                         previous = get_current() or {}
                         if previous.get("skill_id") == skill_id and previous.get("practice_stage_review"):
                             before = str(previous.get("question_text") or "")
@@ -4394,8 +4427,11 @@ def check_answer():
         )
 
     # Phase 6C-1R2: deterministic Chap2 BEFORE legacy skills.<id> import (get_skill loads module).
+    from core.b4_curriculum_variants import is_variant as is_curriculum_variant
+
     if is_b4_chapter2_phase6c1_deterministic_skill(skill_id) and not (
         (current.get("metadata") or {}).get("b4_verified_original_written") is True
+        or is_curriculum_variant(skill_id, current.get("problem_type_id"))
     ):
         correct_ans = str(current.get("correct_answer", current.get("answer", ""))).strip()
         is_correct_chap2 = False

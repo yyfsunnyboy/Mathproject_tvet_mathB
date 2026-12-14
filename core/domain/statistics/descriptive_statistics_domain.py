@@ -1343,11 +1343,18 @@ def _build_compare_distribution_spread(rng: random.Random, constraints: dict[str
     import base64
     import math
     
+    mean, spread_a, spread_b = 70.0, 6.0, 12.0
+    if constraints.get("vary_distribution_spread"):
+        mean = rng.randint(64, 76)
+        narrow = rng.randint(4, 8)
+        wide = rng.randint(narrow + 3, 13)
+        spread_a, spread_b = rng.choice(((narrow, wide), (wide, narrow)))
+
     fig, ax = plt.subplots(figsize=(5.2, 3.2), dpi=120)
     try:
-        xs = [40.0 + i * 0.3 for i in range(201)]
-        ys_a = [(1.0 / (6.0 * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - 70.0) / 6.0) ** 2) for x in xs]
-        ys_b = [(1.0 / (12.0 * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - 70.0) / 12.0) ** 2) for x in xs]
+        xs = [mean - 3 * max(spread_a, spread_b) + i * 6 * max(spread_a, spread_b) / 200 for i in range(201)]
+        ys_a = [(1.0 / (spread_a * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - mean) / spread_a) ** 2) for x in xs]
+        ys_b = [(1.0 / (spread_b * math.sqrt(2 * math.pi))) * math.exp(-0.5 * ((x - mean) / spread_b) ** 2) for x in xs]
         
         ax.plot(xs, ys_a, label="甲班", color="blue", linewidth=2)
         ax.plot(xs, ys_b, label="乙班", color="red", linewidth=2, linestyle="--")
@@ -1373,7 +1380,7 @@ def _build_compare_distribution_spread(rng: random.Random, constraints: dict[str
         {"label": "C", "text": "甲班的標準差較大"},
         {"label": "D", "text": "乙班的標準差較大"},
     ]
-    correct_label = "D"
+    correct_label = "C" if spread_a > spread_b else "D"
     
     return _matrix_shell(
         givens={
@@ -1390,11 +1397,12 @@ def _build_compare_distribution_spread(rng: random.Random, constraints: dict[str
             "target_measure": "compare_distribution_spread",
             "semantic_answer": correct_label,
             "answer_shape": "single_choice",
+            "curve_standard_deviations": [spread_a, spread_b],
         },
         explanation_steps=[
-            "觀察圖形，甲班與乙班的對稱中心都在 70，表示兩班的平均數相同。",
-            "乙班的分布較甲班平緩且分散，表示乙班成績的離散程度較大。",
-            "因此，乙班的標準差較大，答案選 (D)。",
+            f"觀察圖形，甲班與乙班的對稱中心都在 {mean:g}，表示兩班的平均數相同。",
+            f"{'甲' if spread_a > spread_b else '乙'}班的分布較平緩且分散，表示該班成績的離散程度較大。",
+            f"因此，{'甲' if spread_a > spread_b else '乙'}班的標準差較大，答案選 ({correct_label})。",
         ],
         answer_shape="single_choice",
         presentation_mode="single_choice",

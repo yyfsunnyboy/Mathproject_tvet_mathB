@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from random import Random
 from typing import Any
 
 from core.domain.statistics.frequency_distribution_domain import build_cumulative_frequency_matrix
@@ -23,10 +24,49 @@ def generate_cumulative_component_payload(
     component_dir = Path(component_dir)
     ctx = build_component_generate_context(component_dir)
     domain_operation = str(ctx["domain_operation"])
+    constraints = dict(ctx["constraints"])
+    if kwargs.get("vary_graph_counts") and constraints.get("graph_points"):
+        # Keep classroom boundaries and the two original reading tasks; derive
+        # every displayed point from one vector of nonnegative bin frequencies.
+        source = constraints["graph_points"]
+        rng = Random(seed)
+        counts = [rng.randint(3, 10) for _ in source[1:]]
+        total = sum(counts)
+        above = constraints.get("cumulative_direction") in {"above", "greater_than"}
+        cumulative = total if above else 0
+        points = []
+        for i, point in enumerate(source):
+            if i:
+                cumulative += (-1 if above else 1) * counts[i - 1]
+            points.append({"class_bound": int(point["class_bound"]), "cumulative_count": cumulative})
+        constraints.update(graph_points=points, total_students=total)
+    if kwargs.get("vary_table_counts"):
+        rng = Random(seed)
+        if constraints.get("class_frequencies"):
+            counts = [rng.randint(4, 14) for _ in constraints["class_frequencies"]]
+            constraints.update(class_frequencies=counts, total_students=sum(counts))
+        elif constraints.get("table_rows"):
+            counts = [rng.randint(4, 12) for _ in constraints["table_rows"]]
+            rows = []
+            expected = {}
+            cumulative = 0
+            for count, (label, source_count, source_cumulative) in zip(
+                counts, constraints["table_rows"], strict=True
+            ):
+                cumulative += count
+                new_row = [label]
+                for source, answer in ((source_count, count), (source_cumulative, cumulative)):
+                    if isinstance(source, str) and source in constraints["blank_fields"]:
+                        expected[source] = answer
+                        new_row.append(source)
+                    else:
+                        new_row.append(answer)
+                rows.append(new_row)
+            constraints.update(table_rows=rows, expected_answers=expected, total_students=sum(counts))
     matrix = build_cumulative_frequency_matrix(
         seed=seed,
         domain_operation=domain_operation,
-        constraints=dict(ctx["constraints"]),
+        constraints=constraints,
     )
     answer_type = str(matrix.get("answer_type") or "integer")
     presentation_mode = (

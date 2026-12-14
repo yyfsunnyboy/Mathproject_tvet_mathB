@@ -289,9 +289,13 @@ def test_completed_b4_next_rotates_but_keeps_original_assessment(
     assert assessment["practice_stage"] == "assessment"
     assert assessment["mastery_problem_type_id"] == starter_type
     original = assessment["question_text"]
-    if suffix == "AdditionPrinciple":
-        assert "男生 5 人" in original and "女生 8 人" in original
     assert _grade(client, sid, assessment, _correct_client_value(assessment))["mastered_types"] == basic_count + 1
+    if suffix in ("AdditionPrinciple", "PermutationOfNonDistinctObjects"):
+        assert assessment["route_mode"] == "b4_curriculum_variant"
+        original = issue(7, problem_type=starter_type)["question_text"]
+        assert assessment["question_text"] != original
+        if suffix == "AdditionPrinciple":
+            assert "男生 5 人" in original and "女生 8 人" in original
 
     page = client.get(f"/practice/{sid}")
     assert page.status_code == 200 and 'data-review="basic"' in page.text
@@ -302,7 +306,7 @@ def test_completed_b4_next_rotates_but_keeps_original_assessment(
     assert len({q["question_text"] for q in variants}) >= minimum_unique
     if source_components:
         assert {q.get("component_id") for q in variants} == source_components
-        assert len({q["question_text"] for q in variants}) == 3  # Keep published original data sets.
+        assert len({q["question_text"] for q in variants}) >= 8  # Same components, newly validated numeric data.
     else:
         numbers = [tuple(re.findall(r"\d+", q["question_text"])) for q in variants]
         assert all(a != b for a,b in zip(numbers,numbers[1:]))

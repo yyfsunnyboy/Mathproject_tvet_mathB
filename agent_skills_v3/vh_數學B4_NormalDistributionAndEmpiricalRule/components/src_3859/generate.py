@@ -14,6 +14,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     constraints = {
         "question_text": "如圖所示，有甲、乙兩班的成績直方圖，試比較兩班成績的標準差大小。",
         "textbook_example_id": 3859,
+        "vary_distribution_spread": True,
         "presentation_mode": "single_choice",
     }
     matrix = build_descriptive_statistics_matrix(

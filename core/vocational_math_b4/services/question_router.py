@@ -500,6 +500,14 @@ def generate_for_skill(
         if not entries:
             raise ValueError(f"No available problem types for skill {skill_id} after exclusions.")
 
+    if skill_id == "vh_數學B4_RepeatedPermutation" and problem_type_id == "repeated_digit_parity_written":
+        entries += [{
+            "subskill_id": "b4_ch1_repeated_digit_parity_written",
+            "problem_type_id": problem_type_id,
+            "generator_key": "b4.counting.repeated_digit_parity_written",
+            "generator_fn": counting_generators.repeated_digit_parity_written,
+        }]
+
     polygon_tasks = {
         "combination_polygon_diagonal_written": "diagonal",
         "combination_polygon_triangle_written": "triangle",

@@ -79,7 +79,8 @@
       {
         "part": "(2)",
         "prompt": "至少80分的人數有幾人",
-        "inference": "total_minus_below_cumulative_at_80",
+        "threshold": 80,
+        "inference": "total_minus_below_cumulative",
         "unit": "人"
       }
     ],

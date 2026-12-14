@@ -138,11 +138,61 @@ def test_b4_statistical_chart_component_carries_its_own_chart_and_axes():
     from importlib import import_module
 
     mod = import_module("agent_skills_v3.vh_數學B4_StatisticalChartReading")
-    for component in ("src_3884", "src_3885"):
+    for component in ("src_3884", "src_3885", "src_3886"):
         q = mod.generate(component_id=component, seed=7)
         assert "接續上題" not in q["question_text"]
         chart = q["visual_spec"]
         out = _capture_fill_texts(chart)
         assert out["ok"] is True
-        assert set(chart["headers"]) <= set(out["texts"])
-        assert {"60", "70", "80"} <= set(out["texts"])
+        assert set(chart["labels"].values()) <= set(out["texts"])
+        assert "（人）" in chart["labels"]["y_axis"]
+        expected = {"30", "40"} if component == "src_3886" else {"60", "70", "80"}
+        assert expected <= set(out["texts"])
+
+
+def _capture_geometry(spec, width=350, height=170):
+    return _node(
+        "const runtime=require(process.argv[1]);const spec=JSON.parse(process.argv[2]);"
+        "const texts=[], paths=[];let path=[];"
+        "const ctx={save(){},restore(){},beginPath(){path=[]},"
+        "moveTo(x,y){path.push(['M',x,y])},lineTo(x,y){path.push(['L',x,y])},"
+        "stroke(){if(path.length)paths.push(path.slice())},"
+        "clearRect(){},fillRect(){},setTransform(){},arc(){},fill(){},rect(){},clip(){},setLineDash(){},"
+        "fillText(t,x,y){texts.push({t:String(t),x,y,align:this.textAlign,baseline:this.textBaseline})},"
+        "measureText(t){return {width:String(t).length*6}}};"
+        "const ok=runtime.renderToContext(ctx,spec,Number(process.argv[3]),Number(process.argv[4]),{padding:10});"
+        "process.stdout.write(JSON.stringify({ok,paths,texts}));",
+        json.dumps(spec), str(width), str(height),
+    )
+
+
+def test_b4_cumulative_chart_shows_zero_without_crammed_integer_ticks():
+    points = [{"x": x, "y": y} for x, y in ((0, 0), (20, 11), (40, 75), (60, 180), (80, 350))]
+    spec = {"kind": "cumulative_frequency_graph", "data_points": points, "x_label": "x", "y_label": "y"}
+    for height in (160, 260):
+        result = _capture_geometry(spec, height=height)
+        assert result["ok"]
+        labels = [
+            item for item in result["texts"]
+            if item["align"] == "right" and item["baseline"] == "middle"
+        ]
+        assert len(labels) >= 3
+        assert labels[0]["t"] == "0"
+        assert all(label["t"].isdigit() for label in labels)
+        positions = sorted(label["y"] for label in labels)
+        assert all(b - a >= 18 for a, b in zip(positions, positions[1:]))
+
+
+def test_b4_irregular_x_spacing_does_not_break_closed_polygon():
+    import math
+
+    for n in (6, 7, 8, 9, 10):
+        points = [[math.cos(math.tau * i / n), math.sin(math.tau * i / n)] for i in range(n)]
+        spec = {"kind": "polygon", "x_range": [-1.2, 1.2], "y_range": [-1.2, 1.2],
+                "curves": [{"points": points + points[:1]}]}
+        result = _capture_geometry(spec)
+        assert result["ok"]
+        assert any(
+            [step[0] for step in path] == ["M"] + ["L"] * n and path[0][1:] == path[-1][1:]
+            for path in result["paths"]
+        )
