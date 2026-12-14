@@ -776,6 +776,43 @@ def _normalize_handwriting_transcription(value):
     return re.sub(r"\s+", "", text)
 
 
+def _handwriting_agreed_numeric_answer(first, second, primary_steps=()):
+    """Agree on the final scalar only when visible transcripts do not conflict."""
+    atom = r"[+-]?(?:[0-9]+(?:\.[0-9]+)?|[0-9]+/[0-9]+)"
+
+    def compact(value):
+        normalized = _normalize_handwriting_transcription(value)
+        return normalized.replace(r"\times", "*").replace(r"\div", "/").translate(
+            str.maketrans({"×": "*", "÷": "/", "−": "-"})
+        )
+
+    def equation_read(value, bare):
+        lines = [compact(line) for line in str(value or "").splitlines() if line.strip()]
+        if len(lines) == 2 and lines[1] == bare:
+            lines.pop()
+        if len(lines) != 1 or lines[0].count("=") != 1:
+            return ""
+        expression, rhs = lines[0].split("=", 1)
+        if rhs == bare and re.fullmatch(r"[0-9.()+*/-]+", expression) and re.search(r"[+*/-]", expression):
+            return lines[0]
+        return ""
+
+    for scalar, written in ((first, second), (second, first)):
+        bare = compact(scalar)
+        if not re.fullmatch(atom, bare):
+            continue
+        full = equation_read(written, bare)
+        if not full:
+            continue
+        # If the primary OCR also gave a full numeric line, don't let the
+        # matching result conceal a disagreement about an operator or operand.
+        known = [equation_read(step, bare) for step in primary_steps]
+        if any(known) and full != next(line for line in reversed(known) if line):
+            continue
+        return bare
+    return ""
+
+
 def _needs_handwriting_image_verification(value):
     """Verify compact answers where a vision model can easily add a glyph."""
     compact = _normalize_handwriting_transcription(value)
@@ -858,7 +895,15 @@ def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_
                 )
                 verification_data = clean_and_parse_json(verification_text)
                 verified_transcription = _handwriting_transcription_value(verification_data)
-                if (
+                agreed_numeric = _handwriting_agreed_numeric_answer(
+                    first_transcription, verified_transcription,
+                    data.get("recognized_steps") if isinstance(data.get("recognized_steps"), list) else (),
+                )
+                if agreed_numeric:
+                    # Do not replace or infer any steps. Two reads agree only
+                    # on the final number; process feedback remains separate.
+                    data["recognized_answer"] = agreed_numeric
+                elif (
                     not verified_transcription
                     or _normalize_handwriting_transcription(first_transcription)
                     != _normalize_handwriting_transcription(verified_transcription)

@@ -147,3 +147,75 @@ def test_consistent_single_digit_reaches_shared_checker(monkeypatch):
     assert checker_calls == [("3", "3")]
     assert response["is_correct"] is True
     assert response["should_record_attempt"] is True
+
+
+def test_bare_scalar_and_same_equation_rhs_reach_checker_without_changing_steps(monkeypatch):
+    result, _client = _run_analyze(monkeypatch, [
+        {"mode": "solution_with_steps", "recognized_answer": "16", "recognized_steps": ["7+9=16"], "confidence": 0.99},
+        {"recognized_answer": "7 + 9 = 16"},
+    ], expected="16")
+    assert not result.get("recognition_uncertain")
+    assert result["recognized_answer"] == "16"
+    assert result["recognized_steps"] == ["7+9=16"]
+    response = build_handwriting_check_response(
+        image_base64="ink", ctx=HandwritingCheckContext(correct_answer="16"), ai_result=result,
+        checker=lambda recognized, expected, **kwargs: recognized == expected,
+    )
+    assert response["final_answer_correct"] is True
+
+
+def test_equation_operator_disagreement_and_different_final_numbers_are_not_treated_as_agreement(monkeypatch):
+    for first, second in (("7+9=16", "7×9=16"), ("16", "7+9=15"), ("16", "7+9=16=17")):
+        result, _ = _run_analyze(monkeypatch, [
+            {"mode": "solution_with_steps", "recognized_answer": first, "confidence": 0.99},
+            {"recognized_answer": second},
+        ], expected="16")
+        assert result.get("recognition_uncertain") is True
+
+
+def test_b4_integer_arithmetic_step_is_reported_separately_from_final_answer():
+    ctx = HandwritingCheckContext(skill_id="vh_數學B4_AdditionPrinciple", correct_answer="16")
+    out = build_handwriting_check_response(
+        image_base64="ink", ctx=ctx,
+        ai_result={"mode": "solution_with_steps", "recognized_answer": "16", "confidence": 0.97,
+                   "recognized_steps": ["7×9=16"], "process_correct": True},
+        checker=lambda recognized, expected, **kwargs: recognized == expected,
+    )
+    assert out["final_answer_correct"] is True and out["process_correct"] is False
+    assert out["first_error_step"] == 1
+    assert "第 1 行" in out["feedback"]
+
+
+def test_b4_inexact_or_symbolic_steps_are_not_labeled_arithmetic_errors():
+    from core.handwriting_ai_check import _b4_first_false_exact_equation
+
+    assert _b4_first_false_exact_equation(["7 + 9 = 16", "5/3 = 1.67", "x + 2 = 5", "1/0=3"]) is None
+    assert _b4_first_false_exact_equation(["8+4=12", "12÷3=5"]) == 2
+
+
+
+def test_b4_wrong_exact_fraction_step_is_detected_even_if_ai_says_process_correct():
+    ctx = HandwritingCheckContext(skill_id="vh_數學B4_ProbabilityDefinition", correct_answer="1/4")
+    out = build_handwriting_check_response(
+        image_base64="ink", ctx=ctx,
+        ai_result={"mode": "solution_with_steps", "recognized_answer": "1/3", "confidence": 0.97,
+                   "recognized_steps": ["2 / 8 = 1 / 3", "1 / 3"], "process_correct": True},
+        checker=lambda recognized, expected, **kwargs: recognized == expected,
+    )
+    assert out["final_answer_correct"] is False and out["process_correct"] is False
+    assert out["first_error_step"] == 1
+
+
+def test_multiline_independent_read_can_repeat_same_final_line_but_cannot_hide_operator_error(monkeypatch):
+    result, _ = _run_analyze(monkeypatch, [
+        {"mode": "solution_with_steps", "recognized_answer": "7", "confidence": .99,
+         "recognized_steps": ["(5 + 7 + 9) / 3 = 7", "7"]},
+        {"recognized_answer": "(5+7+9)/3=7\n7"},
+    ], expected="7")
+    assert not result.get("recognition_uncertain")
+    conflict, _ = _run_analyze(monkeypatch, [
+        {"mode": "solution_with_steps", "recognized_answer": "16", "confidence": .99,
+         "recognized_steps": ["7+9=16", "16"]},
+        {"recognized_answer": "7×9=16\n16"},
+    ], expected="16")
+    assert conflict.get("recognition_uncertain") is True

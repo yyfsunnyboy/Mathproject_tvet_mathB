@@ -248,3 +248,72 @@ def test_reviewed_b4_static_media_requires_a_real_login(staged_app, tmp_path, mo
     good = _session(app, uid).get("/static/" + rel)
     assert good.status_code == 200 and good.data == b"isolated test asset"
     assert good.headers["Cache-Control"] == "private, no-store"
+
+
+@pytest.mark.parametrize(("suffix", "basic_count", "starter_type", "minimum_unique", "source_components"), [
+    ("AdditionPrinciple", 1, "add_principle_single_pick_assessment_choice", 3, set()),
+    ("PermutationOfNonDistinctObjects", 1, "non_distinct_digit_arrangement_assessment_choice", 3, set()),
+    ("DispersionMeasures", 2, "conceptual_dispersion_judgment", 3, {"src_3845", "src_3846", "src_3847"}),
+])
+def test_completed_b4_next_rotates_but_keeps_original_assessment(
+    staged_app, suffix, basic_count, starter_type, minimum_unique, source_components,
+):
+    import re
+
+    from models import User, db
+
+    app, _ = staged_app
+    with app.app_context():
+        user = User(username=f"staged_b4_review_{suffix}", password_hash="unused", role="student", curriculum_code="vocational")
+        db.session.add(user)
+        db.session.commit()
+        uid = user.id
+    client = _session(app, uid)
+    sid = _B4 + suffix
+    params = {"skill": sid, "mode": "type_rotation", "level": 1}
+    def issue(seed=None, **extra):
+        query = {**params, **extra}
+        if seed is not None:
+            query["gen_seed"] = seed
+        r = client.get("/get_next_question", query_string=query)
+        assert r.status_code == 200, r.get_json()
+        q = r.get_json()
+        assert "correct_answer" not in q
+        return q
+
+    for i in range(basic_count):
+        basic = issue(7)
+        assert basic["practice_stage"] == "basic"
+        assert _grade(client, sid, basic, _correct_client_value(basic))["mastered_types"] == i + 1
+    assessment = issue(7)
+    assert assessment["practice_stage"] == "assessment"
+    assert assessment["mastery_problem_type_id"] == starter_type
+    original = assessment["question_text"]
+    if suffix == "AdditionPrinciple":
+        assert "男生 5 人" in original and "女生 8 人" in original
+    assert _grade(client, sid, assessment, _correct_client_value(assessment))["mastered_types"] == basic_count + 1
+
+    page = client.get(f"/practice/{sid}")
+    assert page.status_code == 200 and 'data-review="basic"' in page.text
+    variants = [issue(seed) for seed in (31,32,33,34,35,36,37,38,39,40,41,42)]
+    assert all(q["practice_stage"] == "basic" for q in variants)
+    assert all(stored_question(q)["practice_stage_review"] for q in variants)
+    assert all(a["question_text"] != b["question_text"] for a,b in zip(variants, variants[1:]))
+    assert len({q["question_text"] for q in variants}) >= minimum_unique
+    if source_components:
+        assert {q.get("component_id") for q in variants} == source_components
+        assert len({q["question_text"] for q in variants}) == 3  # Keep published original data sets.
+    else:
+        numbers = [tuple(re.findall(r"\d+", q["question_text"])) for q in variants]
+        assert all(a != b for a,b in zip(numbers,numbers[1:]))
+        assert len(set(numbers)) >= 3
+        test_repeat = [issue(19) for _ in range(4)]
+        assert all(a["question_text"] != b["question_text"] for a,b in zip(test_repeat,test_repeat[1:]))
+    current = issue()
+    assert _grade(client, sid, current, _correct_client_value(current))["mastered_types"] == basic_count + 1
+
+    for seed in (19,83):
+        reviewed_assessment = issue(seed, review_stage="assessment")
+        assert reviewed_assessment["question_text"] == original
+        assert reviewed_assessment["practice_stage"] == "assessment"
+        assert _grade(client, sid, reviewed_assessment, _correct_client_value(reviewed_assessment))["mastered_types"] == basic_count + 1
