@@ -14,6 +14,18 @@ TEMPORARY_QUESTION_ASSET_ROOT = "uploads/question_assets"
 PRODUCTION_QUESTION_ASSET_ROOT = "static/question_assets"
 
 
+def is_reviewed_b4_private_asset(filename: str) -> bool:
+    """Match the dedicated B4 V3 static subdirectory, including on Windows."""
+    from posixpath import normpath
+
+    name = normpath(filename.replace(chr(92), "/")).strip("/").casefold()
+    return name.startswith((
+        "question_assets/vocational/longteng/數學b4/reviewed_v3/",
+        "question_assets/vocational/longteng/math_b4/reviewed_v3/",
+    ))
+
+
+
 STRONG_IMAGE_KEYWORDS = [
     "如圖",
     "下圖",

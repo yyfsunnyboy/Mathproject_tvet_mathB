@@ -25,6 +25,8 @@ def test_b4_active_membership_is_opt_in_scoped_and_fails_closed():
         s.execute(text("insert into b4_textbook_catalog_members values ('new',2), ('unused',1)"))
         assert active_b4_textbook_ids(s) == {2}
         assert filter_active_b4_textbook_rows(s, b4, rows) == [rows[1]]
+        assert filter_active_b4_textbook_rows(s, b4, rows, include_reviewed=False) == []
+
         assert filter_active_b4_textbook_rows(s, "vh_數學B1_test", rows) == rows
         s.execute(text("update b4_textbook_catalog_members set textbook_example_id=3 where version='new'"))
         assert active_b4_textbook_ids(s) == set()
@@ -78,3 +80,13 @@ def test_generator_anchor_is_versioned_and_never_transfers_grading_or_skill(tmp_
         assert active_b4_generator_source(session, generator_skill, "src_3611") is None
     engine.dispose()
     conn.close()
+
+
+def test_b4_private_assets_match_only_the_new_dedicated_directory():
+    from core.question_image_assets import is_reviewed_b4_private_asset
+
+    base = 'question_assets/vocational/longteng/'
+    assert is_reviewed_b4_private_asset(base + '數學B4/reviewed_v3/exercise.png')
+    assert is_reviewed_b4_private_asset(base + 'MATH_B4/REVIEWED_V3/exercise.png')
+    assert not is_reviewed_b4_private_asset(base + '數學B4/legacy.png')
+    assert not is_reviewed_b4_private_asset(base + '數學B3/reviewed_v3/exercise.png')
