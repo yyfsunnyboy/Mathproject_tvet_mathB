@@ -22,12 +22,20 @@
       .nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
       .nav a{border:1px solid #bacac0;color:#12432d}
       .notice{color:#69521a}
+      .option:has(input:checked){background:#e9f5ec;border-color:#206044}
+      .again{margin:0;padding:0}
+      .again button{padding:.3rem .7rem}
     </style>
 </head>
 <body><main>
     <p><a href="{{ url_for('dashboard', view='curriculum', curriculum='vocational', volume=volume) }}">返回章節列表</a></p>
     <h1>本章自我評量</h1>
     <p>{{ volume }}｜{{ chapter }}</p>
+    {% if generated_round %}
+    <form class="again" method="post" action="{{ url_for('practice.chapter_self_practice', volume=volume, chapter=chapter) }}">
+      <button name="action" value="restart">重新出一組變題</button>
+    </form>
+    {% endif %}
     {% for notice in notices %}<p class="notice">{{ notice }}</p>{% endfor %}
     {% if total %}
       <h2>第 {{ pos }} / {{ total }} 題{% if source_label %}・{{ source_label }}{% endif %}</h2>
@@ -38,8 +46,28 @@
         {% if original_image %}
           <figure><img src="{{ original_image }}" alt="{{ stem }}"></figure>
         {% else %}<p class="stem">{{ stem }}</p>{% endif %}
+        {% if variant_image %}<figure><img src="{{ variant_image }}" alt="本題的圖形"></figure>{% endif %}
+        {% if visual_spec %}
+        <figure id="chapter-visual"><canvas role="img" aria-label="題目圖形" style="width:100%"></canvas></figure>
+        <script src="{{ url_for('static', filename='js/visual_spec.js') }}"></script>
+        <script>
+          (() => {
+            const canvas = document.querySelector('#chapter-visual canvas');
+            const spec = {{ visual_spec|tojson }};
+            const width = Math.max(220, Math.round(canvas.parentElement.clientWidth));
+            if (window.VisualSpecRuntime && VisualSpecRuntime.isVisualSpecRenderable(spec)) {
+              VisualSpecRuntime.renderToCanvas(canvas, spec, {
+                width, height: Math.max(220, Math.round(width * .61)), manageCanvasSize: true,
+                visualOpacity: 1, backgroundFill: '#fff', padding: 12
+              });
+            } else {
+              canvas.parentElement.remove();
+            }
+          })();
+        </script>
+        {% endif %}
         {% for asset in assets %}<figure><img src="{{ asset.url }}" alt="本題附圖 {{ loop.index }}"></figure>{% endfor %}
-        <form method="post">
+        <form method="post" id="chapter-answer">
           <input type="hidden" name="row" value="{{ row_id }}">
           {% for option in choices %}
             <label class="option"><input type="{{ 'checkbox' if multi else 'radio' }}" name="answer" value="{{ option.key }}" {% if option.key in submitted %}checked{% endif %}> （{{ option.key }}）{{ option.text }}</label>
@@ -53,6 +81,18 @@
           {% endif %}
           <button name="action" value="reference">查看參考解法</button>
         </form>
+        {% if generated_round and not multi %}
+        <script>
+          (() => {
+            const form = document.getElementById('chapter-answer');
+            form?.addEventListener('change', (event) => {
+              if (event.target.matches('input[type="radio"][name="answer"]')) {
+                form.requestSubmit(form.querySelector('button[value="check"]'));
+              }
+            });
+          })();
+        </script>
+        {% endif %}
         {% if feedback %}<p role="status">{{ feedback }}</p>{% endif %}
         {% if solution %}<p class="reference">{{ solution }}</p>{% endif %}
       {% endif %}

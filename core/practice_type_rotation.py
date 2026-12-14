@@ -102,10 +102,13 @@ def load_section_pool(
 
     from core.chapter_self_practice_legacy import assessment_specs
 
+    from core.chapter_assessment_registry import legacy_extra_specs
+
     base = apply_b2_mastery_specs(section, list(specs))
     known = {resolve_type_key(spec)[0] for spec in base}
     supplemental = [spec for spec in assessment_specs(section) if spec["problem_type_id"] not in known]
-    return build_type_pool([*base, *supplemental])
+    new_specs = [spec for spec in legacy_extra_specs(section) if spec["problem_type_id"] not in known]
+    return build_type_pool([*base, *supplemental, *new_specs])
 
 
 def get_practice_type_pool(

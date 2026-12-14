@@ -79,6 +79,16 @@ def check_choice_label(user_answer: object, correct_answer: object, choices: Seq
         c = choice_value_to_label(correct_answer, ["A", "B", "C", "D"])
         return u is not None and c is not None and u == c
 
+    # When both sides are explicit displayed labels, selecting another option
+    # is wrong. Semantic parsing is only for pasted/typed mathematical values.
+    def explicit(value):
+        raw = _normalize_text(value).replace(" ", "")
+        return _label_to_index(raw) if re.fullmatch(r"[\(\[]?[a-d][\)\]\.]?", raw) else None
+
+    u, c = explicit(user_answer), explicit(correct_answer)
+    if u is not None and c is not None and 0 <= u < len(entries) and 0 <= c < len(entries):
+        return u == c
+
     user_semantic = resolve_choice_semantic(user_answer, choices)
     correct_semantic = resolve_choice_semantic(correct_answer, choices)
     if user_semantic is None or correct_semantic is None:

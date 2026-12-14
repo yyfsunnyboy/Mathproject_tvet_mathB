@@ -53,7 +53,11 @@ def b4_staged_types(skill_id: str) -> dict[str, str]:
     originals = {key: row[0] for key, row in b4_staged_originals(skill_id).items()}
     if set(generated).intersection(originals):
         raise ValueError(f"Duplicate generated and original B4 mastery IDs: {skill_id}")
+    from core.chapter_assessment_registry import b4_assessment_routes
+
     configured = {**generated, **originals}
+    for kind in b4_assessment_routes(skill_id):
+        configured.setdefault(kind, 'assessment')
     return {key: value for stage in _STAGE_IDS for key, value in configured.items() if value == stage}
 
 
@@ -62,6 +66,10 @@ def b4_staged_route(skill_id: str, mastery_id: str) -> tuple[str, dict[str, str]
     from core.b4_curriculum_variants import is_assessment_variant, is_variant
 
     if is_variant(skill_id, mastery_id) or is_assessment_variant(skill_id, mastery_id):
+        return mastery_id, {}
+    from core.chapter_assessment_registry import b4_assessment_routes
+
+    if mastery_id in b4_assessment_routes(skill_id):
         return mastery_id, {}
     _, runtime_id, components = _skill_rows()[skill_id][mastery_id]
     return runtime_id, dict(components)

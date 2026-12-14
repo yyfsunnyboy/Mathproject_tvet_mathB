@@ -52,7 +52,7 @@ def actual_snapshot_app(tmp_path_factory):
         mp.setenv("SECRET_KEY","b4-review-test-key-isolated-from-formal")
         mp.setattr(Config,"SQLALCHEMY_DATABASE_URI",f"sqlite:///{path.as_posix()}")
         app=create_app(production=True)
-        app.config.update(TESTING=True,SESSION_COOKIE_SECURE=False)
+        app.config.update(TESTING=True,SESSION_COOKIE_SECURE=False,CHAPTER_GENERATED_ASSESSMENT=False)
         with app.app_context():
             user=User(username="review_practice_student",password_hash="unused",role="student",curriculum_code="vocational")
             db.session.add(user)
