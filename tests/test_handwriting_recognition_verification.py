@@ -219,3 +219,30 @@ def test_multiline_independent_read_can_repeat_same_final_line_but_cannot_hide_o
         {"recognized_answer": "7×9=16\n16"},
     ], expected="16")
     assert conflict.get("recognition_uncertain") is True
+
+
+def test_b4_qa_latex_fraction_with_correct_final_waits_for_process_revision():
+    ctx = HandwritingCheckContext(skill_id="vh_數學B4_ProbabilityDefinition", correct_answer="9/10")
+    out = build_handwriting_check_response(
+        image_base64="ink", ctx=ctx, ai_result={
+            "mode": "solution_with_steps", "recognized_answer": "9/10", "confidence": .97,
+            "recognized_steps": [r"$\frac{1}{5}\times\frac{4}{5}+\frac{1}{10}=\frac{9}{10}$"],
+            "process_correct": True,
+        }, checker=lambda recognized, expected, **kwargs: recognized == expected,
+    )
+    assert out["final_answer_correct"] is True
+    assert out["process_correct"] is False and out["first_error_step"] == 1
+    assert out["completion_state"] == "needs_process_revision"
+    assert not out["should_record_attempt"] and not out["is_correct"]
+
+
+def test_b4_qa_frontends_hold_uncertain_or_process_revision_before_submitting():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    for fname in ("index.html", "adaptive_practice_v2.html"):
+        view = (root / "templates" / fname).read_text(encoding="utf8")
+        start = view.index("/api/practice/ai-check-handwriting")
+        block = view[view.index("recognition_uncertain", start):][:280]
+        assert "needs_process_revision" in block
+        assert "return" in block or "throw" in block

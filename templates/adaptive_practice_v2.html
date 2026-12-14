@@ -2842,6 +2842,9 @@
           return;
         }
         const recognizedSteps = Array.isArray(recognition.recognized_steps) ? recognition.recognized_steps : [];
+        if (["recognition_uncertain", "needs_process_revision"].includes(recognition.completion_state)) {
+          throw new Error(recognition.feedback || "請確認筆跡或修正過程，再按一次 AI 檢查。");
+        }
         if (recognition.completion_state === "in_progress") {
           const partialWork = normalizedAnswer;
           const hasAnswer = partialWork && typeof partialWork === "object"
