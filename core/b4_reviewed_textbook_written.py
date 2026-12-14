@@ -12,6 +12,7 @@ _FIELD_TYPES = {
     "expanded": ("expression_equivalence_checker", "algebraic_equivalent"),
     "set": ("solution_set_checker", "unordered_solution_set"),
     "text": ("text_short_checker", "normalized_text"),
+    "finite_listing": ("b4_finite_listing_checker", "b4_finite_listing"),
 }
 
 
@@ -39,13 +40,20 @@ def resolve_b4_written_entry(row: Any) -> dict | None:
         and review.get("source_sha256") == hashlib.sha256(source.encode("utf-8")).hexdigest()
     ):
         return hold
+    adaptation = None
     if review.get("mode") == "reference":
         steps = review.get("reference_solution")
         if not isinstance(steps, list) or not 1 <= len(steps) <= 8 or any(
             not isinstance(step, str) or not 1 <= len(step.strip()) <= 360 for step in steps
         ):
             return hold
-        return {"mode": "ungraded", "skill_id": skill, "reference_solution": [step.strip() for step in steps]}
+        hold = {"mode": "ungraded", "skill_id": skill, "reference_solution": [step.strip() for step in steps]}
+        from core.b4_reference_grade_specs import find_reference_grade_spec
+
+        adaptation = find_reference_grade_spec(anchor_id, review)
+        if not adaptation:
+            return hold
+        review = adaptation
     fields = review.get("fields")
     if not isinstance(fields, list) or not 1 <= len(fields) <= 16:
         return hold
@@ -62,11 +70,21 @@ def resolve_b4_written_entry(row: Any) -> dict | None:
         parts.append({
             "key": f"part_{i}", "label": label.strip(), "expected_answer": value.strip(),
             "checker_key": checker, "checker": checker, "equivalence_type": equivalence,
-            "answer_type": "expression" if kind == "expanded" else kind,
+            "answer_type": {"expanded": "expression", "finite_listing": "text"}.get(kind, kind),
+            **({"input_type": "text"} if kind in {"finite_listing", "text"} else {}),
             **({"required_form": "expanded_polynomial"} if kind == "expanded" else {}),
             **({"solution_members": "exact_rational"} if kind == "set" else {}),
         })
     entry = {"mode": "graded", "skill_id": skill, "b4_reviewed_original_written": True}
+    if adaptation:
+        from core.b4_reference_grade_specs import reflection_reference
+
+        entry.update({
+            "reviewed_practice_adaptation": True,
+            "practice_prompt_override": str(adaptation.get("prompt") or ""),
+            "practice_prompt_append": str(adaptation.get("append") or ""),
+            "practice_reflection_reference": reflection_reference(anchor_id) if adaptation.get("partial") is True else "",
+        })
     table = review.get("table")
     if table is None and len(parts) == 1 and parts[0]["answer_type"] != "text":
         part = parts[0]

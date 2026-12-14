@@ -27,6 +27,7 @@ SUPPORTED_PART_CHECKERS = frozenset(
         "free_response_drawing_checker",
         "rational_between_bounds_checker",
         "solution_set_checker",
+        "b4_finite_listing_checker",
         "text_short_checker",
         "text_checker",
         "ordered_inequality_checker",
@@ -208,6 +209,10 @@ def _check_part(
         if res.get("system_error"):
             raise RuntimeError(str(res.get("reason") or "grading system error"))
         return bool(res.get("correct"))
+    if checker_key == "b4_finite_listing_checker" or equiv == "b4_finite_listing":
+        from core.checkers.b4_finite_listing_checker import check_finite_listing
+
+        return check_finite_listing(student_answer, expected_answer)
     if checker_key in {"numeric_checker", "integer_checker"} or equiv in {"numeric_exact", "numeric_equivalence", "numeric_equal"}:
         return _check_numeric_equivalent(student_answer, expected_answer)
     if checker_key in {"rational_checker", "fraction_checker"} or equiv in {"rational_equivalent", "fraction_equal"}:
