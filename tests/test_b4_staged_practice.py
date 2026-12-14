@@ -231,3 +231,20 @@ def test_previously_loaded_b4_histogram_does_not_reach_ai(staged_app, monkeypatc
     }, None))
     r = client.post("/check_answer", json={"skill_id": sid, "question_uid": "old-drawing", "answer": "[drawing]"})
     assert r.status_code == 422 and r.get_json()["error_code"] == "B4_ITEM_UNAVAILABLE"
+
+
+def test_reviewed_b4_static_media_requires_a_real_login(staged_app, tmp_path, monkeypatch):
+    app, uid = staged_app
+    rel = "question_assets/vocational/longteng/數學B4/reviewed_v3/probe.png"
+    asset = tmp_path / rel
+    asset.parent.mkdir(parents=True)
+    asset.write_bytes(b"isolated test asset")
+    monkeypatch.setattr(app, "static_folder", str(tmp_path))
+    assert app.test_client().get("/static/" + rel).status_code == 404
+    guest = app.test_client()
+    with guest.session_transaction() as state:
+        state["guest_demo"] = True
+    assert guest.get("/static/" + rel).status_code == 404
+    good = _session(app, uid).get("/static/" + rel)
+    assert good.status_code == 200 and good.data == b"isolated test asset"
+    assert good.headers["Cache-Control"] == "private, no-store"

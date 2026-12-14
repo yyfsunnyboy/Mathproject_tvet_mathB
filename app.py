@@ -220,6 +220,27 @@ def create_app(*, production: bool | None = None):
     app.register_blueprint(practice_bp) # 註冊練習用的 blueprint，沒有前綴
     app.register_blueprint(live_show_bp) # 註冊科展展演用的 blueprint
 
+    def _is_private_reviewed_asset():
+        from core.question_image_assets import is_reviewed_b4_private_asset
+
+        return request.endpoint == "static" and is_reviewed_b4_private_asset(
+            (request.view_args or {}).get("filename", "")
+        )
+
+    @app.before_request
+    def _private_b4_assets_require_login():
+        if _is_private_reviewed_asset():
+            from core.guest_demo import is_guest_demo
+
+            if not current_user.is_authenticated or is_guest_demo():
+                abort(404)
+
+    @app.after_request
+    def _private_b4_assets_prevent_shared_cache(response):
+        if _is_private_reviewed_asset():
+            response.headers["Cache-Control"] = "private, no-store"
+        return response
+
     from core.guest_demo import install_guest_demo
     install_guest_demo(app, db)
 

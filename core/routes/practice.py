@@ -492,7 +492,8 @@ def _select_textbook_example_for_skill(skill_id: str, example_id: int | None = N
 
         query = query.filter_by(source_curriculum="vocational", source_volume="數學B4")
         rows = sort_textbook_rows(
-            filter_active_b4_textbook_rows(db.session, skill_id, query.all()), skill_id=skill_id,
+            filter_active_b4_textbook_rows(db.session, skill_id, query.all(), include_reviewed=not is_guest_demo()),
+            skill_id=skill_id,
         )
     else:
         rows = query.order_by(TextbookExample.id.asc()).all()
@@ -533,6 +534,12 @@ def _build_textbook_example_practice_response(
     from core.textbook_source_dependency import (
         STATUS_RESOLVED, compose_practice_stem, merge_image_assets, resolve_for_model_row, standalone_blocked,
     )
+
+    if is_guest_demo() and skill_id.startswith("vh_數學B4_"):
+        from core.b4_textbook_catalog import is_reviewed_b4_catalog_row
+
+        if is_reviewed_b4_catalog_row(db.session, te.id):
+            return jsonify(error="authentication_required", message="請登入後練習新版 B4。"), 401
 
     dependency = resolve_for_model_row(te)
     if standalone_blocked(dependency):
@@ -3276,7 +3283,8 @@ def next_question():
 
             _order_rows = [
                 row for row in filter_active_b4_textbook_rows(
-                    db.session, skill_id, _TextbookExample.query.filter_by(skill_id=skill_id).all()
+                    db.session, skill_id, _TextbookExample.query.filter_by(skill_id=skill_id).all(),
+                    include_reviewed=not is_guest_demo(),
                 )
                 if _textbook_choice_allowed(skill_id, row.id)
             ]

@@ -44,11 +44,23 @@ def active_b4_textbook_ids(session: Any) -> frozenset[int] | None:
     return rows
 
 
-def filter_active_b4_textbook_rows(session: Any, skill_id: str, rows: Iterable[Any]) -> list[Any]:
+def is_reviewed_b4_catalog_row(session: Any, row_id: int) -> bool:
+    if not session.execute(text(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='b4_textbook_catalog_members'"
+    )).first():
+        return False
+    return session.execute(text(
+        "SELECT 1 FROM b4_textbook_catalog_members WHERE textbook_example_id=:row_id"
+    ), {"row_id": row_id}).first() is not None
+
+
+def filter_active_b4_textbook_rows(
+    session: Any, skill_id: str, rows: Iterable[Any], *, include_reviewed: bool = True,
+) -> list[Any]:
     """Filter ordinary B4 textbook rotation, not explicit historical requests."""
     if not str(skill_id).startswith("vh_數學B4_"):
         return list(rows)
-    active = active_b4_textbook_ids(session)
+    active = active_b4_textbook_ids(session) if include_reviewed else None
     staged: frozenset[int] = frozenset()
     if active is None and session.execute(text(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='b4_textbook_catalog_members'"
