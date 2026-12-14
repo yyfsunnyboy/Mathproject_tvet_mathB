@@ -1098,7 +1098,7 @@ def chapter_self_practice():
     from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice, reviewed_choice_set_matches
     from core.b4_textbook_catalog import active_b4_textbook_ids
     from core.chapter_self_practice import build_chapter_plan
-    from core.chapter_assessment_generators import _render_variant, legacy_source_by_number
+    from core.chapter_assessment_generators import build_variant, legacy_source_by_number
     from core.checkers.math_input_normalization import parse_exact_number
     from core.gencode.v3_presentation_inference import split_question_stem_and_abcd_choices
     from core.question_image_assets import list_student_image_assets_from_notes
@@ -1117,7 +1117,8 @@ def chapter_self_practice():
     from core.chapter_self_practice_legacy import read_chapter, read_chapter_exams
 
     legacy_originals = [] if is_b4 else read_chapter(volume, chapter)
-    if not is_b4 and not legacy_originals:
+    shared_page = bool(current_app.config.get("CHAPTER_GENERATED_ASSESSMENT"))
+    if not is_b4 and not legacy_originals and not shared_page:
         return redirect(url_for("practice.adaptive_practice_page", mode="single", skill_ids=chapter,
                                 curriculum="vocational", volume=volume))
     active = active_b4_textbook_ids(db.session) if is_b4 and not is_guest_demo() else None
@@ -1146,12 +1147,28 @@ def chapter_self_practice():
         missing = sorted(set(plan.missing_textbook_numbers + plan.ambiguous_textbook_numbers))
         context["notices"].append("課本待補或待核對題號：" + "、".join(map(str, missing)))
     if not question:
-        return render_template("chapter_self_practice.html", **context)
+        return render_template("chapter_self_practice.html", **context), 404
     row = question.row
-    if current_app.config.get("CHAPTER_GENERATED_ASSESSMENT") and question.source == "textbook":
-        if not is_b4 and not getattr(row, "assessment", None):
-            row = legacy_source_by_number(row, legacy_rows) or row
-        return _render_variant(row, context)
+    if shared_page:
+        from secrets import token_hex
+        from core.chapter_self_practice import _chapter
+
+        chapter_key = f"{volume[-2:]}-{_chapter(chapter)}"
+        rounds = dict(session.get("chapter_assessment_rounds") or {})
+        if not rounds.get(chapter_key) or request.method == "POST" and request.form.get("action") == "restart":
+            rounds[chapter_key] = token_hex(12)
+            session["chapter_assessment_rounds"] = rounds
+            if request.method == "POST":
+                return redirect(url_for("practice.chapter_self_practice", volume=volume, chapter=chapter))
+        if question.source == "textbook":
+            if not is_b4 and not getattr(row, "assessment", None):
+                row = legacy_source_by_number(row, legacy_rows) or row
+            prepared = build_variant(row, round_id=rounds[chapter_key], key=chapter_key, position=pos)
+            label = "評量變題"
+        else:
+            prepared = _chapter_exam_for_index(row, volume, chapter, question.label, exam_chapters)
+            label = question.label
+        return _render_chapter_practice_index(context, prepared, label)
     if getattr(row, "reviewed_image", None):
         feedback = solution = None
         # The teacher answer stays server-side until the student requests it.
@@ -1223,6 +1240,116 @@ def chapter_self_practice():
     return render_template("chapter_self_practice.html", **context, row_id=row.id,
                            stem=stem or raw_stem, assets=assets, choices=choices,
                            multi=multi, can_check=can_check, feedback=feedback, solution=solution)
+
+
+def _chapter_exam_for_index(row, volume, chapter, source_label, exam_chapters):
+    """Verified historical choice questions, with original diagrams when required."""
+    from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice
+    from core.chapter_self_practice import _chapter
+    from core.gencode.v3_presentation_inference import split_question_stem_and_abcd_choices
+    from core.question_image_assets import list_student_image_assets_from_notes
+    from core.textbook_source_dependency import compose_practice_stem, merge_image_assets, resolve_for_model_row, standalone_blocked
+
+    skill_id = row.skill_id or next((
+        sid for sid, ch in sorted(exam_chapters.items()) if _chapter(ch) == _chapter(chapter)
+    ), f"vh_{volume}_ChapterAssessment")
+    answer_type = "single_choice"
+    if getattr(row, "reviewed_image", None):
+        stem, options, _ = split_question_stem_and_abcd_choices(row.problem_text)
+        # The verified image includes the options; fallback buttons retain their original labels.
+        choices = options or [{"key": key, "label": key, "text": f"選項 {key}"} for key in "ABCD"]
+        correct = row.correct_answer
+        image = url_for("practice.chapter_self_practice_image", volume=volume, chapter=chapter, item=-row.id)
+        assets = [{"url": image, "placement": "question", "alt": source_label}]
+        solution = row.reference_solution
+    else:
+        dependency = resolve_for_model_row(row)
+        if not _textbook_choice_allowed(skill_id, row.id) or standalone_blocked(dependency):
+            return None
+        raw_stem = compose_practice_stem(dependency, row.problem_text)
+        required, reviewed = resolve_reviewed_b4_choice(row, raw_stem)
+        if reviewed:
+            stem, choices = reviewed["stem"], reviewed["choices"]
+            correct, answer_type = reviewed["correct_answer"], reviewed["answer_type"]
+        elif not required and volume != "數學B4":
+            stem, choices, _ = split_question_stem_and_abcd_choices(raw_stem)
+            match = re.fullmatch(r"[（(]?\\s*([A-D])\\s*[）)]?", str(row.correct_answer or "").strip(), re.I)
+            correct = match[1].upper() if match else None
+        else:
+            return None
+        assets = merge_image_assets(list_student_image_assets_from_notes(row.notes), dependency)
+        solution = row.detailed_solution
+    if not choices or not correct:
+        return None
+    return skill_id, {
+        "question_text": stem or row.problem_text, "choices": choices, "correct_answer": correct,
+        "answer_type": answer_type, "presentation_mode": answer_type,
+        "problem_type_id": "chapter_historical_choice", "image_assets": assets,
+        "reference_solution": solution, "chapter_historical": True,
+    }
+
+
+def _render_chapter_practice_index(context, prepared, label):
+    from core.practice_student_payload import student_question_payload
+
+    volume, chapter, pos, total = (context[key] for key in ("volume", "chapter", "pos", "total"))
+    args = {"volume": volume, "chapter": chapter}
+    chapter_mode = {
+        "label": label, "pos": pos, "total": total,
+        "restart_url": url_for("practice.chapter_self_practice", **args),
+        "previous_url": url_for("practice.chapter_self_practice", **args, item=pos - 1) if pos > 1 else "",
+        "next_url": url_for("practice.chapter_self_practice", **args, item=pos + 1) if pos < total else "",
+        "dashboard_url": url_for("dashboard", view="curriculum", curriculum="vocational", volume=volume),
+    }
+    if not prepared:
+        return render_template("index.html", chapter_assessment=chapter_mode,
+                               chapter_question={"error": "本題暫時無法載入，請重新整理或前往下一題。"},
+                               prereq_skills=[], practice_mode="chapter_assessment"), 503
+    skill_id, candidate = prepared
+    candidate = _finalize_practice_question_api_fields(candidate, skill_id=skill_id)
+    # This mode is trusted only when set by the server on the stored question.
+    candidate["chapter_assessment"] = True
+    candidate["practice_stage_review"] = True
+    set_current(skill_id, candidate)
+    saved = get_current()
+    candidate.update(question_uid=saved["question_uid"], question_text_hash=saved["question_text_hash"])
+    response = current_app.make_response(render_template(
+        "index.html", chapter_assessment=chapter_mode, chapter_question=student_question_payload(candidate),
+        skill_id=skill_id, skill_ch_name="本章自我評量", prereq_skills=[],
+        tutor_model_name=get_effective_model_config("tutor").get("model", "unknown"),
+        practice_mode="chapter_assessment",
+    ))
+    response.cache_control.no_store = True
+    return response
+
+
+def _grade_chapter_practice(current, student_answer, reference_only):
+    """Provide per-question feedback without any practice, mastery or mistake records."""
+    from core.gencode.answer_grading import grade_answer_for_current_question
+
+    solution = current.get("chapter_reference_solution", [])
+    answer = current.get("correct_answer")
+    display = _choice_display_label_and_text(answer, current.get("choices") or [])
+    if reference_only:
+        return jsonify(graded=False, correct=None, result="參考解法",
+                       reference_solution=[*solution, f"參考答案：{display}"])
+    if isinstance(student_answer, list):
+        student_answer = ",".join(map(str, student_answer))
+    if not isinstance(student_answer, str) or not re.fullmatch(r"[A-D](?:[,，\\s]+[A-D])*", student_answer, re.I):
+        return jsonify(correct=False, result="請選擇畫面上的選項。", question_uid=current["question_uid"])
+    if current.get("presentation_mode") == "multi_choice" or current.get("answer_type") == "multi_choice":
+        from core.b4_reviewed_textbook_choice import reviewed_choice_set_matches
+
+        okay = reviewed_choice_set_matches(student_answer, answer)
+    elif current.get("chapter_historical"):
+        # A historical question can intentionally have options of different types.
+        # Its checked label is authoritative; do not reorder or repair the original.
+        okay = student_answer.upper() == str(answer).strip().upper()
+    else:
+        result = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
+        okay = result.get("status") == "correct"
+    return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
+                   result="答對了！" if okay else "還不對，可以再試一次。")
 
 
 CHAPTER_REVIEW_NAME = "本章總複習"
@@ -4339,6 +4466,8 @@ def check_answer():
 
     skill_id = str(current.get('skill_id', current.get('skill', ''))).strip()
     question_uid = str(current.get('question_uid', body.get('question_uid', ''))).strip()
+    if current.get("chapter_assessment") is True:
+        return _grade_chapter_practice(current, user_ans, body.get("reference_only") is True)
     if _is_withheld_b4_drawing(
         current.get("component_id"), current.get("textbook_example_id"), current.get("problem_type_id")
     ):

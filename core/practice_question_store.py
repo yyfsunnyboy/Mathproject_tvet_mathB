@@ -259,6 +259,14 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "chapter_review_run_id": str(data.get("chapter_review_run_id") or "").strip(),
         "chapter_review_type_key": str(data.get("chapter_review_type_key") or "").strip(),
     }
+    if data.get("chapter_assessment") is True:
+        stored["chapter_assessment"] = True
+        stored["chapter_historical"] = data.get("chapter_historical") is True
+        solution = (data.get("reference_solution") or data.get("solution_steps")
+                    or data.get("detailed_solution") or data.get("solution") or [])
+        lines = solution.splitlines() if isinstance(solution, str) else solution
+        stored["chapter_reference_solution"] = ([str(line)[:1000] for line in lines[:12]]
+                                                if isinstance(lines, (list, tuple)) else [])
     mastery_type = str(data.get("mastery_problem_type_id") or "").strip()
     if mastery_type:
         stored["mastery_problem_type_id"] = mastery_type[:128]

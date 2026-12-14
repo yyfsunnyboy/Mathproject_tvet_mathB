@@ -13,6 +13,12 @@ from werkzeug.serving import make_server
 
 def run_browser(app, client, chromium):
     import websocket
+    from unittest.mock import patch
+
+    def tutor_fixture(prompt, *, user_question, question_context):
+        assert "第一步" in user_question
+        assert question_context.strip(), "Tutor did not receive the active question"
+        return {"reply": "先找出題目給的已知條件。", "suggested_questions": []}
     blocked={1719,1720,1723,2049,3659,4045,5060,5061,6000,6566,*range(6665,6670),6697,10080}
     for _ in range(24):
         server=make_server("127.0.0.1",0,app,threaded=True)
@@ -23,6 +29,8 @@ def run_browser(app, client, chromium):
     Thread(target=server.serve_forever,daemon=True).start()
     browser=None
     conn=None
+    tutor_patch = patch('core.routes.analysis.get_chat_response', side_effect=tutor_fixture)
+    tutor_mock = tutor_patch.start()
     with TemporaryDirectory(prefix="mathb-variant-chrome-",ignore_cleanup_errors=True) as profile:
         try:
             browser=subprocess.Popen([chromium,"--headless=new","--disable-gpu","--disable-extensions",
@@ -62,47 +70,65 @@ def run_browser(app, client, chromium):
                 cdp("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=w<450)
                 path="/chapter-self-practice?"+urlencode(dict(volume=f"數學{vol}",chapter=ch,item=pos))
                 cdp("Page.navigate",url=root+path)
-                wait(f'location.search.includes("item={pos}") && document.querySelector("h2")?.textContent.includes("第 {pos} /")')
-                wait("document.readyState === 'complete'")
+                wait(f'document.querySelector("#chapter-assessment-position")?.textContent.includes("第 {pos} 題／") && document.querySelectorAll(".choice-option").length === 4')
                 assert js("document.documentElement.scrollWidth <= window.innerWidth + 1")
-                assert js("document.querySelectorAll('.option').length===4")
+                assert js("Boolean(document.querySelector('#handwriting-canvas') && document.querySelector('#chat-send-button'))")
+                assert js("!document.querySelector('#b1-stage-panel,#chapter-review-accuracy')")
+
             cdp("Network.enable")
-            cdp("Network.setBlockedURLs",urls=["https://*"])
+            cdp("Network.setBlockedURLs", urls=["https://*"])
             key=app.config["SESSION_COOKIE_NAME"]
             cdp("Network.setCookie",name=key,value=client.get_cookie(key).value,url=root)
             cdp("Page.enable")
             open_chapter("B1",1,4,390,844)
-            item="""({stem:document.querySelector('.stem').innerText,opts:[...document.querySelectorAll('.option')].map(o=>o.innerText)})"""
+            item="""({stem:document.querySelector('#question-text').innerText,opts:[...document.querySelectorAll('.choice-option')].map(o=>o.innerText)})"""
             before=js(item)
-            assert not js("document.querySelector('img[src*=\"chapter-self-practice-image\"]')")
-            assert js("!document.querySelector('.reference')")
-            js("document.querySelector('#chapter-answer input[type=radio]').click()")
-            wait("document.querySelector('[role=status]')?.innerText?.match(/答對了|還不對/)")
+            assert "中線" in before["stem"]
+            assert not js("document.querySelector('img[src*=chapter-self-practice-image]')")
+            js("document.querySelector('.choice-option').click()")
+            wait("document.querySelector('#result-display')?.innerText?.match(/答對了|還不對/)")
             assert before==js(item)
+            js("document.querySelector('#chapter-assessment-reference').click()")
+            wait("document.querySelector('#result-display')?.innerText.includes('參考答案')")
             cdp("Page.reload")
-            wait("document.readyState === 'complete' && !!document.querySelector('.stem')")
+            wait("document.querySelectorAll('.choice-option').length === 4")
             assert before==js(item)
-            js("document.querySelector('.again button').click()")
-            wait('document.querySelector("h2")?.textContent.includes("第 1 /")')
+            js("document.querySelector('#chapter-assessment-header form button').click()")
+            wait('document.querySelector("#chapter-assessment-position")?.textContent.includes("第 1 題／")')
             open_chapter("B1",1,4,390,844)
             assert before!=js(item), "new round did not regenerate B1 median question"
-
+            js("document.querySelector('#next-question-btn').click()")
+            wait('document.querySelector("#chapter-assessment-position")?.textContent.includes("第 5 題／")')
+            open_chapter("B1",1,21,390,844)
+            wait("document.querySelector('#question-media-container img[src*=chapter-self-practice-image]')?.naturalWidth > 0")
             open_chapter("B2",1,16,390,844)
-            wait("document.querySelector('img[alt=\"本題的圖形\"]')?.naturalWidth > 0")
-            assert js("document.querySelector('.stem').innerText.includes('函數')")
+            wait("document.querySelector('#question-media-container img')?.naturalWidth > 0 || Boolean(document.querySelector('#question-media-container canvas'))")
+            open_chapter("B3",2,10,1024,768)
+            js("document.querySelector('#handwriting-canvas').scrollIntoView({block:'center'})")
+            xy=js("""(() => {const r=document.querySelector('#handwriting-canvas').getBoundingClientRect();return [Math.round(r.x+25),Math.round(r.y+32)]})()""")
+            x,y=xy
+            assert 0 < y < 730
+            cdp("Input.dispatchMouseEvent", type="mousePressed", x=x, y=y, button="left", clickCount=1)
+            cdp("Input.dispatchMouseEvent", type="mouseMoved", x=x+34, y=y+27, buttons=1)
+            cdp("Input.dispatchMouseEvent", type="mouseReleased", x=x+34, y=y+27, button="left", clickCount=1)
+            assert js("document.querySelector('#handwriting-canvas').getContext('2d').getImageData(0,0,document.querySelector('#handwriting-canvas').width,document.querySelector('#handwriting-canvas').height).data.some((v,i)=>i%4===3&&v>0)")
+            js("""document.querySelector('#chat-input').value='第一步怎麼做？';document.querySelector('#chat-send-button').click();true""")
+            wait("document.querySelector('#chat-history').innerText.includes('先找出題目給的已知條件')")
+            assert tutor_mock.call_count == 1
             open_chapter("B4",3,5,1024,768)
-            wait("document.querySelector('img[alt=\"本題的圖形\"]')?.naturalWidth > 0")
-            image=js("document.querySelector('img[alt=\"本題的圖形\"]').src")
+            wait("document.querySelector('#question-media-container img')?.naturalWidth > 0 || Boolean(document.querySelector('#question-media-container canvas'))")
+            image=js("document.querySelector('#question-media-container img')?.src || document.querySelector('#question-media-container canvas')?.toDataURL()")
             open_chapter("B4",3,6,1024,768)
-            assert image==js("document.querySelector('img[alt=\"本題的圖形\"]').src")
+            assert image==js("document.querySelector('#question-media-container img')?.src || document.querySelector('#question-media-container canvas')?.toDataURL()")
             open_chapter("B4",3,16,1024,768)
-            assert js("document.querySelectorAll('input[type=checkbox]').length===4")
-            js("document.querySelector('input[type=checkbox]').click()")
-            assert js("!document.querySelector('[role=status]')")
-            js("document.querySelector('button[value=check]').click()")
-            wait("document.querySelector('[role=status]')?.innerText?.match(/答對了|還不對/)")
+            js("document.querySelector('.choice-option[aria-pressed=false]').click()")
+            assert js("Boolean(document.querySelector('.choice-option[aria-pressed=true]'))")
+            assert js("!document.querySelector('#result-display')?.innerText")
+            js("document.querySelector('#submit-button').click()")
+            wait("document.querySelector('#result-display')?.innerText?.match(/答對了|還不對/)")
             return True
         finally:
+            tutor_patch.stop()
             if conn:conn.close()
             if browser:
                 browser.terminate();browser.wait(timeout=10)
