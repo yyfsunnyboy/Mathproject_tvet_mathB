@@ -21,6 +21,7 @@ class Config:
     包含資料庫、上傳、角色模型映射與實驗控制參數。
     """
     ENABLE_VISION_OCR_FALLBACK = True
+    CHAPTER_GENERATED_ASSESSMENT = os.environ.get("MATHB_CHAPTER_GENERATED_ASSESSMENT", "1") != "0"
     # Opt-in for an isolated B3 validation instance; never switch production by default.
     
 

@@ -172,9 +172,10 @@ def list_required_problem_types(skill_id: str) -> list[str]:
         from core.b4_practice_policy import b4_staged_types
         return list(b4_staged_types(skill_id))
     from core.chapter_self_practice_legacy import assessment_candidates
+    from core.chapter_assessment_registry import legacy_extra_routes
 
     base = _required_types_from_inventory(inventory_skill_generator_problem_types(skill_id))
-    return list(dict.fromkeys([*base, *assessment_candidates(skill_id)]))
+    return list(dict.fromkeys([*base, *assessment_candidates(skill_id), *legacy_extra_routes(skill_id)]))
 
 
 def _required_types_from_inventory(inv: dict[str, Any]) -> list[str]:
@@ -616,9 +617,10 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     inventory = inventory_skill_generator_problem_types(skill_id)
     b4 = str(skill_id or "").startswith("vh_數學B4_")
     from core.chapter_self_practice_legacy import assessment_candidates
+    from core.chapter_assessment_registry import legacy_extra_routes
 
     required = list_required_problem_types(skill_id) if b4 else list(dict.fromkeys([
-        *_required_types_from_inventory(inventory), *assessment_candidates(skill_id),
+        *_required_types_from_inventory(inventory), *assessment_candidates(skill_id), *legacy_extra_routes(skill_id),
     ]))
     total = len(required)
     rows_by_type: dict[str, Any] = {}

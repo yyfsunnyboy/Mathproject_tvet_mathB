@@ -24,6 +24,7 @@ def staged_app(tmp_path_factory):
         mp.setenv("SEED_DB_ONLY", "1")
         mp.setenv("SECRET_KEY", "test-only-b4-staged-production-key-0123456789abcdef")
         app = create_app(production=True)
+        app.config["CHAPTER_GENERATED_ASSESSMENT"] = False
         app.config.update(TESTING=True, SESSION_COOKIE_SECURE=False)
         with app.app_context():
             user = User(username="staged_b4", password_hash="unused", role="student", curriculum_code="vocational")

@@ -1082,6 +1082,8 @@ def chapter_self_practice_image():
     from core.chapter_self_practice_legacy import bank_directory, read_chapter, read_chapter_exams
     volume, chapter = request.args.get("volume", ""), request.args.get("chapter", "")
     item = request.args.get("item", type=int)
+    if current_app.config.get("CHAPTER_GENERATED_ASSESSMENT") and item is not None and item < 1000:
+        abort(404)
     source_rows = read_chapter(volume, chapter) if item is not None and item < 1000 else (read_chapter_exams(volume, chapter) or [])
     row = next((r for r in source_rows if -r.id == item), None)
     if row is None:
@@ -1096,6 +1098,7 @@ def chapter_self_practice():
     from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice, reviewed_choice_set_matches
     from core.b4_textbook_catalog import active_b4_textbook_ids
     from core.chapter_self_practice import build_chapter_plan
+    from core.chapter_assessment_generators import _render_variant, legacy_source_by_number
     from core.checkers.math_input_normalization import parse_exact_number
     from core.gencode.v3_presentation_inference import split_question_stem_and_abcd_choices
     from core.question_image_assets import list_student_image_assets_from_notes
@@ -1122,6 +1125,7 @@ def chapter_self_practice():
         TextbookExample.source_curriculum == "vocational", TextbookExample.source_volume == volume,
         TextbookExample.problem_type.in_(("self_assessment", "exam_practice")),
     ).all()
+    legacy_rows = rows
     if legacy_originals:
         verified_exams = read_chapter_exams(volume, chapter)
         rows = [*legacy_originals, *(verified_exams if verified_exams is not None
@@ -1144,6 +1148,10 @@ def chapter_self_practice():
     if not question:
         return render_template("chapter_self_practice.html", **context)
     row = question.row
+    if current_app.config.get("CHAPTER_GENERATED_ASSESSMENT") and question.source == "textbook":
+        if not is_b4 and not getattr(row, "assessment", None):
+            row = legacy_source_by_number(row, legacy_rows) or row
+        return _render_variant(row, context)
     if getattr(row, "reviewed_image", None):
         feedback = solution = None
         # The teacher answer stays server-side until the student requests it.
@@ -3140,6 +3148,21 @@ def _withheld_b4_drawing_response():
     }), 422
 
 
+def _generated_skill_assessment_response(skill_id, generated):
+    data = _prepare_runtime_session_payload(_canonicalize_route_payload(generated), skill_id, [])
+    if _question_delivery_errors(data):
+        return None
+    set_current(skill_id, data)
+    stored = get_current() or {}
+    from core.practice_type_mastery import get_skill_type_progress
+    progress = get_skill_type_progress(0 if is_guest_demo() else int(current_user.id), skill_id)
+    data.update(question_uid=stored.get("question_uid"), question_text_hash=stored.get("question_text_hash"),
+                new_question_text=data.get("question_text"), progress_mode="problem_type_mastery",
+                current_level=1, pass_target=progress["total_types"], total_types=progress["total_types"],
+                consecutive_correct=progress["mastered_count"], mastered_types=progress["mastered_count"])
+    return jsonify(student_question_payload(data, keyboard_source=data))
+
+
 @practice_bp.route('/get_next_question')
 @login_required
 def next_question():
@@ -3243,6 +3266,32 @@ def next_question():
                     problem_type = previous_type
                 else:
                     problem_type = pending_types[(pending_types.index(previous_type) + 1) % len(pending_types)]
+            if selected_stage["id"] == "assessment":
+                from core.b4_practice_policy import b4_staged_originals
+                from core.chapter_assessment_registry import generate_card_assessment
+
+                # Existing reviewed B4 originals, including historical exams,
+                # remain available from the deliberate Review Assessment mode.
+                keep_review_original = bool(review_stage and skill_id.startswith("vh_數學B4_")
+                                            and problem_type in b4_staged_originals(skill_id))
+                if not keep_review_original:
+                    seed = request.args.get("gen_seed", type=int)
+                    if seed is None:
+                        seed = random.randrange(1_000_000_000)
+                    for attempt in range(5):
+                        try:
+                            generated = generate_card_assessment(skill_id, problem_type, seed + 7919 * attempt)
+                            if not generated:
+                                break
+                            generated.update(practice_stage="assessment", practice_stage_review=bool(review_stage),
+                                             mastery_problem_type_id=problem_type)
+                            visible = _generated_skill_assessment_response(skill_id, generated)
+                        except (ValueError, RuntimeError, LookupError, TypeError):
+                            continue
+                        if visible is not None:
+                            return visible
+                    else:
+                        return _question_delivery_failure_response(skill_id, 5)
             if skill_id.startswith("vh_數學B4_"):
                 from core.b4_practice_policy import b4_staged_originals, b4_staged_route
 
@@ -3273,27 +3322,38 @@ def next_question():
             # originals must not replace an established generator or change its stage.
             legacy_types = inventory_skill_generator_problem_types(skill_id).get("usable_problem_type_ids") or []
             if normalize_type_id(problem_type) not in {normalize_type_id(t) for t in legacy_types}:
-                previous = (get_current() or {}).get("component_id")
-                pool = [(r, f"chapter_original_{r.source_volume[-2:]}_{r.chapter_number}_{-r.id}") for r in recovered]
-                row, component = random.choice([pair for pair in pool if pair[1] != previous] or pool)
-                image = url_for("practice.chapter_self_practice_image", volume=row.source_volume,
-                                chapter=row.source_chapter, item=-row.id)
-                asset = [{"url": image, "alt": "課本原題與選項"}]
-                response = {
-                    "skill_id": skill_id, "question_text": f"課本自我評量第 {-row.id} 題，請閱讀原題選出答案。",
-                    "new_question_text": f"課本自我評量第 {-row.id} 題，請閱讀原題選出答案。",
-                    "choices": [{"key": key, "text": "選項 " + key} for key in "ABCD"],
-                    "answer": row.correct_answer, "correct_answer": row.correct_answer,
-                    "answer_type": "single_choice", "answer_input_type": "single_choice",
-                    "presentation_mode": "single_choice", "answer_contract": {
-                        "checker_key": "choice_label_checker", "answer_type": "single_choice",
-                        "equivalence_type": "choice_label", "presentation_mode": "single_choice",
-                    },
-                    "component_id": component, "problem_type_id": str(problem_type),
-                    "practice_stage": "assessment", "practice_stage_review": bool(review_stage),
-                    "image_assets": asset, "visual_backed": True, "source_kind": "test",
-                    "route_mode": "legacy_reviewed_chapter_original",
-                }
+                if current_app.config.get("CHAPTER_GENERATED_ASSESSMENT"):
+                    from core.recovered_chapter_assessment_variants import generate as generate_recovered
+
+                    seed = request.args.get("gen_seed", type=int)
+                    if seed is None:
+                        seed = random.randrange(1_000_000_000)
+                    response = generate_recovered(skill_id, str(problem_type), seed)
+                    if not response:
+                        return jsonify(error="這個評量題型暫時無法出題。"), 422
+                    response.update(practice_stage="assessment", practice_stage_review=bool(review_stage))
+                else:
+                    previous = (get_current() or {}).get("component_id")
+                    pool = [(r, f"chapter_original_{r.source_volume[-2:]}_{r.chapter_number}_{-r.id}") for r in recovered]
+                    row, component = random.choice([pair for pair in pool if pair[1] != previous] or pool)
+                    image = url_for("practice.chapter_self_practice_image", volume=row.source_volume,
+                                    chapter=row.source_chapter, item=-row.id)
+                    asset = [{"url": image, "alt": "課本原題與選項"}]
+                    response = {
+                        "skill_id": skill_id, "question_text": f"課本自我評量第 {-row.id} 題，請閱讀原題選出答案。",
+                        "new_question_text": f"課本自我評量第 {-row.id} 題，請閱讀原題選出答案。",
+                        "choices": [{"key": key, "text": "選項 " + key} for key in "ABCD"],
+                        "answer": row.correct_answer, "correct_answer": row.correct_answer,
+                        "answer_type": "single_choice", "answer_input_type": "single_choice",
+                        "presentation_mode": "single_choice", "answer_contract": {
+                            "checker_key": "choice_label_checker", "answer_type": "single_choice",
+                            "equivalence_type": "choice_label", "presentation_mode": "single_choice",
+                        },
+                        "component_id": component, "problem_type_id": str(problem_type),
+                        "practice_stage": "assessment", "practice_stage_review": bool(review_stage),
+                        "image_assets": asset, "visual_backed": True, "source_kind": "test",
+                        "route_mode": "legacy_reviewed_chapter_original",
+                    }
                 # Standard question store + grader normalizes options and persists
                 # mastery only in normal card practice, never from chapter mode.
                 served = _normalize_gencode_runtime_payload(dict(response), skill_id=skill_id)
