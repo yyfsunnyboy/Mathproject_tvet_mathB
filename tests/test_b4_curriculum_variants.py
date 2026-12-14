@@ -300,3 +300,18 @@ def test_old_fixed_generator_varies_only_in_first_assessment(staged_app,skill,ki
     review=client.get(path,query_string={**params,"review_stage":"assessment"}).get_json()
     assert review["mastery_problem_type_id"]==kind and review["route_mode"]!="b4_curriculum_variant"
     assert review["question_text"] not in (q["question_text"],other["question_text"])
+
+
+def test_b4_generated_event_listing_rejects_duplicates_in_formal_grading(staged_app):
+    app, uid = staged_app
+    client = _session(app, uid)
+    skill = "vh_數學B4_SampleSpaceAndEvents"
+    kind = "event_set_listing_written"
+    result = client.get("/get_next_question", query_string={"skill": skill, "problem_type": kind, "gen_seed": 6})
+    assert result.status_code == 200
+    q = result.get_json()
+    expected = generate(skill, kind, 6)["answer"]
+    first = expected["part_2"].strip("{}").split(",")[0]
+    wrong = {**expected, "part_2": expected["part_2"].replace(first, first + "," + first, 1)}
+    assert _grade(client, skill, q, wrong)["correct"] is False
+    assert _grade(client, skill, q, expected)["correct"] is True
