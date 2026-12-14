@@ -119,3 +119,30 @@ def test_b1_phone_fee_graph_shows_units_and_the_values_students_must_read() -> N
             assert {"時間（分鐘）", "費用（元）"} <= texts
             assert {str(value) for value in payload["correct_answer"].values()} <= texts
             assert {str(point["x"]) for point in payload["visual_spec"]["breakpoints"]} <= texts
+
+
+def test_b4_cumulative_graph_passes_tick_numbers_and_units_to_canvas():
+    spec = {
+        "type": "cumulative_frequency_graph",
+        "cumulative_direction": "less_than",
+        "x_label": "成績（分）",
+        "y_label": "以下累積次數（人）",
+        "data_points": [{"x": x, "y": y} for x,y in [(40,0),(50,6),(60,14),(70,24),(80,36),(90,40)]],
+    }
+    out = _capture_fill_texts(spec)
+    assert out["ok"] is True
+    assert {"成績（分）", "以下累積次數（人）", "40", "60", "90", "0"} <= set(out["texts"])
+
+
+def test_b4_statistical_chart_component_carries_its_own_chart_and_axes():
+    from importlib import import_module
+
+    mod = import_module("agent_skills_v3.vh_數學B4_StatisticalChartReading")
+    for component in ("src_3884", "src_3885"):
+        q = mod.generate(component_id=component, seed=7)
+        assert "接續上題" not in q["question_text"]
+        chart = q["visual_spec"]
+        out = _capture_fill_texts(chart)
+        assert out["ok"] is True
+        assert set(chart["headers"]) <= set(out["texts"])
+        assert {"60", "70", "80"} <= set(out["texts"])

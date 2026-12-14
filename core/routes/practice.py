@@ -837,6 +837,16 @@ def _practice_type_rotation_pool(
 ) -> dict[str, Any] | None:
     from core.practice_type_rotation import load_section_pool
 
+    # These B4 sections provide reference/drawing exercises, not a verdict
+    # able to advance a scored chapter run. Keep their standalone entry intact.
+    if chapter_review and skill_id in {
+        "vh_數學B4_TreeDiagramCounting",
+        "vh_數學B4_PascalTriangle",
+        "vh_數學B4_FrequencyDistributionTableConstruction",
+        "vh_數學B4_HistogramsAndFrequencyPolygons",
+        "vh_數學B4_OpinionPollInterpretation",
+    }:
+        return None
     if chapter_review and is_b4_chapter2_phase6c1_deterministic_skill(skill_id):
         return load_section_pool(skill_id, specs=chap2_problem_type_specs(skill_id))
     module = mod if mod is not None else get_skill(skill_id)

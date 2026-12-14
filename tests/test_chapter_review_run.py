@@ -368,3 +368,26 @@ def test_teacher_stats_include_chapter_review_and_count_first_verdict(app):
     for stats in (by_student, by_skill):
         assert (stats.total, stats.correct) == (4, 2)
         assert stats.last_activity == t0 + timedelta(minutes=5)
+
+
+def test_b4_section_queue_excludes_read_only_drawing_and_keeps_gradable_sections(monkeypatch):
+    from core.routes import practice as routes
+
+    graded = "vh_數學B4_CumulativeFrequencyTablesAndGraphs"
+    drawing = "vh_數學B4_HistogramsAndFrequencyPolygons"
+    follow = "vh_數學B4_LinearTransformationOfData"
+    calls = []
+    def fake_get_skill(sid):
+        calls.append(sid)
+        return object()
+    def fake_load_section_pool(sid, **kwargs):
+        return {"types": {sid: []}, "reliable": True}
+    monkeypatch.setattr(routes, "get_skill", fake_get_skill)
+    monkeypatch.setattr(ptr, "load_section_pool", fake_load_section_pool)
+    rows = [_row(sid, str(i), order=i, chapter="統計", volume="數學B4")
+            for i,sid in enumerate((graded,drawing,follow), 1)]
+    monkeypatch.setattr(routes, "_practice_chapter_scope", lambda sid: (rows[0], rows))
+    _, sections = routes._chapter_review_sections(graded)
+    assert [sid for sid,_ in sections] == [graded,follow]
+    assert drawing not in calls
+    assert routes._practice_type_rotation_pool(drawing, chapter_review=False) is not None
