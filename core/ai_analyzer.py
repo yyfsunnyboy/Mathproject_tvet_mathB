@@ -902,6 +902,7 @@ def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_
                 if agreed_numeric:
                     # Do not replace or infer any steps. Two reads agree only
                     # on the final number; process feedback remains separate.
+                    data["primary_transcription"] = first_transcription
                     data["recognized_answer"] = agreed_numeric
                 elif (
                     not verified_transcription

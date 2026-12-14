@@ -48,3 +48,33 @@ def test_normal_distribution_chart_has_one_primary_image():
     assert q.get("image_base64")
     assert not (q.get("visual_spec") or {}).get("image_base64")
     assert not (q.get("table_data") or {}).get("image_base64")
+
+
+from test_b4_staged_practice import _session, staged_app
+
+
+def test_pascal_reference_is_available_after_request_only(staged_app):
+    app, uid = staged_app
+    skill = "vh_數學B4_PascalTriangle"
+    client = _session(app, uid)
+    for version, token in [(0, "1、3、3、1"), (1, "x^3")]:
+        q = client.get("/get_next_question", query_string={
+            "skill": skill, "mode": "type_rotation", "pascal_triangle_index": version,
+        }).get_json()
+        assert q["problem_type_id"] == "pascal_triangle_handwriting"
+        assert "expected_expansion" not in q and "expected_row" not in q
+        result = client.post("/check_answer", json={"skill_id": skill, "question_uid": q["question_uid"],
+            "problem_type_id": q["problem_type_id"], "answer": "", "reference_only": True}).get_json()
+        assert result["graded"] is False and any(token in s for s in result["reference_solution"]), result
+
+
+def test_b4_chart_payload_does_not_depend_on_generated_cache_mount(staged_app):
+    app, uid = staged_app
+    client = _session(app, uid)
+    q = client.get("/get_next_question", query_string={
+        "skill": "vh_數學B4_CumulativeFrequencyTablesAndGraphs", "mode": "type_rotation",
+        "component_id": "src_3830", "problem_type": "cumulative_frequency_graph_reading",
+        "gen_seed": 19,
+    }).get_json()
+    assert q["visual_spec"] or q["image_base64"]
+    assert not str(q["image_base64"]).startswith("/uploads/question_assets/generated_cache/")

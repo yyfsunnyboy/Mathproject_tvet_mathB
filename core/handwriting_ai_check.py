@@ -974,12 +974,19 @@ def _b4_first_false_exact_equation(steps: list[str]) -> int | None:
             return operations[type(node.op)](value(node.left), value(node.right))
         raise ValueError("unsupported arithmetic")
 
-    for i, line in enumerate(steps[:16], 1):
-        line = re.sub(r"\s+", "", line.translate(str.maketrans({"×": "*", "÷": "/", "−": "-"})))
+    import unicodedata
+
+    lines = [line for step in steps for line in re.split(r"\n|\\\\", step) if line.strip()]
+    for i, line in enumerate(lines[:32], 1):
+        line = unicodedata.normalize("NFKC", line)
+        line = re.sub(r"^\s*(?:第\s*\d+\s*(?:行|步)|\d{1,2}(?:[)、]|\.\s+))\s*[:：]?\s*", "", line)
+        line = re.sub(r"\s+", "", line.translate(str.maketrans({"×": "*", "÷": "/", "−": "-", "·": "*"})))
+        line = re.sub(r"\\(?:begin|end)\{(?:aligned|align\*?|gathered)\}", "", line).replace("&", "")
         if len(line) > 250:
             continue
         line = line.replace(r"\times", "*").replace(r"\cdot", "*").replace(r"\div", "/")
-        line = line.replace(r"\(", "").replace(r"\)", "").replace(r"\left", "").replace(r"\right", "").strip("$")
+        line = line.replace(r"\(", "").replace(r"\)", "").replace(r"\[", "").replace(r"\]", "")
+        line = line.replace(r"\left", "").replace(r"\right", "").strip("$。；;")
         line = re.sub(r"\\(?:d|t)?frac\{([+-]?\d+)\}\{([+-]?\d+)\}", r"(\1/\2)", line)
         if not (len(line) <= 60 and re.fullmatch(r"[0-9()+*/-]+=(?:[+-]?[0-9]+(?:/[0-9]+)?|\([+-]?[0-9]+/[+-]?[0-9]+\))", line)):
             continue
@@ -1107,7 +1114,21 @@ def build_handwriting_check_response(
     process_correct = normalized["process_correct"]
     verified_arithmetic_error = None
     if str(ctx.skill_id).startswith("vh_數學B4_") and confidence >= LOW_CONFIDENCE_THRESHOLD:
-        verified_arithmetic_error = _b4_first_false_exact_equation(normalized["recognized_steps"])
+        # Vision can put the actual equation in recognized_latex/raw text
+        # while recognized_steps contains only the final line or a summary.
+        raw = ai_result if isinstance(ai_result, dict) else {}
+        arithmetic_sources = [normalized["recognized_steps"]]
+        for transcription in (
+            normalized["recognized_latex"], raw.get("recognized_text"),
+            raw.get("recognized_expression"), raw.get("recognized_answer"),
+            raw.get("primary_transcription"), raw.get("expression"),
+        ):
+            if isinstance(transcription, str) and transcription.strip():
+                arithmetic_sources.append([transcription])
+        verified_arithmetic_error = next(
+            (err for lines in arithmetic_sources if (err := _b4_first_false_exact_equation(lines)) is not None),
+            None,
+        )
         if verified_arithmetic_error is not None:
             process_correct = False
             if not normalized["first_error_step"] or verified_arithmetic_error <= normalized["first_error_step"]:

@@ -246,3 +246,18 @@ def test_b4_qa_frontends_hold_uncertain_or_process_revision_before_submitting():
         block = view[view.index("recognition_uncertain", start):][:280]
         assert "needs_process_revision" in block
         assert "return" in block or "throw" in block
+
+
+def test_b4_remote_retest_exact_equation_in_latex_not_steps_then_resubmit():
+    ctx = HandwritingCheckContext(skill_id="vh_數學B4_ConditionalProbability", correct_answer="7/10")
+    ai = {"mode": "final_answer_only", "recognized_answer": "7/10", "recognized_steps": [],
+          "recognized_latex": r"\[\begin{aligned}\frac{3}{10}\times\frac{1}{2}+\frac{1}{10}&=\frac{7}{10}\end{aligned}\]",
+          "confidence": .95, "process_correct": True}
+    def grade(payload):
+        return build_handwriting_check_response(image_base64="ink", ctx=ctx, ai_result=payload,
+            checker=lambda recognized, expected, **_: recognized == expected)
+    out = grade(ai)
+    assert out["completion_state"] == "needs_process_revision"
+    assert out["first_error_step"] == 1 and out["process_correct"] is False
+    assert not out["should_record_attempt"]
+    assert grade({**ai, "recognized_latex": r"1-\frac{3}{10}=\frac{7}{10}"})["is_correct"] is True
