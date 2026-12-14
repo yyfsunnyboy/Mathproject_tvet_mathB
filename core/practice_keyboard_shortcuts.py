@@ -105,6 +105,14 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
             groups.append("function")
     if re.search(r"(?:\b(?:acos|asin|atan|arccos|arcsin|arctan)\b)", answer_text):
         groups.append("inverse_trig")
+    if is_b4 and (
+        "set" in modes or "空集合" in prompt or
+        isinstance(parts, list) and any(
+            isinstance(part, dict) and str(part.get("answer_type") or "") == "set"
+            for part in parts
+        )
+    ):
+        groups.append("set_braces")
     if "solution_set" in modes or re.search(r"無解|∅|\\emptyset", prompt_and_answer) or has_relation:
         groups.append("sets")
     if is_b4 and ("%" in answer_text or "％" in answer_text):

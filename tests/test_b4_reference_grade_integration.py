@@ -234,3 +234,62 @@ def test_browser_actual_frequency_table_shows_missing_wrong_and_correct(browser,
     fill(expected)
     tab.js("document.getElementById('submit-button').click(); true")
     tab.wait("window.gradeSignals.some(x=>x.correct===true)")
+
+
+def test_landscape_frequency_table_focus_follows_active_cell(browser, actual_snapshot_app):
+    base, tab = browser
+    tab.call("Emulation.setDeviceMetricsOverride", width=1024, height=768, deviceScaleFactor=1, mobile=False)
+    anchor = "vocational_math_B4_3-2_example_001_001"
+    _open(tab, base, "FrequencyDistributionTableConstruction", textbook_example_id=actual_snapshot_app[2][anchor])
+    fields = "Array.from(document.querySelectorAll('#question-media-container input.table-fill-input')).map(x=>x.nextElementSibling)"
+    tab.wait(f"{fields}.length === 8 && {fields}.every(x=>x?.tagName==='MATH-FIELD')")
+    tab.js(f"{fields}[0].scrollIntoView({{block:'center'}}); true")
+    x,y=tab.js(f"""(() => {{const r={fields}[0].getBoundingClientRect();
+        return [r.left + r.width / 2, r.top + r.height / 2];}})()""")
+    for event in ("mousePressed", "mouseReleased"):
+        tab.call("Input.dispatchMouseEvent", type=event, x=x, y=y, button="left", clickCount=1)
+    tab.wait("Boolean(document.querySelector('.ml-drawer-open'))")
+    next_key = "[...document.querySelectorAll('.ml-drawer-open button')].find(b=>b.textContent.includes('下一格'))"
+    for i in range(8):
+        if i:
+            tab.js(f"{next_key}.dispatchEvent(new PointerEvent('pointerdown',{{bubbles:true}})); true")
+        tab.wait(f"""(() => {{
+            const cell = {fields}[{i}];
+            const r = cell.getBoundingClientRect();
+            const drawer = document.querySelector('.ml-drawer-open').getBoundingClientRect();
+            return cell.classList.contains('ml-active-field') && r.top >= 0 && r.bottom <= drawer.top;
+        }})()""")
+    assert tab.wait("Boolean([...document.querySelectorAll('.ml-drawer-open button')].find(b=>b.textContent.includes('提交'))?.getBoundingClientRect().height)")
+    tab.js("""(() => {
+        const b=document.getElementById('submit-button');
+        const pane=b.closest('.practice-area');
+        const drawer=document.querySelector('.ml-drawer-open');
+        pane.scrollTop += Math.max(0,b.getBoundingClientRect().bottom-drawer.getBoundingClientRect().top+12);
+        return true;
+    })()""")
+    tab.wait("""document.querySelector('#submit-button').getBoundingClientRect().bottom
+                <= document.querySelector('.ml-drawer-open').getBoundingClientRect().top""")
+    set_anchor = "vocational_math_B4_2-1_example_006_011"
+    _open(tab, base, "SampleSpaceAndEvents", textbook_example_id=actual_snapshot_app[2][set_anchor])
+    fields = "[...document.querySelectorAll('#subquestions-container input.multi-part-input')].map(x=>x.nextElementSibling)"
+    tab.wait(f"{fields}[0]?.tagName==='MATH-FIELD'")
+    tab.js(f"{fields}[0].scrollIntoView({{block:'center'}}); true")
+    x,y=tab.js(f"""(() => {{const r={fields}[0].getBoundingClientRect();
+        return [r.left + r.width / 2, r.top + r.height / 2];}})()""")
+    for event in ("mousePressed", "mouseReleased"):
+        tab.call("Input.dispatchMouseEvent", type=event, x=x, y=y, button="left", clickCount=1)
+    tab.wait("Boolean(document.querySelector('.ml-drawer-open'))")
+    tab.js("""(() => {
+        const fire = b => b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+        fire(document.querySelector('.ml-drawer-tab[data-tab=fn]'));
+        const keys = [...document.querySelectorAll('.ml-drawer-panel.active .ml-key')];
+        fire(keys.find(b=>b.textContent==='{'));
+        fire(keys.find(b=>b.textContent==='}'));
+        return true;
+    })()""")
+    actual = tab.js(f"{fields}.filter(x=>x?.tagName==='MATH-FIELD').map(x=>[x.value,x.previousElementSibling.value,x.classList.contains('ml-active-field')])")
+    assert any(item[1]=="{}" for item in actual), [x for x in actual if x[0] or x[1] or x[2]]
+    assert tab.js("""(() => {
+        const m=window.mathliveLatexToPlain, l=window.plainToMathliveLatex;
+        return m(l('{}'))==='{}' && m(l('{2,4}'))==='{2,4}' && m(l('{{},{1}}'))==='{{},{1}}';
+    })()""")

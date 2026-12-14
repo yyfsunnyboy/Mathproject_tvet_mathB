@@ -34,7 +34,7 @@ def answer_parts(items):
             "checker": checker, "checker_key": checker, "equivalence_type": equiv,
             "answer_type": "expression" if kind == "expanded" else kind,
             **({"required_form": "expanded_polynomial"} if kind == "expanded" else {}),
-            **({"solution_members": "exact_rational"} if kind == "set" else {}),
+            **({"solution_members": "exact_rational", "reject_duplicate_members": True} if kind == "set" else {}),
         })
     if len(parts) == 1 and parts[0]["answer_type"] != "text":
         return items[0][1], {k: v for k, v in parts[0].items() if k not in {"key", "label", "expected_answer"}}

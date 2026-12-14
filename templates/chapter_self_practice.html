@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>本章自我評量｜{{ volume }}</title>
+    <script>
+      window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+      *{box-sizing:border-box}
+      body{font:1rem/1.7 system-ui,sans-serif;background:#f5f7f5;color:#193126;margin:0;padding:1rem}
+      main{max-width:54rem;margin:auto;background:white;border-radius:1rem;padding:clamp(1rem,4vw,2rem)}
+      h1,h2,p{margin:0 0 .65rem}
+      .stem,.option,.reference{white-space:pre-wrap;overflow-wrap:anywhere}
+      .option{display:block;margin:.4rem 0;padding:.4rem .75rem;border:1px solid #bacac0;border-radius:.4rem}
+      figure{margin:1rem 0} img{max-width:100%;height:auto}
+      button,input[type=text]{font:inherit}
+      button,.nav a{padding:.5rem .9rem;display:inline-block;border-radius:.4rem}
+      button{border:1px solid #206044;color:#12432d;background:#e9f5ec;cursor:pointer}
+      .nav{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem}
+      .nav a{border:1px solid #bacac0;color:#12432d}
+      .notice{color:#69521a}
+    </style>
+</head>
+<body><main>
+    <p><a href="{{ url_for('dashboard', view='curriculum', curriculum='vocational', volume=volume) }}">返回章節列表</a></p>
+    <h1>本章自我評量</h1>
+    <p>{{ volume }}｜{{ chapter }}</p>
+    {% for notice in notices %}<p class="notice">{{ notice }}</p>{% endfor %}
+    {% if total %}
+      <h2>第 {{ pos }} / {{ total }} 題{% if source_label %}・{{ source_label }}{% endif %}</h2>
+      {% if unavailable %}
+        <p>這題的完整資料尚未核對，可以先練下一題。</p>
+      {% else %}
+        <p class="stem">{{ stem }}</p>
+        {% for asset in assets %}<figure><img src="{{ asset.url }}" alt="本題附圖 {{ loop.index }}"></figure>{% endfor %}
+        <form method="post">
+          <input type="hidden" name="row" value="{{ row_id }}">
+          {% for option in choices %}
+            <label class="option"><input type="{{ 'checkbox' if multi else 'radio' }}" name="answer" value="{{ option.key }}" {% if option.key in submitted %}checked{% endif %}> （{{ option.key }}）{{ option.text }}</label>
+          {% else %}
+            {% if can_check %}<label>作答 <input type="text" name="answer" value="{{ submitted[0] if submitted else '' }}" autocomplete="off"></label>{% endif %}
+          {% endfor %}
+          {% if can_check %}
+            <button name="action" value="check">檢查答案</button>
+          {% else %}
+            <p class="notice">本題尚無已核對的自動檢查答案。</p>
+          {% endif %}
+          <button name="action" value="reference">查看參考解法</button>
+        </form>
+        {% if feedback %}<p role="status">{{ feedback }}</p>{% endif %}
+        {% if solution %}<p class="reference">{{ solution }}</p>{% endif %}
+      {% endif %}
+      <nav class="nav" aria-label="題目導覽">
+        {% if pos > 1 %}<a href="{{ url_for('practice.chapter_self_practice', volume=volume, chapter=chapter, item=pos-1) }}">上一題</a>{% endif %}
+        {% if pos < total %}<a href="{{ url_for('practice.chapter_self_practice', volume=volume, chapter=chapter, item=pos+1) }}">下一題</a>{% else %}<a href="{{ url_for('dashboard', view='curriculum', curriculum='vocational', volume=volume) }}">練習完畢，返回章節列表</a>{% endif %}
+      </nav>
+    {% else %}
+      <p>本章暫無可顯示的題目。</p>
+    {% endif %}
+</main></body>
+</html>

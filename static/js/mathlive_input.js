@@ -167,6 +167,8 @@
 
     const EXPLICIT_SPACE = '\uE000';
     const SPACE_LATEX = '\\enspace';
+    const VISIBLE_OPEN_BRACE = '\uE001';
+    const VISIBLE_CLOSE_BRACE = '\uE002';
 
     function mathliveLatexToPlain(latex) {
         if (latex == null) return '';
@@ -184,7 +186,8 @@
         s = s.replace(/\\left\s*\(/g, '(').replace(/\\right\s*\)/g, ')');
         s = s.replace(/\\left\s*\[/g, '[').replace(/\\right\s*\]/g, ']');
         s = s.replace(/\\left\s*\|/g, '|').replace(/\\right\s*\|/g, '|');
-        s = s.replace(/\\left\s*\\\{/g, '{').replace(/\\right\s*\\\}/g, '}');
+        s = s.replace(/(?:\\left\s*)?\\\{/g, VISIBLE_OPEN_BRACE)
+            .replace(/(?:\\right\s*)?\\\}/g, VISIBLE_CLOSE_BRACE);
         s = s.replace(/\\left\s*\./g, '').replace(/\\right\s*\./g, '');
 
         // Recursively handle fractions, roots, exponents
@@ -218,13 +221,15 @@
         // Clean stray grouping braces when no LaTeX commands remain
         s = s.replace(/\{([^{}]+)\}/g, '$1');
         s = s.replace(/\s+/g, '');
-        return s.replaceAll(EXPLICIT_SPACE, ' ');
+        return s.replaceAll(EXPLICIT_SPACE, ' ')
+            .replaceAll(VISIBLE_OPEN_BRACE, '{').replaceAll(VISIBLE_CLOSE_BRACE, '}');
     }
 
     function plainToMathliveLatex(plain) {
         if (plain == null) return '';
         let s = String(plain).replace(/ /g, EXPLICIT_SPACE);
         if (!s) return '';
+        s = s.replace(/[{}]/g, brace => '\\' + brace);
         s = s.replace(/\bpi\b/g, '\\pi');
         s = s.replace(/∅/g, '\\emptyset ');
         s = s.replace(/\btheta\b/g, '\\theta');
@@ -284,6 +289,8 @@
         other_variables: literalKeys('p', 'r', 's', 't', 'u', 'v'),
         function: literalKeys('f'),
         sets: [namedKey('∅', '\\emptyset', '∅'), namedKey('ℝ', '\\mathbb{R}', 'ℝ')],
+        set_braces: [namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'),
+            namedKey('∅', '\\emptyset', '∅')],
         units: [namedKey('%', '\\%', '%'), ...['dB', 'rad', 'cm', 'mm', 'kg'].map(u => namedKey(u, '\\mathrm{' + u + '}', u))],
         vector: literalKeys('A', 'B', 'C', 'D', 'O', 'P', 'Q', 'R'),
         line_label: [symbolKey('L'), namedKey('□ₙ', '_{#0}', '_')],
@@ -759,6 +766,27 @@
             return;
         }
         if (!STATE.plainMode && !STATE.drawerOpen) openDrawer();
+        if (STATE.drawerOpen) keepAnswerAboveDrawer(input, mf);
+    }
+
+    function keepAnswerAboveDrawer(input, mf) {
+        requestAnimationFrame(() => {
+            const control = mf || input;
+            if (!STATE.drawerOpen || !control.isConnected || STATE.activeInput !== input) return;
+            const pane = control.closest('.practice-area');
+            const scroller = pane && /auto|scroll/.test(getComputedStyle(pane).overflowY)
+                ? pane : document.scrollingElement;
+            if (!scroller || !STATE.drawerEl) return;
+            const field = control.getBoundingClientRect();
+            const paneBounds = scroller === pane ? pane.getBoundingClientRect() : null;
+            const top = Math.max(0, paneBounds?.top || 0) + 12;
+            const bottom = Math.min(STATE.drawerEl.getBoundingClientRect().top,
+                paneBounds?.bottom ?? window.innerHeight) - 12;
+            if (bottom <= top || !field.height) return;
+            const delta = field.bottom > bottom ? field.bottom - bottom :
+                field.top < top ? field.top - top : 0;
+            if (delta) scroller.scrollTop += delta;
+        });
     }
 
     function ensureActiveTarget() {
@@ -1107,6 +1135,8 @@
                 { label: '±', latex: '\\pm', plain: '+-', cls: 'ml-key-op' },
                 { label: '∞', latex: '\\infty', plain: 'oo', cls: 'ml-key-op' },
                 { label: '∅', title: '空集合（無解）', latex: '\\emptyset', plain: '∅', cls: 'ml-key-op' },
+                { ...QUESTION_GROUPS.set_braces[0], cls: 'ml-key-op' },
+                { ...QUESTION_GROUPS.set_braces[1], cls: 'ml-key-op' },
                 { label: '⌫', cmd: 'backspace', cls: 'ml-key-danger' },
             ],
             [
@@ -1147,6 +1177,7 @@
     function syncDrawerSpace() {
         if (STATE.drawerOpen && STATE.drawerEl) {
             document.body.style.setProperty('--ml-drawer-space', STATE.drawerEl.offsetHeight + 'px');
+            if (STATE.activeInput) keepAnswerAboveDrawer(STATE.activeInput, STATE.activeMathField);
         } else {
             document.body.style.removeProperty('--ml-drawer-space');
         }

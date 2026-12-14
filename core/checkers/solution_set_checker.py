@@ -67,7 +67,9 @@ EXACT_RATIONAL_MEMBERS = "exact_rational"
 _EMPTY_SET_TOKENS = frozenset({"無解", "空集合", "∅", "{}", "沒有解", "emptyset"})
 
 
-def parse_exact_solution_set(text: object, *, expected_variable: str = '') -> frozenset[Fraction] | None:
+def parse_exact_solution_set(
+    text: object, *, expected_variable: str = '', reject_duplicate_members: bool = False
+) -> frozenset[Fraction] | None:
     """Parse `x=1/3 或 x=-1`, `-1, \\frac{1}{3}`, `無解` into exact rational members; None if unreadable."""
     from core.checkers.math_input_normalization import latex_to_plain, parse_exact_number
 
@@ -100,9 +102,10 @@ def parse_exact_solution_set(text: object, *, expected_variable: str = '') -> fr
         value = parse_exact_number(signed_pair[1] if signed_pair else token)
         if value is None:
             return None
-        members.add(value)
-        if signed_pair:
-            members.add(-value)
+        incoming = {value, -value} if signed_pair else {value}
+        if reject_duplicate_members and members.intersection(incoming):
+            return None
+        members.update(incoming)
     return frozenset(members) if members else None
 
 
@@ -111,7 +114,10 @@ def check_solution_set_answer(
 ) -> bool:
     if isinstance(answer_contract, dict) and answer_contract.get("solution_members") == EXACT_RATIONAL_MEMBERS:
         expected_variable = str(answer_contract.get("expected_variable") or "")
-        user_exact = parse_exact_solution_set(user_answer, expected_variable=expected_variable)
+        user_exact = parse_exact_solution_set(
+            user_answer, expected_variable=expected_variable,
+            reject_duplicate_members=answer_contract.get("reject_duplicate_members") is True,
+        )
         correct_exact = parse_exact_solution_set(correct_answer, expected_variable=expected_variable)
         return user_exact is not None and correct_exact is not None and user_exact == correct_exact
     user_set = parse_solution_set_answer(user_answer)
