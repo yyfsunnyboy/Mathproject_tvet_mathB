@@ -3,6 +3,12 @@
     {% if skill_card.description and ('textbook_import' not in skill_card.description) and ('uploads/' not in skill_card.description) and ('\\\\' not in skill_card.description) %}
     <p class="skill-card-description">{{ skill_card.description }}</p>
     {% endif %}
+    {% if skill_card.progress_mode == 'reference_only' %}
+    <div class="progress-info">
+        <span data-mastery-field="status">自學練習</span>
+        <small data-mastery-field="streak">不列入自動評分</small>
+    </div>
+    {% else %}
     <div class="progress-info">
         <div class="skill-status-row">
             <span data-mastery-field="status">{{ skill_card.card_status_label }}</span>
@@ -29,6 +35,7 @@
         <br><small class="binding-issue">{{ skill_card.binding_issue_label or '暫無可練習題型' }}</small>
         {% endif %}
     </div>
+    {% endif %}
     {% if skill_card.practice_enabled is defined and not skill_card.practice_enabled %}
     <span class="btn-practice btn-practice-disabled" aria-disabled="true" title="{{ skill_card.binding_issue_label or '暫無可練習題型' }}">
         暫不可練習

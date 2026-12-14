@@ -71,7 +71,8 @@
       "basic": [
         "combination_required_excluded_person",
         "combination_group_selection",
-        "combination_polygon_count"
+        "combination_polygon_diagonal_written",
+        "combination_polygon_triangle_written"
       ],
       "advanced": [],
       "assessment": []
@@ -129,13 +130,16 @@
     },
     "vh_數學B4_ConditionalProbability": {
       "basic": [
-        "conditional_probability_basic"
+        "conditional_probability_basic",
+        "conditional_probability_restricted_space",
+        "without_replacement_joint_sequence"
       ],
       "advanced": [],
       "assessment": []
     },
     "vh_數學B4_IndependentEvents": {
       "basic": [
+        "independent_joint_probability",
         "independent_at_least_one_probability"
       ],
       "advanced": [],

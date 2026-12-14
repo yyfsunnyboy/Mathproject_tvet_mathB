@@ -528,6 +528,7 @@ def _build_textbook_example_practice_response(
     difficulty_level: int,
     consecutive: int,
     skill_info: Any,
+    b4_stage_context: dict[str, Any] | None = None,
 ):
     """Serve an existing TextbookExample stem + notes.image_assets (no generation)."""
     from core.question_image_assets import list_student_image_assets_from_notes
@@ -622,7 +623,17 @@ def _build_textbook_example_practice_response(
                 # The audited original image remains linked on the source;
                 # only the fillable rendering is displayed in practice.
                 assets = []
+    # These tables came from trusted V3 rows whose Word extraction flattened the cells.
+    from core.b4_textbook_display import reviewed_b4_table_display
+
+    readonly_table = {}
+    if b4_review_required or fixed:
+        stem, readonly_table = reviewed_b4_table_display(skill_id, stem)
+    if b4_stage_context and ungraded:
+        return jsonify(error="B4_ORIGINAL_NOT_GRADABLE", message="本題目前無法判分。"), 409
+    stage_context = b4_stage_context or {}
     data = {
+        **stage_context,
         "question_text": stem,
         "new_question_text": stem,
         "correct_answer": answer,
@@ -633,6 +644,7 @@ def _build_textbook_example_practice_response(
         **({"ungraded_reason": "no_verified_answer"} if no_verified_answer else {}),
         **fixed_extra,
         **choice_fields,
+        **({"table_data": readonly_table} if readonly_table else {}),
         "textbook_example_id": te.id,
         "question_id": te.id,
         "source_kind": "textbook_example",
@@ -658,6 +670,7 @@ def _build_textbook_example_practice_response(
     stored = get_current()
     payload = _finalize_practice_question_api_fields(
         {
+            **stage_context,
             "skill_id": skill_id,
             "question_uid": stored.get("question_uid", ""),
             "question_text_hash": stored.get("question_text_hash", ""),
@@ -666,6 +679,7 @@ def _build_textbook_example_practice_response(
             "correct_answer": "" if fixed_graded or b4_review_required else answer,  # reviewed answers stay server-side
             "answer": "" if fixed_graded or b4_review_required else answer,
             **choice_fields,
+            **({"table_data": readonly_table} if readonly_table else {}),
             "context_string": "",
             "consecutive_correct": consecutive,
             "current_level": difficulty_level,
@@ -837,6 +851,25 @@ def _practice_type_rotation_pool(
 ) -> dict[str, Any] | None:
     from core.practice_type_rotation import load_section_pool
 
+    if chapter_review and skill_id.startswith("vh_數學B4_"):
+        from core.b4_practice_policy import (
+            B4_REFERENCE_ONLY_SKILLS, b4_staged_originals, b4_staged_route, b4_staged_types,
+        )
+
+        if skill_id in B4_REFERENCE_ONLY_SKILLS:
+            return None
+        mastery_types = b4_staged_types(skill_id)
+        if mastery_types:
+            specs = []
+            originals = b4_staged_originals(skill_id)
+            for mastery in mastery_types:
+                if mastery in originals:
+                    ids = [f"original:{row_id}" for row_id in originals[mastery][1]]
+                else:
+                    _, components = b4_staged_route(skill_id, mastery)
+                    ids = list(components) or [f"runtime:{mastery}"]
+                specs.extend({"component_id": cid, "problem_type_id": mastery} for cid in ids)
+            return load_section_pool(skill_id, specs=specs)
     if chapter_review and is_b4_chapter2_phase6c1_deterministic_skill(skill_id):
         return load_section_pool(skill_id, specs=chap2_problem_type_specs(skill_id))
     module = mod if mod is not None else get_skill(skill_id)
@@ -2234,6 +2267,11 @@ def adaptive_practice_page():
     learning_mode = request.args.get('learning_mode', '')
     practice_kind = request.args.get('practice_kind', '')
 
+    if mode == "single" and curriculum == "vocational" and volume == "數學B4" and practice_kind == "chapter_review":
+        entry = _chapter_review_entry(skill_ids, curriculum, volume)
+        if entry and entry["first_section"]:
+            return redirect(url_for("practice.practice", skill_id=entry["first_section"], chapter_review="start"))
+
     chapter_bridge, chapter_bridge_hit = _resolve_b4_chapter_adaptive_entry(
         mode=mode,
         curriculum=curriculum,
@@ -2480,7 +2518,10 @@ def practice(skill_id):
     from core.fixed_textbook_practice import skill_has_selfcheck_rows
     from models import TextbookExample
 
-    streak_without_target = skill_has_selfcheck_rows(TextbookExample.query.filter_by(skill_id=skill_id).all())
+    from core.b4_practice_policy import B4_REFERENCE_ONLY_SKILLS
+
+    reference_only = skill_id in B4_REFERENCE_ONLY_SKILLS
+    streak_without_target = not reference_only and skill_has_selfcheck_rows(TextbookExample.query.filter_by(skill_id=skill_id).all())
     from core.b1_practice_stages import is_staged_skill, pick_stage
 
     stages = []
@@ -2503,6 +2544,7 @@ def practice(skill_id):
                            b1_active_stage=active_stage,
                            b1_review_stage=selected_review,
                            streak_without_target=streak_without_target,
+                           reference_only=reference_only,
                            chapter_review=chapter_review,
                            skill_id=skill_id,
                            skill_ch_name=skill_ch_name,
@@ -2987,6 +3029,8 @@ def next_question():
     b4_mastery_type = ""
     b4_completed_basic_review = False
     b4_approved_components: dict[str, str] = {}
+    b4_original_rows: tuple[int, ...] = ()
+    b4_review_original_id = None
     if is_staged_skill(skill_id) and not explicit_request and (mode == "type_rotation" or review_stage):
         from core.practice_type_mastery import get_skill_type_progress
 
@@ -3004,7 +3048,16 @@ def next_question():
             review_source = None
             if b4_completed_basic_review:
                 previous = get_current() or {}
-                previous_component = previous.get("component_id", "") if previous.get("skill_id") == skill_id else ""
+                previous_component = ""
+                if previous.get("skill_id") == skill_id:
+                    previous_component = previous.get("component_id") or ""
+                    from core.b4_practice_policy import b4_staged_originals
+
+                    previous_mastery = previous.get("mastery_problem_type_id")
+                    if previous_mastery in b4_staged_originals(skill_id) and previous.get("textbook_example_id"):
+                        previous_component = f"original:{previous['textbook_example_id']}"
+                    elif previous_mastery and not previous_component:
+                        previous_component = f"runtime:{previous_mastery}"
                 review_source = b4_next_completed_review_component(skill_id, selected_stage["types"], previous_component)
             if review_source:
                 problem_type = review_source[0]
@@ -3023,10 +3076,16 @@ def next_question():
                 else:
                     problem_type = pending_types[(pending_types.index(previous_type) + 1) % len(pending_types)]
             if skill_id.startswith("vh_數學B4_"):
-                from core.b4_practice_policy import b4_staged_route
+                from core.b4_practice_policy import b4_staged_originals, b4_staged_route
 
                 b4_mastery_type = problem_type
-                problem_type, b4_approved_components = b4_staged_route(skill_id, b4_mastery_type)
+                original = b4_staged_originals(skill_id).get(b4_mastery_type)
+                if original:
+                    b4_original_rows = original[1]
+                    if review_source and review_source[1].startswith("original:"):
+                        b4_review_original_id = int(review_source[1].split(":", 1)[1])
+                else:
+                    problem_type, b4_approved_components = b4_staged_route(skill_id, b4_mastery_type)
                 if b4_approved_components:
                     previous_component = (get_current() or {}).get("component_id")
                     options = [cid for cid in b4_approved_components if cid != previous_component]
@@ -3248,6 +3307,34 @@ def next_question():
                 "[B1 type mastery] get_next_question progress failed skill_id=%s", skill_id
             )
 
+        if b4_original_rows:
+            from models import TextbookExample
+
+            previous = get_current() or {}
+            last = previous.get("textbook_example_id") if previous.get("skill_id") == skill_id else None
+            if b4_review_original_id in b4_original_rows:
+                chosen = b4_review_original_id
+            elif last in b4_original_rows:
+                offset = 0 if request.args.get("resume") == "1" else 1
+                chosen = b4_original_rows[(b4_original_rows.index(last) + offset) % len(b4_original_rows)]
+            else:
+                chosen = b4_original_rows[0]
+            original = db.session.get(TextbookExample, chosen)
+            if original is None or original.skill_id != skill_id or not _textbook_choice_allowed(skill_id, chosen):
+                return jsonify(error="B4_ORIGINAL_NOT_AVAILABLE", message="本題目前無法載入。"), 409
+            return _build_textbook_example_practice_response(
+                original, skill_id=skill_id, difficulty_level=difficulty_level, consecutive=consecutive,
+                skill_info=skill_info, b4_stage_context={
+                    "problem_type_id": b4_mastery_type,
+                    "mastery_problem_type_id": b4_mastery_type,
+                    "practice_stage": selected_stage["id"],
+                    "practice_stage_review": bool(review_stage),
+                    "practice_stages": stages,
+                    "progress_mode": progress_mode_for_payload,
+                    "pass_target": pass_target_for_payload,
+                },
+            )
+
         # No generator module: serve existing TextbookExample stems (read-only).
         # Supports optional ?textbook_example_id= for verifying a specific TE.
         _te_id_raw = None if moved else request.args.get("textbook_example_id", type=int)
@@ -3376,6 +3463,37 @@ def next_question():
                     "chapter_summary": chapter_done,
                 })
 
+        b4_chapter_staged = False
+        if chapter_review_run is not None and skill_id.startswith("vh_數學B4_"):
+            from core.b4_practice_policy import b4_staged_route, b4_staged_types
+
+            if b4_staged_types(skill_id):
+                type_rotation_pick = _practice_type_rotation_next(skill_id, mod, run=chapter_review_run)
+                if type_rotation_pick:
+                    b4_chapter_staged = True
+                    picked_kind = type_rotation_pick["component_id"]
+                    picked_type = type_rotation_pick["type_key"]
+                    if picked_kind.startswith("original:"):
+                        from models import TextbookExample
+
+                        row_id = int(picked_kind.split(":", 1)[1])
+                        row = db.session.get(TextbookExample, row_id)
+                        if row is None or row.skill_id != skill_id or not _textbook_choice_allowed(skill_id, row_id):
+                            return jsonify(error="B4_ORIGINAL_NOT_AVAILABLE", message="本題目前無法載入。"), 409
+                        return _build_textbook_example_practice_response(
+                            row, skill_id=skill_id, difficulty_level=difficulty_level, consecutive=consecutive,
+                            skill_info=skill_info, b4_stage_context={
+                                "problem_type_id": picked_type, "practice_stage_review": True,
+                                "chapter_review_run_id": chapter_review_run["run_id"],
+                                "chapter_review_type_key": picked_type,
+                                "practice_type_rotation": rotation_state,
+                            },
+                        )
+                    problem_type, components = b4_staged_route(skill_id, picked_type)
+                    if picked_kind in components:
+                        requested_component_id = picked_kind
+                        problem_type = components[picked_kind]
+
         # Handle legacy route separately (strictly no retry loop, single call, only pass level)
         if resolved_mode == "legacy":
             # final route log
@@ -3440,7 +3558,7 @@ def next_question():
                                 {"error": B4_CHAP2_RESERVED_PROBLEM_TYPE_PUBLIC_ERROR}
                             ), 422
                         gen_seed = request.args.get("gen_seed", type=int)
-                        if chapter_review_run is not None and attempt == 0:
+                        if chapter_review_run is not None and attempt == 0 and not b4_chapter_staged:
                             type_rotation_pick = _practice_type_rotation_next(
                                 skill_id, None, run=chapter_review_run
                             )
@@ -3449,12 +3567,13 @@ def next_question():
                             level=difficulty_level,
                             seed=gen_seed,
                             problem_type_id=(
+                                problem_type if b4_chapter_staged else
                                 type_rotation_pick["type_key"] if type_rotation_pick else problem_type or None
                             ),
                         )
                         ok_p, deny_r = validate_b4_chap2_phase6c1_generator_payload(
                             skill_id, chap2_payload,
-                            staged_runtime_type=problem_type if b4_mastery_type else "",
+                            staged_runtime_type=problem_type if b4_mastery_type or b4_chapter_staged else "",
                         )
                         if not ok_p:
                             current_app.logger.error(
@@ -3729,8 +3848,8 @@ def next_question():
             session_data.get("component_id"), session_data.get("textbook_example_id"), session_data.get("problem_type_id")
         ):
             return _withheld_b4_drawing_response()
-        if selected_stage:
-            session_data["practice_stage_review"] = bool(review_stage)
+        if selected_stage or b4_chapter_staged:
+            session_data["practice_stage_review"] = bool(review_stage or b4_chapter_staged)
         set_current(skill_id, session_data)
         stored_current = get_current()
         session_data["question_uid"] = stored_current.get("question_uid", "")

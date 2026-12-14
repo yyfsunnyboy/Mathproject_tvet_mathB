@@ -762,7 +762,7 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <script src="{{ url_for('static', filename='js/visual_spec.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=b4-cumulative-axes-2"></script>
   <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}"></script>
   <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=tutor-math-1"></script>
   <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}"></script>
@@ -2842,6 +2842,9 @@
           return;
         }
         const recognizedSteps = Array.isArray(recognition.recognized_steps) ? recognition.recognized_steps : [];
+        if (["recognition_uncertain", "needs_process_revision"].includes(recognition.completion_state)) {
+          throw new Error(recognition.feedback || "請確認筆跡或修正過程，再按一次 AI 檢查。");
+        }
         if (recognition.completion_state === "in_progress") {
           const partialWork = normalizedAnswer;
           const hasAnswer = partialWork && typeof partialWork === "object"

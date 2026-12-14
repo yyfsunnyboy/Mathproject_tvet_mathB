@@ -186,7 +186,8 @@ def test_browser_runtime_completed_answer_reaches_shared_checker(
     end = source.index("// === AI 分析 / 手寫正式答案提交 ===", start)
     body = source[start:end]
     assert body.index("completion_state === 'in_progress'") < body.index("/check_answer")
-    assert body.index("if (grade.correct === true)") < body.index("await handleCorrectAnswer(grade)")
+    assert body.index("if (grade.correct === true)") < body.index("window.releaseActiveAiCheck()") < body.index("await handleCorrectAnswer(grade)")
+    assert "手寫答案已由正式判分確認正確" in body
 
 
 @pytest.mark.parametrize(

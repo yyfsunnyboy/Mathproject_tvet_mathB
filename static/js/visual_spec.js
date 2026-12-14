@@ -754,8 +754,8 @@
                 scale_mode: SCALE_MODE.CHART_INDEPENDENT_AXES,
                 data_points: dataPoints,
                 title: visualSpec.title || '',
-                x_label: visualSpec.x_label || '',
-                y_label: visualSpec.y_label || '',
+                x_label: visualSpec.x_label || (visualSpec.headers || [])[0] || '',
+                y_label: visualSpec.y_label || (visualSpec.headers || [])[1] || '',
                 x_axis_semantics: visualSpec.x_axis_semantics || '',
                 y_axis_semantics: visualSpec.y_axis_semantics || ''
             };
@@ -2140,14 +2140,16 @@
         const yRange = Array.isArray(visualSpec.y_range) && visualSpec.y_range.length >= 2
             ? [Number(visualSpec.y_range[0]), Number(visualSpec.y_range[1])]
             : computeNumericRange(dataPoints.map(function (point) { return point.y; }), 0, 10, 0.08);
-        const tiered = visualSpec.show_tiered_axis_guides === true
-            && typeof context.fillText === 'function';
+        const tiered = visualSpec.show_tiered_axis_guides === true;
+        const cumulative = getVisualKind(visualSpec).indexOf('cumulative_frequency') >= 0;
+        const labelled = (tiered || cumulative) && typeof context.fillText === 'function';
         const axisLabels = visualSpec.labels || {};
         // Reserve space for numbers and unit labels within the figure, not the ink area.
-        const chartRect = tiered ? Object.assign({}, destRect, {
-            x: destRect.x + 22,
-            width: Math.max(1, destRect.width - 22),
-            height: Math.max(1, destRect.height - 20)
+        const chartRect = labelled ? Object.assign({}, destRect, {
+            x: destRect.x + (cumulative ? 30 : 22),
+            y: destRect.y + (cumulative ? 14 : 0),
+            width: Math.max(1, destRect.width - (cumulative ? 30 : 22)),
+            height: Math.max(1, destRect.height - (cumulative ? 44 : 20))
         }) : destRect;
         const plot = buildIndependentAxesPlotMapper(chartRect, xRange[0], xRange[1], yRange[0], yRange[1], opts);
         const mapX = plot.mapX;
@@ -2155,8 +2157,12 @@
         const opacity = opts.visualOpacity;
         const chartTop = mapY(yRange[1]);
         const chartRight = mapX(xRange[1]);
-        const xTicks = tiered ? Array.from(new Set(dataPoints.map(point => point.x))) : [];
-        const yTicks = tiered ? Array.from(new Set(dataPoints.map(point => point.y))) : [];
+        const allX = Array.from(new Set(dataPoints.map(point => point.x))).sort((a, b) => a - b);
+        const tickStride = cumulative ? Math.max(1, Math.ceil(allX.length / Math.max(3, Math.floor(chartRect.width / 38)))) : 1;
+        const xTicks = labelled ? allX.filter((_, index) => index % tickStride === 0 || index === allX.length - 1) : [];
+        const yTicks = cumulative && labelled
+            ? enumerateTicks(yRange[0], yRange[1], Math.max(1, chooseNiceTickStep(yRange[1] - yRange[0], chartRect.height, 30)))
+            : tiered && labelled ? Array.from(new Set(dataPoints.map(point => point.y))) : [];
 
         context.strokeStyle = applyFadedColor('#e5e7eb', Math.min(1, opacity + 0.15));
         context.lineWidth = 1;
@@ -2172,10 +2178,16 @@
             context.lineTo(chartRight, mapY(tick));
             context.stroke();
         }
-        if (tiered) {
+        if (labelled) {
             // Fees are large relative to the canvas; a grid line on every dollar
             // makes a solid gray block. Use guides only at graph breakpoints.
             xTicks.forEach(drawVertical);
+            if (cumulative && yRange[1] - yRange[0] <= 60) {
+                // Minor lines make the exact counts readable without crowding the labels.
+                context.strokeStyle = applyFadedColor('#f1f5f9', opacity);
+                enumerateTicks(yRange[0], yRange[1], 1).forEach(drawHorizontal);
+                context.strokeStyle = applyFadedColor('#cbd5e1', opacity);
+            }
             yTicks.forEach(drawHorizontal);
         } else {
             for (let tick = Math.ceil(xRange[0]); tick <= Math.floor(xRange[1]); tick += 1) drawVertical(tick);
@@ -2185,7 +2197,7 @@
         context.strokeStyle = applyFadedColor('#374151', opacity);
         context.lineWidth = 1.5;
         context.beginPath();
-        if (tiered) {
+        if (labelled) {
             context.moveTo(plot.plotLeft, chartTop);
             context.lineTo(plot.plotLeft, plot.plotBottom);
             context.lineTo(chartRight, plot.plotBottom);
@@ -2232,7 +2244,7 @@
             context.arc(mapX(point.x), mapY(point.y), destRect.width < 180 ? 2.5 : 3.5, 0, Math.PI * 2);
             context.fill();
         });
-        if (tiered) {
+        if (labelled) {
             context.save();
             context.fillStyle = '#334155';
             const fontSize = destRect.width < 220 ? 11 : 13;
@@ -2245,10 +2257,10 @@
             yTicks.forEach(tick => context.fillText(formatTickNumber(tick), plot.plotLeft - 5, mapY(tick)));
             context.textBaseline = 'top';
             context.textAlign = 'left';
-            context.fillText(axisLabels.y_axis || axisLabels.yAxis || '', destRect.x + 4, destRect.y + 1);
+            context.fillText(axisLabels.y_axis || axisLabels.yAxis || visualSpec.y_label || '', destRect.x + 4, destRect.y + 1);
             context.textAlign = 'right';
             context.textBaseline = 'bottom';
-            context.fillText(axisLabels.x_axis || axisLabels.xAxis || '', chartRight, destRect.y + destRect.height - 1);
+            context.fillText(axisLabels.x_axis || axisLabels.xAxis || visualSpec.x_label || '', chartRight, destRect.y + destRect.height - 1);
             context.restore();
             trackRenderBounds({
                 minX: destRect.x, minY: destRect.y,

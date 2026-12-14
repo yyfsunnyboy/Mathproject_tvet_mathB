@@ -1,0 +1,278 @@
+{
+  "vh_數學B4_SamplingMethods": {
+    "basic": {
+      "sampling_stratified_allocation_written": [
+        "vocational_math_B4_3-1_exercise_007_010"
+      ],
+      "sampling_simple_random_probability_written": [
+        "vocational_math_B4_3-1_exercise_002_005"
+      ]
+    },
+    "assessment": {
+      "sampling_systematic_kth_id_choice": [
+        "vocational_math_B4_3-1_self_assessment_004_004"
+      ],
+      "sampling_systematic_cyclic_probability_choice": [
+        "vocational_math_B4_3-1_exam_110a_003"
+      ]
+    }
+  },
+  "vh_數學B4_RepeatedPermutation": {
+    "basic": {
+      "repeated_assignment_at_least_one": [
+        "vocational_math_B4_1-3_example_003_005",
+        "vocational_math_B4_1-3_in_class_practice_003_006",
+        "vocational_math_B4_1-3_exercise_008_015"
+      ],
+      "repeated_assignment_capacity": [
+        "vocational_math_B4_1-3_exercise_005_012"
+      ],
+      "repeated_digit_parity_written": [
+        "vocational_math_B4_1-3_exercise_002_009"
+      ],
+      "repeated_assignment_unrestricted_written": [
+        "vocational_math_B4_1-3_example_002_003",
+        "vocational_math_B4_1-3_in_class_practice_002_004",
+        "vocational_math_B4_1-3_exercise_003_010",
+        "vocational_math_B4_1-3_exercise_004_011",
+        "vocational_math_B4_1-3_exercise_006_013",
+        "vocational_math_B4_1-3_exercise_007_014"
+      ]
+    },
+    "advanced": {
+      "repeated_assignment_exactly_one": [
+        "vocational_math_B4_1-3_advanced_exercise_010_017"
+      ]
+    },
+    "assessment": {
+      "repeated_forbidden_pattern_choice": [
+        "vocational_math_B4_1-3_exam_112b_007"
+      ],
+      "repeated_unrestricted_assignment_choice": [
+        "vocational_math_B4_1-3_self_assessment_014_014",
+        "vocational_math_B4_1-3_self_assessment_015_015"
+      ]
+    }
+  },
+  "vh_數學B4_PermutationOfDistinctObjects": {
+    "advanced": {
+      "permutation_solve_n_written": [
+        "vocational_math_B4_1-2_advanced_exercise_010_025"
+      ],
+      "permutation_leading_zero_written": [
+        "vocational_math_B4_1-2_advanced_exercise_009_024"
+      ]
+    },
+    "assessment": {
+      "permutation_solve_n_choice": [
+        "vocational_math_B4_1-2_self_assessment_010_010"
+      ],
+      "permutation_leading_zero_choice": [
+        "vocational_math_B4_1-2_self_assessment_008_008"
+      ]
+    }
+  },
+  "vh_數學B4_ApplicationsOfExpectation": {
+    "basic": {
+      "expectation_insurance_net_written": [
+        "vocational_math_B4_2-3_example_004_007",
+        "vocational_math_B4_2-3_in_class_practice_004_008",
+        "vocational_math_B4_2-3_exercise_007_016",
+        "vocational_math_B4_2-3_exercise_008_017"
+      ]
+    },
+    "advanced": {
+      "expectation_supplier_net_written": [
+        "vocational_math_B4_2-3_advanced_exercise_010_019"
+      ]
+    },
+    "assessment": {
+      "expectation_prize_event_choice": [
+        "vocational_math_B4_2-3_self_assessment_019_019"
+      ],
+      "expectation_discount_distribution_choice": [
+        "vocational_math_B4_2-3_exam_114b_009"
+      ]
+    }
+  },
+  "vh_數學B4_MathematicalExpectationDefinition": {
+    "basic": {
+      "expectation_coins_without_replacement_written": [
+        "vocational_math_B4_2-3_example_002_003",
+        "vocational_math_B4_2-3_in_class_practice_002_004",
+        "vocational_math_B4_2-3_exercise_004_013",
+        "vocational_math_B4_2-3_exercise_005_014"
+      ]
+    },
+    "assessment": {
+      "expectation_reverse_fair_score_choice": [
+        "vocational_math_B4_2-3_self_assessment_020_020"
+      ]
+    }
+  },
+  "vh_數學B4_StatisticalChartReading": {
+    "assessment": {
+      "statistical_bar_pie_difference_choice": [
+        "vocational_math_B4_3-2_exam_108a_011"
+      ],
+      "statistical_distribution_curve_comparison_choice": [
+        "vocational_math_B4_3-3_advanced_exercise_009_032"
+      ]
+    }
+  },
+  "vh_數學B4_MultiplicationPrinciple": {
+    "assessment": {
+      "mult_principle_singles_doubles_choice": [
+        "vocational_math_B4_2-1_exam_109b_013"
+      ],
+      "one_to_one_pairing_choice": [
+        "vocational_math_B4_1-1_self_assessment_003_003"
+      ]
+    },
+    "advanced": {
+      "divisor_count_restricted_multiple_written": [
+        "vocational_math_B4_1-1_advanced_exercise_009_022"
+      ]
+    }
+  },
+  "vh_數學B4_CombinationApplications": {
+    "advanced": {
+      "combination_both_groups_at_least_one": [
+        "vocational_math_B4_1-4_advanced_exercise_009_022"
+      ],
+      "combination_no_couple": [
+        "vocational_math_B4_1-4_advanced_exercise_010_023"
+      ]
+    }
+  },
+  "vh_數學B4_PermutationOfNonDistinctObjects": {
+    "basic": {
+      "non_distinct_grid_waypoint_written": [
+        "vocational_math_B4_1-2_example_007_013",
+        "vocational_math_B4_1-2_in_class_practice_007_014",
+        "vocational_math_B4_1-2_exercise_008_023"
+      ]
+    }
+  },
+  "vh_數學B4_SampleSpaceAndEvents": {
+    "basic": {
+      "event_set_listing_written": [
+        "vocational_math_B4_2-1_exercise_007_020"
+      ]
+    },
+    "assessment": {
+      "event_filtering_choice": [
+        "vocational_math_B4_2-1_self_assessment_004_004"
+      ]
+    }
+  },
+  "vh_數學B4_ConditionalProbability": {
+    "assessment": {
+      "conditional_probability_restricted_space_choice": [
+        "vocational_math_B4_2-2_self_assessment_014_014"
+      ]
+    }
+  },
+  "vh_數學B4_IndependentEvents": {
+    "basic": {
+      "independent_union_intersection_exclusive_written": [
+        "vocational_math_B4_2-2_example_011_021",
+        "vocational_math_B4_2-2_in_class_practice_011_022"
+      ]
+    }
+  },
+  "vh_數學B4_ProbabilityProperties": {
+    "basic": {
+      "probability_inverse_union_written": [
+        "vocational_math_B4_2-2_in_class_practice_006_012"
+      ]
+    },
+    "assessment": {
+      "probability_inverse_union_choice": [
+        "vocational_math_B4_2-2_self_assessment_012_012"
+      ]
+    }
+  },
+  "vh_數學B4_CentralTendencyMeasures": {
+    "basic": {
+      "mean_from_frequency_table_written": [
+        "vocational_math_B4_3-3_example_002_003",
+        "vocational_math_B4_3-3_in_class_practice_002_004"
+      ]
+    },
+    "assessment": {
+      "mean_reverse_missing_value_choice": [
+        "vocational_math_B4_3-3_self_assessment_008_008"
+      ],
+      "mean_correct_bad_datum_choice": [
+        "vocational_math_B4_3-3_self_assessment_010_010"
+      ]
+    }
+  },
+  "vh_數學B4_WeightedMean": {
+    "basic": {
+      "weighted_mean_reverse_target_written": [
+        "vocational_math_B4_3-3_exercise_003_026"
+      ]
+    }
+  },
+  "vh_數學B4_BinomialCoefficientIdentities": {
+    "basic": {
+      "binomial_parity_coefficient_sum_written": [
+        "vocational_math_B4_1-5_example_004_007",
+        "vocational_math_B4_1-5_in_class_practice_004_008"
+      ]
+    },
+    "assessment": {
+      "binomial_coefficient_sum_inverse_choice": [
+        "vocational_math_B4_1-5_self_assessment_024_024"
+      ]
+    }
+  },
+  "vh_數學B4_BinomialTheorem": {
+    "basic": {
+      "binomial_two_variable_full_expansion_written": [
+        "vocational_math_B4_1-5_example_002_003",
+        "vocational_math_B4_1-5_in_class_practice_002_004"
+      ]
+    }
+  },
+  "vh_數學B4_BasicConceptsOfSets": {
+    "basic": {
+      "sets_list_operation_results_written": [
+        "vocational_math_B4_2-1_exercise_003_016"
+      ]
+    },
+    "advanced": {
+      "sets_inverse_intersection_parameters_written": [
+        "vocational_math_B4_2-1_advanced_exercise_009_022"
+      ]
+    }
+  },
+  "vh_數學B4_ProbabilityDefinition": {
+    "basic": {
+      "classical_unordered_multidraw_written": [
+        "vocational_math_B4_2-2_exercise_003_026"
+      ]
+    },
+    "assessment": {
+      "classical_unordered_complement_choice": [
+        "vocational_math_B4_2-2_self_assessment_011_011"
+      ]
+    }
+  },
+  "vh_數學B4_VarianceAndStandardDeviation": {
+    "basic": {
+      "sample_variance_and_sd_written": [
+        "vocational_math_B4_3-3_exercise_006_029"
+      ]
+    }
+  },
+  "vh_數學B4_DispersionMeasures": {
+    "assessment": {
+      "dispersion_compare_changed_datum_multi_choice": [
+        "vocational_math_B4_3-3_self_assessment_016_016"
+      ]
+    }
+  }
+}

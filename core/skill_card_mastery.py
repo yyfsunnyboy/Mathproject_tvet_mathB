@@ -116,6 +116,18 @@ def build_skill_card_mastery(
 
     from core.b1_practice_stages import is_staged_skill, stage_progress_label
 
+    from core.b4_practice_policy import B4_REFERENCE_ONLY_SKILLS
+
+    def apply_reference_only(cards):
+        for sid in B4_REFERENCE_ONLY_SKILLS.intersection(cards):
+            cards[sid].update(
+                progress_mode="reference_only", pass_target=0, practice_enabled=True,
+                binding_issue=False, binding_issue_code=None, binding_issue_label=None,
+                card_status="unpracticed", card_status_label="自學練習",
+                card_color=STATUS_COLORS["unpracticed"], progress_label="不列入自動評分",
+                action_label="開始自學",
+            )
+
     reference_counts = get_pass_targets(ids)
     if student_id is None:
         # Anonymous/Guest Demo has no student identity. Return before any
@@ -152,6 +164,7 @@ def build_skill_card_mastery(
                         practice_stage_label=stage_progress_label(mp["stages"]),
                         binding_issue=False, binding_issue_code=None, binding_issue_label=None,
                     )
+        apply_reference_only(guest_cards)
         return guest_cards
 
     normalized_student_id = int(student_id)
@@ -287,4 +300,5 @@ def build_skill_card_mastery(
         # Card display must not break practice browsing if mastery table is absent.
         pass
 
+    apply_reference_only(result)
     return result

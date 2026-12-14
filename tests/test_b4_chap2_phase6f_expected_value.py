@@ -122,12 +122,17 @@ class TestGeneratorExpectationDistribution:
             skill_id=SKILL_EXP, subskill_id="b4_ch2_exp_table_01", seed=seed
         )
         _assert_ev_payload(p, EXPECTATION_FROM_DISTRIBUTION_PROBLEM_TYPE_ID)
-        _assert_textbook_phrase(p)
+        assert "期望值" in p["question_text"]
         _assert_explanation_substitution(p)
-        qt = p["question_text"]
-        assert "|" in qt
-        assert "X" in qt
-        assert "P(X)" in qt
+        assert "|" not in p["question_text"]
+        table = p["table_data"]
+        assert table["interaction_mode"] == "readonly"
+        assert table["headers"] == ["X", *map(str, p["parameters"]["xs"])]
+        assert table["rows"][0][0] == "P(X = x)"
+        assert [Fraction(value) for value in table["rows"][0][1:]] == [
+            Fraction(*weight) for weight in p["parameters"]["weights"]
+        ]
+        assert not table["blank_cells"]
 
 
 class TestCheckerCompatibility:

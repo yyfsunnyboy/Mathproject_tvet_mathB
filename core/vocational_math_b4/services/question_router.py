@@ -500,6 +500,22 @@ def generate_for_skill(
         if not entries:
             raise ValueError(f"No available problem types for skill {skill_id} after exclusions.")
 
+    polygon_tasks = {
+        "combination_polygon_diagonal_written": "diagonal",
+        "combination_polygon_triangle_written": "triangle",
+    }
+    if skill_id == "vh_數學B4_CombinationApplications" and problem_type_id in polygon_tasks:
+        from functools import partial
+
+        entries += [{
+            "subskill_id": f"b4_ch1_{problem_type_id}",
+            "problem_type_id": problem_type_id,
+            "generator_key": f"b4.combination.{problem_type_id}",
+            "generator_fn": partial(
+                combination_generators.combination_polygon_count, polygon_task=polygon_tasks[problem_type_id],
+            ),
+        }]
+
     if skill_id == "vh_數學B4_BinomialTheorem" and problem_type_id == "binomial_full_expansion_written":
         entries = entries + [{
             "subskill_id": "b4_ch1_binomial_full_expansion_written",
@@ -638,6 +654,20 @@ _CHAP2_PHASE6C1_REGISTRY: dict[str, list[dict[str, object]]] = {
             "problem_type_id": "conditional_probability_basic",
             "generator_key": "b4.chap2.conditional_probability_basic",
             "generator_fn": _chap2_cond.conditional_probability_basic,
+        },
+        {
+            "subskill_id": "b4_ch2_conditional_probability_restricted_space_01",
+            "problem_type_id": "conditional_probability_restricted_space",
+            "generator_key": "b4.chap2.conditional_probability_restricted_space",
+            "generator_fn": _chap2_cond.conditional_probability_restricted_space,
+            "explicit_only": True,
+        },
+        {
+            "subskill_id": "b4_ch2_without_replacement_joint_sequence_01",
+            "problem_type_id": "without_replacement_joint_sequence",
+            "generator_key": "b4.chap2.without_replacement_joint_sequence",
+            "generator_fn": _chap2_cond.without_replacement_joint_sequence,
+            "explicit_only": True,
         },
         {
             "subskill_id": "b4_ch2_cond_prob_wor_01",

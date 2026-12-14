@@ -317,3 +317,115 @@ def test_completed_b4_next_rotates_but_keeps_original_assessment(
         assert reviewed_assessment["question_text"] == original
         assert reviewed_assessment["practice_stage"] == "assessment"
         assert _grade(client, sid, reviewed_assessment, _correct_client_value(reviewed_assessment))["mastered_types"] == basic_count + 1
+
+@pytest.mark.parametrize("seed", range(48))
+def test_conditional_probability_new_types_against_elementary_outcomes(seed):
+    from fractions import Fraction
+    from itertools import permutations, product
+
+    from core.vocational_math_b4.services.question_router import generate_for_chap2_skill
+
+    sid = _B4 + "ConditionalProbability"
+    dice = generate_for_chap2_skill(skill_id=sid, seed=seed,
+                                   problem_type_id="conditional_probability_restricted_space")
+    p = dice["parameters"]
+    conditioned = [(a, b) for a, b in product(range(1, 7), repeat=2) if a + b == p["total"]]
+    selected = [(a, b) for a, b in conditioned if
+                (p["face"] in (a, b) if p["face"] else a == b)]
+    assert Fraction(dice["answer"]) == Fraction(len(selected), len(conditioned))
+
+    joint = generate_for_chap2_skill(skill_id=sid, seed=seed,
+                                    problem_type_id="without_replacement_joint_sequence")
+    p = joint["parameters"]
+    balls = [(color, i) for color, count in enumerate(p["counts"]) for i in range(count)]
+    trials = list(permutations(balls, len(p["order"])))
+    successes = sum(tuple(col for col, _ in trial) == p["order"] for trial in trials)
+    assert Fraction(joint["answer"]) == Fraction(successes, len(trials))
+
+
+def test_conditional_probability_old_credit_does_not_skip_new_types(staged_app):
+    from models import User, db
+
+    app, _ = staged_app
+    sid = _B4 + "ConditionalProbability"
+    with app.app_context():
+        student = User(username="b4_conditional_coverage", password_hash="unused",
+                       role="student", curriculum_code="vocational")
+        db.session.add(student)
+        db.session.commit()
+        uid = student.id
+    client = _session(app, uid)
+    params = {"skill": sid, "mode": "type_rotation", "level": 1, "gen_seed": 19}
+    q = client.get("/get_next_question", query_string=params).get_json()
+    assert q["mastery_problem_type_id"] == "conditional_probability_basic"
+    assert _grade(client, sid, q, _correct_client_value(q))["mastered_types"] == 1
+    with app.app_context():
+        progress = get_skill_type_progress(uid, sid)
+        assert not progress["complete"]
+        assert set(progress["stages"][0]["pending"]) == {
+            "conditional_probability_restricted_space", "without_replacement_joint_sequence",
+        }
+
+def test_reviewed_original_requires_independent_attempt_and_never_publishes_ungraded(staged_app, monkeypatch):
+    import hashlib
+    import json
+
+    from sqlalchemy import text
+
+    from core.b4_textbook_catalog import stage_reviewed_catalog
+    from models import User, db
+
+    app, _ = staged_app
+    sid = _B4 + "SamplingMethods"
+    anchors = ("fixture-reviewed", "fixture-reference")
+    specs = {sid: {"basic": {
+        "verified_fixture_written": [anchors[0]], "held_fixture_written": [anchors[1]],
+    }}}
+    monkeypatch.setattr("core.b4_practice_policy._original_specs", lambda: specs)
+    with app.app_context():
+        user = User(username="b4_verified_original", password_hash="unused", role="student",
+                    curriculum_code="vocational")
+        db.session.add(user)
+        db.session.commit()
+        uid = user.id
+        rows = []
+        for i, anchor in enumerate(anchors):
+            stem = f"A group of 20 people is sampled. What is 10% of the group? ({i + 1})"
+            reviewed = {"anchor_id": anchor, "skill_id": sid,
+                        "source_sha256": hashlib.sha256(stem.encode()).hexdigest()}
+            if i:
+                reviewed.update(mode="reference", reference_solution=["Find the requested fraction of the population."])
+            else:
+                reviewed["fields"] = [{"kind": "rational", "label": "Answer", "answer": "2"}]
+            rows.append(dict(skill_id=sid, source_curriculum="vocational", source_volume="數學B4",
+                             source_chapter="3 統計", source_section="3-1", source_description="習題",
+                             problem_type="textbook_exercise", difficulty_level=1, difficulty_h=1, problem_text=stem,
+                             notes=json.dumps({"question_anchor": {"volume": "數學B4", "anchor_id": anchor},
+                                               "b4_reviewed_written": reviewed})))
+        connection = db.engine.raw_connection()
+        try:
+            connection.execute("BEGIN")
+            inserted = stage_reviewed_catalog(connection, version="fixture-required-types", rows=rows)
+            connection.execute("UPDATE b4_textbook_catalog_versions SET active = 1")
+            connection.commit()
+        finally:
+            connection.close()
+    client = _session(app, uid)
+    params = {"skill": sid, "mode": "type_rotation", "level": 1, "gen_seed": 19}
+    q = client.get("/get_next_question", query_string=params).get_json()
+    assert q["mastery_problem_type_id"] == "sampling_methods_classification_choice"
+    assert _grade(client, sid, q, _correct_client_value(q))["mastered_types"] == 1
+    q = client.get("/get_next_question", query_string=params).get_json()
+    assert q["mastery_problem_type_id"] == "verified_fixture_written", q
+    assert q["practice_stage"] == "basic"
+    assert q["textbook_example_id"] == inserted[anchors[0]]
+    assert q.get("answer", "") == "" and q.get("correct_answer", "") == ""
+    wrong = _grade(client, sid, q, "3")
+    assert wrong["correct"] is False and wrong["mastered_types"] == 1, wrong
+    q = client.get("/get_next_question", query_string={**params, "resume": 1}).get_json()
+    assert q["mastery_problem_type_id"] == "verified_fixture_written", q
+    graded = _grade(client, sid, q, "4/2")
+    assert graded["correct"] is True and graded["skill_complete"] is True, graded
+    with app.app_context():
+        db.session.execute(text("UPDATE b4_textbook_catalog_versions SET active = 0"))
+        db.session.commit()

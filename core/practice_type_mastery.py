@@ -661,8 +661,13 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     stages = practice_stages(skill_id, type_states)
     template_count = int(inventory.get("usable_generator_count") or 0)
     if b4:
-        from core.b4_practice_policy import b4_staged_route
-        template_count = sum(max(1, len(b4_staged_route(skill_id, pt)[1])) for pt in required)
+        from core.b4_practice_policy import b4_staged_originals, b4_staged_route
+
+        originals = b4_staged_originals(skill_id)
+        template_count = sum(
+            len(originals[pt][1]) if pt in originals else max(1, len(b4_staged_route(skill_id, pt)[1]))
+            for pt in required
+        )
     return {
         "mode": "problem_type_mastery",
         "skill_id": skill_id,

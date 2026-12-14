@@ -538,3 +538,80 @@ def without_replacement_conditional_probability(
     if seen_parameter_tuples is not None:
         seen_parameter_tuples.add(parameter_tuple)
     return payload
+
+def _source_probability_payload(kind, question, explanation, numerator, denominator, refs, parameters,
+                                skill_id, subskill_id, difficulty, seen_parameter_tuples):
+    signature = (kind, *parameters.values())
+    if seen_parameter_tuples is not None:
+        seen_parameter_tuples.add(signature)
+    answer = _fraction_str(numerator, denominator)
+    payload = {
+        "question_text": question, "explanation": explanation + f" 所以機率是 \\({answer}\\)。",
+        "answer": answer, "choices": [], "answer_type": "rational_fraction",
+        "skill_id": skill_id, "subskill_id": subskill_id, "difficulty": difficulty,
+        "generator_key": f"b4.chap2.{kind}", "problem_type_id": kind,
+        "diagnosis_tags": [kind], "remediation_candidates": ["conditional_probability_basic"],
+        "source_style_refs": refs, "parameters": {**parameters, "parameter_tuple": signature},
+    }
+    validate_problem_payload_contract(payload)
+    validate_no_unfilled_placeholder(question)
+    return payload
+
+
+def conditional_probability_restricted_space(*, skill_id, subskill_id, difficulty=1, seed=None,
+                                             seen_parameter_tuples=None, multiple_choice=False):
+    """B4 2-2 例9與隨堂練習9：先縮小骰子樣本空間。"""
+    kind = "conditional_probability_restricted_space"
+    candidates = [
+        (total, face) for total in range(4, 11) for face in range(7)
+        if (face == 0 and total % 2 == 0 or face > 0 and 1 <= total - face <= 6)
+        and (kind, total, face) not in (seen_parameter_tuples or ())
+    ]
+    if not candidates:
+        raise ValueError(f"{kind}: exhausted")
+    total, face = random.Random(seed).choice(candidates)
+    pairs = [(a, total - a) for a in range(1, 7) if 1 <= total - a <= 6]
+    favorable = sum(a == b if not face else face in (a, b) for a, b in pairs)
+    target = f"至少一顆骰子出現 {face} 點" if face else "兩顆骰子點數相同"
+    return _source_probability_payload(
+        kind, f"投擲兩顆公正的骰子，已知點數和為 {total}，求{target}的機率。",
+        f"點數和為 {total} 的有序結果共有 {len(pairs)} 種：{pairs}，其中有 {favorable} 種符合題意。",
+        favorable, len(pairs), ["B4 2-2 例9", "B4 2-2 隨堂練習9"], {"total": total, "face": face},
+        skill_id, subskill_id, difficulty, seen_parameter_tuples,
+    )
+
+
+def without_replacement_joint_sequence(*, skill_id, subskill_id, difficulty=1, seed=None,
+                                      seen_parameter_tuples=None, multiple_choice=False):
+    """B4 2-2 例10與隨堂練習10：不放回且整段順序皆符合。"""
+    from itertools import product
+
+    kind = "without_replacement_joint_sequence"
+    candidates = [
+        (counts, order)
+        for order in ((1, 0), (0, 1), (0, 1, 1), (1, 2, 1))
+        for counts in product(range(2, 6), repeat=max(order) + 1)
+        if (kind, counts, order) not in (seen_parameter_tuples or ())
+    ]
+    if not candidates:
+        raise ValueError(f"{kind}: exhausted")
+    counts, order = random.Random(seed).choice(candidates)
+    labels = ("紅球", "白球", "黃球")
+    bag = "、".join(f"{n} 顆{labels[i]}" for i, n in enumerate(counts))
+    target = "、".join(labels[i] for i in order)
+    remaining = list(counts)
+    numerator = denominator = 1
+    factors = []
+    for i, color in enumerate(order):
+        n, d = remaining[color], sum(counts) - i
+        numerator *= n
+        denominator *= d
+        factors.append(f"\\frac{{{n}}}{{{d}}}")
+        remaining[color] -= 1
+    formula = r" \times ".join(factors)
+    return _source_probability_payload(
+        kind, f"袋中有{bag}，各球被取到的機會相同。每次取出一球且不放回，連續取 {len(order)} 次，求依序取出{target}的機率。",
+        f"每取走一球，總球數和該顏色的球數各減一。把各步的機率相乘：\\({formula}\\)。",
+        numerator, denominator, ["B4 2-2 例10", "B4 2-2 隨堂練習10"], {"counts": counts, "order": order},
+        skill_id, subskill_id, difficulty, seen_parameter_tuples,
+    )

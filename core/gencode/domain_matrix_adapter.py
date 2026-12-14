@@ -3808,9 +3808,10 @@ def convert_domain_matrix_to_question_payload(
             elif operation == "cumulative_above_interval_count":
                 low = int(validation_facts.get("interval_low") or givens.get("interval_low") or 70)
                 high = int(validation_facts.get("interval_high") or givens.get("interval_high") or 80)
-                prefix = "接續上題，" if int(textbook_example_id or 0) == 3885 else ""
+                # Generated variants carry their own complete chart, independent of
+                # the original textbook's linked sequence.
                 question_text = (
-                    f"{prefix}{story}的{chart_phrase}如下圖所示，成績在{low}～{high}{unit}有多少人？"
+                    f"{story}的{chart_phrase}如下圖所示，成績在{low}～{high}{unit}有多少人？"
                 )
             else:
                 total = int(validation_facts.get("total_population") or givens.get("total_population") or 40)

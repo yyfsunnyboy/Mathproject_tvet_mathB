@@ -673,6 +673,56 @@ def _circle_grouped_transcript(value: Any, keys: list[str]) -> dict[str, Any] | 
     return out
 
 
+def _b4_transform_grouped_answers(value, keys, ctx):
+    """Map numbered subquestions to the two trusted fields in each B4 group."""
+    if ctx.skill_id != "vh_數學B4_LinearTransformationOfData" or len(keys) != 6:
+        return None
+    parts = (ctx.answer_contract or {}).get("parts") or []
+    groups = {}
+    for part in parts:
+        if not isinstance(part, dict):
+            return None
+        label = str(part.get("group_label") or "").strip()
+        match = re.fullmatch(r"[（(]([1-3])[）)]", label)
+        key = str(part.get("key") or part.get("field_key") or "")
+        if match and key in keys:
+            groups.setdefault(int(match[1]), []).append(key)
+    if sorted(groups) != [1, 2, 3] or any(len(g) != 2 for g in groups.values()):
+        return None
+    if {k for group in groups.values() for k in group} != set(keys):
+        return None
+    numbered = []
+    if isinstance(value, str):
+        txt = value.translate(_OCR_NUMBER_WIDTH)
+        txt = _OCR_ESCAPED_PART_BREAK.sub("\n", txt)
+        marks = list(re.finditer(r"(?:^|[\s;；])[（(]\s*([1-3])\s*[）)]", txt))
+        if not marks or txt[:marks[0].start()].strip():
+            return None
+        for i, mark in enumerate(marks):
+            end = marks[i + 1].start() if i + 1 < len(marks) else len(txt)
+            numbered.append((int(mark[1]), txt[mark.end():end].strip(" \t\r\n;；")))
+    elif isinstance(value, dict):
+        for k, v in value.items():
+            match = re.fullmatch(r"(?:[（(]([1-3])[）)]|([1-3]))", str(k).translate(_OCR_NUMBER_WIDTH).strip())
+            if not match:
+                return None
+            numbered.append((int(match[1] or match[2]), v))
+    else:
+        return None
+    if not numbered:
+        return None
+    mapped = dict.fromkeys(keys, "")
+    if len({n for n, _ in numbered}) != len(numbered):
+        return mapped
+    number = re.compile(r"[+-]?\d+(?:\.\d+|/\d+)?")
+    for n, entry in numbered:
+        pair = entry if isinstance(entry, (list, tuple)) else re.split(r"[,，、]", str(entry))
+        pair = [str(v).strip().replace("−", "-") for v in pair]
+        if len(pair) == 2 and all(number.fullmatch(v) for v in pair):
+            mapped.update(zip(groups[n], pair, strict=True))
+    return mapped
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -697,6 +747,9 @@ def normalize_multi_part_handwriting_answer(
         return _strip_leading_formula_prefix(value, ctx.correct_answer)
 
     value = _coerce_multipart_ocr_value(value)
+    b4_grouped = _b4_transform_grouped_answers(value, keys, ctx)
+    if b4_grouped is not None:
+        return _clean_multipart_values(b4_grouped, ctx)
     grouped_circles = _circle_grouped_transcript(value, keys)
     if grouped_circles is not None:
         return _clean_multipart_values(grouped_circles, ctx)
@@ -923,8 +976,12 @@ def _b4_first_false_exact_equation(steps: list[str]) -> int | None:
 
     for i, line in enumerate(steps[:16], 1):
         line = re.sub(r"\s+", "", line.translate(str.maketrans({"×": "*", "÷": "/", "−": "-"})))
-        line = line.replace(r"\times", "*").replace(r"\div", "/")
-        if not (len(line) <= 42 and re.fullmatch(r"[0-9()+*/-]+=[+-]?[0-9]+(?:/[0-9]+)?", line)):
+        if len(line) > 250:
+            continue
+        line = line.replace(r"\times", "*").replace(r"\cdot", "*").replace(r"\div", "/")
+        line = line.replace(r"\(", "").replace(r"\)", "").replace(r"\left", "").replace(r"\right", "").strip("$")
+        line = re.sub(r"\\(?:d|t)?frac\{([+-]?\d+)\}\{([+-]?\d+)\}", r"(\1/\2)", line)
+        if not (len(line) <= 60 and re.fullmatch(r"[0-9()+*/-]+=(?:[+-]?[0-9]+(?:/[0-9]+)?|\([+-]?[0-9]+/[+-]?[0-9]+\))", line)):
             continue
         expression, result = line.split("=")
         if not re.search(r"[+*/-]", expression[1:]):
@@ -1147,12 +1204,12 @@ def build_handwriting_check_response(
         final_feedback = "最後答案正確" if final_correct else "最後答案不正確"
         return {
             **normalized,
-            "completion_state": "completed",
-            "is_correct": bool(final_correct),
+            "completion_state": "needs_process_revision" if final_correct else "completed",
+            "is_correct": False,
             "final_answer_correct": final_correct,
             "process_correct": False,
             "feedback": f"{final_feedback}，但辨識到第 {verified_arithmetic_error} 行的等式不成立，請檢查。",
-            "should_record_attempt": True,
+            "should_record_attempt": not final_correct,
             "is_blank": False,
             "vision_invoked": True,
         }

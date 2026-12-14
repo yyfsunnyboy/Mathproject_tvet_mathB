@@ -103,3 +103,40 @@ def test_src_3855_single_choice_validation_20_seeds() -> None:
 
     # Verify randomized shuffling results in at least two different correct answer positions across 20 seeds
     assert len(answer_labels_seen) >= 2
+
+
+
+@pytest.mark.parametrize("source", ("src_3852", "src_3853", "src_3854"))
+def test_handwriting_pairs_stay_with_their_numbered_groups(source):
+    from core.handwriting_ai_check import HandwritingCheckContext, build_handwriting_check_response, normalize_multi_part_handwriting_answer
+
+    q = generate(seed=7, component_id=source)
+    ctx = HandwritingCheckContext(
+        skill_id=q["skill_id"], answer_type=q["answer_type"], answer_contract=q["answer_contract"],
+        correct_answer=q["correct_answer"],
+    )
+    keys = [p["key"] for p in q["answer_contract"]["parts"]]
+    numbers = q["correct_answer"]
+    want = dict(zip(keys, map(str, numbers), strict=True))
+
+    missing = normalize_multi_part_handwriting_answer(f"(2) {numbers[2]}, {numbers[3]}", ctx)
+    assert {k: v for k, v in missing.items() if v} == {k: want[k] for k in keys[2:4]}
+
+    full = "\n".join(f"({i+1}) {numbers[2*i]}, {numbers[2*i+1]}" for i in range(3))
+    assert normalize_multi_part_handwriting_answer(full, ctx) == want
+    result = build_handwriting_check_response(
+        image_base64="ink", ctx=ctx, ai_result={
+            "mode": "solution_with_steps", "recognized_answer": full, "confidence": .98
+        },
+    )
+    assert result["completion_state"] == "completed"
+    assert result["final_answer_correct"] is True
+
+
+def test_qa_report_exact_group_transcript_maps_all_six_values():
+    from core.handwriting_ai_check import HandwritingCheckContext, normalize_multi_part_handwriting_answer
+
+    q = generate(seed=7, component_id="src_3852")
+    ctx = HandwritingCheckContext(skill_id=q["skill_id"], answer_type=q["answer_type"], answer_contract=q["answer_contract"])
+    actual = normalize_multi_part_handwriting_answer("(1) 5, 6；(2) 30, 12；(3) 55, 24", ctx)
+    assert list(actual.values()) == ["5", "6", "30", "12", "55", "24"]
