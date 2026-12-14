@@ -56,3 +56,30 @@ def b4_staged_route(skill_id: str, mastery_id: str) -> tuple[str, dict[str, str]
 
 def is_b4_staged_skill(skill_id: str) -> bool:
     return skill_id in _skill_rows()
+
+
+def b4_default_completed_review_stage(skill_id: str, stages: list[dict]) -> str:
+    """After mastery, avoid the single fixed assessment on these verified cards."""
+    if skill_id not in {_PREFIX + suffix for suffix in (
+        "AdditionPrinciple", "PermutationOfNonDistinctObjects", "DispersionMeasures",
+    )}:
+        return ""
+    actual = [stage for stage in stages if stage["total"]]
+    if actual and all(stage["complete"] for stage in actual):
+        return "basic"
+    return ""
+
+
+def b4_next_completed_review_component(
+    skill_id: str, stage_types: list[str], previous_component: str,
+) -> tuple[str, str] | None:
+    """Cycle only through verified sources when the stage specifies components."""
+    choices = [
+        (mastery, component)
+        for mastery in stage_types
+        for component in b4_staged_route(skill_id, mastery)[1]
+    ]
+    if not choices:
+        return None
+    order = [component for _, component in choices]
+    return choices[(order.index(previous_component) + 1) % len(choices)] if previous_component in order else choices[0]

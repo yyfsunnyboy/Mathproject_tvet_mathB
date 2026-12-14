@@ -104,18 +104,22 @@ def test_choice_payload_and_check_answer(skill_id, problem_type_id, logged_clien
     ans = str(p.get("answer"))
     assert any(ans == c.split(".")[0] for c in p.get("choices", []) if "." in c)
 
-    q = logged_client.get(
-        f"/get_next_question?skill={quote(skill_id)}&problem_type={problem_type_id}&gen_seed=9&level=1"
-    )
-    assert q.status_code == 200
-    if skill_id == S_SURVEY:
-        guarded = logged_client.post("/check_answer", json={"answer": ans}).get_json() or {}
-        assert guarded.get("correct") is False
-    else:
-        ok = logged_client.post("/check_answer", json={"answer": ans}).get_json() or {}
-        bad = logged_client.post("/check_answer", json={"answer": "__wrong__"}).get_json() or {}
-        assert ok.get("correct") is True
-        assert bad.get("correct") is False
+    url = f"/get_next_question?skill={quote(skill_id)}&problem_type={problem_type_id}&gen_seed=9&level=1"
+
+    def submit_fresh(answer, expected):
+        issued = logged_client.get(url)
+        assert issued.status_code == 200
+        q = issued.get_json()
+        response = logged_client.post("/check_answer", json={
+            "skill_id": skill_id, "question_uid": q["question_uid"],
+            "question_text_hash": q["question_text_hash"], "answer": answer,
+        }).get_json() or {}
+        assert not response.get("duplicate_submission")
+        assert response.get("correct") is expected
+
+    submit_fresh(ans, True)
+    wrong = next(c.split(".")[0] for c in p["choices"] if "." in c and c.split(".")[0] != ans)
+    submit_fresh(wrong, False)
 
 
 def test_localization_all_chinese() -> None:

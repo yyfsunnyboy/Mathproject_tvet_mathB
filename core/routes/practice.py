@@ -2494,7 +2494,9 @@ def practice(skill_id):
         desired_review = request.args.get("review_stage", "").strip()
         if desired_review and not pick_stage(stages, desired_review):
             return redirect(url_for("practice.practice", skill_id=skill_id))
-        selected_review = desired_review
+        from core.b4_practice_policy import b4_default_completed_review_stage
+
+        selected_review = desired_review or b4_default_completed_review_stage(skill_id, stages)
         active_stage = pick_stage(stages, selected_review)
     return render_template('index.html',
                            b1_stages=stages,
@@ -2983,17 +2985,30 @@ def next_question():
         return jsonify({"error": "這個複習段落目前無法使用。"}), 400
     selected_stage = None
     b4_mastery_type = ""
+    b4_completed_basic_review = False
     b4_approved_components: dict[str, str] = {}
     if is_staged_skill(skill_id) and not explicit_request and (mode == "type_rotation" or review_stage):
         from core.practice_type_mastery import get_skill_type_progress
 
         user_id = 0 if is_guest_demo() else int(current_user.id)
         stages = get_skill_type_progress(user_id, skill_id)["stages"]
+        from core.b4_practice_policy import b4_default_completed_review_stage, b4_next_completed_review_component
+
+        completed_review_stage = b4_default_completed_review_stage(skill_id, stages)
+        review_stage = review_stage or completed_review_stage
+        b4_completed_basic_review = bool(completed_review_stage and review_stage == completed_review_stage)
         selected_stage = pick_stage(stages, review_stage)
         if not selected_stage and review_stage:
             return jsonify({"error": "這個複習段落目前無法使用。"}), 400
         if selected_stage is not None:
-            if review_stage or selected_stage["complete"]:
+            review_source = None
+            if b4_completed_basic_review:
+                previous = get_current() or {}
+                previous_component = previous.get("component_id", "") if previous.get("skill_id") == skill_id else ""
+                review_source = b4_next_completed_review_component(skill_id, selected_stage["types"], previous_component)
+            if review_source:
+                problem_type = review_source[0]
+            elif review_stage or selected_stage["complete"]:
                 problem_type = random.choice(selected_stage["types"])
             else:
                 pending_types = selected_stage["pending"]
@@ -3015,7 +3030,7 @@ def next_question():
                 if b4_approved_components:
                     previous_component = (get_current() or {}).get("component_id")
                     options = [cid for cid in b4_approved_components if cid != previous_component]
-                    requested_component_id = random.choice(options or list(b4_approved_components))
+                    requested_component_id = review_source[1] if review_source else random.choice(options or list(b4_approved_components))
                     problem_type = b4_approved_components[requested_component_id]
     variant = request.args.get('variant', B4_TREE_DIAGRAM_DEFAULT_VARIANT)
     tree_diagram_index = request.args.get('tree_diagram_index', type=int)
@@ -3240,7 +3255,9 @@ def next_question():
             route_mode == "unavailable"
             or (
                 route_decision is not None and not wrapper_loaded and mod is None
-                and not (b4_mastery_type and route_mode == "b4_phase7b")
+                # The Phase 7B router can answer explicit reviewed types even
+                # for skills with no standalone V3 wrapper.
+                and not (route_mode == "b4_phase7b" and (b4_mastery_type or problem_type))
             )
         )
         if _need_te_fallback or _te_id_raw:
@@ -3669,6 +3686,14 @@ def next_question():
                         if b4_approved_components and candidate.get("component_id") != requested_component_id:
                             delivery_errors.append("b4_staged_component_mismatch")
                         candidate["mastery_problem_type_id"] = b4_mastery_type
+                    if not delivery_errors and b4_completed_basic_review and not b4_approved_components and attempt + 1 < max_retries:
+                        previous = get_current() or {}
+                        if previous.get("skill_id") == skill_id and previous.get("practice_stage_review"):
+                            before = str(previous.get("question_text") or "")
+                            after = str(candidate.get("question_text") or "")
+                            values = re.findall(r"\d+", before)
+                            if after == before or (values and values == re.findall(r"\d+", after)):
+                                continue
                     if not delivery_errors:
                         if skill_id.startswith("vh_數學B4_") and candidate.get("component_id"):
                             from core.b4_textbook_catalog import active_b4_generator_source

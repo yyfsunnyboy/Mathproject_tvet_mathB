@@ -903,6 +903,40 @@ def deterministic_final_answer_check(
     return bool(verdict)
 
 
+def _b4_first_false_exact_equation(steps: list[str]) -> int | None:
+    """Check only complete exact arithmetic; leave decimal and rounded work alone."""
+    import ast
+    from fractions import Fraction
+    import operator
+
+    operations = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+    def value(node):
+        if isinstance(node, ast.Constant) and type(node.value) is int and abs(node.value) <= 10000:
+            return Fraction(node.value)
+        if isinstance(node, ast.UnaryOp) and type(node.op) in (ast.UAdd, ast.USub):
+            signed = value(node.operand)
+            return -signed if type(node.op) is ast.USub else signed
+        if isinstance(node, ast.BinOp) and type(node.op) in operations:
+            return operations[type(node.op)](value(node.left), value(node.right))
+        raise ValueError("unsupported arithmetic")
+
+    for i, line in enumerate(steps[:16], 1):
+        line = re.sub(r"\s+", "", line.translate(str.maketrans({"×": "*", "÷": "/", "−": "-"})))
+        line = line.replace(r"\times", "*").replace(r"\div", "/")
+        if not (len(line) <= 42 and re.fullmatch(r"[0-9()+*/-]+=[+-]?[0-9]+(?:/[0-9]+)?", line)):
+            continue
+        expression, result = line.split("=")
+        if not re.search(r"[+*/-]", expression[1:]):
+            continue
+        try:
+            if value(ast.parse(expression, mode="eval").body) != value(ast.parse(result, mode="eval").body):
+                return i
+        except (SyntaxError, ValueError, ZeroDivisionError):
+            continue
+    return None
+
+
 def build_handwriting_check_response(
     *,
     image_base64: str,
@@ -1014,6 +1048,14 @@ def build_handwriting_check_response(
         }
 
     process_correct = normalized["process_correct"]
+    verified_arithmetic_error = None
+    if str(ctx.skill_id).startswith("vh_數學B4_") and confidence >= LOW_CONFIDENCE_THRESHOLD:
+        verified_arithmetic_error = _b4_first_false_exact_equation(normalized["recognized_steps"])
+        if verified_arithmetic_error is not None:
+            process_correct = False
+            if not normalized["first_error_step"] or verified_arithmetic_error <= normalized["first_error_step"]:
+                normalized["first_error_step"] = verified_arithmetic_error
+                normalized["error_type"] = "arithmetic"
     is_qr_question = _has_quotient_remainder_parts(ctx)
     if completion_state == "in_progress" or confidence < LOW_CONFIDENCE_THRESHOLD:
         feedback = normalized["feedback"]
@@ -1101,6 +1143,20 @@ def build_handwriting_check_response(
             "is_blank": False,
             "vision_invoked": True,
         }
+    if verified_arithmetic_error is not None:
+        final_feedback = "最後答案正確" if final_correct else "最後答案不正確"
+        return {
+            **normalized,
+            "completion_state": "completed",
+            "is_correct": bool(final_correct),
+            "final_answer_correct": final_correct,
+            "process_correct": False,
+            "feedback": f"{final_feedback}，但辨識到第 {verified_arithmetic_error} 行的等式不成立，請檢查。",
+            "should_record_attempt": True,
+            "is_blank": False,
+            "vision_invoked": True,
+        }
+
     if mode == "final_answer_only":
         feedback = "答對了。" if final_correct is True else normalized["feedback"] or "答錯了，請重新檢查。"
         return {
