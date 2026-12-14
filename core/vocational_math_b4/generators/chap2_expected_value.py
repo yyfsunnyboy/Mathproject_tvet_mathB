@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 import random
 from fractions import Fraction
+from html import escape
 
 from core.vocational_math_b4.domain.b4_validators import (
     validate_no_unfilled_placeholder,
@@ -319,15 +320,7 @@ def expectation_from_distribution(
         if key in seen:
             continue
 
-        hdr = "| " + " | ".join(["X"] + [str(x) for x in xs]) + " |"
-        sep = "| " + " | ".join([":---:"] * (len(xs) + 1)) + " |"
-        rowp = "| " + " | ".join(["P(X)"] + [_fraction_str(pn, pd) for pn, pd in probs]) + " |"
-
-        question_text = (
-            f"{tpl['lead']}\n\n"
-            f"{hdr}\n{sep}\n{rowp}\n\n"
-            "請依表計算，試求其期望值。"
-        )
+        question_text = tpl["lead"]
 
         lhs, rhs_num = _explain_sum(xs, probs)
         evs = _str_from_fraction(ev)
@@ -354,8 +347,33 @@ def expectation_from_distribution(
     answer = _str_from_fraction(ev)
     choices = _make_ev_choices(ev, rng) if multiple_choice else []
 
+    headers = ["X", *(str(x) for x in xs)]
+    probabilities = [_fraction_str(pn, pd) for pn, pd in probs]
+    # The ordinary student view renders readonly tables using the HTML companion.
+    # Derive it from the same values and escape only HTML, preserving math notation.
+    header_html = "".join(rf'<th scope="col">\({escape(value)}\)</th>' for value in headers)
+    cell_html = []
+    for value in probabilities:
+        numerator, slash, denominator = value.partition("/")
+        tex = rf"\frac{{{numerator}}}{{{denominator}}}" if slash else numerator
+        cell_html.append(rf"<td>\({escape(tex)}\)</td>")
+    probability_label = "P(X = x)"
+    table_html = (
+        '<table class="math-table-readonly" aria-label="機率分布表"><thead>'
+        f"<tr>{header_html}</tr></thead><tbody><tr>"
+        rf'<th scope="row">\({escape(probability_label)}\)</th>'
+        f'{"".join(cell_html)}</tr></tbody></table>'
+    )
     payload = {
         "question_text": question_text,
+        "table_data": {
+            "type": "table",
+            "interaction_mode": "readonly",
+            "headers": headers,
+            "rows": [[probability_label, *probabilities]],
+            "blank_cells": [],
+            "html": table_html,
+        },
         "choices": choices,
         "answer": answer,
         "explanation": explanation,
@@ -382,7 +400,7 @@ def expectation_from_distribution(
             "xs": list(xs),
             "weights": probs,
             "ev": str(ev),
-            "presentation": "markdown_table",
+            "presentation": "readonly_table",
             "context_id": tpl["context_id"],
         },
     }

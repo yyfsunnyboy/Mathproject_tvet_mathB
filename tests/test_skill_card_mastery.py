@@ -255,7 +255,7 @@ def test_dashboard_uses_dynamic_target_and_recent_accuracy_without_n_plus_one(ma
     assert "連續答對 2 / 4 題" in html
     assert "熟練度 66.7%" in html
     assert "status-learning" in html
-    assert "教材參考題綁定異常" in html
+    assert "暫無可練習題型" in html
     assert "連續答對 0 / 暫無門檻" in html
     assert "連續答對 0 / 0 題" not in html
     assert "連續答對 0 / 3 題" not in html

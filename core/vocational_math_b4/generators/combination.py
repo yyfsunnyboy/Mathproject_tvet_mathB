@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import random
 
 from core.vocational_math_b4.domain.b4_validators import (
@@ -214,11 +215,15 @@ def combination_polygon_count(
     seed: int | None = None,
     seen_parameter_tuples: set[tuple] | None = None,
     multiple_choice: bool = True,
+    polygon_task: str | None = None,
 ) -> dict:
     """Generate deterministic polygon counting problems."""
     rng = random.Random(seed)
     seen = _ensure_seen_set(seen_parameter_tuples)
 
+    if polygon_task not in (None, "diagonal", "triangle"):
+        raise ValueError("invalid polygon task")
+    type_id = POLYGON_PROBLEM_TYPE_ID if polygon_task is None else f"combination_polygon_{polygon_task}_written"
     parameter_tuple: tuple | None = None
     n = 0
     question_variant = ""
@@ -226,8 +231,8 @@ def combination_polygon_count(
         for _ in range(7):
             _ = rng.random()  # Shift PRNG state to prevent early seed collisions
         n = _sample_polygon_n(rng, difficulty)
-        question_variant = rng.choice(["diagonal", "triangle"])
-        candidate = (POLYGON_PROBLEM_TYPE_ID, n, question_variant)
+        question_variant = polygon_task or rng.choice(["diagonal", "triangle"])
+        candidate = (type_id, n, question_variant)
         if candidate not in seen:
             parameter_tuple = candidate
             break
@@ -243,6 +248,8 @@ def combination_polygon_count(
         question_text = f"一個正 {n} 邊形任取 3 個頂點可形成多少個三角形？"
         explanation = f"三角形數為 $C^{{n}}_{{3}}$，所以 $C^{{{n}}}_{{3}}={answer}$。"
 
+    points = [[math.cos(math.tau * i / n), math.sin(math.tau * i / n)] for i in range(n)]
+    outline = points + points[:1]
     payload = {
         "question_text": question_text,
         "choices": _make_numeric_choices(answer, rng) if multiple_choice else [],
@@ -250,8 +257,12 @@ def combination_polygon_count(
         "explanation": explanation,
         "skill_id": skill_id,
         "subskill_id": subskill_id,
-        "problem_type_id": POLYGON_PROBLEM_TYPE_ID,
-        "generator_key": POLYGON_GENERATOR_KEY,
+        "problem_type_id": type_id,
+        "generator_key": f"b4.combination.{type_id}",
+        "visual_spec": {
+            "kind": "polygon", "x_range": [-1.2, 1.2], "y_range": [-1.2, 1.2],
+            "curves": [{"points": outline}],
+        },
         "difficulty": difficulty,
         "diagnosis_tags": ["combination_polygon_count", "combination", "geometry_counting"],
         "remediation_candidates": [],

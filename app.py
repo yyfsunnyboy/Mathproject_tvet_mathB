@@ -641,6 +641,13 @@ def create_app(*, production: bool | None = None):
                     row for row in get_skills_by_volume_chapter(volume, chapter, curriculum)
                     if _show_skill_on_dashboard(row['skill_id'])
                 ]
+                if curriculum == "vocational" and volume == "數學B4":
+                    # Both rows historically displayed the same title. The V3 textbook bank uses
+                    # RepeatedPermutation; preserve the old URL and records, not a second card.
+                    prefix = "vh_數學B4_"
+                    if any(row["skill_id"] == prefix + "RepeatedPermutation" for row in skills_raw):
+                        skills_raw = [row for row in skills_raw
+                                      if row["skill_id"] != prefix + "PermutationWithRepetition"]
                 chapter_display = _clean_chapter_display(chapter)
 
                 card_metrics = _skill_card_metrics([s['skill_id'] for s in skills_raw])

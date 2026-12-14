@@ -51,5 +51,11 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         img = vs.get("image_base64") or (payload.get("table_data") or {}).get("image_base64") or ""
         if img:
             payload["image_base64"] = img
+    # The web route materializes the root image as a URL. Keeping the inline
+    # copy as a second candidate causes the canvas to draw it twice.
+    for field in ("visual_spec", "table_data"):
+        nested = payload.get(field)
+        if isinstance(nested, dict) and nested.get("image_base64") == payload.get("image_base64"):
+            payload[field] = {key: value for key, value in nested.items() if key != "image_base64"}
 
     return payload

@@ -20,7 +20,6 @@ SECTION_A = "vh_數學B3_SubSection_4_1_1"  # 3 practice types
 SECTION_B = "vh_數學B3_SubSection_4_5_1"  # 2 practice types
 B4_DET = "vh_數學B4_ProbabilityDefinition"
 CHAPTER = "第4章 指數與對數"
-WRONG_ANSWER = "987654321"
 
 
 def _row(skill_id, section, order=1, chapter=CHAPTER, volume="數學B3"):
@@ -31,31 +30,35 @@ def _row(skill_id, section, order=1, chapter=CHAPTER, volume="數學B3"):
 
 
 @pytest.fixture()
-def app(monkeypatch):
-    """Isolated-DB app whose checker verdict is pinned per submission.
-
-    Grading is out of scope here; everything from ``_emit_check_result`` on (attempt
-    persistence, run state) runs unchanged.
-    """
+def app():
+    """Use the real checker and real persistence in an isolated database."""
     from app import create_app
-    from core.routes import practice as practice_routes
 
-    original = practice_routes._emit_check_result
-
-    def _pinned(question_uid, skill_id, result, **kwargs):
-        verdict = _VERDICT.get("next")
-        if verdict is not None:
-            result = {k: v for k, v in dict(result).items() if k not in {"invalid_input", "system_error"}}
-            result.update(correct=verdict, status="correct" if verdict else "incorrect")
-        return original(question_uid, skill_id, result, **kwargs)
-
-    monkeypatch.setattr(practice_routes, "_emit_check_result", _pinned)
     application = create_app()
     application.config["TESTING"] = True
+
+    # The wrong-answer notebook has a real SkillInfo FK. A fake route scope
+    # alone isn't sufficient: without rows the wrong Attempt rolls back too.
+    from models import SkillCurriculum, SkillInfo, db
+
+    with application.app_context():
+        for order, (sid, volume, chapter, section) in enumerate((
+            (SECTION_A, "數學B3", CHAPTER, "4-1 指數"),
+            (SECTION_B, "數學B3", CHAPTER, "4-5 常用對數"),
+            (B4_DET, "數學B4", "2 機率", "2-2 機率的運算"),
+        ), start=1):
+            if db.session.get(SkillInfo, sid) is None:
+                db.session.add(SkillInfo(
+                    skill_id=sid, skill_en_name=sid, skill_ch_name=sid, category="fixture",
+                    description="fixture", gemini_prompt="fixture", is_active=True,
+                ))
+            if not SkillCurriculum.query.filter_by(skill_id=sid, curriculum="vocational").first():
+                db.session.add(SkillCurriculum(
+                    skill_id=sid, curriculum="vocational", grade=2, volume=volume,
+                    chapter=chapter, section=section, display_order=order,
+                ))
+        db.session.commit()
     return application
-
-
-_VERDICT: dict = {}
 
 
 @pytest.fixture()
@@ -120,15 +123,44 @@ def _next(client, skill, *, chapter_review=True):
 
 
 def _answer(client, payload, correct):
-    _VERDICT["next"] = correct
-    try:
-        out = client.post(
-            "/check_answer",
-            json={"answer": WRONG_ANSWER, "skill_id": payload["skill_id"], "question_uid": payload["question_uid"]},
-        ).get_json()
-    finally:
-        _VERDICT.clear()
-    assert out["correct"] is correct, out
+    from _practice_served_question import stored_question
+
+    # Test the real checker with the transport shape appropriate to this type.
+    trusted = stored_question(payload)
+    answer = trusted["correct_answer"]
+    if trusted.get("choices"):
+        choices = trusted["choices"]
+        matching = [
+            option.get("key") or option.get("label")
+            for option in choices
+            if str(answer) in {
+                str(option.get(key)) for key in ("key", "label", "value", "text")
+                if option.get(key) is not None
+            }
+        ]
+        assert matching, trusted
+        expected = matching[0]
+        answer = expected if correct else next(
+            option.get("key") or option.get("label")
+            for option in choices
+            if (option.get("key") or option.get("label")) != expected
+        )
+    elif not correct:
+        wrong = "987654321" if str(answer) != "987654321" else "987654322"
+        if isinstance(answer, dict):
+            answer = dict(answer)
+            first = next(iter(answer))
+            answer[first] = wrong if str(answer[first]) != wrong else "987654323"
+        elif isinstance(answer, (tuple, list)):
+            answer = [wrong, *answer[1:]]
+        else:
+            answer = wrong
+    response = client.post(
+        "/check_answer",
+        json={"answer": answer, "skill_id": payload["skill_id"], "question_uid": payload["question_uid"]},
+    )
+    out = response.get_json()
+    assert response.status_code == 200 and out["correct"] is correct, out
     return out
 
 
@@ -296,22 +328,26 @@ def test_b4_deterministic_chapter_review_persists_and_resumes(app, monkeypatch):
 
     general = _client(app, uid)
     _answer(general, _next(general, B4_DET, chapter_review=False), True)
-    assert _attempts(app, uid) == []  # general B4 practice keeps writing only the audit log
+    general_rows = _attempts(app, uid)
+    assert len(general_rows) == 1 and general_rows[0].source != "chapter_review"
 
     client = _client(app, uid)
     _start(client, B4_DET)
     p1 = _next(client, B4_DET)
     rotation = p1["practice_type_rotation"]
-    assert rotation["type_key"] in {"classical_probability_fraction", "dice_coin_probability_count"}
+    from core.b4_practice_policy import b4_staged_types
+
+    assert rotation["type_key"] in b4_staged_types(B4_DET)
     assert p1["problem_type_id"] == rotation["type_key"]
     _answer(client, p1, True)
     rows = _attempts(app, uid)
-    assert [(r.source, r.session_id, r.problem_type_id) for r in rows] == [
+    assert rows[0] == general_rows[0]
+    assert [(r.source, r.session_id, r.problem_type_id) for r in rows[1:]] == [
         ("chapter_review", rotation["chapter_review"]["run_id"], rotation["type_key"])
     ]
     with app.app_context():
         audit = db.session.query(B4Chap2VisibilityAuditLog).filter_by(student_id=uid).count()
-    assert audit == 1  # only the general practice answer
+    assert audit == 0  # staged practice and chapter review use canonical attempt rows
 
     resumed = _client(app, uid)
     p2 = _next(resumed, B4_DET)

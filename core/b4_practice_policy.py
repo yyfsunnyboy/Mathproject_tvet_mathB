@@ -9,6 +9,11 @@ from pathlib import Path
 _PREFIX = "vh_數學B4_"
 _STAGE_IDS = ("basic", "advanced", "assessment")
 
+B4_REFERENCE_ONLY_SKILLS = frozenset(_PREFIX + suffix for suffix in (
+    "TreeDiagramCounting", "PascalTriangle", "FrequencyDistributionTableConstruction",
+    "HistogramsAndFrequencyPolygons", "OpinionPollInterpretation",
+))
+
 
 @lru_cache(maxsize=1)
 def _skill_rows() -> dict[str, dict[str, tuple[str, str, dict[str, str]]]]:
@@ -45,7 +50,12 @@ def _skill_rows() -> dict[str, dict[str, tuple[str, str, dict[str, str]]]]:
 
 def b4_staged_types(skill_id: str) -> dict[str, str]:
     """Return confirmed mastery IDs and stages, in prescribed order."""
-    return {key: row[0] for key, row in _skill_rows().get(skill_id, {}).items()}
+    generated = {key: row[0] for key, row in _skill_rows().get(skill_id, {}).items()}
+    originals = {key: row[0] for key, row in b4_staged_originals(skill_id).items()}
+    if set(generated).intersection(originals):
+        raise ValueError(f"Duplicate generated and original B4 mastery IDs: {skill_id}")
+    configured = {**generated, **originals}
+    return {key: value for stage in _STAGE_IDS for key, value in configured.items() if value == stage}
 
 
 def b4_staged_route(skill_id: str, mastery_id: str) -> tuple[str, dict[str, str]]:
@@ -55,31 +65,92 @@ def b4_staged_route(skill_id: str, mastery_id: str) -> tuple[str, dict[str, str]
 
 
 def is_b4_staged_skill(skill_id: str) -> bool:
-    return skill_id in _skill_rows()
+    return skill_id in _skill_rows() or bool(b4_staged_originals(skill_id))
 
 
 def b4_default_completed_review_stage(skill_id: str, stages: list[dict]) -> str:
-    """After mastery, avoid the single fixed assessment on these verified cards."""
-    if skill_id not in {_PREFIX + suffix for suffix in (
-        "AdditionPrinciple", "PermutationOfNonDistinctObjects", "DispersionMeasures",
-    )}:
+    """Ordinary next-question continues basic practice after completing all stages."""
+    if not skill_id.startswith(_PREFIX):
         return ""
     actual = [stage for stage in stages if stage["total"]]
     if actual and all(stage["complete"] for stage in actual):
-        return "basic"
+        return "basic" if any(stage["id"] == "basic" for stage in actual) else actual[0]["id"]
     return ""
 
 
 def b4_next_completed_review_component(
     skill_id: str, stage_types: list[str], previous_component: str,
 ) -> tuple[str, str] | None:
-    """Cycle only through verified sources when the stage specifies components."""
-    choices = [
-        (mastery, component)
-        for mastery in stage_types
-        for component in b4_staged_route(skill_id, mastery)[1]
-    ]
+    """Rotate through generated and original types; handle componentless generators."""
+    choices = []
+    originals = b4_staged_originals(skill_id)
+    for mastery in stage_types:
+        if mastery in originals:
+            keys = [f"original:{row_id}" for row_id in originals[mastery][1]]
+        else:
+            keys = list(b4_staged_route(skill_id, mastery)[1]) or [f"runtime:{mastery}"]
+        choices.extend((mastery, key) for key in keys)
     if not choices:
         return None
     order = [component for _, component in choices]
     return choices[(order.index(previous_component) + 1) % len(choices)] if previous_component in order else choices[0]
+
+
+@lru_cache(maxsize=1)
+def _original_specs() -> dict:
+    return json.loads(Path(__file__).with_name("b4_original_mastery_sources.json").read_text(encoding="utf-8"))
+
+
+def b4_staged_originals(skill_id: str) -> dict:
+    """Map mandatory types to usable originals in the active, reviewed B4 bank."""
+    from flask import g, has_request_context
+
+    specs = _original_specs().get(skill_id, {})
+    if not specs or not has_request_context():
+        return {}
+    cache = g.setdefault("_b4_staged_originals", {})
+    if skill_id in cache:
+        return cache[skill_id]
+
+    from flask_login import current_user
+    from sqlalchemy import text
+    from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice
+    from core.b4_reviewed_textbook_written import resolve_b4_written_entry
+    from core.b4_textbook_catalog import active_b4_textbook_ids
+    from core.textbook_source_dependency import compose_practice_stem, resolve_for_model_row, standalone_blocked
+    from models import TextbookExample, db
+
+    result = cache[skill_id] = {}
+    if not current_user.is_authenticated:
+        return result
+    if "_b4_active_reviewed_ids" not in g:
+        g._b4_active_reviewed_ids = active_b4_textbook_ids(db.session)
+    active = g._b4_active_reviewed_ids
+    if not active:
+        return result
+    membership = db.session.execute(text(
+        "SELECT m.anchor_id, m.textbook_example_id FROM b4_textbook_catalog_members m "
+        "JOIN b4_textbook_catalog_versions v ON v.version = m.version "
+        "JOIN textbook_examples t ON t.id = m.textbook_example_id "
+        "WHERE v.active = 1 AND t.skill_id = :skill"
+    ), {"skill": skill_id}).all()
+    anchors = {anchor: row_id for anchor, row_id in membership if row_id in active}
+    for stage in _STAGE_IDS:
+        for mastery_type, expected in specs.get(stage, {}).items():
+            accepted = []
+            for anchor in expected:
+                row_id = anchors.get(anchor)
+                row = db.session.get(TextbookExample, row_id) if row_id is not None else None
+                if row is None:
+                    continue
+                dependency = resolve_for_model_row(row)
+                if standalone_blocked(dependency):
+                    continue
+                stem = compose_practice_stem(dependency, row.problem_text or "")
+                written = resolve_b4_written_entry(row)
+                _, choice = resolve_reviewed_b4_choice(row, stem)
+                if choice is not None or written and written["mode"] == "graded":
+                    accepted.append(row_id)
+            if accepted:
+                result[mastery_type] = (stage, tuple(accepted))
+    return result
