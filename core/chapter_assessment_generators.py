@@ -162,104 +162,31 @@ def legacy_source_by_number(original, originals):
     return None
 
 
-def _render_variant(row, context):
+def build_variant(row, *, round_id, key, position):
+    """Prepare the same Skill assessment generator for an ordered chapter slot."""
     import hashlib
-    import hmac
-    import json
-    import re
-    import secrets
 
-    from flask import current_app, redirect, render_template, request, session, url_for
-
-    from core.chapter_self_practice import _chapter
-    from core.gencode.answer_grading import grade_answer_for_current_question
+    from flask import current_app
     from core.routes.practice import (
-        _canonicalize_route_payload, _choice_display_label_and_text, _choice_item_label_text,
+        _canonicalize_route_payload, _choice_item_label_text,
         _prepare_runtime_session_payload, _question_delivery_errors,
     )
-    from core.practice_student_payload import student_question_payload
 
-    context = {**context,"source_label":"評量變題","generated_round":True}
-    key=f"{context['volume'][-2:]}-{_chapter(context['chapter'])}"
-    rounds=dict(session.get("chapter_assessment_rounds") or {})
-    if not rounds.get(key) or request.method=="POST" and request.form.get("action")=="restart":
-        rounds[key]=secrets.token_hex(12)
-        session["chapter_assessment_rounds"]=rounds
-        if request.method=="POST" and request.form.get("action")=="restart":
-            return redirect(url_for("practice.chapter_self_practice", volume=context["volume"],chapter=context["chapter"]))
-    slot=resolve_slot(row)
-    def unavailable():
-        return render_template("chapter_self_practice.html",**context,unavailable=True,
-                unavailable_message="這個評量題型目前無法產生已核對的變題。")
+    slot = resolve_slot(row)
     if not slot:
-        return unavailable()
-    token=hashlib.sha256(f"{key}:{context['pos']}:{rounds[key]}".encode()).hexdigest()
-    seed=int(token[:8],16)%1_000_000_000
-    shared_seed=int(hashlib.sha256(f"{key}:{rounds[key]}".encode()).hexdigest()[:8],16)
+        return None
+    token = hashlib.sha256(f"{key}:{position}:{round_id}".encode()).hexdigest()
+    seed = int(token[:8], 16) % 1_000_000_000
+    shared_seed = int(hashlib.sha256(f"{key}:{round_id}".encode()).hexdigest()[:8], 16)
     for retry in range(5):
         try:
-            raw=generate_slot(slot,seed+7919*retry,shared_seed=shared_seed)
-            candidate=_prepare_runtime_session_payload(_canonicalize_route_payload(raw),slot.skill_id,[])
-            if _question_delivery_errors(candidate):
-                continue
-            public=student_question_payload(candidate)
-            choices=[dict(zip(("key","text"),_choice_item_label_text(opt,i)))
-                     for i,opt in enumerate(public.get("choices") or ())]
-            if len(choices)==4 and len({opt["text"] for opt in choices})==4:
-                break
+            raw = generate_slot(slot, seed + 7919 * retry, shared_seed=shared_seed)
+            candidate = _prepare_runtime_session_payload(_canonicalize_route_payload(raw), slot.skill_id, [])
+            choices = [_choice_item_label_text(option, index)
+                       for index, option in enumerate(candidate.get("choices") or ())]
+            if (not _question_delivery_errors(candidate) and len(choices) == 4
+                    and len({text for _, text in choices}) == 4):
+                return slot.skill_id, candidate
         except (ValueError, RuntimeError, LookupError, ImportError, TypeError):
-            current_app.logger.warning("Rejected a chapter variant for %s/%s (try %s)",key,context["pos"],retry+1)
-    else:
-        return unavailable()
-    signature=hmac.new(str(current_app.secret_key).encode(), json.dumps([token,public.get("question_text"),choices,candidate.get("correct_answer")],
-                          ensure_ascii=False,default=str).encode(),hashlib.sha256).hexdigest()
-    image=public.get("image_base64") or ""
-    def safe_media(src):
-        return isinstance(src,str) and src.startswith(("data:image/png;base64,","data:image/jpeg;base64,","data:image/webp;base64,","/uploads/","/static/"))
-    assets=[]
-    for group in ("image_assets","visual_aids"):
-        items=public.get(group) or []
-        if isinstance(items,(dict,str)):
-            items=[items]
-        for raw_asset in items:
-            if isinstance(raw_asset,dict):
-                url=raw_asset.get("url") or raw_asset.get("image_base64") or raw_asset.get("src")
-            else:url=raw_asset
-            if safe_media(url) and url!=image and url not in {asset["url"] for asset in assets}:
-                assets.append({"url":url})
-    visual_spec=(public.get("visual_spec") or public.get("diagram_spec")) if not image and not assets else None
-    if not (image.startswith(("data:image/png;base64,","data:image/jpeg;base64,","/uploads/"))
-            or (slot.recovered or slot.b4_source or slot.source_id) and image.startswith("data:image/svg+xml,")):
-        image=None
-    submitted=[]
-    feedback=solution=None
-    multi=public.get("answer_type") in {"multi_choice","multiple_select"}
-    if request.method=="POST":
-        submitted=request.form.getlist("answer")
-        if not hmac.compare_digest(request.form.get("row",""),signature):
-            feedback="題目已換新，請依目前這一題作答。"
-            submitted=[]
-        elif request.form.get("action")=="reference":
-            answer=candidate.get("correct_answer")
-            steps=(candidate.get("reference_solution") or candidate.get("solution_steps") or candidate.get("detailed_solution")
-                   or candidate.get("solution") or "")
-            if isinstance(steps,(list,tuple)):
-                steps="\n".join(map(str,steps))
-            if not isinstance(steps,str):
-                steps=""
-            solution="\n".join(part for part in (steps,"參考答案："+_choice_display_label_and_text(answer,candidate["choices"])) if part)
-        elif not submitted or not multi and len(submitted)!=1:
-            feedback="請先作答。"
-        elif len(set(submitted))!=len(submitted) or set(submitted)-{opt["key"] for opt in choices}:
-            feedback="請選擇畫面上的選項。"
-        else:
-            answer=",".join(submitted) if multi else submitted[0]
-            result=grade_answer_for_current_question(answer,candidate,slot.skill_id) or {}
-            feedback={"correct":"答對了！","incorrect":"還不對，可以再試一次。","parse_error":"請檢查作答格式。"}.get(
-                result.get("status"),"暫時無法判分，請稍後再試。")
-    context["submitted"]=submitted
-    stem=public.get("question_text") or public.get("new_question_text") or ""
-    stem=re.sub(r"<br\s*/?>","\n",stem,flags=re.I)
-    return render_template("chapter_self_practice.html",**context,row_id=signature,stem=stem,
-                           variant_image=image,assets=assets,visual_spec=visual_spec,choices=choices,multi=multi,
-                           can_check=True,feedback=feedback,solution=solution)
+            current_app.logger.warning("Rejected a chapter variant for %s/%s (try %s)", key, position, retry+1)
+    return None

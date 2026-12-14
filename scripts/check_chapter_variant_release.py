@@ -1,5 +1,6 @@
 """Acceptance for all chapters on a disposable copy; never writes to the source."""
 import os
+import json
 import re
 from pathlib import Path
 import argparse
@@ -61,9 +62,8 @@ def run(db_path,bank):
                       SEED_DB_ONLY="1",SECRET_KEY="isolated-generated-chapter-release-audit-only")
     import core.chapter_self_practice_legacy as legacy
     from app import create_app
-    from core.routes.practice import _canonicalize_route_payload, _prepare_runtime_session_payload
     from core.checkers.choice_label_checker import choice_value_to_label
-    from models import User,PracticeAttempt,StudentProblemTypeMastery,db
+    from models import User,PracticeAttempt,StudentProblemTypeMastery,Progress,MistakeNotebookEntry,MistakeLog,db
 
     legacy.bank_directory=lambda:bank
     app=create_app(production=True)
@@ -73,94 +73,86 @@ def run(db_path,bank):
         row=User(username="chapter-release-generator-audit",password_hash="unused",role="student",curriculum_code="vocational")
         db.session.add(row);db.session.commit()
         uid=row.id
-        counts=lambda:(PracticeAttempt.query.count(),StudentProblemTypeMastery.query.count())
+        counts=lambda:tuple(model.query.count() for model in (PracticeAttempt, StudentProblemTypeMastery, Progress, MistakeNotebookEntry, MistakeLog))
         before=counts()
     def client(rounds):
         c=app.test_client()
         with c.session_transaction() as sess:
             sess.update(_user_id=str(uid),_fresh=True,chapter_assessment_rounds=rounds)
         return c
-    chapter_count=0
-    question_count=0
-    input_count=0
-    failures=[]
-    def parse(response):
-        assert response.status_code==200,response.status_code
-        return Page(response.get_data(as_text=True)).root
-
-    # Capture the server-side question from grade context, but exercise actual
-    # GET/POST endpoints. Never read expected answers from the student DOM.
-    import core.chapter_assessment_generators as runtime
-    actual=runtime.generate_slot
-    captured={}
-    def capture(slot,seed,**kwargs):
-        result=actual(slot,seed,**kwargs)
-        captured.clear();captured.update(_prepare_runtime_session_payload(_canonicalize_route_payload(result),slot.skill_id,[]))
-        return result
-    runtime.generate_slot=capture
-    try:
-        for book,chapters in EXPECTED.items():
-            for chapter,(variants,total) in enumerate(chapters,1):
-                key=f"{book}-{chapter}"
-                a=client({key:"111111111111aaaabbbbcccc"})
-                b=client({key:"222222222222bbbbccccdddd"})
-                c=client({key:"333333333333ccccddddeeee"})
-                for pos in range(1,total+1):
-                    q=dict(volume=f"數學{book}",chapter=str(chapter),item=pos)
-                    try:
-                        html=parse(a.get("/chapter-self-practice",query_string=q))
-                        assert f"第 {pos} / {total} 題" in html.one("h2").get_text()
-                        if pos>variants:
-                            assert "統測" in html.one("h2").get_text()
-                            continue
-                        assert "評量變題" in html.one("h2").get_text()
-                        assert html.one(class_="stem") and html.one(class_="stem").get_text(strip=True)
-                        row=html.one('input',name='row')
-                        assert row is not None,"missing form"
-                        assert "參考答案：" not in html.get_text()
-                        assert not any('chapter-self-practice-image' in v.get('src','') for v in html.select('img'))
-                        correct=str(captured["correct_answer"])
-                        if captured.get('answer_type')!='multi_choice':
-                            correct=choice_value_to_label(correct,captured.get('choices') or []) or correct
-                        def snapshot(h):
-                            return (h.one(class_="stem").get_text(),
-                                    sorted(i.get_text(strip=True)[3:].strip() for i in h.select(class_="option")),
-                                    [i.get("src") for i in h.select("img")],
-                                    ''.join(n.get_text() for n in h.select('script') if 'const spec =' in n.get_text()))
-                        first=snapshot(html)
-                        other=parse(b.get("/chapter-self-practice",query_string=q))
-                        third=parse(c.get("/chapter-self-practice",query_string=q))
-                        if first==snapshot(other)==snapshot(third):
-                            # Finite generators can collide by chance; verify a wider seed sample.
-                            for i in range(4,8):
-                                extra=client({key:(str(i)*24)})
-                                next_round=parse(extra.get("/chapter-self-practice",query_string=q))
-                                if first!=snapshot(next_round):break
-                            else:raise AssertionError("all sampled rounds identical")
-                        captured.clear()
-                        answers=[opt.get("value") for opt in html.select('input',name='answer')]
-                        assert set(answers)==set("ABCD"),answers
-                        right=correct.split(",")
-                        wrong=next(([i] for i in "ABCD" if [i]!=right))
-                        for ans,expect in [(wrong,"還不對"),(right,"答對了！")]:
-                            h=parse(a.post("/chapter-self-practice",query_string=q,
-                                          data=dict(row=row.get("value"),action="check",answer=ans)))
-                            status=h.one(role='status')
-                            assert status and expect in status.get_text(),(status,correct,ans)
-                            assert row.get("value")==h.one('input',name='row').get("value")
-                            input_count+=1
-                        assert parse(a.get("/chapter-self-practice",query_string=q)).one('input',name='row').get("value")==row.get("value")
-                        question_count+=1
-                    except Exception as err:
-                        failures.append((key,pos,type(err).__name__,str(err)[:150]))
-                        print("FAILED",*failures[-1],flush=True)
-                chapter_count+=1
-                print("CH",key,"checks",question_count,input_count,"failures",len(failures),flush=True)
-        with app.app_context():
-            assert counts()==before
-            db.session.remove();db.engine.dispose()
-    finally:
-        runtime.generate_slot=actual
+    from core.session import get_current
+    chapter_count = question_count = exam_count = input_count = 0
+    failures = []
+    def load(c, params):
+        response = c.get("/chapter-self-practice", query_string=params)
+        assert response.status_code == 200, response.status_code
+        text = response.get_data(as_text=True)
+        html = Page(text).root
+        assert html.one(id="handwriting-canvas") and html.one(id="chat-input")
+        assert not html.one(id="b1-stage-panel") and not html.one(id="chapter-review-accuracy")
+        raw = re.search(r"const CHAPTER_QUESTION = (.*?);\s*\n", text)
+        assert raw, "Missing public question"
+        data = json.loads(raw[1])
+        assert not ({"correct_answer", "reference_solution", "answer"} & data.keys())
+        assert len(data["choices"]) == 4
+        return html, data
+    def snapshot(q):
+        return [q.get(key) for key in ("question_text", "choices", "image_assets", "image_base64", "visual_spec", "diagram_spec")]
+    for book, chapters in EXPECTED.items():
+        for chapter, (variants, total) in enumerate(chapters, 1):
+            key = f"{book}-{chapter}"
+            a = client({key:"111111111111aaaabbbbcccc"})
+            b = client({key:"222222222222bbbbccccdddd"})
+            for pos in range(1, total + 1):
+                params = dict(volume=f"數學{book}", chapter=str(chapter), item=pos)
+                try:
+                    html, data = load(a, params)
+                    assert html.one(id="chapter-assessment-position").get_text() == f"第 {pos} 題／共 {total} 題"
+                    label = html.one(id="chapter-assessment-source").get_text()
+                    assert ("統測" in label) if pos > variants else (label == "評量變題")
+                    if pos <= variants:
+                        assert "chapter-self-practice-image" not in json.dumps(data)
+                        sample = load(b, params)[1]
+                        if snapshot(data) == snapshot(sample):
+                            assert any(snapshot(data) != snapshot(load(client({key:str(i)*24}), params)[1])
+                                       for i in range(3,8)), "All sampled rounds are identical"
+                    else:
+                        for asset in data.get("image_assets") or []:
+                            path = asset.get("url") or ""
+                            if path.startswith("/chapter-self-practice-image"):
+                                assert a.get(path).status_code == 200
+                    cookie_key = app.config["SESSION_COOKIE_NAME"]
+                    cookie = a.get_cookie(cookie_key).value
+                    with app.test_request_context(headers={"Cookie": f"{cookie_key}={cookie}"}):
+                        saved = get_current()
+                    assert saved["chapter_assessment"] is True
+                    assert data["question_uid"] == saved["question_uid"]
+                    correct = str(saved["correct_answer"])
+                    if data["answer_type"] != "multi_choice":
+                        correct = choice_value_to_label(correct, data["choices"]) or correct
+                    wrong = next(i for i in "ABCD" if i != correct)
+                    body = {k:data[k] for k in ("skill_id", "question_uid", "question_text_hash", "problem_type_id")}
+                    for answer, expected in [(wrong, False), (correct, True)]:
+                        verdict = a.post("/check_answer", json={**body, "answer": answer})
+                        assert verdict.status_code == 200 and verdict.get_json()["correct"] is expected,(correct,answer,verdict.get_json())
+                        input_count += 1
+                    if pos == 1:
+                        ref = a.post("/check_answer", json={**body,"reference_only":True})
+                        assert ref.status_code == 200 and ref.get_json()["reference_solution"]
+                        assert snapshot(load(a, params)[1]) == snapshot(data)
+                    if pos <= variants:
+                        question_count += 1
+                    else:
+                        exam_count += 1
+                except Exception as err:
+                    failures.append((key,pos,type(err).__name__,str(err)[:280]))
+                    print("FAILED",*failures[-1],flush=True)
+            chapter_count += 1
+            print("CH",key,question_count,exam_count,input_count,"failures",len(failures),flush=True)
+    with app.app_context():
+        assert counts() == before
+        db.session.remove()
+        db.engine.dispose()
     # Verify regular Skill stage selection and mastery independently: a fresh
     # isolated student is already proficient in prerequisites for these types.
     from core.practice_type_mastery import get_skill_type_progress
@@ -179,6 +171,8 @@ def run(db_path,bank):
             run_browser(app,client({}),chromium)
             print("BROWSER real Chrome 390x844 / 1024x768 PASS",flush=True)
         except Exception as exc:
+            import traceback
+            traceback.print_exc()
             failures.append(("Chrome",type(exc).__name__,str(exc)))
             print("FAILED BROWSER",*failures[-1],flush=True)
     stage_pass=0
@@ -221,7 +215,7 @@ def run(db_path,bank):
             failures.append((skill,typ,type(exc).__name__,str(exc)[:180]))
             print("FAILED SKILL",*failures[-1],flush=True)
     print("SKILL_ASSESSMENT",stage_pass,"/",len(rep),flush=True)
-    print(f"CHAPTERS={chapter_count} VERIFIED={question_count} ANSWERS={input_count} FAILURES={len(failures)}")
+    print(f"CHAPTERS={chapter_count} VERIFIED={question_count} HISTORICAL={exam_count} ANSWERS={input_count} FAILURES={len(failures)}")
     return int(bool(failures))
 
 if __name__=="__main__":

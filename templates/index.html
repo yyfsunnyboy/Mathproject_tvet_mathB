@@ -14,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if chapter_review %}{{ chapter_review.title }}{% else %}自適應性教學系統練習網站{% endif %}</title>
+    <title>{% if chapter_assessment %}本章自我評量{% elif chapter_review %}{{ chapter_review.title }}{% else %}自適應性教學系統練習網站{% endif %}</title>
     <!-- 新增：載入 MathJax 函式庫 -->
     <script>
         {% raw %}
@@ -3550,6 +3550,24 @@ span[style*="粗細"],
             </div>
             {% endif %}
             <div class="practice-header-block">
+            {% if chapter_assessment %}
+            <div class="chapter-review-status-line" id="chapter-assessment-header">
+                <strong id="skill-title">本章自我評量</strong>
+                <span id="chapter-assessment-position">第 {{ chapter_assessment.pos }} 題／共 {{ chapter_assessment.total }} 題</span>
+                <span id="level-indicator" hidden></span><span id="streak-counter" hidden></span>
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                    {% if chapter_assessment.previous_url %}
+                    <a class="level-button" href="{{ chapter_assessment.previous_url }}">上一題</a>
+                    {% endif %}
+                    <button id="next-question-btn" class="level-button" type="button">{{ '下一題' if chapter_assessment.next_url else '完成練習' }}</button>
+                    <form method="post" action="{{ chapter_assessment.restart_url }}" style="margin:0">
+                        <input type="hidden" name="action" value="restart">
+                        <button type="submit" class="level-button">重新出一組變題</button>
+                    </form>
+                    <button type="button" id="chapter-assessment-reference" class="level-button">查看參考解法</button>
+                </div>
+            </div>
+            {% else %}
             {% if chapter_review %}
             <div id="chapter-review-banner" class="chapter-review-banner" role="status"
                 aria-label="{{ chapter_review.name }}｜{{ chapter_review.chapter_label }}；本章正確率；已作答；答對；待補題型；本章複習進度；目前小節；本節題型完成數；下一小節">
@@ -3664,9 +3682,11 @@ span[style*="粗細"],
                 </div>
                 {% endif %}
             {% endif %}
+            {% endif %}
             </div>
             <div class="practice-question-block">
                 <div class="question-content" id="question-container">
+                    {% if chapter_assessment %}<div class="text-muted" id="chapter-assessment-source">{{ chapter_assessment.label }}</div>{% endif %}
                     <div id="question-text" class="practice-math-surface">
                         {% if manual_review_unavailable %}
                         <div class="manual-review-unavailable" data-manual-review-unavailable="true">
@@ -4263,6 +4283,8 @@ span[style*="粗細"],
         const PRACTICE_STREAK_WITHOUT_TARGET = {{ 'true' if streak_without_target else 'false' }};
         const MANUAL_REVIEW_UNAVAILABLE = {{ (true if manual_review_unavailable is defined and manual_review_unavailable else false) | tojson | safe }};
         const PREREQ_SKILLS = {{ prereq_skills | tojson | safe }};
+        const CHAPTER_ASSESSMENT = {{ (chapter_assessment or none) | tojson }};
+        const CHAPTER_QUESTION = {{ (chapter_question or none) | tojson }};
         const CHAPTER_REVIEW = {{ (chapter_review or none) | tojson | safe }};
         const SIMILAR_DEFAULT_MODEL = 'qwen3-vl-8b';
         const similarPracticeState = {
@@ -4335,6 +4357,10 @@ span[style*="粗細"],
 
             window.addEventListener('pageshow', (event) => {
                 if (event.persisted) {
+                    if (CHAPTER_ASSESSMENT) {
+                        window.location.reload();
+                        return;
+                    }
                     console.log('[FRONTEND PRACTICE] bfcache restore detected — reloading question');
                     handlePracticeSkillEntry();
                     loadQuestion();
@@ -5198,6 +5224,10 @@ span[style*="粗細"],
             if (nextQuestionBtn) {
                 nextQuestionBtn.addEventListener('click', async (event) => {
                     event.preventDefault();
+                    if (CHAPTER_ASSESSMENT) {
+                        window.location.href = CHAPTER_ASSESSMENT.next_url || CHAPTER_ASSESSMENT.dashboard_url;
+                        return;
+                    }
                     handwritingTransientState = applyHandwritingTransientLifecycle(
                         handwritingTransientState,
                         { type: 'next-question' }
@@ -5220,6 +5250,25 @@ span[style*="粗細"],
                     loadQuestion();
                 });
             }
+
+            const reference = document.getElementById('chapter-assessment-reference');
+            reference?.addEventListener('click', async () => {
+                if (!currentQuestion || reference.disabled) return;
+                reference.disabled = true;
+                try {
+                    const r = await fetch('/check_answer', {
+                        method: 'POST', headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({...buildCheckAnswerPayload(''), reference_only: true}),
+                    });
+                    const data = await r.json();
+                    if (!r.ok) throw new Error('reference unavailable');
+                    showUngradedResult(data);
+                } catch (_) {
+                    resultDisplay.textContent = '無法載入參考解法，請重整後再試。';
+                } finally {
+                    reference.disabled = false;
+                }
+            });
 
             document.querySelectorAll('.level-button[data-level]').forEach(button => {
                 button.addEventListener('click', () => {
@@ -5306,6 +5355,7 @@ span[style*="粗細"],
 
         // === 出題 ===
         function getSkillId() {
+            if (CHAPTER_ASSESSMENT) return PAGE_SKILL_ID;
             if (PRACTICE_MODE === 'similar_practice' && similarPracticeState.skillId) {
                 return similarPracticeState.skillId;
             }
@@ -5518,6 +5568,7 @@ span[style*="粗細"],
         }
 
         function handleCorrectAnswer(checkPayload) {
+            if (CHAPTER_ASSESSMENT) return Promise.resolve();
             if (updateB1PracticeStages(checkPayload)) {
                 return Promise.resolve();
             }
@@ -6197,7 +6248,7 @@ span[style*="粗細"],
         function renderB4ReadingFigure(payload) {
             const skill = String(payload && payload.skill_id || '');
             const host = document.getElementById('question-media-container');
-            if (!host || !skill.startsWith('vh_數學B4_')
+            if (!host || (!CHAPTER_ASSESSMENT && !skill.startsWith('vh_數學B4_'))
                 || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)) return false;
 
             const spec = payload.visual_spec || (payload.metadata && payload.metadata.visual_spec);
@@ -7601,8 +7652,10 @@ span[style*="粗細"],
                 params.set('pascal_triangle_index', pascalTriangleQuestionIndex);
                 pascalTriangleQuestionIndex += 1;
             }
-            fetch(`/get_next_question?${params.toString()}`)
-                .then(r => r.json())
+            const requestQuestion = CHAPTER_ASSESSMENT
+                ? Promise.resolve(CHAPTER_QUESTION)
+                : fetch(`/get_next_question?${params.toString()}`).then(r => r.json());
+            requestQuestion
                 .then(data => {
                     if (loadEpoch !== practiceQuestionEpoch) {
                         return;
