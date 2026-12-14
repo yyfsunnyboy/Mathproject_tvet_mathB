@@ -754,8 +754,11 @@
                 scale_mode: SCALE_MODE.CHART_INDEPENDENT_AXES,
                 data_points: dataPoints,
                 title: visualSpec.title || '',
+                labels: visualSpec.labels || {},
                 x_label: visualSpec.x_label || (visualSpec.headers || [])[0] || '',
                 y_label: visualSpec.y_label || (visualSpec.headers || [])[1] || '',
+                x_range: visualSpec.x_range,
+                y_range: visualSpec.y_range,
                 x_axis_semantics: visualSpec.x_axis_semantics || '',
                 y_axis_semantics: visualSpec.y_axis_semantics || ''
             };
@@ -1955,6 +1958,7 @@
             if (samples.length < 2) {
                 return;
             }
+            const isPolygon = getVisualKind(visualSpec) === 'polygon';
             let step = Infinity;
             for (let i = 1; i < samples.length; i += 1) {
                 const dx = Math.abs(samples[i].x - samples[i - 1].x);
@@ -1970,7 +1974,8 @@
             }
             context.beginPath();
             samples.forEach(function (p, i) {
-                const gap = i > 0 && Math.abs(p.x - samples[i - 1].x) > step * 1.5 + 1e-9;
+                // Polygon vertices are ordered by perimeter, not by x-coordinate.
+                const gap = !isPolygon && i > 0 && Math.abs(p.x - samples[i - 1].x) > step * 1.5 + 1e-9;
                 if (i === 0 || gap) {
                     context.moveTo(mapX(p.x), mapY(p.y));
                 } else {
@@ -2137,11 +2142,15 @@
         const xRange = Array.isArray(visualSpec.x_range) && visualSpec.x_range.length >= 2
             ? [Number(visualSpec.x_range[0]), Number(visualSpec.x_range[1])]
             : computeNumericRange(dataPoints.map(function (point) { return point.x; }), 0, 10, 0.08);
+        const cumulative = getVisualKind(visualSpec).indexOf('cumulative_frequency') >= 0;
         const yRange = Array.isArray(visualSpec.y_range) && visualSpec.y_range.length >= 2
             ? [Number(visualSpec.y_range[0]), Number(visualSpec.y_range[1])]
             : computeNumericRange(dataPoints.map(function (point) { return point.y; }), 0, 10, 0.08);
+        if (cumulative) {
+            yRange[0] = Math.max(0, yRange[0]);
+            yRange[1] = Math.max(yRange[0] + 1, yRange[1]);
+        }
         const tiered = visualSpec.show_tiered_axis_guides === true;
-        const cumulative = getVisualKind(visualSpec).indexOf('cumulative_frequency') >= 0;
         const labelled = (tiered || cumulative) && typeof context.fillText === 'function';
         const axisLabels = visualSpec.labels || {};
         // Reserve space for numbers and unit labels within the figure, not the ink area.
@@ -2161,8 +2170,10 @@
         const tickStride = cumulative ? Math.max(1, Math.ceil(allX.length / Math.max(3, Math.floor(chartRect.width / 38)))) : 1;
         const xTicks = labelled ? allX.filter((_, index) => index % tickStride === 0 || index === allX.length - 1) : [];
         const yTicks = cumulative && labelled
-            ? enumerateTicks(yRange[0], yRange[1], Math.max(1, chooseNiceTickStep(yRange[1] - yRange[0], chartRect.height, 30)))
+            ? enumerateTicks(yRange[0], yRange[1], Math.max(1, Math.ceil(24 / plot.unitScaleY), Math.ceil(chooseNiceTickStep(yRange[1] - yRange[0], plot.unitScaleY, 30))))
             : tiered && labelled ? Array.from(new Set(dataPoints.map(point => point.y))) : [];
+
+        if (cumulative && labelled && yRange[0] === 0) yTicks.unshift(0);
 
         context.strokeStyle = applyFadedColor('#e5e7eb', Math.min(1, opacity + 0.15));
         context.lineWidth = 1;
@@ -2182,7 +2193,7 @@
             // Fees are large relative to the canvas; a grid line on every dollar
             // makes a solid gray block. Use guides only at graph breakpoints.
             xTicks.forEach(drawVertical);
-            if (cumulative && yRange[1] - yRange[0] <= 60) {
+            if (cumulative && plot.unitScaleY >= 2.8 && yRange[1] - yRange[0] <= 60) {
                 // Minor lines make the exact counts readable without crowding the labels.
                 context.strokeStyle = applyFadedColor('#f1f5f9', opacity);
                 enumerateTicks(yRange[0], yRange[1], 1).forEach(drawHorizontal);

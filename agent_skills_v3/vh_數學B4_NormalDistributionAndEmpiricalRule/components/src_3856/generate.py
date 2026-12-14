@@ -1,5 +1,6 @@
 from __future__ import annotations
 from typing import Any
+from random import Random
 from core.domain.statistics.descriptive_statistics_domain import build_descriptive_statistics_matrix
 from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question_payload
 
@@ -16,6 +17,13 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         "textbook_example_id": 3856,
         "presentation_mode": "multi_blank",
     }
+    rng = Random(seed)
+    total = rng.choice([2000, 4000, 6000, 8000, 10000, 12000])
+    mean = rng.choice([51, 53, 54, 55, 57, 58, 59, 61, 62, 63, 64, 66, 67, 68])
+    deviation = rng.randint(3, 8)
+    question_shape = constraints["question_text"].replace("2000", str(total), 1)
+    question_shape = question_shape.replace("平均 55", f"平均 {mean}", 1)
+    constraints["question_text"] = question_shape.replace("標準差 5", f"標準差 {deviation}", 1)
     matrix = build_descriptive_statistics_matrix(
         seed=seed,
         domain_operation="empirical_rule_population_count",

@@ -60,6 +60,10 @@ def b4_staged_types(skill_id: str) -> dict[str, str]:
 
 def b4_staged_route(skill_id: str, mastery_id: str) -> tuple[str, dict[str, str]]:
     """Return the underlying runtime type and explicitly verified V3 sources."""
+    from core.b4_curriculum_variants import is_assessment_variant, is_variant
+
+    if is_variant(skill_id, mastery_id) or is_assessment_variant(skill_id, mastery_id):
+        return mastery_id, {}
     _, runtime_id, components = _skill_rows()[skill_id][mastery_id]
     return runtime_id, dict(components)
 
@@ -82,10 +86,12 @@ def b4_next_completed_review_component(
     skill_id: str, stage_types: list[str], previous_component: str,
 ) -> tuple[str, str] | None:
     """Rotate through generated and original types; handle componentless generators."""
+    from core.b4_curriculum_variants import is_variant
+
     choices = []
     originals = b4_staged_originals(skill_id)
     for mastery in stage_types:
-        if mastery in originals:
+        if mastery in originals and not is_variant(skill_id, mastery):
             keys = [f"original:{row_id}" for row_id in originals[mastery][1]]
         else:
             keys = list(b4_staged_route(skill_id, mastery)[1]) or [f"runtime:{mastery}"]

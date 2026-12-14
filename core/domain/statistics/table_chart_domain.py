@@ -206,6 +206,8 @@ def _build_cumulative_frequency_polygon_matrix(
             "direction": direction,
             "title": chart_title,
             "headers": [x_label, dir_label],
+            "labels": {"x_axis": x_label, "y_axis": f"{dir_label}（人）"},
+            "data_points": [{"x": mark, "y": value} for mark, value in zip(marks, cumulative, strict=True)],
             "rows": table_rows,
             "marks": marks,
             "cumulative_values": cumulative,

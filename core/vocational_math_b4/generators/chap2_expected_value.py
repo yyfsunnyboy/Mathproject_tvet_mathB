@@ -38,75 +38,43 @@ def _str_from_fraction(fr: Fraction) -> str:
     return _fraction_str(fr.numerator, fr.denominator)
 
 
-def _textbook_discrete_templates() -> list[dict]:
-    """Representative contexts from textbook examples (money/score expectation)."""
-    return [
-        {
-            "context_id": "coin_gain_loss_20_10",
-            "question_text": (
-                "擲一枚均勻硬幣一次，若出現正面可得 20 元，"
-                "若出現反面須付 10 元（以付出記為負值）。"
-                "試求玩一次所得到金額的期望值 $E(X)$。"
-            ),
-            "xs": [20, -10],
-            "weights": [(1, 2), (1, 2)],
-        },
-        {
-            "context_id": "dice_1_234_56_payoff",
-            "question_text": (
-                "擲一顆公正骰子一次：若擲出 1 點可得 12 元，"
-                "若擲出 2、3、4 點須付 20 元（記為 -20），"
-                "若擲出 5、6 點可得 60 元。"
-                "試求擲一次骰子所得金額的期望值 $E(X)$。"
-            ),
-            "xs": [12, -20, 60],
-            "weights": [(1, 6), (3, 6), (2, 6)],
-        },
-        {
-            "context_id": "dice_odd_even_payoff",
-            "question_text": (
-                "擲一顆公正骰子一次，若為奇數點可得 100 元，"
-                "若為偶數點須付 50 元（記為 -50）。"
-                "試求玩一次所得到金額的期望值 $E(X)$。"
-            ),
-            "xs": [100, -50],
-            "weights": [(1, 2), (1, 2)],
-        },
-        {
-            "context_id": "coin_two_times_payoff",
-            "question_text": (
-                "擲一枚均勻硬幣 2 次：若出現 2 個正面可得 400 元，"
-                "若出現 1 正 1 反可得 100 元，若出現 2 個反面須付 500 元（記為 -500）。"
-                "試求擲 2 次所得金額的期望值 $E(X)$。"
-            ),
-            "xs": [400, 100, -500],
-            "weights": [(1, 4), (2, 4), (1, 4)],
-        },
-    ]
+def _sample_discrete(rng: random.Random) -> dict:
+    """Generate payoff parameters independently of the context."""
+    context_id = rng.choice(("coin", "three_dice_groups", "odd_even_dice", "two_coin_flips"))
+    gain = rng.randrange(12, 85, 4)
+    loss = rng.randrange(5, 31)
+    other = gain + rng.randint(5, 55)
+    if context_id == "coin":
+        question_text = f"擲一枚均勻硬幣一次，正面得 {gain} 元，反面須付 {loss} 元。"
+        xs, weights = [gain, -loss], [(1, 2), (1, 2)]
+    elif context_id == "odd_even_dice":
+        question_text = f"擲一顆公正骰子一次，若為奇數點可得 {gain} 元，偶數點須付 {loss} 元。"
+        xs, weights = [gain, -loss], [(1, 2), (1, 2)]
+    elif context_id == "three_dice_groups":
+        question_text = (f"擲一顆公正骰子一次：出現 1 點得 {gain} 元；2、3、4 點須付 {loss} 元；"
+                         f"5、6 點得 {other} 元。")
+        xs, weights = [gain, -loss, other], [(1, 6), (3, 6), (2, 6)]
+    else:
+        question_text = (f"擲一枚均勻硬幣 2 次：兩個正面得 {other} 元，一正一反得 {gain} 元，"
+                         f"兩個反面須付 {loss} 元。")
+        xs, weights = [other, gain, -loss], [(1, 4), (2, 4), (1, 4)]
+    return {"context_id": context_id,
+            "question_text": question_text+"求所得金額的期望值 $E(X)$（須付金額記負值）。",
+            "xs": xs, "weights": weights}
 
 
-def _textbook_distribution_templates() -> list[dict]:
-    """Pre-built distribution tables with textbook-like wording."""
-    return [
-        {
-            "context_id": "table_coin_game_a",
-            "lead": "某硬幣遊戲玩一次，所得金額 $X$ 的分布如下表，試求其期望值 $E(X)$：",
-            "xs": [20, -10],
-            "weights": [(1, 2), (1, 2)],
-        },
-        {
-            "context_id": "table_dice_game_b",
-            "lead": "某骰子遊戲擲一次，所得金額 $X$ 的分布如下表，試求其期望值 $E(X)$：",
-            "xs": [12, -20, 60],
-            "weights": [(1, 6), (3, 6), (2, 6)],
-        },
-        {
-            "context_id": "table_score_draw_c",
-            "lead": "抽卡一次後得到分數 $X$，其機率分布如下表，試求其期望值 $E(X)$：",
-            "xs": [0, 10, 20, 30],
-            "weights": [(1, 8), (3, 8), (3, 8), (1, 8)],
-        },
-    ]
+def _sample_distribution(rng: random.Random) -> dict:
+    """Use a completely specified table with distinct outcomes and total mass one."""
+    n = rng.choice((3,4))
+    counts = [rng.randint(1,5) for _ in range(n)]
+    N = sum(counts)
+    signed = rng.choice((False,True))
+    xs = sorted(rng.sample(range(-10 if signed else 0,31), n))
+    return {
+        "context_id":"table_coin_game_a" if signed else "table_score_draw_c",
+        "lead":"某抽籤遊戲玩一次，得分 $X$ 的機率分布如下表，求其期望值 $E(X)$：",
+        "xs":xs,"weights":[(n_i,N) for n_i in counts],
+    }
 
 
 def _expected_value_frac(xs: list[int], probs: list[tuple[int, int]]) -> Fraction:
@@ -209,9 +177,8 @@ def expectation_discrete_basic(
     probs: list[tuple[int, int]] = []
     tpl: dict = {}
 
-    templates = _textbook_discrete_templates()
     for _ in range(200):
-        tpl = rng.choice(templates)
+        tpl = _sample_discrete(rng)
         xs = list(tpl["xs"])
         probs = list(tpl["weights"])
         ev = _expected_value_frac(xs, probs)
@@ -310,9 +277,8 @@ def expectation_from_distribution(
     probs: list[tuple[int, int]] = []
     tpl: dict = {}
 
-    templates = _textbook_distribution_templates()
     for _ in range(200):
-        tpl = rng.choice(templates)
+        tpl = _sample_distribution(rng)
         xs = list(tpl["xs"])
         probs = list(tpl["weights"])
         ev = _expected_value_frac(xs, probs)
