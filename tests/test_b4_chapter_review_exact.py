@@ -15,6 +15,8 @@ ADD = PREFIX + "AdditionPrinciple"
 TREE = PREFIX + "TreeDiagramCounting"
 MULTIPLY = PREFIX + "MultiplicationPrinciple"
 PROBABILITY = PREFIX + "ProbabilityDefinition"
+SURVEY = PREFIX + "SamplingSurvey"
+STATISTICS = "3 統計"
 CHAPTER = "1 排列組合"
 ANCHOR = "vocational_math_B4_2-1_exam_109b_013"
 ORIGINAL_TYPE = "mult_principle_singles_doubles_choice"
@@ -25,7 +27,7 @@ def b4_chapter_app(tmp_path, monkeypatch):
     from app import create_app
     from config import Config
     from core.b4_textbook_catalog import stage_reviewed_catalog
-    from models import SkillCurriculum, SkillInfo, User, db
+    from models import SkillCurriculum, SkillInfo, TextbookExample, User, db
 
     dbfile = tmp_path / "chapter_review_b4.sqlite"
     monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", f"sqlite:///{dbfile.as_posix()}")
@@ -37,17 +39,23 @@ def b4_chapter_app(tmp_path, monkeypatch):
         student = User(username="isolated_review_learner", password_hash="unused",
                        role="student", curriculum_code="vocational")
         db.session.add(student)
-        for order, skill in enumerate((ADD, TREE, MULTIPLY, PROBABILITY), start=1):
+        for order, skill in enumerate((ADD, TREE, MULTIPLY, PROBABILITY, SURVEY), start=1):
             db.session.add(SkillInfo(
                 skill_id=skill, skill_en_name=skill, skill_ch_name=skill,
                 category="fixture", description="fixture", gemini_prompt="fixture", is_active=True,
             ))
             db.session.add(SkillCurriculum(
                 skill_id=skill, curriculum="vocational", grade=2, volume="數學B4",
-                chapter=CHAPTER if skill != PROBABILITY else "2 機率",
-                section=f"1-{order}" if skill != PROBABILITY else "2-1",
+                chapter={PROBABILITY: "2 機率", SURVEY: STATISTICS}.get(skill, CHAPTER),
+                section={PROBABILITY: "2-1", SURVEY: "3-1"}.get(skill, f"1-{order}"),
                 display_order=order,
             ))
+        # This legacy open-ended row reproduces the production fallback at Q1.
+        db.session.add(TextbookExample(
+            skill_id=SURVEY, source_curriculum="vocational", source_volume="數學B4",
+            source_chapter=STATISTICS, source_section="3-1", source_description="抽樣調查自學",
+            problem_text="請說明抽樣調查在日常生活的用途。", correct_answer="",
+        ))
         db.session.commit()
         uid = student.id
 
@@ -198,3 +206,18 @@ def test_b4_chapter_probability_uses_real_fraction_verdict(b4_chapter_app):
             "chapter_review", run["run_id"], key,
         )
         assert get_skill_type_progress(uid, PROBABILITY)["mastered_count"] == 0
+
+
+def test_statistics_chapter_starts_with_graded_survey_even_when_self_study_exists(b4_chapter_app):
+    app, uid, _ = b4_chapter_app
+    client = _session(app, uid)
+    q = _chapter_next(client, SURVEY)
+    assert q["problem_type_id"] == "sampling_survey_foundation_identification"
+    assert q["route_mode"] != "textbook_example" and q["choices"]
+    assert q.get("graded") is not False
+    tracked = stored_question(q)
+    assert tracked["chapter_review_type_key"] == q["problem_type_id"]
+    correct = _correct_client_value(q)
+    assert _grade(client, SURVEY, q, correct)["correct"] is True
+    result = _chapter_next(client, SURVEY)
+    assert result["chapter_completed"] is True

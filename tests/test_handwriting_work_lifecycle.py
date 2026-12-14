@@ -120,7 +120,7 @@ if (nextPayload.includes('x≤2')) throw new Error('previous student_work leaked
 
 def test_student_visible_reply_rejects_raw_json():
     html = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
-    start = html.index("function studentVisibleReply")
+    start = html.index("function stripTutorMarkdownFences")
     end = html.index("function showSuggestions", start)
     script = html[start:end] + """
 if (studentVisibleReply({reply: '先把常數移到右邊。'}, 'fallback') !== '先把常數移到右邊。') {

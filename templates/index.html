@@ -4105,8 +4105,10 @@ span[style*="粗細"],
                 scratchpad.style.display = '';
             }
             scheduleResizeCanvas();
+            const imageQuestion = currentQuestion;
             return layer.loadImageBackgrounds(imgSources)
                 .then((images) => {
+                    if (currentQuestion !== imageQuestion) return false;
                     const primary = images[0];
                     const tallSingle = !isMultiImage
                         && primary
@@ -4137,6 +4139,7 @@ span[style*="粗細"],
                     return ok;
                 })
                 .catch((err) => {
+                    if (currentQuestion !== imageQuestion) return false;
                     console.warn('[scratchpad] question image background load failed', err);
                     if (qmc) {
                         qmc.innerHTML = '<div class="question-media-error">⚠️ 圖表載入失敗，請重新整理頁面</div>';
@@ -6192,30 +6195,52 @@ span[style*="粗細"],
         }
 
         function renderB4ReadingFigure(payload) {
-            const spec = payload && payload.visual_spec;
             const skill = String(payload && payload.skill_id || '');
-            const kind = String(spec && (spec.kind || spec.type) || '');
-            const runtime = window.VisualSpecRuntime;
             const host = document.getElementById('question-media-container');
-            if (!host || !runtime || !spec || !skill.startsWith('vh_數學B4_')) return false;
-            const cumulative = /cumulative_frequency/i.test(kind);
-            const polygon = kind === 'polygon' && skill.endsWith('_CombinationApplications');
-            if ((!cumulative && !polygon) || !runtime.isVisualSpecRenderable(spec)) return false;
-            const figure = document.createElement('canvas');
-            figure.setAttribute('role', 'img');
-            figure.setAttribute('aria-label', cumulative ? '題目用累積次數折線圖' : '題目用正多邊形');
-            figure.style.cssText = 'display:block;width:100%;max-width:440px;height:216px;margin:auto';
-            host.replaceChildren(figure);
+            if (!host || !skill.startsWith('vh_數學B4_')
+                || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)) return false;
+
+            const spec = payload.visual_spec || (payload.metadata && payload.metadata.visual_spec);
+            const runtime = window.VisualSpecRuntime;
+            const layer = getScratchpadBackgroundLayer();
+            const images = layer ? layer.extractImagesFromPayload(payload) : [payload.image_base64];
+            const kind = String(spec && (spec.kind || spec.type) || '');
+            const label = /cumulative_frequency/i.test(kind) ? '題目用累積次數折線圖'
+                : kind === 'polygon' ? '題目用正多邊形' : '題目圖表';
+            const wrap = document.createElement('div');
+            wrap.className = 'question-visual b4-reading-figure';
+            host.appendChild(wrap);
+            const previousDisplay = host.style.display;
             host.style.display = 'block';
-            if (!runtime.renderToCanvas(figure, spec, {
-                width: figure.clientWidth || 360, height: 216,
-                manageCanvasSize: true, devicePixelRatio: window.devicePixelRatio || 1,
-            })) {
-                host.replaceChildren();
-                host.style.display = 'none';
-                return false;
+
+            if (runtime && images.length <= 1 && runtime.isVisualSpecRenderable(spec)) {
+                const figure = document.createElement('canvas');
+                figure.className = 'visual-spec-canvas';
+                figure.setAttribute('role', 'img');
+                figure.setAttribute('aria-label', label);
+                const maxWidth = kind === 'polygon' ? 440 : 660;
+                const width = Math.min(maxWidth, wrap.clientWidth || 440);
+                const height = Math.round(Math.max(216, Math.min(330, width * .56)));
+                figure.style.cssText = 'max-width:' + maxWidth + 'px;height:' + height + 'px';
+                wrap.appendChild(figure);
+                if (runtime.renderToCanvas(figure, spec, {
+                    width, height, manageCanvasSize: true, devicePixelRatio: window.devicePixelRatio || 1,
+                })) return true;
+                figure.remove();
             }
-            return true;
+
+            images.map(normalizeQuestionImageSource).filter(Boolean).forEach((source, i) => {
+                const img = document.createElement('img');
+                img.alt = label + (images.length > 1 ? ' ' + (i + 1) : '');
+                img.decoding = 'async';
+                img.src = source;
+                wrap.appendChild(img);
+            });
+            if (wrap.childElementCount) return true;
+
+            wrap.remove();
+            host.style.display = previousDisplay;
+            return false;
         }
 
         function renderQuestionDiagramSpec(payload) {
@@ -6721,7 +6746,8 @@ span[style*="粗細"],
         }
 
         function applyMultiPartUiContract(payload) {
-            clearTableQuestionState();
+            // Only loadQuestion owns the question media. Reapplying the
+            // input controls must not erase the already rendered chart/table.
             const tableFill = isTableFillQuestion(payload || currentQuestion);
             const multi = isMultiPartQuestion(payload || currentQuestion);
             const answerBlock = subquestionsContainer && subquestionsContainer.closest('.practice-answer-block');
@@ -6729,8 +6755,6 @@ span[style*="粗細"],
                 answerBlock.classList.toggle('has-multi-part-fields', multi && !tableFill);
             }
             if (tableFill) {
-                const qmc = document.getElementById('question-media-container');
-                renderTableQuestion(qmc, payload || currentQuestion);
                 clearSubquestionInputs();
                 if (answerInput) {
                     answerInput.style.display = 'none';
@@ -7413,11 +7437,14 @@ span[style*="粗細"],
                 if (old) old.remove();
             });
             const host = document.getElementById('question-text');
-            if (!host || !data || !data.fixed_textbook_practice) return;  // generated questions keep their usual look
+            const pascal = data && data.skill_id === 'vh_數學B4_PascalTriangle'
+                && data.problem_type_id === 'pascal_triangle_handwriting';
+            if (!host || !data || (!data.fixed_textbook_practice && !pascal)) return;
             const tag = document.createElement('div');
             tag.id = 'fixed-practice-tag';
             tag.style.cssText = 'display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:0.82em;line-height:1.3;color:#3f5b46;';
-            [['📖 課本原題', '#e4efe6'], [data.graded === false ? '不自動評分' : '可自動判分', data.graded === false ? '#fdf3d0' : '#dcecf8']].forEach(([text, bg]) => {
+            const selfStudy = data.graded === false || pascal;
+            [[pascal ? '自學練習' : '📖 課本原題', '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']].forEach(([text, bg]) => {
                 const chip = document.createElement('span');
                 chip.textContent = text;
                 chip.style.cssText = `padding:1px 8px;border-radius:10px;background:${bg};`;
@@ -7430,7 +7457,7 @@ span[style*="粗細"],
                 tag.style.flexWrap = 'wrap';
                 tag.appendChild(steps);
             }
-            if (data.graded === false && String(data.skill_id || '').startsWith('vh_數學B4_')) {
+            if (selfStudy && String(data.skill_id || '').startsWith('vh_數學B4_')) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
@@ -7442,7 +7469,7 @@ span[style*="粗細"],
                         const response = await fetch('/check_answer', {
                             method: 'POST',
                             headers: {'Content-Type': 'application/json'},
-                            body: JSON.stringify(buildCheckAnswerPayload(''))
+                            body: JSON.stringify({ ...buildCheckAnswerPayload(''), reference_only: true })
                         });
                         const result = await response.json();
                         if (!currentQuestion || currentQuestion.question_uid !== uid) return;
@@ -7632,31 +7659,15 @@ span[style*="粗細"],
                     redoStack = [];
                     const _qmcEl = document.getElementById('question-media-container');
                     resetQuestionTableScrollHint();
-                    if (_qmcEl) { _qmcEl.innerHTML = ''; _qmcEl.style.display = 'none'; }
+                    clearTableQuestionState();
 
-                    if (isTableFillQuestion(data)) {
-                        const qmc = document.getElementById('question-media-container');
-                        renderTableQuestion(qmc, data);
-                        saveState();
-                    } else if (isReadonlyTableQuestion(data) && data.table_data && data.table_data.html) {
-                        const qmc = document.getElementById('question-media-container');
-                        if (qmc) {
-                            qmc.innerHTML = data.table_data.html;
-                            addQuestionTableScroller(qmc, qmc.querySelector('table'));
-                            qmc.style.display = 'block';
-                            typesetTableFillMath(qmc);
-                        }
-                        saveState();
-                    } else if (data.table_data && data.table_data.html) {
-                        const qmc = document.getElementById('question-media-container');
-                        if (qmc) {
-                            qmc.innerHTML = data.table_data.html;
-                            addQuestionTableScroller(qmc, qmc.querySelector('table'));
-                            qmc.style.display = 'block';
-                            typesetTableFillMath(qmc);
-                        }
-                        saveState();
-                    } else if (renderB4ReadingFigure(data) || renderQuestionDiagramSpec(data)) {
+                    const tableModel = getTableQuestionModel(data);
+                    const tableVisible = isTableFillQuestion(data)
+                        || (isReadonlyTableQuestion(data) && (tableModel.headers.length || tableModel.rows.length))
+                        || Boolean(data.table_data && data.table_data.html);
+                    if (tableVisible) renderTableQuestion(_qmcEl, data);
+                    const figureVisible = renderB4ReadingFigure(data);
+                    if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                         saveState();
                     } else {
                         applyQuestionScratchpadBackground(data).then(() => {
@@ -8821,6 +8832,15 @@ span[style*="粗細"],
                 return;
             }
             if (recognition.completion_state === 'in_progress') {
+                // Missing fields need completion guidance, not a tutor hint
+                // request that would mark an independently completed item assisted.
+                if (String(cq.skill_id || '').startsWith('vh_數學B4_') && isMultiPartQuestion(cq)) {
+                    const message = recognition.feedback || '還有小題未寫完，請補齊後再按一次 AI 檢查。';
+                    resultDisplay.textContent = message;
+                    resultDisplay.className = '';
+                    addBotMessage(message);
+                    return;
+                }
                 const partialWork = normalizedAnswer;
                 const hasAnswer = partialWork && typeof partialWork === 'object'
                     ? Object.values(partialWork).some(value => value != null && String(value).trim() !== '')
@@ -9544,8 +9564,9 @@ span[style*="粗細"],
                         ? extract(parsed.reply, depth + 1) || extract(parsed.feedback, depth + 1)
                         : '';
                 } catch (_) {
-                    // Partial JSON / prose that merely looks brace-y still counts as student text.
-                    return stripTutorMarkdownFences(text);
+                    // Only schema-shaped strings enter this branch. Do not
+                    // display a truncated provider payload as tutor prose.
+                    return '';
                 }
             }
             return extract(payload) || fallback;

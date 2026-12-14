@@ -3335,10 +3335,18 @@ def next_question():
                 },
             )
 
+        # A B4 review must resolve a gradable type before falling back to an
+        # ordinary textbook row. SamplingSurvey has no standalone V3 wrapper.
+        b4_chapter_review = (
+            skill_id.startswith("vh_數學B4_")
+            and mode == "type_rotation"
+            and request.args.get("chapter_review") == "1"
+        )
+
         # No generator module: serve existing TextbookExample stems (read-only).
         # Supports optional ?textbook_example_id= for verifying a specific TE.
-        _te_id_raw = None if moved else request.args.get("textbook_example_id", type=int)
-        _need_te_fallback = (
+        _te_id_raw = None if moved or b4_chapter_review else request.args.get("textbook_example_id", type=int)
+        _need_te_fallback = not b4_chapter_review and (
             route_mode == "unavailable"
             or (
                 route_decision is not None and not wrapper_loaded and mod is None
@@ -3432,6 +3440,8 @@ def next_question():
             and not str(problem_type or "").strip()
         ):
             chapter_review_run = _chapter_review_run(skill_id)
+        if b4_chapter_review and chapter_review_run is None:
+            return jsonify(success=False, message="請從儀表板重新進入本章總複習。"), 409
         if chapter_review_run is not None:
             rotation_state = _chapter_review_rotation_summary(chapter_review_run, skill_id)
             if rotation_state["chapter_completed"]:
@@ -3493,6 +3503,8 @@ def next_question():
                     if picked_kind in components:
                         requested_component_id = picked_kind
                         problem_type = components[picked_kind]
+                    elif resolved_mode == "unavailable" and is_b4_chapter3_phase7b_runtime_skill(skill_id):
+                        resolved_mode = "b4_phase7b"
 
         # Handle legacy route separately (strictly no retry loop, single call, only pass level)
         if resolved_mode == "legacy":
@@ -3888,7 +3900,11 @@ def next_question():
             "mastered_types": consecutive if progress_mode_for_payload == "problem_type_mastery" else None,
             "total_types": pass_target_for_payload if progress_mode_for_payload == "problem_type_mastery" else None,
             "current_level": difficulty_level,
-            "image_base64": _materialize_question_image(data.get("image_base64", "")),
+            # B4 reading charts must not depend on a generated-cache mount.
+            "image_base64": (
+                data.get("image_base64", "") if skill_id.startswith("vh_數學B4_")
+                else _materialize_question_image(data.get("image_base64", ""))
+            ),
             "visual_spec": data.get("visual_spec", {}),
             "diagram_spec": data.get("diagram_spec"),
             "visual_aids": _omit_duplicate_primary_image_aids(
@@ -4075,6 +4091,21 @@ def check_answer():
     check_mode = str(
         current.get("check_mode") or current.get("grading_mode") or ""
     ).strip().lower()
+    if (skill_id == B4_PASCAL_TRIANGLE_FREE_RESPONSE_SKILL_ID
+            and current.get("problem_type_id") == B4_PASCAL_TRIANGLE_PROBLEM_TYPE
+            and body.get("reference_only") is True):
+        expansion = current.get("expected_expansion")
+        row = current.get("expected_row") or []
+        if expansion:
+            steps = ["用巴斯卡三角形第 n 列作為二項式係數。若是減法，含 y 奇次方的項取負號。",
+                     rf"展開結果：\({expansion}\)。"]
+        elif row:
+            steps = ["每列兩端都是 1，中間每個數是上一列相鄰兩數的和。",
+                     "由左到右：" + "、".join(map(str, row)) + "。"]
+        else:
+            return jsonify(graded=False, result="本題目前沒有參考解法。", reference_solution=[])
+        return jsonify(graded=False, result="不列入自動評分。", reference_solution=steps)
+
     if check_mode == UNGRADED_SELF_STUDY_MODE:
         # Nothing reliable to grade against: no verdict, no attempt record (emits before any progress / mistake bookkeeping).
         reference_steps: list[str] = []
