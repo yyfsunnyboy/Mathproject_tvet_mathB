@@ -1085,7 +1085,7 @@ def chapter_self_practice():
 
     volume = request.args.get("volume", "")
     chapter = request.args.get("chapter", "")
-    if volume not in {"數學B1", "數學B2", "數學B3", "數學B4"} or not re.match(
+    if volume != "數學B4" or not re.match(
         r"^(?:第\s*)?[1-4](?=\s|章|$)", chapter
     ):
         return "找不到本章", 404
