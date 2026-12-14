@@ -10,7 +10,7 @@
 =============================================================================
 """
 
-from flask import Blueprint, request, jsonify, current_app, render_template, session, url_for, redirect, flash, has_app_context
+from flask import Blueprint, request, jsonify, current_app, render_template, session, url_for, redirect, flash, has_app_context, abort, send_from_directory
 from urllib.parse import unquote as _url_unquote
 from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
@@ -1068,6 +1068,27 @@ def _practice_type_rotation_section_available(skill_id: str, *, chapter_review: 
     return bool(pool and pool["types"] and pool["reliable"])
 
 
+@practice_bp.app_context_processor
+def inject_chapter_self_practice_readiness():
+    def chapter_self_practice_ready(curriculum, volume, chapter):
+        from core.chapter_self_practice_legacy import read_chapter
+        return curriculum == "vocational" and (volume == "數學B4" or bool(read_chapter(volume, chapter)))
+    return {"chapter_self_practice_ready": chapter_self_practice_ready}
+
+
+@practice_bp.get("/chapter-self-practice-image")
+@login_required
+def chapter_self_practice_image():
+    from core.chapter_self_practice_legacy import bank_directory, read_chapter, read_chapter_exams
+    volume, chapter = request.args.get("volume", ""), request.args.get("chapter", "")
+    item = request.args.get("item", type=int)
+    source_rows = read_chapter(volume, chapter) if item is not None and item < 1000 else (read_chapter_exams(volume, chapter) or [])
+    row = next((r for r in source_rows if -r.id == item), None)
+    if row is None:
+        abort(404)
+    return send_from_directory(bank_directory(), row.reviewed_image, mimetype="image/png", conditional=True)
+
+
 @practice_bp.route("/chapter-self-practice", methods=["GET", "POST"])
 @login_required
 def chapter_self_practice():
@@ -1085,16 +1106,26 @@ def chapter_self_practice():
 
     volume = request.args.get("volume", "")
     chapter = request.args.get("chapter", "")
-    if volume != "數學B4" or not re.match(
+    if volume not in {"數學B1", "數學B2", "數學B3", "數學B4"} or not re.match(
         r"^(?:第\s*)?[1-4](?=\s|章|$)", chapter
     ):
         return "找不到本章", 404
     is_b4 = volume == "數學B4"
+    from core.chapter_self_practice_legacy import read_chapter, read_chapter_exams
+
+    legacy_originals = [] if is_b4 else read_chapter(volume, chapter)
+    if not is_b4 and not legacy_originals:
+        return redirect(url_for("practice.adaptive_practice_page", mode="single", skill_ids=chapter,
+                                curriculum="vocational", volume=volume))
     active = active_b4_textbook_ids(db.session) if is_b4 and not is_guest_demo() else None
     rows = TextbookExample.query.filter(
         TextbookExample.source_curriculum == "vocational", TextbookExample.source_volume == volume,
         TextbookExample.problem_type.in_(("self_assessment", "exam_practice")),
     ).all()
+    if legacy_originals:
+        verified_exams = read_chapter_exams(volume, chapter)
+        rows = [*legacy_originals, *(verified_exams if verified_exams is not None
+                                      else [r for r in rows if r.problem_type == "exam_practice"])]
     skill_chapters: dict[str, set[str]] = {}
     for skill in SkillCurriculum.query.filter_by(curriculum="vocational", volume=volume).all():
         skill_chapters.setdefault(skill.skill_id, set()).add(skill.chapter)
@@ -1113,6 +1144,28 @@ def chapter_self_practice():
     if not question:
         return render_template("chapter_self_practice.html", **context)
     row = question.row
+    if getattr(row, "reviewed_image", None):
+        feedback = solution = None
+        # The teacher answer stays server-side until the student requests it.
+        if request.method == "POST" and request.form.get("row") == str(row.id):
+            choice = request.form.get("answer", "")
+            context["submitted"] = [choice]
+            if request.form.get("action") == "reference":
+                solution = "參考答案：" + row.correct_answer
+                if row.reference_solution:
+                    solution += "\n" + row.reference_solution
+            elif choice not in {"A", "B", "C", "D"}:
+                feedback = "請先作答。"
+            else:
+                feedback = "答對了！" if choice == row.correct_answer else "還不對，可以再試一次。"
+        image = url_for("practice.chapter_self_practice_image", volume=volume, chapter=chapter, item=-row.id)
+        prior = row.context_number
+        prior_image = url_for("practice.chapter_self_practice_image", volume=volume, chapter=chapter,
+                              item=prior) if prior else None
+        return render_template("chapter_self_practice.html", **context, row_id=row.id,
+                               stem=row.problem_text, original_image=image, prior_image=prior_image,
+                               choices=[{"key": key, "text": ""} for key in "ABCD"],
+                               can_check=True, feedback=feedback, solution=solution)
     dependency = resolve_for_model_row(row)
     if not _textbook_choice_allowed(row.skill_id, row.id) or standalone_blocked(dependency):
         return render_template("chapter_self_practice.html", **context, unavailable=True)
@@ -3209,6 +3262,45 @@ def next_question():
                     options = [cid for cid in b4_approved_components if cid != previous_component]
                     requested_component_id = review_source[1] if review_source else random.choice(options or list(b4_approved_components))
                     problem_type = b4_approved_components[requested_component_id]
+    if problem_type and not request.args.get("chapter_review") and not request.args.get("mistake_id"):
+        from core.chapter_self_practice_legacy import assessment_candidates
+        recovered = assessment_candidates(skill_id).get(str(problem_type))
+        if recovered:
+            from core.gencode.services.generator_problem_type_inventory import inventory_skill_generator_problem_types
+            from core.practice_type_mastery import normalize_type_id
+
+            # A native component with this type ID takes precedence. Recovered
+            # originals must not replace an established generator or change its stage.
+            legacy_types = inventory_skill_generator_problem_types(skill_id).get("usable_problem_type_ids") or []
+            if normalize_type_id(problem_type) not in {normalize_type_id(t) for t in legacy_types}:
+                previous = (get_current() or {}).get("component_id")
+                pool = [(r, f"chapter_original_{r.source_volume[-2:]}_{r.chapter_number}_{-r.id}") for r in recovered]
+                row, component = random.choice([pair for pair in pool if pair[1] != previous] or pool)
+                image = url_for("practice.chapter_self_practice_image", volume=row.source_volume,
+                                chapter=row.source_chapter, item=-row.id)
+                asset = [{"url": image, "alt": "課本原題與選項"}]
+                response = {
+                    "skill_id": skill_id, "question_text": f"課本自我評量第 {-row.id} 題，請閱讀原題選出答案。",
+                    "new_question_text": f"課本自我評量第 {-row.id} 題，請閱讀原題選出答案。",
+                    "choices": [{"key": key, "text": "選項 " + key} for key in "ABCD"],
+                    "answer": row.correct_answer, "correct_answer": row.correct_answer,
+                    "answer_type": "single_choice", "answer_input_type": "single_choice",
+                    "presentation_mode": "single_choice", "answer_contract": {
+                        "checker_key": "choice_label_checker", "answer_type": "single_choice",
+                        "equivalence_type": "choice_label", "presentation_mode": "single_choice",
+                    },
+                    "component_id": component, "problem_type_id": str(problem_type),
+                    "practice_stage": "assessment", "practice_stage_review": bool(review_stage),
+                    "image_assets": asset, "visual_backed": True, "source_kind": "test",
+                    "route_mode": "legacy_reviewed_chapter_original",
+                }
+                # Standard question store + grader normalizes options and persists
+                # mastery only in normal card practice, never from chapter mode.
+                served = _normalize_gencode_runtime_payload(dict(response), skill_id=skill_id)
+                set_current(skill_id, served)
+                saved = get_current() or {}
+                response.update(question_uid=saved.get("question_uid"), question_text_hash=saved.get("question_text_hash"))
+                return jsonify(student_question_payload(response, keyboard_source=served))
     variant = request.args.get('variant', B4_TREE_DIAGRAM_DEFAULT_VARIANT)
     tree_diagram_index = request.args.get('tree_diagram_index', type=int)
     pascal_triangle_index = request.args.get('pascal_triangle_index', type=int)

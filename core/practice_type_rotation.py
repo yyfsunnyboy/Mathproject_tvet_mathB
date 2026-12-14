@@ -100,7 +100,12 @@ def load_section_pool(
         specs = _runtime_specs(module)
     from core.b2_mastery_taxonomy import apply_b2_mastery_specs
 
-    return build_type_pool(apply_b2_mastery_specs(section, list(specs)))
+    from core.chapter_self_practice_legacy import assessment_specs
+
+    base = apply_b2_mastery_specs(section, list(specs))
+    known = {resolve_type_key(spec)[0] for spec in base}
+    supplemental = [spec for spec in assessment_specs(section) if spec["problem_type_id"] not in known]
+    return build_type_pool([*base, *supplemental])
 
 
 def get_practice_type_pool(
