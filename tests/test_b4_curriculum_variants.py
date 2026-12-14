@@ -6,14 +6,16 @@ from itertools import combinations, permutations, product
 import pytest
 
 from core.b4_curriculum_variants import _GENERATORS, generate, is_variant
+from core.b4_reference_grade_specs import load_reference_grade_specs
 from core.b4_practice_policy import _original_specs
 from _practice_served_question import stored_question
 from test_b4_staged_practice import _grade, _session, staged_app
 
 
+_upgrades = {row["mastery_id"] for row in load_reference_grade_specs().values()}
 WRITTEN = [
     (skill,kind) for skill, stages in _original_specs().items()
-    for stage in ("basic","advanced") for kind in stages.get(stage,{})
+    for stage in ("basic","advanced") for kind in stages.get(stage,{}) if kind not in _upgrades
 ]
 
 
@@ -23,7 +25,7 @@ def vals(q):
 
 
 def test_all_reviewed_original_basic_or_advanced_types_now_have_variants():
-    assert {kind for _,kind in WRITTEN} == set(_GENERATORS)
+    assert {kind for _,kind in WRITTEN} == set(_GENERATORS) - _upgrades
     for skill,stages in _original_specs().items():
         for kind in stages.get("assessment",{}):
             assert not is_variant(skill,kind)

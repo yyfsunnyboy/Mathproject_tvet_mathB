@@ -62,7 +62,17 @@ def browser(staged_app, tmp_path):
     client = _session(app, uid)
     session_name = app.config["SESSION_COOKIE_NAME"]
     cookie = client.get_cookie(session_name).value
-    server = make_server("127.0.0.1", 0, app, threaded=True)
+    # On Windows the OS can assign 6665-6669 (and other reserved
+    # application ports) to a socket. Chromium rejects HTTP on those ports.
+    blocked = {1719, 1720, 1723, 2049, 3659, 4045, 5060, 5061, 6000, 6566,
+               *range(6665, 6670), 6697, 10080}
+    for _ in range(24):
+        server = make_server("127.0.0.1", 0, app, threaded=True)
+        if server.server_port not in blocked:
+            break
+        server.server_close()
+    else:
+        pytest.fail("Unable to bind a browser-compatible test port")
     base = f"http://127.0.0.1:{server.server_port}"
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()

@@ -244,7 +244,61 @@ def grid(kind,r):
     return stem,fields(*values),(width,height,x,y,choice),{"image_base64":src}
 
 
+def grouped_frequency_table(kind, r):
+    """Whole-sheet variant of the three B4 3-2 grouping examples."""
+    pattern=r.randrange(3)
+    start,step,groups,count,unit,title=(
+        (30,10,7,40,"分","英文成績"),(50,10,5,45,"分","數學成績"),
+        (25,5,4,20,"歲","員工年齡"),
+    )[pattern]
+    end=start+groups*step
+    inclusive=pattern==2
+    # Include interior boundaries deliberately to exercise the grouping rule.
+    boundaries=[start+i*step for i in range(groups+int(inclusive))]
+    data=sorted(boundaries+[r.randint(start,end if inclusive else end-1) for _ in range(count-len(boundaries))])
+    labels=[]
+    values=[]
+    for i in range(groups):
+        lo,hi=start+i*step,start+(i+1)*step
+        closed=inclusive and i==groups-1
+        if unit=="分":
+            labels.append(f"{lo}～{hi-1}")
+        else:
+            labels.append(f"{lo} ≤ x {'≤' if closed else '<'} {hi}")
+        values.append(sum(lo<=v<(hi+int(closed)) for v in data))
+    assert sum(values)==count
+    rule=("每組含下限、不含上限，只有最後一組包含上限。" if inclusive else "分數為整數，各組照表中的起訖分數計數。")
+    stem=f"{count} 筆{title}資料（{unit}）：\n"+'、'.join(map(str,data))+f"。\n{rule}請填各組人數及總計。"
+    labels.append("總計")
+    values.append(count)
+    items=[field(label,value) for label,value in zip(labels,values,strict=True)]
+    table={"type":"table_fill","headers":[f"{title}（{unit}）","次數（人）"],
+           "rows":[[label,""] for label in labels],
+           "blank_cells":[{"row":i,"col":1,"field_key":f"part_{i+1}","label":label,
+                           "expected_answer":value,"input_type":"number"} for i,(label,value) in enumerate(zip(labels,values,strict=True))]}
+    return stem,items,(data,start,step,groups,inclusive),{"table_data":table}
+
+
+def prize_fairness(kind,r):
+    total=r.choice((100,200))
+    a,b=r.randint(3,9),r.randint(10,18)
+    top,second=r.randint(6,12)*100,r.randint(2,5)*100
+    gain=F(top*a+second*b,total)
+    # Because prize amounts are multiples of 100 and total either 100 or 200,
+    # an integer-valued gain can be equal to the stake. Half-unit cases vary
+    # between losing and winning without an artificial noninteger ticket price.
+    price=max(1,int(gain)+r.randint(-12,12))
+    decision="有利" if gain>price else "不利" if gain<price else "公平"
+    s=(f"校慶遊戲有 {total} 張等機率的抽獎券，其中 {a} 張各得 {top} 元、"
+       f"{b} 張各得 {second} 元，其餘不獲獎。每抽一次需付 {price} 元。"
+       "(1) 抽一次的獎金期望值為幾元？（不扣費用。）"
+       " (2) 扣費用後，以期望值判斷這個遊戲「有利」、「不利」還是「公平」？")
+    return s,[field("獎金期望值",gain),field("是否有利",decision,"text")],(total,a,b,top,second,price),{}
+
+
 _GENERATORS = {
+    "frequency_group_counts_written":grouped_frequency_table,
+    "expectation_prize_cost_decision_written":prize_fairness,
     "non_distinct_grid_waypoint_written":grid,
     **dict.fromkeys(("repeated_assignment_at_least_one","repeated_assignment_capacity",
                     "repeated_assignment_unrestricted_written","repeated_assignment_exactly_one"),assignment),
@@ -283,7 +337,8 @@ def generate(skill,kind,seed=None):
         "generator_key":f"b4.curriculum.{kind}", "question_text":stem,
         "correct_answer":answer, "answer":answer, "choices":[],
         "answer_type":contract["answer_type"], "answer_contract":contract,
-        "presentation_mode":"multi_part" if isinstance(answer,dict) else "short_answer",
+        "presentation_mode":("table_fill" if extras.get("table_data", {}).get("type") == "table_fill" else
+                             "multi_part" if isinstance(answer,dict) else "short_answer"),
         "checker_key":contract["checker_key"], "parameters":params, **extras,
     }
 

@@ -30,6 +30,7 @@ PUBLIC_TOP_LEVEL = frozenset({
     "scenario_id", "scenario_family", "parameter_signature", "variant", "n",
     "requires_handwriting", "requires_listing_or_tree", "requires_teacher_review", "practice_type_rotation",
     "fixed_textbook_practice", "practice_scaffold", "manual_review_unavailable", "reason", "future_path",
+    "reviewed_practice_adaptation", "practice_reflection_reference",
 })
 
 PUBLIC_METADATA = frozenset({

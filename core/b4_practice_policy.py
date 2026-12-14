@@ -10,8 +10,7 @@ _PREFIX = "vh_數學B4_"
 _STAGE_IDS = ("basic", "advanced", "assessment")
 
 B4_REFERENCE_ONLY_SKILLS = frozenset(_PREFIX + suffix for suffix in (
-    "TreeDiagramCounting", "PascalTriangle", "FrequencyDistributionTableConstruction",
-    "HistogramsAndFrequencyPolygons", "OpinionPollInterpretation",
+    "TreeDiagramCounting", "PascalTriangle", "HistogramsAndFrequencyPolygons",
 ))
 
 
@@ -104,7 +103,15 @@ def b4_next_completed_review_component(
 
 @lru_cache(maxsize=1)
 def _original_specs() -> dict:
-    return json.loads(Path(__file__).with_name("b4_original_mastery_sources.json").read_text(encoding="utf-8"))
+    from core.b4_reference_grade_specs import load_reference_grade_specs
+
+    specs = json.loads(Path(__file__).with_name("b4_original_mastery_sources.json").read_text(encoding="utf-8"))
+    for anchor, new in load_reference_grade_specs().items():
+        group = specs.setdefault(new["skill_id"], {}).setdefault(new["stage"], {})
+        anchors = group.setdefault(new["mastery_id"], [])
+        if anchor not in anchors:
+            anchors.append(anchor)
+    return specs
 
 
 def b4_staged_originals(skill_id: str) -> dict:

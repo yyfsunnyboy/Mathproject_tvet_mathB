@@ -618,6 +618,15 @@ def _build_textbook_example_practice_response(
         if fixed_graded:
             fixed_extra["answer_contract"] = dict(fixed["answer_contract"])
             fixed_extra["presentation_mode"] = fixed.get("presentation_mode", "short_answer")
+            if fixed.get("reviewed_practice_adaptation") is True:
+                stem = fixed.get("practice_prompt_override") or stem
+                appendix = fixed.get("practice_prompt_append") or ""
+                if appendix:
+                    stem += "\n" + appendix
+                fixed_extra["reviewed_practice_adaptation"] = True
+                reflection = fixed.get("practice_reflection_reference")
+                if reflection:
+                    fixed_extra["practice_reflection_reference"] = reflection
             if fixed.get("table_data"):
                 fixed_extra["table_data"] = dict(fixed["table_data"])
                 # The audited original image remains linked on the source;
@@ -695,7 +704,8 @@ def _build_textbook_example_practice_response(
             "route_mode": "textbook_example",
             "route_reason": "no_generator_serve_textbook_example",
             **({"check_mode": UNGRADED_SELF_STUDY_MODE, "grading_mode": UNGRADED_SELF_STUDY_MODE, "graded": False} if ungraded else {}),
-            **{k: v for k, v in fixed_extra.items() if k in ("fixed_textbook_practice", "practice_scaffold", "answer_contract", "presentation_mode")},
+            **{k: v for k, v in fixed_extra.items() if k in ("fixed_textbook_practice", "practice_scaffold", "answer_contract", "presentation_mode",
+                                  "reviewed_practice_adaptation", "practice_reflection_reference")},
             **({
                 k: session_data[k]
                 for k in ("table_data", "table_question", "ui_contract", "subquestions")
@@ -2539,7 +2549,12 @@ def practice(skill_id):
             return redirect(url_for("practice.practice", skill_id=skill_id))
         from core.b4_practice_policy import b4_default_completed_review_stage
 
-        selected_review = desired_review or b4_default_completed_review_stage(skill_id, stages)
+        # An explicitly selected B4 original must not be overwritten by
+        # automatic "複習：基礎" when the student already completed the card.
+        b4_original_link = skill_id.startswith("vh_數學B4_") and request.args.get("textbook_example_id", type=int) is not None
+        selected_review = "" if b4_original_link else (
+            desired_review or b4_default_completed_review_stage(skill_id, stages)
+        )
         active_stage = pick_stage(stages, selected_review)
     return render_template('index.html',
                            b1_stages=stages,
