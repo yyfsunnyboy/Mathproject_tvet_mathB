@@ -52,3 +52,18 @@ def test_new_b4_and_legacy_fixed_sources_vary_and_grade():
             assert grade_answer_for_current_question(wrong,data,data["skill_id"])["status"]!="correct",name
         assert len(stems)>1,name
         assert len(order)>2,name
+
+
+def test_generated_equations_have_unique_stated_solutions():
+    from core.legacy_chapter_source_variants import algebra
+    from random import Random
+    for seed in range(150):
+        stem,expected,_,_=algebra(12022,Random(seed))
+        a,c,b,d,e,f,z=map(int,re.search(r"(\d+)\(x\+(\d+)\)\+(\d+)=(\d+)x\+(\d+)\(-2x\+(\d+)\)\+\((-?\d+)\)",stem).groups())
+        slope=a-d+2*e
+        assert slope!=0
+        assert slope*expected==e*f+z-a*c-b
+        stem,expected,_,_=algebra(12122,Random(seed))
+        a,b,d,e,f=map(int,re.search(r"kx\+(\d+)y=(\d+).*?\((-?\d+)x\+(\d+)ky=(-?\d+)",stem).groups())
+        assert f*expected==b*d
+        assert f*a==b*e*expected

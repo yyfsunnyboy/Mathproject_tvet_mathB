@@ -285,6 +285,8 @@ def sequences(n,r):
 def algebra(n,r):
     a,b,c=(r.randint(2,8) for _ in range(3));extra={}
     if n==12022:
+        if b==a+2*c:
+            b+=1
         v=r.choice([-7,-4,-3,1,2,5,8]); correction=a*(v+c)+b-(b*v+c*(-2*v+a))
         return rf"求 \( {a}(x+{c})+{b}={b}x+{c}(-2x+{a})+({correction}) \) 的解。",I(v),"去括號後移項，將 x 項與常數項分開。",extra
     if n==12023:
@@ -308,7 +310,7 @@ def algebra(n,r):
         return rf"方程組 \(x+2y={a+2*b},\ px+qy={p*a+q*b}\) 與方程組 \(2x-y={2*a-b},\ (p+q)x-qy={(p+q)*a-q*b}\) 有相同的解。求 \((p+q)^2\)。",I((p+q)**2),"先用兩組中係數已知的方程求共同解，再代入另兩式求參數。",extra
     if n==12122:
         sign=r.choice([1,-1]);sc=r.randint(2,6)
-        return rf"若兩直線 \(kx+{a}y={b}\) 與 \({sc*sign*a}x+{sc}ky={sc*sign*b}\) 重合，求 k。",I(sign*a),"重合兩線的 x、y、常數係數比例相同。",extra
+        return rf"若兩直線 \(kx+{a}y={b}\) 與 \({sc*a}x+{sc}ky={sc*sign*b}\) 重合，求 k。",I(sign*a),"重合兩線的 x、y、常數係數比例相同。",extra
     if n==12123:
         return rf"聯立方程式 \({a*a}x+ty={b},\ tx+{b*b}y={b*b+c*a}\) 沒有解。t 的可能值是什麼？",(f"可能值：{a*b} 或 {-a*b}",[f"可能值：{a*b}",f"可能值：{-a*b}",f"可能值：{a*b+1} 或 {-a*b-1}"]),"無解須兩線平行且不重合，令係數行列式為 0，再檢查常數比例。",extra
     if n==12124:

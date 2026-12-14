@@ -69,9 +69,10 @@ def b4_staged_route(skill_id: str, mastery_id: str) -> tuple[str, dict[str, str]
         return mastery_id, {}
     from core.chapter_assessment_registry import b4_assessment_routes
 
-    if mastery_id in b4_assessment_routes(skill_id):
+    configured = _skill_rows().get(skill_id, {})
+    if mastery_id not in configured and mastery_id in b4_assessment_routes(skill_id):
         return mastery_id, {}
-    _, runtime_id, components = _skill_rows()[skill_id][mastery_id]
+    _, runtime_id, components = configured[mastery_id]
     return runtime_id, dict(components)
 
 
