@@ -1068,6 +1068,102 @@ def _practice_type_rotation_section_available(skill_id: str, *, chapter_review: 
     return bool(pool and pool["types"] and pool["reliable"])
 
 
+@practice_bp.route("/chapter-self-practice", methods=["GET", "POST"])
+@login_required
+def chapter_self_practice():
+    """A fixed source-ordered worksheet, with feedback but no grading records."""
+    from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice, reviewed_choice_set_matches
+    from core.b4_textbook_catalog import active_b4_textbook_ids
+    from core.chapter_self_practice import build_chapter_plan
+    from core.checkers.math_input_normalization import parse_exact_number
+    from core.gencode.v3_presentation_inference import split_question_stem_and_abcd_choices
+    from core.question_image_assets import list_student_image_assets_from_notes
+    from core.textbook_source_dependency import (
+        compose_practice_stem, merge_image_assets, resolve_for_model_row, standalone_blocked,
+    )
+    from models import TextbookExample
+
+    volume = request.args.get("volume", "")
+    chapter = request.args.get("chapter", "")
+    if volume not in {"數學B1", "數學B2", "數學B3", "數學B4"} or not re.match(
+        r"^(?:第\s*)?[1-4](?=\s|章|$)", chapter
+    ):
+        return "找不到本章", 404
+    is_b4 = volume == "數學B4"
+    active = active_b4_textbook_ids(db.session) if is_b4 and not is_guest_demo() else None
+    rows = TextbookExample.query.filter(
+        TextbookExample.source_curriculum == "vocational", TextbookExample.source_volume == volume,
+        TextbookExample.problem_type.in_(("self_assessment", "exam_practice")),
+    ).all()
+    skill_chapters: dict[str, set[str]] = {}
+    for skill in SkillCurriculum.query.filter_by(curriculum="vocational", volume=volume).all():
+        skill_chapters.setdefault(skill.skill_id, set()).add(skill.chapter)
+    exam_chapters = {sid: next(iter(chapters)) for sid, chapters in skill_chapters.items() if len(chapters) == 1}
+    plan = build_chapter_plan(rows, volume=volume, chapter=chapter, active_b4_ids=active,
+                              exam_chapter_by_skill=exam_chapters)
+    pos = min(max(request.args.get("item", default=1, type=int), 1), max(1, plan.total))
+    question = plan.questions[pos - 1] if plan.total else None
+    context = dict(volume=volume, chapter=chapter, total=plan.total, pos=pos,
+                   source_label=question.label if question else "", notices=[], submitted=[])
+    if not any(q.source == "textbook" for q in plan.questions):
+        context["notices"].append("本章尚無已核對的課本自我評量原題。")
+    if plan.missing_textbook_numbers or plan.ambiguous_textbook_numbers:
+        missing = sorted(set(plan.missing_textbook_numbers + plan.ambiguous_textbook_numbers))
+        context["notices"].append("課本待補或待核對題號：" + "、".join(map(str, missing)))
+    if not question:
+        return render_template("chapter_self_practice.html", **context)
+    row = question.row
+    dependency = resolve_for_model_row(row)
+    if not _textbook_choice_allowed(row.skill_id, row.id) or standalone_blocked(dependency):
+        return render_template("chapter_self_practice.html", **context, unavailable=True)
+    raw_stem = compose_practice_stem(dependency, row.problem_text)
+    review_required, reviewed = resolve_reviewed_b4_choice(row, raw_stem)
+    stem, choices, _ = split_question_stem_and_abcd_choices(raw_stem)
+    correct = None
+    multi = False
+    can_check = False
+    if reviewed:
+        stem, choices = reviewed["stem"], reviewed["choices"]
+        correct = reviewed["correct_answer"]
+        multi = reviewed["answer_type"] == "multi_choice"
+        can_check = True
+    elif not review_required and not is_b4:
+        raw_correct = str(row.correct_answer or "").strip()
+        marker = re.fullmatch(r"[（(]?\s*([A-D])\s*[）)]?", raw_correct, re.I)
+        if marker and choices and any(c.get("key") == marker[1].upper() for c in choices):
+            correct, can_check = marker[1].upper(), True
+        elif not choices and raw_correct and parse_exact_number(raw_correct) is not None:
+            correct, can_check = raw_correct, True
+
+    assets = merge_image_assets(list_student_image_assets_from_notes(row.notes), dependency)
+    feedback = None
+    solution = None
+    if request.method == "POST" and request.form.get("row") == str(row.id):
+        if request.form.get("action") == "reference":
+            solution = str(row.detailed_solution or "").strip() or None
+            if not solution and correct is not None:
+                solution = "參考答案：" + str(correct)
+            if not solution:
+                feedback = "本題尚無已核對的參考解法。"
+        elif can_check:
+            submitted = request.form.getlist("answer")
+            context["submitted"] = submitted
+            if multi and submitted:
+                okay = reviewed_choice_set_matches(",".join(submitted), correct)
+            elif not multi and len(submitted) == 1 and submitted[0].strip():
+                if choices:
+                    okay = submitted[0] == correct
+                else:
+                    okay = parse_exact_number(submitted[0]) == parse_exact_number(correct)
+            else:
+                okay = None
+            feedback = "請先作答。" if okay is None else ("答對了！" if okay else "還不對，可以再試一次。")
+
+    return render_template("chapter_self_practice.html", **context, row_id=row.id,
+                           stem=stem or raw_stem, assets=assets, choices=choices,
+                           multi=multi, can_check=can_check, feedback=feedback, solution=solution)
+
+
 CHAPTER_REVIEW_NAME = "本章總複習"
 
 
