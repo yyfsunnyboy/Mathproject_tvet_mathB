@@ -178,3 +178,14 @@ def test_actual_b4_student_ui_refuses_wrong_process_even_with_correct_final(brow
     tab.js("submitHandwritingAsAnswer(); true")
     tab.wait("document.body.innerText.includes('手寫答案已由正式判分確認正確。')")
     assert tab.wait("document.querySelector('#b1-stage-panel').innerText.includes('1/3')")
+
+
+
+def test_repeated_digit_parity_renders_three_written_fields_on_student_page(browser):
+    base, tab = browser
+    _open(tab, base, "RepeatedPermutation", gen_seed=19)
+    tab.js("document.querySelector('#next-question-btn').click()")
+    tab.wait("currentQuestion?.problem_type_id === 'repeated_digit_parity_written'")
+    assert tab.wait("document.querySelectorAll('.multi-part-input[data-field-key]').length") == 3
+    assert tab.js("document.querySelector('#question-text').innerText.includes('奇數')")
+    assert tab.js("!document.querySelector('#fixed-practice-tag')")

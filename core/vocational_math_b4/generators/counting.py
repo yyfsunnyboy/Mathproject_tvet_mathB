@@ -1205,3 +1205,63 @@ def repeated_permutation_assignment(
     _validate_and_finalize(payload, multiple_choice)
     seen.add(parameter_tuple)
     return payload
+
+
+
+def repeated_digit_parity_written(
+    *, skill_id: str, subskill_id: str, difficulty: int = 1, seed: int | None = None,
+    seen_parameter_tuples: set[tuple] | None = None, multiple_choice: bool = False,
+) -> dict:
+    """Three written parts based on the 1-3 exercise; preserve the leading-zero trap."""
+    from itertools import combinations
+    from core.gencode.descriptive_statistics_answer_contract import normalize_answer_contract
+
+    kind = "repeated_digit_parity_written"
+    words = ("總共有多少個四位數？", "其中奇數有多少個？", "其中偶數有多少個？")
+    keys = ("total", "odd", "even")
+    rng = random.Random(seed)
+    seen = seen_parameter_tuples if seen_parameter_tuples is not None else set()
+    # Omit the exact textbook digits; vary both the total count and parity split.
+    candidates = [
+        (0, *digits) for size in range(3, 7) for digits in combinations(range(1, 10), size)
+        if any(d % 2 for d in digits) and (0, *digits) != tuple(range(6))
+        and (kind, 4, (0, *digits)) not in seen
+    ]
+    if not candidates:
+        raise ValueError("No unseen digit sets for repeated parity.")
+    digits = rng.choice(candidates)
+    parameter_tuple = (kind, 4, digits)
+    seen.add(parameter_tuple)
+    m = len(digits)
+    middle_ways = (m-1) * m**2
+    odd_last = sum(d % 2 for d in digits)
+    even_last = m - odd_last
+    answers = dict(zip(keys, (middle_ways*m, middle_ways*odd_last, middle_ways*even_last)))
+    fields = [
+        {"field_key": key, "group_label": f"({i})", "prompt": word,
+         "input_type": "number", "expected_answer": answers[key]}
+        for i, (key, word) in enumerate(zip(keys, words), 1)
+    ]
+    contract = normalize_answer_contract(
+        answer=answers, expected_answer_shape="multi_blank", field_specs=fields,
+        rounding_policy={"decimal_places": 0, "prefer_integer": True},
+    )
+    stem = f"從「{'、'.join(map(str, digits))}」中選數字排成四位數，數字可以重複選取。"
+    stem += "\n" + "　".join(f"({i}) {word}" for i, word in enumerate(words, 1))
+    return {
+        "question_text": stem, "choices": [], "answer": answers,
+        "answer_type": "multi_part", "answer_shape": "multi_blank", "presentation_mode": "multi_blank",
+        "interaction_type": "multi_blank", "answer_contract": contract, "ui_contract": contract["ui_contract"],
+        "checker_key": "multi_part_answer_checker", "equivalence_type": "multi_part_answer",
+        "explanation": (
+            f"千位不能是 0，有 {m-1} 種；百位與十位各有 {m} 種。"
+            f"不限制個位時有 {m} 種，個位為奇數有 {odd_last} 種，為偶數有 {even_last} 種（含 0）。"
+            f"依乘法原理，(1) {answers['total']}；(2) {answers['odd']}；(3) {answers['even']}。"
+        ),
+        "skill_id": skill_id, "subskill_id": subskill_id, "problem_type_id": kind,
+        "generator_key": f"b4.counting.{kind}", "difficulty": difficulty,
+        "source_style_refs": ["vocational_math_B4_1-3_exercise_002_009"],
+        "diagnosis_tags": ["repeated_permutation", "leading_zero", "digit_parity"],
+        "remediation_candidates": [],
+        "parameters": {"digits": digits, "length": 4, "parameter_tuple": parameter_tuple},
+    }
