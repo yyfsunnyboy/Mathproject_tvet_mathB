@@ -1323,6 +1323,9 @@ def _general_high_chapter_worksheet(unit):
                 or candidate.get("problem_type_id") != slot["type"]
                 or not candidate.get("question_text") or candidate.get("answer_type") in {"drawing", "ungraded"}):
             raise ValueError("Unexpected workbook variant")
+        steps = candidate.get("explanation_steps")
+        if isinstance(steps, (list, tuple)) and steps:
+            candidate["reference_solution"] = list(steps)
         return skill, candidate
 
     try:

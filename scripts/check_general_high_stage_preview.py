@@ -113,7 +113,9 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
   assert not c.post("/check_answer",json={**payload,"answer":wrong}).json.get("correct")
   res=c.post("/check_answer",json={**payload,"answer":good})
   assert res.status_code==200 and res.json.get("correct") is True,(pos,res.json)
-  assert c.post("/check_answer",json={**payload,"reference_only":True}).json.get("reference_solution"),pos
+  reference=c.post("/check_answer",json={**payload,"reference_only":True}).json.get("reference_solution")
+  assert len(reference or [])>1,(pos,reference)
+  assert not q.get("explanation_steps")
   if pos==len(slots):assert "完成練習" in html
   neighbor=pos+1 if pos<len(slots) else pos-1
   other=worksheet(neighbor)[1]
