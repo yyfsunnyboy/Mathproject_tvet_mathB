@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元1 實數",
+      "publisher": "longteng",
+      "status": "isolated_preview",
+      "skills": {
+        "gh_RationalNumbers": {
+          "domain": "number_system.rational_numbers",
+          "basic": {
+            "fraction_to_decimal_expansion": [
+              12273,
+              12275,
+              12281
+            ],
+            "decimal_to_simplest_fraction": [
+              12274,
+              12276,
+              12282
+            ],
+            "identify_rational_numbers": [
+              12280
+            ]
+          },
+          "advanced": {
+            "evaluate_rationality_statements": [
+              12279
+            ]
+          },
+          "assessment": {}
+        },
+        "gh_IrrationalAndRealNumbers": {
+          "domain": "number_system.real_numbers",
+          "basic": {},
+          "advanced": {
+            "solve_rational_unknowns_from_radical_identity": [
+              12283
+            ]
+          },
+          "assessment": {}
+        },
+        "gh_MultiplicationFormulas": {
+          "domain": "algebra.multiplication_formulas",
+          "basic": {
+            "expand_polynomial_expressions": [
+              12286
+            ],
+            "factor_by_cube_formulas": [
+              12289
+            ],
+            "simplify_radical_expressions": [
+              12291
+            ]
+          },
+          "advanced": {
+            "evaluate_reciprocal_power_expressions": [
+              12290
+            ],
+            "solve_rational_unknowns_from_squared_radical_identity": [
+              12297
+            ],
+            "evaluate_product_under_power_relation": [
+              12301
+            ]
+          },
+          "assessment": {}
+        },
+        "gh_OperationsOfRadicalsAndFractions": {
+          "domain": "algebra.radical_operations",
+          "basic": {
+            "simplify_radical_fraction_expressions": [
+              12302
+            ],
+            "order_radical_numbers": [
+              12303,
+              12310
+            ],
+            "denest_square_roots": [
+              12305
+            ],
+            "nearest_integer_from_radical_relation": [
+              12316
+            ]
+          },
+          "advanced": {
+            "evaluate_time_dilation_relations": [
+              12304
+            ],
+            "evaluate_integer_fraction_part_expression": [
+              12306,
+              12319
+            ],
+            "optimize_by_am_gm": [
+              12307
+            ]
+          },
+          "assessment": {}
+        }
+      }
+    }
+  ]
+}

@@ -3380,7 +3380,16 @@ def next_question():
                     problem_type = previous_type
                 else:
                     problem_type = pending_types[(pending_types.index(previous_type) + 1) % len(pending_types)]
-            if selected_stage["id"] == "assessment":
+            if skill_id.startswith("gh_"):
+                from core.general_high_practice_policy import general_high_stage_routes
+
+                selected = general_high_stage_routes(skill_id).get(problem_type)
+                if not selected or selected[0] != selected_stage["id"]:
+                    return _question_delivery_failure_response(skill_id, 0)
+                previous_component = (get_current() or {}).get("component_id")
+                options = [cid for cid in selected[1] if cid != previous_component]
+                requested_component_id = random.choice(options or list(selected[1]))
+            if selected_stage["id"] == "assessment" and not skill_id.startswith("gh_"):
                 from core.b4_practice_policy import b4_staged_originals
                 from core.chapter_assessment_registry import generate_card_assessment
 
