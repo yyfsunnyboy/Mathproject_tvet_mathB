@@ -75,6 +75,57 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
   assert repeated["practice_stage"]==stage
   with app.app_context():assert get_skill_type_progress(uid,k)["mastered_count"]==len(seen)
   print("HTTP PASS",k,len(seen),flush=True)
+ import re
+ from core.general_high_practice_policy import general_high_chapter_preview, checked_general_high_worksheet
+ from models import PracticeAttempt, MistakeLog, Progress
+ base = {"volume":"數學1","chapter":"單元1 實數"}
+ models=(StudentProblemTypeMastery,PracticeAttempt,MistakeLog,Progress)
+ with app.app_context():
+  slots=checked_general_high_worksheet(general_high_chapter_preview(**base))
+  assert [row["example"] for row in slots]==[
+      12279,12280,12281,12282,12297,12298,12299,12300,12315,12316,12317,12301,12318,12319,12320,12321
+  ]
+  before=tuple(model.query.count() for model in models)
+ def worksheet(pos):
+  page=c.get("/chapter-self-practice",query_string={**base,"item":pos})
+  assert page.status_code==200,(pos,page.status_code)
+  html=page.get_data(as_text=True)
+  assert f"第 {pos} 題／共 16 題" in html and 'id="b1-stage-panel"' not in html
+  data=json.loads(re.search(r"const CHAPTER_QUESTION = (.*?);\s*\n",html)[1])
+  assert all(not data.get(k) for k in ("correct_answer","answer","reference_solution","solution_steps"))
+  return html,data
+ forms=set()
+ for pos,slot in enumerate(slots,1):
+  html,q=worksheet(pos)
+  assert q["skill_id"]==slot["skill"] and q["component_id"]==f"src_{slot['example']}"
+  assert "handwriting-canvas" in html and "chat-input" in html
+  forms.add(q["answer_type"])
+  cookie=app.config["SESSION_COOKIE_NAME"]
+  with app.test_request_context(headers={"Cookie":f"{cookie}={c.get_cookie(cookie).value}"}):
+   good=get_current()["correct_answer"]
+  assert not q.get("choices")
+  if isinstance(good,list):good="".join(f"({v})" for v in good)
+  payload={x:q[x] for x in ("skill_id","question_uid","question_text_hash","problem_type_id")}
+  wrong={k:"not_an_answer" for k in good} if isinstance(good,dict) else "not_an_answer"
+  if isinstance(good,dict):
+   missing=dict(good);missing.pop(next(iter(missing)))
+   assert not c.post("/check_answer",json={**payload,"answer":missing}).json.get("correct")
+  assert not c.post("/check_answer",json={**payload,"answer":wrong}).json.get("correct")
+  res=c.post("/check_answer",json={**payload,"answer":good})
+  assert res.status_code==200 and res.json.get("correct") is True,(pos,res.json)
+  assert c.post("/check_answer",json={**payload,"reference_only":True}).json.get("reference_solution"),pos
+  if pos==len(slots):assert "完成練習" in html
+  neighbor=pos+1 if pos<len(slots) else pos-1
+  other=worksheet(neighbor)[1]
+  changed=c.post("/chapter-self-practice",query_string={**base,"item":pos},data={"action":"regenerate"})
+  assert changed.status_code==303,(pos,changed.status_code)
+  assert worksheet(pos)[1]["question_text"]!=q["question_text"],pos
+  assert worksheet(neighbor)[1]["question_text"]==other["question_text"]
+ assert "multi_part" in forms and len(forms)>1,forms
+ with app.app_context():
+  assert tuple(model.query.count() for model in models)==before
+ print("WORKSHEET PASS", len(slots), sorted(forms),flush=True)
  app.config["TESTING"]=False
  with app.app_context():assert not any(is_b1_type_mastery_skill(k) for k in skills)
+ assert c.get("/chapter-self-practice",query_string=base).status_code==404
  print("ISOLATION PASS",flush=True)

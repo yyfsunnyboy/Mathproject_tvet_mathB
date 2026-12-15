@@ -16,20 +16,66 @@ PREVIEW_CONFIG = "GENERAL_HIGH_STAGED_PREVIEW"
 
 
 @lru_cache(maxsize=1)
-def _catalog():
+def _profiles():
     p = Path(__file__).resolve().parent.parent / "configs/general_high_stage_preview.json"
     data = json.loads(p.read_text(encoding="utf8"))
     if data["schema"] != 1:
         raise ValueError("Unsupported general-high preview schema")
-    catalog = {}
+    seen = set()
     for unit in data["units"]:
         if unit["curriculum"] != "general" or unit["status"] != "isolated_preview":
             raise ValueError("Invalid general-high rehearsal profile")
         for skill, entry in unit["skills"].items():
-            if not skill.startswith("gh_") or skill in catalog:
+            if not skill.startswith("gh_") or skill in seen:
                 raise ValueError(f"Duplicate or non-general-high Skill: {skill}")
-            catalog[skill] = entry
-    return catalog
+            seen.add(skill)
+        worksheet = unit["worksheet"]
+        if len({row["example"] for row in worksheet}) != len(worksheet):
+            raise ValueError("Duplicate worksheet position")
+        if any(row["skill"] not in unit["skills"] for row in worksheet):
+            raise ValueError("Worksheet points outside its unit")
+    return tuple(data["units"])
+
+
+@lru_cache(maxsize=1)
+def _catalog():
+    return {key: value for unit in _profiles() for key, value in unit["skills"].items()}
+
+
+def general_high_chapter_preview(volume: str, chapter: str):
+    for unit in _profiles():
+        if unit["volume"] == volume and unit["unit"] == chapter and any(
+            general_high_preview_enabled(sid) for sid in unit["skills"]
+        ):
+            return unit
+    return None
+
+
+def checked_general_high_worksheet(unit):
+    """Check coverage, provenance and active routes before exposing any worksheet."""
+    import re
+    from models import TextbookExample
+
+    rows = TextbookExample.query.filter_by(
+        source_curriculum=unit["curriculum"], source_volume=unit["volume"], source_chapter=unit["unit"]
+    ).all()
+    labels = {}
+    for row in rows:
+        match = re.match(r"^\s*\d+\s*習題\s*(觀念澄清|基礎題|進階題)\s*(\d+)", row.source_description or "")
+        if match:
+            kind, number = match.groups()
+            labels[row.id] = (("觀念澄清", "基礎題", "進階題").index(kind), int(number), row.skill_id)
+    slots = unit["worksheet"]
+    if [row["example"] for row in slots] != sorted(labels, key=labels.get):
+        raise ValueError("Workbook order differs from verified textbook scope")
+    for row in slots:
+        number, skill, kind = row["example"], row["skill"], row["type"]
+        if labels[number][2] != skill:
+            raise ValueError("Worksheet Skill ownership changed")
+        declared = general_high_stage_routes(skill).get(kind)
+        if not declared or declared[0] != "assessment" or f"src_{number}" not in declared[1]:
+            raise ValueError("Worksheet assessment component is not routable")
+    return tuple(slots)
 
 
 def general_high_preview_enabled(skill_id: str) -> bool:
@@ -55,10 +101,24 @@ def _validated_routes(skill_id: str):
     ):
         raise ValueError(f"General-high Domain is shared across curricula: {entry['domain']}")
     pool = get_practice_type_pool(skill_id)
+    worksheet = next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"])
+    assessment = {}
+    worksheet_ids = {row["example"] for row in worksheet}
+    for row in worksheet:
+        if row["skill"] == skill_id:
+            assessment.setdefault(row["type"], []).append(row["example"])
     stages = {}
     used = set()
     for stage in STAGE_KEYS:
-        for kind, examples in entry[stage].items():
+        planning = assessment if stage == "assessment" else entry[stage]
+        for kind, examples in planning.items():
+            if stage != "assessment":
+                if kind in assessment:
+                    # One mathematical task counts once. Its reviewed workbook type
+                    # belongs to assessment; the preceding examples remain source practice.
+                    continue
+                if worksheet_ids.intersection(examples):
+                    raise ValueError("Worksheet source leaked into a learning stage")
             if kind in stages or not examples or len(set(examples)) != len(examples):
                 raise ValueError(f"Duplicate or empty staged type: {skill_id}:{kind}")
             resolved = resolve_domain_authority(skill_id, selected_operation=kind)

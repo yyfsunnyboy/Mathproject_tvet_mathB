@@ -1072,6 +1072,9 @@ def _practice_type_rotation_section_available(skill_id: str, *, chapter_review: 
 def inject_chapter_self_practice_readiness():
     def chapter_self_practice_ready(curriculum, volume, chapter):
         from core.chapter_self_practice_legacy import read_chapter
+        if curriculum == "general" and current_app.testing and current_app.config.get("GENERAL_HIGH_STAGED_PREVIEW") is True:
+            from core.general_high_practice_policy import general_high_chapter_preview
+            return bool(general_high_chapter_preview(volume, chapter))
         return curriculum == "vocational" and (volume == "數學B4" or bool(read_chapter(volume, chapter)))
     return {"chapter_self_practice_ready": chapter_self_practice_ready}
 
@@ -1109,6 +1112,11 @@ def chapter_self_practice():
 
     volume = request.args.get("volume", "")
     chapter = request.args.get("chapter", "")
+    if current_app.testing and current_app.config.get("GENERAL_HIGH_STAGED_PREVIEW") is True:
+        from core.general_high_practice_policy import general_high_chapter_preview
+        general_unit = general_high_chapter_preview(volume, chapter)
+        if general_unit:
+            return _general_high_chapter_worksheet(general_unit)
     if volume not in {"數學B1", "數學B2", "數學B3", "數學B4"} or not re.match(
         r"^(?:第\s*)?[1-4](?=\s|章|$)", chapter
     ):
@@ -1273,6 +1281,68 @@ def chapter_self_practice():
                            multi=multi, can_check=can_check, feedback=feedback, solution=solution)
 
 
+def _general_high_chapter_worksheet(unit):
+    from hashlib import sha256
+    from importlib import import_module
+    from secrets import token_hex
+    from core.chapter_assessment_generators import variant_signature
+    from core.general_high_practice_policy import checked_general_high_worksheet
+
+    try:
+        slots = checked_general_high_worksheet(unit)
+    except (ValueError, LookupError):
+        current_app.logger.exception("General-high worksheet catalog failed validation")
+        return "本章習作來源或對照有變動，暫不開放。", 503
+    total = len(slots)
+    if not total:
+        abort(404)
+    pos = min(max(request.args.get("item", default=1, type=int), 1), total)
+    slot = slots[pos - 1]
+    skill = slot["skill"]
+    component = f"src_{slot['example']}"
+    volume, chapter = unit["volume"], unit["unit"]
+    here = url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos)
+    key = f"gh:{volume}:{chapter}"
+    rounds = dict(session.get("chapter_assessment_rounds") or {})
+    if key not in rounds:
+        rounds[key] = token_hex(12)
+        session["chapter_assessment_rounds"] = rounds
+    alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    revisions = dict(session.get("chapter_assessment_revisions") or {})
+    counters = (revisions.get(key) or "").ljust(total, "0")
+    previous = alphabet.index(counters[pos - 1])
+    context = dict(volume=volume, chapter=chapter, pos=pos, total=total, curriculum="general")
+    module = import_module(f"skills.{skill}")
+
+    def generate(revision):
+        token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
+        seed = int.from_bytes(sha256(token).digest()[:4], "big")
+        candidate = module.generate(component_id=component, seed=seed)
+        if (candidate.get("component_id") != component
+                or candidate.get("problem_type_id") != slot["type"]
+                or not candidate.get("question_text") or candidate.get("answer_type") in {"drawing", "ungraded"}):
+            raise ValueError("Unexpected workbook variant")
+        return skill, candidate
+
+    try:
+        prepared = generate(previous)
+        if request.method == "POST":
+            if request.form.get("action") != "regenerate":
+                return redirect(here, code=303)
+            for offset in range(1, 9):
+                attempted = (previous + offset) % len(alphabet)
+                if variant_signature(generate(attempted), ignore_choice_order=True) != variant_signature(prepared, ignore_choice_order=True):
+                    revisions[key] = counters[:pos - 1] + alphabet[attempted] + counters[pos:]
+                    session["chapter_assessment_revisions"] = revisions
+                    return redirect(here, code=303)
+            context["renew_notice"] = "目前沒有不同版本，保留這一題。"
+        context["assessment_can_regenerate"] = True
+    except (TypeError, ValueError, RuntimeError, LookupError):
+        current_app.logger.exception("General-high worksheet variant failed delivery")
+        prepared = None
+    return _render_chapter_practice_index(context, prepared, "課本習作變題")
+
+
 def _render_chapter_practice_index(context, prepared, label):
     from core.practice_student_payload import student_question_payload
 
@@ -1286,7 +1356,7 @@ def _render_chapter_practice_index(context, prepared, label):
         "renew_notice": context.get("renew_notice", ""),
         "previous_url": url_for("practice.chapter_self_practice", **args, item=pos - 1) if pos > 1 else "",
         "next_url": url_for("practice.chapter_self_practice", **args, item=pos + 1) if pos < total else "",
-        "dashboard_url": url_for("dashboard", view="curriculum", curriculum="vocational", volume=volume),
+        "dashboard_url": url_for("dashboard", view="curriculum", curriculum=context.get("curriculum", "vocational"), volume=volume),
     }
     if not prepared:
         return render_template("index.html", chapter_assessment=chapter_mode,
@@ -1316,10 +1386,29 @@ def _grade_chapter_practice(current, student_answer, reference_only):
 
     solution = current.get("chapter_reference_solution", [])
     answer = current.get("correct_answer")
-    display = _choice_display_label_and_text(answer, current.get("choices") or [])
+    options = current.get("choices") or []
+    display = _choice_display_label_and_text(answer, options)
+    general_written = current["skill_id"].startswith("gh_") and not options
+    if general_written:
+        if isinstance(answer, dict):
+            display = "；".join(f"{field}：{value}" for field, value in answer.items())
+        elif isinstance(answer, list):
+            display = "、".join(map(str, answer))
+        else:
+            display = str(answer)
     if reference_only:
         return jsonify(graded=False, correct=None, result="參考解法",
                        reference_solution=[*solution, f"參考答案：{display}"])
+    if general_written:
+        verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
+        okay = bool(verdict.get("correct", verdict.get("status") == "correct"))
+        per_part = [
+            {field: row[field] for field in ("key", "label", "display_label", "correct", "reason") if field in row}
+            for row in verdict.get("per_part_results") or []
+        ]
+        return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
+                       per_part_results=per_part,
+                       result="答對了！" if okay else (verdict.get("result") or "還不對，可以再試一次。"))
     if isinstance(student_answer, list):
         student_answer = ",".join(map(str, student_answer))
     if not isinstance(student_answer, str) or not re.fullmatch(r"[A-D](?:[,，\\s]+[A-D])*", student_answer, re.I):
