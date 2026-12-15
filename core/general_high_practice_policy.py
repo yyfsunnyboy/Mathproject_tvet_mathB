@@ -9,7 +9,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from flask import current_app, has_app_context
+from flask import has_app_context
 
 STAGE_KEYS = ("basic", "advanced", "assessment")
 
@@ -102,30 +102,27 @@ def _validated_routes(skill_id: str):
         raise ValueError(f"General-high Domain is shared across curricula: {entry['domain']}")
     pool = get_practice_type_pool(skill_id)
     worksheet = next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"])
+    # Learning groups and assessment slots have independent mastery identifiers,
+    # even when they share a mathematical Domain operation.
     assessment = {}
-    generator_kind = {}
     worksheet_ids = {row["example"] for row in worksheet}
     for row in worksheet:
         if row["skill"] == skill_id:
             mastery = row.get("mastery_type", row["type"])
-            if generator_kind.setdefault(mastery, row["type"]) != row["type"]:
-                raise ValueError("One workbook mastery type maps to different generators")
-            assessment.setdefault(mastery, []).append(row["example"])
+            if mastery in assessment:
+                raise ValueError("Each worksheet position requires its own mastery type")
+            assessment[mastery] = {"operation": row["type"], "examples": [row["example"]]}
     stages = {}
+    operations = {}
     used = set()
     for stage in STAGE_KEYS:
         planning = assessment if stage == "assessment" else entry[stage]
-        for kind, examples in planning.items():
-            if stage != "assessment":
-                if kind in assessment:
-                    # One mathematical task counts once. Its reviewed workbook type
-                    # belongs to assessment; the preceding examples remain source practice.
-                    continue
-                if worksheet_ids.intersection(examples):
-                    raise ValueError("Worksheet source leaked into a learning stage")
+        for kind, group in planning.items():
+            examples, operation = group["examples"], group["operation"]
+            if stage != "assessment" and worksheet_ids.intersection(examples):
+                raise ValueError("Worksheet source leaked into a learning stage")
             if kind in stages or not examples or len(set(examples)) != len(examples):
                 raise ValueError(f"Duplicate or empty staged type: {skill_id}:{kind}")
-            operation = generator_kind.get(kind, kind) if stage == "assessment" else kind
             resolved = resolve_domain_authority(skill_id, selected_operation=operation)
             if (
                 resolved.binding_status != "confirmed"
@@ -140,17 +137,17 @@ def _validated_routes(skill_id: str):
                 raise ValueError(f"Unverified stage route: {skill_id}:{kind}")
             used.update(routes)
             stages[kind] = (stage, routes)
-    return stages
+            operations[kind] = operation
+    return stages, operations
 
 
 def general_high_stage_routes(skill_id: str):
     if not general_high_preview_enabled(skill_id):
         return {}
-    return dict(_validated_routes(skill_id))
+    return dict(_validated_routes(skill_id)[0])
+
 
 def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
-    for unit in _profiles():
-        for row in unit["worksheet"]:
-            if row["skill"] == skill_id and row.get("mastery_type", row["type"]) == mastery_type:
-                return row["type"]
-    return mastery_type
+    if not general_high_preview_enabled(skill_id):
+        return mastery_type
+    return _validated_routes(skill_id)[1].get(mastery_type, mastery_type)
