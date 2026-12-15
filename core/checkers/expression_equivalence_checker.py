@@ -722,6 +722,21 @@ def _is_simplified_trig_expression(expr: Any) -> bool:
         return False
 
 
+
+def _common_log_power_argument(raw: str):
+    """Read the positive exact argument in a single 10^(log r) expression."""
+    from core.checkers.math_input_normalization import parse_exact_number
+
+    if len(raw) > MAX_INPUT_LEN:
+        return None
+    value = normalize_math_expression(raw)
+    match = re.fullmatch(r"10(?:\^|\*\*)\(log([0-9.+/()\-]+)\)", value)
+    if not match:
+        return None
+    argument = parse_exact_number(match.group(1))
+    return argument if argument is not None and argument > 0 else None
+
+
 def check_expression_equivalence_debug(
     user_answer: object,
     correct_answer: object,
@@ -745,6 +760,20 @@ def check_expression_equivalence_debug(
         out["parser_error"] = "empty_answer"
         out["error_code"] = "ANSWER_PARSE_FAILED"
         return out
+
+    # The textbook asks for the common-log power form, not just its value.
+    # Only the trusted textbook oracle can activate this exact, non-evaluating path.
+    if re.fullmatch(r"10\^\{\\log\s+[^{}]+\}", ca_raw):
+        expected = _common_log_power_argument(ca_raw)
+        if expected is not None:
+            supplied = _common_log_power_argument(ua_raw)
+            out["correct"] = supplied == expected
+            out["simplify_result"] = "exact_common_log_power" if out["correct"] else ""
+            if supplied is None and len(ua_raw) <= MAX_INPUT_LEN:
+                from core.checkers.math_input_normalization import parse_exact_number
+
+                out["required_form_failed"] = parse_exact_number(ua_raw) == expected
+            return out
 
     # Vector-valued oracles: accept keyboard-friendly forms before generic math parse.
     from core.checkers.vector_answer_normalization import try_check_vector_answer

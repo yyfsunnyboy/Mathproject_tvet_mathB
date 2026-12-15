@@ -303,6 +303,7 @@ Stage 1 封板、Capability Promotion、正式 Publish 仍執行所有必要 Gat
 - [Specification](./SOP_Gencode_AgentSkillV3_Specification.md) §2–§10：component、Domain、正式 Answer Type、Checker、Gate。
 - [PipelineFlow](./SOP_Gencode_AgentSkillV3_PipelineFlow.md) §3–§7：Phase 1–3、Capability recovery、publish、runtime、lifecycle。
 - [數學答案檢核原則](../數學答案檢核原則_v1.12_20260908.md)：等價判定與 required form 補充。
+- [普高數學一題目排版通例](../../GENERAL_HIGH_MATH1_QUESTION_LAYOUT.md)：小題分行、閱讀表格與可註記的手寫底圖。
 - [KnownIssues](./KnownIssues_TechnicalDebt.md)：暫緩技術債，不能作新實作範例。
 - [Complete Master SOP](./SOP_Gencode_AgentSkillV3_Complete.md)：歷史案例與詳細整合紀錄，僅在查證舊行為時選讀。
 - [README](../../../README.md)：專案概觀、成熟度與文件導覽。

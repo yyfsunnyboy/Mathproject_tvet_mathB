@@ -429,26 +429,41 @@ def _solve_cooling_initial_temperature(matrix: dict[str, Any]) -> dict[str, Any]
 
 def _solve_linear_unknowns_from_exponential_table(matrix: dict[str, Any]) -> dict[str, Any]:
     givens, answer = matrix["givens"], matrix["answer"]
-    table = givens["table"]
-    known = {k["label"]: k["distance"] for k in givens["known"]}
-    labels = [row["label"] for row in givens["known"]]
-    table_md = ("| 行星 | " + " | ".join(r["label"] for r in table) + " |\n| --- | " + " | ".join("---" for _ in table)
-                + " |\n| n | " + " | ".join(str(r["n"]) for r in table) + " |")
+    from html import escape
+
+    known = {row["label"]: str(row["distance"]) for row in givens["known"]}
+    headers = ["行星", "代入的 n 值", "與太陽的平均距離 d（天文單位）"]
+    rows = [[row["label"], str(row["n"]), known.get(row["label"], "未提供")] for row in givens["table"]]
+    head = "".join(f"<th scope='col'>{escape(text)}</th>" for text in headers)
+    body = "".join(
+        f"<tr><th scope='row'>{escape(label)}</th><td>{escape(n)}</td><td>{escape(distance)}</td></tr>"
+        for label, n, distance in rows
+    )
+    table_data = {
+        "type": "table", "interaction_mode": "readonly", "headers": headers,
+        "rows": rows, "blank_cells": [],
+        "html": f"<table class='math-table-readonly'><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>",
+    }
+    base = givens["base"]
     question = (
-        "天文學家波德於 $1766$ 年提出有名的「波德法則」：行星與太陽的平均距離 $d$ 天文單位可用數學式子\n"
-        f"$d=\\alpha+\\beta \\times {givens['base']}^{{n}}$\n"
-        f"表示，其中 $n$ 值與行星的對應表如下：\n{table_md}\n"
-        f"已知{labels[0]}與太陽平均距離為{known[labels[0]]}天文單位，且{labels[1]}與太陽的平均距離為{known[labels[1]]}天文單位，"
-        "求 $\\alpha$ 及 $\\beta$ 的值。"
+        "波德法則用下面的式子估算行星與太陽的平均距離 $d$（單位：天文單位）：\n"
+        f"$d=\\alpha+\\beta\\times {base}^{{n}}$。\n"
+        "請利用表中兩顆已知距離的行星，把各自的 $n$ 和 $d$ 代入公式，求 $\\alpha$ 和 $\\beta$。"
     )
     records = answer["values"]
     parts = [{**_value_part(1, records[0]), "label": "α"}, {**_value_part(2, records[1]), "label": "β"}]
-    return _parts_payload(
+    equations = [
+        f"{label}：$n={n}$，$d={distance}$，代入得 \\({distance}=\\alpha+\\beta\\times {base}^{{{n}}}\\)。"
+        for label, n, distance in rows if label in known
+    ]
+    payload = _parts_payload(
         matrix, question=question, parts=parts,
         display_answer=f"$\\alpha={records[0]['canonical']}$，$\\beta={records[1]['canonical']}$",
-        explanation_steps=["代入兩個已知行星的 $n$ 值與距離，得 $\\alpha,\\beta$ 的二元一次方程組，"
-                           f"解得 $\\alpha={answer['alpha']}$、$\\beta={answer['beta']}$。"],
+        explanation_steps=[*equations,
+                           f"解這兩個方程式，得 $\\alpha={answer['alpha']}$、$\\beta={answer['beta']}$。"],
         shape="linear_unknown_pair")
+    payload["table_data"] = table_data
+    return payload
 
 
 def _sci_part(index: int, record: dict[str, Any]) -> dict[str, Any]:

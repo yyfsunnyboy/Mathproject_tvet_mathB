@@ -915,10 +915,11 @@ def _solve_parallel_line_family(matrix: dict[str, Any]) -> dict[str, Any]:
     view = FG.fit_view([ap, bp, pp], pad=3)
     spec = FG.plane(points=points, lines=lines, view=view, extra={"hide_unlabeled_points": True})
     question = (
-        f"如圖，小明以 {_t(frac_latex(spacing))} 單位為間隔距離，從直線 $AB$ 朝 $P$ 點的方向作一組與直線 $AB$ 平行的平行線 "
-        "$L_1$、$L_2$、$\\cdots$、$L_n$，並使 $P$ 點介於直線 $L_{n-1}$ 與 $L_n$ 之間，如圖所示。"
-        f"已知 $A$, $B$, $P$ 三點的坐標分別為 {_t(_ptex(ap, 'A'))}、{_t(_ptex(bp, 'B'))}、{_t(_ptex(pp, 'P'))}，回答下列問題：\n"
-        "(1) $P$ 點到直線 $AB$ 的距離為________。\n(2) 求正整數 $n$ 的值。\n(3) 求直線 $L_n$ 的方程式。"
+        f"已知 {_t(_ptex(ap, 'A'))}、{_t(_ptex(bp, 'B'))}，以及點 {_t(_ptex(pp, 'P'))}。\n"
+        f"如圖，從直線 $AB$ 朝 $P$ 所在的一側，每隔 {_t(frac_latex(spacing))} 單位畫一條平行線。"
+        "$AB$ 到 $L_1$ 的距離也是這個間隔。平行線依序為 $L_1$、$L_2$、$\\cdots$、$L_n$，"
+        "其中 $P$ 位於 $L_{n-1}$ 與 $L_n$ 之間。\n"
+        "(1) 求 $P$ 到直線 $AB$ 的距離。\n(2) 求正整數 $n$。\n(3) 求直線 $L_n$ 的方程式。"
     )
     parts = [
         {**_part(1, distance["canonical"], *_RATIONAL), "label": "(1)"},

@@ -45,6 +45,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-12"></script>
+    <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=1"></script>
     <style>
         /* === 全局樣式 === */
         * {
@@ -3375,6 +3376,17 @@ canvas {
 
 /* 題目文字舒適度：段落、MathJax 公式呼吸空間 */
 #question-text p { margin: 0 0 6px !important; }
+#question-text .gh-compact-stem { line-height: 1.5; min-width: 0; }
+.gh-compact-stem .gh-compact-prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.gh-compact-stem .gh-stem-row { display: flex; flex-wrap: wrap; gap: 0.12em 1.15em; margin-top: 0.16em; }
+.gh-compact-stem .gh-stem-item { display: flex; gap: 0.24em; min-width: 0; max-width: 100%; }
+.gh-compact-stem .gh-stem-body { min-width: 0; }
+.gh-compact-stem .gh-stem-marker { flex: none; white-space: nowrap; }
+.gh-stem-table-scroll { max-width: 100%; overflow-x: auto; margin: 0.18em 0; }
+.gh-stem-table { border-collapse: collapse; }
+.gh-stem-table th, .gh-stem-table td { border: 1px solid #ced8d1; padding: 0.18em 0.5em; text-align: center; }
+.gh-stem-table th { background: #eef5ef; }
+
 
 /* Toolbar label 文字 */
 .canvas-toolbar strong { color: var(--text-secondary) !important; }
@@ -4089,7 +4101,7 @@ span[style*="粗細"],
             return paintSpec(visualSpec, '', 0.62);
         }
 
-        function applyQuestionScratchpadBackground(payload) {
+        function applyQuestionScratchpadBackground(payload, { keepQuestionMedia = false } = {}) {
             scheduleResizeCanvas();
             const layer = getScratchpadBackgroundLayer();
             const qmc = document.getElementById('question-media-container');
@@ -4126,7 +4138,7 @@ span[style*="粗細"],
                     drawnSize.ch,
                     window.VisualSpecRuntime
                 );
-                if (qmc) {
+                if (qmc && !keepQuestionMedia) {
                     if (isMulti) {
                         qmc.innerHTML = '<div class="visual-spec-caption">圖形在下方計算紙，可直接對照作答。</div>';
                         qmc.style.display = 'block';
@@ -4176,7 +4188,7 @@ span[style*="粗細"],
                         drawnSize.cw,
                         drawnSize.ch
                     );
-                    if (ok) {
+                    if (ok && !keepQuestionMedia) {
                         layer.hideQuestionMediaContainer(qmc);
                     }
                     requestAnimationFrame(() => {
@@ -5901,6 +5913,7 @@ span[style*="粗細"],
             const skillId = payload.skill_id || getSkillId() || '';
             return {
                 skill_id: skillId,
+                question_layout: payload.question_layout || '',
                 question_uid: payload.question_uid || '',
                 question_text_hash: payload.question_text_hash || '',
                 keyboard_groups: Array.isArray(payload.keyboard_groups) ? payload.keyboard_groups.slice() : null,
@@ -6289,10 +6302,10 @@ span[style*="粗細"],
             return true;
         }
 
-        function renderB4ReadingFigure(payload) {
+        function renderB4ReadingFigure(payload, allowGeneralHighChoiceGallery = false) {
             const skill = String(payload && payload.skill_id || '');
             const host = document.getElementById('question-media-container');
-            if (!host || (!CHAPTER_ASSESSMENT && !skill.startsWith('vh_數學B4_'))
+            if (!host || (!CHAPTER_ASSESSMENT && !allowGeneralHighChoiceGallery && !skill.startsWith('vh_數學B4_'))
                 || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)) return false;
 
             const spec = payload.visual_spec || (payload.metadata && payload.metadata.visual_spec);
@@ -7774,13 +7787,26 @@ span[style*="粗細"],
                         || (isReadonlyTableQuestion(data) && (tableModel.headers.length || tableModel.rows.length))
                         || Boolean(data.table_data && data.table_data.html);
                     if (tableVisible) renderTableQuestion(_qmcEl, data);
-                    const figureVisible = renderB4ReadingFigure(data);
-                    if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
-                        saveState();
+                    const ghLayout = data.question_layout === 'general_high_math1';
+                    const ghSpec = data.visual_spec || data.metadata?.visual_spec;
+                    const choiceGallery = ghLayout && isChoiceQuestionPayload(data) && Boolean(
+                        window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
+                        || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
+                    );
+                    if (ghLayout && !choiceGallery) {
+                        // A given figure is calculation paper for this book. A table is
+                        // still question data and must not be cleared by the scratchpad.
+                        if (renderQuestionDiagramSpec(data)) saveState();
+                        else applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then(saveState);
                     } else {
-                        applyQuestionScratchpadBackground(data).then(() => {
+                        const figureVisible = renderB4ReadingFigure(data, ghLayout);
+                        if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                             saveState();
-                        });
+                        } else {
+                            applyQuestionScratchpadBackground(data).then(() => {
+                                saveState();
+                            });
+                        }
                     }
 
                     // 3. MathJax 排版
@@ -7804,7 +7830,9 @@ span[style*="粗細"],
                     typesetPromise().then(() => {
                         // [V9.9 Font Upgrade] 根據題目長度自動調整字體級距
                         const qLen = questionMainText.length;
-                        if (qLen > 200) {
+                        if (data.question_layout === 'general_high_math1') {
+                            questionText.style.removeProperty('font-size');
+                        } else if (qLen > 200) {
                             questionText.style.fontSize = "1.05rem"; // 題目太長，字體縮小一點
                         } else if (qLen > 100) {
                             questionText.style.fontSize = "1.15rem";
@@ -8472,7 +8500,18 @@ span[style*="粗細"],
             }
             let usedStructuredStem = false;
             try {
-                usedStructuredStem = Boolean(renderStructuredStem(questionText, payload));
+                if (payload.question_layout === 'general_high_math1' && window.GeneralHighCompactStem) {
+                    let source = String(payload.question_text || questionMainText);
+                    if (isChoiceQuestionPayload(payload) && getChoiceItems(payload).length) {
+                        source = stripEmbeddedAbcdChoicesFromStem(source);
+                    }
+                    window.GeneralHighCompactStem.render(
+                        questionText, source, isMultiPartQuestion(payload) && !isTableFillQuestion(payload), glueStemText,
+                    );
+                    usedStructuredStem = true;
+                } else {
+                    usedStructuredStem = Boolean(renderStructuredStem(questionText, payload));
+                }
             } catch (err) {
                 console.warn('[FRONTEND PRACTICE] structured stem aborted; using legacy question_text', err);
                 usedStructuredStem = false;
@@ -8674,10 +8713,14 @@ span[style*="粗細"],
                 // 顯示動態載入訊息
                 showLoadingMessage();
 
+                const generalChapter = Boolean(CHAPTER_ASSESSMENT && String(cq.skill_id || PAGE_SKILL_ID).startsWith('gh_'));
+                const checkController = generalChapter ? new AbortController() : null;
+                const checkTimeout = checkController ? setTimeout(() => checkController.abort(), 15000) : null;
                 fetch('/check_answer', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(buildCheckAnswerPayload(userAnswer))
+                    body: JSON.stringify(buildCheckAnswerPayload(userAnswer)),
+                    signal: checkController?.signal,
                 })
                     .then(r => r.json())
                     .then(async data => {
@@ -8785,10 +8828,13 @@ span[style*="粗細"],
                         stopLoadingMessage();
 
                         console.error('提交失敗:', err);
-                        resultDisplay.textContent = '提交失敗';
+                        resultDisplay.textContent = generalChapter
+                            ? '這次沒有收到判分結果，請再試一次。'
+                            : '提交失敗';
                         resultDisplay.className = 'incorrect';
                     })
                     .finally(() => {
+                        if (checkTimeout !== null) clearTimeout(checkTimeout);
                         isProcessing = false;
                         submitBtn.disabled = false;
                         setChoiceOptionsDisabled(false);
@@ -9181,6 +9227,9 @@ span[style*="粗細"],
             });
 
             let gradeMessage = grade.result || (grade.correct ? '答對了！' : '答案尚未正確。');
+            if (String(cq.skill_id || '').startsWith('gh_') && grade.invalid_input) {
+                gradeMessage = '目前無法把手寫內容判成完整答案。請補齊或寫清楚後，再按一次「AI檢查」。';
+            }
             // OCR mapped to empty multipart must not reuse the textbox「改按 AI檢查」文案.
             if (
                 grade.correct !== true
@@ -9213,7 +9262,10 @@ span[style*="粗細"],
 
             const gradeText = resultDisplay.textContent;
             try {
-                await requestHandwritingTutorFeedback(normalizedAnswer, true);
+                const linkGrade = String(cq.skill_id || '').startsWith('gh_')
+                    ? grade.handwriting_tutor_can_link_grade === true
+                    : true;
+                await requestHandwritingTutorFeedback(normalizedAnswer, linkGrade);
             } catch (err) {
                 throw new Error(`${gradeText} ${err.message}`);
             }

@@ -1443,7 +1443,7 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         ]
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=per_part,
-                       result="答對了！" if okay else (verdict.get("result") or "還不對，可以再試一次。"))
+                       result="答對了！" if okay else "還不對，可以再試一次。")
     if isinstance(student_answer, list):
         student_answer = ",".join(map(str, student_answer))
     if not isinstance(student_answer, str) or not re.fullmatch(r"[A-D](?:[,，\\s]+[A-D])*", student_answer, re.I):
@@ -1894,6 +1894,10 @@ def _emit_check_result(
         out["handwriting_image_sha256"] = image_sha256
         out["checker_input"] = ctx.get("user_answer")
         out["checker_result"] = "correct" if bool(out.get("correct", False)) else "incorrect"
+        if skill_id.startswith("gh_"):
+            # Parse/missing-field feedback does not produce a trusted checker
+            # verdict. The tutor can still help without linking to one.
+            out["handwriting_tutor_can_link_grade"] = bool(uid and _is_gradable)
     if uid and _is_gradable:
         mark_question_answered(
             uid,
@@ -2714,6 +2718,8 @@ def adaptive_practice_page():
         unit_name = str(chapter_bridge.get("unit_name") or "蝡??芷?毀蝧?")
     elif mode == 'multiple':
         unit_name = "?芷蝯?蝺渡?"
+    elif mode == 'review' and curriculum == 'general':
+        unit_name = "普高總複習"
     elif mode == 'review':
         curriculum_map = {'general': '?桅?', 'vocational': '?擃?', 'junior_high': '?葉'}
         unit_name = f"{curriculum_map.get(curriculum, '')} 蝮質?蝧?"
