@@ -128,4 +128,16 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
  app.config["TESTING"]=False
  with app.app_context():assert not any(is_b1_type_mastery_skill(k) for k in skills)
  assert c.get("/chapter-self-practice",query_string=base).status_code==404
- print("ISOLATION PASS",flush=True)
+ app.config["GENERAL_HIGH_REHEARSAL_STUDENT"]="general-high-unit1-isolated"
+ assert c.get("/chapter-self-practice",query_string=base).status_code==200
+ assert c.get("/practice/"+skills[0]).get_data(as_text=True).count('id="b1-stage-panel"')==1
+ with app.app_context():
+  outsider=User(username="general-high-unit1-other-student",password_hash="unused",role="student",curriculum_code="general")
+  db.session.add(outsider);db.session.commit();other_uid=outsider.id
+ other=app.test_client()
+ with other.session_transaction() as session:
+  session.update(_user_id=str(other_uid),_fresh=True,current_curriculum="general")
+ assert other.get("/chapter-self-practice",query_string=base).status_code==404
+ assert 'id="b1-stage-panel"' not in other.get("/practice/"+skills[0]).get_data(as_text=True)
+ assert app.test_client().get("/chapter-self-practice",query_string=base).status_code in (302,401)
+ print("ISOLATION PASS: default closed; trial student only; other student denied",flush=True)

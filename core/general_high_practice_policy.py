@@ -14,6 +14,22 @@ from flask import current_app, has_app_context
 STAGE_KEYS = ("basic", "advanced", "assessment")
 PREVIEW_CONFIG = "GENERAL_HIGH_STAGED_PREVIEW"
 
+def general_high_rehearsal_access() -> bool:
+    """Testing instances may opt in; a live site defaults closed, with one explicit student allowlist."""
+    if not has_app_context():
+        return False
+    if current_app.testing and current_app.config.get(PREVIEW_CONFIG) is True:
+        return True
+    from flask import has_request_context
+    from flask_login import current_user
+
+    allowed = str(current_app.config.get("GENERAL_HIGH_REHEARSAL_STUDENT") or "").strip()
+    return bool(
+        allowed and has_request_context() and current_user.is_authenticated
+        and current_user.role == "student" and str(current_user.username) == allowed
+    )
+
+
 
 @lru_cache(maxsize=1)
 def _profiles():
@@ -72,7 +88,7 @@ def checked_general_high_worksheet(unit):
         number, skill, kind = row["example"], row["skill"], row["type"]
         if labels[number][2] != skill:
             raise ValueError("Worksheet Skill ownership changed")
-        declared = general_high_stage_routes(skill).get(kind)
+        declared = general_high_stage_routes(skill).get(row.get("mastery_type", kind))
         if not declared or declared[0] != "assessment" or f"src_{number}" not in declared[1]:
             raise ValueError("Worksheet assessment component is not routable")
     return tuple(slots)
@@ -81,7 +97,7 @@ def checked_general_high_worksheet(unit):
 def general_high_preview_enabled(skill_id: str) -> bool:
     return bool(
         str(skill_id).startswith("gh_") and has_app_context()
-        and current_app.testing and current_app.config.get(PREVIEW_CONFIG) is True
+        and general_high_rehearsal_access()
         and skill_id in _catalog()
     )
 
@@ -103,10 +119,14 @@ def _validated_routes(skill_id: str):
     pool = get_practice_type_pool(skill_id)
     worksheet = next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"])
     assessment = {}
+    generator_kind = {}
     worksheet_ids = {row["example"] for row in worksheet}
     for row in worksheet:
         if row["skill"] == skill_id:
-            assessment.setdefault(row["type"], []).append(row["example"])
+            mastery = row.get("mastery_type", row["type"])
+            if generator_kind.setdefault(mastery, row["type"]) != row["type"]:
+                raise ValueError("One workbook mastery type maps to different generators")
+            assessment.setdefault(mastery, []).append(row["example"])
     stages = {}
     used = set()
     for stage in STAGE_KEYS:
@@ -121,15 +141,16 @@ def _validated_routes(skill_id: str):
                     raise ValueError("Worksheet source leaked into a learning stage")
             if kind in stages or not examples or len(set(examples)) != len(examples):
                 raise ValueError(f"Duplicate or empty staged type: {skill_id}:{kind}")
-            resolved = resolve_domain_authority(skill_id, selected_operation=kind)
+            operation = generator_kind.get(kind, kind) if stage == "assessment" else kind
+            resolved = resolve_domain_authority(skill_id, selected_operation=operation)
             if (
                 resolved.binding_status != "confirmed"
                 or resolved.curriculum_profile != "general_high"
                 or resolved.fixed_domain_key != entry["domain"]
-                or resolved.selected_operation != kind
+                or resolved.selected_operation != operation
             ):
                 raise ValueError(f"Unverified general-high Domain: {skill_id}:{kind}")
-            allowed = {item["component_id"] for item in pool.get(kind, [])}
+            allowed = {item["component_id"] for item in pool.get(operation, [])}
             routes = tuple(f"src_{value}" for value in examples)
             if not set(routes) <= allowed or used.intersection(routes):
                 raise ValueError(f"Unverified stage route: {skill_id}:{kind}")
@@ -142,3 +163,10 @@ def general_high_stage_routes(skill_id: str):
     if not general_high_preview_enabled(skill_id):
         return {}
     return dict(_validated_routes(skill_id))
+
+def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
+    for unit in _profiles():
+        for row in unit["worksheet"]:
+            if row["skill"] == skill_id and row.get("mastery_type", row["type"]) == mastery_type:
+                return row["type"]
+    return mastery_type

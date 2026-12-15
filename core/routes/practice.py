@@ -1072,9 +1072,9 @@ def _practice_type_rotation_section_available(skill_id: str, *, chapter_review: 
 def inject_chapter_self_practice_readiness():
     def chapter_self_practice_ready(curriculum, volume, chapter):
         from core.chapter_self_practice_legacy import read_chapter
-        if curriculum == "general" and current_app.testing and current_app.config.get("GENERAL_HIGH_STAGED_PREVIEW") is True:
-            from core.general_high_practice_policy import general_high_chapter_preview
-            return bool(general_high_chapter_preview(volume, chapter))
+        if curriculum == "general":
+            from core.general_high_practice_policy import general_high_chapter_preview, general_high_rehearsal_access
+            return general_high_rehearsal_access() and bool(general_high_chapter_preview(volume, chapter))
         return curriculum == "vocational" and (volume == "數學B4" or bool(read_chapter(volume, chapter)))
     return {"chapter_self_practice_ready": chapter_self_practice_ready}
 
@@ -1112,8 +1112,9 @@ def chapter_self_practice():
 
     volume = request.args.get("volume", "")
     chapter = request.args.get("chapter", "")
-    if current_app.testing and current_app.config.get("GENERAL_HIGH_STAGED_PREVIEW") is True:
-        from core.general_high_practice_policy import general_high_chapter_preview
+    from core.general_high_practice_policy import general_high_chapter_preview, general_high_rehearsal_access
+
+    if general_high_rehearsal_access():
         general_unit = general_high_chapter_preview(volume, chapter)
         if general_unit:
             return _general_high_chapter_worksheet(general_unit)
@@ -1975,7 +1976,9 @@ def _emit_check_result(
                     meta = cq.get("metadata") if isinstance(cq.get("metadata"), dict) else {}
                     pt = str(
                         cq.get("mastery_problem_type_id") or ""
-                    ) if skill_id.startswith("vh_數學B4_") else str(
+                    ) if skill_id.startswith("vh_數學B4_") or (
+                        skill_id.startswith("gh_") and cq.get("mastery_problem_type_id")
+                    ) else str(
                         cq.get("problem_type_id")
                         or meta.get("problem_type_id")
                         or cr_type_key
@@ -3420,6 +3423,7 @@ def next_question():
     if review_stage and (not is_staged_skill(skill_id) or explicit_request):
         return jsonify({"error": "這個複習段落目前無法使用。"}), 400
     selected_stage = None
+    general_high_mastery_type = ""
     b4_mastery_type = ""
     b4_completed_basic_review = False
     b4_approved_components: dict[str, str] = {}
@@ -3470,14 +3474,16 @@ def next_question():
                 else:
                     problem_type = pending_types[(pending_types.index(previous_type) + 1) % len(pending_types)]
             if skill_id.startswith("gh_"):
-                from core.general_high_practice_policy import general_high_stage_routes
+                from core.general_high_practice_policy import general_high_stage_generator_type, general_high_stage_routes
 
+                general_high_mastery_type = problem_type
                 selected = general_high_stage_routes(skill_id).get(problem_type)
                 if not selected or selected[0] != selected_stage["id"]:
                     return _question_delivery_failure_response(skill_id, 0)
                 previous_component = (get_current() or {}).get("component_id")
                 options = [cid for cid in selected[1] if cid != previous_component]
                 requested_component_id = random.choice(options or list(selected[1]))
+                problem_type = general_high_stage_generator_type(skill_id, general_high_mastery_type)
             if selected_stage["id"] == "assessment" and not skill_id.startswith("gh_"):
                 from core.b4_practice_policy import b4_staged_originals
                 from core.chapter_assessment_registry import generate_card_assessment
@@ -4370,6 +4376,11 @@ def next_question():
             return _withheld_b4_drawing_response()
         if selected_stage or b4_chapter_staged:
             session_data["practice_stage_review"] = bool(review_stage or b4_chapter_staged)
+        if general_high_mastery_type:
+            if (session_data.get("component_id") != requested_component_id
+                    or session_data.get("problem_type_id") != problem_type):
+                return _question_delivery_failure_response(skill_id, 0)
+            session_data["mastery_problem_type_id"] = general_high_mastery_type
         set_current(skill_id, session_data)
         stored_current = get_current()
         session_data["question_uid"] = stored_current.get("question_uid", "")
@@ -4404,7 +4415,8 @@ def next_question():
             "pass_target": pass_target_for_payload,
             "progress_mode": progress_mode_for_payload,
             **({"practice_stage": selected_stage["id"]} if selected_stage else {}),
-            **({"mastery_problem_type_id": b4_mastery_type} if b4_mastery_type else {}),
+            **({"mastery_problem_type_id": b4_mastery_type or general_high_mastery_type}
+               if b4_mastery_type or general_high_mastery_type else {}),
             "mastered_types": consecutive if progress_mode_for_payload == "problem_type_mastery" else None,
             "total_types": pass_target_for_payload if progress_mode_for_payload == "problem_type_mastery" else None,
             "current_level": difficulty_level,

@@ -23,6 +23,9 @@
             ],
             "identify_rational_numbers": [
               12280
+            ],
+            "construct_rational_between_bounds": [
+              12278
             ]
           },
           "advanced": {
@@ -33,7 +36,11 @@
         },
         "gh_IrrationalAndRealNumbers": {
           "domain": "number_system.real_numbers",
-          "basic": {},
+          "basic": {
+            "approximate_square_root_by_decimal_search": [
+              12285
+            ]
+          },
           "advanced": {
             "solve_rational_unknowns_from_radical_identity": [
               12283
@@ -91,7 +98,8 @@
               12319
             ],
             "optimize_by_am_gm": [
-              12307
+              12307,
+              12314
             ]
           }
         }
@@ -160,7 +168,8 @@
         {
           "skill": "gh_OperationsOfRadicalsAndFractions",
           "type": "denest_square_roots",
-          "example": 12318
+          "example": 12318,
+          "mastery_type": "denest_area_to_square_side"
         },
         {
           "skill": "gh_OperationsOfRadicalsAndFractions",
@@ -170,12 +179,14 @@
         {
           "skill": "gh_OperationsOfRadicalsAndFractions",
           "type": "optimize_by_am_gm",
-          "example": 12320
+          "example": 12320,
+          "mastery_type": "optimize_three_sided_enclosure"
         },
         {
           "skill": "gh_OperationsOfRadicalsAndFractions",
           "type": "optimize_by_am_gm",
-          "example": 12321
+          "example": 12321,
+          "mastery_type": "optimize_fixed_height_box_surface"
         }
       ]
     }
