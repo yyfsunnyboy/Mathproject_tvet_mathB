@@ -68,6 +68,7 @@ MISSING={
 }
 
 FIXED=frozenset(MISSING)|{
+ 11644,11665,11743,11840,11865,12054,12065,12096,
  4500,4505,4506,4508,4603,4593,4595,4714,
  11716,11729,11723,11806,11817,11818,11820,11821,11822,11823,11812,11813,11814,11815,
  11876,11886,11888,11889,11890,11893,11879,11881,11883,11894,11895,
@@ -376,11 +377,104 @@ def algebra(n,r):
     raise ValueError(n)
 
 
+def exam_source_tasks(n, r):
+    """Seeded versions of existing assessment components shared by Skill practice."""
+    a,b,c=r.randint(2,8),r.randint(2,8),r.randint(2,8)
+    extra={}
+    if n==11644:
+        px,py=r.choice([-1,1])*a,r.choice([-1,1])*b
+        u,v=r.randint(2,7),r.randint(2,7)
+        signs=(u*py-v*px, (u*px+v*py*sqrt(px**2+py**2)/px))
+        if 0 in signs:
+            return exam_source_tasks(n,r)
+        quadrant={(True,True):0,(False,True):1,(False,False):2,(True,False):3}
+        correct=quadrant[tuple(bool(x>0) for x in signs)]
+        opts=["第一象限","第二象限","第三象限","第四象限"]
+        stem=rf"角 \(\theta\) 的終邊通過 \(P({px},{py})\)。點 \(Q({u}\sin\theta-{v}\cos\theta,{u}\cos\theta+{v}\tan\theta)\) 在哪一個象限？"
+        return stem,(opts[correct],[v for i,v in enumerate(opts) if i!=correct]),"由終邊點求三角函數值，代入後判斷 Q 兩個座標的正負。",extra
+    if n==11665:
+        t=r.randint(15,75)
+        left,right=r.choice([(5,25),(10,30),(15,20)])
+        index=r.randrange(4)
+        # Keep 2θ relative to an appropriate multiple of 180 in a monotone arc.
+        boundary=t+100 if index in (0,1) else t+36
+        center=180 if index in (0,3) else 360
+        phase=2*boundary-center
+        if index==2:
+            lo,hi=boundary+5,boundary+20
+        elif index==3:
+            lo,hi=boundary-25,boundary-5
+        else:
+            lo,hi=boundary-left,boundary+right
+        opts=["遞減，從正變負","遞增，從負變正","遞增，且全為正","遞減，且全為正"]
+        stem=rf"當 \(\theta\) 由 \({lo}^\circ\) 增加到 \({hi}^\circ\)，\(\sin(2\theta{(-phase):+d}^\circ)\) 如何變化？"
+        return stem,(opts[index],[v for i,v in enumerate(opts) if i!=index]),"先求 2θ 減去相位後的角度範圍，再用正弦圖形判斷單調性與正負。",extra
+    if n==11743:
+        dx,dy=r.randint(2,5),r.randint(1,4)
+        A=(-dx,-dy); B=(-dx+1,1); C=(0,0)
+        starts=[(-dx,-dy-1),(-dx,-dy+1),(-dx+1,-dy),(-dx-1,-dy)]
+        offsets=[(dx,dy),(dx,-dy),(dy,-dx),(-dx,dy)]
+        pts=[]
+        for index,(start,offset) in enumerate(zip(starts,offsets)):
+            pts.append((start,add(start,offset),str(index+1)))
+        # Give every arrow both diagram and coordinates: overlaps don't obscure the task.
+        stem=rf"地圖上 \(A({A[0]},{A[1]})\)、\(B({B[0]},{B[1]})\)、\(C(0,0)\)。哪一段位移等於 \(\overrightarrow{{AB}}+\overrightarrow{{BC}}\)？"
+        options=[f"從 {pair(P)} 到 {pair(Q)}" for P,Q,_ in pts]
+        return stem,(options[0],options[1:]),"路徑相加可消去中繼點 B，只要比較 A 到 C 的總位移。",extra
+    if n==11840:
+        sign=r.choice([-1,1]);h=sign*a
+        c0=b*b-h*h
+        stem=rf"圓 \({latex(x*x+y*y-2*h*x-c0)}+2ty=0\) 的圓心在 \(x\) 軸上。此圓的面積為何？"
+        return stem,(tex(b*b*pi),[tex((b-1)**2*pi),tex((b+1)**2*pi),tex((b+2)**2*pi)]),"由圓心的 y 座標得 t＝0，再配方求半徑平方。",extra
+    if n==11865:
+        h=r.randint(2,5)
+        d=r.randint(1,5)
+        m=r.choice([1,2,3,4])
+        t=h+d
+        # At x=t, choose radius squared from distance squared plus offsets.
+        adjustments={1:(0,-1),2:(1,-1),3:(1,0),4:(1,4)}[m]
+        r1=d*d+adjustments[0]
+        r2=t*t+adjustments[1]
+        stem=rf"直線 \(x={t}\) 與兩圓 {circ(h,0,r1)}、{circ(0,0,r2)}，合計有幾個不同的交點？"
+        return stem,(I(m),[I(i) for i in range(1,5) if i!=m]),"把 x 代入兩個圓的方程，依 y² 的正負判斷交點數，同時檢查是否有重複的交點。",extra
+    if n==12054:
+        u,v=r.randint(2,5),r.randint(2,5)
+        p,q=r.randint(2,6),r.randint(2,6)
+        stem=(rf"兩組方程式 \(x+{p}y={a},\ ax+{p*u}y={a*u}\) 與 "
+              rf"\({q}x+y={b},\ {q*v}x+by={b*v}\) 都是相依方程組。"
+              rf"此處 \(a,b\) 為待求的係數，求 \({c}a-b\)。")
+        return stem,I(c*u-v),"相依表示兩式的對應係數與常數同倍數。第一組倍數由 y 的係數決定，第二組由 x 的係數決定。",extra
+    if n==12065:
+        calorie=(10*a+60,10*b+60);sugar=(c,c+2)
+        ok=(r.randint(1,3),r.randint(1,3))
+        caps=[sum(x*y for x,y in zip(ok,pair)) for pair in (calorie,sugar)]
+        others=[(ok[0]+i,ok[1]+j) for i,j in [(1,0),(0,1),(1,1)]]
+        stem=f"每份甲食品含 {calorie[0]} 大卡、糖 {sugar[0]} 克；每份乙食品含 {calorie[1]} 大卡、糖 {sugar[1]} 克。若一餐上限為 {caps[0]} 大卡和糖 {caps[1]} 克，哪個搭配符合兩個限制？"
+        return stem,(pair(ok),[pair(item) for item in others]),"按「甲份數、乙份數」的順序，代入熱量及糖量的兩個不等式。",extra
+    if n==12096:
+        supply=(a+3,b+5)
+        demand=(c,r.randint(2,4))
+        while sum(demand)>sum(supply):
+            demand=(demand[0]-1,demand[1])
+        costs=tuple(r.sample(range(2,11),4))
+        values=[]
+        for i in range(demand[0]+1):
+            for j in range(demand[1]+1):
+                if i+j<=supply[0] and sum(demand)-i-j<=supply[1]:
+                    values.append(10*(i*costs[0]+j*costs[1]+(demand[0]-i)*costs[2]+(demand[1]-j)*costs[3]))
+        stem=(f"甲、乙兩倉分別有 {supply[0]}、{supply[1]} 件貨品，要送到東店 {demand[0]} 件、西店 {demand[1]} 件。"
+              f"甲倉送東、西店每件分別 {10*costs[0]}、{10*costs[1]} 元，乙倉則分別 {10*costs[2]}、{10*costs[3]} 元。"
+              "只運送兩店需要的件數。最低運費是多少元？")
+        return stem,I(min(values)),"令甲倉送兩店的件數為 x、y，乙倉補足需求。列出兩倉庫存限制及總運費，求可行的最小值。",extra
+    raise ValueError(n)
+
+
 def generate(skill,kind,source_id,seed,*,shared_seed=None):
     if source_id not in FIXED:
         return None
     r=Random(shared_seed if shared_seed is not None and source_id in {11719,11726,12115,12116} else seed)
-    if source_id<7000: task=lines_b1
+    if source_id in {11644,11665,11743,11840,11865,12054,12065,12096}: task=exam_source_tasks
+    elif source_id<7000: task=lines_b1
     elif source_id<=11729:task=trig
     elif 11806<=source_id<=11823:task=vectors
     elif source_id<11900:task=circles

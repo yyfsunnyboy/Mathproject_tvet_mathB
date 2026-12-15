@@ -98,6 +98,11 @@ def run(db_path,bank):
         return html, data
     def snapshot(q):
         return [q.get(key) for key in ("question_text", "choices", "image_assets", "image_base64", "visual_spec", "diagram_spec")]
+    def semantic_snapshot(q):
+        stem, choices, *visual = snapshot(q)
+        texts = sorted(c.get("text") or c.get("value") or "" for c in choices)
+        return stem, texts, visual
+
     for book, chapters in EXPECTED.items():
         for chapter, (variants, total) in enumerate(chapters, 1):
             key = f"{book}-{chapter}"
@@ -109,18 +114,12 @@ def run(db_path,bank):
                     html, data = load(a, params)
                     assert html.one(id="chapter-assessment-position").get_text() == f"第 {pos} 題／共 {total} 題"
                     label = html.one(id="chapter-assessment-source").get_text()
-                    assert ("統測" in label) if pos > variants else (label == "評量變題")
-                    if pos <= variants:
-                        assert "chapter-self-practice-image" not in json.dumps(data)
-                        sample = load(b, params)[1]
-                        if snapshot(data) == snapshot(sample):
-                            assert any(snapshot(data) != snapshot(load(client({key:str(i)*24}), params)[1])
-                                       for i in range(3,8)), "All sampled rounds are identical"
-                    else:
-                        for asset in data.get("image_assets") or []:
-                            path = asset.get("url") or ""
-                            if path.startswith("/chapter-self-practice-image"):
-                                assert a.get(path).status_code == 200
+                    assert (label.startswith("評量變題｜") and "統測" in label) if pos > variants else (label == "評量變題")
+                    assert "chapter-self-practice-image" not in json.dumps(data)
+                    sample = load(b, params)[1]
+                    if snapshot(data) == snapshot(sample):
+                        assert any(snapshot(data) != snapshot(load(client({key:str(i)*24}), params)[1])
+                                   for i in range(3,8)), "All sampled rounds are identical"
                     cookie_key = app.config["SESSION_COOKIE_NAME"]
                     cookie = a.get_cookie(cookie_key).value
                     with app.test_request_context(headers={"Cookie": f"{cookie_key}={cookie}"}):
@@ -140,23 +139,19 @@ def run(db_path,bank):
                         ref = a.post("/check_answer", json={**body,"reference_only":True})
                         assert ref.status_code == 200 and ref.get_json()["reference_solution"]
                         assert snapshot(load(a, params)[1]) == snapshot(data)
-                    if pos <= variants:
-                        neighbour = {**params, "item": pos + 1}
-                        neighbour_before = snapshot(load(a, neighbour)[1])
-                        regenerate = a.post("/chapter-self-practice", query_string=params, data={"action":"regenerate"})
-                        assert regenerate.status_code == 303 and f"item={pos}" in regenerate.location
-                        _, changed = load(a, params)
-                        assert snapshot(data) != snapshot(changed), "Current question did not change"
-                        assert snapshot(load(a, params)[1]) == snapshot(changed)
-                        assert snapshot(load(a, neighbour)[1]) == neighbour_before, "Neighbour changed"
-                        if key == "B4-3" and pos in (5, 6):
-                            assert data["image_base64"] == changed["image_base64"], "Shared chart changed"
-                        renew_count += 1
-                    else:
-                        assert not html.one("input",name="action"), "Historical question has a regenerate control"
-                        if pos == variants + 1:
-                            denied = a.post("/chapter-self-practice", query_string=params, data={"action":"regenerate"})
-                            assert denied.status_code == 303 and snapshot(load(a, params)[1]) == snapshot(data)
+                    neighbour = {**params, "item": pos + 1} if pos < total else {**params, "item": pos - 1}
+                    neighbour_before = snapshot(load(a, neighbour)[1])
+                    regenerate = a.post("/chapter-self-practice", query_string=params, data={"action":"regenerate"})
+                    assert regenerate.status_code == 303 and f"item={pos}" in regenerate.location
+                    _, changed = load(a, params)
+                    assert snapshot(data) != snapshot(changed), "Current question did not change"
+                    if pos > variants:
+                        assert semantic_snapshot(data) != semantic_snapshot(changed), "Exam-derived item only reordered choices"
+                    assert snapshot(load(a, params)[1]) == snapshot(changed)
+                    assert snapshot(load(a, neighbour)[1]) == neighbour_before, "Neighbour changed"
+                    if key == "B4-3" and pos in (5, 6):
+                        assert data["image_base64"] == changed["image_base64"], "Shared chart changed"
+                    renew_count += 1
                     if pos <= variants:
                         question_count += 1
                     else:

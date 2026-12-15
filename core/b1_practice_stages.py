@@ -87,6 +87,15 @@ _ADVANCED_TYPES = frozenset({
     "rational_equation_solve_application", "rational_equation_solve_two_roots_written",
     "rational_equation_solve_exclude_extraneous_root_written",
 })
+# These reviewed exam components already belong to these runtime Skills.
+# Older textbook imports still carry a different DB owner; the component is
+# the assessment evidence, without moving the source or any student records.
+VERIFIED_EXAM_COMPONENT_SKILLS = {
+    4559: "vh_數學B1_PropertiesOfParallelLines",
+    11697: "vh_數學B2_SubSection_2_2_3",
+    12160: "vh_數學B3_SubSection_4_2_1",
+}
+
 _ASSESSMENT_KINDS = frozenset({"test", "self_assessment", "assessment", "comprehensive", "exam_practice"})
 
 # B2 fallbacks by actual additional mathematical operation, only when
@@ -209,6 +218,12 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
                         evidence_types.setdefault(by_id[int(eid)], set()).add(label)
             except OperationalError:
                 pass
+
+    if not b3:
+        for eid, pt in by_id.items():
+            if VERIFIED_EXAM_COMPONENT_SKILLS.get(eid) == skill_id:
+                explicit_ids.add(eid)
+                evidence_types.setdefault(pt, set()).add("assessment")
 
     if b2:
         archived = _b2_archived_stages()

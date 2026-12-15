@@ -121,7 +121,7 @@ def read_chapter_exams(volume: str, chapter: str, *, directory: Path | None = No
                 source_chapter=chapter, source_section=q["section"], source_description=q["source_label"],
                 problem_type="exam_practice", problem_text=q["original_text"],
                 notes=None, correct_answer=q["correct_label"], reviewed_image=file.name,
-                context_number=None, reference_solution=None, assessment=None, chapter_number=num,
+                historical_source_id=q.get("source_id"), context_number=None, reference_solution=None, assessment=None, chapter_number=num,
             ))
         return rows
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
