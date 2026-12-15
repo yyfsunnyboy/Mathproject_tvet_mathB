@@ -137,6 +137,45 @@ with TemporaryDirectory(prefix="mathb-layout-", ignore_cleanup_errors=True) as t
         wait("new URL(location.href).searchParams.get('item') === '2'")
         print("Desktop: wrong true/false stays with retry; correction advances.", flush=True)
 
+        # The exact failure class from UAT: a malformed recognized answer
+        # gives 'invalid input', then an incorrectly linked tutor call gives 409.
+        # Issue and grade questions through the real student HTTP endpoints.
+        from unittest.mock import patch
+        handwriting = app.test_client()
+        with handwriting.session_transaction() as sess:
+            sess.update(_user_id=str(uid), _fresh=True, current_curriculum="general")
+        skill = "gh_RemainderTheorem"
+        last_uid = ""
+        for seed in (31, 88):
+            q = handwriting.get("/get_next_question", query_string={
+                "skill": skill, "mode": "type_rotation", "gen_seed": seed,
+                "component_id": "src_12525", "level": 1,
+            }).get_json()
+            question_uid = q["question_uid"]
+            assert question_uid != last_uid
+            last_uid = question_uid
+            base = {"skill_id": skill, "question_uid": question_uid,
+                    "handwriting_submission_id": f"remainder-{seed}"}
+            # A nonempty test image and mocked recognizer exercise the real
+            # owner/session lookup without calling external vision.
+            with patch("core.routes.adaptive_api._call_ai_handwriting_checker",
+                       return_value={"recognized_answer": "1", "completion_state": "in_progress"}) as recognizer:
+                response = handwriting.post("/api/practice/ai-check-handwriting",
+                                            json=dict(base, image_base64="AAAA"))
+                assert response.status_code == 200 and recognizer.call_count == 1
+            grade = handwriting.post("/check_answer", json=dict(base, answer=None))
+            assert grade.status_code == 200 and grade.json["invalid_input"], grade.json
+            assert grade.json["handwriting_tutor_can_link_grade"] is False
+            # Demonstrate the very same question and submission id produce 409
+            # only if the client tries to link a nonexistent checker verdict.
+            tutor = handwriting.post("/analyze_handwriting",
+                                     json=dict(base, normalized_answer="1"))
+            assert tutor.status_code == 409 and tutor.json["reason"] == "checker_result_not_for_current_submission"
+            unlinked = handwriting.post("/analyze_handwriting",
+                                         json={"question_uid": question_uid, "normalized_answer": "1"})
+            assert unlinked.status_code != 409 and not unlinked.json.get("stale_handwriting_submission")
+        print("Remainder theorem: two fresh questions resolve; invalid input cannot claim an official grade.", flush=True)
+
         open_item("單元5 直線方程式", 18, 1360, 900, 1)
         wait(f"{bg} > 100")
         assert js("document.querySelectorAll('.gh-stem-row').length === 2")
