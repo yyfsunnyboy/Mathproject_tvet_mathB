@@ -10,6 +10,7 @@ from core.domain.equation_solving_domain import (
     OPS,
     QUADRATIC_PARAMETER_NO_REAL,
     QUADRATIC_PARAMETER_TWO_DISTINCT,
+    QUADRATIC_VIETA_PARAMETER,
     validate_equation_solving_matrix,
 )
 from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question_payload
@@ -62,6 +63,10 @@ def adapt_equation_solving_matrix(
             payload["checker_key"] = "inequality_solution_checker"
             payload["equivalence"] = "interval_equivalence"
         payload["answer_contract"] = contract
+    if domain_operation == QUADRATIC_VIETA_PARAMETER and matrix["givens"].get("relation") in {
+        "double", "diff", "diff_one", "consecutive",
+    }:
+        payload["solution_steps"] = list(matrix["explanation_steps"])
     payload.setdefault("metadata", {})
     if isinstance(payload["metadata"], dict):
         payload["metadata"]["fixed_domain_key"] = _FIXED
