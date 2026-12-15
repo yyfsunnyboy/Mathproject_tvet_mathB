@@ -6,7 +6,7 @@
       "volume": "數學1",
       "unit": "單元1 實數",
       "publisher": "longteng",
-      "status": "isolated_preview",
+      "status": "released",
       "skills": {
         "gh_RationalNumbers": {
           "domain": "number_system.rational_numbers",

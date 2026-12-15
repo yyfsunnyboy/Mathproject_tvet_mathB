@@ -1,4 +1,4 @@
-"""Opt-in staged practice for isolated general-high rehearsals, never production.
+"""Staged practice for explicitly released general-high units.
 
 One declared pool serves both routing and denominators. This module
 owns no mathematical operation and never uses a vocational domain.
@@ -12,23 +12,6 @@ from pathlib import Path
 from flask import current_app, has_app_context
 
 STAGE_KEYS = ("basic", "advanced", "assessment")
-PREVIEW_CONFIG = "GENERAL_HIGH_STAGED_PREVIEW"
-
-def general_high_rehearsal_access() -> bool:
-    """Testing instances may opt in; a live site defaults closed, with one explicit student allowlist."""
-    if not has_app_context():
-        return False
-    if current_app.testing and current_app.config.get(PREVIEW_CONFIG) is True:
-        return True
-    from flask import has_request_context
-    from flask_login import current_user
-
-    allowed = str(current_app.config.get("GENERAL_HIGH_REHEARSAL_STUDENT") or "").strip()
-    return bool(
-        allowed and has_request_context() and current_user.is_authenticated
-        and current_user.role == "student" and str(current_user.username) == allowed
-    )
-
 
 
 @lru_cache(maxsize=1)
@@ -39,8 +22,8 @@ def _profiles():
         raise ValueError("Unsupported general-high preview schema")
     seen = set()
     for unit in data["units"]:
-        if unit["curriculum"] != "general" or unit["status"] != "isolated_preview":
-            raise ValueError("Invalid general-high rehearsal profile")
+        if unit["curriculum"] != "general" or unit["status"] != "released":
+            raise ValueError("Invalid general-high release profile")
         for skill, entry in unit["skills"].items():
             if not skill.startswith("gh_") or skill in seen:
                 raise ValueError(f"Duplicate or non-general-high Skill: {skill}")
@@ -95,9 +78,10 @@ def checked_general_high_worksheet(unit):
 
 
 def general_high_preview_enabled(skill_id: str) -> bool:
+    from core.guest_demo import is_guest_demo
+
     return bool(
-        str(skill_id).startswith("gh_") and has_app_context()
-        and general_high_rehearsal_access()
+        str(skill_id).startswith("gh_") and has_app_context() and not is_guest_demo()
         and skill_id in _catalog()
     )
 
