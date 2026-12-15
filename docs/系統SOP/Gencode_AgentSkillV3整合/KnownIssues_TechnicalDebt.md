@@ -59,3 +59,9 @@ runtime wrapper `check_answer` 在 contract 指向象限 checker 時仍走共用
 | 單次練習的學生層級重複控制 | 只有 session 內依 id 循環（`current_textbook_example_id`）；沒有學生層級持久紀錄，一輪後或重新登入即重複 | — |
 | Generator 執行失敗時退回原題 | 重試用盡回傳 `_question_delivery_failure_response`，不退回原題 | — |
 | 未發布即可供教師預覽 | `/admin/textbook-examples/<id>/v3-preview` 僅限 admin，需 tracker `verified`、`reports/gencode_v3_dryrun` 產物與已註冊 Domain；`/admin/domain-bootstrap/gaps/<gap_id>/preview` 僅限自動 Bootstrap gap，回傳 JSON 樣本，無呈現、圖形或 Checker 試答 | Unit 8 revision_0004 無法在未 Promotion 時預覽 |
+
+## 章末自我評量頁 Console 初始化錯誤
+
+- 2026-12-15 **正式站抽測觀察**：進入章末頁時出現 Cannot read properties of null (reading 'addEventListener)。回報的頁面行號會隨部署變更，不當作固定錨點。
+- 目前未阻斷本次出題、判分、跳題及查看解法；根因未確認，列維護待查，不以此宣稱已修復。不為此單獨重啟。若重現功能阻斷，另案記錄畫面、瀏覽器版本與呼叫堆疊後最小修復。
+- 正式站驗收只做 390×844 CSS 視窗模擬；高 DPR 有隔離 Chrome 證據，實體 iPad／Pencil 未驗。普通 Skill 仍需按實際影響面獨立驗證。

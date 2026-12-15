@@ -15,6 +15,7 @@
 - 時序、狀態與 publish/recovery：同目錄 `SOP_Gencode_AgentSkillV3_PipelineFlow.md` 對應章節，為流程權威。
 - 數學等價與 required form：`docs/系統SOP/數學答案檢核原則_v1.12_20260908.md`。
 - 已知債：同目錄 `KnownIssues_TechnicalDebt.md`；Complete Master SOP 僅供歷史與案例查考，非預設必讀。
+- 題型分母、變題唯一解、學生端回歸與普高首章試做：讀 [Lean SOP §9](docs/系統SOP/Gencode_AgentSkillV3整合/SOP_Gencode_V3_Lean.md#9-跨冊移交題庫品質回歸與上線清單)；B1～B4 章末自評行為與故障案例看[練習契約 §15](docs/VOCATIONAL_PRACTICE_RUNTIME_CONTRACT.md#15-b1b4-本章自我評量與回歸驗收)。
 - 修改 vocational practice / generator runtime 前讀 `docs/VOCATIONAL_PRACTICE_RUNTIME_CONTRACT.md`。
 - 技高 B1 學生晉級（題型掌握 X/Y、完成 MsgBox、同章略過／補缺導航）以該契約 **§12** 為準；B2 僅 `B2_TYPE_MASTERY_PILOT_SKILL_IDS`（第1章具名＋第1章 A 類練習 SubSection＋第2／第3章合格練習 SubSection）啟用，其餘 B2（含第4章）與 B3／B4 未經逐冊驗收不得默認套用。實作錨點：`core/practice_type_mastery.py`、`student_problem_type_mastery`。
 - 已支援 AI Tutor 的 Skill 遵循 `docs/AI_TUTOR_CONVERSATION_CONTRACT.md` 共用多輪契約，不另建不相容服務。
