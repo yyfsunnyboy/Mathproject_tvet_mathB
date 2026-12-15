@@ -7931,10 +7931,11 @@ span[style*="粗細"],
 
         function renderChoiceText(choiceText, index) {
             const rawText = String(choiceText || '').trim();
+            const displayText = CHAPTER_ASSESSMENT ? escapeHtml(rawText) : rawText;
             if (choiceHasOwnLabel(rawText)) {
-                return `<span class="choice-text">${rawText}</span>`;
+                return `<span class="choice-text">${displayText}</span>`;
             }
-            return `<span class="choice-label">(${choiceLabelAt(index)})</span><span class="choice-text">${rawText}</span>`;
+            return `<span class="choice-label">(${choiceLabelAt(index)})</span><span class="choice-text">${displayText}</span>`;
         }
 
         function resetQuestionScroll() {
@@ -8098,6 +8099,18 @@ span[style*="粗細"],
 
         function stripEmbeddedAbcdChoicesFromStem(text) {
             const source = String(text || '');
+            if (CHAPTER_ASSESSMENT) {
+                const markers = [...source.matchAll(/[\(（]\s*([A-D])\s*[\)）]/g)].filter((candidate) => {
+                    const prefix = source.slice(0, candidate.index);
+                    return !/[A-Za-z0-9]$/.test(prefix)
+                        && !insideInlineMath(prefix)
+                        && prefix.lastIndexOf('\\[') <= prefix.lastIndexOf('\\]');
+                });
+                const first = markers.find((candidate, i) =>
+                    candidate.index > 0 && markers.slice(i, i + 4).map((marker) => marker[1]).join('') === 'ABCD');
+                if (first) return source.slice(0, first.index).trim().replace(/[：:。.．,，;；]+$/, '');
+                return source;
+            }
             const match = source.match(/[\(（]\s*A\s*[\)）]/);
             if (match && match.index > 0) {
                 return source.slice(0, match.index).trim().replace(/[：:。.．,，;；]+$/, '');

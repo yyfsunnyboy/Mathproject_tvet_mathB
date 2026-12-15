@@ -99,3 +99,16 @@ def test_embedded_choices_blocked_then_normalized() -> None:
     result2 = validate_choice_contract(clean)
     assert result2["ok"] is True
     assert clean["question_text"].endswith("則此成績的母體標準差為")
+
+
+
+def test_probability_events_are_not_choice_markers() -> None:
+    probability = r"已知 \(P(A)=\frac{1}{2}\)、\(P(B)=\frac{1}{3}\)，求 \(P(A\cap B)\)？"
+    assert not has_abcd_choice_group(probability)
+    assert not has_abcd_choice_group("已知 P(A)=0.5、P(B)=0.3，求 P(A∩B)")
+    assert split_question_stem_and_abcd_choices(probability)[:2] == (probability, [])
+    choices_source = probability + r" (A) \(P(B)\) (B) \(\frac{1}{2}\) (C) 0 (D) 1"
+    stem, choices, _ = split_question_stem_and_abcd_choices(choices_source)
+    assert stem == probability
+    assert [choice["key"] for choice in choices] == list("ABCD")
+    assert choices[0]["text"] == r"\(P(B)\)"

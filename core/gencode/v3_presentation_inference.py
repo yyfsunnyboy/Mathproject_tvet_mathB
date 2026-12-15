@@ -6,8 +6,17 @@ import re
 import sqlite3
 from typing import Any, Mapping
 
+_TEX_SPAN = re.compile(r"\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|(?<!\\)\$\$[\s\S]*?\$\$|(?<!\\)\$[^$\n]*?\$")
+_PAREN_CHOICE_MARKER = re.compile(r"(?<![A-Za-z])[\(（]\s*([A-Ea-e])\s*[\)）]")
+
+
+def _mask_tex_spans(text: str) -> str:
+    """Hide TeX content while keeping source offsets for slicing the original."""
+    return _TEX_SPAN.sub(lambda match: " " * len(match.group()), text)
+
+
 CHOICE_LABEL_PATTERNS: tuple[re.Pattern[str], ...] = (
-    re.compile(r"[\(（]\s*([A-Ea-e])\s*[\)）]"),
+    _PAREN_CHOICE_MARKER,
     re.compile(r"(?:^|[\s\u3000])([A-Ea-e])\."),
     re.compile(r"(?:^|[\s\u3000])([A-Ea-e])："),
     re.compile(r"(?:^|[\s\u3000])([A-Ea-e])[、．]"),
@@ -57,6 +66,7 @@ def _row_to_dict(row: Any) -> dict[str, Any]:
 
 def _detect_choice_labels(problem_text: str) -> set[str]:
     labels: set[str] = set()
+    problem_text = _mask_tex_spans(problem_text)
     for pattern in CHOICE_LABEL_PATTERNS:
         for match in pattern.finditer(problem_text):
             labels.add(str(match.group(1)).upper())
@@ -208,8 +218,7 @@ def parse_abcd_choices_from_text(problem_text: str) -> list[dict[str, str]]:
     """Parse A/B/C/D choice labels and texts; ignores (1)(2) sub-question markers."""
     if not has_abcd_choice_group(problem_text):
         return []
-    marker = re.compile(r"[\(（]\s*([A-Da-d])\s*[\)）]")
-    matches = list(marker.finditer(str(problem_text or "")))
+    matches = list(_ABCD_FIRST_MARKER.finditer(_mask_tex_spans(str(problem_text or ""))))
     choices: list[dict[str, str]] = []
     for index, match in enumerate(matches):
         label = str(match.group(1)).strip().upper()
@@ -223,7 +232,7 @@ def parse_abcd_choices_from_text(problem_text: str) -> list[dict[str, str]]:
 
 
 _STEM_TRAILING_PUNCT = re.compile(r"[：:。.．,，;；]+$")
-_ABCD_FIRST_MARKER = re.compile(r"[\(（]\s*([A-Da-d])\s*[\)）]")
+_ABCD_FIRST_MARKER = re.compile(r"(?<![A-Za-z])[\(（]\s*([A-Da-d])\s*[\)）]")
 
 
 def question_text_has_embedded_abcd_choices(question_text: str) -> bool:
@@ -231,7 +240,7 @@ def question_text_has_embedded_abcd_choices(question_text: str) -> bool:
     text = str(question_text or "")
     if not text.strip():
         return False
-    return has_abcd_choice_group(text) and bool(_ABCD_FIRST_MARKER.search(text))
+    return has_abcd_choice_group(text) and bool(_ABCD_FIRST_MARKER.search(_mask_tex_spans(text)))
 
 
 def split_question_stem_and_abcd_choices(problem_text: str) -> tuple[str, list[dict[str, str]], str]:
@@ -242,7 +251,7 @@ def split_question_stem_and_abcd_choices(problem_text: str) -> tuple[str, list[d
     if not has_abcd_choice_group(source):
         return source.strip(), [], source
     choices = parse_abcd_choices_from_text(source)
-    first = _ABCD_FIRST_MARKER.search(source)
+    first = _ABCD_FIRST_MARKER.search(_mask_tex_spans(source))
     if not first:
         return source.strip(), choices, source
     stem = _STEM_TRAILING_PUNCT.sub("", source[: first.start()].strip())
