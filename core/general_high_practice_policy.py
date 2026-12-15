@@ -60,17 +60,25 @@ def checked_general_high_worksheet(unit):
     ).all()
     labels = {}
     for row in rows:
-        match = re.match(r"^\s*\d+\s*習題\s*(觀念澄清|基礎題|進階題)\s*(\d+)", row.source_description or "")
+        match = re.match(r"^\s*\d+\s*習題\s*(觀念澄清|觀念題|基礎題|進階題)\s*(\d+)", row.source_description or "")
         if match:
             kind, number = match.groups()
-            labels[row.id] = (("觀念澄清", "基礎題", "進階題").index(kind), int(number), row.skill_id)
+            labels[row.id] = ({"觀念澄清": 0, "觀念題": 0, "基礎題": 1, "進階題": 2}[kind], int(number), row.skill_id)
     slots = unit["worksheet"]
     if [row["example"] for row in slots] != sorted(labels, key=labels.get):
         raise ValueError("Workbook order differs from verified textbook scope")
+    reference_sources = {(row["example"], row["skill"]): row["reason"]
+                         for row in unit.get("reference_only", [])}
     for row in slots:
-        number, skill, kind = row["example"], row["skill"], row["type"]
+        number, skill = row["example"], row["skill"]
         if labels[number][2] != skill:
             raise ValueError("Worksheet Skill ownership changed")
+        if row.get("reference_only"):
+            if (reference_sources.get((number, skill)) != row["reference_only"]
+                    or "type" in row or "mastery_type" in row):
+                raise ValueError("Unreviewed reference-only worksheet slot")
+            continue
+        kind = row["type"]
         declared = general_high_stage_routes(skill).get(row.get("mastery_type", kind))
         if not declared or declared[0] != "assessment" or f"src_{number}" not in declared[1]:
             raise ValueError("Worksheet assessment component is not routable")
@@ -89,6 +97,7 @@ def general_high_preview_enabled(skill_id: str) -> bool:
 @lru_cache(maxsize=16)
 def _validated_routes(skill_id: str):
     from core.gencode.skill_fixed_domain_authority import resolve_domain_authority
+    from core.gencode.services.generator_problem_type_inventory import normalize_problem_type_id
     from core.practice_type_rotation import get_practice_type_pool
 
     entry = _catalog()[skill_id]
@@ -107,7 +116,7 @@ def _validated_routes(skill_id: str):
     assessment = {}
     worksheet_ids = {row["example"] for row in worksheet}
     for row in worksheet:
-        if row["skill"] == skill_id:
+        if row["skill"] == skill_id and not row.get("reference_only"):
             mastery = row.get("mastery_type", row["type"])
             if mastery in assessment:
                 raise ValueError("Each worksheet position requires its own mastery type")
@@ -121,7 +130,8 @@ def _validated_routes(skill_id: str):
             examples, operation = group["examples"], group["operation"]
             if stage != "assessment" and worksheet_ids.intersection(examples):
                 raise ValueError("Worksheet source leaked into a learning stage")
-            if kind in stages or not examples or len(set(examples)) != len(examples):
+            if (kind in stages or not examples or len(set(examples)) != len(examples)
+                    or normalize_problem_type_id(kind) != kind):
                 raise ValueError(f"Duplicate or empty staged type: {skill_id}:{kind}")
             resolved = resolve_domain_authority(skill_id, selected_operation=operation)
             if (

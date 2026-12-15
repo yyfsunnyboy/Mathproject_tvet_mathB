@@ -270,6 +270,2256 @@
           "reason": "freehand_number_line_has_no_validated_student_grader"
         }
       ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元2 絕對值",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_PointDivisionFormulaOnNumberLine": {
+          "domain": "algebra.absolute_value_relations",
+          "basic": {
+            "lesson_1027_evaluate_number_line_division_points": {
+              "operation": "evaluate_number_line_division_points",
+              "examples": [
+                1027,
+                1028
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_LinearEquationsWithAbsoluteValue": {
+          "domain": "algebra.absolute_value_relations",
+          "basic": {
+            "lesson_1030_solve_absolute_value_equations": {
+              "operation": "solve_absolute_value_equations",
+              "examples": [
+                1030,
+                1031
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_1032_solve_absolute_value_equations": {
+              "operation": "solve_absolute_value_equations",
+              "examples": [
+                1032
+              ]
+            },
+            "lesson_12327_solve_absolute_value_equations": {
+              "operation": "solve_absolute_value_equations",
+              "examples": [
+                12327
+              ]
+            }
+          }
+        },
+        "gh_LinearInequalitiesWithAbsoluteValue": {
+          "domain": "algebra.absolute_value_relations",
+          "basic": {
+            "lesson_1033_solve_absolute_value_inequalities": {
+              "operation": "solve_absolute_value_inequalities",
+              "examples": [
+                1033,
+                1034
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_1035_solve_absolute_value_inequalities": {
+              "operation": "solve_absolute_value_inequalities",
+              "examples": [
+                1035,
+                12331
+              ]
+            },
+            "lesson_1036_solve_absolute_value_inequalities": {
+              "operation": "solve_absolute_value_inequalities",
+              "examples": [
+                1036,
+                12332
+              ]
+            },
+            "lesson_1037_recover_absolute_value_parameters": {
+              "operation": "recover_absolute_value_parameters",
+              "examples": [
+                1037
+              ]
+            },
+            "lesson_12333_solve_tolerance_range_application": {
+              "operation": "solve_tolerance_range_application",
+              "examples": [
+                12333
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_PointDivisionFormulaOnNumberLine",
+          "example": 1038,
+          "type": "evaluate_number_line_statements",
+          "mastery_type": "worksheet_src_1038_slot"
+        },
+        {
+          "skill": "gh_PointDivisionFormulaOnNumberLine",
+          "example": 1039,
+          "type": "evaluate_number_line_statements",
+          "mastery_type": "worksheet_src_1039_slot"
+        },
+        {
+          "skill": "gh_LinearInequalitiesWithAbsoluteValue",
+          "example": 1040,
+          "type": "evaluate_absolute_value_statements",
+          "mastery_type": "worksheet_src_1040_slot"
+        },
+        {
+          "skill": "gh_PointDivisionFormulaOnNumberLine",
+          "example": 1041,
+          "type": "evaluate_number_line_division_points",
+          "mastery_type": "worksheet_src_1041_slot"
+        },
+        {
+          "skill": "gh_PointDivisionFormulaOnNumberLine",
+          "example": 1042,
+          "type": "select_extreme_weighted_point",
+          "mastery_type": "worksheet_src_1042_slot"
+        },
+        {
+          "skill": "gh_LinearEquationsWithAbsoluteValue",
+          "example": 1043,
+          "type": "solve_absolute_value_equations",
+          "mastery_type": "worksheet_src_1043_slot"
+        },
+        {
+          "skill": "gh_LinearInequalitiesWithAbsoluteValue",
+          "example": 1044,
+          "type": "solve_absolute_value_inequalities",
+          "mastery_type": "worksheet_src_1044_slot"
+        },
+        {
+          "skill": "gh_LinearInequalitiesWithAbsoluteValue",
+          "example": 1045,
+          "type": "solve_absolute_value_inequalities",
+          "mastery_type": "worksheet_src_1045_slot"
+        },
+        {
+          "skill": "gh_LinearInequalitiesWithAbsoluteValue",
+          "example": 1046,
+          "type": "recover_absolute_value_parameters",
+          "mastery_type": "worksheet_src_1046_slot"
+        },
+        {
+          "skill": "gh_LinearEquationsWithAbsoluteValue",
+          "example": 1047,
+          "type": "solve_absolute_value_equations",
+          "mastery_type": "worksheet_src_1047_slot"
+        },
+        {
+          "skill": "gh_LinearInequalitiesWithAbsoluteValue",
+          "example": 1048,
+          "type": "recover_absolute_value_parameters",
+          "mastery_type": "worksheet_src_1048_slot"
+        },
+        {
+          "skill": "gh_LinearInequalitiesWithAbsoluteValue",
+          "example": 1049,
+          "type": "recover_absolute_value_parameters",
+          "mastery_type": "worksheet_src_1049_slot"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 1029,
+          "skill": "gh_PointDivisionFormulaOnNumberLine",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12323,
+          "skill": "gh_PointDivisionFormulaOnNumberLine",
+          "reason": "no_validated_drawing_grader"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元3 指數",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_PositiveIntegerExponentsAndLaws": {
+          "domain": "algebra.exponent_laws",
+          "basic": {
+            "lesson_12339_simplify_exponent_expressions": {
+              "operation": "simplify_exponent_expressions",
+              "examples": [
+                12339
+              ]
+            },
+            "lesson_12341_solve_exponent_blank_equations": {
+              "operation": "solve_exponent_blank_equations",
+              "examples": [
+                12341
+              ]
+            },
+            "lesson_12340_evaluate_repeated_folding": {
+              "operation": "evaluate_repeated_folding",
+              "examples": [
+                12340
+              ]
+            },
+            "lesson_12342_select_nearest_model_value": {
+              "operation": "select_nearest_model_value",
+              "examples": [
+                12342
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_IntegerExponentsAndLaws": {
+          "domain": "algebra.exponent_laws",
+          "basic": {
+            "lesson_12343_simplify_exponent_expressions": {
+              "operation": "simplify_exponent_expressions",
+              "examples": [
+                12343,
+                12347
+              ]
+            },
+            "lesson_12344_simplify_exponent_expressions": {
+              "operation": "simplify_exponent_expressions",
+              "examples": [
+                12344
+              ]
+            },
+            "lesson_12348_solve_exponent_blank_equations": {
+              "operation": "solve_exponent_blank_equations",
+              "examples": [
+                12348
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12345_evaluate_conditional_exponent_values": {
+              "operation": "evaluate_conditional_exponent_values",
+              "examples": [
+                12345
+              ]
+            },
+            "lesson_12349_evaluate_conditional_exponent_values": {
+              "operation": "evaluate_conditional_exponent_values",
+              "examples": [
+                12349
+              ]
+            },
+            "lesson_12346_evaluate_power_law_model": {
+              "operation": "evaluate_power_law_model",
+              "examples": [
+                12346
+              ]
+            },
+            "lesson_12350_evaluate_power_law_model": {
+              "operation": "evaluate_power_law_model",
+              "examples": [
+                12350
+              ]
+            }
+          }
+        },
+        "gh_RationalExponentsAndLaws": {
+          "domain": "algebra.exponent_laws",
+          "basic": {
+            "lesson_12351_express_rational_powers_as_radicals": {
+              "operation": "express_rational_powers_as_radicals",
+              "examples": [
+                12351
+              ]
+            },
+            "lesson_12355_express_rational_powers_as_radicals": {
+              "operation": "express_rational_powers_as_radicals",
+              "examples": [
+                12355
+              ]
+            },
+            "lesson_12352_simplify_exponent_expressions": {
+              "operation": "simplify_exponent_expressions",
+              "examples": [
+                12352,
+                12356
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12353_evaluate_conditional_exponent_values": {
+              "operation": "evaluate_conditional_exponent_values",
+              "examples": [
+                12353,
+                12357
+              ]
+            },
+            "lesson_12354_solve_metabolic_scaling": {
+              "operation": "solve_metabolic_scaling",
+              "examples": [
+                12354
+              ]
+            },
+            "lesson_12358_solve_half_life_model": {
+              "operation": "solve_half_life_model",
+              "examples": [
+                12358
+              ]
+            }
+          }
+        },
+        "gh_RealExponentsAndLaws": {
+          "domain": "algebra.exponent_laws",
+          "basic": {
+            "lesson_12367_simplify_exponent_expressions": {
+              "operation": "simplify_exponent_expressions",
+              "examples": [
+                12367,
+                12370
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12368_evaluate_conditional_exponent_values": {
+              "operation": "evaluate_conditional_exponent_values",
+              "examples": [
+                12368,
+                12371
+              ]
+            },
+            "lesson_12369_solve_cooling_coefficient": {
+              "operation": "solve_cooling_coefficient",
+              "examples": [
+                12369
+              ]
+            },
+            "lesson_12372_solve_cooling_initial_temperature": {
+              "operation": "solve_cooling_initial_temperature",
+              "examples": [
+                12372
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12359,
+          "type": "evaluate_exponent_statement_truth",
+          "mastery_type": "worksheet_src_12359_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12360,
+          "type": "evaluate_exponent_statement_truth",
+          "mastery_type": "worksheet_src_12360_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12361,
+          "type": "evaluate_exponent_statement_truth",
+          "mastery_type": "worksheet_src_12361_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12362,
+          "type": "simplify_exponent_expressions",
+          "mastery_type": "worksheet_src_12362_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12363,
+          "type": "simplify_exponent_expressions",
+          "mastery_type": "worksheet_src_12363_slot"
+        },
+        {
+          "skill": "gh_RealExponentsAndLaws",
+          "example": 12373,
+          "type": "solve_linear_unknowns_from_exponential_table",
+          "mastery_type": "worksheet_src_12373_slot"
+        },
+        {
+          "skill": "gh_RealExponentsAndLaws",
+          "example": 12374,
+          "type": "select_nearest_model_value",
+          "mastery_type": "worksheet_src_12374_slot"
+        },
+        {
+          "skill": "gh_RealExponentsAndLaws",
+          "example": 12375,
+          "type": "evaluate_conditional_exponent_values",
+          "mastery_type": "worksheet_src_12375_slot"
+        },
+        {
+          "skill": "gh_RealExponentsAndLaws",
+          "example": 12376,
+          "type": "evaluate_conditional_exponent_values",
+          "mastery_type": "worksheet_src_12376_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12364,
+          "type": "evaluate_exponent_statement_truth",
+          "mastery_type": "worksheet_src_12364_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12365,
+          "type": "evaluate_conditional_exponent_values",
+          "mastery_type": "worksheet_src_12365_slot"
+        },
+        {
+          "skill": "gh_RationalExponentsAndLaws",
+          "example": 12366,
+          "type": "evaluate_scale_energy_ratio",
+          "mastery_type": "worksheet_src_12366_slot"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元4 科學記號與常用對數",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_ScientificNotationAndItsOperations": {
+          "domain": "algebra.exponent_laws",
+          "basic": {
+            "lesson_12377_evaluate_scientific_notation_expression": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
+                12377
+              ]
+            },
+            "lesson_12380_evaluate_scientific_notation_expression": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
+                12380
+              ]
+            },
+            "lesson_12378_evaluate_scientific_notation_expression": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
+                12378,
+                12381
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12379_evaluate_scientific_notation_expression": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
+                12379
+              ]
+            },
+            "lesson_12382_evaluate_scientific_notation_expression": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
+                12382
+              ]
+            }
+          }
+        },
+        "gh_CommonLogarithms": {
+          "domain": "algebra.exponent_laws",
+          "basic": {
+            "lesson_12385_evaluate_common_logarithm_items": {
+              "operation": "evaluate_common_logarithm_items",
+              "examples": [
+                12385,
+                12390
+              ]
+            },
+            "lesson_12386_evaluate_common_logarithm_items": {
+              "operation": "evaluate_common_logarithm_items",
+              "examples": [
+                12386,
+                12391
+              ]
+            },
+            "lesson_12388_approximate_common_logarithm": {
+              "operation": "approximate_common_logarithm",
+              "examples": [
+                12388
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12387_evaluate_conditional_exponent_values": {
+              "operation": "evaluate_conditional_exponent_values",
+              "examples": [
+                12387,
+                12392
+              ]
+            },
+            "lesson_12389_count_digits_of_integer_power": {
+              "operation": "count_digits_of_integer_power",
+              "examples": [
+                12389,
+                12393
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12394,
+          "type": "evaluate_number_property_statements",
+          "mastery_type": "worksheet_src_12394_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12395,
+          "type": "evaluate_exponent_statement_truth",
+          "mastery_type": "worksheet_src_12395_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12396,
+          "type": "evaluate_exponent_statement_truth",
+          "mastery_type": "worksheet_src_12396_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12397,
+          "type": "evaluate_number_property_statements",
+          "mastery_type": "worksheet_src_12397_slot"
+        },
+        {
+          "skill": "gh_ScientificNotationAndItsOperations",
+          "example": 12383,
+          "type": "evaluate_scientific_notation_expression",
+          "mastery_type": "worksheet_src_12383_slot"
+        },
+        {
+          "skill": "gh_ScientificNotationAndItsOperations",
+          "example": 12384,
+          "type": "evaluate_number_property_statements",
+          "mastery_type": "worksheet_src_12384_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12398,
+          "type": "evaluate_common_logarithm_items",
+          "mastery_type": "worksheet_src_12398_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12399,
+          "type": "evaluate_conditional_exponent_values",
+          "mastery_type": "worksheet_src_12399_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12400,
+          "type": "solve_power_of_ten_exponent",
+          "mastery_type": "worksheet_src_12400_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12401,
+          "type": "solve_power_of_ten_exponent",
+          "mastery_type": "worksheet_src_12401_slot"
+        },
+        {
+          "skill": "gh_CommonLogarithms",
+          "example": 12402,
+          "type": "select_nearest_model_value",
+          "mastery_type": "worksheet_src_12402_slot"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元5 直線方程式",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_LineSlope": {
+          "domain": "analytic_geometry.line_equations",
+          "basic": {
+            "lesson_12403_rank_line_slopes": {
+              "operation": "rank_line_slopes",
+              "examples": [
+                12403
+              ]
+            },
+            "lesson_12404_evaluate_slope_sign_statements": {
+              "operation": "evaluate_slope_sign_statements",
+              "examples": [
+                12404
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_EquationOfALine": {
+          "domain": "analytic_geometry.line_equations",
+          "basic": {
+            "lesson_12405_solve_line_equations": {
+              "operation": "solve_line_equations",
+              "examples": [
+                12405
+              ]
+            },
+            "lesson_12408_solve_line_equations": {
+              "operation": "solve_line_equations",
+              "examples": [
+                12408
+              ]
+            },
+            "lesson_12406_solve_line_equations": {
+              "operation": "solve_line_equations",
+              "examples": [
+                12406
+              ]
+            },
+            "lesson_12409_solve_line_equations": {
+              "operation": "solve_line_equations",
+              "examples": [
+                12409
+              ]
+            },
+            "lesson_12407_slope_of_line_from_equation": {
+              "operation": "slope_of_line_from_equation",
+              "examples": [
+                12407
+              ]
+            },
+            "lesson_12410_fill_line_property_table": {
+              "operation": "fill_line_property_table",
+              "examples": [
+                12410
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_TranslationOfALine": {
+          "domain": "analytic_geometry.line_equations",
+          "basic": {
+            "lesson_12411_translate_line_equation": {
+              "operation": "translate_line_equation",
+              "examples": [
+                12411
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12412_translate_line_equation": {
+              "operation": "translate_line_equation",
+              "examples": [
+                12412
+              ]
+            }
+          }
+        },
+        "gh_ParallelAndPerpendicularLines": {
+          "domain": "analytic_geometry.line_equations",
+          "basic": {
+            "lesson_12413_solve_line_equations": {
+              "operation": "solve_line_equations",
+              "examples": [
+                12413
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12414_solve_line_constructions": {
+              "operation": "solve_line_constructions",
+              "examples": [
+                12414
+              ]
+            },
+            "lesson_12415_solve_line_constructions": {
+              "operation": "solve_line_constructions",
+              "examples": [
+                12415,
+                12418
+              ]
+            },
+            "lesson_12416_solve_line_parameters": {
+              "operation": "solve_line_parameters",
+              "examples": [
+                12416
+              ]
+            },
+            "lesson_12417_solve_line_constructions": {
+              "operation": "solve_line_constructions",
+              "examples": [
+                12417
+              ]
+            }
+          }
+        },
+        "gh_DistanceFromPointToLine": {
+          "domain": "analytic_geometry.line_equations",
+          "basic": {
+            "lesson_12419_compute_line_distances": {
+              "operation": "compute_line_distances",
+              "examples": [
+                12419
+              ]
+            },
+            "lesson_12420_compute_line_distances": {
+              "operation": "compute_line_distances",
+              "examples": [
+                12420,
+                12423
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12421_solve_window_decorative_lines": {
+              "operation": "solve_window_decorative_lines",
+              "examples": [
+                12421
+              ]
+            },
+            "lesson_12422_solve_line_parameters": {
+              "operation": "solve_line_parameters",
+              "examples": [
+                12422
+              ]
+            },
+            "lesson_12424_solve_window_decorative_lines": {
+              "operation": "solve_window_decorative_lines",
+              "examples": [
+                12424
+              ]
+            }
+          }
+        },
+        "gh_LinearInequalityInTwoVariables": {
+          "domain": "analytic_geometry.line_equations",
+          "basic": {},
+          "advanced": {
+            "lesson_12427_solve_triangle_region_system": {
+              "operation": "solve_triangle_region_system",
+              "examples": [
+                12427
+              ]
+            },
+            "lesson_12430_read_region_signs_from_figure": {
+              "operation": "read_region_signs_from_figure",
+              "examples": [
+                12430
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_ParallelAndPerpendicularLines",
+          "example": 12431,
+          "type": "evaluate_line_statement_truth",
+          "mastery_type": "worksheet_src_12431_slot"
+        },
+        {
+          "skill": "gh_EquationOfALine",
+          "example": 12432,
+          "type": "evaluate_line_statement_truth",
+          "mastery_type": "worksheet_src_12432_slot"
+        },
+        {
+          "skill": "gh_ParallelAndPerpendicularLines",
+          "example": 12433,
+          "type": "evaluate_line_statement_truth",
+          "mastery_type": "worksheet_src_12433_slot"
+        },
+        {
+          "skill": "gh_DistanceFromPointToLine",
+          "example": 12434,
+          "type": "evaluate_line_statement_truth",
+          "mastery_type": "worksheet_src_12434_slot"
+        },
+        {
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "example": 12435,
+          "type": "evaluate_line_statement_truth",
+          "mastery_type": "worksheet_src_12435_slot"
+        },
+        {
+          "skill": "gh_LineSlope",
+          "example": 12436,
+          "type": "rank_line_slopes",
+          "mastery_type": "worksheet_src_12436_slot"
+        },
+        {
+          "skill": "gh_EquationOfALine",
+          "example": 12437,
+          "type": "solve_line_equations",
+          "mastery_type": "worksheet_src_12437_slot"
+        },
+        {
+          "skill": "gh_TranslationOfALine",
+          "example": 12438,
+          "type": "solve_translation_parameter",
+          "mastery_type": "worksheet_src_12438_slot"
+        },
+        {
+          "skill": "gh_ParallelAndPerpendicularLines",
+          "example": 12439,
+          "type": "solve_line_parameters",
+          "mastery_type": "worksheet_src_12439_slot"
+        },
+        {
+          "skill": "gh_ParallelAndPerpendicularLines",
+          "example": 12440,
+          "type": "solve_line_constructions",
+          "mastery_type": "worksheet_src_12440_slot"
+        },
+        {
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "example": 12441,
+          "type": "select_points_same_side",
+          "mastery_type": "worksheet_src_12441_slot"
+        },
+        {
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "example": 12442,
+          "reference_only": "no_validated_drawing_grader"
+        },
+        {
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "example": 12443,
+          "type": "solve_region_coefficients_from_figure",
+          "mastery_type": "worksheet_src_12443_slot"
+        },
+        {
+          "skill": "gh_ParallelAndPerpendicularLines",
+          "example": 12444,
+          "type": "solve_rectangle_perpendicular_diagonals",
+          "mastery_type": "worksheet_src_12444_slot"
+        },
+        {
+          "skill": "gh_EquationOfALine",
+          "example": 12445,
+          "type": "solve_axis_triangle_area_line",
+          "mastery_type": "worksheet_src_12445_slot"
+        },
+        {
+          "skill": "gh_ParallelAndPerpendicularLines",
+          "example": 12446,
+          "type": "solve_line_constructions",
+          "mastery_type": "worksheet_src_12446_slot"
+        },
+        {
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "example": 12447,
+          "reference_only": "no_validated_drawing_grader"
+        },
+        {
+          "skill": "gh_DistanceFromPointToLine",
+          "example": 12448,
+          "type": "solve_parallel_line_family",
+          "mastery_type": "worksheet_src_12448_slot"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12425,
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12428,
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12426,
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12429,
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12442,
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12447,
+          "skill": "gh_LinearInequalityInTwoVariables",
+          "reason": "no_validated_drawing_grader"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元6 圓方程式",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_StandardFormOfACircle": {
+          "domain": "analytic_geometry.circle_equations",
+          "basic": {
+            "lesson_12449_write_circle_equations": {
+              "operation": "write_circle_equations",
+              "examples": [
+                12449
+              ]
+            },
+            "lesson_12450_write_circle_equations": {
+              "operation": "write_circle_equations",
+              "examples": [
+                12450
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12451_write_circle_equations": {
+              "operation": "write_circle_equations",
+              "examples": [
+                12451
+              ]
+            },
+            "lesson_12452_write_circle_equations": {
+              "operation": "write_circle_equations",
+              "examples": [
+                12452
+              ]
+            }
+          }
+        },
+        "gh_GeneralFormOfACircle": {
+          "domain": "analytic_geometry.circle_equations",
+          "basic": {
+            "lesson_12453_analyze_general_circle": {
+              "operation": "analyze_general_circle",
+              "examples": [
+                12453
+              ]
+            },
+            "lesson_12454_analyze_general_circle": {
+              "operation": "analyze_general_circle",
+              "examples": [
+                12454,
+                12459
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12455_analyze_general_circle": {
+              "operation": "analyze_general_circle",
+              "examples": [
+                12455
+              ]
+            },
+            "lesson_12456_solve_distance_ratio_locus": {
+              "operation": "solve_distance_ratio_locus",
+              "examples": [
+                12456,
+                12461
+              ]
+            },
+            "lesson_12457_solve_distance_ratio_locus": {
+              "operation": "solve_distance_ratio_locus",
+              "examples": [
+                12457
+              ]
+            },
+            "lesson_12458_analyze_general_circle": {
+              "operation": "analyze_general_circle",
+              "examples": [
+                12458
+              ]
+            },
+            "lesson_12460_analyze_general_circle": {
+              "operation": "analyze_general_circle",
+              "examples": [
+                12460
+              ]
+            }
+          }
+        },
+        "gh_PointAndCircleRelationship": {
+          "domain": "analytic_geometry.circle_equations",
+          "basic": {
+            "lesson_12464_classify_points_against_circle": {
+              "operation": "classify_points_against_circle",
+              "examples": [
+                12464
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12465_solve_circle_point_distances": {
+              "operation": "solve_circle_point_distances",
+              "examples": [
+                12465,
+                12468
+              ]
+            },
+            "lesson_12466_solve_mohr_circles": {
+              "operation": "solve_mohr_circles",
+              "examples": [
+                12466
+              ]
+            },
+            "lesson_12467_solve_point_position_parameter_range": {
+              "operation": "solve_point_position_parameter_range",
+              "examples": [
+                12467
+              ]
+            },
+            "lesson_12469_write_circle_equations": {
+              "operation": "write_circle_equations",
+              "examples": [
+                12469
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_StandardFormOfACircle",
+          "example": 12470,
+          "type": "evaluate_circle_statement_truth",
+          "mastery_type": "worksheet_src_12470_slot"
+        },
+        {
+          "skill": "gh_GeneralFormOfACircle",
+          "example": 12471,
+          "type": "evaluate_circle_statement_truth",
+          "mastery_type": "worksheet_src_12471_slot"
+        },
+        {
+          "skill": "gh_GeneralFormOfACircle",
+          "example": 12472,
+          "type": "evaluate_circle_statement_truth",
+          "mastery_type": "worksheet_src_12472_slot"
+        },
+        {
+          "skill": "gh_PointAndCircleRelationship",
+          "example": 12473,
+          "type": "evaluate_circle_statement_truth",
+          "mastery_type": "worksheet_src_12473_slot"
+        },
+        {
+          "skill": "gh_StandardFormOfACircle",
+          "example": 12474,
+          "type": "evaluate_circle_statement_truth",
+          "mastery_type": "worksheet_src_12474_slot"
+        },
+        {
+          "skill": "gh_GeneralFormOfACircle",
+          "example": 12475,
+          "type": "analyze_general_circle",
+          "mastery_type": "worksheet_src_12475_slot"
+        },
+        {
+          "skill": "gh_StandardFormOfACircle",
+          "example": 12476,
+          "type": "write_circle_equations",
+          "mastery_type": "worksheet_src_12476_slot"
+        },
+        {
+          "skill": "gh_GeneralFormOfACircle",
+          "example": 12462,
+          "type": "analyze_general_circle",
+          "mastery_type": "worksheet_src_12462_slot"
+        },
+        {
+          "skill": "gh_PointAndCircleRelationship",
+          "example": 12477,
+          "type": "solve_circle_point_distances",
+          "mastery_type": "worksheet_src_12477_slot"
+        },
+        {
+          "skill": "gh_GeneralFormOfACircle",
+          "example": 12463,
+          "type": "analyze_general_circle",
+          "mastery_type": "worksheet_src_12463_slot"
+        },
+        {
+          "skill": "gh_PointAndCircleRelationship",
+          "example": 12478,
+          "type": "solve_storm_entry_time",
+          "mastery_type": "worksheet_src_12478_slot"
+        },
+        {
+          "skill": "gh_StandardFormOfACircle",
+          "example": 12479,
+          "type": "write_circle_equations",
+          "mastery_type": "worksheet_src_12479_slot"
+        },
+        {
+          "skill": "gh_StandardFormOfACircle",
+          "example": 12480,
+          "type": "solve_circular_arch_height",
+          "mastery_type": "worksheet_src_12480_slot"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元7 圓與直線的關係",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_JudgingTheRelationshipOfCircleAndLine": {
+          "domain": "analytic_geometry.circle_line_relations",
+          "basic": {
+            "lesson_12481_classify_circle_line_relations": {
+              "operation": "classify_circle_line_relations",
+              "examples": [
+                12481,
+                12486
+              ]
+            },
+            "lesson_12483_classify_circle_line_relations": {
+              "operation": "classify_circle_line_relations",
+              "examples": [
+                12483,
+                12488
+              ]
+            },
+            "lesson_12484_solve_chord_and_distance": {
+              "operation": "solve_chord_and_distance",
+              "examples": [
+                12484
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12482_solve_circle_line_parameter": {
+              "operation": "solve_circle_line_parameter",
+              "examples": [
+                12482
+              ]
+            },
+            "lesson_12485_solve_circle_line_parameter": {
+              "operation": "solve_circle_line_parameter",
+              "examples": [
+                12485
+              ]
+            },
+            "lesson_12487_solve_circle_line_parameter": {
+              "operation": "solve_circle_line_parameter",
+              "examples": [
+                12487
+              ]
+            },
+            "lesson_12489_solve_circle_line_parameter": {
+              "operation": "solve_circle_line_parameter",
+              "examples": [
+                12489
+              ]
+            },
+            "lesson_12490_write_circle_tangent_lines": {
+              "operation": "write_circle_tangent_lines",
+              "examples": [
+                12490
+              ]
+            }
+          }
+        },
+        "gh_TangentLinesOfACircle": {
+          "domain": "analytic_geometry.circle_line_relations",
+          "basic": {
+            "lesson_12500_write_circle_tangent_lines": {
+              "operation": "write_circle_tangent_lines",
+              "examples": [
+                12500
+              ]
+            },
+            "lesson_12501_write_circle_tangent_lines": {
+              "operation": "write_circle_tangent_lines",
+              "examples": [
+                12501,
+                12505
+              ]
+            },
+            "lesson_12502_write_circle_tangent_lines": {
+              "operation": "write_circle_tangent_lines",
+              "examples": [
+                12502,
+                12506
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12503_solve_circle_tangent_scenarios": {
+              "operation": "solve_circle_tangent_scenarios",
+              "examples": [
+                12503
+              ]
+            },
+            "lesson_12504_solve_circle_from_tangent_point": {
+              "operation": "solve_circle_from_tangent_point",
+              "examples": [
+                12504
+              ]
+            },
+            "lesson_12507_solve_circle_tangent_scenarios": {
+              "operation": "solve_circle_tangent_scenarios",
+              "examples": [
+                12507
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12491,
+          "reference_only": "fixed_statement_no_verified_variant"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12492,
+          "type": "evaluate_circle_line_statement_truth",
+          "mastery_type": "worksheet_src_12492_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12508,
+          "type": "evaluate_circle_line_statement_truth",
+          "mastery_type": "worksheet_src_12508_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12493,
+          "type": "evaluate_circle_line_statement_truth",
+          "mastery_type": "worksheet_src_12493_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12494,
+          "type": "evaluate_circle_line_statement_truth",
+          "mastery_type": "worksheet_src_12494_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12495,
+          "type": "classify_circle_line_relations",
+          "mastery_type": "worksheet_src_12495_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12496,
+          "type": "solve_circle_line_parameter",
+          "mastery_type": "worksheet_src_12496_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12497,
+          "type": "classify_circle_line_relations",
+          "mastery_type": "worksheet_src_12497_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12498,
+          "type": "solve_circle_line_parameter",
+          "mastery_type": "worksheet_src_12498_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12509,
+          "type": "write_circle_tangent_lines",
+          "mastery_type": "worksheet_src_12509_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12499,
+          "type": "solve_chord_and_distance",
+          "mastery_type": "worksheet_src_12499_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12510,
+          "type": "write_circle_tangent_lines",
+          "mastery_type": "worksheet_src_12510_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12511,
+          "type": "write_circle_tangent_lines",
+          "mastery_type": "worksheet_src_12511_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12512,
+          "type": "solve_circle_line_parameter",
+          "mastery_type": "worksheet_src_12512_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12513,
+          "type": "solve_circle_line_parameter",
+          "mastery_type": "worksheet_src_12513_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12514,
+          "type": "solve_circle_tangent_scenarios",
+          "mastery_type": "worksheet_src_12514_slot"
+        },
+        {
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "example": 12515,
+          "type": "solve_chord_and_distance",
+          "mastery_type": "worksheet_src_12515_slot"
+        },
+        {
+          "skill": "gh_TangentLinesOfACircle",
+          "example": 12516,
+          "type": "solve_circle_tangent_scenarios",
+          "mastery_type": "worksheet_src_12516_slot"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12491,
+          "skill": "gh_JudgingTheRelationshipOfCircleAndLine",
+          "reason": "fixed_statement_no_verified_variant"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元8 多項式的除法原理",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_BasicConceptsOfPolynomials": {
+          "domain": "algebra.polynomial_division",
+          "basic": {
+            "lesson_12517_evaluate_polynomial_statements": {
+              "operation": "evaluate_polynomial_statements",
+              "examples": [
+                12517
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_ArithmeticOperationsOfPolynomials": {
+          "domain": "algebra.polynomial_division",
+          "basic": {
+            "lesson_12520_polynomial_arithmetic_items": {
+              "operation": "polynomial_arithmetic_items",
+              "examples": [
+                12520,
+                12526
+              ]
+            },
+            "lesson_12521_polynomial_arithmetic_items": {
+              "operation": "polynomial_arithmetic_items",
+              "examples": [
+                12521,
+                12527
+              ]
+            },
+            "lesson_12523_polynomial_arithmetic_items": {
+              "operation": "polynomial_arithmetic_items",
+              "examples": [
+                12523,
+                12530
+              ]
+            },
+            "lesson_12528_evaluate_polynomial_statements": {
+              "operation": "evaluate_polynomial_statements",
+              "examples": [
+                12528
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12522_solve_polynomial_parameters": {
+              "operation": "solve_polynomial_parameters",
+              "examples": [
+                12522
+              ]
+            },
+            "lesson_12529_solve_polynomial_parameters": {
+              "operation": "solve_polynomial_parameters",
+              "examples": [
+                12529
+              ]
+            },
+            "lesson_12524_taylor_shift_expansion": {
+              "operation": "taylor_shift_expansion",
+              "examples": [
+                12524,
+                12531
+              ]
+            }
+          }
+        },
+        "gh_RemainderTheorem": {
+          "domain": "algebra.polynomial_division",
+          "basic": {
+            "lesson_12525_evaluate_polynomial_values": {
+              "operation": "evaluate_polynomial_values",
+              "examples": [
+                12525,
+                12540
+              ]
+            },
+            "lesson_12538_evaluate_polynomial_values": {
+              "operation": "evaluate_polynomial_values",
+              "examples": [
+                12538,
+                12541
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12539_solve_remainder_from_conditions": {
+              "operation": "solve_remainder_from_conditions",
+              "examples": [
+                12539,
+                12542
+              ]
+            }
+          }
+        },
+        "gh_FactorTheorem": {
+          "domain": "algebra.polynomial_division",
+          "basic": {
+            "lesson_12550_select_linear_factors": {
+              "operation": "select_linear_factors",
+              "examples": [
+                12550
+              ]
+            },
+            "lesson_12553_solve_polynomial_parameters": {
+              "operation": "solve_polynomial_parameters",
+              "examples": [
+                12553
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12551_interpolate_polynomials": {
+              "operation": "interpolate_polynomials",
+              "examples": [
+                12551
+              ]
+            },
+            "lesson_12554_interpolate_polynomials": {
+              "operation": "interpolate_polynomials",
+              "examples": [
+                12554
+              ]
+            },
+            "lesson_12552_solve_erased_cubic": {
+              "operation": "solve_erased_cubic",
+              "examples": [
+                12552
+              ]
+            },
+            "lesson_12555_solve_masked_synthetic_coefficient": {
+              "operation": "solve_masked_synthetic_coefficient",
+              "examples": [
+                12555
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12518,
+          "type": "evaluate_polynomial_statements",
+          "mastery_type": "worksheet_src_12518_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12543,
+          "type": "evaluate_polynomial_statements",
+          "mastery_type": "worksheet_src_12543_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12544,
+          "type": "evaluate_polynomial_statements",
+          "mastery_type": "worksheet_src_12544_slot"
+        },
+        {
+          "skill": "gh_FactorTheorem",
+          "example": 12519,
+          "type": "evaluate_polynomial_statements",
+          "mastery_type": "worksheet_src_12519_slot"
+        },
+        {
+          "skill": "gh_FactorTheorem",
+          "example": 12556,
+          "type": "evaluate_polynomial_statements",
+          "mastery_type": "worksheet_src_12556_slot"
+        },
+        {
+          "skill": "gh_ArithmeticOperationsOfPolynomials",
+          "example": 12532,
+          "type": "polynomial_arithmetic_items",
+          "mastery_type": "worksheet_src_12532_slot"
+        },
+        {
+          "skill": "gh_ArithmeticOperationsOfPolynomials",
+          "example": 12533,
+          "type": "solve_polynomial_parameters",
+          "mastery_type": "worksheet_src_12533_slot"
+        },
+        {
+          "skill": "gh_ArithmeticOperationsOfPolynomials",
+          "example": 12534,
+          "type": "polynomial_arithmetic_items",
+          "mastery_type": "worksheet_src_12534_slot"
+        },
+        {
+          "skill": "gh_ArithmeticOperationsOfPolynomials",
+          "example": 12535,
+          "type": "solve_divisor_from_quotient_remainder",
+          "mastery_type": "worksheet_src_12535_slot"
+        },
+        {
+          "skill": "gh_FactorTheorem",
+          "example": 12557,
+          "type": "solve_polynomial_parameters",
+          "mastery_type": "worksheet_src_12557_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12536,
+          "type": "evaluate_polynomial_values",
+          "mastery_type": "worksheet_src_12536_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12545,
+          "type": "solve_remainder_from_conditions",
+          "mastery_type": "worksheet_src_12545_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12546,
+          "type": "evaluate_polynomial_statements",
+          "mastery_type": "worksheet_src_12546_slot"
+        },
+        {
+          "skill": "gh_FactorTheorem",
+          "example": 12558,
+          "type": "solve_polynomial_parameters",
+          "mastery_type": "worksheet_src_12558_slot"
+        },
+        {
+          "skill": "gh_FactorTheorem",
+          "example": 12559,
+          "type": "interpolate_polynomials",
+          "mastery_type": "worksheet_src_12559_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12547,
+          "type": "solve_remainder_from_conditions",
+          "mastery_type": "worksheet_src_12547_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12548,
+          "type": "solve_polynomial_from_remainder_congruences",
+          "mastery_type": "worksheet_src_12548_slot"
+        },
+        {
+          "skill": "gh_RemainderTheorem",
+          "example": 12549,
+          "type": "solve_remainder_with_linear_part",
+          "mastery_type": "worksheet_src_12549_slot"
+        },
+        {
+          "skill": "gh_ArithmeticOperationsOfPolynomials",
+          "example": 12537,
+          "type": "taylor_shift_expansion",
+          "mastery_type": "worksheet_src_12537_slot"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元9 一次與二次函數",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_LinearFunctions": {
+          "domain": "function.linear_quadratic",
+          "basic": {
+            "lesson_12561_solve_linear_functions": {
+              "operation": "solve_linear_functions",
+              "examples": [
+                12561
+              ]
+            },
+            "lesson_12562_evaluate_function_statements": {
+              "operation": "evaluate_function_statements",
+              "examples": [
+                12562
+              ]
+            },
+            "lesson_12563_solve_linear_functions": {
+              "operation": "solve_linear_functions",
+              "examples": [
+                12563
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_QuadraticFunctions": {
+          "domain": "function.linear_quadratic",
+          "basic": {
+            "lesson_12569_complete_square_items": {
+              "operation": "complete_square_items",
+              "examples": [
+                12569,
+                12579
+              ]
+            },
+            "lesson_12571_quadratic_extrema": {
+              "operation": "quadratic_extrema",
+              "examples": [
+                12571,
+                12582
+              ]
+            },
+            "lesson_12577_quadratic_graph_transformations": {
+              "operation": "quadratic_graph_transformations",
+              "examples": [
+                12577
+              ]
+            },
+            "lesson_12578_quadratic_graph_transformations": {
+              "operation": "quadratic_graph_transformations",
+              "examples": [
+                12578
+              ]
+            },
+            "lesson_12580_quadratic_vertex_axis": {
+              "operation": "quadratic_vertex_axis",
+              "examples": [
+                12580
+              ]
+            },
+            "lesson_12581_quadratic_graph_transformations": {
+              "operation": "quadratic_graph_transformations",
+              "examples": [
+                12581
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12572_quadratic_extrema": {
+              "operation": "quadratic_extrema",
+              "examples": [
+                12572
+              ]
+            },
+            "lesson_12583_quadratic_extrema": {
+              "operation": "quadratic_extrema",
+              "examples": [
+                12583
+              ]
+            },
+            "lesson_12573_solve_quadratic_applications": {
+              "operation": "solve_quadratic_applications",
+              "examples": [
+                12573
+              ]
+            },
+            "lesson_12574_solve_quadratic_applications": {
+              "operation": "solve_quadratic_applications",
+              "examples": [
+                12574
+              ]
+            },
+            "lesson_12575_quadratic_always_sign": {
+              "operation": "quadratic_always_sign",
+              "examples": [
+                12575,
+                12586
+              ]
+            },
+            "lesson_12584_solve_quadratic_applications": {
+              "operation": "solve_quadratic_applications",
+              "examples": [
+                12584
+              ]
+            },
+            "lesson_12585_solve_quadratic_applications": {
+              "operation": "solve_quadratic_applications",
+              "examples": [
+                12585
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_LinearFunctions",
+          "example": 12598,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12598_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12599,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12599_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12600,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12600_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12601,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12601_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12602,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12602_slot"
+        },
+        {
+          "skill": "gh_LinearFunctions",
+          "example": 12564,
+          "type": "solve_linear_functions",
+          "mastery_type": "worksheet_src_12564_slot"
+        },
+        {
+          "skill": "gh_LinearFunctions",
+          "example": 12565,
+          "type": "solve_linear_functions",
+          "mastery_type": "worksheet_src_12565_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12587,
+          "reference_only": "no_validated_drawing_grader"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12588,
+          "type": "quadratic_graph_transformations",
+          "mastery_type": "worksheet_src_12588_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12589,
+          "type": "quadratic_extrema",
+          "mastery_type": "worksheet_src_12589_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12590,
+          "type": "quadratic_always_sign",
+          "mastery_type": "worksheet_src_12590_slot"
+        },
+        {
+          "skill": "gh_LinearFunctions",
+          "example": 12566,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12566_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12591,
+          "type": "evaluate_function_statements",
+          "mastery_type": "worksheet_src_12591_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12592,
+          "type": "solve_quadratic_applications",
+          "mastery_type": "worksheet_src_12592_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12593,
+          "type": "solve_quadratic_applications",
+          "mastery_type": "worksheet_src_12593_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12594,
+          "type": "solve_quadratic_applications",
+          "mastery_type": "worksheet_src_12594_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12595,
+          "type": "solve_quadratic_applications",
+          "mastery_type": "worksheet_src_12595_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12596,
+          "type": "solve_quadratic_applications",
+          "mastery_type": "worksheet_src_12596_slot"
+        },
+        {
+          "skill": "gh_QuadraticFunctions",
+          "example": 12597,
+          "type": "solve_quadratic_applications",
+          "mastery_type": "worksheet_src_12597_slot"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12560,
+          "skill": "gh_LinearFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12567,
+          "skill": "gh_QuadraticFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12576,
+          "skill": "gh_QuadraticFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12568,
+          "skill": "gh_QuadraticFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12570,
+          "skill": "gh_QuadraticFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12587,
+          "skill": "gh_QuadraticFunctions",
+          "reason": "no_validated_drawing_grader"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元10 三次函數的圖形特徵",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_GraphsOfCubicFunctions": {
+          "domain": "function.cubic_graph",
+          "basic": {
+            "lesson_12609_cubic_curve_matching": {
+              "operation": "cubic_curve_matching",
+              "examples": [
+                12609
+              ]
+            },
+            "lesson_12610_cubic_curve_matching": {
+              "operation": "cubic_curve_matching",
+              "examples": [
+                12610
+              ]
+            },
+            "lesson_12611_cubic_curve_matching": {
+              "operation": "cubic_curve_matching",
+              "examples": [
+                12611
+              ]
+            },
+            "lesson_12612_cubic_center_form": {
+              "operation": "cubic_center_form",
+              "examples": [
+                12612
+              ]
+            },
+            "lesson_12615_cubic_statements": {
+              "operation": "cubic_statements",
+              "examples": [
+                12615
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12608_cubic_from_conditions": {
+              "operation": "cubic_from_conditions",
+              "examples": [
+                12608
+              ]
+            },
+            "lesson_12614_cubic_from_conditions": {
+              "operation": "cubic_from_conditions",
+              "examples": [
+                12614
+              ]
+            },
+            "lesson_12616_cubic_from_conditions": {
+              "operation": "cubic_from_conditions",
+              "examples": [
+                12616
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12617,
+          "type": "cubic_statements",
+          "mastery_type": "worksheet_src_12617_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12618,
+          "type": "cubic_statements",
+          "mastery_type": "worksheet_src_12618_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12619,
+          "type": "cubic_statements",
+          "mastery_type": "worksheet_src_12619_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12620,
+          "type": "cubic_statements",
+          "mastery_type": "worksheet_src_12620_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12621,
+          "type": "cubic_curve_matching",
+          "mastery_type": "worksheet_src_12621_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12622,
+          "type": "cubic_center_form",
+          "mastery_type": "worksheet_src_12622_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12623,
+          "type": "cubic_center_form",
+          "mastery_type": "worksheet_src_12623_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12624,
+          "type": "cubic_center_form",
+          "mastery_type": "worksheet_src_12624_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12625,
+          "type": "cubic_center_form",
+          "mastery_type": "worksheet_src_12625_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12626,
+          "type": "cubic_option_graph",
+          "mastery_type": "worksheet_src_12626_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12627,
+          "type": "cubic_statements",
+          "mastery_type": "worksheet_src_12627_slot"
+        },
+        {
+          "skill": "gh_GraphsOfCubicFunctions",
+          "example": 12628,
+          "type": "cubic_curve_matching",
+          "mastery_type": "worksheet_src_12628_slot"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12603,
+          "skill": "gh_GraphsOfCubicFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12604,
+          "skill": "gh_GraphsOfCubicFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12605,
+          "skill": "gh_GraphsOfCubicFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12606,
+          "skill": "gh_GraphsOfCubicFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12607,
+          "skill": "gh_GraphsOfCubicFunctions",
+          "reason": "no_validated_drawing_grader"
+        },
+        {
+          "example": 12613,
+          "skill": "gh_GraphsOfCubicFunctions",
+          "reason": "no_validated_drawing_grader"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元11 多項式不等式",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_PolynomialFunctionGraphs": {
+          "domain": "inequality.polynomial",
+          "basic": {
+            "lesson_12629_polynomial_graph_solutions": {
+              "operation": "polynomial_graph_solutions",
+              "examples": [
+                12629,
+                12630
+              ]
+            }
+          },
+          "advanced": {}
+        },
+        "gh_PolynomialInequalities": {
+          "domain": "inequality.polynomial",
+          "basic": {
+            "lesson_12631_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12631,
+                12641
+              ]
+            },
+            "lesson_12632_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12632,
+                12642
+              ]
+            },
+            "lesson_12633_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12633,
+                12643
+              ]
+            },
+            "lesson_12634_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12634,
+                12644
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12635_polynomial_applications": {
+              "operation": "polynomial_applications",
+              "examples": [
+                12635
+              ]
+            },
+            "lesson_12636_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12636,
+                12646
+              ]
+            },
+            "lesson_12637_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12637
+              ]
+            },
+            "lesson_12638_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12638,
+                12648
+              ]
+            },
+            "lesson_12647_solve_polynomial_inequality": {
+              "operation": "solve_polynomial_inequality",
+              "examples": [
+                12647
+              ]
+            },
+            "lesson_12639_polynomial_inequality_parameters": {
+              "operation": "polynomial_inequality_parameters",
+              "examples": [
+                12639
+              ]
+            },
+            "lesson_12649_polynomial_inequality_parameters": {
+              "operation": "polynomial_inequality_parameters",
+              "examples": [
+                12649
+              ]
+            },
+            "lesson_12640_polynomial_applications": {
+              "operation": "polynomial_applications",
+              "examples": [
+                12640
+              ]
+            },
+            "lesson_12645_polynomial_applications": {
+              "operation": "polynomial_applications",
+              "examples": [
+                12645
+              ]
+            },
+            "lesson_12650_polynomial_applications": {
+              "operation": "polynomial_applications",
+              "examples": [
+                12650
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12651,
+          "type": "polynomial_statements",
+          "mastery_type": "worksheet_src_12651_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12652,
+          "type": "polynomial_statements",
+          "mastery_type": "worksheet_src_12652_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12653,
+          "type": "polynomial_statements",
+          "mastery_type": "worksheet_src_12653_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12654,
+          "type": "polynomial_statements",
+          "mastery_type": "worksheet_src_12654_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12655,
+          "type": "polynomial_statements",
+          "mastery_type": "worksheet_src_12655_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12656,
+          "type": "solve_polynomial_inequality",
+          "mastery_type": "worksheet_src_12656_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12657,
+          "type": "solve_polynomial_inequality",
+          "mastery_type": "worksheet_src_12657_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12658,
+          "type": "polynomial_inequality_parameters",
+          "mastery_type": "worksheet_src_12658_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12659,
+          "type": "polynomial_inequality_parameters",
+          "mastery_type": "worksheet_src_12659_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12660,
+          "type": "solve_polynomial_inequality",
+          "mastery_type": "worksheet_src_12660_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12661,
+          "type": "polynomial_statements",
+          "mastery_type": "worksheet_src_12661_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12662,
+          "type": "polynomial_inequality_parameters",
+          "mastery_type": "worksheet_src_12662_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12663,
+          "type": "polynomial_applications",
+          "mastery_type": "worksheet_src_12663_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12664,
+          "type": "polynomial_applications",
+          "mastery_type": "worksheet_src_12664_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12665,
+          "type": "polynomial_applications",
+          "mastery_type": "worksheet_src_12665_slot"
+        },
+        {
+          "skill": "gh_PolynomialInequalities",
+          "example": 12666,
+          "type": "polynomial_applications",
+          "mastery_type": "worksheet_src_12666_slot"
+        }
+      ],
+      "reference_only": []
     }
   ]
 }

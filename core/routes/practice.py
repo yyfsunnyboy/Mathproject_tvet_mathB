@@ -1302,6 +1302,36 @@ def _general_high_chapter_worksheet(unit):
     component = f"src_{slot['example']}"
     volume, chapter = unit["volume"], unit["unit"]
     here = url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos)
+    context = dict(volume=volume, chapter=chapter, pos=pos, total=total, curriculum="general")
+    if slot.get("reference_only"):
+        from models import TextbookExample
+        from core.question_image_assets import list_student_image_assets_from_notes
+        from core.textbook_source_dependency import (
+            compose_practice_stem, merge_image_assets, resolve_for_model_row, standalone_blocked,
+        )
+
+        if request.method == "POST":
+            return redirect(here, code=303)
+        source = db.session.get(TextbookExample, slot["example"])
+        dependency = resolve_for_model_row(source)
+        if standalone_blocked(dependency):
+            return _render_chapter_practice_index(context, None, "教材原題")
+        question = compose_practice_stem(dependency, source.problem_text)
+        steps = source.detailed_solution or ""
+        if slot["reference_only"] == "fixed_statement_no_verified_variant" and source.id == 12491:
+            steps = "過圓上一點的直線不一定是切線；在該點與半徑垂直的直線才是切線。"
+        return _render_chapter_practice_index(context, (skill, {
+            "question_text": question,
+            "new_question_text": question,
+            "textbook_example_id": source.id,
+            "image_assets": merge_image_assets(list_student_image_assets_from_notes(source.notes), dependency),
+            "answer_type": "text",
+            "correct_answer": "",
+            "graded": False,
+            "check_mode": UNGRADED_SELF_STUDY_MODE,
+            "reference_solution": steps,
+        }), "教材原題｜不自動評分")
+
     key = f"gh:{volume}:{chapter}"
     rounds = dict(session.get("chapter_assessment_rounds") or {})
     if key not in rounds:
@@ -1311,7 +1341,6 @@ def _general_high_chapter_worksheet(unit):
     revisions = dict(session.get("chapter_assessment_revisions") or {})
     counters = (revisions.get(key) or "").ljust(total, "0")
     previous = alphabet.index(counters[pos - 1])
-    context = dict(volume=volume, chapter=chapter, pos=pos, total=total, curriculum="general")
     module = import_module(f"skills.{skill}")
 
     def generate(revision):
@@ -1391,8 +1420,11 @@ def _grade_chapter_practice(current, student_answer, reference_only):
     answer = current.get("correct_answer")
     options = current.get("choices") or []
     display = _choice_display_label_and_text(answer, options)
-    general_written = current["skill_id"].startswith("gh_") and not options
-    if general_written:
+    general_question = current["skill_id"].startswith("gh_")
+    if general_question and (current.get("check_mode") or current.get("grading_mode")) == UNGRADED_SELF_STUDY_MODE:
+        return jsonify(graded=False, correct=None, result="教材原題，不自動評分。",
+                       reference_solution=solution if reference_only else [])
+    if general_question and not options:
         if isinstance(answer, dict):
             display = "；".join(f"{field}：{value}" for field, value in answer.items())
         elif isinstance(answer, list):
@@ -1402,7 +1434,7 @@ def _grade_chapter_practice(current, student_answer, reference_only):
     if reference_only:
         return jsonify(graded=False, correct=None, result="參考解法",
                        reference_solution=[*solution, f"參考答案：{display}"])
-    if general_written:
+    if general_question:
         verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
         okay = bool(verdict.get("correct", verdict.get("status") == "correct"))
         per_part = [

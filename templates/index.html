@@ -6670,7 +6670,7 @@ span[style*="粗細"],
             if (!subquestionsContainer) return {};
             const answer = {};
             subquestionsContainer.querySelectorAll('.multi-part-input[data-field-key], .table-fill-input[data-field-key]').forEach((node) => {
-                answer[String(node.dataset.fieldKey)] = String(node.value || '').trim();
+                answer[String(node.dataset.fieldKey)] = String(window.PracticeMathLive?.getInputAnswer(node, currentQuestion) ?? node.value ?? '').trim();
             });
             return answer;
         }

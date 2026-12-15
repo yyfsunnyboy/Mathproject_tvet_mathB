@@ -286,7 +286,7 @@ GENERAL_HIGH_LAYOUT = "general_high"
 _GH_CHAPTER_HEADING_RE = re.compile(r"^\s*(\d{1,2})\s*([^\d\s，。：:；、.．].{0,20})$")
 _GH_UNIT_EXERCISE_HDR_RE = re.compile(r"^\s*(\d{1,2})\s*習題\s*$")
 _GH_ZONE_HDR_RE = re.compile(
-    r"^\s*(?:[一二三四五六七八九十]+\s*[、.．]\s*)?(觀念澄清|基礎題|進階題|綜合題|自我評量)\s*$"
+    r"^\s*(?:[一二三四五六七八九十]+\s*[、.．]\s*)?(觀念澄清|觀念題|基礎題|進階題|綜合題|自我評量)\s*$"
 )
 _GH_SECTION_HEADING_RE = re.compile(r"^\s*([甲乙丙丁戊己庚辛壬癸])\s+([^\s，。：:；].{0,24})$")
 _GH_SECTION_MARKER_PREFIX_RE = re.compile(r"^\s*[甲乙丙丁戊己庚辛壬癸](?:\s*[.．、]\s*|\s+)(?=\S)")
@@ -547,7 +547,7 @@ def scan_general_high_layout(
                 n = int(m_num.group(1))
                 _start("chapter_exercise", f"{exercise_code}習題 {zone}{n}", str(n), m_num.group(2).strip(), idx)
                 continue
-            m_concept = _GH_CONCEPT_ITEM_RE.match(line) if zone == "觀念澄清" else None
+            m_concept = _GH_CONCEPT_ITEM_RE.match(line) if zone in ("觀念澄清", "觀念題") else None
             # "(1)" under a numbered item ("1.下列敘述…") is a sub-question of that item.
             if m_concept and m_concept.group(1) and current is not None and not current.get("concept_item"):
                 m_concept = None
@@ -559,7 +559,7 @@ def scan_general_high_layout(
                 _start("chapter_exercise", f"{exercise_code}習題 {zone}{n}", str(n), first.strip(), idx)
                 current["concept_item"] = True
                 continue
-            if zone == "觀念澄清" and current is None:
+            if zone in ("觀念澄清", "觀念題") and current is None:
                 # Unnumbered instruction ("下列敘述對的打「○」，錯的打「×」。") shared by every item.
                 zone_lead = line
                 continue
@@ -1897,7 +1897,7 @@ def map_returned_import_title(
             "needs_review": True,
         }
 
-    m = re.match(r"^(\d+(?:-\d+)?)習題(基礎題|進階題|觀念澄清|綜合題|自我評量|其他)(\d+)$", s_compact)
+    m = re.match(r"^(\d+(?:-\d+)?)習題(基礎題|進階題|觀念澄清|觀念題|綜合題|自我評量|其他)(\d+)$", s_compact)
     if m:
         return {
             "returned_raw": raw,
@@ -6111,7 +6111,7 @@ def normalize_source_type_by_title(item: dict, default_source_type: str = "textb
     elif "進階題" in title:
         normalized = "advanced_exercise"
         reason = "title_contains_advanced_exercise"
-    elif "習題" in title and "觀念澄清" in title:
+    elif "習題" in title and any(zone in title for zone in ("觀念澄清", "觀念題")):
         normalized = "chapter_exercise"
         reason = "title_contains_exercise_zone"
     elif "習題" in title:

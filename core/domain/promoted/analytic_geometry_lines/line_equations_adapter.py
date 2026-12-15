@@ -29,6 +29,13 @@ _RELATION_SET = ("linear_relation_set_checker", "linear_relation_set", "short_an
 
 # --- contracts ---------------------------------------------------------------------------
 
+_OVERLINE = r"\overline"
+_LEFT = r"\left"
+_RIGHT = r"\right"
+_TEX_SPACE = r"\ "
+_ABC_COEFFICIENTS = r"a,\ b,\ c"
+
+
 def _contract(answer_type: str, presentation_mode: str, checker: str, equivalence: str, **extra: Any) -> dict[str, Any]:
     return {
         "presentation_mode": presentation_mode,
@@ -455,7 +462,7 @@ def _construction_prompt(item: dict[str, Any]) -> str:
     if kind == "line_through":
         return f"求直線 {_t(names.get('p', 'P') + names.get('q', 'Q'))} 的方程式。"
     if kind == "perp_bisector":
-        return f"求 {_t('\\overline{' + names.get('p', 'P') + names.get('q', 'Q') + '}')} 的中垂線之方程式。"
+        return f"求 {_t(_OVERLINE + '{' + names.get('p', 'P') + names.get('q', 'Q') + '}')} 的中垂線之方程式。"
     if kind == "circumcenter":
         return f"求△{''.join(names.get('pts', 'ABC'))}的外心坐標。"
     if kind == "orthocenter":
@@ -565,8 +572,8 @@ def _window_setup(givens: dict[str, Any], answer: dict[str, Any]) -> str:
     return (
         f"設計師設計一款寬 {_t(frac_latex(w))}、高 {_t(frac_latex(h))} 的矩形窗戶，內部的裝飾線是一組以 {_t(spacing['latex'])} 為間隔距離的平行線，"
         f"由右上往左下鋪設裝飾線。右圖是設計師將窗戶坐標化後的示意圖，並僅畫兩條裝飾線為代表，"
-        f"其中一條裝飾線通過窗戶的中心點 {_t('\\left(' + frac_latex(cx) + ',' + frac_latex(cy) + '\\right)')}，"
-        f"而且這條裝飾線也通過窗邊的點 {_t('\\left(' + frac_latex(ex) + ',' + frac_latex(ey) + '\\right)')}。不考慮裝飾線本身的寬度，"
+        f"其中一條裝飾線通過窗戶的中心點 {_t(_LEFT + '(' + frac_latex(cx) + ',' + frac_latex(cy) + _RIGHT + ')')}，"
+        f"而且這條裝飾線也通過窗邊的點 {_t(_LEFT + '(' + frac_latex(ex) + ',' + frac_latex(ey) + _RIGHT + ')')}。不考慮裝飾線本身的寬度，"
     )
 
 
@@ -698,7 +705,7 @@ def _solve_region_coefficients_from_figure(matrix: dict[str, Any]) -> dict[str, 
     givens, answer = matrix["givens"], matrix["answer"]
     k = frac_latex(fr(answer["bound"]))
     system = _system_tex(["x+ay\\ge 0", f"bx+cy\\le {k}", "y\\ge 0"])
-    question = f"已知右圖為二元一次聯立不等式 {_t(system)} 的解區域，求 {_t('a,\\ b,\\ c')}。"
+    question = f"已知右圖為二元一次聯立不等式 {_t(system)} 的解區域，求 {_t(_ABC_COEFFICIENTS)}。"
     ap, bp = pt(givens["a_point"]), pt(givens["b_point"])
     origin = (Fraction(0), Fraction(0))
     points = [FG.point_entry(origin, "O"), FG.point_entry(ap, f"A({frac_text(ap[0])},{frac_text(ap[1])})"),
@@ -728,7 +735,7 @@ def _statement_sentence(s: dict[str, Any]) -> str:
         return f"任一個{_SHAPE_ZH[s['shape']]}的四個邊中，至少會有兩個邊所在的直線斜率相等。"
     if kind == "y_intercept_of_line_through_point":
         extra = "且斜率存在，" if s.get("slope_exists") else ""
-        return f"若直線 $L$ 通過 {_t('\\left(0,\\ ' + frac_latex(fr(s['through_y'])) + '\\right)')}，{extra}則 $L$ 的 $y$ 截距為 {_t(frac_latex(fr(s['claimed'])))}。"
+        return f"若直線 $L$ 通過 {_t(_LEFT + '(0,' + _TEX_SPACE + frac_latex(fr(s['through_y'])) + _RIGHT + ')')}，{extra}則 $L$ 的 $y$ 截距為 {_t(frac_latex(fr(s['claimed'])))}。"
     if kind == "perpendicular_by_coefficients":
         return f"直線 {_t(_raw_line_tex(s['l1']))} 與 {_t(_raw_line_tex(s['l2']))} 互相垂直。"
     if kind == "parallel_at_distance_count":
