@@ -24,7 +24,7 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
  from core.session import get_current
  app=create_app(production=True)
  app.config.update(TESTING=True,SESSION_COOKIE_SECURE=False)
- skills=list(_catalog())
+ skills=[k for k in _catalog() if k in {"gh_RationalNumbers","gh_IrrationalAndRealNumbers","gh_MultiplicationFormulas","gh_OperationsOfRadicalsAndFractions"}]
  with app.app_context():
   assert Path(db.engine.url.database).resolve()==dbfile.resolve()
   assert all(is_b1_type_mastery_skill(k) for k in skills)

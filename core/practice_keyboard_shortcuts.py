@@ -30,6 +30,14 @@ def _leaves(value: Any):
 
 def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     skill = str(question.get("skill_id") or "")
+    if skill == "gh_RationalExponentsAndLaws":
+        raw_contract = question.get("answer_contract")
+        contract = raw_contract if isinstance(raw_contract, dict) else {}
+        parts = contract.get("parts") or []
+        if contract.get("required_form") == "radical_notation" or any(
+            isinstance(part, dict) and part.get("required_form") == "radical_notation" for part in parts
+        ):
+            return ["nth_root"]
     if not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

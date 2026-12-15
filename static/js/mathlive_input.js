@@ -270,6 +270,9 @@
     const literalKeys = (...values) => values.map(symbolKey);
     const namedKey = (label, latex, plain) => ({ label, latex, plain });
     const QUESTION_GROUPS = {
+        nth_root: [[3, '∛'], [4, '∜'], [5, '⁵√']].map(([n, label]) => ({
+            label, latex: '\\sqrt[' + n + ']{#0}', plain: '\\sqrt[' + n + ']{}', plainCaret: 9,
+        })),
         relation: inequalityKeys,
         interval: [...literalKeys('[', ']'), namedKey('∞', '\\infty', '∞'),
             namedKey('∪', '\\cup', '∪'), namedKey('∩', '\\cap', '∩')],
@@ -446,6 +449,19 @@
 
     function usesNativeText(input) {
         return input.classList.contains('control-text');
+    }
+
+    function getInputAnswer(input, question) {
+        const plain = String(input?.value || '');
+        if (question?.skill_id !== 'gh_RationalExponentsAndLaws'
+                || !question.keyboard_groups?.includes('nth_root')
+                || !input?.classList.contains('ml-source-hidden') || usesNativeText(input)) {
+            return plain;
+        }
+        // Keep the written radical form for grading. The ordinary proxy converts
+        // an indexed root to a fractional exponent, which is not the requested form.
+        const raw = String(STATE.inputToField.get(input)?.value || '');
+        return raw.includes('\\sqrt[') ? raw : plain;
     }
 
     function getAllActiveAnswerInputs() {
@@ -1455,6 +1471,7 @@
         refreshAllInputs,
         syncFromInputs,
         setQuestionKeyboardGroups,
+        getInputAnswer,
         openDrawer,
         closeDrawer,
         toggleDrawer,

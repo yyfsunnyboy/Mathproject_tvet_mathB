@@ -150,7 +150,7 @@ _SIMPLEST_RADICAL_FORMS = frozenset({"simplest_radical", "simplified_radical"})
 _RADICAL_NOTATION_FORMS = frozenset({"radical_notation", "radical_form"})
 _SCIENTIFIC_NOTATION_FORMS = frozenset({"scientific_notation", "scientific_form"})
 _SCI_NOTATION_RE = re.compile(
-    r"^\s*([+-]?\d+(?:\.\d+)?)\s*(?:\\times|\\cdot|×|\*|x)\s*10\s*\^\s*(?:\{\s*[+-]?\d+\s*\}|[+-]?\d+)\s*$"
+    r"^\s*([+-]?\d+(?:\.\d+)?)\s*(?:\\times|\\cdot|×|\*|x)\s*10\s*\^\s*(?:\{\s*[+-]?\d+\s*\}|\(\s*[+-]?\d+\s*\)|[+-]?\d+)\s*$"
 )
 
 
@@ -797,6 +797,7 @@ def check_expression_equivalence_debug(
         out["simplify_result"] = "value_list_equivalent" if list_eq else "value_list_mismatch"
         return out
 
+    supplied_form = ua_raw  # LaTeX normalization rewrites indexed roots as fractional powers.
     # Units / single-var assignment / RHS-only (求 x、求函數式右側).
     ua_units = _strip_trailing_units(ua_raw)
     ca_units = _strip_trailing_units(ca_raw)
@@ -853,7 +854,7 @@ def check_expression_equivalence_debug(
             or (required_form == "reduced_rational_expression" and not _is_reduced_rational_expression(ua_raw))
             or (required_form in _EXPANDED_FORMS and not _is_expanded_answer(ua_raw, user_expr))
             or (required_form in _SIMPLEST_RADICAL_FORMS and not _is_simplest_radical_answer(ua_raw, user_expr))
-            or (required_form in _RADICAL_NOTATION_FORMS and not _is_radical_notation_answer(ua_raw))
+            or (required_form in _RADICAL_NOTATION_FORMS and not _is_radical_notation_answer(supplied_form))
             or (
                 required_form in _SCIENTIFIC_NOTATION_FORMS
                 and not _is_scientific_notation_answer(
