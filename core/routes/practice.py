@@ -1098,7 +1098,7 @@ def chapter_self_practice():
     from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice, reviewed_choice_set_matches
     from core.b4_textbook_catalog import active_b4_textbook_ids
     from core.chapter_self_practice import build_chapter_plan
-    from core.chapter_assessment_generators import build_variant, legacy_source_by_number
+    from core.chapter_assessment_generators import build_variant, legacy_source_by_number, variant_signature
     from core.checkers.math_input_normalization import parse_exact_number
     from core.gencode.v3_presentation_inference import split_question_stem_and_abcd_choices
     from core.question_image_assets import list_student_image_assets_from_notes
@@ -1155,15 +1155,33 @@ def chapter_self_practice():
 
         chapter_key = f"{volume[-2:]}-{_chapter(chapter)}"
         rounds = dict(session.get("chapter_assessment_rounds") or {})
-        if not rounds.get(chapter_key) or request.method == "POST" and request.form.get("action") == "restart":
+        current_url = url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos)
+        renew = request.method == "POST" and request.form.get("action") == "regenerate"
+        if request.method == "POST" and (not renew or question.source != "textbook"):
+            return redirect(current_url, code=303)
+        if not rounds.get(chapter_key):
             rounds[chapter_key] = token_hex(12)
             session["chapter_assessment_rounds"] = rounds
-            if request.method == "POST":
-                return redirect(url_for("practice.chapter_self_practice", volume=volume, chapter=chapter))
         if question.source == "textbook":
             if not is_b4 and not getattr(row, "assessment", None):
                 row = legacy_source_by_number(row, legacy_rows) or row
-            prepared = build_variant(row, round_id=rounds[chapter_key], key=chapter_key, position=pos)
+            revisions = dict(session.get("chapter_assessment_revisions") or {})
+            # One printable character per position keeps the signed session compact.
+            counters = (revisions.get(chapter_key) or "").ljust(plan.total, "0")
+            alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            revision = alphabet.index(counters[pos - 1])
+            seed_args = dict(round_id=rounds[chapter_key], key=chapter_key, position=pos)
+            prepared = build_variant(row, **seed_args, revision=revision)
+            if renew:
+                signature = variant_signature(prepared)
+                for offset in range(1, 9):
+                    attempted = (revision + offset) % len(alphabet)
+                    candidate = build_variant(row, **seed_args, revision=attempted)
+                    if candidate and variant_signature(candidate) != signature:
+                        revisions[chapter_key] = counters[:pos - 1] + alphabet[attempted] + counters[pos:]
+                        session["chapter_assessment_revisions"] = revisions
+                        return redirect(current_url, code=303)
+                context["renew_notice"] = "目前沒有不同版本，保留這一題。"
             label = "評量變題"
         else:
             prepared = _chapter_exam_for_index(row, volume, chapter, question.label, exam_chapters)
@@ -1296,7 +1314,10 @@ def _render_chapter_practice_index(context, prepared, label):
     args = {"volume": volume, "chapter": chapter}
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
-        "restart_url": url_for("practice.chapter_self_practice", **args),
+        "regenerate_url": (
+            url_for("practice.chapter_self_practice", **args, item=pos) if label == "評量變題" and prepared else ""
+        ),
+        "renew_notice": context.get("renew_notice", ""),
         "previous_url": url_for("practice.chapter_self_practice", **args, item=pos - 1) if pos > 1 else "",
         "next_url": url_for("practice.chapter_self_practice", **args, item=pos + 1) if pos < total else "",
         "dashboard_url": url_for("dashboard", view="curriculum", curriculum="vocational", volume=volume),

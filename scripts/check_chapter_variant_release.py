@@ -81,7 +81,7 @@ def run(db_path,bank):
             sess.update(_user_id=str(uid),_fresh=True,chapter_assessment_rounds=rounds)
         return c
     from core.session import get_current
-    chapter_count = question_count = exam_count = input_count = 0
+    chapter_count = question_count = exam_count = input_count = renew_count = 0
     failures = []
     def load(c, params):
         response = c.get("/chapter-self-practice", query_string=params)
@@ -140,6 +140,23 @@ def run(db_path,bank):
                         ref = a.post("/check_answer", json={**body,"reference_only":True})
                         assert ref.status_code == 200 and ref.get_json()["reference_solution"]
                         assert snapshot(load(a, params)[1]) == snapshot(data)
+                    if pos <= variants:
+                        neighbour = {**params, "item": pos + 1}
+                        neighbour_before = snapshot(load(a, neighbour)[1])
+                        regenerate = a.post("/chapter-self-practice", query_string=params, data={"action":"regenerate"})
+                        assert regenerate.status_code == 303 and f"item={pos}" in regenerate.location
+                        _, changed = load(a, params)
+                        assert snapshot(data) != snapshot(changed), "Current question did not change"
+                        assert snapshot(load(a, params)[1]) == snapshot(changed)
+                        assert snapshot(load(a, neighbour)[1]) == neighbour_before, "Neighbour changed"
+                        if key == "B4-3" and pos in (5, 6):
+                            assert data["image_base64"] == changed["image_base64"], "Shared chart changed"
+                        renew_count += 1
+                    else:
+                        assert not html.one("input",name="action"), "Historical question has a regenerate control"
+                        if pos == variants + 1:
+                            denied = a.post("/chapter-self-practice", query_string=params, data={"action":"regenerate"})
+                            assert denied.status_code == 303 and snapshot(load(a, params)[1]) == snapshot(data)
                     if pos <= variants:
                         question_count += 1
                     else:
@@ -215,7 +232,7 @@ def run(db_path,bank):
             failures.append((skill,typ,type(exc).__name__,str(exc)[:180]))
             print("FAILED SKILL",*failures[-1],flush=True)
     print("SKILL_ASSESSMENT",stage_pass,"/",len(rep),flush=True)
-    print(f"CHAPTERS={chapter_count} VERIFIED={question_count} HISTORICAL={exam_count} ANSWERS={input_count} FAILURES={len(failures)}")
+    print(f"CHAPTERS={chapter_count} VERIFIED={question_count} HISTORICAL={exam_count} ANSWERS={input_count} RENEWED={renew_count} FAILURES={len(failures)}")
     return int(bool(failures))
 
 if __name__=="__main__":

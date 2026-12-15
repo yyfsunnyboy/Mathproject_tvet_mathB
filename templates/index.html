@@ -3560,10 +3560,13 @@ span[style*="粗細"],
                     <a class="level-button" href="{{ chapter_assessment.previous_url }}">上一題</a>
                     {% endif %}
                     <button id="next-question-btn" class="level-button" type="button">{{ '下一題' if chapter_assessment.next_url else '完成練習' }}</button>
-                    <form method="post" action="{{ chapter_assessment.restart_url }}" style="margin:0">
-                        <input type="hidden" name="action" value="restart">
-                        <button type="submit" class="level-button">重新出一組變題</button>
+                    {% if chapter_assessment.regenerate_url %}
+                    <form method="post" action="{{ chapter_assessment.regenerate_url }}" style="margin:0">
+                        <input type="hidden" name="action" value="regenerate">
+                        <button type="submit" class="level-button">重新出這一題</button>
                     </form>
+                    {% endif %}
+                    {% if chapter_assessment.renew_notice %}<span role="status">{{ chapter_assessment.renew_notice }}</span>{% endif %}
                     <button type="button" id="chapter-assessment-reference" class="level-button">查看參考解法</button>
                 </div>
             </div>

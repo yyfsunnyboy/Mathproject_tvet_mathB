@@ -93,13 +93,24 @@ def run_browser(app, client, chromium):
             cdp("Page.reload")
             wait("document.querySelectorAll('.choice-option').length === 4")
             assert before==js(item)
-            js("document.querySelector('#chapter-assessment-header form button').click()")
-            wait('document.querySelector("#chapter-assessment-position")?.textContent.includes("第 1 題／")')
+            open_chapter("B1",1,5,390,844)
+            next_before = js(item)
             open_chapter("B1",1,4,390,844)
-            assert before!=js(item), "new round did not regenerate B1 median question"
+            assert js("document.querySelector('#chapter-assessment-header form button').innerText") == "重新出這一題"
+            js("document.querySelector('#chapter-assessment-header form button').click()")
+            wait('document.querySelector("#chapter-assessment-position")?.textContent.includes("第 4 題／") && document.querySelectorAll(".choice-option").length === 4')
+            # The navigation stays at the same URL. Wait for the POST+redirect to display the changed question.
+            wait("JSON.stringify(" + item + ") !== " + json.dumps(json.dumps(before, ensure_ascii=False, separators=(',',':'))) + " && document.querySelectorAll('.choice-option').length === 4")
+            renewed = js(item)
+            assert before != renewed, "current question did not regenerate"
+            open_chapter("B1",1,4,390,844)
+            assert renewed == js(item), "reload discarded the renewed question"
             js("document.querySelector('#next-question-btn').click()")
             wait('document.querySelector("#chapter-assessment-position")?.textContent.includes("第 5 題／")')
+            wait("document.querySelectorAll('.choice-option').length === 4")
+            assert next_before == js(item), "reshuffling one question changed its neighbour"
             open_chapter("B1",1,21,390,844)
+            assert js("!document.querySelector('#chapter-assessment-header form')")
             wait("document.querySelector('#question-media-container img[src*=chapter-self-practice-image]')?.naturalWidth > 0")
             open_chapter("B2",1,16,390,844)
             wait("document.querySelector('#question-media-container img')?.naturalWidth > 0 || Boolean(document.querySelector('#question-media-container canvas'))")
