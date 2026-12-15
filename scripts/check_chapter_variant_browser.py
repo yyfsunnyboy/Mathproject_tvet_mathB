@@ -67,7 +67,7 @@ def run_browser(app, client, chromium):
                     value=js(condition)
                     if value:return value
                     time.sleep(.12)
-                raise AssertionError(condition)
+                raise AssertionError((condition, js("""({url:location.href,result:document.querySelector('#result-display')?.innerText,classes:document.querySelector('#result-display')?.className, choices:[...document.querySelectorAll('.choice-option')].map(x=>[x.innerText,x.className,x.disabled])})""")))
             def open_chapter(vol,ch,pos,w,h):
                 cdp("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=w<450)
                 path="/chapter-self-practice?"+urlencode(dict(volume=f"數學{vol}",chapter=ch,item=pos))

@@ -8686,7 +8686,10 @@ span[style*="粗細"],
                         if (tableVerdict) applyTableGradingResult(data.per_part_results);
                         const frequencyWorksheet = tableVerdict
                             && getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction';
-                        if (frequencyWorksheet) {
+                        if (CHAPTER_ASSESSMENT) {
+                            // Chapter choice verdicts are plain text; don't wait for external MathJax.
+                            resultDisplay.textContent = data.result || (data.correct ? '答對了！' : '還不對，可以再試一次。');
+                        } else if (frequencyWorksheet) {
                             resultDisplay.textContent = data.correct ? '答對了！' : '請修正標示為錯的空格，再提交一次。';
                         } else if (window.CorrectAnswerFeedback) {
                             try {
