@@ -5257,6 +5257,11 @@ span[style*="粗細"],
             const reference = document.getElementById('chapter-assessment-reference');
             reference?.addEventListener('click', async () => {
                 if (!currentQuestion || reference.disabled) return;
+                // An explicit request to read the solution takes precedence.
+                if (pendingNextQuestionTimer) {
+                    clearTimeout(pendingNextQuestionTimer);
+                    pendingNextQuestionTimer = null;
+                }
                 reference.disabled = true;
                 try {
                     const r = await fetch('/check_answer', {
@@ -5571,7 +5576,18 @@ span[style*="粗細"],
         }
 
         function handleCorrectAnswer(checkPayload) {
-            if (CHAPTER_ASSESSMENT) return Promise.resolve();
+            if (CHAPTER_ASSESSMENT) {
+                // Show the correct verdict before going to the next numbered item.
+                // Leave the final item on screen so the student can finish explicitly.
+                const nextUrl = CHAPTER_ASSESSMENT.next_url;
+                if (nextUrl && !pendingNextQuestionTimer) {
+                    pendingNextQuestionTimer = setTimeout(() => {
+                        pendingNextQuestionTimer = null;
+                        window.location.assign(nextUrl);
+                    }, 1200);
+                }
+                return Promise.resolve();
+            }
             if (updateB1PracticeStages(checkPayload)) {
                 return Promise.resolve();
             }
