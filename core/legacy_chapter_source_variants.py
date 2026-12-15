@@ -340,7 +340,7 @@ def algebra(n,r):
         expr=rf"\frac{{x}}{{{a}}}+\frac{{y}}{{{b}}}"
         return "圖中藍色三角區域包含邊界。下列何者表示該區域？",(rf"\(x\ge0,\ y\ge0,\ {expr}\le1\)",[rf"\(x\ge0,\ y\ge0,\ {expr}\ge1\)",rf"\(x\le0,\ y\ge0,\ {expr}\le1\)",rf"\(x\ge0,\ y\le0,\ {expr}\le1\)"]),"區域在第一象限，斜邊由兩軸截距得到；原點在區域內，取 ≤。",extra
     if n==12113:
-        return rf"求 \(\ 0\le x\le {a},\ y\ge0,\ x+y\le {a+b}\ \) 的可行區域面積。",Q(a*(a+2*b),2),"可行區域為梯形，兩垂直平行邊長是 a+b、b，相距 a。",extra
+        return rf"求 \(0\le x\le {a},\quad y\ge 0,\quad x+y\le {a+b}\) 的可行區域面積。",Q(a*(a+2*b),2),"可行區域為梯形，兩垂直平行邊長是 a+b、b，相距 a。",extra
     if n==12114:
         u=r.randint(1,4);H=u+2*r.randint(1,3)
         vertices=[(u,u),(H,H),(Q(H+u,2),H)]

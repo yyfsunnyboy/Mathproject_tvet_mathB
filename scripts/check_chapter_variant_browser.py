@@ -213,6 +213,28 @@ def run_browser(app, client, chromium):
             time.sleep(1.4)
             assert js(check_position(24))
             assert js("document.querySelector('#next-question-btn').innerText")=="完成練習"
+            if real_mathjax:
+                cdp("Network.setBlockedURLs", urls=[])
+                for book, chapter, pos, selector, count in (
+                    ("B1", 1, 15, "#question-choices", 4),
+                    ("B1", 1, 16, "#question-choices", 4),
+                    ("B2", 1, 6, "#result-display", 4),
+                    ("B3", 3, 11, "#question-choices", 5),
+                    ("B3", 3, 13, "#question-choices", 4),
+                    ("B3", 3, 15, "#question-text", 1),
+                    ("B4", 2, 12, "#question-text", 2),
+                ):
+                    open_chapter(book, chapter, pos, 390, 844, dpr=3)
+                    if selector == "#result-display":
+                        js("document.querySelector('#chapter-assessment-reference').click()")
+                    wait(f"document.querySelectorAll('{selector} mjx-container svg').length >= {count}", timeout=25)
+                    assert js(r"""(() => {
+                        const el = document.querySelector(""" + json.dumps(selector) + r""");
+                        if (el.querySelector('mjx-merror,[data-mml-node=merror]')) return false;
+                        const clone = el.cloneNode(true);
+                        clone.querySelectorAll('mjx-container').forEach(el => el.remove());
+                        return !/\\\(|\\frac|\uFFFD/.test(clone.textContent);
+                    })()"""), (book, chapter, pos, selector)
             return True
         finally:
             tutor_patch.stop()

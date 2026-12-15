@@ -59,7 +59,7 @@ def _task(kind, r, position=None):
         return rf"直角三角形中，銳角 \(\theta\) 的對邊長為 {p}，鄰邊長為 {q}。求 \({a}\sin\theta\cos\theta\)。", Q(a*p*q,h*h), [Q(a*p,h),Q(p*q,h*h),Q(a*q,h)], "用畢氏定理求斜邊，再將對邊／斜邊與鄰邊／斜邊相乘。", {}
     if kind == "evaluate_exact_special_angle_expression_choice":
         ans=Q(a,2)+b+Q(c,2)
-        return rf"求 \( {a}\cos 60^\circ + {b}\sqrt{{3}}\tan 30^\circ + {c}\sin^2 45^\circ \) 的值。", ans, [ans+1,ans-1,ans+2], "代入 cos 60°＝1/2、tan 30°＝1/√3、sin² 45°＝1/2。", {}
+        return rf"求 \( {a}\cos 60^\circ + {b}\sqrt{{3}}\tan 30^\circ + {c}\sin^2 45^\circ \) 的值。", ans, [ans+1,ans-1,ans+2], r"代入 \(\cos 60^\circ=\frac{1}{2}\)、\(\tan 30^\circ=\frac{1}{\sqrt{3}}\)、\(\sin^2 45^\circ=\frac{1}{2}\)。", {}
     if kind == "opposite_trig_binomial_square_choice":
         d=Q(a,a+b)
         ans=2-d*d
