@@ -129,6 +129,13 @@ def student_question_payload(
     source = payload or {}
     out = _scrub({k: v for k, v in source.items() if k in PUBLIC_TOP_LEVEL and k not in _PROGRESS_KEYS})
     out.update({k: source[k] for k in _PROGRESS_KEYS if k in source})
+    skill_id = str(source.get("skill_id") or "")
+    if skill_id.startswith("gh_"):
+        from core.general_high_practice_policy import _profiles
+
+        if any(u["volume"] == "數學1" and skill_id in u["skills"] for u in _profiles()):
+            out["question_layout"] = "general_high_math1"
+
     meta = out.get("metadata")
     if isinstance(meta, dict):
         out["metadata"] = {k: v for k, v in meta.items() if k in PUBLIC_METADATA}
