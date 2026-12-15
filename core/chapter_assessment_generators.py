@@ -93,6 +93,53 @@ def resolve_slot(row):
     return None
 
 
+# If there is no exam-specific generator, use this reviewed existing assessment
+# exercise instead. The UI labels such entries as same-Skill, not as exam variants.
+_B4_RELATED_ASSESSMENTS = {
+    13298: "chapter_assess_product_of_independent_categories_choice",
+    13323: "chapter_assess_order_with_country_blocks_choice",
+    13362: "chapter_assess_meal_mixed_selection_choice",
+    13381: "chapter_assess_binomial_mixed_coefficient_choice",
+    13500: "chapter_assess_dice_sum_lower_bound_probability_choice",
+    13446: "chapter_assess_transformed_mean_choice",
+}
+
+
+def resolve_exam_slots(questions, originals, volume):
+    """Select only published assessment generators, without using scanned content."""
+    from types import SimpleNamespace
+    from core.b1_practice_stages import VERIFIED_EXAM_COMPONENT_SKILLS
+    from core.chapter_assessment_registry import b4_assessment_routes
+
+    rows_by_id = {row.id: row for row in originals if row.problem_type == "exam_practice"}
+    result = {}
+    for q in questions:
+        if q.source != "exam":
+            continue
+        row = q.row
+        source = rows_by_id.get(getattr(row, "historical_source_id", row.id))
+        if source is None or source.source_volume != volume:
+            continue
+        slot = resolve_slot(source)
+        if not slot and source.id in VERIFIED_EXAM_COMPONENT_SKILLS:
+            owning_source = SimpleNamespace(
+                id=source.id, source_volume=volume,
+                skill_id=VERIFIED_EXAM_COMPONENT_SKILLS[source.id],
+            )
+            slot = resolve_slot(owning_source)
+        if slot:
+            result[row.id] = (slot, True)
+            continue
+        related = _B4_RELATED_ASSESSMENTS.get(source.id) if volume == "數學B4" else None
+        if related and related in _assessment_types(source.skill_id):
+            routes = b4_assessment_routes(source.skill_id).get(related, ())
+            if routes:
+                chapter, pos = routes[0]
+                result[row.id] = (GeneratorSlot(source.skill_id, related, related,
+                                               b4_source=(chapter, pos)), False)
+    return result
+
+
 def generate_slot(slot, seed, *, shared_seed=None):
     if slot.b4_source:
         from core.b4_chapter_assessment_variants import generate
@@ -162,17 +209,22 @@ def legacy_source_by_number(original, originals):
     return None
 
 
-def variant_signature(prepared):
+def variant_signature(prepared, *, ignore_choice_order=False):
     """Compare displayed content, excluding answers, runtime IDs and grading data."""
     if not prepared:
         return None
     _, candidate = prepared
-    return tuple(candidate.get(field) for field in (
-        "question_text", "choices", "image_base64", "visual_spec", "diagram_spec", "image_assets", "table_data",
-    ))
+    choices = candidate.get("choices")
+    if ignore_choice_order and choices:
+        from core.routes.practice import _choice_item_label_text
+
+        choices = tuple(sorted(_choice_item_label_text(item, index)[1] for index, item in enumerate(choices)))
+    return (candidate.get("question_text"), choices, *(candidate.get(field) for field in (
+        "image_base64", "visual_spec", "diagram_spec", "image_assets", "table_data",
+    )))
 
 
-def build_variant(row, *, round_id, key, position, revision=0):
+def build_variant(row, *, round_id, key, position, revision=0, slot=None):
     """Keep the shared data seed stable; vary only the chosen item's seed."""
     import hashlib
 
@@ -182,7 +234,7 @@ def build_variant(row, *, round_id, key, position, revision=0):
         _prepare_runtime_session_payload, _question_delivery_errors,
     )
 
-    slot = resolve_slot(row)
+    slot = slot or resolve_slot(row)
     if not slot:
         return None
     item_key = f"{key}:{position}:{round_id}"

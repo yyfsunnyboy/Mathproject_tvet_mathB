@@ -1127,6 +1127,7 @@ def chapter_self_practice():
         TextbookExample.problem_type.in_(("self_assessment", "exam_practice")),
     ).all()
     legacy_rows = rows
+    exam_slots = {}
     if legacy_originals:
         verified_exams = read_chapter_exams(volume, chapter)
         rows = [*legacy_originals, *(verified_exams if verified_exams is not None
@@ -1137,6 +1138,14 @@ def chapter_self_practice():
     exam_chapters = {sid: next(iter(chapters)) for sid, chapters in skill_chapters.items() if len(chapters) == 1}
     plan = build_chapter_plan(rows, volume=volume, chapter=chapter, active_b4_ids=active,
                               exam_chapter_by_skill=exam_chapters)
+    if shared_page:
+        from dataclasses import replace
+        from core.chapter_assessment_generators import resolve_exam_slots
+
+        exam_slots = resolve_exam_slots(plan.questions, legacy_rows, volume)
+        plan = replace(plan, questions=tuple(
+            q for q in plan.questions if q.source == "textbook" or q.row.id in exam_slots
+        ))
     pos = min(max(request.args.get("item", default=1, type=int), 1), max(1, plan.total))
     question = plan.questions[pos - 1] if plan.total else None
     context = dict(volume=volume, chapter=chapter, total=plan.total, pos=pos,
@@ -1157,35 +1166,39 @@ def chapter_self_practice():
         rounds = dict(session.get("chapter_assessment_rounds") or {})
         current_url = url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos)
         renew = request.method == "POST" and request.form.get("action") == "regenerate"
-        if request.method == "POST" and (not renew or question.source != "textbook"):
+        if request.method == "POST" and not renew:
             return redirect(current_url, code=303)
         if not rounds.get(chapter_key):
             rounds[chapter_key] = token_hex(12)
             session["chapter_assessment_rounds"] = rounds
-        if question.source == "textbook":
-            if not is_b4 and not getattr(row, "assessment", None):
-                row = legacy_source_by_number(row, legacy_rows) or row
+        slot, equivalent = exam_slots.get(row.id, (None, False)) if question.source == "exam" else (None, False)
+        if question.source == "textbook" and not is_b4 and not getattr(row, "assessment", None):
+            row = legacy_source_by_number(row, legacy_rows) or row
+        if question.source == "textbook" or slot:
             revisions = dict(session.get("chapter_assessment_revisions") or {})
             # One printable character per position keeps the signed session compact.
             counters = (revisions.get(chapter_key) or "").ljust(plan.total, "0")
             alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
             revision = alphabet.index(counters[pos - 1])
             seed_args = dict(round_id=rounds[chapter_key], key=chapter_key, position=pos)
-            prepared = build_variant(row, **seed_args, revision=revision)
+            prepared = build_variant(row, **seed_args, revision=revision, slot=slot)
             if renew:
-                signature = variant_signature(prepared)
+                signature = variant_signature(prepared, ignore_choice_order=question.source == "exam")
                 for offset in range(1, 9):
                     attempted = (revision + offset) % len(alphabet)
-                    candidate = build_variant(row, **seed_args, revision=attempted)
-                    if candidate and variant_signature(candidate) != signature:
+                    candidate = build_variant(row, **seed_args, revision=attempted, slot=slot)
+                    if candidate and variant_signature(
+                        candidate, ignore_choice_order=question.source == "exam",
+                    ) != signature:
                         revisions[chapter_key] = counters[:pos - 1] + alphabet[attempted] + counters[pos:]
                         session["chapter_assessment_revisions"] = revisions
                         return redirect(current_url, code=303)
                 context["renew_notice"] = "目前沒有不同版本，保留這一題。"
-            label = "評量變題"
-        else:
-            prepared = _chapter_exam_for_index(row, volume, chapter, question.label, exam_chapters)
-            label = question.label
+            context["assessment_can_regenerate"] = bool(prepared)
+            label = (
+                "評量變題" if question.source == "textbook" else
+                f"評量變題｜{'參考' if equivalent else '同技能'} {question.label}"
+            )
         return _render_chapter_practice_index(context, prepared, label)
     if getattr(row, "reviewed_image", None):
         feedback = solution = None
@@ -1260,53 +1273,6 @@ def chapter_self_practice():
                            multi=multi, can_check=can_check, feedback=feedback, solution=solution)
 
 
-def _chapter_exam_for_index(row, volume, chapter, source_label, exam_chapters):
-    """Verified historical choice questions, with original diagrams when required."""
-    from core.b4_reviewed_textbook_choice import resolve_reviewed_b4_choice
-    from core.chapter_self_practice import _chapter
-    from core.gencode.v3_presentation_inference import split_question_stem_and_abcd_choices
-    from core.question_image_assets import list_student_image_assets_from_notes
-    from core.textbook_source_dependency import compose_practice_stem, merge_image_assets, resolve_for_model_row, standalone_blocked
-
-    skill_id = row.skill_id or next((
-        sid for sid, ch in sorted(exam_chapters.items()) if _chapter(ch) == _chapter(chapter)
-    ), f"vh_{volume}_ChapterAssessment")
-    answer_type = "single_choice"
-    if getattr(row, "reviewed_image", None):
-        stem, options, _ = split_question_stem_and_abcd_choices(row.problem_text)
-        # The verified image includes the options; fallback buttons retain their original labels.
-        choices = options or [{"key": key, "label": key, "text": f"選項 {key}"} for key in "ABCD"]
-        correct = row.correct_answer
-        image = url_for("practice.chapter_self_practice_image", volume=volume, chapter=chapter, item=-row.id)
-        assets = [{"url": image, "placement": "question", "alt": source_label}]
-        solution = row.reference_solution
-    else:
-        dependency = resolve_for_model_row(row)
-        if not _textbook_choice_allowed(skill_id, row.id) or standalone_blocked(dependency):
-            return None
-        raw_stem = compose_practice_stem(dependency, row.problem_text)
-        required, reviewed = resolve_reviewed_b4_choice(row, raw_stem)
-        if reviewed:
-            stem, choices = reviewed["stem"], reviewed["choices"]
-            correct, answer_type = reviewed["correct_answer"], reviewed["answer_type"]
-        elif not required and volume != "數學B4":
-            stem, choices, _ = split_question_stem_and_abcd_choices(raw_stem)
-            match = re.fullmatch(r"[（(]?\\s*([A-D])\\s*[）)]?", str(row.correct_answer or "").strip(), re.I)
-            correct = match[1].upper() if match else None
-        else:
-            return None
-        assets = merge_image_assets(list_student_image_assets_from_notes(row.notes), dependency)
-        solution = row.detailed_solution
-    if not choices or not correct:
-        return None
-    return skill_id, {
-        "question_text": stem or row.problem_text, "choices": choices, "correct_answer": correct,
-        "answer_type": answer_type, "presentation_mode": answer_type,
-        "problem_type_id": "chapter_historical_choice", "image_assets": assets,
-        "reference_solution": solution, "chapter_historical": True,
-    }
-
-
 def _render_chapter_practice_index(context, prepared, label):
     from core.practice_student_payload import student_question_payload
 
@@ -1315,7 +1281,7 @@ def _render_chapter_practice_index(context, prepared, label):
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
         "regenerate_url": (
-            url_for("practice.chapter_self_practice", **args, item=pos) if label == "評量變題" and prepared else ""
+            url_for("practice.chapter_self_practice", **args, item=pos) if context.get("assessment_can_regenerate") else ""
         ),
         "renew_notice": context.get("renew_notice", ""),
         "previous_url": url_for("practice.chapter_self_practice", **args, item=pos - 1) if pos > 1 else "",

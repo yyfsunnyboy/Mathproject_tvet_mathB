@@ -67,3 +67,63 @@ def test_generated_equations_have_unique_stated_solutions():
         a,b,d,e,f=map(int,re.search(r"kx\+(\d+)y=(\d+).*?\((-?\d+)x\+(\d+)ky=(-?\d+)",stem).groups())
         assert f*expected==b*d
         assert f*a==b*e*expected
+
+
+
+def test_vector_exam_assessment_compares_exact_projections():
+    from core.domain.vector_plane_domain import build_vector_plane_matrix
+
+    seen = set()
+    for seed in range(60):
+        q = build_vector_plane_matrix(operation="classify_dot_sign_from_diagram_mcq", seed=seed)
+        coords = {p["label"]: (int(p["x"]), int(p["y"])) for p in q["visual_spec"]["points"]}
+        dx, dy = coords["D"]
+        a, b, c, d = [dx*coords[pt][0] + dy*coords[pt][1] for pt in "ABCD"]
+        assert 0 < b == c and a < 0 and b != d
+        expected = "d>b=c>a" if d > b else "b=c>d>a"
+        assert q["semantic_answer"] == expected
+        seen.add(expected)
+    assert len(seen) == 2
+
+
+def test_shared_b4_exam_variants_recompute_from_their_givens():
+    from fractions import Fraction
+    from itertools import combinations, product
+    from core.b4_curriculum_variants import generate
+
+    skills = {
+        "mult_principle_singles_doubles_choice": "MultiplicationPrinciple",
+        "repeated_forbidden_pattern_choice": "RepeatedPermutation",
+        "expectation_discount_distribution_choice": "ApplicationsOfExpectation",
+        "sampling_systematic_cyclic_probability_choice": "SamplingMethods",
+        "statistical_bar_pie_difference_choice": "StatisticalChartReading",
+    }
+    for kind, suffix in skills.items():
+        for seed in range(24):
+            q = generate("vh_數學B4_" + suffix, kind, seed)
+            params = q["parameters"]
+            if kind == "mult_principle_singles_doubles_choice":
+                n, = params
+                expected = sum(one not in pair for one in range(n) for pair in combinations(range(n),2))
+            elif kind == "repeated_forbidden_pattern_choice":
+                n, pattern = params
+                expected = sum(pattern not in "".join(options) for options in product("ABCD", repeat=n))
+            elif kind == "expectation_discount_distribution_choice":
+                folds, counts = params
+                tickets = [fold for fold, count in zip(folds,counts) for _ in range(count)]
+                expected = Fraction(sum(tickets),len(tickets))
+            elif kind == "sampling_systematic_cyclic_probability_choice":
+                n, k, step, target = params
+                assert n % step != 0
+                expected = Fraction(sum(
+                    any((target - first - offset*step) % n == 0 for offset in range(k))
+                    for first in range(1,step+1)
+                ),step)
+            else:
+                totals, parts = params
+                assert sum(parts) == 100
+                expected = Fraction(totals[-1],100)*(sorted(parts)[-1] - sorted(parts)[-2])
+                assert q["image_base64"].startswith("data:image/svg+xml,")
+            assert len({o["value"] for o in q["choices"]}) == 4
+            value = next(o["value"] for o in q["choices"] if o["label"] == q["correct_answer"])
+            assert Fraction(value) == expected

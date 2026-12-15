@@ -344,9 +344,7 @@ def generate(skill,kind,seed=None):
 
 
 
-# Actual published exams and externally sourced graphics remain reproducible.
-# These textbook self-assessment styles can vary in first-pass practice, while
-# the explicit assessment review and chapter review still use the originals.
+# Seeded assessment types used by both the regular Skill cards and chapter practice.
 _ASSESSMENT = frozenset({
     "sampling_systematic_kth_id_choice", "repeated_unrestricted_assignment_choice",
     "permutation_solve_n_choice","permutation_leading_zero_choice",
@@ -354,6 +352,9 @@ _ASSESSMENT = frozenset({
     "one_to_one_pairing_choice","event_filtering_choice","conditional_probability_restricted_space_choice",
     "probability_inverse_union_choice","mean_reverse_missing_value_choice","mean_correct_bad_datum_choice",
     "binomial_coefficient_sum_inverse_choice","classical_unordered_complement_choice",
+    "mult_principle_singles_doubles_choice","repeated_forbidden_pattern_choice",
+    "expectation_discount_distribution_choice","sampling_systematic_cyclic_probability_choice",
+    "statistical_bar_pie_difference_choice",
 })
 
 
@@ -373,6 +374,33 @@ def is_assessment_variant(skill,kind,*,include_existing=False):
 
 
 def _assessment_stem(kind,r):
+    if kind=="mult_principle_singles_doubles_choice":
+        n=r.randint(6,12)
+        return f"桌球隊有 {n} 位球員。同一時段派 1 人打單打、另外 2 人打雙打（雙打兩人不分順序）。共有幾種出賽名單？", n*comb(n-1,2), (n,)
+    if kind=="repeated_forbidden_pattern_choice":
+        n=r.randint(4,7)
+        pattern="".join(r.sample("ABCD",3))
+        # Distinct symbols mean occurrences cannot overlap at distance 1 or 2.
+        available=n-2
+        bad=available*4**(n-3)-sum(available-i for i in range(3,available))*4**max(n-6,0)
+        return f"連續 {n} 道選擇題，每題可填 A、B、C、D。若任意連續三格都不能恰好依序寫成 {pattern}，共有幾種填法？", 4**n-bad, (n,pattern)
+    if kind=="expectation_discount_distribution_choice":
+        counts=tuple(r.randint(2,9) for _ in range(4))
+        folds=(5,6,8,9)
+        detail="、".join(f"{f} 折有 {n} 張" for f,n in zip(folds,counts))
+        stem=f"優惠籤筒中，{detail}。每張抽到的機率相同。抽 1 張可獲得的折數期望值是多少？"
+        return stem,F(sum(f*n for f,n in zip(folds,counts)),sum(counts)),(folds,counts)
+    if kind=="sampling_systematic_cyclic_probability_choice":
+        n,k,step=r.choice([(26,6,5),(37,7,6),(34,6,6),(45,8,6),(40,7,6)])
+        target=r.randint(1,step)
+        win=sum(target in {(first-1+j*step)%n+1 for j in range(k)} for first in range(1,step+1))
+        stem=f"有 {n} 人，編號 1 到 {n}。先從前 {step} 號等機率抽 1 人，再每隔 {step} 號抽下一人，超過 {n} 就從 1 起循環，總共抽 {k} 人。第 {target} 號被抽中的機率是多少？"
+        return stem,F(win,step),(n,k,step,target)
+    if kind=="statistical_bar_pie_difference_choice":
+        totals=tuple(10*r.randint(11,36) for _ in range(3))
+        fractions=(r.choice([40,45,50]),30)
+        fractions+= (100-sum(fractions)-5,5)
+        return "長條圖是三年的銷售總額，圓形圖是第 3 年的銷售分配。第 3 年占比最高的兩類，銷售金額相差幾萬元？",F(totals[-1]*(fractions[0]-fractions[1]),100),(totals,fractions)
     if kind=="add_principle_single_pick_assessment_choice":
         a,b=r.randint(4,12),r.randint(4,12)
         return f"某校社團有 {a} 位男生、{b} 位女生。選一位同學擔任社長，共有幾種選法？",a+b,(a,b)
@@ -436,12 +464,42 @@ def _assessment_stem(kind,r):
     return f"袋內有黑球 {a} 顆、白球 {b} 顆。每顆球被取到的機會相同，一次任取 {k} 顆（不放回），至少有一顆黑球的機率是多少？",1-F(comb(b,k),comb(a+b,k)),(a,b,k)
 
 
+def _sales_figures(totals, fractions):
+    from math import cos, pi, sin
+    from urllib.parse import quote
+
+    out=['<svg xmlns="http://www.w3.org/2000/svg" width="520" height="250" viewBox="0 0 520 250">',
+         '<rect width="520" height="250" fill="white"/>',
+         '<g font-size="15" fill="#111827"><text x="48" y="25">銷售總額（萬元）</text>',
+         '<text x="286" y="25">第 3 年銷售分配</text>',
+         '<path d="M35 48v147h205" fill="none" stroke="#374151"/>']
+    scale=130/max(totals)
+    for index,t in enumerate(totals):
+        x=54+index*62
+        y=195-t*scale
+        out.append(f'<rect x="{x}" y="{y:.1f}" width="33" height="{t*scale:.1f}" fill="#2463a0"/>'
+                   f'<text x="{x+16}" y="{y-4:.1f}" text-anchor="middle">{t}</text>'
+                   f'<text x="{x-3}" y="215">第 {index+1} 年</text>')
+    cx,cy,rad=354,125,73
+    prior=0
+    for i,(value,color) in enumerate(zip(fractions,("#2a5d9f","#b45b18","#2c7a65","#704e96"))):
+        def point(amount):
+            angle=amount*2*pi/100-pi/2
+            return f"{cx+rad*cos(angle):.2f},{cy+rad*sin(angle):.2f}"
+        out.append(f'<path d="M{cx},{cy} L{point(prior)} A{rad},{rad} 0 0,1 {point(prior+value)} Z" '
+                   f'fill="{color}" stroke="white" stroke-width="2"/>'
+                   f'<rect x="439" y="{65+31*i}" width="14" height="14" fill="{color}"/>'
+                   f'<text x="459" y="{77+31*i}">{chr(65+i)} {value}%</text>')
+        prior+=value
+    return "data:image/svg+xml,"+quote("".join(out)+"</g></svg>")
+
+
 def generate_assessment(skill,kind,r):
     stem,ans,params=_assessment_stem(kind,r)
     ans=F(ans)
     probability=kind in {
         "conditional_probability_restricted_space_choice","probability_inverse_union_choice",
-        "classical_unordered_complement_choice",
+        "classical_unordered_complement_choice","sampling_systematic_cyclic_probability_choice",
     }
     if probability:
         distractors=[v for v in (ans/2,ans*2/3,(1+ans)/2,1-ans) if 0<=v<=1 and v!=ans]
@@ -459,4 +517,5 @@ def generate_assessment(skill,kind,r):
     return {"skill_id":skill,"problem_type_id":kind,"generator_key":f"b4.curriculum.{kind}",
             "question_text":stem,"choices":choices,"answer":label,"correct_answer":label,
             "answer_type":"single_choice","presentation_mode":"single_choice","answer_contract":contract,
-            "parameters":params}
+            "parameters":params,
+            **({"image_base64":_sales_figures(*params)} if kind=="statistical_bar_pie_difference_choice" else {})}

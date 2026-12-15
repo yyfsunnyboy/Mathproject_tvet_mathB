@@ -861,13 +861,15 @@ def build_gap_matrix(
         explanation = ["先由平行求 $y$，再求長度。"]
 
     elif op == UNIT_ID_MCQ_OP:
-        # which is NOT unit vector
-        correct = r"(\frac{1}{3},\ \frac{2}{3})"  # mag sqrt(5)/3 != 1
-        distractors = [
-            r"(-1,\ 0)",
-            r"(\frac{3}{5},\ -\frac{4}{5})",
-            r"(\frac{\sqrt{3}}{2},\ \frac{1}{2})",
-        ]
+        # Reuse this ordinary assessment generator for every entry point.
+        numerator = rng.randint(1, 5)
+        denominator = rng.randint(2*numerator + 2, 2*numerator + 6)
+        bad = (sp.Rational(numerator, denominator), sp.Rational(numerator + 1, denominator))
+        triples = [(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25)]
+        unit = [(sp.Rational(x, h), sp.Rational(-y, h)) for x, y, h in rng.sample(triples, 2)]
+        assert sum(t*t for t in bad) != 1
+        correct = latex_pair(*bad)
+        distractors = [latex_pair(*pair) for pair in [rng.choice([(-1, 0), (0, 1), (1, 0)]), *unit]]
         result = {"canonical": correct}
         # Use semantic as the non-unit pair string matching choice value
         choice_meta = _choice_payload(correct, distractors, rng)
@@ -1064,26 +1066,37 @@ def build_gap_matrix(
         explanation = [r"$\vec{a}\cdot(\vec{a}-k\vec{b})=0$。"]
 
     elif op == DOT_SIGN_DIAG_OP:
-        # Abstracted from exam: BC ⊥ OD => BC·OD=0; ask which statement about OA·OD
-        # Given angle AOD > 90 => OA·OD < 0
-        correct = r"\overrightarrow{OA}\cdot\overrightarrow{OD}<0"
-        # Every option must share the inequality answer shape required by the MCQ gate.
-        distractors = [
-            r"\overrightarrow{OA}\cdot\overrightarrow{OD}>0",
-            r"\overrightarrow{BC}\cdot\overrightarrow{OD}<0",
-            r"\overrightarrow{BC}\cdot\overrightarrow{OD}>0",
-        ]
-        result = {"canonical": correct}
+        # Use integer coordinates so the two projections are exactly equal.
+        u = rng.randint(4, 7)
+        m = u + rng.choice([-2, -1, 1, 2])
+        O, D, H = (0, 0), (2*u, u), (2*m, m)
+        p = rng.randint(2, 5)
+        A = (-p, rng.randint(1, 2*p-1))
+        t, s = sorted(rng.sample(range(1, 4), 2))
+        B, C = (H[0]-s, H[1]+2*s), (H[0]-t, H[1]+2*t)
+        actual = [sum(i*j for i, j in zip(D, pt)) for pt in (A, B, C, D)]
+        inside = m < u
+        statements = ["d>b=c>a", "b=c>d>a", "d>b>c>a", "a>d>b=c"]
+        correct = statements[0 if inside else 1]
+        distractors = [item for item in statements if item != correct]
+        result = {"canonical": correct, "dot_products": actual}
         choice_meta = _choice_payload(correct, distractors, rng)
-        visual = build_figure_visual_spec(kind="coordinate_exam", arrows=[("O", "A", ""), ("O", "D", ""), ("B", "C", "")])
+        visual = build_figure_visual_spec(
+            kind="coordinate_exam", points=dict(O=O, A=A, B=B, C=C, D=D, H=H),
+            edges=[("B", "H"), ("C", "H")] + ([] if inside else [("D", "H")]),
+            arrows=[("O", pt, "") for pt in "ABCD"],
+        )
+        location = "線段 OD 的內部" if inside else "射線 OD 上，且 D 在 O 與 H 之間"
         question = (
-            r"如圖，$A$ 在第二象限，$D$ 在第一象限，且 $\angle AOD>90^\circ$，$\overrightarrow{BC}\perp\overrightarrow{OD}$。"
-            r"下列何者正確？"
+            rf"如圖，直線 (BC) 垂直於直線 (OD)，交於 (H)。(H) 位於{location}，"
+            r"且 (angle AOD>90^circ)。若 (overrightarrow{OD}) 依序與 "
+            r"(overrightarrow{OA},overrightarrow{OB},overrightarrow{OC},overrightarrow{OD})"
+            r" 求內積，得到 (a,b,c,d)，何者正確？"
         )
         answer_value = correct
         presentation = "single_choice"
         answer_type = "single_choice"
-        explanation = [r"鈍角 $\Rightarrow$ 內積為負。"]
+        explanation = ["B、C 在 OD 上的投影都是 H，所以 b＝c。比較 OH 與 OD 的長度可比較 b、c 和 d；AOD 為鈍角，所以 a＜0。"]
 
     elif op == PERP_EXPAND_OP:
         # a⊥b ⇒ a·b=0; expand (a-p b)·(q a + r b) = q|a|^2 - p r |b|^2
