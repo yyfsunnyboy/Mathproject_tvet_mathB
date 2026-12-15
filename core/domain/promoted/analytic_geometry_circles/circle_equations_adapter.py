@@ -37,6 +37,9 @@ CHOICE_SETS = {"graph": GRAPH_CHOICES, "relation": RELATION_CHOICES, "shape": SH
 
 # --- contracts ---------------------------------------------------------------------------------
 
+_OVERLINE = r"\overline"
+
+
 def _contract(answer_type: str, presentation_mode: str, checker: str, equivalence: str, **extra: Any) -> dict[str, Any]:
     return {
         "presentation_mode": presentation_mode,
@@ -265,7 +268,7 @@ def _item_prompt(item: dict[str, Any], clause: bool) -> str:
         a, b = _name_of(item, "a", "A"), _name_of(item, "b", "B")
         if clause:
             return f"以 {_t(_ptex(item['a'], a))}、{_t(_ptex(item['b'], b))} 為直徑兩端點的圓。"
-        return f"已知 {_t(_ptex(item['a'], a))}、{_t(_ptex(item['b'], b))}，求以 {_t('\\overline{' + a + b + '}')} 為直徑的圓方程式。"
+        return f"已知 {_t(_ptex(item['a'], a))}、{_t(_ptex(item['b'], b))}，求以 {_t(_OVERLINE + '{' + a + b + '}')} 為直徑的圓方程式。"
     if kind == "concentric_through":
         body = f"與圓 {_t(_circle_tex(item['ref']))} 同圓心，且通過點 {_t(_ptex(item['point']))} 的圓"
         return f"{body}。" if clause else f"求{body}方程式。"
@@ -280,7 +283,7 @@ def _item_prompt(item: dict[str, Any], clause: bool) -> str:
         return f"求 $\\triangle {names}$ 的外接圓方程式。"
     if kind == "perp_bisector":
         p, q = _name_of(item, "p", "P"), _name_of(item, "q", "Q")
-        return f"求 {_t('\\overline{' + p + q + '}')} 的中垂線方程式。"
+        return f"求 {_t(_OVERLINE + '{' + p + q + '}')} 的中垂線方程式。"
     if kind == "origin_circle_k":
         name = _name_of(item, "point", "A")
         if "x_sqrt" in item:
@@ -514,7 +517,7 @@ def _solve_distance_ratio_locus(matrix: dict[str, Any]) -> dict[str, Any]:
                               shape="distance_ratio_locus", visual_spec=spec)
     name_a, name_b = givens.get("names", ["A", "B"])
     question = (f"已知 {_t(_ptex(a, name_a))}、{_t(_ptex(b, name_b))} 及 $P\\left(x,\\ y\\right)$ 三點滿足 "
-                f"{_t('\\overline{PA}=' + _ratio_tex(p, q) + '\\overline{PB}')}，求所有 $P$ 點所成圖形的方程式。")
+                f"{_t(_OVERLINE + '{PA}=' + _ratio_tex(p, q) + _OVERLINE + '{PB}')}，求所有 $P$ 點所成圖形的方程式。")
     eq = _record_display(values[asks.index("equation")])
     steps = [f"利用兩點的距離公式，列出 ${q}\\overline{{PA}}={p}\\overline{{PB}}$ 的坐標關係，兩邊平方整理並配方，得 {eq}。"]
     return _parts_payload(matrix, question=question, parts=parts, display_answer=eq, explanation_steps=steps,
@@ -547,7 +550,7 @@ def _solve_circle_point_distances(matrix: dict[str, Any]) -> dict[str, Any]:
     if asks == ["relation", "min"]:
         question = (f"設圓 {_t('C:' + _circle_tex(circle))}。\n"
                     f"(1) 點 {_t(_ptex(point, name))} 在圓 $C$ 的內部、外部、還是圓上？\n"
-                    f"(2) 已知 $P$ 為圓 $C$ 上一點，求 {_t('\\overline{' + name + 'P}')} 的最小值。")
+                    f"(2) 已知 $P$ 為圓 $C$ 上一點，求 {_t(_OVERLINE + '{' + name + 'P}')} 的最小值。")
         labels = ["(1) 點的位置", f"(2) 最小值"]
     else:
         if name == "原點":

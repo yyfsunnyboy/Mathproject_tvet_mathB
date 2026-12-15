@@ -60,10 +60,10 @@ def checked_general_high_worksheet(unit):
     ).all()
     labels = {}
     for row in rows:
-        match = re.match(r"^\s*\d+\s*習題\s*(觀念澄清|基礎題|進階題)\s*(\d+)", row.source_description or "")
+        match = re.match(r"^\s*\d+\s*習題\s*(觀念澄清|觀念題|基礎題|進階題)\s*(\d+)", row.source_description or "")
         if match:
             kind, number = match.groups()
-            labels[row.id] = (("觀念澄清", "基礎題", "進階題").index(kind), int(number), row.skill_id)
+            labels[row.id] = ({"觀念澄清": 0, "觀念題": 0, "基礎題": 1, "進階題": 2}[kind], int(number), row.skill_id)
     slots = unit["worksheet"]
     if [row["example"] for row in slots] != sorted(labels, key=labels.get):
         raise ValueError("Workbook order differs from verified textbook scope")
