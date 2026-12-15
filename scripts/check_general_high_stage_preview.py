@@ -1,4 +1,4 @@
-"""Exercise the general-high three-stage preview on a disposable snapshot."""
+"""Exercise the general-high three-stage release on a disposable snapshot."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -27,8 +27,7 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
  skills=list(_catalog())
  with app.app_context():
   assert Path(db.engine.url.database).resolve()==dbfile.resolve()
-  assert not any(is_b1_type_mastery_skill(k) for k in skills)
-  app.config['GENERAL_HIGH_STAGED_PREVIEW']=True
+  assert all(is_b1_type_mastery_skill(k) for k in skills)
   u=User(username="general-high-unit1-isolated",password_hash="unused",role="student",curriculum_code="general")
   db.session.add(u);db.session.commit();uid=u.id
  c=app.test_client()
@@ -128,18 +127,27 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
   assert tuple(model.query.count() for model in models)==before
  print("WORKSHEET PASS", len(slots), sorted(forms),flush=True)
  app.config["TESTING"]=False
- with app.app_context():assert not any(is_b1_type_mastery_skill(k) for k in skills)
- assert c.get("/chapter-self-practice",query_string=base).status_code==404
- app.config["GENERAL_HIGH_REHEARSAL_STUDENT"]="general-high-unit1-isolated"
- assert c.get("/chapter-self-practice",query_string=base).status_code==200
- assert c.get("/practice/"+skills[0]).get_data(as_text=True).count('id="b1-stage-panel"')==1
  with app.app_context():
   outsider=User(username="general-high-unit1-other-student",password_hash="unused",role="student",curriculum_code="general")
   db.session.add(outsider);db.session.commit();other_uid=outsider.id
  other=app.test_client()
  with other.session_transaction() as session:
   session.update(_user_id=str(other_uid),_fresh=True,current_curriculum="general")
- assert other.get("/chapter-self-practice",query_string=base).status_code==404
- assert 'id="b1-stage-panel"' not in other.get("/practice/"+skills[0]).get_data(as_text=True)
+ assert other.get("/chapter-self-practice",query_string=base).status_code==200
+ assert other.get("/chapter-self-practice",query_string={**base,"chapter":"unreleased"}).status_code==404
+ assert 'id="b1-stage-panel"' in other.get("/practice/"+skills[0]).get_data(as_text=True)
+ dashboard=other.get("/dashboard",query_string={**base,"view":"curriculum","curriculum":"general"}).get_data(as_text=True)
+ cards=other.get("/api/dashboard/skill-card-mastery",query_string=[("skill_id",k) for k in skills]).json["mastery"]
+ expected=((1,0,4),(1,1,0),(1,0,5),(1,2,7))
+ with app.app_context():
+  assert not general_high_stage_routes("vh_unused")
+  assert not general_high_stage_routes("gh_unreleased")
+  for k, totals in zip(skills,expected):
+   assert k in dashboard and cards[k]["progress_mode"]=="problem_type_mastery"
+   assert cards[k].get("practice_stage_label")
+   assert cards[k]["pass_target"]==sum(totals)
+   assert tuple(x["total"] for x in get_skill_type_progress(other_uid,k)["stages"])==totals
+ chapter_list=other.get("/dashboard",query_string={"view":"curriculum","curriculum":"general","volume":base["volume"]})
+ assert "/chapter-self-practice?" in chapter_list.get_data(as_text=True)
  assert app.test_client().get("/chapter-self-practice",query_string=base).status_code in (302,401)
- print("ISOLATION PASS: default closed; trial student only; other student denied",flush=True)
+ print("RELEASE PASS: second ordinary account, dashboard/card denominators, chapter link, anonymous and unreleased scope",flush=True)

@@ -1073,8 +1073,8 @@ def inject_chapter_self_practice_readiness():
     def chapter_self_practice_ready(curriculum, volume, chapter):
         from core.chapter_self_practice_legacy import read_chapter
         if curriculum == "general":
-            from core.general_high_practice_policy import general_high_chapter_preview, general_high_rehearsal_access
-            return general_high_rehearsal_access() and bool(general_high_chapter_preview(volume, chapter))
+            from core.general_high_practice_policy import general_high_chapter_preview
+            return bool(general_high_chapter_preview(volume, chapter))
         return curriculum == "vocational" and (volume == "數學B4" or bool(read_chapter(volume, chapter)))
     return {"chapter_self_practice_ready": chapter_self_practice_ready}
 
@@ -1112,12 +1112,11 @@ def chapter_self_practice():
 
     volume = request.args.get("volume", "")
     chapter = request.args.get("chapter", "")
-    from core.general_high_practice_policy import general_high_chapter_preview, general_high_rehearsal_access
+    from core.general_high_practice_policy import general_high_chapter_preview
 
-    if general_high_rehearsal_access():
-        general_unit = general_high_chapter_preview(volume, chapter)
-        if general_unit:
-            return _general_high_chapter_worksheet(general_unit)
+    general_unit = general_high_chapter_preview(volume, chapter)
+    if general_unit:
+        return _general_high_chapter_worksheet(general_unit)
     if volume not in {"數學B1", "數學B2", "數學B3", "數學B4"} or not re.match(
         r"^(?:第\s*)?[1-4](?=\s|章|$)", chapter
     ):
