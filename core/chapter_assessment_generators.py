@@ -162,8 +162,18 @@ def legacy_source_by_number(original, originals):
     return None
 
 
-def build_variant(row, *, round_id, key, position):
-    """Prepare the same Skill assessment generator for an ordered chapter slot."""
+def variant_signature(prepared):
+    """Compare displayed content, excluding answers, runtime IDs and grading data."""
+    if not prepared:
+        return None
+    _, candidate = prepared
+    return tuple(candidate.get(field) for field in (
+        "question_text", "choices", "image_base64", "visual_spec", "diagram_spec", "image_assets", "table_data",
+    ))
+
+
+def build_variant(row, *, round_id, key, position, revision=0):
+    """Keep the shared data seed stable; vary only the chosen item's seed."""
     import hashlib
 
     from flask import current_app
@@ -175,7 +185,10 @@ def build_variant(row, *, round_id, key, position):
     slot = resolve_slot(row)
     if not slot:
         return None
-    token = hashlib.sha256(f"{key}:{position}:{round_id}".encode()).hexdigest()
+    item_key = f"{key}:{position}:{round_id}"
+    if revision:
+        item_key += f":revision:{revision}"
+    token = hashlib.sha256(item_key.encode()).hexdigest()
     seed = int(token[:8], 16) % 1_000_000_000
     shared_seed = int(hashlib.sha256(f"{key}:{round_id}".encode()).hexdigest()[:8], 16)
     for retry in range(5):
