@@ -50,6 +50,7 @@
 (() => {
     const openButton = document.getElementById('bug-report-open');
     const modal = document.getElementById('bug-report-modal');
+    if (!openButton || !modal) return;
     const panel = modal.querySelector('.bug-report-panel');
     const closeButton = document.getElementById('bug-report-close');
     const photoInput = document.getElementById('bug-report-photo-input');

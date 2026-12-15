@@ -8713,10 +8713,14 @@ span[style*="粗細"],
                 // 顯示動態載入訊息
                 showLoadingMessage();
 
+                const generalChapter = Boolean(CHAPTER_ASSESSMENT && String(cq.skill_id || PAGE_SKILL_ID).startsWith('gh_'));
+                const checkController = generalChapter ? new AbortController() : null;
+                const checkTimeout = checkController ? setTimeout(() => checkController.abort(), 15000) : null;
                 fetch('/check_answer', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(buildCheckAnswerPayload(userAnswer))
+                    body: JSON.stringify(buildCheckAnswerPayload(userAnswer)),
+                    signal: checkController?.signal,
                 })
                     .then(r => r.json())
                     .then(async data => {
@@ -8824,10 +8828,13 @@ span[style*="粗細"],
                         stopLoadingMessage();
 
                         console.error('提交失敗:', err);
-                        resultDisplay.textContent = '提交失敗';
+                        resultDisplay.textContent = generalChapter
+                            ? '這次沒有收到判分結果，請再試一次。'
+                            : '提交失敗';
                         resultDisplay.className = 'incorrect';
                     })
                     .finally(() => {
+                        if (checkTimeout !== null) clearTimeout(checkTimeout);
                         isProcessing = false;
                         submitBtn.disabled = false;
                         setChoiceOptionsDisabled(false);
@@ -9220,6 +9227,9 @@ span[style*="粗細"],
             });
 
             let gradeMessage = grade.result || (grade.correct ? '答對了！' : '答案尚未正確。');
+            if (String(cq.skill_id || '').startsWith('gh_') && grade.invalid_input) {
+                gradeMessage = '目前無法把手寫內容判成完整答案。請補齊或寫清楚後，再按一次「AI檢查」。';
+            }
             // OCR mapped to empty multipart must not reuse the textbox「改按 AI檢查」文案.
             if (
                 grade.correct !== true
@@ -9252,7 +9262,10 @@ span[style*="粗細"],
 
             const gradeText = resultDisplay.textContent;
             try {
-                await requestHandwritingTutorFeedback(normalizedAnswer, true);
+                const linkGrade = String(cq.skill_id || '').startsWith('gh_')
+                    ? grade.handwriting_tutor_can_link_grade === true
+                    : true;
+                await requestHandwritingTutorFeedback(normalizedAnswer, linkGrade);
             } catch (err) {
                 throw new Error(`${gradeText} ${err.message}`);
             }

@@ -117,6 +117,26 @@ with TemporaryDirectory(prefix="mathb-layout-", ignore_cleanup_errors=True) as t
              const original=console[k]; console[k]=(...args)=>{window.__layoutLogs.push(args.map(x=>x?.stack||String(x))); original(...args);};
         }""")
 
+        cdp("Page.addScriptToEvaluateOnNewDocument", source="""
+            window.__chapterErrors = [];
+            addEventListener('error', e => window.__chapterErrors.push(e.message));
+        """)
+        open_item("單元2 絕對值", 1, 1360, 900, 1)
+        from core.gencode.answer_grading import grade_answer_for_current_question
+        from core.practice_question_store import _STORE, _STORE_LOCK
+        question_uid = js("CHAPTER_QUESTION.question_uid")
+        with _STORE_LOCK:
+            stored = dict(next(rows[question_uid] for rows in _STORE.values() if question_uid in rows))
+        correct = next(i for i, label in enumerate("AB")
+                       if grade_answer_for_current_question(label, stored, stored["skill_id"])["correct"])
+        js(f"document.querySelectorAll('.choice-option')[{1 - correct}].click()")
+        wait("""location.search.endsWith('item=1') && resultDisplay.textContent.includes('再試一次')
+                && [...document.querySelectorAll('.choice-option')].every(b => !b.disabled)""")
+        assert not js("window.__chapterErrors"), js("window.__chapterErrors")
+        js(f"document.querySelectorAll('.choice-option')[{correct}].click()")
+        wait("new URL(location.href).searchParams.get('item') === '2'")
+        print("Desktop: wrong true/false stays with retry; correction advances.", flush=True)
+
         open_item("單元5 直線方程式", 18, 1360, 900, 1)
         wait(f"{bg} > 100")
         assert js("document.querySelectorAll('.gh-stem-row').length === 2")
