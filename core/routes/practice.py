@@ -2718,6 +2718,8 @@ def adaptive_practice_page():
         unit_name = str(chapter_bridge.get("unit_name") or "蝡??芷?毀蝧?")
     elif mode == 'multiple':
         unit_name = "?芷蝯?蝺渡?"
+    elif mode == 'review' and curriculum == 'general':
+        unit_name = "普高總複習"
     elif mode == 'review':
         curriculum_map = {'general': '?桅?', 'vocational': '?擃?', 'junior_high': '?葉'}
         unit_name = f"{curriculum_map.get(curriculum, '')} 蝮質?蝧?"

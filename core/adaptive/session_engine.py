@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib
+from functools import lru_cache as _review_cache
 import importlib.util
 import json
 import logging
@@ -444,7 +445,77 @@ def _consecutive_wrong_on_family(rows: list[AdaptiveLearningLog], family_id: str
     return streak
 
 
+def _is_general_high_review(payload: dict[str, Any]) -> bool:
+    return (str(payload.get("mode") or "").strip().lower() == "review"
+            and str(payload.get("curriculum") or "").strip().lower() == "general")
+
+
+def _general_high_review_scalar(raw: dict[str, Any]) -> bool:
+    answer = raw.get("correct_answer", raw.get("answer"))
+    mode = str(raw.get("presentation_mode") or "short_answer")
+    return (mode in {"single_choice", "short_answer", "expression", "numeric"}
+            and not isinstance(answer, (list, dict, tuple)) and answer is not None
+            and bool(raw.get("question_text") or raw.get("question")))
+
+
+@_review_cache(maxsize=128)
+def _general_high_review_components(skill: str) -> tuple[tuple[str, str], ...]:
+    """Preflight each released route once; rich-input lessons aren't scalar diagnosis items."""
+    from core.general_high_practice_policy import general_high_stage_generator_type, general_high_stage_routes
+
+    routes = general_high_stage_routes(skill)
+    if not routes:
+        return ()
+    try:
+        generator = importlib.import_module(f"skills.{skill}").generate
+    except (ImportError, AttributeError):
+        return ()
+    result = []
+    for mastery, (stage, components) in routes.items():
+        if stage != "basic":
+            continue
+        operation = general_high_stage_generator_type(skill, mastery)
+        for component in components:
+            try:
+                candidate = generator(level=1, seed=1, component_id=component, problem_type_id=operation)
+                if _general_high_review_scalar(candidate):
+                    result.append((operation, component))
+            except (ValueError, RuntimeError, TypeError):
+                POLICY_LOGGER.warning("Unavailable general-high review component: %s", component)
+    return tuple(result)
+
+
+def _general_high_review_entries(payload: dict[str, Any]) -> list[CatalogEntry]:
+    """Build a review scope only from released general-high learning routes."""
+    from core.general_high_practice_policy import _profiles, general_high_preview_enabled
+
+    selected_skill = str(payload.get("skill_id") or "").strip()
+    selected_volume = str(payload.get("volume") or "").strip()
+    out = []
+    for unit in _profiles():
+        if selected_volume and selected_volume != unit["volume"]:
+            continue
+        for skill in unit["skills"]:
+            if selected_skill and skill != selected_skill:
+                continue
+            try:
+                supported = general_high_preview_enabled(skill) and _general_high_review_components(skill)
+            except ValueError:
+                POLICY_LOGGER.warning("Skip invalid general-high review profile: %s", skill)
+                continue
+            if not supported:
+                continue
+            out.append(CatalogEntry(
+                skill_id=skill, skill_name=unit["unit"], family_id=f"GHR{len(out)+1:03d}",
+                family_name=unit["unit"], theme="general_high_review",
+                subskill_nodes=[], notes="source_type=general_high_review",
+            ))
+    return out
+
+
 def _select_entries(payload: dict[str, Any]) -> list[CatalogEntry]:
+    if _is_general_high_review(payload):
+        return _general_high_review_entries(payload)
     entries = load_catalog()
     unit_skill_ids = {
         str(item).strip()
@@ -1025,6 +1096,28 @@ def _question_preview(raw: dict[str, Any] | None, *, max_len: int = 90) -> str:
 
 
 def _generate_question_payload(entry: CatalogEntry, *, selected_subskill: str | None = None) -> dict[str, Any]:
+    if entry.theme == "general_high_review":
+        from random import shuffle
+
+        candidates = list(_general_high_review_components(entry.skill_id))
+        generator = importlib.import_module(f"skills.{entry.skill_id}").generate
+        shuffle(candidates)
+        for operation, component in candidates:
+            try:
+                raw = generator(level=1, component_id=component, problem_type_id=operation)
+                if not _general_high_review_scalar(raw):
+                    continue
+                answer = raw.get("correct_answer", raw.get("answer"))
+                question = _normalize_question_payload(raw, entry, "general_high_review")
+                for key in ("choices", "presentation_mode", "answer_type", "checker_type",
+                            "answer_contract", "visual_spec", "component_id"):
+                    if key in raw:
+                        question[key] = raw[key]
+                question.update(answer=str(answer), correct_answer=str(answer))
+                return question
+            except (ValueError, TypeError, RuntimeError):
+                POLICY_LOGGER.warning("Skip unavailable general-high review component: %s", component)
+        raise ValueError("本技能暫無支援單格作答的複習題。請從原單元練習。")
     micro_status = "not_run"
     micro_generator_exists = has_micro_generator(entry)
     script_bridge_status = "not_run"
