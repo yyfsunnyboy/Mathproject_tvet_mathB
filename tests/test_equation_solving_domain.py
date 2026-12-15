@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import re
 from collections import defaultdict
 from fractions import Fraction
 
@@ -163,3 +164,34 @@ def test_12013_sampling_keeps_single_positive_side():
         for token in leaks:
             assert token.lower() not in blob
     assert len(seen_gaps) >= 2
+
+
+
+@pytest.mark.parametrize("source_id", [12010, 12011, 12018, 12019])
+def test_vieta_parameter_stem_gives_a_unique_answer_without_choices(source_id):
+    spec = SOURCE_SPECS[source_id]
+    mod = importlib.import_module(f"skills.{spec['skill_id']}")
+    observed_gaps = set()
+    for seed in range(60):
+        payload = mod.generate(seed=seed, component_id=f"src_{source_id}")
+        stem = payload["question_text"]
+        gap = int(re.search(r"相差 (\d+) 的整數", stem)[1])
+        observed_gaps.add(gap)
+        math = stem.split(r"\(")[1].split(r"\)")[0].replace(" ", "")
+        coeff = re.search(r"(?<!\d)(\d*)x\^\{2\}-(\d*)x", math)
+        lead, negative_b = (int(v or "1") for v in coeff.groups())
+        total = Fraction(negative_b, lead)
+        roots = [(lo, lo + gap) for lo in range(-20, 25) if 2 * lo + gap == total]
+        assert len(roots) == 1
+        lower, upper = roots[0]
+        expected = str(lead * lower * upper)
+        if payload["answer_type"] == "single_choice":
+            matching = [choice for choice in payload["choices"] if str(choice["value"]) == expected]
+            assert len(matching) == 1
+            assert payload["answer"] == matching[0]["label"]
+        else:
+            assert str(payload["answer"]) == expected
+        steps = payload["solution_steps"]
+        assert len(steps) == 3 and "兩根之和" in steps[0] and "較小的根" in steps[1]
+        assert f"={expected}" in steps[2]
+    assert observed_gaps == ({2, 3, 4} if source_id == 12019 else {1})

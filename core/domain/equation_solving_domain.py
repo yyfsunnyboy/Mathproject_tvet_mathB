@@ -1359,13 +1359,13 @@ def _build_vieta_param(rng: random.Random, spec: dict[str, Any]) -> dict[str, An
     aa, bb, cc = quadratic_coeffs(a, r1, r2)
     # Present with k as constant term when a,b fixed and c=k, so k must equal cc and a,b shown.
     q = f"方程式\\({_tex_quad_with_parameter(aa, bb)}=0\\)"
+    total = canonical_exact(-bb / aa)
+    lead = canonical_exact(aa)
+    lower, upper = canonical_exact(r1), canonical_exact(r2)
     if relation == "double":
         q += "的一根為另一根的兩倍，試求 k。"
-        answer = cc
+        roots_step = rf"較小的根為 \(\frac{{{total}}}{{3}}={lower}\)，較大的根為 \({upper}\)。"
     elif relation == "consecutive_then_sum":
-        # new equation k x^2 - (sum of original? ) user item: consecutive roots then sum of kx^2 -9x +1.
-        # Keep isomorphic: roots consecutive, k=product, then sum of roots of k x^2 + b2 x + 1 = 0 is -b2/k.
-        new_sum = -bb / cc if cc != 0 else Fraction(1)
         q += "的兩根為連續整數。則以該積為首項係數的方程式其兩根和為"
         answer = -bb / cc
         return _finish_scalar(
@@ -1374,11 +1374,17 @@ def _build_vieta_param(rng: random.Random, spec: dict[str, Any]) -> dict[str, An
             rng,
         )
     else:
-        q += "的兩根為相差固定的整數，試求 k。"
-        answer = cc
+        gap = int(r2 - r1)
+        q += f"的兩根為相差 {gap} 的整數，試求 k。"
+        roots_step = rf"較小的根為 \(\frac{{{total}-{gap}}}{{2}}={lower}\)，較大的根為 \({lower}+{gap}={upper}\)。"
+    steps = [
+        rf"由根與係數的關係，兩根之和為 \(\frac{{{-bb}}}{{{lead}}}={total}\)。",
+        roots_step,
+        rf"兩根之積為 \(\frac{{k}}{{{lead}}}={lower}\times{upper}\)，所以 \(k={lead}\times{lower}\times{upper}={canonical_exact(cc)}\)。",
+    ]
     return _finish_scalar(
-        QUADRATIC_VIETA_PARAMETER, q, answer, ["由根與係數反推常數項。"], spec,
-        {"lead": canonical_exact(a), "r1": canonical_exact(r1), "r2": canonical_exact(r2), "relation": relation}, rng,
+        QUADRATIC_VIETA_PARAMETER, q, cc, steps, spec,
+        {"lead": canonical_exact(a), "r1": lower, "r2": upper, "relation": relation}, rng,
     )
 
 
