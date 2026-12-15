@@ -2313,7 +2313,9 @@
         setLastRenderBounds(null);
         setLastRenderMeta(null);
         if (!opts.layoutRegion) {
-            context.setTransform(1, 0, 0, 1, 0, 0);
+            // Canvas callers draw in CSS pixels into a potentially HiDPI backing store.
+            const scale = Number(options && options.canvasBackingScale) || 1;
+            context.setTransform(scale, 0, 0, scale, 0, 0);
             context.clearRect(0, 0, cssWidth, cssHeight);
             if (opts.backgroundFill) {
                 context.fillStyle = opts.backgroundFill;
@@ -2357,7 +2359,8 @@
             canvas.height = Math.round(resolved.cssHeight * opts.devicePixelRatio);
             context.setTransform(opts.devicePixelRatio, 0, 0, opts.devicePixelRatio, 0, 0);
         }
-        return renderToContext(context, visualSpec, resolved.cssWidth, resolved.cssHeight, opts);
+        return renderToContext(context, visualSpec, resolved.cssWidth, resolved.cssHeight,
+            Object.assign({}, opts, { canvasBackingScale: opts.manageCanvasSize ? opts.devicePixelRatio : 1 }));
     }
 
     function computeContainRect(naturalWidth, naturalHeight, containerWidth, containerHeight, padding) {
