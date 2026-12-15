@@ -184,12 +184,15 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
     states = {row["problem_type_id"]: row for row in type_states}
     if not states or not is_staged_skill(skill_id):
         return []
-    b4_stages: dict[str, str] = {}
+    from core.general_high_practice_policy import general_high_stage_routes
+
+    reviewed_general = general_high_stage_routes(skill_id) if skill_id.startswith("gh_") else {}
+    explicit_stages: dict[str, str] = {pt: stage for pt, (stage, _) in reviewed_general.items()}
     if skill_id.startswith("vh_數學B4_"):
         from core.b4_practice_policy import b4_staged_types
-        b4_stages = b4_staged_types(skill_id)
+        explicit_stages = b4_staged_types(skill_id)
     pool: dict[str, list[dict[str, Any]]] = {}
-    runtime_pool = {} if b4_stages else get_practice_type_pool(skill_id)
+    runtime_pool = {} if explicit_stages else get_practice_type_pool(skill_id)
     for key, templates in runtime_pool.items():
         pool.setdefault(normalize_type_id(key), []).extend(templates)
     evidence_types: dict[str, set[str]] = {}
@@ -243,9 +246,9 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
         if pt not in states:
             continue
         candidates = pool.get(pt, [])
-        if b4_stages:
-            if pt in b4_stages:
-                grouped[b4_stages[pt]].append(pt)
+        if explicit_stages:
+            if pt in explicit_stages:
+                grouped[explicit_stages[pt]].append(pt)
             continue
         if b3:
             from core.b3_practice_policy import stage_for_b3_type

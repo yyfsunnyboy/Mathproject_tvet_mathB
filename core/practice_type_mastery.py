@@ -92,6 +92,9 @@ def is_b1_type_mastery_skill(skill_id: str) -> bool:
     Name kept for compatibility: covers full B1 plus the explicit B2 pilot set.
     """
     sid = str(skill_id or "").strip()
+    if sid.startswith("gh_"):
+        from core.general_high_practice_policy import general_high_preview_enabled
+        return general_high_preview_enabled(sid)
     if sid in B2_TYPE_MASTERY_PILOT_SKILL_IDS:
         return True
     if sid.startswith("vh_數學B3_"):
@@ -168,6 +171,10 @@ def list_required_problem_types(skill_id: str) -> list[str]:
         inventory_skill_generator_problem_types,
     )
 
+    if str(skill_id or "").startswith("gh_"):
+        from core.general_high_practice_policy import general_high_preview_enabled, general_high_stage_routes
+        if general_high_preview_enabled(skill_id):
+            return list(general_high_stage_routes(skill_id))
     if str(skill_id or "").startswith("vh_數學B4_"):
         from core.b4_practice_policy import b4_staged_types
         return list(b4_staged_types(skill_id))
@@ -619,7 +626,9 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     from core.chapter_self_practice_legacy import assessment_candidates
     from core.chapter_assessment_registry import legacy_extra_routes
 
-    required = list_required_problem_types(skill_id) if b4 else list(dict.fromkeys([
+    from core.general_high_practice_policy import general_high_preview_enabled
+
+    required = list_required_problem_types(skill_id) if b4 or general_high_preview_enabled(skill_id) else list(dict.fromkeys([
         *_required_types_from_inventory(inventory), *assessment_candidates(skill_id), *legacy_extra_routes(skill_id),
     ]))
     total = len(required)

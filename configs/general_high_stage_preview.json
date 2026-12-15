@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "curriculum": "general",
+      "volume": "數學1",
+      "unit": "單元1 實數",
+      "publisher": "longteng",
+      "status": "isolated_preview",
+      "skills": {
+        "gh_RationalNumbers": {
+          "domain": "number_system.rational_numbers",
+          "basic": {
+            "fraction_to_decimal_expansion": [
+              12273,
+              12275,
+              12281
+            ],
+            "decimal_to_simplest_fraction": [
+              12274,
+              12276,
+              12282
+            ],
+            "identify_rational_numbers": [
+              12280
+            ],
+            "construct_rational_between_bounds": [
+              12278
+            ]
+          },
+          "advanced": {
+            "evaluate_rationality_statements": [
+              12279
+            ]
+          }
+        },
+        "gh_IrrationalAndRealNumbers": {
+          "domain": "number_system.real_numbers",
+          "basic": {
+            "approximate_square_root_by_decimal_search": [
+              12285
+            ]
+          },
+          "advanced": {
+            "solve_rational_unknowns_from_radical_identity": [
+              12283
+            ]
+          }
+        },
+        "gh_MultiplicationFormulas": {
+          "domain": "algebra.multiplication_formulas",
+          "basic": {
+            "expand_polynomial_expressions": [
+              12286
+            ],
+            "factor_by_cube_formulas": [
+              12289
+            ],
+            "simplify_radical_expressions": [
+              12291
+            ]
+          },
+          "advanced": {
+            "evaluate_reciprocal_power_expressions": [
+              12290
+            ],
+            "solve_rational_unknowns_from_squared_radical_identity": [
+              12297
+            ],
+            "evaluate_product_under_power_relation": [
+              12301
+            ]
+          }
+        },
+        "gh_OperationsOfRadicalsAndFractions": {
+          "domain": "algebra.radical_operations",
+          "basic": {
+            "simplify_radical_fraction_expressions": [
+              12302
+            ],
+            "order_radical_numbers": [
+              12303,
+              12310
+            ],
+            "denest_square_roots": [
+              12305
+            ],
+            "nearest_integer_from_radical_relation": [
+              12316
+            ]
+          },
+          "advanced": {
+            "evaluate_time_dilation_relations": [
+              12304
+            ],
+            "evaluate_integer_fraction_part_expression": [
+              12306,
+              12319
+            ],
+            "optimize_by_am_gm": [
+              12307,
+              12314
+            ]
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "skill": "gh_RationalNumbers",
+          "type": "evaluate_rationality_statements",
+          "example": 12279
+        },
+        {
+          "skill": "gh_RationalNumbers",
+          "type": "identify_rational_numbers",
+          "example": 12280
+        },
+        {
+          "skill": "gh_RationalNumbers",
+          "type": "fraction_to_decimal_expansion",
+          "example": 12281
+        },
+        {
+          "skill": "gh_RationalNumbers",
+          "type": "decimal_to_simplest_fraction",
+          "example": 12282
+        },
+        {
+          "skill": "gh_MultiplicationFormulas",
+          "type": "solve_rational_unknowns_from_squared_radical_identity",
+          "example": 12297
+        },
+        {
+          "skill": "gh_MultiplicationFormulas",
+          "type": "expand_polynomial_expressions",
+          "example": 12298
+        },
+        {
+          "skill": "gh_MultiplicationFormulas",
+          "type": "factor_by_cube_formulas",
+          "example": 12299
+        },
+        {
+          "skill": "gh_MultiplicationFormulas",
+          "type": "evaluate_reciprocal_power_expressions",
+          "example": 12300
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "simplify_radical_fraction_expressions",
+          "example": 12315
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "nearest_integer_from_radical_relation",
+          "example": 12316
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "denest_square_roots",
+          "example": 12317
+        },
+        {
+          "skill": "gh_MultiplicationFormulas",
+          "type": "evaluate_product_under_power_relation",
+          "example": 12301
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "denest_square_roots",
+          "example": 12318,
+          "mastery_type": "denest_area_to_square_side"
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "evaluate_integer_fraction_part_expression",
+          "example": 12319
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "optimize_by_am_gm",
+          "example": 12320,
+          "mastery_type": "optimize_three_sided_enclosure"
+        },
+        {
+          "skill": "gh_OperationsOfRadicalsAndFractions",
+          "type": "optimize_by_am_gm",
+          "example": 12321,
+          "mastery_type": "optimize_fixed_height_box_surface"
+        }
+      ]
+    }
+  ]
+}
