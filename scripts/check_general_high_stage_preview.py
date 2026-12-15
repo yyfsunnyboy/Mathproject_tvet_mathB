@@ -44,6 +44,21 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
    print("PROGRESS",k,[x["total"] for x in p["stages"]],flush=True)
   page=c.get("/practice/"+k)
   assert page.status_code==200 and "b1-stage-panel" in page.get_data(as_text=True)
+  # Source-based groups expected independently from runtime selection.
+  audit={
+   "gh_RationalNumbers": ((12273,12275),(12274,12276),(12278,)),
+   "gh_IrrationalAndRealNumbers": ((12283,12284),(12285,)),
+   "gh_MultiplicationFormulas": (
+    (12286,12292),(12287,12293),(12288,12294),(12289,12295),(12290,),(12291,),(12296,),
+   ),
+   "gh_OperationsOfRadicalsAndFractions": (
+    (12302,12309),(12303,),(12304,),(12305,12312),(12306,12313),(12307,),
+    (12308,),(12310,),(12311,),(12314,),
+   ),
+  }
+  assert {tuple(int(cid.split("_")[1]) for cid in ids) for stage,ids in routes.values()
+          if stage!="assessment"}==set(audit[k])
+  assert all(len(ids)==1 for stage,ids in routes.values() if stage=="assessment")
   seen=set()
   for n in range(len(routes)):
    q=question(k,10+n)
@@ -61,12 +76,13 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
    payload={x:q[x] for x in ("skill_id","question_uid","question_text_hash","problem_type_id")}
    r=c.post("/check_answer",json={**payload,"answer":wrong})
    assert r.status_code==200 and not r.json.get("correct"),r.json
-   if n==0:
-    with app.app_context():
-     assert get_skill_type_progress(uid,k)["mastered_count"]==0
+   with app.app_context():
+    assert get_skill_type_progress(uid,k)["mastered_count"]==n
    r=c.post("/check_answer",json={**payload,"answer":good})
    assert r.status_code==200 and r.json.get("correct") is True,(r.status_code,key,r.json,good)
    seen.add(key)
+   with app.app_context():
+    assert get_skill_type_progress(uid,k)["mastered_count"]==len(seen)
   with app.app_context():
    assert get_skill_type_progress(uid,k)["mastered_count"]==len(seen)
   stage=next(v[0] for v in routes.values())
@@ -138,7 +154,7 @@ with TemporaryDirectory(prefix="general-high-unit1-",ignore_cleanup_errors=True)
  assert 'id="b1-stage-panel"' in other.get("/practice/"+skills[0]).get_data(as_text=True)
  dashboard=other.get("/dashboard",query_string={**base,"view":"curriculum","curriculum":"general"}).get_data(as_text=True)
  cards=other.get("/api/dashboard/skill-card-mastery",query_string=[("skill_id",k) for k in skills]).json["mastery"]
- expected=((1,0,4),(1,1,0),(1,0,5),(1,2,7))
+ expected=((3,0,4),(1,1,0),(5,2,5),(4,6,7))
  with app.app_context():
   assert not general_high_stage_routes("vh_unused")
   assert not general_high_stage_routes("gh_unreleased")

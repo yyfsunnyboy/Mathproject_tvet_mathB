@@ -11,96 +11,170 @@
         "gh_RationalNumbers": {
           "domain": "number_system.rational_numbers",
           "basic": {
-            "fraction_to_decimal_expansion": [
-              12273,
-              12275,
-              12281
-            ],
-            "decimal_to_simplest_fraction": [
-              12274,
-              12276,
-              12282
-            ],
-            "identify_rational_numbers": [
-              12280
-            ],
-            "construct_rational_between_bounds": [
-              12278
-            ]
+            "practice_fraction_to_decimal": {
+              "operation": "fraction_to_decimal_expansion",
+              "examples": [
+                12273,
+                12275
+              ]
+            },
+            "practice_decimal_to_simplest_fraction": {
+              "operation": "decimal_to_simplest_fraction",
+              "examples": [
+                12274,
+                12276
+              ]
+            },
+            "construct_rational_between_bounds": {
+              "operation": "construct_rational_between_bounds",
+              "examples": [
+                12278
+              ]
+            }
           },
-          "advanced": {
-            "evaluate_rationality_statements": [
-              12279
-            ]
-          }
+          "advanced": {}
         },
         "gh_IrrationalAndRealNumbers": {
           "domain": "number_system.real_numbers",
           "basic": {
-            "approximate_square_root_by_decimal_search": [
-              12285
-            ]
+            "approximate_square_root_by_decimal_search": {
+              "operation": "approximate_square_root_by_decimal_search",
+              "examples": [
+                12285
+              ]
+            }
           },
           "advanced": {
-            "solve_rational_unknowns_from_radical_identity": [
-              12283
-            ]
+            "solve_rational_unknowns_from_radical_identity": {
+              "operation": "solve_rational_unknowns_from_radical_identity",
+              "examples": [
+                12283,
+                12284
+              ]
+            }
           }
         },
         "gh_MultiplicationFormulas": {
           "domain": "algebra.multiplication_formulas",
           "basic": {
-            "expand_polynomial_expressions": [
-              12286
-            ],
-            "factor_by_cube_formulas": [
-              12289
-            ],
-            "simplify_radical_expressions": [
-              12291
-            ]
+            "practice_expand_square_and_difference_of_squares": {
+              "operation": "expand_polynomial_expressions",
+              "examples": [
+                12286,
+                12292
+              ]
+            },
+            "practice_expand_binomial_cube": {
+              "operation": "expand_polynomial_expressions",
+              "examples": [
+                12287,
+                12293
+              ]
+            },
+            "practice_expand_sum_or_difference_of_cubes_product": {
+              "operation": "expand_polynomial_expressions",
+              "examples": [
+                12288,
+                12294
+              ]
+            },
+            "practice_factor_cube_formulas": {
+              "operation": "factor_by_cube_formulas",
+              "examples": [
+                12289,
+                12295
+              ]
+            },
+            "simplify_radical_expressions": {
+              "operation": "simplify_radical_expressions",
+              "examples": [
+                12291
+              ]
+            }
           },
           "advanced": {
-            "evaluate_reciprocal_power_expressions": [
-              12290
-            ],
-            "solve_rational_unknowns_from_squared_radical_identity": [
-              12297
-            ],
-            "evaluate_product_under_power_relation": [
-              12301
-            ]
+            "practice_reciprocal_power_sum": {
+              "operation": "evaluate_reciprocal_power_expressions",
+              "examples": [
+                12290
+              ]
+            },
+            "practice_reciprocal_power_difference": {
+              "operation": "evaluate_reciprocal_power_expressions",
+              "examples": [
+                12296
+              ]
+            }
           }
         },
         "gh_OperationsOfRadicalsAndFractions": {
           "domain": "algebra.radical_operations",
           "basic": {
-            "simplify_radical_fraction_expressions": [
-              12302
-            ],
-            "order_radical_numbers": [
-              12303,
-              12310
-            ],
-            "denest_square_roots": [
-              12305
-            ],
-            "nearest_integer_from_radical_relation": [
-              12316
-            ]
+            "practice_rationalize_radical_fractions": {
+              "operation": "simplify_radical_fraction_expressions",
+              "examples": [
+                12302,
+                12309
+              ]
+            },
+            "practice_denest_square_roots": {
+              "operation": "denest_square_roots",
+              "examples": [
+                12305,
+                12312
+              ]
+            },
+            "practice_simplify_mixed_radicals": {
+              "operation": "simplify_radical_fraction_expressions",
+              "examples": [
+                12308
+              ]
+            },
+            "practice_order_radical_sums": {
+              "operation": "order_radical_numbers",
+              "examples": [
+                12303
+              ]
+            }
           },
           "advanced": {
-            "evaluate_time_dilation_relations": [
-              12304
-            ],
-            "evaluate_integer_fraction_part_expression": [
-              12306,
-              12319
-            ],
-            "optimize_by_am_gm": [
-              12307,
-              12314
-            ]
+            "evaluate_time_dilation_relations": {
+              "operation": "evaluate_time_dilation_relations",
+              "examples": [
+                12304
+              ]
+            },
+            "practice_integer_fraction_part_expression": {
+              "operation": "evaluate_integer_fraction_part_expression",
+              "examples": [
+                12306,
+                12313
+              ]
+            },
+            "practice_max_area_with_fixed_perimeter": {
+              "operation": "optimize_by_am_gm",
+              "examples": [
+                12307
+              ]
+            },
+            "practice_order_reciprocal_radical_numbers": {
+              "operation": "order_radical_numbers",
+              "examples": [
+                12310
+              ]
+            },
+            "practice_find_speed_ratio_from_times": {
+              "operation": "evaluate_time_dilation_relations",
+              "examples": [
+                12311
+              ]
+            },
+            "practice_min_weighted_sum_with_fixed_product": {
+              "operation": "optimize_by_am_gm",
+              "examples": [
+                12314
+              ]
+            }
           }
         }
       },
@@ -187,6 +261,13 @@
           "type": "optimize_by_am_gm",
           "example": 12321,
           "mastery_type": "optimize_fixed_height_box_surface"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12277,
+          "skill": "gh_RationalNumbers",
+          "reason": "freehand_number_line_has_no_validated_student_grader"
         }
       ]
     }
