@@ -76,6 +76,8 @@ def test_vector_exam_assessment_compares_exact_projections():
     seen = set()
     for seed in range(60):
         q = build_vector_plane_matrix(operation="classify_dot_sign_from_diagram_mcq", seed=seed)
+        assert r"\(\angle AOD>90^\circ\)" in q["question_text"]
+        assert r"\(\overrightarrow{OD}\)" in q["question_text"]
         coords = {p["label"]: (int(p["x"]), int(p["y"])) for p in q["visual_spec"]["points"]}
         dx, dy = coords["D"]
         a, b, c, d = [dx*coords[pt][0] + dy*coords[pt][1] for pt in "ABCD"]

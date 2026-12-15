@@ -1088,10 +1088,11 @@ def build_gap_matrix(
         )
         location = "線段 OD 的內部" if inside else "射線 OD 上，且 D 在 O 與 H 之間"
         question = (
-            rf"如圖，直線 (BC) 垂直於直線 (OD)，交於 (H)。(H) 位於{location}，"
-            r"且 (angle AOD>90^circ)。若 (overrightarrow{OD}) 依序與 "
-            r"(overrightarrow{OA},overrightarrow{OB},overrightarrow{OC},overrightarrow{OD})"
-            r" 求內積，得到 (a,b,c,d)，何者正確？"
+            rf"如圖，直線 \(BC\) 垂直於直線 \(OD\)，交於 \(H\)。\(H\) 位於{location}，"
+            r"且 \(\angle AOD>90^\circ\)。若 \(\overrightarrow{OD}\) 依序與 "
+            r"\(\overrightarrow{OA}\)、\(\overrightarrow{OB}\)、"
+            r"\(\overrightarrow{OC}\)、\(\overrightarrow{OD}\) 求內積，"
+            r"得到 \(a,b,c,d\)，何者正確？"
         )
         answer_value = correct
         presentation = "single_choice"

@@ -1,5 +1,6 @@
 """Headless Chrome release check; only runs against the disposable local app."""
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -68,8 +69,8 @@ def run_browser(app, client, chromium):
                     if value:return value
                     time.sleep(.12)
                 raise AssertionError((condition, js("""({url:location.href,result:document.querySelector('#result-display')?.innerText,classes:document.querySelector('#result-display')?.className, choices:[...document.querySelectorAll('.choice-option')].map(x=>[x.innerText,x.className,x.disabled])})""")))
-            def open_chapter(vol,ch,pos,w,h):
-                cdp("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=w<450)
+            def open_chapter(vol,ch,pos,w,h,dpr=1):
+                cdp("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=dpr,mobile=w<450)
                 path="/chapter-self-practice?"+urlencode(dict(volume=f"數學{vol}",chapter=ch,item=pos))
                 cdp("Page.navigate",url=root+path)
                 wait(f'document.querySelector("#chapter-assessment-position")?.textContent.includes("第 {pos} 題／") && document.querySelectorAll(".choice-option").length === 4')
@@ -139,9 +140,46 @@ def run_browser(app, client, chromium):
             assert all("eo" not in option and "選項" not in option for option in unit_before["opts"])
             js("document.querySelector('#chapter-assessment-header form button').click()")
             wait("JSON.stringify(" + item + ") !== " + json.dumps(json.dumps(unit_before, ensure_ascii=False,separators=(',',':'))) + " && document.querySelectorAll('.choice-option').length === 4")
-            open_chapter("B2",3,23,1024,768)
-            wait("Boolean(document.querySelector('#question-media-container canvas') || document.querySelector('#question-media-container img')?.naturalWidth > 0)")
+            real_mathjax = os.environ.get("MATHB_VERIFY_MATHJAX") == "1"
+            if real_mathjax:
+                cdp("Network.setBlockedURLs", urls=[])
+            open_chapter("B2",3,23,390,844,dpr=3)
+            if real_mathjax:
+                wait("document.querySelectorAll('#question-text mjx-container svg').length >= 9",timeout=25)
+                assert js("!document.querySelector('#question-text mjx-merror,#question-text [data-mml-node=merror]')")
+                cdp("Network.setBlockedURLs", urls=["https://*"])
+            wait("Boolean(document.querySelector('#question-media-container canvas'))")
+            stem_source = js("CHAPTER_QUESTION.question_text")
+            assert stem_source and r"\angle" in stem_source and r"\overrightarrow{OD}" in stem_source, stem_source
+            assert js(r"""(() => {
+                const stem = document.querySelector('#question-text');
+                return !!stem.querySelector('mjx-container svg') ||
+                    /\\angle|\\overrightarrow/.test(stem.textContent);
+            })()"""), js("document.querySelector('#question-text').textContent")
+            assert js("""(() => {
+                const canvas = document.querySelector('#question-media-container canvas');
+                const {width, height} = canvas;
+                const pixels = canvas.getContext('2d').getImageData(0, 0, width, height).data;
+                for (let y = Math.ceil(height * 0.38); y < height; y++) {
+                    for (let x = Math.ceil(width * 0.50); x < width; x++) {
+                        const i = 4 * (y * width + x);
+                        if (pixels[i+3] >= 128 && pixels[i+2] > pixels[i] + 55 && pixels[i+1] < 180) return true;
+                    }
+                }
+                return false;
+            })()"""), "HiDPI figure only painted its upper-left corner"
+            assert js("""(() => {
+                const title = document.querySelector('#chapter-assessment-header #skill-title');
+                const progress = document.querySelector('#chapter-assessment-position');
+                const actions = document.querySelector('.chapter-assessment-controls');
+                const height = el => el.getBoundingClientRect().height;
+                const line = el => parseFloat(getComputedStyle(el).lineHeight);
+                return [title, progress].every(el => height(el) <= line(el)+2)
+                    && actions.getBoundingClientRect().top >= progress.getBoundingClientRect().bottom-1;
+            })()"""), "Chapter header splits the progress or shares the mobile controls row"
             assert not js("document.querySelector('img[src*=chapter-self-practice-image]')")
+            select(current_answer_labels()[0])
+            wait("document.querySelector('#result-display')?.classList.contains('correct')")
             open_chapter("B2",1,16,390,844)
             wait("document.querySelector('#question-media-container img')?.naturalWidth > 0 || Boolean(document.querySelector('#question-media-container canvas'))")
             open_chapter("B3",2,10,1024,768)
