@@ -14,6 +14,8 @@ from werkzeug.serving import make_server
 def run_browser(app, client, chromium):
     import websocket
     from unittest.mock import patch
+    from core.checkers.choice_label_checker import choice_value_to_label
+    from core.session import get_current
 
     def tutor_fixture(prompt, *, user_question, question_context):
         assert "第一步" in user_question
@@ -65,7 +67,7 @@ def run_browser(app, client, chromium):
                     value=js(condition)
                     if value:return value
                     time.sleep(.12)
-                raise AssertionError(condition)
+                raise AssertionError((condition, js("""({url:location.href,result:document.querySelector('#result-display')?.innerText,classes:document.querySelector('#result-display')?.className, choices:[...document.querySelectorAll('.choice-option')].map(x=>[x.innerText,x.className,x.disabled])})""")))
             def open_chapter(vol,ch,pos,w,h):
                 cdp("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=w<450)
                 path="/chapter-self-practice?"+urlencode(dict(volume=f"數學{vol}",chapter=ch,item=pos))
@@ -74,6 +76,22 @@ def run_browser(app, client, chromium):
                 assert js("document.documentElement.scrollWidth <= window.innerWidth + 1")
                 assert js("Boolean(document.querySelector('#handwriting-canvas') && document.querySelector('#chat-send-button'))")
                 assert js("!document.querySelector('#b1-stage-panel,#chapter-review-accuracy')")
+
+            def current_answer_labels():
+                key=app.config["SESSION_COOKIE_NAME"]
+                cookie=next(c["value"] for c in cdp("Network.getCookies",urls=[root])["cookies"] if c["name"]==key)
+                with app.test_request_context(headers={"Cookie":f"{key}={cookie}"}):
+                    saved=get_current()
+                    answer=str(saved["correct_answer"])
+                    if js("!!document.querySelector('.choice-option[aria-pressed]')"):
+                        return [c for c in answer.upper() if c in "ABCD"]
+                    return [choice_value_to_label(answer,saved["choices"]) or answer]
+
+            def select(label):
+                js(f"document.querySelectorAll('.choice-option')[{'ABCD'.index(label)}].click()")
+
+            def check_position(pos):
+                return f'document.querySelector("#chapter-assessment-position")?.textContent.includes("第 {pos} 題／")'
 
             cdp("Network.enable")
             cdp("Network.setBlockedURLs", urls=["https://*"])
@@ -85,9 +103,11 @@ def run_browser(app, client, chromium):
             before=js(item)
             assert "中線" in before["stem"]
             assert not js("document.querySelector('img[src*=chapter-self-practice-image]')")
-            js("document.querySelector('.choice-option').click()")
-            wait("document.querySelector('#result-display')?.innerText?.match(/答對了|還不對/)")
-            assert before==js(item)
+            answer,=current_answer_labels()
+            select(next(c for c in "ABCD" if c!=answer))
+            wait("document.querySelector('#result-display')?.classList.contains('incorrect')")
+            time.sleep(1.4)
+            assert js(check_position(4)) and before==js(item)
             js("document.querySelector('#chapter-assessment-reference').click()")
             wait("document.querySelector('#result-display')?.innerText.includes('參考答案')")
             cdp("Page.reload")
@@ -105,8 +125,9 @@ def run_browser(app, client, chromium):
             assert before != renewed, "current question did not regenerate"
             open_chapter("B1",1,4,390,844)
             assert renewed == js(item), "reload discarded the renewed question"
-            js("document.querySelector('#next-question-btn').click()")
-            wait('document.querySelector("#chapter-assessment-position")?.textContent.includes("第 5 題／")')
+            select(current_answer_labels()[0])
+            wait("document.querySelector('#result-display')?.classList.contains('correct')")
+            wait(check_position(5))
             wait("document.querySelectorAll('.choice-option').length === 4")
             assert next_before == js(item), "reshuffling one question changed its neighbour"
             open_chapter("B1",1,21,390,844)
@@ -132,11 +153,19 @@ def run_browser(app, client, chromium):
             open_chapter("B4",3,6,1024,768)
             assert image==js("document.querySelector('#question-media-container img')?.src || document.querySelector('#question-media-container canvas')?.toDataURL()")
             open_chapter("B4",3,16,1024,768)
-            js("document.querySelector('.choice-option[aria-pressed=false]').click()")
-            assert js("Boolean(document.querySelector('.choice-option[aria-pressed=true]'))")
+            good=current_answer_labels()
+            assert len(good)>1
+            for label in good:select(label)
             assert js("!document.querySelector('#result-display')?.innerText")
             js("document.querySelector('#submit-button').click()")
-            wait("document.querySelector('#result-display')?.innerText?.match(/答對了|還不對/)")
+            wait("document.querySelector('#result-display')?.classList.contains('correct')")
+            wait(check_position(17))
+            open_chapter("B1",1,24,390,844)
+            select(current_answer_labels()[0])
+            wait("document.querySelector('#result-display')?.classList.contains('correct')")
+            time.sleep(1.4)
+            assert js(check_position(24))
+            assert js("document.querySelector('#next-question-btn').innerText")=="完成練習"
             return True
         finally:
             tutor_patch.stop()
