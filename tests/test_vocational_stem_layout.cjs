@@ -38,3 +38,11 @@ test('author-supplied subquestion labels and order are preserved', () => {
     assert.deepEqual(plan.rows.map(row => row.map(item => item.marker)), [['甲'], ['乙']]);
     assert.equal(layout('另一題', { structured }), null);
 });
+
+test('the remainder-theorem phone report has a true break before (2)', () => {
+    const first = '(1) 已知$f(x)$除以$x^2-x$，得商式為$x-1$，餘式為$-4$，試求$f(x)$。';
+    const second = '(2) 另設多項式$f(x)$除以$x^2+2x-3$得餘式為$-x-1$，試求$f(-3)$之值。';
+    const plan = layout(first + second, { multipart: true });
+    assert.deepEqual(plan.rows.map(row => row.map(item => item.marker)), [['(1)'], ['(2)']]);
+    assert.equal(plan.rows[1][0].body, second.slice(4));
+});
