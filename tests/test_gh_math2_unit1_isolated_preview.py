@@ -90,8 +90,8 @@ def test_real_worksheet_route_all_slots_and_separate_stage_ids(student):
         assert not general_high_stage_routes(SKILLS[-1])
         routes=[general_high_stage_routes(skill) for skill in SKILLS[:2]]
         assert sum(1 for m in routes for stage,_ in m.values() if stage=="assessment")==13
-        assert sum(1 for m in routes for stage,_ in m.values() if stage=="basic")==3
-        assert sum(1 for m in routes for stage,_ in m.values() if stage=="advanced")==9
+        assert sum(1 for m in routes for stage,_ in m.values() if stage=="basic")==6
+        assert sum(1 for m in routes for stage,_ in m.values() if stage=="advanced")==11
     def question(pos):
         resp=student.get("/chapter-self-practice",query_string=dict(volume="數學2",chapter=CHAPTER,item=pos))
         assert resp.status_code==200, (pos,resp.get_data(as_text=True)[:180])
@@ -148,3 +148,94 @@ def test_induction_reference_card_available_but_never_awards_mastery(student):
     assert result["graded"] is False and result["reference_solution"], result
     with student.application.app_context():
         assert db.session.query(StudentProblemTypeMastery).count()==0
+
+
+
+def test_textbook_finger_counting_stays_original_with_figure(student):
+    from _practice_served_question import stored_question
+    from core.fixed_textbook_practice import math2_preview_reference_for_row
+    from models import TextbookExample, db
+    with student.application.app_context():
+        assert math2_preview_reference_for_row(db.session.get(TextbookExample, 12673))
+        assert all("src_12673" not in ids for _, ids in general_high_stage_routes(SKILLS[0]).values())
+    args = dict(skill=SKILLS[0], textbook_example_id=12673, level=1, mode="type_rotation")
+    r = student.get("/get_next_question", query_string=args)
+    q = r.get_json()
+    assert r.status_code == 200 and q["textbook_example_id"] == 12673, q
+    assert q["check_mode"] == "ungraded_self_study" and "999" in q["question_text"]
+    paths = q.get("image_assets") or q.get("images")
+    assert paths, q
+    assert "fig1.png" in json.dumps(paths, ensure_ascii=False)
+    result = student.post("/check_answer", json=dict(
+        skill_id=SKILLS[0], question_uid=q["question_uid"], reference_only=True)).get_json()
+    assert result["graded"] is False and "中指" in json.dumps(result["reference_solution"], ensure_ascii=False)
+
+
+
+def test_chapter_arithmetic_handwriting_http_retry_and_wrong_process(student, monkeypatch):
+    import base64
+    import io
+    import math
+    from fractions import Fraction
+    from PIL import Image, ImageDraw
+    from core.routes import adaptive_api
+    from models import StudentProblemTypeMastery, db
+
+    r = student.get("/chapter-self-practice", query_string=dict(volume="數學2", chapter=CHAPTER, item=6))
+    q = json.loads(re.search(r"const CHAPTER_QUESTION = (\{.*?\}|null);", r.get_data(as_text=True))[1])
+    (i, a_i), (j, a_j) = [
+        (int(index), Fraction(value)) for index,value in re.findall(r"a_\{(\d+)\}=(-?\d+(?:/\d+)?)", q["question_text"])
+    ]
+    d = (a_j-a_i) / (j-i)
+    a1 = a_i - (i-1)*d
+    n = math.floor(a1 / -d) + 2
+    assert a1+(n-2)*d >= 0 > a1+(n-1)*d
+    ink = Image.new("RGB", (120, 80), "white")
+    ImageDraw.Draw(ink).line([(10, 12), (25, 30), (36, 11)], fill="black", width=5)
+    out = io.BytesIO()
+    ink.save(out, format="PNG")
+    png = "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
+    grouped = f"(1) {a1}, {d}\n(2) {n}"
+    keys = dict(skill_id=q["skill_id"], question_uid=q["question_uid"])
+
+    def recognize(tag, text, lines):
+        mocked = dict(recognized_answer=text, confidence=.98, process_correct=True,
+                      mode="solution_with_steps" if lines else "final_answer_only", recognized_steps=lines)
+        monkeypatch.setattr(adaptive_api, "_call_ai_handwriting_checker", lambda p, c: mocked)
+        resp = student.post("/api/practice/ai-check-handwriting", json={
+            **keys, "image_base64": png, "handwriting_submission_id": tag,
+        })
+        assert resp.status_code == 200
+        return resp.get_json()
+
+    partial = recognize("incomplete", f"(1) {a1}, {d}", [])
+    assert not partial["should_record_attempt"] and partial["normalized_answer"]["part_3"] == ""
+    wrong = recognize("wrong", grouped, ["2 + 3 = 9"])
+    assert wrong["final_answer_correct"] and not wrong["process_correct"]
+    assert not wrong["should_record_attempt"] and wrong["first_error_step"] == 1
+    fixed = recognize("fixed", grouped, ["2 + 3 = 5"])
+    assert fixed["should_record_attempt"] and fixed["is_correct"]
+    result = student.post("/check_answer", json={
+        **keys, "answers": fixed["normalized_answer"], "handwriting_submission_id": "fixed",
+    })
+    assert result.status_code == 200 and result.get_json()["correct"]
+    with student.application.app_context():
+        assert db.session.query(StudentProblemTypeMastery).count() == 0
+
+
+
+def test_public_math2_preview_never_exposes_late_scratch_ids(monkeypatch):
+    from flask import Flask
+    monkeypatch.delenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW", raising=False)
+    monkeypatch.setenv("MATHPROJECT_MATH2_PUBLIC_PREVIEW", "1")
+    for f in (_profiles, _catalog, _validated_routes):
+        f.cache_clear()
+    try:
+        with Flask(__name__).app_context():
+            math2 = [u for u in _profiles() if u["volume"] == "數學2"]
+            assert len(math2) == 9
+            assert all(s["example"] < 2100000 for u in math2 for s in u["worksheet"])
+            assert sum(len(u["worksheet"]) for u in math2) == 128
+    finally:
+        for f in (_profiles, _catalog, _validated_routes):
+            f.cache_clear()

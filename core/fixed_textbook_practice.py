@@ -55,7 +55,9 @@ def _math2_reference_entries():
 
 
 def math2_preview_reference_for_row(row: Any) -> dict[str, Any] | None:
-    if (os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") != "1"
+    from core.general_high_practice_policy import math2_review_enabled
+
+    if (not math2_review_enabled()
             or getattr(row, "source_curriculum", "") != "general"
             or getattr(row, "source_volume", "") != "數學2"
             or getattr(row, "source_chapter", "") != "單元1 數列與遞迴關係"):
@@ -67,6 +69,51 @@ def math2_preview_reference_for_row(row: Any) -> dict[str, Any] | None:
     return None
 
 
+@lru_cache(maxsize=1)
+def _math2_late_in_class_entries():
+    path = CONFIG_PATH.with_name("general_high_math2_late_isolated_preview.json")
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf8"))
+    return {
+        (unit["unit"], item["example"]): item
+        for unit in data["units"]
+        if unit["curriculum"] == "general" and unit["volume"] == "數學2" and unit["chapter_only"]
+        for item in unit.get("in_class", [])
+    }
+
+
+def _math2_late_in_class_reference(row: Any) -> dict[str, Any] | None:
+    if (os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") != "1"
+            or getattr(row, "source_curriculum", "") != "general"
+            or getattr(row, "source_volume", "") != "數學2"):
+        return None
+    key = (getattr(row, "source_chapter", ""), getattr(row, "id", 0))
+    item = _math2_late_in_class_entries().get(key)
+    solution = str(getattr(row, "detailed_solution", "") or "")
+    if (not item or item["skill"] != getattr(row, "skill_id", "")
+            or item["source_label"] != getattr(row, "source_description", "")
+            or item["source_sha256"] != stem_sha256(getattr(row, "problem_text", ""))
+            or item["solution_sha256"] != stem_sha256(solution)):
+        return None
+    media = []
+    if item.get("figure_sha256") and item["example"] == 2101209:
+        # No client-supplied path and no general exposure of the teacher source files.
+        from base64 import b64encode
+        image = CONFIG_PATH.parent.parent / "reports/gh_math2_unit12_backfill/assets/unit12_quiz09_figure.png"
+        if image.is_file():
+            content = image.read_bytes()
+            if hashlib.sha256(content).hexdigest() == item["figure_sha256"]:
+                media = [{"url": "data:image/png;base64," + b64encode(content).decode("ascii")}]
+    return {
+        "mode": "ungraded", "skill_id": item["skill"], "label": item["source_label"],
+        "reference_solution": [solution] if solution else ["本題尚無已核對的參考解法，請參閱課本。"],
+        "math2_late_reference": True,
+        "math2_requires_source_image": item.get("requires_source_image", False),
+        "math2_source_media": media,
+    }
+
+
 def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
     from core.b4_reviewed_textbook_written import resolve_b4_written_entry
@@ -76,6 +123,8 @@ def entry_for_row(row: Any) -> dict[str, Any] | None:
         return b4_entry
     if trial_entry := math2_preview_reference_for_row(row):
         return trial_entry
+    if late_entry := _math2_late_in_class_reference(row):
+        return late_entry
     entry = load_entries().get(int(getattr(row, "id", 0) or 0))
     if not entry:
         return None

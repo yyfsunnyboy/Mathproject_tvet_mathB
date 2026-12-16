@@ -95,6 +95,7 @@ class HandwritingCheckContext:
     equivalence: str = ""
     choices: list[Any] | None = None
     rubric: str = ""
+    component_id: str = ""
 
 
 def _clean_text(value: Any) -> str:
@@ -723,6 +724,44 @@ def _b4_transform_grouped_answers(value, keys, ctx):
     return mapped
 
 
+def _math2_sequence_grouped_answers(value, keys, ctx):
+    """Map textbook question (1) to a1 and d, and (2) to the term index."""
+    if (ctx.skill_id, ctx.component_id, ctx.problem_type_id) != (
+        "gh_Sequence", "src_12681", "arithmetic_from_terms",
+    ) or keys != ["part_1", "part_2", "part_3"]:
+        return None
+    parts = (ctx.answer_contract or {}).get("parts") or []
+    if [str(part.get("label", ""))[:3] for part in parts] != ["(1)", "(1)", "(2)"]:
+        return None
+    if isinstance(value, str):
+        text = value.translate(_OCR_NUMBER_WIDTH).replace("\u2212", "-")
+        text = text.replace("\uff08", "(").replace("\uff09", ")")
+        text = _OCR_ESCAPED_PART_BREAK.sub("\n", text)
+        marks = list(re.finditer(r"(?:^|[\s;\uff1b])\(([12])\)", text))
+        if not marks or text[:marks[0].start()].strip():
+            return None
+        grouped = [(int(m[1]), text[m.end():marks[i+1].start() if i+1<len(marks) else len(text)])
+                   for i,m in enumerate(marks)]
+    elif isinstance(value, dict) and value and all(re.fullmatch(r"\(?[12]\)?", str(k)) for k in value):
+        grouped = [(int(str(k).strip("()")), entry) for k,entry in value.items()]
+    else:
+        return None
+    mapped = dict.fromkeys(keys, "")
+    if len({n for n,_ in grouped}) != len(grouped):
+        return mapped
+    for n,entry in grouped:
+        values = entry if isinstance(entry, (list,tuple)) else re.split(r"[,，、]", str(entry).strip(" \t\r\n;；"))
+        for key,val in zip(keys[:2] if n == 1 else keys[2:], values):
+            token = str(val).strip().replace("\u2212", "-")
+            token = re.sub(r"^(?:a_?\{?1\}?|d|n)\s*=\s*", "", token)
+            if re.fullmatch(r"[+-]?[0-9]{1,9}(?:/[0-9]{1,9}|\.[0-9]{1,9})?", token):
+                mapped[key] = token
+        if len(values) > (2 if n == 1 else 1):
+            for key in keys[:2] if n == 1 else keys[2:]:
+                mapped[key] = ""
+    return mapped
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -747,6 +786,9 @@ def normalize_multi_part_handwriting_answer(
         return _strip_leading_formula_prefix(value, ctx.correct_answer)
 
     value = _coerce_multipart_ocr_value(value)
+    math2_grouped = _math2_sequence_grouped_answers(value, keys, ctx)
+    if math2_grouped is not None:
+        return math2_grouped
     b4_grouped = _b4_transform_grouped_answers(value, keys, ctx)
     if b4_grouped is not None:
         return _clean_multipart_values(b4_grouped, ctx)
@@ -1059,7 +1101,8 @@ def build_handwriting_check_response(
             # A partial transcript may still be useful: trust explicitly labelled
             # lines only when they preserve the answers already recognized.
             if not _is_complete_multipart_dict(recovered, multi_part_keys):
-                labelled = _explicit_numbered_lines(cand, multi_part_keys)
+                grouped = _math2_sequence_grouped_answers(cand, multi_part_keys, ctx)
+                labelled = grouped if grouped is not None else _explicit_numbered_lines(cand, multi_part_keys)
                 if labelled and isinstance(current, dict):
                     candidate = _clean_multipart_values(dict.fromkeys(multi_part_keys, "") | labelled, ctx)
                     populated = {
@@ -1079,6 +1122,18 @@ def build_handwriting_check_response(
             if normalized.get("mode") == "process_only":
                 normalized["mode"] = "solution_with_steps"
             break
+    sequence_guard = ctx.skill_id == "gh_Sequence" and bool(
+        re.fullmatch(r"src_126(?:6[7-9]|7[0-9]|8[0-5])", ctx.component_id)
+    )
+    sequence_error = None
+    if sequence_guard and normalized["confidence"] >= LOW_CONFIDENCE_THRESHOLD and not (ai_result or {}).get("recognition_uncertain"):
+        raw = ai_result or {}
+        for lines in (normalized["recognized_steps"], [normalized["recognized_latex"]],
+                      [raw.get("recognized_text")], [raw.get("recognized_expression")],
+                      [normalized["recognized_answer"]]):
+            sequence_error = _b4_first_false_exact_equation([x for x in lines if isinstance(x, str)])
+            if sequence_error is not None:
+                break
     remainder_error = None
     if ctx.skill_id == "gh_RemainderTheorem":
         from core.gh_remainder_handwriting import first_wrong_line, scalar
@@ -1152,6 +1207,19 @@ def build_handwriting_check_response(
             "should_record_attempt": False,
             "is_blank": False,
             "vision_invoked": True,
+        }
+
+    if sequence_error is not None:
+        is_complete = len(multi_part_keys) < 2 or _is_complete_multipart_dict(
+            normalized["normalized_answer"], multi_part_keys
+        )
+        final = deterministic_final_answer_check(normalized["normalized_answer"], ctx, checker=checker) if is_complete and completion_state == "completed" else None
+        return {
+            **normalized, "completion_state": "needs_process_revision",
+            "is_correct": False, "final_answer_correct": final, "process_correct": False,
+            "first_error_step": sequence_error, "error_type": "arithmetic",
+            "feedback": f"辨識到第 {sequence_error} 行的算式不成立，請修正後再按 AI 檢查。",
+            "should_record_attempt": False, "is_blank": False, "vision_invoked": True,
         }
 
     process_correct = normalized["process_correct"]

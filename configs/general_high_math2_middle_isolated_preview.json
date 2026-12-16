@@ -1,0 +1,968 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元2 級數",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_Series": {
+          "reference_only_skill": true
+        },
+        "gh_CommonSeriesSummationFormulas": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12721,
+          "skill": "gh_Series",
+          "source_label": "2習題 觀念澄清1 [source_type=chapter_exercise | dedupe=060505f91ba56b88]",
+          "source_sha256": "a22edb339ce63c599d40b6ee35ba1ee8b809d585388d74c1bf32f00c2a2219b6",
+          "type": "series_statements"
+        },
+        {
+          "example": 12739,
+          "skill": "gh_Series",
+          "source_label": "2習題 觀念澄清2 [source_type=chapter_exercise | dedupe=baee8c62e20b9563]",
+          "source_sha256": "b9db227c6bc0c5d9371bd9fcd7333280248fc64572d289e9dbb29da13f7c2556",
+          "type": "series_statements"
+        },
+        {
+          "example": 12740,
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "2習題 觀念澄清3 [source_type=chapter_exercise | dedupe=f075d382a4bc34dd]",
+          "source_sha256": "a9bd71e3446e44b51135157a61a0927b4eebe4c3593f43eccac735dce6b3a2c5",
+          "type": "series_statements"
+        },
+        {
+          "example": 12722,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題1 [source_type=basic_exercise | dedupe=f9f0a165b239c36e]",
+          "source_sha256": "86cd7a101d31d8932bb2b15c1f187d0a9d1ec496c8ae0ff6ef5b220fb160360e",
+          "type": "arithmetic_series_items"
+        },
+        {
+          "example": 12723,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題2 [source_type=basic_exercise | dedupe=e5ac186f078c889d]",
+          "source_sha256": "2e0c7250b0b2271920c75c7123337ce9f7cedc93c7d3d32cebff7e35b0d7740f",
+          "type": "arithmetic_series_relation"
+        },
+        {
+          "example": 12724,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題3 [source_type=basic_exercise | dedupe=09a226ce5e7119a3]",
+          "source_sha256": "087dfd8d293476db7ab9a3e5d17c3d2b058c2729d509634d49fe466989f82e8e",
+          "type": "arithmetic_series_relation"
+        },
+        {
+          "example": 12725,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題4 [source_type=basic_exercise | dedupe=9dc5fa050dfcb01d]",
+          "source_sha256": "e5f7325f170a4c1eddef2a07446eaaf8be45836b39a2740dc7096db43c2d0f81",
+          "type": "geometric_series_items"
+        },
+        {
+          "example": 12726,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題5 [source_type=basic_exercise | dedupe=3154cc3f66f51242]",
+          "source_sha256": "a25a45e5730eaf61cb6af64b417ef703a5dc38aa26f43aa755efe899848a1cea",
+          "type": "geometric_series_relation"
+        },
+        {
+          "example": 12727,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題6 [source_type=basic_exercise | dedupe=620bc93fab22eb18]",
+          "source_sha256": "53491644b3c1483df4edd526e3c20959bf56499a4244badedcd657ff300485cd",
+          "reference_only": "source_only_no_verified_variant"
+        },
+        {
+          "example": 12728,
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題7 [source_type=basic_exercise | dedupe=54949813f0ab3441]",
+          "source_sha256": "118c396715befce600aa063fa2c72e95b005b80cdef6d923e4e86eb10bf16e88",
+          "type": "partial_sum_terms"
+        },
+        {
+          "example": 12741,
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "2習題 基礎題8 [source_type=basic_exercise | dedupe=6d9faa65df0af53d]",
+          "source_sha256": "1c170d70810fbf2693d7bb1d378664629b8d45312b84c231fd2c39de916af44d",
+          "type": "power_sums"
+        },
+        {
+          "example": 12729,
+          "skill": "gh_Series",
+          "source_label": "2習題 進階題9 [source_type=advanced_exercise | dedupe=3ad412e63bb3fd60]",
+          "source_sha256": "8190b0d8141f369175a0520f7ce8ec9de65021f8971625d66772d7667e4e90b3",
+          "type": "arithmetic_series_relation"
+        },
+        {
+          "example": 12742,
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "2習題 進階題10 [source_type=advanced_exercise | dedupe=e28069072b51d5d5]",
+          "source_sha256": "cb36850e97cc932033875c41cfbf01c2c8b481f269715ef334aab98f30d8634c",
+          "type": "power_sums"
+        },
+        {
+          "example": 12730,
+          "skill": "gh_Series",
+          "source_label": "2習題 進階題11 [source_type=advanced_exercise | dedupe=75a5c2ccae888755]",
+          "source_sha256": "1f05e22548995c56920edd3dae2e113e6e00a7b1a370594fd36df204a8f0cfa2",
+          "type": "geometric_series_relation"
+        },
+        {
+          "example": 12743,
+          "skill": "gh_Series",
+          "source_label": "2習題 進階題12 [source_type=advanced_exercise | dedupe=4b1c697e6a7dae8a]",
+          "source_sha256": "b112994af9119fc52da9eb4584802fbc3889d157d85a0cfa8bdbb710ce02acfc",
+          "type": "geometric_series_relation"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12727,
+          "skill": "gh_Series",
+          "reason": "source_only_no_verified_variant"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元3 計數原理",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_LogicAndSets": {
+          "reference_only_skill": true
+        },
+        "gh_CountingPrinciples": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12763,
+          "skill": "gh_LogicAndSets",
+          "source_label": "3習題 觀念澄清1 [source_type=chapter_exercise | dedupe=58bacb5bf3629cdc]",
+          "source_sha256": "8261b09b995895cf79e7f0ddaca4cc45443dc47747d07bacc5dc27802082c6b9",
+          "type": "proposition_truth"
+        },
+        {
+          "example": 12764,
+          "skill": "gh_LogicAndSets",
+          "source_label": "3習題 觀念澄清2 [source_type=chapter_exercise | dedupe=7213ee954ac61fe5]",
+          "source_sha256": "118f21108b84ead663ffd97e34042a43bdb8b8dfac0ca7ba81ecd963eba1bd2a",
+          "type": "implication_truth"
+        },
+        {
+          "example": 12765,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 觀念澄清3 [source_type=chapter_exercise | dedupe=a835e4f16fd50ac6]",
+          "source_sha256": "f63a9be40cfe67158505c3e3f6b97ea393a338adaa612659740fdd4f228d2434",
+          "type": "region_pairs_claim"
+        },
+        {
+          "example": 12766,
+          "skill": "gh_LogicAndSets",
+          "source_label": "3習題 基礎題1 [source_type=basic_exercise | dedupe=42fafc8638b862ba]",
+          "source_sha256": "7909d904ff14d4ef35091635149af12c87aa563442ee30381b23d989cff8dc20",
+          "type": "finite_set_operations"
+        },
+        {
+          "example": 12767,
+          "skill": "gh_LogicAndSets",
+          "source_label": "3習題 基礎題2 [source_type=basic_exercise | dedupe=ace2c62f190e2843]",
+          "source_sha256": "9b9b6a7be51e393b07bb4794b07f8bb1eb9abb49c7c6e37dcdbd03eb65b086f6",
+          "type": "equation_root_sets"
+        },
+        {
+          "example": 12768,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 基礎題3 [source_type=basic_exercise | dedupe=f6a6bd98f6d244f5]",
+          "source_sha256": "7d1c64835972e2a53a44d8310c3a36cf59962a198c89f6f56989268c044cb66e",
+          "type": "coin_toss_sequences"
+        },
+        {
+          "example": 12769,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 基礎題4 [source_type=basic_exercise | dedupe=c71d32d25f1a816a]",
+          "source_sha256": "22e13f594f5bba80c66b4c67c9fbde08afb1043a1c1887b6254673809fb15e56",
+          "type": "grade_selection"
+        },
+        {
+          "example": 12770,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 基礎題5 [source_type=basic_exercise | dedupe=57e9131370d4013d]",
+          "source_sha256": "a5617ec996cbe64d3140f4cfbb1d1bb65a35776ffc16b959fe3c8cf931a867d7",
+          "type": "two_set_counting"
+        },
+        {
+          "example": 12771,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 基礎題6 [source_type=basic_exercise | dedupe=3449db923d798c06]",
+          "source_sha256": "5f07956b1730c3be9067126fb2aa1133611b995d43f1953fc768d1533bcc8e89",
+          "type": "three_set_counting"
+        },
+        {
+          "example": 12772,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 進階題7 [source_type=advanced_exercise | dedupe=766d9362ef0dcc30]",
+          "source_sha256": "2f179f8da8e721e48df68a5bbcee341e29ef8c277ddc597b7d054fe0920a6ee6",
+          "type": "two_set_counting"
+        },
+        {
+          "example": 12773,
+          "skill": "gh_CountingPrinciples",
+          "source_label": "3習題 進階題8 [source_type=advanced_exercise | dedupe=4a7b7dc528b2a973]",
+          "source_sha256": "51c9a01048ee897f9573b2ef130081c17225e9f89a27368703d40ec30ec62217",
+          "type": "tiling_count"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元4 排列",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_LinearPermutation": {
+          "reference_only_skill": true
+        },
+        "gh_PermutationWithIdenticalItems": {
+          "reference_only_skill": true
+        },
+        "gh_RepeatedPermutation": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12784,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 觀念澄清1 [source_type=chapter_exercise | dedupe=77644c1301e17235]",
+          "source_sha256": "f72ee76db9d8b76fabc7a59b6cba3189235ab13d13c9e4c637f9b2c2550336e7",
+          "type": "counting_claim"
+        },
+        {
+          "example": 12785,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 觀念澄清2 [source_type=chapter_exercise | dedupe=ab9c031704d9cee9]",
+          "source_sha256": "eba74943969681db2ccdde9afeaf793b394c44245433f37816422ea1c397294f",
+          "type": "counting_claim"
+        },
+        {
+          "example": 12799,
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 觀念澄清3 [source_type=chapter_exercise | dedupe=ce94d11b9f1e8ab9]",
+          "source_sha256": "b5e46b2ff0807d216369710cd2b174719e87f27bc61ced14c3c8df0035b3c018",
+          "type": "counting_claim"
+        },
+        {
+          "example": 12808,
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 觀念澄清4 [source_type=chapter_exercise | dedupe=242a09e966446c59]",
+          "source_sha256": "bb5f6276b5fc9eab69c5539a6fa8c4f4ac04e6623ae280d743412cec6b65de58",
+          "type": "counting_claim"
+        },
+        {
+          "example": 12786,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題1 [source_type=basic_exercise | dedupe=304ae87fad905698]",
+          "source_sha256": "5c44bfafec21583b84a1c29aa81018b62563ec77e28496650ed91d5896ee66cf",
+          "type": "selected_arrangement"
+        },
+        {
+          "example": 12787,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題2 [source_type=basic_exercise | dedupe=65f5336633fad527]",
+          "source_sha256": "483566441619b6b6d1085cf8c8a306567e1602cb4fd353e27681d9469d5eb432",
+          "type": "distinct_digit_numbers"
+        },
+        {
+          "example": 12800,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題3 [source_type=basic_exercise | dedupe=2be621d6888bea96]",
+          "source_sha256": "316fc9cff9401f69c4bf5175b2d5b1d051a68cea63c39fc007f84f9b95fd28ca",
+          "type": "colored_distinct_items",
+          "generator_skill": "gh_PermutationWithIdenticalItems"
+        },
+        {
+          "example": 12788,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題4 [source_type=basic_exercise | dedupe=5938dfb2d812e744]",
+          "source_sha256": "dca287809cb1be8a7bc0132acff81663418494a23109cb10d0e36af9357b5e9f",
+          "type": "restricted_assignment"
+        },
+        {
+          "example": 12809,
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 基礎題5 [source_type=basic_exercise | dedupe=89a859e331c9b7d3]",
+          "source_sha256": "afac751b9ae6553eef1cfb50689b537fecb59e53c5c11a4ed1b8d012a97b810c",
+          "type": "identical_arrangement"
+        },
+        {
+          "example": 12801,
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 基礎題6 [source_type=basic_exercise | dedupe=079474ecc88b88ca]",
+          "source_sha256": "8d4cac1d65fc363e02da58f22074518b63e07453de56ebeec294bb799d120da8",
+          "reference_only": "source_only_no_verified_variant"
+        },
+        {
+          "example": 12810,
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 基礎題7 [source_type=basic_exercise | dedupe=6a4a411e0edcf30c]",
+          "source_sha256": "4c68e543e2335e4aade5963b24f0c87c8405226232d6f17a3a9d1b6ab85549c9",
+          "type": "distribute_distinct"
+        },
+        {
+          "example": 12789,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題8 [source_type=basic_exercise | dedupe=4b595e72e30ffb84]",
+          "source_sha256": "2bd5ad5a6f39aef8223053a3d660443848e901b80a510b444056944d7a1157f6",
+          "type": "ends_from_group"
+        },
+        {
+          "example": 12790,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題9 [source_type=basic_exercise | dedupe=d9407698eaeaee89]",
+          "source_sha256": "def1297e33aff43f7fe466cea76b5d7d233e38e73ec5c5a8e370c3812e5da795",
+          "type": "ends_and_block"
+        },
+        {
+          "example": 12811,
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 進階題10 [source_type=advanced_exercise | dedupe=abd60ca1a5554cba]",
+          "source_sha256": "59511f981ec915cb51d1d1bfa7486eac48d0dae4846556be624aa64e263106df",
+          "type": "distribute_distinct"
+        },
+        {
+          "example": 12802,
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 進階題11 [source_type=advanced_exercise | dedupe=712df5e7f5f714be]",
+          "source_sha256": "d24d2cbcc1f05aaff48a7c264dfcee8b24190f71fe14e32f727bad6618b0360e",
+          "type": "line_walk"
+        },
+        {
+          "example": 12791,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 進階題12 [source_type=advanced_exercise | dedupe=291b89eb5f816060]",
+          "source_sha256": "8162c5d18129f6557c959d19ff0b6d0c3d9312788d6f825a1ad695e0ce935719",
+          "type": "fixed_order_insertion"
+        },
+        {
+          "example": 12792,
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 進階題13 [source_type=advanced_exercise | dedupe=a5e9ae99e1e01562]",
+          "source_sha256": "7bc1e29a07d070a8677a0974b32e926a28460ee906b4f7e90c767de831644fc3",
+          "type": "relative_order_three"
+        },
+        {
+          "example": 12803,
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 進階題14 [source_type=advanced_exercise | dedupe=4ab1efa3bbc33cc3]",
+          "source_sha256": "c86fd5070245947c77538e21f2d913207f17c3affebbe47afa6233a64bfaee41",
+          "type": "column_shooting_order"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12801,
+          "skill": "gh_PermutationWithIdenticalItems",
+          "reason": "source_only_no_verified_variant"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元5 組合",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_Combination": {
+          "reference_only_skill": true
+        },
+        "gh_BinomialTheorem": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12823,
+          "skill": "gh_Combination",
+          "source_label": "5習題 觀念澄清1 [source_type=chapter_exercise | dedupe=9982342010fe90e4]",
+          "source_sha256": "8ab516492f37168754a63f7fbe40f4237726654b84372762f3fcc1e5bd3695dd",
+          "type": "combination_claim"
+        },
+        {
+          "example": 12824,
+          "skill": "gh_Combination",
+          "source_label": "5習題 觀念澄清2 [source_type=chapter_exercise | dedupe=1e0a33b1c4058c57]",
+          "source_sha256": "b858e5e28c84319964520cfbdf1261410185b9ff2b88dd69f0a1fad6ce8652a5",
+          "type": "combination_claim"
+        },
+        {
+          "example": 12825,
+          "skill": "gh_Combination",
+          "source_label": "5習題 觀念澄清3 [source_type=chapter_exercise | dedupe=e439b7672ee28c6c]",
+          "source_sha256": "f673cb95a0ef7de0d19ab9d6c291382fca987814706340b794e401e6f004f820",
+          "type": "combination_claim"
+        },
+        {
+          "example": 12840,
+          "skill": "gh_BinomialTheorem",
+          "source_label": "5習題 觀念澄清4 [source_type=chapter_exercise | dedupe=1c6f371e58647b41]",
+          "source_sha256": "ccf438482764952bf9053fc4091cd4791ddd94fe03cff97cbf7c18a98768010d",
+          "type": "combination_claim"
+        },
+        {
+          "example": 12826,
+          "skill": "gh_Combination",
+          "source_label": "5習題 基礎題1 [source_type=basic_exercise | dedupe=bc93f478fb5a7961]",
+          "source_sha256": "9e7cfebd53ed6281ef46b4e9445f523037037eca1085fd3ab4349b183073b0bc",
+          "type": "pair_count"
+        },
+        {
+          "example": 12827,
+          "skill": "gh_Combination",
+          "source_label": "5習題 基礎題2 [source_type=basic_exercise | dedupe=f20c414b9ebb7c1d]",
+          "source_sha256": "d8744bf093022a5dc6200437cf66f5fc292dd258c42264e390f4cbfabd04dcbc",
+          "type": "sequential_selection"
+        },
+        {
+          "example": 12828,
+          "skill": "gh_Combination",
+          "source_label": "5習題 基礎題3 [source_type=basic_exercise | dedupe=0f9a2466d0a10c52]",
+          "source_sha256": "459dbfebd089cb4095cb18d855eac4a05c3c00c0a584718b405c4fa55e10d67a",
+          "type": "gender_committee"
+        },
+        {
+          "example": 12829,
+          "skill": "gh_Combination",
+          "source_label": "5習題 基礎題4 [source_type=basic_exercise | dedupe=75044bc8062a310a]",
+          "source_sha256": "195992e8c6a2828f45cc8a1e91bd8316038f7a8c940f02c5504d4b2a532d4d6d",
+          "type": "paired_group_assignment"
+        },
+        {
+          "example": 12830,
+          "skill": "gh_Combination",
+          "source_label": "5習題 基礎題5 [source_type=basic_exercise | dedupe=661faf0a00880e57]",
+          "source_sha256": "2bc7a9506cba403c76fa66de925641bf703aa039a272acbdf987141c05c8ad1c",
+          "type": "surjective_distribution"
+        },
+        {
+          "example": 12847,
+          "skill": "gh_BinomialTheorem",
+          "source_label": "5習題 基礎題6 [source_type=basic_exercise | dedupe=001ecebb0ff7a1de]",
+          "source_sha256": "564418673ae865f5a09ee099adc387e7d1c84a40f15a6cc6e5e8d41a24cd7953",
+          "type": "general_term_coefficient"
+        },
+        {
+          "example": 12841,
+          "skill": "gh_BinomialTheorem",
+          "source_label": "5習題 基礎題7 [source_type=basic_exercise | dedupe=02672853a93dae2f]",
+          "source_sha256": "4ef75cffad657d660d9ef4c990fc31c8422edc0d5b091d92d6992e7b559fe5cc",
+          "type": "binomial_sum_bound"
+        },
+        {
+          "example": 12831,
+          "skill": "gh_Combination",
+          "source_label": "5習題 進階題8 [source_type=advanced_exercise | dedupe=ab9bcdf703d7464a]",
+          "source_sha256": "b5f9268872bce0248353feb9242c52880157b2fded060c9ca82d9eb052bbe488",
+          "type": "pair_count"
+        },
+        {
+          "example": 12832,
+          "skill": "gh_Combination",
+          "source_label": "5習題 進階題9 [source_type=advanced_exercise | dedupe=68ce98aec305ba4e]",
+          "source_sha256": "3eb97a2372db4ff34f301f5b97d17effb57e2d54cb1262376b9a72998e5955e9",
+          "type": "parity_sum_selection"
+        },
+        {
+          "example": 12833,
+          "skill": "gh_Combination",
+          "source_label": "5習題 進階題10 [source_type=advanced_exercise | dedupe=1dd8a28866a113ba]",
+          "source_sha256": "eb447b4b22c5578aa9a74ba2bed8f8494f12eccb434a1afc5a50f32be1fc3e27",
+          "type": "multiset_select_arrange"
+        },
+        {
+          "example": 12848,
+          "skill": "gh_BinomialTheorem",
+          "source_label": "5習題 進階題11 [source_type=advanced_exercise | dedupe=bc0847ed2cb6d34d]",
+          "source_sha256": "e5a18678552490ec6df25262ab6918f5c81f85aa41423fe19a3b1bb34183b8aa",
+          "type": "coefficient_solve_parameter"
+        },
+        {
+          "example": 12834,
+          "skill": "gh_Combination",
+          "source_label": "5習題 進階題12 [source_type=advanced_exercise | dedupe=3a304875a7b5ee9d]",
+          "source_sha256": "f9a8343e5583597ce274ada05b885309c35beb517174ed17661aa123c65b5806",
+          "reference_only": "source_only_no_verified_variant"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12834,
+          "skill": "gh_Combination",
+          "reason": "source_only_no_verified_variant"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元6 古典機率",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_SampleSpace": {
+          "reference_only_skill": true
+        },
+        "gh_Event": {
+          "reference_only_skill": true
+        },
+        "gh_DefinitionOfClassicalProbability": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12872,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 觀念澄清1 [source_type=chapter_exercise | dedupe=aa76a8bc26ca38c2]",
+          "source_sha256": "a6a45e28c673a0be9a8a47bf0a8ca7375a2247d47293ec9e5a0cc65322c08bd8",
+          "type": "classical_claim"
+        },
+        {
+          "example": 12873,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 觀念澄清2 [source_type=chapter_exercise | dedupe=9ba3f8389b6e049e]",
+          "source_sha256": "2599bf5323b821f1af3b6dd0f870930a95cace141bc18cbf1efc561e826be270",
+          "type": "classical_claim"
+        },
+        {
+          "example": 12874,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 觀念澄清3 [source_type=chapter_exercise | dedupe=62351a8bda10fa05]",
+          "source_sha256": "17ef3907f59f67a98e6b349e6140c6949d40db884655464041855c29cf6e3311",
+          "type": "classical_claim"
+        },
+        {
+          "example": 12853,
+          "skill": "gh_SampleSpace",
+          "source_label": "6習題 基礎題1 [source_type=basic_exercise | dedupe=d661a8bb3c0e0ca7]",
+          "source_sha256": "56bcfea9f6c2e07a83eea1a7fbee0a5769e5660b3a4a3ee933e3e95fb866da27",
+          "type": "coded_event_sets"
+        },
+        {
+          "example": 12854,
+          "skill": "gh_SampleSpace",
+          "source_label": "6習題 基礎題2 [source_type=basic_exercise | dedupe=c15bbd1418d01e60]",
+          "source_sha256": "25993f33ac5a0ee82df41200a12444a6c8f9e9802f03bcf3f45a0f27fabfb2be",
+          "type": "coded_event_sets"
+        },
+        {
+          "example": 12859,
+          "skill": "gh_Event",
+          "source_label": "6習題 基礎題3 [source_type=basic_exercise | dedupe=bc1c6db9b798c858]",
+          "source_sha256": "b860c251ac4f4e2e7db5e303d4124532cdc45c2104fc89a148746a0992e865aa",
+          "type": "event_relation"
+        },
+        {
+          "example": 12875,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 基礎題4 [source_type=basic_exercise | dedupe=478a75dee670ebd5]",
+          "source_sha256": "2cb5afa36a1d25bff3c53e04e3082b846aec5ec703f9fad497faaba29c4f5d31",
+          "type": "dice_count_probability"
+        },
+        {
+          "example": 12876,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 基礎題5 [source_type=basic_exercise | dedupe=2e6b5c8a7ea1c15f]",
+          "source_sha256": "e8fc53755559427b6ef5a3ca9eecec679fdbcf164272660ea635d67edb8809ec",
+          "type": "dice_count_probability"
+        },
+        {
+          "example": 12877,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 基礎題6 [source_type=basic_exercise | dedupe=1153222c43064b44]",
+          "source_sha256": "5ea9eb8e1cfac489a9dd6a9216c3424d58095d8fa0b9e0dc1c816f880910511e",
+          "type": "urn_draw_probability"
+        },
+        {
+          "example": 12878,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 基礎題7 [source_type=basic_exercise | dedupe=74e39c3ac8d18c9f]",
+          "source_sha256": "b128c9f9cdc567152af5dd2bc13a3b608e52839941ca9bbd523a33f6e5c979a1",
+          "type": "urn_draw_probability"
+        },
+        {
+          "example": 12879,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 基礎題8 [source_type=basic_exercise | dedupe=395c4184321d6040]",
+          "source_sha256": "c229f1eedbffb1735fa772af11a7f6bcb8f200de1b3ac66617d325cd7a618a59",
+          "type": "uniform_draw_probability"
+        },
+        {
+          "example": 12880,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 基礎題9 [source_type=basic_exercise | dedupe=e4192e6d015144eb]",
+          "source_sha256": "31576516c9a0d6375b6983cff5067c051b1180efe0d6de20c0ca66ff2a87096c",
+          "type": "urn_draw_probability"
+        },
+        {
+          "example": 12881,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 進階題10 [source_type=advanced_exercise | dedupe=8ad45a26b0541e33]",
+          "source_sha256": "9d4014d85ab428ffaea60b877ac6e7f521bc07592cfd1083f76bd10ee1ed3dc8",
+          "type": "dice_count_probability"
+        },
+        {
+          "example": 12882,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 進階題11 [source_type=advanced_exercise | dedupe=5429abe65bf4f27c]",
+          "source_sha256": "86a17a4fca2eaa672b4ba39d74d0af586814416053ec8ec9aeec9978e4a729b6",
+          "type": "urn_draw_probability"
+        },
+        {
+          "example": 12883,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 進階題12 [source_type=advanced_exercise | dedupe=34044d5e04cc3cde]",
+          "source_sha256": "1b3ad4270342cf6945cf1d2b2af7ada214b3467356d17b8635921c980f8b0157",
+          "type": "password_guess"
+        },
+        {
+          "example": 12884,
+          "skill": "gh_DefinitionOfClassicalProbability",
+          "source_label": "6習題 進階題13 [source_type=advanced_exercise | dedupe=07087a9771fddcc2]",
+          "source_sha256": "19d87c53b82dcdf7dfd6b58dab21fbd4dfac78b4ed4dd441be052518c51adb09",
+          "type": "solve_urn_count"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元7 數學期望值",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_MathematicalExpectation": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12901,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 觀念澄清1 [source_type=chapter_exercise | dedupe=9b6df3a02bf47d6d]",
+          "source_sha256": "ea114f4f3ee5dae89725934f273ec6e301a9494c7c78855581e093a57eef5895",
+          "type": "expectation_claim"
+        },
+        {
+          "example": 12902,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 觀念澄清2 [source_type=chapter_exercise | dedupe=77d1f57cd158de7c]",
+          "source_sha256": "6e2200de99edb0e69e98571c7049d12bf5b92fb84c842409917d4d42b8023fcd",
+          "type": "expectation_claim"
+        },
+        {
+          "example": 12903,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 基礎題1 [source_type=basic_exercise | dedupe=e28e7f140f9e92a2]",
+          "source_sha256": "a5e65b2e606ab5e1da4d6d8620c366bf8ee7143f3063bb754da8ec6fdcfa30f4",
+          "type": "die_payout_expectation"
+        },
+        {
+          "example": 12904,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 基礎題2 [source_type=basic_exercise | dedupe=e232fd0302810405]",
+          "source_sha256": "772d6c747f8bdb31a2545006f9b5fcb8ddd3d743dd10c1d7ae7dddc31991b56e",
+          "type": "urn_draw_expectation"
+        },
+        {
+          "example": 12905,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 基礎題3 [source_type=basic_exercise | dedupe=3df73f0a311e1f4c]",
+          "source_sha256": "3663ffd48bd90a70e2df6f5d60eb8bd5ee0663dc2ee5fa5ffc0450519b2d85f5",
+          "type": "urn_draw_expectation"
+        },
+        {
+          "example": 12906,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 基礎題4 [source_type=basic_exercise | dedupe=184f4f73ead0f0b6]",
+          "source_sha256": "dae58ad610d1b1f8f3d128cb182945b41073f881c9875249cbf8efb5d30b240f",
+          "type": "urn_draw_expectation"
+        },
+        {
+          "example": 12907,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 基礎題5 [source_type=basic_exercise | dedupe=825a5b1be081a7ce]",
+          "source_sha256": "f3f05dc9d3985ca8d5e1a07a6b37ebcb55903911736b972511d889dbb9480e0e",
+          "type": "single_die_game"
+        },
+        {
+          "example": 12908,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 基礎題6 [source_type=basic_exercise | dedupe=6edfdd40a5882ab6]",
+          "source_sha256": "987b1351c0fb09d0293f6e252af297f8dd8903550142e438890fa0c7a98e3908",
+          "type": "insurance_expectation"
+        },
+        {
+          "example": 12909,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 進階題7 [source_type=advanced_exercise | dedupe=0e2d030b5c13f173]",
+          "source_sha256": "4fc89deca8f317040be65f030e4a8e4ada24744c7f5265ab6a8362851fc810ce",
+          "type": "multiple_choice_guess_expectation"
+        },
+        {
+          "example": 12910,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 進階題8 [source_type=advanced_exercise | dedupe=1f544980249e75bb]",
+          "source_sha256": "c645225348440e907e6b3c1c8f4dc1a91b6f99fb066fe21e999626226db8409b",
+          "type": "lottery_expectation"
+        },
+        {
+          "example": 12911,
+          "skill": "gh_MathematicalExpectation",
+          "source_label": "7習題 進階題9 [source_type=advanced_exercise | dedupe=ebcf94d558ffce15]",
+          "source_sha256": "f8958c31f2a1ffb05d5964987da9cf88ac594bb9d900511d88420c5d61081107",
+          "type": "prize_ball_expectation"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元8 一維數據分析",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_Mean": {
+          "reference_only_skill": true
+        },
+        "gh_VarianceAndStandardDeviation": {
+          "reference_only_skill": true
+        },
+        "gh_DataScalingAndShifting": {
+          "reference_only_skill": true
+        },
+        "gh_MedianAndPercentiles": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12931,
+          "skill": "gh_Mean",
+          "source_label": "8習題 觀念澄清1 [source_type=chapter_exercise | dedupe=b669fb734857bd53]",
+          "source_sha256": "cd5bfaa31c48665d7ebf1e9222e276646104c5bd8a7feb6683ea190829d447b0",
+          "type": "true_false_stat"
+        },
+        {
+          "example": 12932,
+          "skill": "gh_VarianceAndStandardDeviation",
+          "source_label": "8習題 觀念澄清2 [source_type=chapter_exercise | dedupe=8f71271811ffb985]",
+          "source_sha256": "ac32d0ad23d85c3df86c5c10282fcce555bcc219e4e74e3e2856f6433b45a863",
+          "type": "true_false_stat"
+        },
+        {
+          "example": 12933,
+          "skill": "gh_DataScalingAndShifting",
+          "source_label": "8習題 觀念澄清3 [source_type=chapter_exercise | dedupe=32fc7276ca8dbc27]",
+          "source_sha256": "30235202af96de80b9e3b5a686d23aec2dbc91e5e02f6e00f39998d4410c1d51",
+          "type": "true_false_stat"
+        },
+        {
+          "example": 12934,
+          "skill": "gh_MedianAndPercentiles",
+          "source_label": "8習題 觀念澄清4 [source_type=chapter_exercise | dedupe=5088d5ee884d732e]",
+          "source_sha256": "a1f252fb88a51b17b3e699b7ab2b89c4c489ab649ab1f654e0838cae5a1163ab",
+          "type": "true_false_stat"
+        },
+        {
+          "example": 12935,
+          "skill": "gh_MedianAndPercentiles",
+          "source_label": "8習題 基礎題1 [source_type=basic_exercise | dedupe=5d1e0896663efe12]",
+          "source_sha256": "bb8eefd8bcfb79fc4ca5b4c00bcc246c4ec825a348f2958ada841a6375bb348c",
+          "type": "list_summary_stats"
+        },
+        {
+          "example": 12936,
+          "skill": "gh_Mean",
+          "source_label": "8習題 基礎題2 [source_type=basic_exercise | dedupe=b760dd05e49625dc]",
+          "source_sha256": "f50fb63a03eac132946b07c0f7f460214b4ae476e47299e53f87ceea71a71bbd",
+          "type": "weighted_mean_unknown"
+        },
+        {
+          "example": 12937,
+          "skill": "gh_Mean",
+          "source_label": "8習題 基礎題3 [source_type=basic_exercise | dedupe=a3d1cb4407b68780]",
+          "source_sha256": "e8e14ea5302db5cffa73f1030c8ba2fd77f654f9d798e31513b323db90e6381a",
+          "type": "geometric_growth_mean"
+        },
+        {
+          "example": 12938,
+          "skill": "gh_VarianceAndStandardDeviation",
+          "source_label": "8習題 基礎題4 [source_type=basic_exercise | dedupe=cb8086f7d47dd950]",
+          "source_sha256": "c92b9d969055096337a242856eb5cfce332156cd20783c3be9aa93f226f8c47c",
+          "type": "standard_deviation"
+        },
+        {
+          "example": 12939,
+          "skill": "gh_DataScalingAndShifting",
+          "source_label": "8習題 基礎題5 [source_type=basic_exercise | dedupe=abfb1b79cc390db9]",
+          "source_sha256": "89f51eb96d04fe62b2b364e235d1f86ec3ef9f67079d745471bce1c7a06ca51a",
+          "type": "linear_find_scale_sd"
+        },
+        {
+          "example": 12946,
+          "skill": "gh_MedianAndPercentiles",
+          "source_label": "8習題 進階題6 [source_type=advanced_exercise | dedupe=57eca2768dce55cc]",
+          "source_sha256": "12cb8a75c1e99f1d8becdf4a2ea20e0d09603dbede803c66ccfa704ca77d4f6b",
+          "type": "statement_selection"
+        },
+        {
+          "example": 12940,
+          "skill": "gh_VarianceAndStandardDeviation",
+          "source_label": "8習題 進階題7 [source_type=advanced_exercise | dedupe=0f360ea40b9df41c]",
+          "source_sha256": "cb6911e60af1bfe052e632d27745f3aaa1498179cd63186bffd79c24dbe6b1dd",
+          "type": "unknown_given_sd"
+        },
+        {
+          "example": 12941,
+          "skill": "gh_DataScalingAndShifting",
+          "source_label": "8習題 進階題8 [source_type=advanced_exercise | dedupe=c7cd6890e7cd2267]",
+          "source_sha256": "42e1ca70e7a63c6204a512e2cb6d88af820313bdf5fe44d2c096a210f83da8f6",
+          "type": "statement_selection"
+        }
+      ],
+      "reference_only": []
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元9 二維數據分析",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_CorrelationCoefficient": {
+          "reference_only_skill": true
+        },
+        "gh_LeastSquaresMethodAndRegressionLine": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12949,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 觀念澄清1 [source_type=chapter_exercise | dedupe=92407dda3bbe8452]",
+          "source_sha256": "22381392c9550b715df4d8681eb99795484c2bdb7cdce7bcee325bdea5b23638",
+          "type": "true_false_bivariate"
+        },
+        {
+          "example": 12955,
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 觀念澄清2 [source_type=chapter_exercise | dedupe=f7c940a3c2b99ef2]",
+          "source_sha256": "b4a1bb08e6c71190b6c7ff9d920090170d30c7db90f4c3d94197cb953c90afcc",
+          "type": "true_false_bivariate"
+        },
+        {
+          "example": 12956,
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 觀念澄清3 [source_type=chapter_exercise | dedupe=aeafb1c2e6607c4e]",
+          "source_sha256": "de4ce8cb962549745da6023d1eeee6d3ec9af8c3b6c48d07d86168b41f1d1c9a",
+          "type": "true_false_bivariate"
+        },
+        {
+          "example": 12957,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 觀念澄清4 [source_type=chapter_exercise | dedupe=827c62709be8390f]",
+          "source_sha256": "b65c79e9a16b7e81a5373526ef586e4a134adaef228f855dc4126ac3dd855ef2",
+          "type": "true_false_bivariate"
+        },
+        {
+          "example": 12958,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 觀念澄清5 [source_type=chapter_exercise | dedupe=67eb6ef9a2c4e446]",
+          "source_sha256": "62a69dfad9ff5b02af7d172b188f57c37ef19960a2f94da2673540231d583b5f",
+          "type": "true_false_bivariate"
+        },
+        {
+          "example": 12959,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 基礎題1 [source_type=basic_exercise | dedupe=1568f917a1a6a848]",
+          "source_sha256": "9a77ec0ed20ec8fc23439013ec1d9c67b2872841ba90f1ba444193f514652a36",
+          "type": "correlation_remove_point"
+        },
+        {
+          "example": 12960,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 基礎題2 [source_type=basic_exercise | dedupe=5adf3c5428a36a96]",
+          "source_sha256": "24455f46c51a66699cb8fd1a201c03f11258d024851a9023aa1528a6617ed7fa",
+          "reference_only": "source_only_no_verified_variant"
+        },
+        {
+          "example": 12968,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 基礎題3 [source_type=basic_exercise | dedupe=03f0abc0d0f554c0]",
+          "source_sha256": "1bd7353e6fc8b76549b37f8e38d4e76f55297dc05082fae8007d6cbd3c367fc5",
+          "type": "correlation_from_table"
+        },
+        {
+          "example": 12969,
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 基礎題4 [source_type=basic_exercise | dedupe=a18b8ec3ce9777d5]",
+          "source_sha256": "80c5c074e55e880d2127d754f3633035ae118707bb89123f0cd6126222ea1218",
+          "type": "regression_from_table"
+        },
+        {
+          "example": 12970,
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 基礎題5 [source_type=basic_exercise | dedupe=46c6345e0dcf25a3]",
+          "source_sha256": "c7264aed8ed26edcb20c6e5ebae4c229412076a38b45ba71316c9145c35e8728",
+          "type": "regression_line_unknown_intercept"
+        },
+        {
+          "example": 12971,
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 進階題6 [source_type=advanced_exercise | dedupe=a3326bdf8fb3dffc]",
+          "source_sha256": "8d6759c5037c9710d09fa341d99f67fae4254ed612bcb5c01898a520fb99dd06",
+          "type": "regression_statement_selection"
+        },
+        {
+          "example": 12972,
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 進階題7 [source_type=advanced_exercise | dedupe=2350f332b1068db2]",
+          "source_sha256": "4be15bb2965ce51c997cb1763bfca0183c758c8faa388d5330c44e97616c09cd",
+          "type": "correlation_rescale"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12960,
+          "skill": "gh_CorrelationCoefficient",
+          "reason": "source_only_no_verified_variant"
+        }
+      ]
+    }
+  ]
+}

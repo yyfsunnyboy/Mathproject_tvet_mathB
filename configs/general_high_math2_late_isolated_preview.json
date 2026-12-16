@@ -1,0 +1,967 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元10 直角三角形的三角比",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_AcuteAngleTrigonometricRatios": {
+          "reference_only_skill": true
+        },
+        "gh_BasicTrigonometricIdentities": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 1551,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 觀念澄清",
+          "source_sha256": "794d561f5ce0a5d029507d2a2d6b0febecf88b2e3fc072da6653779e93c30b04",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1552,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 基礎題 1",
+          "source_sha256": "71a7dff3a77292a7e326bbf29ece6d1693fbeeb12909fe767fd9719ac17856a0",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1553,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 基礎題 2",
+          "source_sha256": "8b0ed52df6ae47497eafd54ecab9ed14f6f338caebe42b706bce9944b90184b9",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1554,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 基礎題 3",
+          "source_sha256": "63b321e1e8c017d099880996d8b6ee41acda36c19ef448e4f63a55687938a1fc",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1555,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 基礎題 4",
+          "source_sha256": "f2e85db4dd0e1504dd62461bf9bdcd74eee3a90f226f5e7b343394427baee3aa",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1556,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 基礎題 5",
+          "source_sha256": "d9f64d3f3c73e62c2df05a19b3d694429195886e8e4975f9436fec33dd3e36b3",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1557,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 基礎題 6",
+          "source_sha256": "30c6110bf40fc7954f74019c97c4f85039d36bca31f3299210c2b67f463d3096",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1558,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 進階題 7",
+          "source_sha256": "3ef4d8696289ece4952fcd95f7f6eccb7ba8afb98cf127a79b95662cd377aa0b",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1559,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 進階題 8",
+          "source_sha256": "4c7fd22ddd1b5d225eefc9e0c88cde447652e024c95837a3a5a1a902e79a99ff",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1560,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 進階題 9",
+          "source_sha256": "3472dc978584749f7e92435950cc44fe6a68b1c12644748f206d4b611f4ff14a",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1561,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "習題 進階題 10",
+          "source_sha256": "8f255e8421cb7a498f437591aee9a1e63f381bef740a10ccfa185394b0c71da4",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 1551,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1552,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1553,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1554,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1555,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1556,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1557,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1558,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1559,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1560,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1561,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "reason": "late_unit_textbook_review_only"
+        }
+      ],
+      "in_class": [
+        {
+          "example": 2101002,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "隨堂練習2",
+          "source_sha256": "2782be2afc463bdb22b507cfefbfe4f84f7aa41ce5919632cb03f1b6d19d3c9c",
+          "requires_source_image": false,
+          "solution_sha256": "ae3eea6bc22d770f1c6e48c2cef1c9b0e22b32f465d17a34279ddfd9fd94d70b"
+        },
+        {
+          "example": 2101003,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "隨堂練習3",
+          "source_sha256": "38e625331680d3c427c071ce090342c9668bd89f850d2f4db8efc057fb6f9b0f",
+          "requires_source_image": false,
+          "solution_sha256": "431ed591486029cd0988f74059a10c9167a52ec5f4d60f5ed9ee658b88b236a7"
+        },
+        {
+          "example": 2101004,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "隨堂練習4",
+          "source_sha256": "ec10261d08649344d678e6e92d9434efe36b81a03c71196549d7d00de8b08c09",
+          "requires_source_image": false,
+          "solution_sha256": "6b1d816f682d14492de00d0d9aec0a8d26975e1bab1c7e17e6f41605103aa447"
+        },
+        {
+          "example": 2101006,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "隨堂練習6",
+          "source_sha256": "325cb2c045318d95b3728a1900cb725619da793afcd68391c892a1c31232afa6",
+          "requires_source_image": false,
+          "solution_sha256": "3f92d8c7c596490ec0a14e2f9538615d3c8993fa2ac25b916ced3843b6f49fa6"
+        },
+        {
+          "example": 2101007,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "隨堂練習7",
+          "source_sha256": "9dfff2ac4a291528ce9dd9dcc58edbceb3bd57c09518e5f55439586a1277288b",
+          "requires_source_image": false,
+          "solution_sha256": "d42cd8e2bc08f31100d7fc32872bfc71b551c4275ce9f5a813ba54e5a41d4439"
+        },
+        {
+          "example": 2101008,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "隨堂練習8",
+          "source_sha256": "5ad8b04e6301eca8bbb3d96e1e2ebd2c29e346180f372e54408dc6b1e66c1cfa",
+          "requires_source_image": false,
+          "solution_sha256": "5ef0703d708db3958e70556278e0c5e8933a93dd1c1f8b53d775263aa2912db8"
+        },
+        {
+          "example": 2101009,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "隨堂練習9",
+          "source_sha256": "b8aaddc7572bf236213dc56d9bd29d0308f08b04d2c3f3a8f9b4b9bc77db31a1",
+          "requires_source_image": false,
+          "solution_sha256": "c51e37ef5a51059e4fd6522b6863adaf6b5fa141043b167adb6e4de1b1f64337"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元11 廣義角三角比與極坐標",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_GeneralizedAngle": {
+          "reference_only_skill": true
+        },
+        "gh_TrigonometricRatiosOfGeneralizedAngles": {
+          "reference_only_skill": true
+        },
+        "gh_ConversionFormulasForTrigonometricRatios": {
+          "reference_only_skill": true
+        },
+        "gh_ConversionBetweenRectangularAndPolarCoordinates": {
+          "reference_only_skill": true
+        },
+        "gh_ComprehensiveExercises": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 1579,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 觀念澄清 1",
+          "source_sha256": "665f9a0c0bf499f8ddefd4c7a0dc23e56f505ae83b67eac3da8cc6d38811720f",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1580,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 觀念澄清 2",
+          "source_sha256": "e332134a3421449850bee1bcf084ebe64c939dbdb28e06b4d6c60afc3e241683",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1581,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 觀念澄清 3",
+          "source_sha256": "339de2b4d94c74cf0f036fc2c4cb3307a233131fbc35f0d34bedf250a10e77af",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1582,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 觀念澄清 4",
+          "source_sha256": "1e3624c1f032240d904867f9b2f9b146a34205496b19801f4d42711dea9e3905",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1583,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 觀念澄清 5",
+          "source_sha256": "55fe8746c810926235811583fb1efb1fc909ef1bb73ffc1841d3445a520affcb",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1584,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 基礎題 1(1)",
+          "source_sha256": "2b738e300f44efe59678660b728f429c2a0afbc32fc46522850989c5a21f8ad7",
+          "reference_only": "late_unit_textbook_review_only",
+          "aliases": [
+            {
+              "example": 1585,
+              "skill": "gh_ComprehensiveExercises",
+              "source_label": "習題 基礎題 1(2)",
+              "source_sha256": "86103b931ba02c198d6d27d97fadde78051c8259d7bc51f7d9f83c8e9365df1e"
+            }
+          ]
+        },
+        {
+          "example": 2101152,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題2",
+          "source_sha256": "8069523ffec62e35ea9edfe98c4130af01403e04657fa698122b3944a7ddf3af",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101153,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題3",
+          "source_sha256": "8f650180c0789e561ca7a7e4b7174ec63deffe98e38393059c78effb7b088826",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101154,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題4",
+          "source_sha256": "dc5fcd7378c4a8fafce184ba4bb104f65ddbc5f02d2ae0d941c02e10a8530e0d",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101155,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 基礎題5",
+          "source_sha256": "3dee2d4eddf30e14676dd9ac5ae264de6e789bcc3c88e5e93ac104836a72654a",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101156,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 基礎題6",
+          "source_sha256": "6513afc51b803214bda5e2b77df400fe35204d91093131f2cb0e2e34c9037911",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101157,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 基礎題7",
+          "source_sha256": "6bf3c98475fc83bcc2040b18f9a3639525e7785e54aeb9db486e5498575d30ad",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1586,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 基礎題 8(1)",
+          "source_sha256": "daea4c7a6ff1ba6ff9fa52d346097211b64a4745dfbe04306750085ccd2580db",
+          "reference_only": "late_unit_textbook_review_only",
+          "aliases": [
+            {
+              "example": 1587,
+              "skill": "gh_ComprehensiveExercises",
+              "source_label": "習題 基礎題 8(2)",
+              "source_sha256": "dcc54cde241946305a55c1900032986ef1c2f1e9e7331c962985b559bd43a8fb"
+            }
+          ]
+        },
+        {
+          "example": 2101159,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 進階題9",
+          "source_sha256": "84e999b4c39dd786ecd2565bb0414e8b0413e0a144cb9a544b4aaf2a2e7c7f88",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101160,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 進階題10",
+          "source_sha256": "b9f164d1ff9f2e8acff874c5490bf134b4d0b18978f00b509f0890abad8386e5",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101161,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 進階題11",
+          "source_sha256": "669a494ebd4be8acccdc23d54ab94c83f0179ec38e9ceb8f6481b09fbab4071a",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101162,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "11習題 進階題12",
+          "source_sha256": "316907b31149d9cba98f4def6e1bbebf52177ca2a731e48ce50c7aa87b6d0787",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1588,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 進階題 13",
+          "source_sha256": "eee764b5d0dae3c9aacdd8a64adf873a47ea2a6753c5c5bf0838b033bd20eca8",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1589,
+          "skill": "gh_ComprehensiveExercises",
+          "source_label": "習題 進階題 14",
+          "source_sha256": "71baceea0c49c8c4f64b491b536b3ce1dcd91dee79e34b7c37e224969d5ff521",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 1579,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1580,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1581,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1582,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1583,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1584,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101152,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101153,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101154,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101155,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101156,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101157,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1586,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101159,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101160,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101161,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101162,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1588,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1589,
+          "skill": "gh_ComprehensiveExercises",
+          "reason": "late_unit_textbook_review_only"
+        }
+      ],
+      "in_class": [
+        {
+          "example": 2101102,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "隨堂練習2",
+          "source_sha256": "5b33e53a1dfe60cb73c775b3eddf40afc7a2f9c65f66ba3ef853de3cb9431c39",
+          "requires_source_image": false,
+          "solution_sha256": "06a812c94b0b51ac6cdc71243868c1c3092424dccec80633af1f0defb043620f"
+        },
+        {
+          "example": 2101103,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "隨堂練習3",
+          "source_sha256": "116c892fea84e8aa682b4aed4a3774b76cc77066c1221baa439333001685e92d",
+          "requires_source_image": false,
+          "solution_sha256": "39dc2fe8752641c3b84d4794791b6b55fb379d593e8e6678d981857b3465cfff"
+        },
+        {
+          "example": 2101104,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "隨堂練習4",
+          "source_sha256": "e77746f7c5954a2ebfe40a2f185e28944ed0c65df705bb3d11e1e31e3b58eab0",
+          "requires_source_image": false,
+          "solution_sha256": "59d35936eb98bbe2feb449bb0b86779d4c4bc2f9a7cbdbc96c36c00fa1c267a2"
+        },
+        {
+          "example": 2101106,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習6",
+          "source_sha256": "dfd523d75dc8127344e329342ec873f8c68604e915bb8fa260ade44ebdc1978b",
+          "requires_source_image": false,
+          "solution_sha256": "728a823c4cfb0c926dd90a524b46028e8f45c19949dfd8eb39f89abbb772d715"
+        },
+        {
+          "example": 2101107,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習7",
+          "source_sha256": "3d42d111b9949f2a8cbf15f4910ee70ee3bb4a640192d4ee21650b709cac854b",
+          "requires_source_image": false,
+          "solution_sha256": "491b7a334d529d4c901fde8062b2f5a676199ca8e2d7c20fb46029f9f6136afe"
+        },
+        {
+          "example": 2101108,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習8",
+          "source_sha256": "a3f41f6c7161ca44de0a8380ce70bac52f42f08668664f009bb4f3b7b229f16b",
+          "requires_source_image": false,
+          "solution_sha256": "a60429290e356bb2873c7dbaf9df14ca181c726897df17ef4d3b058ddfb843dc"
+        },
+        {
+          "example": 2101109,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習9",
+          "source_sha256": "834e955ca6d784ae0eff03a3e764004acd1f1d016b817c39b06bff198db12a99",
+          "requires_source_image": false,
+          "solution_sha256": "c3bf73cbc0e02044c55a19b15b56c349da07f93e848fd5ceb6744757a4388512"
+        },
+        {
+          "example": 2101110,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習10",
+          "source_sha256": "509f722003a9fa72421f0b9fbc8a8a33273db688ada6c26570013d6f88e45dc1",
+          "requires_source_image": false,
+          "solution_sha256": "c7d81e4995371283cb8b8475e72ed815ccd4000d48ebd31f0c15669011b4e367"
+        },
+        {
+          "example": 2101111,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習11",
+          "source_sha256": "86025ad4e3a2b85351ba08dc0412cc96048345c55d9e4ee3821958d2b54bd67c",
+          "requires_source_image": false,
+          "solution_sha256": "95a7c1c50c51348110c756579196a0e4905e16a62bdfee6b32d6ce9eb3df6a8a"
+        },
+        {
+          "example": 2101112,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "隨堂練習12",
+          "source_sha256": "831da3f18542e317bb3ff7ec2d0e591bbe4922dd5f2b9c72a00138b2901b7da2",
+          "requires_source_image": false,
+          "solution_sha256": "1fc9d5672d64f55d8fe421ea5b8ca0a6bf29280f89b4e6b2a52e1222bd6c748f"
+        },
+        {
+          "example": 2101114,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "隨堂練習14",
+          "source_sha256": "4610e42661bbeaa7fe791907f2d0597a98d22a4c8823aa2d5e4ead6b997414e8",
+          "requires_source_image": false,
+          "solution_sha256": "1222e02d08d19a752f1b090572a63f5013f2fc12bfab155df05548c87c14c04c"
+        },
+        {
+          "example": 2101116,
+          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+          "source_label": "隨堂練習16",
+          "source_sha256": "582d6974326a18ca293f8b0e1b1ac7f9ebeca170021b6dd57b98f92bd26b0c99",
+          "requires_source_image": false,
+          "solution_sha256": "1ef834a853fbe0fd2ee54cfb7e70e1473a5115452c01409db7a4f94909ae629b"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元12 三角比的性質",
+      "publisher": "longteng",
+      "status": "released",
+      "chapter_only": true,
+      "skills": {
+        "gh_TriangleAreaFormula": {
+          "reference_only_skill": true
+        },
+        "gh_SineRule": {
+          "reference_only_skill": true
+        },
+        "gh_CosineRule": {
+          "reference_only_skill": true
+        },
+        "gh_HeronsFormula": {
+          "reference_only_skill": true
+        },
+        "gh_AngleOfInclination": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 1593,
+          "skill": "gh_TriangleAreaFormula",
+          "source_label": "習題 觀念澄清(1)",
+          "source_sha256": "99103edc95a133fa37c46c7c1d896d4b6c562426c39a28b032cc0e83b5223d6b",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1600,
+          "skill": "gh_SineRule",
+          "source_label": "習題 觀念澄清(2)",
+          "source_sha256": "c028087b51789eac51efd3da81d622b3ada28425f3217baf0a8d5d91c52b6ce9",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1601,
+          "skill": "gh_SineRule",
+          "source_label": "習題 觀念澄清(3)",
+          "source_sha256": "91e66a5853ec10bcaafb2a064fc00d9730d51b19aa21b85e578a5cc03942ea27",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1614,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 觀念澄清(4)",
+          "source_sha256": "139dfcf28b0d33694cceb89bc97ad5c02eadfaeece173063a07018c6e813230a",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1615,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 觀念澄清(5)",
+          "source_sha256": "babe68fb1e705aaa5cd9ba766ef83d3fd8deb0a64a70daa040154ad2dfbc2df5",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1594,
+          "skill": "gh_TriangleAreaFormula",
+          "source_label": "習題 1",
+          "source_sha256": "30a2b44193437720db59c9319964ba6ba289f095b40211b6004d987ad04ff60c",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1602,
+          "skill": "gh_SineRule",
+          "source_label": "習題 2",
+          "source_sha256": "ade393dbafb575292cc485d6a2644287f15d2fc31b4eb8c31ccac5d012e89fef",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1603,
+          "skill": "gh_SineRule",
+          "source_label": "習題 3",
+          "source_sha256": "5d12d854adc097b8dda69acf93c7368c7b8209c794f53fca2e6b9c711747f0db",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1616,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 4",
+          "source_sha256": "0b92902283f06aaf3546bcc1b7d388b98e61c73745e30acef9e68d7997d10cbe",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1617,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 5",
+          "source_sha256": "7b9f6b824af73ee3b812c29d5d81e33a1e34a073a2c6b94340731829f760fc6e",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1618,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 6",
+          "source_sha256": "eed74fcbe92c2b5dada1b865462f0816b48984ece94692672c73330c46456c84",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1619,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 7",
+          "source_sha256": "55ec01fff1c44e0ed8535156ec8dab18942eed274bab7eb40e1a3a0b4e79142d",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1626,
+          "skill": "gh_HeronsFormula",
+          "source_label": "習題 8",
+          "source_sha256": "b8005392384bfb9744bdba0824bc6c70c9c57d8d5649a0e7ae7e56e453f794d3",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1604,
+          "skill": "gh_SineRule",
+          "source_label": "習題 9",
+          "source_sha256": "0c948366c4f463e4426468987b4e63be1ee98d8f091f7a35046b61491a980d61",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1605,
+          "skill": "gh_SineRule",
+          "source_label": "習題 10",
+          "source_sha256": "8392a7344a6c388d4c50d158c4366f82460a6172e53114c8d148c50f69eee147",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1629,
+          "skill": "gh_AngleOfInclination",
+          "source_label": "習題 11",
+          "source_sha256": "9380855d11083d99678ca60fd67acb7f7fa6966ec1540919d3c2e70228148399",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1620,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 12",
+          "source_sha256": "f34df646bf6e920340009706359b57e166f4e62d0b34ebeec5995cdb9b289dc6",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1595,
+          "skill": "gh_TriangleAreaFormula",
+          "source_label": "習題 13",
+          "source_sha256": "4a7b832abedfe1dc48f7d2a9cd88f1b69444f7bd06dd009c4cd82c7fcbcf6372",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1621,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 14",
+          "source_sha256": "eee35b18177d50fee3051e855e63a0b7645430a249a2aa12114e3f80bbb3ce7c",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1622,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 15",
+          "source_sha256": "45001991a2d345eb01ea011e8a3dd5171d292f7b2e5cb503be7b964a1cd93944",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        },
+        {
+          "example": 1606,
+          "skill": "gh_SineRule",
+          "source_label": "習題 16",
+          "source_sha256": "ba81045acd39d14d9938742459664b1d549d7a8f1aa92274cf5d9e59f761be68",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1623,
+          "skill": "gh_CosineRule",
+          "source_label": "習題 17",
+          "source_sha256": "8456b9314b5ab2abd7b7606e096c11afb9cec8a6cf7de89f585ad752c33855c1",
+          "reference_only": "late_unit_textbook_review_only",
+          "requires_source_image": true
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 1593,
+          "skill": "gh_TriangleAreaFormula",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1600,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1601,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1614,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1615,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1594,
+          "skill": "gh_TriangleAreaFormula",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1602,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1603,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1616,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1617,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1618,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1619,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1626,
+          "skill": "gh_HeronsFormula",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1604,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1605,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1629,
+          "skill": "gh_AngleOfInclination",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1620,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1595,
+          "skill": "gh_TriangleAreaFormula",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1621,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1622,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1606,
+          "skill": "gh_SineRule",
+          "reason": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 1623,
+          "skill": "gh_CosineRule",
+          "reason": "late_unit_textbook_review_only"
+        }
+      ],
+      "in_class": [
+        {
+          "example": 2101202,
+          "skill": "gh_TriangleAreaFormula",
+          "source_label": "隨堂練習2",
+          "source_sha256": "597116aa9670c7e8a4e1fcb00cca91fdeecad4300750b3139cc41cc20ff22cec",
+          "requires_source_image": false,
+          "solution_sha256": "c6beb866dccfe7e893f9e673f49f6f101ebfd6a53fec9ffc77f5bc5ff448da48"
+        },
+        {
+          "example": 2101204,
+          "skill": "gh_SineRule",
+          "source_label": "隨堂練習4",
+          "source_sha256": "044f315c42e50f965ac0d395f96f0a975a8b31f10c947edf0b484b4d4e1033de",
+          "requires_source_image": false,
+          "solution_sha256": "f632fcdf6966084d5c36ded752f23cd9889437dc31db52bc9cf92ffa126ad30e"
+        },
+        {
+          "example": 2101205,
+          "skill": "gh_SineRule",
+          "source_label": "隨堂練習5",
+          "source_sha256": "aa1d197e4c0deff8ce037dd0869ddf206aeb731889a71e6d57864490dc836bd4",
+          "requires_source_image": false,
+          "solution_sha256": "c02547e3e823aa499227dc6a1fb354000804ab3f5deddfdffabcbd0c48385745"
+        },
+        {
+          "example": 2101207,
+          "skill": "gh_CosineRule",
+          "source_label": "隨堂練習7",
+          "source_sha256": "979b0303ba5071639084197ce5d85dc98742831370e12c45e1ee92f60fe2517d",
+          "requires_source_image": false,
+          "solution_sha256": "d690cf507161f32a6c4e13f52a81146c3194ed3aac7657e889d52424644e674b"
+        },
+        {
+          "example": 2101208,
+          "skill": "gh_CosineRule",
+          "source_label": "隨堂練習8",
+          "source_sha256": "34ff3ebd9355fa2635a14e5741c760883a8c0ef1a7e0bee9b60384ef5d031cb5",
+          "requires_source_image": false,
+          "solution_sha256": "1c636c15826fd6187eea22ff1083eadd6b15a2c1141c1ad2db5cc2cc309d45d3"
+        },
+        {
+          "example": 2101209,
+          "skill": "gh_CosineRule",
+          "source_label": "隨堂練習9",
+          "source_sha256": "59d644d6af837bb5f863b4f92d0461cd5db5d806830c6af6a968807e8ca9cee8",
+          "requires_source_image": true,
+          "figure_sha256": "689efa4b2d364db2d15bc401ca91aba3a8de6d9e005cf6eb695bc9eec395db80",
+          "solution_sha256": "7112e7f501c6ce394d0ae60346ad35521a77d7003b44d3e4a8fe06f7188897cc"
+        },
+        {
+          "example": 2101210,
+          "skill": "gh_CosineRule",
+          "source_label": "隨堂練習10",
+          "source_sha256": "fc4cf97dd34abaf7c68d396bdd70641e972c2b3606f5fd454a376796a0722b25",
+          "requires_source_image": false,
+          "solution_sha256": "7d8264edaffe0ec4c7c72873c6f7e1af7b2b180d34dbe6664584fb0a43b8d3d2"
+        },
+        {
+          "example": 2101211,
+          "skill": "gh_CosineRule",
+          "source_label": "隨堂練習11",
+          "source_sha256": "c1395c85a80d675e8462f7d8f3702d7727cc129e3f785d03d1b88c579963c873",
+          "requires_source_image": false,
+          "solution_sha256": "f8eb1a47b6de18ef6e4fb94d82ef2db46d6f244ce36ca9d234c7aa28368a786a"
+        },
+        {
+          "example": 2101214,
+          "skill": "gh_AngleOfInclination",
+          "source_label": "隨堂練習14",
+          "source_sha256": "acd35d3f38d23bcd6aaf33de75efb843da1ab04040d86f068e2ede0d10d7f951",
+          "requires_source_image": false,
+          "solution_sha256": "bfd39b491c9c830cd50e3052fea0a09f5b61cab8f33f03446b48d80be2346ded"
+        }
+      ]
+    }
+  ]
+}

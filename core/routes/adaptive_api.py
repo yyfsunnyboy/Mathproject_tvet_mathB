@@ -330,6 +330,7 @@ def ai_check_handwriting():
 
     ctx = HandwritingCheckContext(
         question_uid=str(runtime.get("question_uid") or ""),
+        component_id=str(runtime.get("component_id") or ""),
         skill_id=str(runtime.get("skill_id") or runtime.get("skill") or ""),
         question_text=str(runtime.get("question_text") or runtime.get("question") or ""),
         problem_type_id=str(runtime.get("problem_type_id") or ""),

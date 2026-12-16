@@ -570,6 +570,10 @@ def _build_textbook_example_practice_response(
     from core.fixed_textbook_practice import entry_for_row
 
     fixed = entry_for_row(te)  # reviewed fixed practice (graded with an independent oracle, or ungraded with a reference solution)
+    if fixed and fixed.get("math2_late_reference"):
+        assets = assets + fixed.get("math2_source_media", [])
+        if fixed.get("math2_requires_source_image") and not assets:
+            stem = "本題需要教材原圖；圖檔尚未接入，請先查看課本原題。"
     fixed_graded = bool(fixed and fixed["mode"] == "graded")
     if fixed_graded:
         answer = fixed["answer"] if isinstance(fixed["answer"], dict) else str(fixed["answer"])  # multi_part: per-part keys
@@ -1317,17 +1321,32 @@ def _general_high_chapter_worksheet(unit):
         if standalone_blocked(dependency):
             return _render_chapter_practice_index(context, None, "教材原題")
         question = compose_practice_stem(dependency, source.problem_text)
+        assets = merge_image_assets(list_student_image_assets_from_notes(source.notes), dependency)
         from core.fixed_textbook_practice import math2_preview_reference_for_row
 
         reference = math2_preview_reference_for_row(source) or {}
         steps = reference.get("reference_solution") or source.detailed_solution or ""
+        if slot["reference_only"] == "late_unit_textbook_review_only":
+            # Chapter policy separately verifies every primary/alias stem against the
+            # source manifest; alias parts never consume a second chapter position.
+            if slot.get("aliases"):
+                stems = [source.problem_text]
+                for alias in slot["aliases"]:
+                    part = db.session.get(TextbookExample, alias["example"])
+                    stems.append(part.problem_text)
+                    assets = assets + list_student_image_assets_from_notes(part.notes)
+                question = "\\n".join(f"({i}) {stem}" for i, stem in enumerate(stems, 1))
+            if slot.get("requires_source_image") and not assets:
+                question = "本題需要教材原圖；圖檔尚未接入，請先查看課本原題。"
+            if not str(steps).strip() or str(steps).strip() in {"-", "無", "0"}:
+                steps = "本題尚無已核對的參考解法，請參閱課本或請教老師。"
         if slot["reference_only"] == "fixed_statement_no_verified_variant" and source.id == 12491:
             steps = "過圓上一點的直線不一定是切線；在該點與半徑垂直的直線才是切線。"
         return _render_chapter_practice_index(context, (skill, {
             "question_text": question,
             "new_question_text": question,
             "textbook_example_id": source.id,
-            "image_assets": merge_image_assets(list_student_image_assets_from_notes(source.notes), dependency),
+            "image_assets": assets,
             "answer_type": "text",
             "correct_answer": "",
             "graded": False,
@@ -1344,7 +1363,8 @@ def _general_high_chapter_worksheet(unit):
     revisions = dict(session.get("chapter_assessment_revisions") or {})
     counters = (revisions.get(key) or "").ljust(total, "0")
     previous = alphabet.index(counters[pos - 1])
-    module = import_module(f"skills.{skill}")
+    generator_skill = slot.get("generator_skill", skill) if unit.get("chapter_only") else skill
+    module = import_module(f"skills.{generator_skill}")
 
     def generate(revision):
         token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
@@ -1354,6 +1374,8 @@ def _general_high_chapter_worksheet(unit):
                 or candidate.get("problem_type_id") != slot["type"]
                 or not candidate.get("question_text") or candidate.get("answer_type") in {"drawing", "ungraded"}):
             raise ValueError("Unexpected workbook variant")
+        if generator_skill != skill:
+            candidate["skill_id"] = skill
         steps = candidate.get("explanation_steps")
         if isinstance(steps, (list, tuple)) and steps:
             candidate["reference_solution"] = list(steps)
@@ -3877,6 +3899,21 @@ def next_question():
         # No generator module: serve existing TextbookExample stems (read-only).
         # Supports optional ?textbook_example_id= for verifying a specific TE.
         _te_id_raw = None if moved or b4_chapter_review else request.args.get("textbook_example_id", type=int)
+        # This Math 2 exercise depends on the preceding textbook chart. In the
+        # reviewed preview deliver its standalone generated version,
+        # with its own matching chart, rather than grade the dependent original.
+        from core.general_high_practice_policy import math2_review_enabled
+        if (
+            _te_id_raw == 12930
+            and skill_id == "gh_VarianceAndStandardDeviation"
+            and math2_review_enabled()
+            and not is_guest_demo()
+            and not requested_component_id
+            and wrapper_loaded
+            and "src_12930" in (getattr(mod, "GENERATOR_KEYS", ()) or ())
+        ):
+            requested_component_id = "src_12930"
+            _te_id_raw = None
         _need_te_fallback = not b4_chapter_review and not (
             is_curriculum_variant(skill_id, problem_type) or is_assessment_variant(skill_id, problem_type)
         ) and (

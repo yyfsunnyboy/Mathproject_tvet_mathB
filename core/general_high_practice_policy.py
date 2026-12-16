@@ -15,6 +15,14 @@ from flask import has_app_context
 STAGE_KEYS = ("basic", "advanced", "assessment")
 
 
+def math2_isolated_preview() -> bool:
+    return os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") == "1"
+
+
+def math2_review_enabled() -> bool:
+    return math2_isolated_preview() or os.environ.get("MATHPROJECT_MATH2_PUBLIC_PREVIEW") == "1"
+
+
 @lru_cache(maxsize=1)
 def _profiles():
     p = Path(__file__).resolve().parent.parent / "configs/general_high_stage_preview.json"
@@ -22,12 +30,26 @@ def _profiles():
     if data["schema"] != 1:
         raise ValueError("Unsupported general-high preview schema")
     units = list(data["units"])
-    # The Math 2 trial is loaded only in a separately started preview process.
-    if os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") == "1":
+    # Existing, verified source slots only on production; synthetic late IDs are isolated.
+    if math2_review_enabled():
         trial = json.loads(p.with_name("general_high_math2_unit1_isolated_preview.json").read_text(encoding="utf8"))
         if trial.get("schema") != 1 or any(u.get("volume") != "數學2" for u in trial.get("units", [])):
             raise ValueError("Invalid Math 2 isolated preview")
         units.extend(trial["units"])
+        names = ["general_high_math2_middle_isolated_preview.json"]
+        if math2_isolated_preview():
+            names.append("general_high_math2_late_isolated_preview.json")
+        for name in names:
+            path = p.with_name(name)
+            if not path.is_file():
+                continue
+            extra = json.loads(path.read_text(encoding="utf8"))
+            if extra.get("schema") != 1 or any(
+                u.get("volume") != "數學2" or u.get("chapter_only") is not True
+                for u in extra["units"]
+            ):
+                raise ValueError("Invalid Math 2 chapter-only preview")
+            units.extend(extra["units"])
     seen = set()
     for unit in units:
         if unit["curriculum"] != "general" or unit["status"] != "released":
@@ -46,14 +68,14 @@ def _profiles():
 
 @lru_cache(maxsize=1)
 def _catalog():
-    return {key: value for unit in _profiles() for key, value in unit["skills"].items()}
+    return {key: value for unit in _profiles() for key, value in unit["skills"].items() if not unit.get("chapter_only")}
 
 
 def general_high_chapter_preview(volume: str, chapter: str):
     for unit in _profiles():
-        if unit["volume"] == volume and unit["unit"] == chapter and any(
+        if unit["volume"] == volume and unit["unit"] == chapter and (unit.get("chapter_only") or any(
             general_high_preview_enabled(sid) for sid in unit["skills"]
-        ):
+        )):
             return unit
     return None
 
@@ -66,6 +88,8 @@ def checked_general_high_worksheet(unit):
     rows = TextbookExample.query.filter_by(
         source_curriculum=unit["curriculum"], source_volume=unit["volume"], source_chapter=unit["unit"]
     ).all()
+    if unit.get("chapter_only"):
+        return _checked_math2_preview_slots(unit, rows)
     labels = {}
     for row in rows:
         match = re.match(r"^\s*\d+\s*習題\s*(觀念澄清|觀念題|基礎題|進階題)\s*(\d+)", row.source_description or "")
@@ -79,7 +103,11 @@ def checked_general_high_worksheet(unit):
                          for row in unit.get("reference_only", [])}
     for row in slots:
         number, skill = row["example"], row["skill"]
-        if labels[number][2] != skill:
+        old_owner = labels[number][2]
+        reviewed_move = (unit["volume"], unit["unit"], number, old_owner, skill) == (
+            "數學2", "單元1 數列與遞迴關係", 12697, "gh_RecursiveRelation", "gh_Sequence",
+        )
+        if old_owner != skill and not reviewed_move:
             raise ValueError("Worksheet Skill ownership changed")
         if row.get("reference_only"):
             if (reference_sources.get((number, skill)) != row["reference_only"]
@@ -90,6 +118,39 @@ def checked_general_high_worksheet(unit):
         declared = general_high_stage_routes(skill).get(row.get("mastery_type", kind))
         if not declared or declared[0] != "assessment" or f"src_{number}" not in declared[1]:
             raise ValueError("Worksheet assessment component is not routable")
+    return tuple(slots)
+
+
+def _checked_math2_preview_slots(unit, rows):
+    """Check source fidelity without promoting unreviewed mastery stages."""
+    from collections import Counter
+    from core.fixed_textbook_practice import stem_sha256
+
+    actual = {row.id: row for row in rows if "習題" in (row.source_description or "")}
+    slots = unit["worksheet"]
+    all_ids = [x["example"] for slot in slots for x in (slot, *slot.get("aliases", []))]
+    if Counter(all_ids) != Counter(list(actual)):
+        raise ValueError("Math 2 chapter differs from reviewed worksheet slots")
+    references = {(x["example"], x["skill"], x["reason"]) for x in unit.get("reference_only", [])}
+    for slot in slots:
+        legacy_owner = slot.get("generator_skill")
+        if legacy_owner is not None and (
+            unit["unit"], slot["example"], legacy_owner, slot["skill"], slot.get("type"),
+        ) != ("單元4 排列", 12800, "gh_PermutationWithIdenticalItems", "gh_LinearPermutation", "colored_distinct_items"):
+            raise ValueError("Unreviewed Math 2 generator owner correction")
+        for entry in (slot, *slot.get("aliases", [])):
+            row = actual[entry["example"]]
+            owner = legacy_owner if entry is slot and legacy_owner else entry.get("skill", slot["skill"])
+            if (row.source_description != entry["source_label"]
+                    or stem_sha256(row.problem_text) != entry["source_sha256"]
+                    or row.skill_id != owner):
+                raise ValueError("Math 2 chapter source changed")
+        if slot.get("reference_only"):
+            if ((slot["example"], slot["skill"], slot["reference_only"]) not in references
+                    or "type" in slot or "mastery_type" in slot):
+                raise ValueError("Unreviewed Math 2 reference")
+        elif not slot.get("type") or slot.get("aliases"):
+            raise ValueError("Unvalidated Math 2 generated slot")
     return tuple(slots)
 
 
@@ -152,6 +213,14 @@ def _validated_routes(skill_id: str):
             allowed = {item["component_id"] for item in pool.get(operation, [])}
             projection = group.get("projection")
             projection_rules = {
+                "math2_arithmetic_reconstruct": ("gh_Sequence", "arithmetic_from_terms", "basic",
+                                                 {12667}, "_arithmetic_reconstruct"),
+                "math2_first_negative": ("gh_Sequence", "arithmetic_from_terms", "advanced",
+                                         {12667}, "_first_negative"),
+                "math2_growth_threshold": ("gh_RecursiveRelation", "recurrence_from_process", "advanced",
+                                            {12687}, "_growth_threshold"),
+                "math2_positive_ratio": ("gh_Sequence", "progression_three_numbers", "advanced",
+                                         {12671}, "_positive_ratio"),
                 "half_plane_foundation": ("gh_LinearInequalityInTwoVariables", "graph_inequality_system", "basic",
                                           {12425, 12426, 12428, 12429}, "_foundation"),
                 "reflected_path": ("gh_ParallelAndPerpendicularLines", "solve_line_constructions", "advanced",

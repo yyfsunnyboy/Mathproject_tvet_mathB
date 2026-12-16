@@ -14,16 +14,33 @@
             "lesson_12667_terms_from_formula": {
               "operation": "sequence_terms_from_formula",
               "examples": [
-                12667,
-                12672
+                12667
               ]
             },
             "lesson_12669_geometric_progression_terms_and_index": {
               "operation": "geometric_from_terms",
               "examples": [
-                12669,
+                12669
+              ]
+            },
+            "lesson_12672_quadratic_alternating_terms": {
+              "operation": "sequence_terms_from_formula",
+              "examples": [
+                12672
+              ]
+            },
+            "lesson_12674_negative_geometric_progression": {
+              "operation": "geometric_from_terms",
+              "examples": [
                 12674
               ]
+            },
+            "lesson_12667_arithmetic_reconstruct": {
+              "operation": "arithmetic_from_terms",
+              "examples": [
+                12667
+              ],
+              "projection": "math2_arithmetic_reconstruct"
             }
           },
           "advanced": {
@@ -31,12 +48,6 @@
               "operation": "figure_path_pattern",
               "examples": [
                 12668
-              ]
-            },
-            "lesson_12673_finger_counting": {
-              "operation": "finger_counting_cycle",
-              "examples": [
-                12673
               ]
             },
             "lesson_12670_geometric_relations": {
@@ -62,6 +73,20 @@
               "examples": [
                 12676
               ]
+            },
+            "lesson_12667_first_negative": {
+              "operation": "arithmetic_from_terms",
+              "examples": [
+                12667
+              ],
+              "projection": "math2_first_negative"
+            },
+            "lesson_12671_positive_ratio": {
+              "operation": "progression_three_numbers",
+              "examples": [
+                12671
+              ],
+              "projection": "math2_positive_ratio"
             }
           }
         },
@@ -94,6 +119,13 @@
               "examples": [
                 12692
               ]
+            },
+            "lesson_12687_growth_threshold": {
+              "operation": "recurrence_from_process",
+              "examples": [
+                12687
+              ],
+              "projection": "math2_growth_threshold"
             }
           }
         },
@@ -174,7 +206,7 @@
         },
         {
           "example": 12697,
-          "skill": "gh_RecursiveRelation",
+          "skill": "gh_Sequence",
           "type": "progression_three_numbers",
           "mastery_type": "worksheet_src_12697_slot"
         },
@@ -202,6 +234,11 @@
         }
       ],
       "reference_only": [
+        {
+          "example": 12673,
+          "skill": "gh_Sequence",
+          "reason": "user_confirmed_original_with_figure"
+        },
         {
           "example": 12686,
           "skill": "gh_RecursiveRelation",
