@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "entries": {
+    "12686": {
+      "mode": "ungraded",
+      "skill_id": "gh_RecursiveRelation",
+      "label": "例題6",
+      "problem_text_sha256": "70a5d596a3a3934cf6cdf83583306084105035061ee22491a8e4f2085b51e551",
+      "reference_solution": [
+        "黑色連成一排。第 n 圖是在上一圖端點多接 1 塊黑地磚，外圍白磚淨增 4 塊。故首項 6、公差 4，第 50 圖為 6+49×4=202。"
+      ]
+    },
+    "12694": {
+      "mode": "ungraded",
+      "skill_id": "gh_RecursiveRelation",
+      "label": "1習題 基礎題5",
+      "problem_text_sha256": "69ea16a9a1ee5ef90d1f84182b24314f79da1ca1953c7702d9ad8554a8719d45",
+      "reference_solution": [
+        "第 n 圖有三列、2n+1 欄且有 n 塊黑地磚。白地磚為 3(2n+1)−n=5n+3，故首項 8、每次增加 5，第 40 圖有 203 塊。"
+      ]
+    },
+    "12696": {
+      "mode": "ungraded",
+      "skill_id": "gh_RecursiveRelation",
+      "label": "1習題 基礎題7",
+      "problem_text_sha256": "a6caf20eef7e0a562fee7986c1412a65cfabfe8e4370ab413e145a6cb38d5319",
+      "reference_solution": [
+        "首項 a₁=1。若 aₖ=k，則 aₖ₊₁=((k+1)/k)·k=k+1。由歸納法，所有正整數 n 都有 aₙ=n。"
+      ]
+    },
+    "12698": {
+      "mode": "ungraded",
+      "skill_id": "gh_RecursiveRelation",
+      "label": "1習題 進階題9",
+      "problem_text_sha256": "ece5098367cfd676c58801139f9557afa3d516da9bf05b92945cbc7c9fa92cf3",
+      "reference_solution": [
+        "逐圖按魚頭數完整圖案：第一圖 6 尾、第二圖 10 尾、第三圖 14 尾；向右接一段時增 2 紅與 2 白，共增 4 尾。第四圖有 18 尾。首項 6、公差 4，得 aₙ=4n+2。"
+      ]
+    },
+    "12700": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "例題9",
+      "problem_text_sha256": "b9a7e79641ee03b16a14908ea0a8dd9f9687e5d5751e4aef2b04b6e0ad10ff6f",
+      "reference_solution": [
+        "n=1 時 1/2 符合公式。假設 aₖ=k/(k+1)，代入後 aₖ₊₁=1/(2−k/(k+1))=(k+1)/(k+2)，故各項成立。"
+      ]
+    },
+    "12701": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "例題10",
+      "problem_text_sha256": "266b690ffae9bcb84912f34320d9f576cc0902ece0d15b9ea77c2f0295835224",
+      "reference_solution": [
+        "首項 4+2=6。若 4ᵏ+2 是 6 的倍數，則下一項 4ᵏ⁺¹+2=4(4ᵏ+2)−6 仍為 6 的倍數。由歸納法得證。"
+      ]
+    },
+    "12702": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "例題11",
+      "problem_text_sha256": "e5767642cb153c6561e62a3c2489f2ee49876733826f19994a1374927034cfd6",
+      "reference_solution": [
+        "依出版社圖形左右兩側的規律，第 4 圖最右的紅色圖案頭朝左上，故選 ①。第一圖 6 隻綠蜥蜴，每接一段多 5 隻；第四圖 21 隻，通項 5n+1。"
+      ]
+    },
+    "12703": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "隨堂練習9",
+      "problem_text_sha256": "33fd3e634621e580f4ce895039c609329eb72e65648378266d959b7fd9f130d6",
+      "reference_solution": [
+        "n=1 代入得 1/2。若 aₖ=1/(k+1)，下一項為 ((k+1)/(k+2))·(1/(k+1))=1/(k+2)。由歸納法得通項。"
+      ]
+    },
+    "12704": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "隨堂練習10",
+      "problem_text_sha256": "a2017f36b587ced8b96d3b4f0b4115b39cdf35f6e0d9eda85113881618c2ad09",
+      "reference_solution": [
+        "首項 9+3=12。若 9ᵏ+3 可被 12 整除，下一項 9ᵏ⁺¹+3=9(9ᵏ+3)−24 仍可被 12 整除。由歸納法得證。"
+      ]
+    },
+    "12705": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "隨堂練習11",
+      "problem_text_sha256": "1f6d1ed695cb839c7b4f923a4b10fe1fe91dfc46cd2e7dfa9e9620365c854335",
+      "reference_solution": [
+        "第 n 圖為邊長 2n 的正方排列，所以總數為 4n²。n≥2 時外圈是 (2n)²−(2n−2)²=8n−4；n=1 四隻也符合。"
+      ]
+    },
+    "12706": {
+      "mode": "ungraded",
+      "skill_id": "gh_MathematicalInduction",
+      "label": "1習題 進階題11",
+      "problem_text_sha256": "b94aac26c6fbce46e3335b3ff4aae8c3d5d28e1d881f01448ac8ba461d94486a",
+      "reference_solution": [
+        "首項 8+6=14。若 8ᵏ+6 是 14 的倍數，則下一項 8ᵏ⁺¹+6=8(8ᵏ+6)−42，仍是 14 的倍數。由歸納法得證。"
+      ]
+    }
+  }
+}

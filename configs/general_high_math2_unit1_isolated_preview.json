@@ -1,0 +1,263 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "curriculum": "general",
+      "volume": "數學2",
+      "unit": "單元1 數列與遞迴關係",
+      "publisher": "longteng",
+      "status": "released",
+      "skills": {
+        "gh_Sequence": {
+          "domain": "sequence.progression",
+          "basic": {
+            "lesson_12667_terms_from_formula": {
+              "operation": "sequence_terms_from_formula",
+              "examples": [
+                12667,
+                12672
+              ]
+            },
+            "lesson_12669_geometric_progression_terms_and_index": {
+              "operation": "geometric_from_terms",
+              "examples": [
+                12669,
+                12674
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12668_figure_path": {
+              "operation": "figure_path_pattern",
+              "examples": [
+                12668
+              ]
+            },
+            "lesson_12673_finger_counting": {
+              "operation": "finger_counting_cycle",
+              "examples": [
+                12673
+              ]
+            },
+            "lesson_12670_geometric_relations": {
+              "operation": "geometric_from_relations",
+              "examples": [
+                12670
+              ]
+            },
+            "lesson_12675_positive_geometric_relations": {
+              "operation": "geometric_from_relations",
+              "examples": [
+                12675
+              ]
+            },
+            "lesson_12671_three_number_mixed_sequences": {
+              "operation": "progression_three_numbers",
+              "examples": [
+                12671
+              ]
+            },
+            "lesson_12676_sequence_index_relationship": {
+              "operation": "progression_three_numbers",
+              "examples": [
+                12676
+              ]
+            }
+          }
+        },
+        "gh_RecursiveRelation": {
+          "domain": "sequence.progression",
+          "basic": {
+            "lesson_12687_geometric_recurrence_and_term": {
+              "operation": "recurrence_from_process",
+              "examples": [
+                12687,
+                12690
+              ]
+            }
+          },
+          "advanced": {
+            "lesson_12688_cumulative_odd_rows": {
+              "operation": "recurrence_from_process",
+              "examples": [
+                12688
+              ]
+            },
+            "lesson_12689_paper_count_and_inverse": {
+              "operation": "recurrence_from_process",
+              "examples": [
+                12689
+              ]
+            },
+            "lesson_12692_triangular_endpoint": {
+              "operation": "recurrence_from_process",
+              "examples": [
+                12692
+              ]
+            }
+          }
+        },
+        "gh_MathematicalInduction": {
+          "reference_only_skill": true
+        }
+      },
+      "worksheet": [
+        {
+          "example": 12677,
+          "skill": "gh_Sequence",
+          "type": "sequence_statements",
+          "mastery_type": "worksheet_src_12677_slot"
+        },
+        {
+          "example": 12678,
+          "skill": "gh_Sequence",
+          "type": "sequence_statements",
+          "mastery_type": "worksheet_src_12678_slot"
+        },
+        {
+          "example": 12679,
+          "skill": "gh_Sequence",
+          "type": "sequence_statements",
+          "mastery_type": "worksheet_src_12679_slot"
+        },
+        {
+          "example": 12693,
+          "skill": "gh_RecursiveRelation",
+          "type": "sequence_statements",
+          "mastery_type": "worksheet_src_12693_slot"
+        },
+        {
+          "example": 12680,
+          "skill": "gh_Sequence",
+          "type": "sequence_statements",
+          "mastery_type": "worksheet_src_12680_slot"
+        },
+        {
+          "example": 12681,
+          "skill": "gh_Sequence",
+          "type": "arithmetic_from_terms",
+          "mastery_type": "worksheet_src_12681_slot"
+        },
+        {
+          "example": 12682,
+          "skill": "gh_Sequence",
+          "type": "geometric_from_relations",
+          "mastery_type": "worksheet_src_12682_slot"
+        },
+        {
+          "example": 12683,
+          "skill": "gh_Sequence",
+          "type": "geometric_from_relations",
+          "mastery_type": "worksheet_src_12683_slot"
+        },
+        {
+          "example": 12684,
+          "skill": "gh_Sequence",
+          "type": "progression_three_numbers",
+          "mastery_type": "worksheet_src_12684_slot"
+        },
+        {
+          "example": 12694,
+          "skill": "gh_RecursiveRelation",
+          "reference_only": "figure_dependent_original"
+        },
+        {
+          "example": 12695,
+          "skill": "gh_RecursiveRelation",
+          "type": "recurrence_from_process",
+          "mastery_type": "worksheet_src_12695_slot"
+        },
+        {
+          "example": 12696,
+          "skill": "gh_RecursiveRelation",
+          "reference_only": "proof_no_verified_checker"
+        },
+        {
+          "example": 12697,
+          "skill": "gh_RecursiveRelation",
+          "type": "progression_three_numbers",
+          "mastery_type": "worksheet_src_12697_slot"
+        },
+        {
+          "example": 12698,
+          "skill": "gh_RecursiveRelation",
+          "reference_only": "figure_dependent_original"
+        },
+        {
+          "example": 12685,
+          "skill": "gh_Sequence",
+          "type": "progression_three_numbers",
+          "mastery_type": "worksheet_src_12685_slot"
+        },
+        {
+          "example": 12706,
+          "skill": "gh_MathematicalInduction",
+          "reference_only": "proof_no_verified_checker"
+        },
+        {
+          "example": 12699,
+          "skill": "gh_RecursiveRelation",
+          "type": "recurrence_from_process",
+          "mastery_type": "worksheet_src_12699_slot"
+        }
+      ],
+      "reference_only": [
+        {
+          "example": 12686,
+          "skill": "gh_RecursiveRelation",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12694,
+          "skill": "gh_RecursiveRelation",
+          "reason": "figure_dependent_original"
+        },
+        {
+          "example": 12696,
+          "skill": "gh_RecursiveRelation",
+          "reason": "proof_no_verified_checker"
+        },
+        {
+          "example": 12698,
+          "skill": "gh_RecursiveRelation",
+          "reason": "figure_dependent_original"
+        },
+        {
+          "example": 12700,
+          "skill": "gh_MathematicalInduction",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12701,
+          "skill": "gh_MathematicalInduction",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12702,
+          "skill": "gh_MathematicalInduction",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12703,
+          "skill": "gh_MathematicalInduction",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12704,
+          "skill": "gh_MathematicalInduction",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12705,
+          "skill": "gh_MathematicalInduction",
+          "reason": "source_reference_not_autograded"
+        },
+        {
+          "example": 12706,
+          "skill": "gh_MathematicalInduction",
+          "reason": "proof_no_verified_checker"
+        }
+      ]
+    }
+  ]
+}

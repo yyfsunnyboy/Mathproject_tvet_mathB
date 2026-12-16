@@ -1317,7 +1317,10 @@ def _general_high_chapter_worksheet(unit):
         if standalone_blocked(dependency):
             return _render_chapter_practice_index(context, None, "教材原題")
         question = compose_practice_stem(dependency, source.problem_text)
-        steps = source.detailed_solution or ""
+        from core.fixed_textbook_practice import math2_preview_reference_for_row
+
+        reference = math2_preview_reference_for_row(source) or {}
+        steps = reference.get("reference_solution") or source.detailed_solution or ""
         if slot["reference_only"] == "fixed_statement_no_verified_variant" and source.id == 12491:
             steps = "過圓上一點的直線不一定是切線；在該點與半徑垂直的直線才是切線。"
         return _render_chapter_practice_index(context, (skill, {

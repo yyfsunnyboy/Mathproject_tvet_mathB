@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +43,30 @@ def load_entries() -> dict[int, dict[str, Any]]:
     return _cache["entries"]
 
 
+@lru_cache(maxsize=1)
+def _math2_reference_entries():
+    path = CONFIG_PATH.with_name("general_high_math2_fixed_reference_preview.json")
+    data = json.loads(path.read_text(encoding="utf8"))
+    if data.get("schema") != 1 or any(
+        entry.get("mode") != "ungraded" for entry in data["entries"].values()
+    ):
+        raise ValueError("Unsafe Math 2 fixed-reference preview")
+    return {int(k): v for k, v in data["entries"].items()}
+
+
+def math2_preview_reference_for_row(row: Any) -> dict[str, Any] | None:
+    if (os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") != "1"
+            or getattr(row, "source_curriculum", "") != "general"
+            or getattr(row, "source_volume", "") != "數學2"
+            or getattr(row, "source_chapter", "") != "單元1 數列與遞迴關係"):
+        return None
+    entry = _math2_reference_entries().get(int(getattr(row, "id", 0) or 0))
+    if (entry and getattr(row, "skill_id", "") == entry.get("skill_id")
+            and stem_sha256(getattr(row, "problem_text", "")) == entry.get("problem_text_sha256")):
+        return entry
+    return None
+
+
 def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
     from core.b4_reviewed_textbook_written import resolve_b4_written_entry
@@ -48,6 +74,8 @@ def entry_for_row(row: Any) -> dict[str, Any] | None:
     b4_entry = resolve_b4_written_entry(row)
     if b4_entry:
         return b4_entry
+    if trial_entry := math2_preview_reference_for_row(row):
+        return trial_entry
     entry = load_entries().get(int(getattr(row, "id", 0) or 0))
     if not entry:
         return None

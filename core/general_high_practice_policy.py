@@ -6,6 +6,7 @@ owns no mathematical operation and never uses a vocational domain.
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -20,8 +21,15 @@ def _profiles():
     data = json.loads(p.read_text(encoding="utf8"))
     if data["schema"] != 1:
         raise ValueError("Unsupported general-high preview schema")
+    units = list(data["units"])
+    # The Math 2 trial is loaded only in a separately started preview process.
+    if os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") == "1":
+        trial = json.loads(p.with_name("general_high_math2_unit1_isolated_preview.json").read_text(encoding="utf8"))
+        if trial.get("schema") != 1 or any(u.get("volume") != "數學2" for u in trial.get("units", [])):
+            raise ValueError("Invalid Math 2 isolated preview")
+        units.extend(trial["units"])
     seen = set()
-    for unit in data["units"]:
+    for unit in units:
         if unit["curriculum"] != "general" or unit["status"] != "released":
             raise ValueError("Invalid general-high release profile")
         for skill, entry in unit["skills"].items():
@@ -33,7 +41,7 @@ def _profiles():
             raise ValueError("Duplicate worksheet position")
         if any(row["skill"] not in unit["skills"] for row in worksheet):
             raise ValueError("Worksheet points outside its unit")
-    return tuple(data["units"])
+    return tuple(units)
 
 
 @lru_cache(maxsize=1)
@@ -90,7 +98,7 @@ def general_high_preview_enabled(skill_id: str) -> bool:
 
     return bool(
         str(skill_id).startswith("gh_") and has_app_context() and not is_guest_demo()
-        and skill_id in _catalog()
+        and skill_id in _catalog() and not _catalog()[skill_id].get("reference_only_skill")
     )
 
 

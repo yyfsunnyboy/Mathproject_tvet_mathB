@@ -1,0 +1,150 @@
+from pathlib import Path
+import json
+import re
+import sqlite3
+
+import pytest
+
+from core.general_high_practice_policy import (
+    _catalog, _profiles, _validated_routes, general_high_chapter_preview,
+    general_high_stage_routes, general_high_preview_enabled,
+)
+
+CHAPTER = "單元1 數列與遞迴關係"
+SKILLS = ("gh_Sequence", "gh_RecursiveRelation", "gh_MathematicalInduction")
+EXPECTED_ORDER = [12677,12678,12679,12693,12680,12681,12682,12683,12684,12694,
+                  12695,12696,12697,12698,12685,12706,12699]
+
+
+@pytest.fixture
+def student(tmp_path, monkeypatch):
+    from app import create_app
+    from config import Config
+    from models import SkillCurriculum, SkillInfo, TextbookExample, User, db
+
+    src = Path(__file__).resolve().parents[1] / "instance/kumon_math.db"
+    if not src.is_file():
+        pytest.skip("Math 2 textbook snapshot not available")
+    with sqlite3.connect(src.as_uri()+"?mode=ro&immutable=1",uri=True) as conn:
+        conn.row_factory = sqlite3.Row
+        rows=[dict(row) for row in conn.execute("""select * from textbook_examples
+            where source_curriculum='general' and source_volume='數學2' and source_chapter=?""",(CHAPTER,))]
+    if len(rows)!=39:
+        pytest.skip("Math 2 Unit 1 source rows not available")
+    monkeypatch.setenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW","1")
+    _profiles.cache_clear()
+    _catalog.cache_clear()
+    _validated_routes.cache_clear()
+    d=tmp_path/"test-math2.db"
+    monkeypatch.setenv("MATHPROJECT_DATABASE_URI", f"sqlite:///{d.as_posix()}")
+    monkeypatch.setattr(Config,"SQLALCHEMY_DATABASE_URI",f"sqlite:///{d.as_posix()}")
+    monkeypatch.setenv("SEED_DB_ONLY","1")
+    monkeypatch.setenv("SECRET_KEY","isolated-math2-unit1-preview-test-key")
+    app=create_app(production=True)
+    app.config.update(TESTING=True,SESSION_COOKIE_SECURE=False)
+    with app.app_context():
+        assert Path(db.engine.url.database).resolve()==d
+        u=User(username="math2_preview_isolated",password_hash="unused",role="student",curriculum_code="general")
+        db.session.add(u)
+        for i,sid in enumerate(SKILLS,1):
+            db.session.add(SkillInfo(skill_id=sid,skill_en_name=sid,skill_ch_name=sid,
+                                     category="math2-test",description="test",gemini_prompt="test",is_active=True))
+            db.session.add(SkillCurriculum(skill_id=sid,curriculum="general",grade=1,volume="數學2",
+                                            chapter=CHAPTER,section=CHAPTER,display_order=i))
+        cols={c.name for c in TextbookExample.__table__.columns}
+        for row in rows:
+            db.session.add(TextbookExample(**{k:v for k,v in row.items() if k in cols}))
+        db.session.commit()
+        uid=int(u.id)
+    client=app.test_client()
+    with client.session_transaction() as sess:
+        sess.update(_user_id=str(uid),_fresh=True,current_curriculum="general")
+    try:
+        yield client
+    finally:
+        _profiles.cache_clear()
+        _catalog.cache_clear()
+        _validated_routes.cache_clear()
+
+
+def test_default_off(monkeypatch):
+    from flask import Flask
+    monkeypatch.delenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW",raising=False)
+    _profiles.cache_clear()
+    _catalog.cache_clear()
+    try:
+        with Flask(__name__).app_context():
+            assert general_high_chapter_preview("數學2",CHAPTER) is None
+            assert any(u["volume"]=="數學1" for u in _profiles())
+    finally:
+        _profiles.cache_clear()
+        _catalog.cache_clear()
+
+
+def test_real_worksheet_route_all_slots_and_separate_stage_ids(student):
+    from _practice_served_question import stored_question
+
+    with student.application.app_context():
+        assert general_high_chapter_preview("數學2",CHAPTER) is not None
+        assert not general_high_preview_enabled(SKILLS[-1])
+        assert not general_high_stage_routes(SKILLS[-1])
+        routes=[general_high_stage_routes(skill) for skill in SKILLS[:2]]
+        assert sum(1 for m in routes for stage,_ in m.values() if stage=="assessment")==13
+        assert sum(1 for m in routes for stage,_ in m.values() if stage=="basic")==3
+        assert sum(1 for m in routes for stage,_ in m.values() if stage=="advanced")==9
+    def question(pos):
+        resp=student.get("/chapter-self-practice",query_string=dict(volume="數學2",chapter=CHAPTER,item=pos))
+        assert resp.status_code==200, (pos,resp.get_data(as_text=True)[:180])
+        raw=resp.get_data(as_text=True)
+        match=re.search(r"const CHAPTER_QUESTION = (\{.*?\}|null);",raw)
+        assert match, pos
+        data=json.loads(match[1])
+        assert data and data["textbook_example_id"]==EXPECTED_ORDER[pos-1],(pos,data)
+        return data
+    before=[]
+    for pos in range(1,18):
+        q=question(pos)
+        if pos in {10,12,14,16}:
+            assert q["graded"] is False,(pos,q)
+            ref=student.post("/check_answer",json=dict(skill_id=q["skill_id"],
+                question_uid=q["question_uid"],reference_only=True)).get_json()
+            assert ref["graded"] is False and ref["reference_solution"], (pos,ref)
+        else:
+            assert q.get("graded") is not False
+            before.append((pos,q["question_text"]))
+            if pos==6:
+                canonical=stored_question(q)["correct_answer"]
+                verdict=student.post("/check_answer",json=dict(skill_id=q["skill_id"],
+                   question_uid=q["question_uid"],answer=canonical)).get_json()
+                assert verdict["correct"],verdict
+    resp=student.post("/chapter-self-practice",query_string=dict(volume="數學2",chapter=CHAPTER,item=6),
+                      data={"action":"regenerate"})
+    assert resp.status_code==303
+    assert question(6)["question_text"]!=dict(before)[6]
+    assert question(7)["question_text"]==dict(before)[7]
+    from models import StudentProblemTypeMastery,db
+    with student.application.app_context():
+        assert db.session.query(StudentProblemTypeMastery).count()==0
+
+
+def test_induction_reference_card_available_but_never_awards_mastery(student):
+    from core.fixed_textbook_practice import math2_preview_reference_for_row
+    from models import StudentProblemTypeMastery,TextbookExample,db
+
+    with student.application.app_context():
+        row=db.session.get(TextbookExample,12704)
+        assert math2_preview_reference_for_row(row)["mode"]=="ungraded"
+        old=row.problem_text
+        row.problem_text=old+"A changed stem"
+        assert math2_preview_reference_for_row(row) is None
+        db.session.rollback()
+    r=student.get("/get_next_question",query_string=dict(
+        skill=SKILLS[-1],textbook_example_id=12704,level=1,mode="type_rotation"))
+    q=r.get_json()
+    assert r.status_code==200 and q["textbook_example_id"]==12704, q
+    assert q["check_mode"]=="ungraded_self_study", q
+    result=student.post("/check_answer",json=dict(skill_id=SKILLS[-1],
+        question_uid=q["question_uid"],reference_only=True)).get_json()
+    assert result["graded"] is False and result["reference_solution"], result
+    with student.application.app_context():
+        assert db.session.query(StudentProblemTypeMastery).count()==0
