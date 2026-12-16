@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "state": "review_candidate",
+  "curriculum": "general",
+  "volume": "數學2",
+  "chapter": "單元11 廣義角三角比與極坐標",
+  "source_sha256": {
+    "unit11.docx": "6411097a807b99137e848471f97117011a6010f5db795fde6c7b7782babd6811",
+    "unit11.pdf": "e5262d9030e4ce0c0d8b86b0425b3c2188620f89f4cd46c1843253894860e288"
+  },
+  "append_only": true,
+  "worksheet": [
+    {
+      "number": 2,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "printed_page": 231,
+      "source_description": "11習題 基礎題2",
+      "stem": "下列哪些為正數？(1) \\(\\sin230^\\circ\\)；(2) \\(\\tan(-170^\\circ)\\)；(3) \\(\\cos(-350^\\circ)\\)；(4) \\(\\sin1000^\\circ\\)。",
+      "parts": [
+        {
+          "kind": "selection_set",
+          "expected": [
+            2,
+            3
+          ],
+          "choices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "explanation": "終邊依序在第三、第三、第一、第四象限；四式符號依序為負、正、正、負。"
+    },
+    {
+      "number": 3,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "printed_page": 231,
+      "source_description": "11習題 基礎題3",
+      "stem": "已知 \\(\\theta\\) 為第二象限角，且 \\(\\sin\\theta=\\frac35\\)，求 \\(\\cos\\theta\\)。",
+      "parts": [
+        {
+          "kind": "exact",
+          "expected": "-4/5"
+        }
+      ],
+      "explanation": "由 \\(\\cos^2\\theta=1-9/25=16/25\\)，且第二象限餘弦為負，故 \\(\\cos\\theta=-4/5\\)。"
+    },
+    {
+      "number": 4,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "printed_page": 231,
+      "source_description": "11習題 基礎題4",
+      "stem": "求下列各值：(1) \\(\\sin225^\\circ\\)；(2) \\(\\cos(-60^\\circ)\\)；(3) \\(\\tan150^\\circ\\)；(4) \\(\\cos675^\\circ\\)。",
+      "parts": [
+        {
+          "kind": "exact",
+          "expected": "-sqrt(2)/2"
+        },
+        {
+          "kind": "exact",
+          "expected": "1/2"
+        },
+        {
+          "kind": "exact",
+          "expected": "-sqrt(3)/3"
+        },
+        {
+          "kind": "exact",
+          "expected": "sqrt(2)/2"
+        }
+      ],
+      "explanation": "參考角依序為 \\(45^\\circ,60^\\circ,30^\\circ,45^\\circ\\)。注意第 (3) 題為第二象限，第 (4) 題與 \\(315^\\circ\\) 同界。"
+    },
+    {
+      "number": 5,
+      "skill": "gh_ConversionFormulasForTrigonometricRatios",
+      "printed_page": 232,
+      "source_description": "11習題 基礎題5",
+      "stem": "化簡下列各式：(1) \\(\\sin90^\\circ+\\cos180^\\circ+\\tan360^\\circ\\)；(2) \\(\\sin330^\\circ\\tan225^\\circ+\\cos210^\\circ\\tan120^\\circ\\)。",
+      "parts": [
+        {
+          "kind": "exact",
+          "expected": "0"
+        },
+        {
+          "kind": "exact",
+          "expected": "1"
+        }
+      ],
+      "explanation": "(1) \\(1-1+0=0\\)。(2) \\((-1/2)\\cdot1+(-\\sqrt3/2)(-\\sqrt3)=1\\)。"
+    },
+    {
+      "number": 6,
+      "skill": "gh_ConversionFormulasForTrigonometricRatios",
+      "printed_page": 232,
+      "source_description": "11習題 基礎題6",
+      "stem": "設 \\(\\theta\\) 不為象限角，化簡下列各式。\n(1) \\(\\sin(180^\\circ-\\theta)\\sin(-\\theta)+\\cos(180^\\circ+\\theta)\\cos(-\\theta)\\)。\n(2) \\(\\frac{\\sin(-\\theta)}{\\sin(180^\\circ+\\theta)}-\\frac{\\tan(180^\\circ-\\theta)}{\\tan(180^\\circ+\\theta)}+\\frac{\\cos(360^\\circ-\\theta)}{\\cos(180^\\circ-\\theta)}\\)。",
+      "parts": [
+        {
+          "kind": "exact",
+          "expected": "-1"
+        },
+        {
+          "kind": "exact",
+          "expected": "1"
+        }
+      ],
+      "explanation": "(1) 化為 \\(-\\sin^2\\theta-\\cos^2\\theta=-1\\)。(2) 三個分式依序為 \\(1,-1,-1\\)，原式等於 \\(1-(-1)+(-1)=1\\)。"
+    },
+    {
+      "number": 7,
+      "skill": "gh_ConversionFormulasForTrigonometricRatios",
+      "printed_page": 232,
+      "source_description": "11習題 基礎題7",
+      "stem": "比較下列各數的大小：\\(a=\\sin5^\\circ,\\ b=\\sin179^\\circ,\\ c=\\sin370^\\circ\\)。",
+      "parts": [
+        {
+          "kind": "ordering",
+          "expected": "b<a<c",
+          "accept_equivalent": "c>a>b"
+        }
+      ],
+      "explanation": "\\(\\sin179^\\circ=\\sin1^\\circ\\)、\\(\\sin370^\\circ=\\sin10^\\circ\\)；正弦在 \\(0^\\circ\\) 到 \\(90^\\circ\\) 遞增，故 \\(b<a<c\\)。"
+    },
+    {
+      "number": 9,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "printed_page": 232,
+      "source_description": "11習題 進階題9",
+      "stem": "已知 \\(3\\sin\\theta+4\\cos\\theta=5\\)，求 \\(\\sin\\theta\\) 的值。",
+      "parts": [
+        {
+          "kind": "exact",
+          "expected": "3/5"
+        }
+      ],
+      "explanation": "\\((3\\sin\\theta+4\\cos\\theta)^2+(4\\sin\\theta-3\\cos\\theta)^2=25\\)，所以 \\(4\\sin\\theta=3\\cos\\theta\\)。與題給式聯立得 \\(\\sin\\theta=3/5\\)。"
+    },
+    {
+      "number": 10,
+      "skill": "gh_ConversionFormulasForTrigonometricRatios",
+      "printed_page": 232,
+      "source_description": "11習題 進階題10",
+      "stem": "已知 \\(\\theta\\) 為第二象限角，且 \\(\\sin\\theta=\\frac5{13}\\)，求：(1) \\(\\sin(180^\\circ+\\theta)\\)；(2) \\(\\cos(180^\\circ-\\theta)\\)；(3) \\(\\tan(-\\theta)\\)。",
+      "parts": [
+        {
+          "kind": "exact",
+          "expected": "-5/13"
+        },
+        {
+          "kind": "exact",
+          "expected": "12/13"
+        },
+        {
+          "kind": "exact",
+          "expected": "5/12"
+        }
+      ],
+      "explanation": "先求出 \\(\\cos\\theta=-12/13,\\ \\tan\\theta=-5/12\\)。三式依序為 \\(-\\sin\\theta,-\\cos\\theta,-\\tan\\theta\\)。"
+    },
+    {
+      "number": 11,
+      "skill": "gh_ConversionFormulasForTrigonometricRatios",
+      "printed_page": 233,
+      "source_description": "11習題 進階題11",
+      "stem": "設 \\(\\cos(-130^\\circ)=k\\)。(1) 將 \\(\\cos50^\\circ\\) 以 \\(k\\) 表示；(2) 將 \\(\\tan50^\\circ\\) 以 \\(k\\) 表示。",
+      "parts": [
+        {
+          "kind": "expression",
+          "expected": "-k",
+          "variable": "k",
+          "domain": "-1<k<0"
+        },
+        {
+          "kind": "expression",
+          "expected": "-sqrt(1-k^2)/k",
+          "variable": "k",
+          "domain": "-1<k<0"
+        }
+      ],
+      "explanation": "餘弦為偶函數，且 \\(130^\\circ=180^\\circ-50^\\circ\\)，所以 \\(\\cos50^\\circ=-k>0\\)。由第一象限 \\(\\sin50^\\circ=\\sqrt{1-k^2}\\)，兩者相除。"
+    },
+    {
+      "number": 12,
+      "skill": "gh_ComprehensiveExercises",
+      "printed_page": 233,
+      "source_description": "11習題 進階題12",
+      "stem": "如圖，在鈍角三角形 \\(ABC\\) 中，已知 \\(\\overline{CD}\\perp\\overline{BD}\\)，且 \\(\\overline{BC}=a,\\ \\overline{AC}=b,\\ \\overline{AB}=c\\)。選出所有正確的選項。",
+      "parts": [
+        {
+          "kind": "selection_set",
+          "expected": [
+            1,
+            2,
+            4
+          ],
+          "choices": [
+            "\\(\\overline{CD}=a\\sin B\\)",
+            "\\(\\overline{CD}=b\\sin A\\)",
+            "\\(\\overline{AD}=b\\cos A\\)",
+            "\\(c=a\\cos B+b\\cos A\\)"
+          ]
+        }
+      ],
+      "explanation": "在兩個直角三角形中，\\(CD=a\\sin B=b\\sin(180^\\circ-A)=b\\sin A\\)。又 \\(AD=-b\\cos A>0\\)、\\(DB=a\\cos B\\)，由 \\(AB=DB-AD\\) 得 \\(c=a\\cos B+b\\cos A\\)。",
+      "figure": {
+        "placement": "scratchpad_background",
+        "not_to_scale": true,
+        "vertices": {
+          "D": [
+            0,
+            0
+          ],
+          "A": [
+            2,
+            0
+          ],
+          "B": [
+            6,
+            0
+          ],
+          "C": [
+            0,
+            4
+          ]
+        },
+        "solid": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        "dashed": [
+          [
+            "D",
+            "A"
+          ],
+          [
+            "D",
+            "C"
+          ]
+        ],
+        "right_angle": [
+          "A",
+          "D",
+          "C"
+        ],
+        "edge_labels": {
+          "BC": "a",
+          "AC": "b",
+          "AB": "c"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "source_pdf_sha256": "f2bef2bd0e2bf87494da3b9777a41f2a2ed894ee73ee182746db3d33f81e1789",
+  "state": "review_candidate",
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元1 數列與遞迴關係",
+  "replace_existing_rows": false,
+  "record_mastery": false,
+  "auto_grade_proof": false,
+  "references": [
+    {
+      "textbook_example_id": 12686,
+      "source_policy": "圖形讀規律；保留原圖",
+      "objective_values_if_later_verified": [
+        "a_1=6; a_n=a_(n-1)+4",
+        "202"
+      ],
+      "reference_solution": "黑色連成一排。第 n 圖是在上一圖端點多接 1 塊黑地磚，外圍白磚淨增 4 塊。故首項 6、公差 4，第 50 圖為 6+49×4=202。"
+    },
+    {
+      "textbook_example_id": 12694,
+      "source_policy": "章末第 5 題；保留三格原圖",
+      "objective_values_if_later_verified": [
+        "a_1=8; a_n=a_(n-1)+5",
+        "203"
+      ],
+      "reference_solution": "第 n 圖有三列、2n+1 欄且有 n 塊黑地磚。白地磚為 3(2n+1)−n=5n+3，故首項 8、每次增加 5，第 40 圖有 203 塊。"
+    },
+    {
+      "textbook_example_id": 12696,
+      "source_policy": "章末第 7 題；前兩小題可做客觀欄，證明保留參考",
+      "objective_values_if_later_verified": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "a_n=n"
+      ],
+      "reference_solution": "首項 a₁=1。若 aₖ=k，則 aₖ₊₁=((k+1)/k)·k=k+1。由歸納法，所有正整數 n 都有 aₙ=n。"
+    },
+    {
+      "textbook_example_id": 12698,
+      "source_policy": "章末第 9 題；保留原圖以看出拼接規律",
+      "objective_values_if_later_verified": [
+        "6",
+        "10",
+        "14",
+        "18",
+        "a_n=4n+2"
+      ],
+      "reference_solution": "逐圖按魚頭數完整圖案：第一圖 6 尾、第二圖 10 尾、第三圖 14 尾；向右接一段時增 2 紅與 2 白，共增 4 尾。第四圖有 18 尾。首項 6、公差 4，得 aₙ=4n+2。"
+    },
+    {
+      "textbook_example_id": 12700,
+      "source_policy": "例題 9；計算及猜測可設欄，證明保留參考",
+      "objective_values_if_later_verified": [
+        "2/3",
+        "3/4",
+        "a_n=n/(n+1)"
+      ],
+      "reference_solution": "n=1 時 1/2 符合公式。假設 aₖ=k/(k+1)，代入後 aₖ₊₁=1/(2−k/(k+1))=(k+1)/(k+2)，故各項成立。"
+    },
+    {
+      "textbook_example_id": 12701,
+      "source_policy": "例題 10；純證明參考",
+      "objective_values_if_later_verified": [],
+      "reference_solution": "首項 4+2=6。若 4ᵏ+2 是 6 的倍數，則下一項 4ᵏ⁺¹+2=4(4ᵏ+2)−6 仍為 6 的倍數。由歸納法得證。"
+    },
+    {
+      "textbook_example_id": 12702,
+      "source_policy": "例題 11；保留蜥蜴原圖與選項圖",
+      "objective_values_if_later_verified": [
+        "選項1",
+        "6",
+        "11",
+        "16",
+        "21",
+        "a_n=5n+1"
+      ],
+      "reference_solution": "依出版社圖形左右兩側的規律，第 4 圖最右的紅色圖案頭朝左上，故選 ①。第一圖 6 隻綠蜥蜴，每接一段多 5 隻；第四圖 21 隻，通項 5n+1。"
+    },
+    {
+      "textbook_example_id": 12703,
+      "source_policy": "隨堂 9；計算及猜測可設欄，證明保留參考",
+      "objective_values_if_later_verified": [
+        "1/3",
+        "1/4",
+        "a_n=1/(n+1)"
+      ],
+      "reference_solution": "n=1 代入得 1/2。若 aₖ=1/(k+1)，下一項為 ((k+1)/(k+2))·(1/(k+1))=1/(k+2)。由歸納法得通項。"
+    },
+    {
+      "textbook_example_id": 12704,
+      "source_policy": "隨堂 10；純證明參考",
+      "objective_values_if_later_verified": [],
+      "reference_solution": "首項 9+3=12。若 9ᵏ+3 可被 12 整除，下一項 9ᵏ⁺¹+3=9(9ᵏ+3)−24 仍可被 12 整除。由歸納法得證。"
+    },
+    {
+      "textbook_example_id": 12705,
+      "source_policy": "隨堂 11；保留原圖，單獨驗總數和外圈",
+      "objective_values_if_later_verified": [
+        "a_n=4*n^2",
+        "b_n=8*n-4"
+      ],
+      "reference_solution": "第 n 圖為邊長 2n 的正方排列，所以總數為 4n²。n≥2 時外圈是 (2n)²−(2n−2)²=8n−4；n=1 四隻也符合。"
+    },
+    {
+      "textbook_example_id": 12706,
+      "source_policy": "章末第 11 題；純證明參考",
+      "objective_values_if_later_verified": [],
+      "reference_solution": "首項 8+6=14。若 8ᵏ+6 是 14 的倍數，則下一項 8ᵏ⁺¹+6=8(8ᵏ+6)−42，仍是 14 的倍數。由歸納法得證。"
+    }
+  ]
+}

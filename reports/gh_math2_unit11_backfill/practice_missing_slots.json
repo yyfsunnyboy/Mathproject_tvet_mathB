@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "state": "review_candidate",
+  "curriculum": "general",
+  "volume": "數學2",
+  "chapter": "單元11 廣義角三角比與極坐標",
+  "source_sha256": {
+    "unit11.docx": "6411097a807b99137e848471f97117011a6010f5db795fde6c7b7782babd6811",
+    "unit11.pdf": "e5262d9030e4ce0c0d8b86b0425b3c2188620f89f4cd46c1843253894860e288"
+  },
+  "append_only": true,
+  "existing_anchor_ids": {
+    "1": 1563,
+    "5": 1566,
+    "13": 1574,
+    "15": 1577
+  },
+  "practice": [
+    {
+      "sequence": 2,
+      "printed_page": 212,
+      "skill": "gh_GeneralizedAngle",
+      "source_description": "隨堂練習2",
+      "stem": "選出 \\(100^\\circ\\) 的同界角：(1) \\(460^\\circ\\)；(2) \\(-100^\\circ\\)；(3) \\(260^\\circ\\)；(4) \\(-620^\\circ\\)。",
+      "answer": [
+        1,
+        4
+      ],
+      "reference": "\\(460-100=360\\)、\\(-620-100=-720=-2\\cdot360\\)。其它差值不是 \\(360\\) 的整數倍。",
+      "interaction": "multi_select"
+    },
+    {
+      "sequence": 3,
+      "printed_page": 213,
+      "skill": "gh_GeneralizedAngle",
+      "source_description": "隨堂練習3",
+      "stem": "判斷下列各角放在標準位置時的象限：(1) \\(-100^\\circ\\)；(2) \\(120^\\circ\\)；(3) \\(390^\\circ\\)；(4) \\(300^\\circ\\)。",
+      "answer": [
+        3,
+        2,
+        1,
+        4
+      ],
+      "reference": "角度與 \\(260^\\circ,120^\\circ,30^\\circ,300^\\circ\\) 同界，依序在第三、第二、第一、第四象限。"
+    },
+    {
+      "sequence": 4,
+      "printed_page": 215,
+      "skill": "gh_GeneralizedAngle",
+      "source_description": "隨堂練習4",
+      "stem": "機器人的指令 \\(\\langle\\theta,r\\rangle\\) 是先轉動 \\(\\theta\\)（正角逆時針、負角順時針），再沿面向方向前進 \\(r\\) 單位。從相同起點和面向出發，哪個指令與 \\(\\langle-70^\\circ,5\\rangle\\) 移動結果相同？",
+      "answer": 2,
+      "reference": "\\(-70^\\circ+360^\\circ=290^\\circ\\)，故同樣前進 5 單位的 (2) 正確。",
+      "choices": [
+        "\\(\\langle70^\\circ,5\\rangle\\)",
+        "\\(\\langle290^\\circ,5\\rangle\\)",
+        "\\(\\langle110^\\circ,5\\rangle\\)",
+        "\\(\\langle-250^\\circ,5\\rangle\\)"
+      ],
+      "dependency_rewritten": "例題2：指令定義與共同起點明寫在題幹"
+    },
+    {
+      "sequence": 6,
+      "printed_page": 217,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習6",
+      "stem": "利用廣義角三角比的定義，依序求 \\(\\sin315^\\circ,\\ \\cos315^\\circ,\\ \\tan315^\\circ\\)。",
+      "answer": [
+        "-sqrt(2)/2",
+        "sqrt(2)/2",
+        "-1"
+      ],
+      "reference": "終邊在第四象限，與 \\(x\\) 軸正向的銳角為 \\(45^\\circ\\)，故正弦負、餘弦正、正切負。"
+    },
+    {
+      "sequence": 7,
+      "printed_page": 218,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習7",
+      "stem": "利用廣義角三角比的定義，依序求 \\(\\sin(-60^\\circ),\\ \\cos(-60^\\circ),\\ \\tan(-60^\\circ)\\)。",
+      "answer": [
+        "-sqrt(3)/2",
+        "1/2",
+        "-sqrt(3)"
+      ],
+      "reference": "終邊在第四象限，可取終邊上的點 \\((1,-\\sqrt3)\\)，得到 \\(r=2\\)。"
+    },
+    {
+      "sequence": 8,
+      "printed_page": 219,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習8",
+      "stem": "依廣義角三角比的定義，填出四個象限角的正弦、餘弦與正切；無定義填「×」。",
+      "answer": {
+        "sin": [
+          "0",
+          "1",
+          "0",
+          "-1"
+        ],
+        "cos": [
+          "1",
+          "0",
+          "-1",
+          "0"
+        ],
+        "tan": [
+          "0",
+          "undefined",
+          "0",
+          "undefined"
+        ]
+      },
+      "reference": "四個終邊上的單位點依序為 \\((1,0),(0,1),(-1,0),(0,-1)\\)。正弦取 \\(y\\)、餘弦取 \\(x\\)、正切為 \\(y/x\\)，其中 \\(x=0\\) 時無定義。",
+      "table": {
+        "columns": [
+          "0°",
+          "90°",
+          "180°",
+          "270°"
+        ],
+        "rows": [
+          "sin",
+          "cos",
+          "tan"
+        ],
+        "prefilled": {
+          "sin:90°": "1",
+          "cos:90°": "0",
+          "tan:90°": "×"
+        }
+      }
+    },
+    {
+      "sequence": 9,
+      "printed_page": 220,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習9",
+      "stem": "求 \\(\\sin390^\\circ,\\ \\cos(-315^\\circ),\\ \\tan1500^\\circ\\) 的值。",
+      "answer": [
+        "1/2",
+        "sqrt(2)/2",
+        "sqrt(3)"
+      ],
+      "reference": "將角度依序換成 \\(30^\\circ,45^\\circ,60^\\circ\\)，三角比不變。"
+    },
+    {
+      "sequence": 10,
+      "printed_page": 221,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習10",
+      "stem": "求 \\(\\tan(-68^\\circ)\\) 的值，四捨五入至小數點下第 1 位。",
+      "answer": "-2.5",
+      "reference": "以度數模式用計算機求得約 \\(-2.4751\\)，取到十分位為 \\(-2.5\\)。",
+      "interaction": "rounded_decimal",
+      "decimal_places": 1
+    },
+    {
+      "sequence": 11,
+      "printed_page": 221,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習11",
+      "stem": "判斷下列各條件中的 \\(\\theta\\) 分別是第幾象限角。(1) \\(\\sin\\theta<0\\)、\\(\\cos\\theta>0\\)；(2) \\(\\tan\\theta>0\\)、\\(\\cos\\theta<0\\)。",
+      "answer": [
+        4,
+        3
+      ],
+      "reference": "(1) \\(y<0,x>0\\)，第四象限。(2) 正切為正且 \\(x<0\\)，故 \\(y<0\\)，是第三象限。"
+    },
+    {
+      "sequence": 12,
+      "printed_page": 222,
+      "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+      "source_description": "隨堂練習12",
+      "stem": "已知 \\(\\theta\\) 是第三象限角，且 \\(\\sin\\theta=-\\frac13\\)，求 \\(\\cos\\theta\\) 和 \\(\\tan\\theta\\)。",
+      "answer": [
+        "-2*sqrt(2)/3",
+        "sqrt(2)/4"
+      ],
+      "reference": "第三象限餘弦為負，故 \\(\\cos\\theta=-\\sqrt{1-1/9}=-2\\sqrt2/3\\)。兩者相除得 \\(\\tan\\theta=1/(2\\sqrt2)=\\sqrt2/4\\)。"
+    },
+    {
+      "sequence": 14,
+      "printed_page": 227,
+      "skill": "gh_ConversionFormulasForTrigonometricRatios",
+      "source_description": "隨堂練習14",
+      "stem": "比較 \\(a=\\cos50^\\circ,\\ b=\\cos140^\\circ,\\ c=\\cos440^\\circ\\) 的大小。",
+      "answer": "b<c<a",
+      "reference": "\\(b=\\cos140^\\circ<0\\)，\\(c=\\cos80^\\circ>0\\)，銳角的餘弦隨角度增大而減小，故 \\(0<c<a\\)。"
+    },
+    {
+      "sequence": 16,
+      "printed_page": 230,
+      "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+      "source_description": "隨堂練習16",
+      "stem": "(1) 已知 \\(P\\) 點的極坐標是 \\([8,120^\\circ]\\)，求直角坐標。 (2) 已知 \\(P\\) 點的直角坐標是 \\((-6,0)\\)，求極坐標。",
+      "answer": [
+        [
+          "-4",
+          "4*sqrt(3)"
+        ],
+        [
+          "6",
+          "180"
+        ]
+      ],
+      "reference": "(1) \\(x=8\\cos120^\\circ=-4,\\ y=8\\sin120^\\circ=4\\sqrt3\\)。(2) \\(r=6\\)、終邊在負 \\(x\\) 軸，所以 \\([6,180^\\circ]\\)；加上任意整數倍 \\(360^\\circ\\) 仍是同一位置。",
+      "polar_angle_equivalence": "modulo_360_degrees",
+      "polar_radius_positive": true
+    }
+  ]
+}
