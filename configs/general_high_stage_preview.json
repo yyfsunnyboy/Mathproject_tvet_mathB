@@ -1024,12 +1024,18 @@
           "basic": {
             "lesson_12425_half_plane_boundary_and_membership": {
               "operation": "graph_inequality_system",
-              "examples": [12425, 12428],
+              "examples": [
+                12425,
+                12428
+              ],
               "projection": "half_plane_foundation"
             },
             "lesson_12426_half_plane_intersection_membership": {
               "operation": "graph_inequality_system",
-              "examples": [12426, 12429],
+              "examples": [
+                12426,
+                12429
+              ],
               "projection": "half_plane_foundation"
             }
           },
@@ -1245,7 +1251,9 @@
             },
             "lesson_12459_circle_classification_only": {
               "operation": "analyze_general_circle",
-              "examples": [12459]
+              "examples": [
+                12459
+              ]
             }
           },
           "advanced": {
@@ -1902,6 +1910,12 @@
         "gh_LinearFunctions": {
           "domain": "function.linear_quadratic",
           "basic": {
+            "lesson_12560_linear_formula_and_rate": {
+              "operation": "solve_linear_functions",
+              "examples": [
+                12560
+              ]
+            },
             "lesson_12561_solve_linear_functions": {
               "operation": "solve_linear_functions",
               "examples": [
@@ -1913,21 +1927,16 @@
               "examples": [
                 12562
               ]
-            },
+            }
+          },
+          "advanced": {
             "lesson_12563_solve_linear_functions": {
               "operation": "solve_linear_functions",
               "examples": [
                 12563
               ]
-            },
-            "lesson_12560_linear_formula_and_rate": {
-              "operation": "solve_linear_functions",
-              "examples": [
-                12560
-              ]
             }
-          },
-          "advanced": {}
+          }
         },
         "gh_QuadraticFunctions": {
           "domain": "function.linear_quadratic",
@@ -2195,6 +2204,12 @@
                 12611
               ]
             },
+            "lesson_12606_center_from_shifted_form": {
+              "operation": "graph_cubic_functions",
+              "examples": [
+                12606
+              ]
+            },
             "lesson_12612_cubic_center_form": {
               "operation": "cubic_center_form",
               "examples": [
@@ -2206,15 +2221,16 @@
               "examples": [
                 12615
               ]
-            },
-            "lesson_12606_center_from_shifted_form": {
-              "operation": "graph_cubic_functions",
-              "examples": [
-                12606
-              ]
             }
           },
           "advanced": {
+            "lesson_12607_restore_center_form": {
+              "operation": "graph_cubic_functions",
+              "examples": [
+                12607,
+                12613
+              ]
+            },
             "lesson_12608_cubic_from_conditions": {
               "operation": "cubic_from_conditions",
               "examples": [
@@ -2231,13 +2247,6 @@
               "operation": "cubic_from_conditions",
               "examples": [
                 12616
-              ]
-            },
-            "lesson_12607_restore_center_form": {
-              "operation": "graph_cubic_functions",
-              "examples": [
-                12607,
-                12613
               ]
             }
           }

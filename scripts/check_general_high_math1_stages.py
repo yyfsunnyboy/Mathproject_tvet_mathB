@@ -59,7 +59,7 @@ with TemporaryDirectory(prefix="mathb-gh-math1-",ignore_cleanup_errors=True) as 
     expected={
         1:(13,9,16,16),2:(3,7,12,12),3:(11,10,12,12),4:(7,4,11,11),
         5:(14,10,16,18),6:(6,11,13,13),7:(6,8,17,18),8:(9,8,19,19),
-        9:(10,7,19,19),10:(6,4,12,12),11:(5,10,16,16),
+        9:(9,8,19,19),10:(6,4,12,12),11:(5,10,16,16),
     }
     for n,unit in enumerate(_profiles(),1):
         volume,chapter=unit["volume"],unit["unit"]
