@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-13"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-14"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=1"></script>
     <style>
         /* === 全局樣式 === */
@@ -2265,7 +2265,7 @@
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=inline-chart-hidpi-4"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=b2-triangle-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=compact-figure-2"></script>
-    <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=tutor-math-1"></script>
+    <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-8-native-text"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-mathjax-ready-20261119"></script>
@@ -7640,7 +7640,10 @@ span[style*="粗細"],
                 list.style.margin = '4px 0 0 20px';
                 data.reference_solution.forEach((step) => {
                     const li = document.createElement('li');
-                    li.textContent = String(step);
+                    const math2Reference = CHAPTER_ASSESSMENT?.math2_layout
+                        || Boolean(document.querySelector('.math2-classroom-original[aria-current="page"]'));
+                    li.textContent = math2Reference && window.MathDisplayNormalizer?.normalizeReferenceText
+                        ? window.MathDisplayNormalizer.normalizeReferenceText(step) : String(step);
                     list.appendChild(li);
                 });
                 resultDisplay.appendChild(list);

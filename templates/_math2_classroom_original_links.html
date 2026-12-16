@@ -1,4 +1,4 @@
-<details class="math2-classroom-links"{% if selected_math2_original %} open{% endif %}>
+<details id="math2-classroom-originals" class="math2-classroom-links"{% if selected_math2_original or request.args.get('classroom') == '1' %} open{% endif %}>
     <summary>課本例題／隨堂練習原題（{{ math2_original_links | length }} 題，不自動評分）</summary>
     <ul>
     {% for original in math2_original_links %}

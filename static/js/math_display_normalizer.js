@@ -377,6 +377,18 @@
     return out + wrapBareTex(source.slice(last));
   }
 
+  // References can mix generated radical spans with bare fractions in one line.
+  // Wrap each TeX run independently, keeping Chinese prose outside math mode.
+  function normalizeReferenceText(value) {
+    const text = normalizeTutorText(normalizeMathText(normalizeTutorText(value)));
+    const explicitOrNumericFraction = new RegExp(
+      TUTOR_SPANS.source + /|\\(?:d?frac|tfrac)\{[+-]?\d+\}\{[+-]?\d+\}/.source, "g",
+    );
+    return text.replace(explicitOrNumericFraction, token =>
+      /^\\(?:d?frac|tfrac)/.test(token) ? '\\(' + token + '\\)' : token
+    );
+  }
+
   function normalizeTutorElement(rootElement) {
     if (!rootElement || typeof document === "undefined" || !document.createTreeWalker) return rootElement;
     const walker = document.createTreeWalker(rootElement, NodeFilter.SHOW_TEXT);
@@ -543,7 +555,8 @@
 
   return {
     normalizeMathText, normalizeElement, isPlainTextException, slashFractionsToLatex,
-    normalizeTutorText, normalizeTutorElement, typesetTutorElement,
+    normalizeTutorText,
+    normalizeReferenceText, normalizeTutorElement, typesetTutorElement,
     normalizeAnswerText, normalizeQuestionText, typesetMathDisplay,
   };
 }));

@@ -95,12 +95,18 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
         practice_count=0
         visited_skill_pages={}
         for u in profile['units']:
+            dashboard = client.get("/dashboard", query_string=dict(
+                view="curriculum", curriculum="general", volume="數學2", chapter=u["unit"],
+            )).get_data(as_text=True)
+            for sid in {item["skill"] for item in u["in_class"]}:
+                assert f'/practice/{sid}?classroom=1#math2-classroom-originals' in dashboard
             for item in u['in_class']:
                 sid=item["skill"]
                 if sid not in visited_skill_pages:
-                    skill_page=client.get("/practice/"+sid)
+                    skill_page=client.get("/practice/"+sid, query_string={"classroom": "1"})
                     assert skill_page.status_code == 200, (sid, skill_page.status_code)
                     visited_skill_pages[sid]=skill_page.get_data(as_text=True)
+                    assert re.search(r'<details id="math2-classroom-originals"[^>]* open>', visited_skill_pages[sid])
                 page=visited_skill_pages[sid]
                 assert f'data-textbook-original="{item["example"]}"' in page
                 assert f'textbook_example_id={item["example"]}' in page

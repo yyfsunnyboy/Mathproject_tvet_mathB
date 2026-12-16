@@ -653,6 +653,16 @@ def create_app(*, production: bool | None = None):
 
                 card_metrics = _skill_card_metrics([s['skill_id'] for s in skills_raw])
 
+                math2_original_rows = {}
+                if curriculum == "general" and volume == "數學2":
+                    from core.fixed_textbook_practice import math2_classroom_links
+                    from models import TextbookExample
+
+                    for row in TextbookExample.query.filter_by(
+                        source_curriculum="general", source_volume="數學2", source_chapter=chapter,
+                    ).filter(TextbookExample.skill_id.in_(card_metrics)).all():
+                        math2_original_rows.setdefault(row.skill_id, []).append(row)
+
                 all_skills_with_progress = []
                 for s in skills_raw:
                     prog = progress_dict.get(s['skill_id'], (s['skill_id'], 0, 0, 1))
@@ -663,6 +673,8 @@ def create_app(*, production: bool | None = None):
                         'consecutive_correct': mastery['current_streak'],
                         'questions_solved': prog[2],
                         'current_level': prog[3],
+                        'math2_original_count': len(math2_classroom_links(s['skill_id'], math2_original_rows[s['skill_id']]))
+                            if s['skill_id'] in math2_original_rows else 0,
                     })
 
                 sections_map = {}

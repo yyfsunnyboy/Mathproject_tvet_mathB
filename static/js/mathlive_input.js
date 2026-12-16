@@ -800,7 +800,7 @@
                 paneBounds?.bottom ?? window.innerHeight) - 12;
             if (bottom <= top || !field.height) return;
             let visibleField = field;
-            if (pane?.classList.contains('math2-chapter-layout') && window.innerWidth < 900) {
+            if (pane?.classList.contains('math2-chapter-layout')) {
                 const submit = pane.querySelector('#submit-button')?.getBoundingClientRect();
                 if (submit?.height) {
                     const t = Math.min(field.top, submit.top);
