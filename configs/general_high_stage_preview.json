@@ -1021,7 +1021,18 @@
         },
         "gh_LinearInequalityInTwoVariables": {
           "domain": "analytic_geometry.line_equations",
-          "basic": {},
+          "basic": {
+            "lesson_12425_half_plane_boundary_and_membership": {
+              "operation": "graph_inequality_system",
+              "examples": [12425, 12428],
+              "projection": "half_plane_foundation"
+            },
+            "lesson_12426_half_plane_intersection_membership": {
+              "operation": "graph_inequality_system",
+              "examples": [12426, 12429],
+              "projection": "half_plane_foundation"
+            }
+          },
           "advanced": {
             "lesson_12427_solve_triangle_region_system": {
               "operation": "solve_triangle_region_system",
@@ -1226,12 +1237,15 @@
                 12453
               ]
             },
-            "lesson_12454_analyze_general_circle": {
+            "lesson_12454_circle_standard_form_required": {
               "operation": "analyze_general_circle",
               "examples": [
-                12454,
-                12459
+                12454
               ]
+            },
+            "lesson_12459_circle_classification_only": {
+              "operation": "analyze_general_circle",
+              "examples": [12459]
             }
           },
           "advanced": {

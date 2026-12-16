@@ -465,11 +465,28 @@ def _analyze_general_circle(matrix: dict[str, Any]) -> dict[str, Any]:
         recs = values[index:index + len(spec)]
         index += len(spec)
         prompts.append(_analyze_prompt(item, clause=bool(stem)))
+        if item["kind"] == "standard_and_classify":
+            # Requiring these three coefficients measures completing the square.
+            # Equation equivalence alone would accept the unchanged expanded equation.
+            a = fr(item.get("a", 1))
+            h, k = -fr(item["d"]) / (2 * a), -fr(item["e"]) / (2 * a)
+            rhs = h * h + k * k - fr(item["f"]) / a
+            for name, value in zip(("h", "k", "ℓ"), (h, k, rhs)):
+                prefix = f"({item_no}) " if multi else ""
+                parts.append(_part(len(parts) + 1, str(value), "rational_checker",
+                                   "rational_equivalent", "rational", label=prefix + name))
+            label = f"({item_no}) 圖形" if multi else "圖形"
+            parts.append(_record_part(len(parts) + 1, recs[-1], label=label, choice_set="graph"))
+            steps.append((f"({item_no}) " if multi else "") + _analyze_steps(item, recs))
+            display_bits.append("，".join(_answer_text(r, c) for (_n, c), r in zip(spec, recs)))
+            continue
         for (name, choice_set), rec in zip(spec, recs):
             label = f"({item_no}) {name}" if multi else name
             parts.append(_record_part(len(parts) + 1, rec, label=label, choice_set=choice_set))
         steps.append((f"({item_no}) " if multi else "") + _analyze_steps(item, recs))
         display_bits.append("，".join(_answer_text(r, c) for (_n, c), r in zip(spec, recs)))
+    if any(item["kind"] == "standard_and_classify" for item in items):
+        stem += " 請填入標準式中的 h、k、ℓ，再選擇圖形。"
     if multi or stem:
         question = (f"{stem}\n" if stem else "") + (_numbered(prompts) if multi else prompts[0])
     else:

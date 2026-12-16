@@ -142,7 +142,16 @@ def _validated_routes(skill_id: str):
             ):
                 raise ValueError(f"Unverified general-high Domain: {skill_id}:{kind}")
             allowed = {item["component_id"] for item in pool.get(operation, [])}
-            routes = tuple(f"src_{value}" for value in examples)
+            projection = group.get("projection")
+            if projection not in (None, "half_plane_foundation") or (
+                projection and (skill_id != "gh_LinearInequalityInTwoVariables"
+                                or operation != "graph_inequality_system"
+                                or stage != "basic"
+                                or not set(examples) <= {12425, 12426, 12428, 12429})
+            ):
+                raise ValueError(f"Unverified stage projection: {skill_id}:{kind}")
+            suffix = "_foundation" if projection else ""
+            routes = tuple(f"src_{value}{suffix}" for value in examples)
             if not set(routes) <= allowed or used.intersection(routes):
                 raise ValueError(f"Unverified stage route: {skill_id}:{kind}")
             used.update(routes)
