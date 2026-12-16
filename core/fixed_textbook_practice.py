@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -84,7 +83,9 @@ def _math2_late_in_class_entries():
 
 
 def _math2_late_in_class_reference(row: Any) -> dict[str, Any] | None:
-    if (os.environ.get("MATHPROJECT_MATH2_ISOLATED_PREVIEW") != "1"
+    from core.general_high_practice_policy import math2_late_catalog_enabled
+
+    if (not math2_late_catalog_enabled()
             or getattr(row, "source_curriculum", "") != "general"
             or getattr(row, "source_volume", "") != "數學2"):
         return None

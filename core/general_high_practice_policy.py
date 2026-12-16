@@ -23,6 +23,12 @@ def math2_review_enabled() -> bool:
     return math2_isolated_preview() or os.environ.get("MATHPROJECT_MATH2_PUBLIC_PREVIEW") == "1"
 
 
+def math2_late_catalog_enabled() -> bool:
+    return math2_isolated_preview() or (
+        math2_review_enabled() and os.environ.get("MATHPROJECT_MATH2_LATE_CATALOG") == "1"
+    )
+
+
 @lru_cache(maxsize=1)
 def _profiles():
     p = Path(__file__).resolve().parent.parent / "configs/general_high_stage_preview.json"
@@ -37,7 +43,7 @@ def _profiles():
             raise ValueError("Invalid Math 2 isolated preview")
         units.extend(trial["units"])
         names = ["general_high_math2_middle_isolated_preview.json"]
-        if math2_isolated_preview():
+        if math2_late_catalog_enabled():
             names.append("general_high_math2_late_isolated_preview.json")
         for name in names:
             path = p.with_name(name)

@@ -1335,7 +1335,7 @@ def _general_high_chapter_worksheet(unit):
                     part = db.session.get(TextbookExample, alias["example"])
                     stems.append(part.problem_text)
                     assets = assets + list_student_image_assets_from_notes(part.notes)
-                question = "\\n".join(f"({i}) {stem}" for i, stem in enumerate(stems, 1))
+                question = "\n".join(f"({i}) {stem}" for i, stem in enumerate(stems, 1))
             if slot.get("requires_source_image") and not assets:
                 question = "本題需要教材原圖；圖檔尚未接入，請先查看課本原題。"
             if not str(steps).strip() or str(steps).strip() in {"-", "無", "0"}:
