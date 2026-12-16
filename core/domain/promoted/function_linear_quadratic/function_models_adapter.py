@@ -269,7 +269,7 @@ def _drawing_part(index: int, spec: dict[str, Any], label: str, prompt: str) -> 
     }
 
 
-def _solve_linear_functions(matrix: dict[str, Any]) -> dict[str, Any]:
+def _solve_linear_functions(matrix: dict[str, Any], *, objective_only: bool = False) -> dict[str, Any]:
     givens, answer = matrix["givens"], matrix["answer"]
     it, rec = givens["items"][0], answer["items"][0]
     kind = it["kind"]
@@ -288,9 +288,15 @@ def _solve_linear_functions(matrix: dict[str, Any]) -> dict[str, Any]:
         steps = [f"設 $f(x)=ax+b$，代入兩點解得 $a={frac_latex(fr(m))}$、$b={frac_latex(fr(b))}$，即 $f(x)={rec['f']['latex']}$。",
                  f"圖形是斜率為 ${frac_latex(fr(m))}$、$y$ 截距為 ${frac_latex(fr(b))}$ 的直線。",
                  f"斜率為 ${frac_latex(fr(m))}$，所以 $x$ 增加 ${_n(dx)}$ 單位時，函數值改變 ${frac_latex(fr(rec['delta']['canonical']))}$ 單位。"]
+        if objective_only:
+            question = (f"已知一次函數 {_t('f(x)')} 滿足 {_t(_fx(x1) + '=' + _n(y1))}、{_t(_fx(x2) + '=' + _n(y2))}。\n"
+                        f"(1) 求 {_t('f(x)')}。\n"
+                        f"(2) 當 x 增加 {_t(_n(dx))} 單位時，求函數值的變化量（增加為正、減少為負）。")
+            parts = [parts[0], {**parts[2], "key": "part_2"}]
         return _parts_payload(matrix, question=question, parts=parts,
                               display_answer=f"(1) ${rec['f']['latex']}$；(2) {frac_text(fr(rec['delta']['canonical']))}", explanation_steps=steps,
-                              shape="linear_function_with_graph", drawing=True)
+                              shape="linear_formula_and_rate" if objective_only else "linear_function_with_graph",
+                              drawing=not objective_only)
     if kind == "value_at":
         (x1, y1), (x2, y2) = it["p1"], it["p2"]
         question = (f"已知一次函數 {_t('f(x)')} 滿足 {_t(_fx(x1) + '=' + _n(y1))}、{_t(_fx(x2) + '=' + _n(y2))}，"
@@ -823,12 +829,20 @@ def _fn_label(item: dict[str, Any]) -> str:
     return (item["name"] + "(x)=" if item.get("name") else "") + body
 
 
-def _graph_quadratic_functions(matrix: dict[str, Any]) -> dict[str, Any]:
+def _graph_quadratic_functions(matrix: dict[str, Any], *, objective_only: bool = False) -> dict[str, Any]:
     givens, answer = matrix["givens"], matrix["answer"]
     items, layout, ask = givens["items"], answer["layout"], answer["ask_vertex_axis"]
     style = givens.get("style", "plain")
     eq = lambda it: "y=" + _fn_label(it)  # noqa: E731
-    if style == "plain":
+    if objective_only:
+        if not ask:
+            raise ValueError("vertex_and_axis_required_for_objective_projection")
+        if len(items) == 1:
+            question = f"求二次函數 {_t(eq(items[0]))} 圖形的頂點坐標及對稱軸方程式。"
+        else:
+            lines = "\n".join(f"({i}) {_t(eq(it))}。" for i, it in enumerate(items, start=1))
+            question = "求下列各二次函數圖形的頂點坐標及對稱軸方程式：\n" + lines
+    elif style == "plain":
         question = f"描繪 {_t(eq(items[0]))} 的圖形" + ("，並求出其頂點及對稱軸。" if ask else "。")
     elif style == "same_plane":
         names = "、".join(_t("y=" + _fn_label(it)) if it.get("name") else _t(eq(it)) for it in items[:-1])
@@ -845,7 +859,8 @@ def _graph_quadratic_functions(matrix: dict[str, Any]) -> dict[str, Any]:
     multi = len(answer["canvases"]) > 1
     for ci, canvas in enumerate(answer["canvases"], start=1):
         label = f"({ci}) 圖形" if multi else "圖形"
-        parts.append(_canvas_part(len(parts) + 1, _parabola_spec(answer, canvas["members"], canvas["axis_range"]), label, "描繪" + ("拋物線" if len(canvas["members"]) == 1 else "全部拋物線")))
+        if not objective_only:
+            parts.append(_canvas_part(len(parts) + 1, _parabola_spec(answer, canvas["members"], canvas["axis_range"]), label, "描繪" + ("拋物線" if len(canvas["members"]) == 1 else "全部拋物線")))
         for i in canvas["members"]:
             it, rec = items[i], answer["items"][i]
             a, b, c = (fr(v) for v in it["coeffs"])
@@ -857,6 +872,9 @@ def _graph_quadratic_functions(matrix: dict[str, Any]) -> dict[str, Any]:
             if ask:
                 parts.append(_point_part(len(parts) + 1, rec["vertex"]["text"], f"{tag}頂點".strip()))
                 parts.append(_part(len(parts) + 1, rec["axis"]["text"], *_EQUATION, label=f"{tag}對稱軸".strip(), prompt=f"{tag}對稱軸".strip()))
+    if objective_only:
+        return _parts_payload(matrix, question=question, parts=parts, display_answer="；".join(shown),
+                              explanation_steps=steps, shape="quadratic_vertex_and_axis")
     visual = FG.blank_canvas([answer["canvases"][0]["axis_range"][k] for k in ("x_min", "x_max", "y_min", "y_max")]) if len(answer["canvases"]) == 1 else None
     if len(parts) == 1:
         spec = parts[0]["expected_drawing_spec"]
@@ -892,4 +910,6 @@ def adapt_function_models_matrix(matrix: dict[str, Any], *, domain_operation: st
     builder = _PAYLOAD_BUILDERS.get(operation)
     if builder is None:
         raise ValueError(f"unsupported_function_models_operation:{operation}")
+    if _kwargs.get("objective_only") and operation in {"solve_linear_functions", "graph_quadratic_functions"}:
+        return builder(matrix, objective_only=True)
     return builder(matrix)

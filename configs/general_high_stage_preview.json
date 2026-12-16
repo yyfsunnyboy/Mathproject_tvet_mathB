@@ -1892,6 +1892,12 @@
               "examples": [
                 12563
               ]
+            },
+            "lesson_12560_linear_formula_and_rate": {
+              "operation": "solve_linear_functions",
+              "examples": [
+                12560
+              ]
             }
           },
           "advanced": {}
@@ -2031,7 +2037,8 @@
         {
           "skill": "gh_QuadraticFunctions",
           "example": 12587,
-          "reference_only": "no_validated_drawing_grader"
+          "type": "graph_quadratic_functions",
+          "mastery_type": "worksheet_src_12587_slot"
         },
         {
           "skill": "gh_QuadraticFunctions",
@@ -2104,7 +2111,7 @@
         {
           "example": 12560,
           "skill": "gh_LinearFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         },
         {
           "example": 12567,
@@ -2129,7 +2136,7 @@
         {
           "example": 12587,
           "skill": "gh_QuadraticFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         }
       ]
     },
@@ -2172,6 +2179,12 @@
               "examples": [
                 12615
               ]
+            },
+            "lesson_12606_center_from_shifted_form": {
+              "operation": "graph_cubic_functions",
+              "examples": [
+                12606
+              ]
             }
           },
           "advanced": {
@@ -2191,6 +2204,13 @@
               "operation": "cubic_from_conditions",
               "examples": [
                 12616
+              ]
+            },
+            "lesson_12607_restore_center_form": {
+              "operation": "graph_cubic_functions",
+              "examples": [
+                12607,
+                12613
               ]
             }
           }
@@ -2289,17 +2309,17 @@
         {
           "example": 12606,
           "skill": "gh_GraphsOfCubicFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         },
         {
           "example": 12607,
           "skill": "gh_GraphsOfCubicFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         },
         {
           "example": 12613,
           "skill": "gh_GraphsOfCubicFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         }
       ]
     },
