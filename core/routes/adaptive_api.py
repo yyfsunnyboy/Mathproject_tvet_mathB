@@ -141,7 +141,10 @@ def _runtime_for_ai_handwriting(payload: dict[str, object]) -> dict[str, object]
 def _call_ai_handwriting_checker(payload: dict[str, object], ctx: HandwritingCheckContext) -> dict[str, object]:
     from core.ai_analyzer import analyze
 
-    shared_context = format_ai_context_for_prompt(ctx.question_uid)
+    from core.handwriting_ai_check import is_math2_handwriting_component
+
+    # A rescan replaces the previous ink even when question_uid is unchanged.
+    shared_context = "" if is_math2_handwriting_component(ctx.skill_id, ctx.component_id) else format_ai_context_for_prompt(ctx.question_uid)
     checker_context = ctx.question_text
     if shared_context:
         checker_context = f"{checker_context}\n\n{shared_context}"

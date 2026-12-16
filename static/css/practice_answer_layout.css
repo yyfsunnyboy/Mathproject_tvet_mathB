@@ -373,3 +373,42 @@
     min-width: 0;
   }
 }
+
+/* Keep Math 2 chapter visuals inside the phone; wide tables scroll locally. */
+@media (max-width: 899px) {
+  .math2-chapter-layout,
+  .math2-chapter-layout .practice-question-block,
+  .math2-chapter-layout #question-container,
+  .math2-chapter-layout #question-text,
+  .math2-chapter-layout #question-media-container {
+    box-sizing: border-box;
+    min-inline-size: 0 !important;
+    max-inline-size: 100%;
+  }
+  .math2-chapter-layout #question-text :is(.gh-stem-table-scroll, .math-table-scroll-wrap),
+  .math2-chapter-layout #question-text mjx-container:has(:is(mjx-mtable, [data-mml-node="mtable"])),
+  .math2-chapter-layout #question-media-container .math-table-scroll-wrap {
+    box-sizing: border-box;
+    display: block;
+    contain: inline-size;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .math2-chapter-layout #question-text mjx-container:has(:is(mjx-mtable, [data-mml-node="mtable"])) {
+    /* Override the shared inline typography only for table-valued formulae. */
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  .math2-chapter-layout #question-media-container .question-visual img,
+  .math2-chapter-layout #question-media-container .question-visual > svg {
+    min-inline-size: 0 !important;
+    max-inline-size: 100% !important;
+    inline-size: auto !important;
+    block-size: auto;
+  }
+}

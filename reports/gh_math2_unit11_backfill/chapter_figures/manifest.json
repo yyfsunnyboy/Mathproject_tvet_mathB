@@ -1,0 +1,192 @@
+{
+  "1553": {
+    "chapter": "單元10 直角三角形的三角比",
+    "slot": 3,
+    "source_label": "習題 基礎題 2",
+    "source_sha256": "8b0ed52df6ae47497eafd54ecab9ed14f6f338caebe42b706bce9944b90184b9",
+    "source_docx_sha256": "1f5bd881f0c8ec01797dfb4926fe76f6651be3c63e88cce9a70f2f3d5acc77d8",
+    "printed_page": 206,
+    "source_media": [
+      "224.wmf"
+    ],
+    "asset": "unit10-slot3.png",
+    "sha256": "43113d57246207093dec70ec334d9200eb7409075262216116ddf550024b94af"
+  },
+  "1557": {
+    "chapter": "單元10 直角三角形的三角比",
+    "slot": 7,
+    "source_label": "習題 基礎題 6",
+    "source_sha256": "30c6110bf40fc7954f74019c97c4f85039d36bca31f3299210c2b67f463d3096",
+    "source_docx_sha256": "1f5bd881f0c8ec01797dfb4926fe76f6651be3c63e88cce9a70f2f3d5acc77d8",
+    "printed_page": 208,
+    "source_media": [
+      "239.wmf"
+    ],
+    "asset": "unit10-slot7.png",
+    "sha256": "452b9358d0a98e29deda4fd63b9000d7c2aefd8f4ec65f39add2b21aefd90193"
+  },
+  "1558": {
+    "chapter": "單元10 直角三角形的三角比",
+    "slot": 8,
+    "source_label": "習題 進階題 7",
+    "source_sha256": "3ef4d8696289ece4952fcd95f7f6eccb7ba8afb98cf127a79b95662cd377aa0b",
+    "source_docx_sha256": "1f5bd881f0c8ec01797dfb4926fe76f6651be3c63e88cce9a70f2f3d5acc77d8",
+    "printed_page": 208,
+    "source_media": [
+      "240.wmf"
+    ],
+    "asset": "unit10-slot8.png",
+    "sha256": "06c205c3fee2f6113001f232baa614cce1be9b63e05841d9e7c5507c0736674f",
+    "aligned_prompt": "如圖，在 $\\triangle ABC$ 中，$AD\\perp BC$。已知 $AB=25$、$\\sin B=\\frac35$、$\\sin C=\\frac{15}{17}$，求 $BC$ 的長度。"
+  },
+  "1559": {
+    "chapter": "單元10 直角三角形的三角比",
+    "slot": 9,
+    "source_label": "習題 進階題 8",
+    "source_sha256": "4c7fd22ddd1b5d225eefc9e0c88cde447652e024c95837a3a5a1a902e79a99ff",
+    "source_docx_sha256": "1f5bd881f0c8ec01797dfb4926fe76f6651be3c63e88cce9a70f2f3d5acc77d8",
+    "printed_page": 209,
+    "source_media": [
+      "246.wmf"
+    ],
+    "asset": "unit10-slot9.png",
+    "sha256": "f25748adb3b203bcc96bd00277a4c0dbc4e745aa26d87363973b268295777283"
+  },
+  "1561": {
+    "chapter": "單元10 直角三角形的三角比",
+    "slot": 11,
+    "source_label": "習題 進階題 10",
+    "source_sha256": "8f255e8421cb7a498f437591aee9a1e63f381bef740a10ccfa185394b0c71da4",
+    "source_docx_sha256": "1f5bd881f0c8ec01797dfb4926fe76f6651be3c63e88cce9a70f2f3d5acc77d8",
+    "printed_page": 209,
+    "source_media": [
+      "252.wmf"
+    ],
+    "asset": "unit10-slot11.png",
+    "sha256": "1a2cacf150198f5dbedfb4eae0a99203bee384ab96d49cab7522e8f5774e0095"
+  },
+  "2101162": {
+    "chapter": "單元11 廣義角三角比與極坐標",
+    "slot": 17,
+    "source_label": "11習題 進階題12",
+    "source_sha256": "316907b31149d9cba98f4def6e1bbebf52177ca2a731e48ce50c7aa87b6d0787",
+    "source_docx_sha256": "6411097a807b99137e848471f97117011a6010f5db795fde6c7b7782babd6811",
+    "printed_page": 233,
+    "source_media": [
+      "380.wmf"
+    ],
+    "asset": "unit11-slot17.png",
+    "sha256": "53010032c5b3a58b6226d1ce2b58860d1ce210b3bca820f3d9c7c1a3a5f0214c"
+  },
+  "1589": {
+    "chapter": "單元11 廣義角三角比與極坐標",
+    "slot": 19,
+    "source_label": "習題 進階題 14",
+    "source_sha256": "71baceea0c49c8c4f64b491b536b3ce1dcd91dee79e34b7c37e224969d5ff521",
+    "source_docx_sha256": "6411097a807b99137e848471f97117011a6010f5db795fde6c7b7782babd6811",
+    "printed_page": 233,
+    "source_media": [
+      "390.jpeg",
+      "391.jpeg"
+    ],
+    "asset": "unit11-slot19.png",
+    "sha256": "9c782c12ffb9b97ca6d29b56d7ece7cf6d083d63fc79c4b5ccf243beb7065523",
+    "aligned_prompt": "圖 (a) 是用正方形與正三角形鋪滿的平面鑲嵌圖形，每個頂點都接有三個正三角形和兩個正方形。把其中一個頂點置於原點，如圖 (b)。已知 $A(0,1)$。\n(1) 求 A 的極坐標，角度介於 $0^\\circ$（含）到 $360^\\circ$（不含）。\n(2) 求 B 的極坐標，角度範圍同上。\n(3) 求 B 的直角坐標。"
+  },
+  "1618": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 11,
+    "source_label": "習題 6",
+    "source_sha256": "eed74fcbe92c2b5dada1b865462f0816b48984ece94692672c73330c46456c84",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 257,
+    "source_media": [
+      "350.wmf"
+    ],
+    "asset": "unit12-slot11.png",
+    "sha256": "d6dd2c34baa7639aeb246fda83a8b37b03d87ad9cac2c428199ec01ae0e02443",
+    "aligned_prompt": "賴因哈特是第一位發現可以用來無縫密鋪平面的凸五邊形的數學家，他發現的其中一種如圖。已知 $AE=DE=1$ 且 $AB=BC=CD$，求 $AB$ 的長度。"
+  },
+  "1619": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 12,
+    "source_label": "習題 7",
+    "source_sha256": "55ec01fff1c44e0ed8535156ec8dab18942eed274bab7eb40e1a3a0b4e79142d",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 257,
+    "source_media": [
+      "354.wmf"
+    ],
+    "asset": "unit12-slot12.png",
+    "sha256": "3cca315f4a2e05474c525f1987809d7c8a414475440246151c281a19a5b5af2e",
+    "aligned_prompt": "《大戴禮記》中的「布手知尺」是用伸直的拇指和食指（或中指）之間的距離來丈量。圖示虎口張開 $\\theta$ 時的手指形狀，已測得 $BC=15$、$AC=8$。\n(1) 若 $AB=17$，求 $\\theta$。\n(2) 若 $\\theta=60^\\circ$，求 $AB$。"
+  },
+  "1605": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 15,
+    "source_label": "習題 10",
+    "source_sha256": "8392a7344a6c388d4c50d158c4366f82460a6172e53114c8d148c50f69eee147",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 258,
+    "source_media": [
+      "362.wmf"
+    ],
+    "asset": "unit12-slot15.png",
+    "sha256": "c82038d4859f3c21d433cdd8520cfac570a39ec6fe72d3eb881c555d06fb2496"
+  },
+  "1595": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 18,
+    "source_label": "習題 13",
+    "source_sha256": "4a7b832abedfe1dc48f7d2a9cd88f1b69444f7bd06dd009c4cd82c7fcbcf6372",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 259,
+    "source_media": [
+      "367.wmf"
+    ],
+    "asset": "unit12-slot18.png",
+    "sha256": "b6be8ab6993435e54ff571b56696050803eb550c4355636afaea6faa6fc423a7",
+    "aligned_prompt": "在 $\\triangle ABC$ 中，$AB=5$、$AC=4$，且 $\\angle A$ 的內角平分線交 $BC$ 於 $D$，如圖。\n(1) 求面積比 $\\triangle ABD:\\triangle ACD$ 及邊長比 $BD:CD$。\n(2) 已知 $BC=6$，求 $AD$ 的長度。"
+  },
+  "1621": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 19,
+    "source_label": "習題 14",
+    "source_sha256": "eee35b18177d50fee3051e855e63a0b7645430a249a2aa12114e3f80bbb3ce7c",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 260,
+    "source_media": [
+      "376.wmf"
+    ],
+    "asset": "unit12-slot19.png",
+    "sha256": "6203bbef82f43c7dc1b957ac6c0765a80c6fdba6ecfde6853e8a7fc09f482062",
+    "aligned_prompt": "如圖，四邊形 $ACDE$ 為正方形，$\\triangle ABC$ 為直角三角形，$AB=4$、$BC=3$。\n(1) 求 $\\cos\\angle BAE$。\n(2) 求 $BE$。\n(3) 求 $\\triangle ABE$ 的面積。"
+  },
+  "1622": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 20,
+    "source_label": "習題 15",
+    "source_sha256": "45001991a2d345eb01ea011e8a3dd5171d292f7b2e5cb503be7b964a1cd93944",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 260,
+    "source_media": [
+      "382.wmf"
+    ],
+    "asset": "unit12-slot20.png",
+    "sha256": "82816622d92743dc9320fdb8172813969bc841c1befd4a878d64f0cc4551baba",
+    "aligned_prompt": "如圖，$ABCD$ 為圓內接四邊形。已知 $AB=4$、$BC=5$、$CD=4$、$DA=4$，求對角線 $AC$ 的長度。"
+  },
+  "1623": {
+    "chapter": "單元12 三角比的性質",
+    "slot": 22,
+    "source_label": "習題 17",
+    "source_sha256": "8456b9314b5ab2abd7b7606e096c11afb9cec8a6cf7de89f585ad752c33855c1",
+    "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+    "printed_page": 261,
+    "source_media": [
+      "393.wmf"
+    ],
+    "asset": "unit12-slot22.png",
+    "sha256": "2e8bd18a03a09e01e98721f753f6761be4b49e7151e2cf964bf78c74bc804924"
+  }
+}

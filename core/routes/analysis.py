@@ -3294,6 +3294,7 @@ def analyze_handwriting():
         print("image length:", len(b64) if b64 else 0)
         from core.handwriting_ai_check import (
             RECOGNITION_INCOMPLETE_REPLY,
+            is_math2_handwriting_component,
             ink_band_count,
             join_recognized_work,
             recognition_is_last_line_only,
@@ -3480,7 +3481,10 @@ def analyze_handwriting():
                 question_context,
                 prereq_text,
                 family_id,
-                format_ai_context_for_prompt(str(data.get("question_uid") or "").strip()),
+                "" if is_math2_handwriting_component(
+                    trusted_question.get("skill_id") or trusted_question.get("skill"),
+                    trusted_question.get("component_id"),
+                ) else format_ai_context_for_prompt(str(data.get("question_uid") or "").strip()),
                 teaching_round=teaching_round,
             )
             if ai_provider == 'google':

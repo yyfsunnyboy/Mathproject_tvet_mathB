@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "entries": {
+    "1551": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "794d561f5ce0a5d029507d2a2d6b0febecf88b2e3fc072da6653779e93c30b04",
+      "reference_solution": [
+        "(1) ○：銳角的對邊與斜邊皆為正，且對邊短於斜邊。",
+        "(2) ○：cos 70°／sin 70°＝sin 20°／cos 20°＝tan 20°。",
+        "(3) ×：cos² 20°＝1−sin² 20°，又 sin 20°＞sin 10°，所以和小於 1。",
+        "(4) ○：sin 80°＝cos 10°，因此兩平方和為 1。"
+      ]
+    },
+    "1552": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "71a7dff3a77292a7e326bbf29ece6d1693fbeeb12909fe767fd9719ac17856a0",
+      "reference_solution": [
+        "θ 為銳角，sin θ 取正根：sin θ＝√(1−1/9)＝2√2／3。",
+        "tan θ＝sin θ／cos θ＝2√2。"
+      ]
+    },
+    "1553": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "8b0ed52df6ae47497eafd54ecab9ed14f6f338caebe42b706bce9944b90184b9",
+      "reference_solution": [
+        "由銳角三角形作高，垂足 D 位於 BC 上。",
+        "在 △ADC 中，AD＝b sin C、CD＝b cos C；在 △ADB 中，AD＝c sin B、BD＝c cos B。",
+        "BC＝BD＋CD，故 (1)～(4) 皆正確。"
+      ]
+    },
+    "1554": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "63b321e1e8c017d099880996d8b6ee41acda36c19ef448e4f63a55687938a1fc",
+      "reference_solution": [
+        "(1) (1/2)(√2/2)(√3)＝√6／4。",
+        "(2) 1/3＋1/2＋1/4＝13/12。"
+      ]
+    },
+    "1555": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "f2e85db4dd0e1504dd62461bf9bdcd74eee3a90f226f5e7b343394427baee3aa",
+      "reference_solution": [
+        "(1) 展開兩個平方，交叉項抵消，得 2(sin²20°＋cos²20°)＝2。",
+        "(2) cos θ tan θ＝sin θ；sin(90°−θ)＝cos θ，所以化為 sin θ＋cos θ。"
+      ]
+    },
+    "1556": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "d9f64d3f3c73e62c2df05a19b3d694429195886e8e4975f9436fec33dd3e36b3",
+      "reference_solution": [
+        "將 sin θ＋cos θ＝√(7/5) 平方，得 1＋2sin θ cos θ＝7/5，所以 sin θ cos θ＝1/5。",
+        "通分後分子 sin²θ＋cos²θ＝1，所以答案是 5。"
+      ]
+    },
+    "1557": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "30c6110bf40fc7954f74019c97c4f85039d36bca31f3299210c2b67f463d3096",
+      "reference_solution": [
+        "原高差為 200×18%＝36 公尺。",
+        "高度不變時，水平長至少應為 36÷12%＝300 公尺，故至少增加 100 公尺。"
+      ]
+    },
+    "1559": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "4c7fd22ddd1b5d225eefc9e0c88cde447652e024c95837a3a5a1a902e79a99ff",
+      "reference_solution": [
+        "令 t＝tan 22.5°，因 0＜22.5°＜45°，所以 0＜t＜1。",
+        "tan 45°＝2t/(1−t²)＝1，整理得 t²＋2t−1＝0；取正根 t＝√2−1。"
+      ]
+    },
+    "1560": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "3472dc978584749f7e92435950cc44fe6a68b1c12644748f206d4b611f4ff14a",
+      "reference_solution": [
+        "0＜k＜1，且銳角餘弦取正值，故 cos θ＝√(1−k²)。",
+        "tan θ＝sin θ／cos θ＝k／√(1−k²)。"
+      ]
+    },
+    "1561": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "8f255e8421cb7a498f437591aee9a1e63f381bef740a10ccfa185394b0c71da4",
+      "reference_solution": [
+        "設樓底與樹底水平距離為 x。觀測樹底時 tan 60°＝21/x，故 x＝7√3 公尺。",
+        "觀測樹頂時樓頂比樹頂高 x tan 30°＝7 公尺；所以樹高 21−7＝14 公尺。"
+      ]
+    },
+    "1579": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "665f9a0c0bf499f8ddefd4c7a0dc23e56f505ae83b67eac3da8cc6d38811720f",
+      "reference_solution": [
+        "×。30°−(−90°)＝120°，不是 360° 的整數倍。"
+      ]
+    },
+    "1580": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "e332134a3421449850bee1bcf084ebe64c939dbdb28e06b4d6c60afc3e241683",
+      "reference_solution": [
+        "×。−225°＋360°＝135°，是第二象限角。"
+      ]
+    },
+    "1581": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "339de2b4d94c74cf0f036fc2c4cb3307a233131fbc35f0d34bedf250a10e77af",
+      "reference_solution": [
+        "×。正弦正表示 y＞0，餘弦負表示 x＜0，終邊在第二象限。"
+      ]
+    },
+    "1582": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "1e3624c1f032240d904867f9b2f9b146a34205496b19801f4d42711dea9e3905",
+      "reference_solution": [
+        "○。361°＝360°＋1°，正弦以 360° 為週期。"
+      ]
+    },
+    "1583": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "55fe8746c810926235811583fb1efb1fc909ef1bb73ffc1841d3445a520affcb",
+      "reference_solution": [
+        "×。餘弦為偶函數，cos(−20°)＝cos 20°。"
+      ]
+    },
+    "1584": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "2b738e300f44efe59678660b728f429c2a0afbc32fc46522850989c5a21f8ad7",
+      "reference_solution": [
+        "距原點 r＝√(3²＋(−4)²)＝5。",
+        "sin θ＝−4/5，cos θ＝3/5，tan θ＝−4/3。"
+      ]
+    },
+    "1585": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "86103b931ba02c198d6d27d97fadde78051c8259d7bc51f7d9f83c8e9365df1e",
+      "reference_solution": [
+        "距原點 r＝√((−2)²＋(−1)²)＝√5。",
+        "sin θ＝−1/√5，cos θ＝−2/√5，tan θ＝1/2。"
+      ]
+    },
+    "1586": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "daea4c7a6ff1ba6ff9fa52d346097211b64a4745dfbe04306750085ccd2580db",
+      "reference_solution": [
+        "用 (x,y)＝(r cos θ,r sin θ)，得 (4·(−√3/2),4·(−1/2))＝(−2√3,−2)。"
+      ]
+    },
+    "1587": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "dcc54cde241946305a55c1900032986ef1c2f1e9e7331c962985b559bd43a8fb",
+      "reference_solution": [
+        "r＝√((−2)²＋(−2√3)²)＝4；點在第三象限，參考角 60°，故 θ＝240°。",
+        "極坐標可取 [4,240°]。"
+      ]
+    },
+    "1588": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "eee764b5d0dae3c9aacdd8a64adf873a47ea2a6753c5c5bf0838b033bd20eca8",
+      "reference_solution": [
+        "令 θ＝α＋360°k，其中 180°＜α＜270°，則 θ/2＝α/2＋180°k，且 90°＜α/2＜135°。",
+        "k 為偶數時是第二象限；k 為奇數時是第四象限。"
+      ]
+    },
+    "1593": {
+      "skill_id": "gh_TriangleAreaFormula",
+      "problem_text_sha256": "99103edc95a133fa37c46c7c1d896d4b6c562426c39a28b032cc0e83b5223d6b",
+      "reference_solution": [
+        "○。∠A 夾在 b、c 兩邊之間，面積為 (1/2)bc sin A。"
+      ]
+    },
+    "1594": {
+      "skill_id": "gh_TriangleAreaFormula",
+      "problem_text_sha256": "30a2b44193437720db59c9319964ba6ba289f095b40211b6004d987ad04ff60c",
+      "reference_solution": [
+        "面積為 (1/2)×8×12×sin 60°＝24√3。",
+        "設內角平分線長為 d，兩個子三角形面積和為 (1/2)d(8＋12)sin 30°＝5d，故 d＝24√3／5。"
+      ]
+    },
+    "1595": {
+      "skill_id": "gh_TriangleAreaFormula",
+      "problem_text_sha256": "4a7b832abedfe1dc48f7d2a9cd88f1b69444f7bd06dd009c4cd82c7fcbcf6372",
+      "reference_solution": [
+        "兩三角形的夾角 ∠BAD 與 ∠CAD 相等，並共用 AD，所以面積比等於 AB:AC＝5:4。兩三角形也有同一條由 A 到 BC 的高，因此 BD:CD＝5:4。",
+        "BC＝6 給出 BD＝10/3、CD＝8/3。",
+        "由角平分線長公式（可由史都華定理推出），AD²＝AB·AC−BD·CD＝20−80/9＝100/9，因此 AD＝10/3。"
+      ],
+      "rendered_problem_text_sha256": "770ca00259a69142f259eac81133b062a3f8f5465cc0e47e42cb124a80ea7d64"
+    },
+    "1600": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "c028087b51789eac51efd3da81d622b3ada28425f3217baf0a8d5d91c52b6ce9",
+      "reference_solution": [
+        "×。三角形內角是 40°、60°、80°。依正弦定理，邊長比是 sin 40°：sin 60°：sin 80°，並非 2：3：4。"
+      ]
+    },
+    "1601": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "91e66a5853ec10bcaafb2a064fc00d9730d51b19aa21b85e578a5cc03942ea27",
+      "reference_solution": [
+        "○。正弦定理給 a＝2R sin A＝2×5×(1/2)＝5。"
+      ]
+    },
+    "1602": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "ade393dbafb575292cc485d6a2644287f15d2fc31b4eb8c31ccac5d012e89fef",
+      "reference_solution": [
+        "∠C＝180°−60°−75°＝45°。",
+        "2R＝a／sin A＝4/√3；故 c＝2R sin 45°＝2√6／3，R＝2√3／3。"
+      ]
+    },
+    "1603": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "5d12d854adc097b8dda69acf93c7368c7b8209c794f53fca2e6b9c711747f0db",
+      "reference_solution": [
+        "內角和為 180°，故三角為 45°、60°、75°。",
+        "由正弦定理，a:b:c＝sin 45°:sin 60°:sin 75°＝2√2:2√3:(√6＋√2)。"
+      ]
+    },
+    "1604": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "0c948366c4f463e4426468987b4e63be1ee98d8f091f7a35046b61491a980d61",
+      "reference_solution": [
+        "設建築物為 P，∠A＝15°，∠B＝30°（BA 朝南，BP 與正南夾 30°），故 ∠P＝135°。",
+        "正弦定理給 AP＝20 sin 30°／sin 135°＝10√2 公里。"
+      ]
+    },
+    "1606": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "ba81045acd39d14d9938742459664b1d549d7a8f1aa92274cf5d9e59f761be68",
+      "reference_solution": [
+        "cos C＝(80²＋90²−70²)/(2·80·90)＝2/3，故 sin C＝√5/3。",
+        "等距的點為外心，所求半徑 R＝70/(2sin C)＝21√5 公尺。"
+      ]
+    },
+    "1614": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "139dfcf28b0d33694cceb89bc97ad5c02eadfaeece173063a07018c6e813230a",
+      "reference_solution": [
+        "×。cos A＜0，因此 a²＝b²＋c²−2bc cos A＞b²＋c²。"
+      ]
+    },
+    "1615": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "babe68fb1e705aaa5cd9ba766ef83d3fd8deb0a64a70daa040154ad2dfbc2df5",
+      "reference_solution": [
+        "○。最大邊是 7，且 7²＝49＜6²＋5²＝61，最大角仍是銳角。"
+      ]
+    },
+    "1616": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "0b92902283f06aaf3546bcc1b7d388b98e61c73745e30acef9e68d7997d10cbe",
+      "reference_solution": [
+        "餘弦定理：a²＝25＋64−2×5×8×(−1/4)＝109。",
+        "取正根 a＝√109。"
+      ]
+    },
+    "1617": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "7b9f6b824af73ee3b812c29d5d81e33a1e34a073a2c6b94340731829f760fc6e",
+      "reference_solution": [
+        "cos A＝(5²＋3²−7²)/(2×5×3)＝−1/2，所以 ∠A＝120°。",
+        "中線公式 AM²＝(2×5²＋2×3²−7²)/4＝19/4，故 AM＝√19／2。"
+      ]
+    },
+    "1619": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "55ec01fff1c44e0ed8535156ec8dab18942eed274bab7eb40e1a3a0b4e79142d",
+      "reference_solution": [
+        "虎口角 θ 位在 C。餘弦定理給出 AB²＝15²＋8²−2×15×8 cos θ。",
+        "AB＝17 時，cos θ＝0，因此 θ＝90°。",
+        "θ＝60° 時，AB²＝289−120＝169，因此 AB＝13。"
+      ],
+      "rendered_problem_text_sha256": "32108e29a690e986e5a97b0f1c2a782a78ceb513b1cd166434b9a4680a8eda52"
+    },
+    "1620": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "f34df646bf6e920340009706359b57e166f4e62d0b34ebeec5995cdb9b289dc6",
+      "reference_solution": [
+        "令山高為 h，山腳投影到 A、B 的距離分別為 h／tan 45°＝h、h／tan 60°＝h/√3。",
+        "兩水平距離互相垂直，所以 500²＝h²＋h²/3，得 h＝250√3 公尺。"
+      ]
+    },
+    "1622": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "45001991a2d345eb01ea011e8a3dd5171d292f7b2e5cb503be7b964a1cd93944",
+      "reference_solution": [
+        "令 x＝cos ∠ABC。圓內接四邊形的對角互補，所以 cos ∠ADC＝−x。",
+        "在 △ABC、△ADC 分別對 AC 用餘弦定理，得 AC²＝41−40x＝32＋32x，因此 x＝1/8。",
+        "代回得 AC²＝36，所以 AC＝6。"
+      ],
+      "rendered_problem_text_sha256": "85e75de5a48107dd1c2e361b2af44960fe26bbf6c587339878bf69488ac17c2d"
+    },
+    "1626": {
+      "skill_id": "gh_HeronsFormula",
+      "problem_text_sha256": "b8005392384bfb9744bdba0824bc6c70c9c57d8d5649a0e7ae7e56e453f794d3",
+      "reference_solution": [
+        "半周長 s＝(5＋7＋8)/2＝10。",
+        "用海龍公式得面積 √[10(10−5)(10−7)(10−8)]＝10√3。"
+      ]
+    },
+    "1629": {
+      "skill_id": "gh_AngleOfInclination",
+      "problem_text_sha256": "9380855d11083d99678ca60fd67acb7f7fa6966ec1540919d3c2e70228148399",
+      "reference_solution": [
+        "兩直線斜率分別為 −2 與 1。令銳夾角為 φ，則 tan φ＝|(1−(−2))/(1＋(−2)·1)|＝3。",
+        "兩個夾角為 arctan 3≈71.565°，以及其補角 108.435°。"
+      ]
+    },
+    "1558": {
+      "skill_id": "gh_BasicTrigonometricIdentities",
+      "problem_text_sha256": "3ef4d8696289ece4952fcd95f7f6eccb7ba8afb98cf127a79b95662cd377aa0b",
+      "reference_solution": [
+        "在直角三角形 ABD 中，AD＝25×3/5＝15，BD＝√(25²−15²)＝20。",
+        "在直角三角形 ACD 中，sin C＝15/17，所以 AC＝17，DC＝√(17²−15²)＝8。D 在 B、C 之間，所以 BC＝20＋8＝28。"
+      ],
+      "rendered_problem_text_sha256": "3682e0b5c5407b9b4e324c1d8e5048cc8f5f0d89c09a0867a1d207f462377705"
+    },
+    "1589": {
+      "skill_id": "gh_ComprehensiveExercises",
+      "problem_text_sha256": "71baceea0c49c8c4f64b491b536b3ce1dcd91dee79e34b7c37e224969d5ff521",
+      "reference_solution": [
+        "OA＝1，正 y 軸與正 x 軸的逆時針夾角為 90°，因此 A 的極坐標是 [1,90°]。",
+        "如圖由 OA 逆時針轉到 OB，先經過一個正三角形的 60°，再經一個正方形的 90°。因此 OB 的方位角為 240°。這些多邊形共邊且邊長皆為 1，因此 B 的極坐標是 [1,240°]。",
+        "B 的直角坐標為 (cos 240°,sin 240°)＝(−1/2,−√3/2)。"
+      ],
+      "rendered_problem_text_sha256": "38b0d8ad486c7f91da2c04a780fb1c53cae57dee2ef134fed87bd213915a49aa"
+    },
+    "1605": {
+      "skill_id": "gh_SineRule",
+      "problem_text_sha256": "8392a7344a6c388d4c50d158c4366f82460a6172e53114c8d148c50f69eee147",
+      "reference_solution": [
+        "令 D 垂直投影到岸線延長線上的 H。由角度可得 DH＝AH·tan 30°＝BH·tan 60°，且 AH＝150＋BH。",
+        "所以 (150＋BH)/√3＝√3 BH，得 BH＝75、CH＝25、DH＝75√3。",
+        "由畢氏定理，CD＝√(25²＋(75√3)²)＝50√7 公尺。"
+      ]
+    },
+    "1618": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "eed74fcbe92c2b5dada1b865462f0816b48984ece94692672c73330c46456c84",
+      "reference_solution": [
+        "按圖，以 BC 為水平向右，依 A→B→C→D→E→A 行走，五邊方向依序是 240°、0°、60°、150°、210°。",
+        "AB 與 CD 等長且方向相反，相互抵消。DE 與 EA 各長 1，兩段的垂直分量互相抵消，水平分量的和是 −√3。",
+        "走完須回到 A，所以 BC 的水平分量為 √3，且 AB＝BC＝√3。"
+      ],
+      "rendered_problem_text_sha256": "9e07c91efa56fcbaed7b8f47e6f30d50c723b0f05f233e03a8067d794d6e92e0"
+    },
+    "1621": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "eee35b18177d50fee3051e855e63a0b7645430a249a2aa12114e3f80bbb3ce7c",
+      "reference_solution": [
+        "△ABC 直角在 C，因此 AC＝√(4²−3²)＝√7，而正方形的邊 AE＝√7。",
+        "B 和正方形在 AC 異側，所以 ∠BAE＝∠BAC＋90°，得到 cos ∠BAE＝−sin ∠BAC＝−3/4。",
+        "餘弦定理得到 BE²＝4²＋7−2×4×√7×(−3/4)＝23＋6√7，所以 BE＝√(23＋6√7)。",
+        "BC 平行 AE，且 C 到 AE 的距離是 AC，故 △ABE 面積＝AE×AC÷2＝7/2。"
+      ],
+      "rendered_problem_text_sha256": "f0a8967c17618e3c9912bade3183ce96d3178e31379a8f88e05d9e3e0d5baae2"
+    },
+    "1623": {
+      "skill_id": "gh_CosineRule",
+      "problem_text_sha256": "8456b9314b5ab2abd7b7606e096c11afb9cec8a6cf7de89f585ad752c33855c1",
+      "reference_solution": [
+        "以 O、A、B 分別代表錶心、12 點刻度與時針尖端。由餘弦定理，cos ∠AOB＝(5²＋3²−7²)/(2×5×3)＝−1/2，∠AOB＝120°。",
+        "圖中時針由 12 點刻度順時針轉 120°；時針每小時轉 30°，因此手錶停在 4 點整。"
+      ]
+    }
+  }
+}

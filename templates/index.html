@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-12"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-13"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=1"></script>
     <style>
         /* === 全局樣式 === */
@@ -2260,7 +2260,7 @@
         }
     </style>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-9-phone-toolbar">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-10-math2-mobile">
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=inline-chart-hidpi-4"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=b2-triangle-1-ios12"></script>
@@ -3579,7 +3579,7 @@ span[style*="粗細"],
     <!-- 主容器 -->
     <div class="container">
         <!-- 練習區 -->
-        <div class="practice-area">
+        <div class="practice-area{% if chapter_assessment and chapter_assessment.math2_layout %} math2-chapter-layout{% endif %}">
             {% if session.get('guest_demo') is true %}
             <div class="alert alert-error" role="alert" data-guest-demo-warning
                  style="background:#f8d7da;color:#721c24;border:1px solid #f5c6cb;border-radius:6px;padding:15px 20px;margin-bottom:20px;">
@@ -3646,6 +3646,9 @@ span[style*="粗細"],
                     <span id="level-indicator"
                         style="background: #1abc9c; color: white; padding: 4px 10px; font-size: 0.7em; border-radius: 12px; vertical-align: middle;">等級：1</span><span
                         id="streak-counter"{% if is_similar_practice or b1_stages %} style="display:none;"{% endif %}>{% if reference_only %}自學練習｜不列入自動評分{% elif (progress_mode or 'streak') == 'problem_type_mastery' %}{% if (pass_target or 0) | int > 0 %}✅ 已掌握題型 {{ (consecutive_correct or 0) | int }}/{{ (pass_target or 0) | int }}{% else %}✅ 暫無可練習題型{% endif %}{% elif streak_without_target %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} 題{% elif (pass_target or 0) | int > 0 %}🔥 連續答對 {{ (consecutive_correct or 0) | int }} / {{ (pass_target or 0) | int }} 題{% else %}🔥 連續答對：暫無門檻{% endif %}</span>{% if practice_template_count and not b1_stages %} <small class="level-badge" title="同一精熟題型可由多個出題模板輪替">可練習模板 {{ practice_template_count }} 個</small>{% endif %}</h1>
+                {% if math2_original_links %}
+                    {% include '_math2_classroom_original_links.html' %}
+                {% endif %}
                 {% if b1_stages %}
                 <section id="b1-stage-panel" class="b1-stage-toolbar" aria-label="練習分段"
                          data-review="{{ b1_review_stage }}" data-stages='{{ b1_stages | tojson | forceescape }}'>
@@ -9025,6 +9028,45 @@ span[style*="粗細"],
             if (recognition.completion_state === 'blank' || recognition.is_blank === true) {
                 resultDisplay.textContent = recognition.feedback || '請先在白板作答。';
                 resultDisplay.className = '';
+                return;
+            }
+            if (recognition.completion_state === 'recognition_uncertain'
+                && Object.prototype.hasOwnProperty.call(recognition, 'confirmation_answer')) {
+                // An unconfirmed OCR read is never submitted automatically.
+                // The student can copy it into ordinary editable answer fields.
+                const proposed = recognition.confirmation_answer;
+                const controls = proposed && typeof proposed === 'object'
+                    ? Object.entries(proposed).map(([key, value]) => [
+                        document.getElementById('multi-part-input-' + key), value
+                    ])
+                    : [[document.getElementById('answer-input'), proposed]];
+                const valid = controls.filter(([field, value]) => field && !field.disabled
+                    && typeof value !== 'object' && value != null && String(value).trim() !== '');
+                const values = valid.map(([, value]) => String(value).trim());
+                const note = document.createElement('span');
+                const firstRead = values.join('、') ||
+                    (typeof recognition.recognized_answer === 'string' ? recognition.recognized_answer.trim() : '');
+                note.textContent = firstRead
+                    ? '這次辨識為：' + firstRead + '。尚未判分。你可以在答案欄核對或修改，再自行送出。'
+                    : '這次沒有辨識出可確認的答案，尚未判分。請在答案欄輸入，或寫清楚後重新檢查。';
+                resultDisplay.replaceChildren(note);
+                resultDisplay.className = '';
+                if (valid.length) {
+                    const edit = document.createElement('button');
+                    edit.type = 'button';
+                    edit.textContent = '帶入答案欄核對';
+                    edit.addEventListener('click', () => {
+                        if (isStaleHandwritingSubmission()) return;
+                        valid.forEach(([field, value]) => {
+                            if (!field.value) {
+                                field.value = String(value).trim();
+                                field.dispatchEvent(new Event('input', { bubbles: true }));
+                            }
+                        });
+                        valid[0][0].focus();
+                    });
+                    resultDisplay.append(' ', edit);
+                }
                 return;
             }
             if (['recognition_uncertain', 'needs_process_revision'].includes(recognition.completion_state)) {

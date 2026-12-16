@@ -33,7 +33,9 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
     assert sum(1 for r in rows if r['id']>=2101000 and r['source_description'].startswith('隨堂練習'))==28
     uri=f'sqlite:///{(tmp_path/"student.db").as_posix()}'
     monkeypatch.setenv('MATHPROJECT_DATABASE_URI',uri)
-    monkeypatch.setenv('MATHPROJECT_MATH2_ISOLATED_PREVIEW','1')
+    monkeypatch.delenv('MATHPROJECT_MATH2_ISOLATED_PREVIEW', raising=False)
+    monkeypatch.setenv('MATHPROJECT_MATH2_PUBLIC_PREVIEW','1')
+    monkeypatch.setenv('MATHPROJECT_MATH2_LATE_CATALOG','1')
     monkeypatch.setenv('SEED_DB_ONLY','1')
     monkeypatch.setenv('SECRET_KEY','late-math2-isolated-no-production')
     monkeypatch.setattr(Config,'SQLALCHEMY_DATABASE_URI',uri)
@@ -70,6 +72,12 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
                 html=resp.get_data(as_text=True)
                 q=json.loads(re.search(r'const CHAPTER_QUESTION = (\{.*?\}|null);',html)[1])
                 assert q['textbook_example_id']==slot['example'] and q['graded'] is False
+                from core.math2_late_chapter_figures import _source_manifest
+                picture = _source_manifest().get(str(slot['example']))
+                if picture:
+                    assert q['image_assets'][0]['url'].startswith('data:image/png;base64,')
+                    if picture.get('aligned_prompt'):
+                        assert q['question_text'] == picture['aligned_prompt']
                 if slot.get('aliases'):
                     assert '(1)' in q['question_text'] and '(2)' in q['question_text']
                 if slot.get('requires_source_image'):
@@ -77,8 +85,27 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
                 answer=client.post('/check_answer',json=dict(skill_id=q['skill_id'],question_uid=q['question_uid'],
                     reference_only=True)).get_json()
                 assert answer['graded'] is False
+                explanation = answer.get("reference_solution") or []
+                assert explanation and not any(
+                    line in {"略", "解略", "詳解略"} or "尚無已核對的參考解法" in line for line in explanation
+                ), (slot["example"], explanation)
+                if slot.get("aliases"):
+                    assert any(line.startswith("(2)") for line in explanation)
                 seen.append(slot['example'])
         practice_count=0
+        visited_skill_pages={}
+        for u in profile['units']:
+            for item in u['in_class']:
+                sid=item["skill"]
+                if sid not in visited_skill_pages:
+                    skill_page=client.get("/practice/"+sid)
+                    assert skill_page.status_code == 200, (sid, skill_page.status_code)
+                    visited_skill_pages[sid]=skill_page.get_data(as_text=True)
+                page=visited_skill_pages[sid]
+                assert f'data-textbook-original="{item["example"]}"' in page
+                assert f'textbook_example_id={item["example"]}' in page
+        logo_page=client.get("/practice/gh_CosineRule?textbook_example_id=2101209")
+        assert b'aria-current="page"' in logo_page.data
         for u in profile['units']:
             for item in u['in_class']:
                 resp=client.get('/get_next_question',query_string=dict(skill=item['skill'],

@@ -183,9 +183,15 @@ def test_chapter_arithmetic_handwriting_http_retry_and_wrong_process(student, mo
 
     r = student.get("/chapter-self-practice", query_string=dict(volume="數學2", chapter=CHAPTER, item=6))
     q = json.loads(re.search(r"const CHAPTER_QUESTION = (\{.*?\}|null);", r.get_data(as_text=True))[1])
+    def latex_number(value):
+        value = re.sub(r"\\frac\{(-?\d+)\}\{(\d+)\}", r"\1/\2", value)
+        return Fraction(value.replace(" ", "").replace("−", "-"))
+
     (i, a_i), (j, a_j) = [
-        (int(index), Fraction(value)) for index,value in re.findall(r"a_\{(\d+)\}=(-?\d+(?:/\d+)?)", q["question_text"])
+        (int(index), latex_number(value))
+        for index, value in re.findall(r"a_\{(\d+)\}=([^$]+)\$", q["question_text"])
     ]
+
     d = (a_j-a_i) / (j-i)
     a1 = a_i - (i-1)*d
     n = math.floor(a1 / -d) + 2

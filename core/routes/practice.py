@@ -1321,6 +1321,8 @@ def _general_high_chapter_worksheet(unit):
         if standalone_blocked(dependency):
             return _render_chapter_practice_index(context, None, "教材原題")
         question = compose_practice_stem(dependency, source.problem_text)
+        if unit["volume"] == "數學2" and source.id == 1560:
+            question = question.replace("*k*", r"\(k\)")
         assets = merge_image_assets(list_student_image_assets_from_notes(source.notes), dependency)
         from core.fixed_textbook_practice import math2_preview_reference_for_row
 
@@ -1336,9 +1338,28 @@ def _general_high_chapter_worksheet(unit):
                     stems.append(part.problem_text)
                     assets = assets + list_student_image_assets_from_notes(part.notes)
                 question = "\n".join(f"({i}) {stem}" for i, stem in enumerate(stems, 1))
-            if slot.get("requires_source_image") and not assets:
+            from core.math2_late_chapter_figures import chapter_source_figure
+
+            figure = chapter_source_figure(source, pos)
+            if figure:
+                assets = figure["image_assets"]
+                if figure.get("aligned_prompt"):
+                    question = figure["aligned_prompt"]
+            if (slot.get("requires_source_image") or source.id == 1618) and not assets:
                 question = "本題需要教材原圖；圖檔尚未接入，請先查看課本原題。"
-            if not str(steps).strip() or str(steps).strip() in {"-", "無", "0"}:
+            from core.math2_verified_solutions import verified_chapter_steps
+
+            aligned_prompt = figure.get("aligned_prompt") if figure else None
+            checked_steps = verified_chapter_steps(source, displayed_stem=aligned_prompt)
+            if slot.get("aliases"):
+                merged_steps = [f"(1) {line}" for line in checked_steps]
+                for i, alias in enumerate(slot["aliases"], 2):
+                    part = db.session.get(TextbookExample, alias["example"])
+                    merged_steps.extend(f"({i}) {line}" for line in verified_chapter_steps(part))
+                checked_steps = merged_steps
+            if checked_steps:
+                steps = checked_steps
+            elif aligned_prompt or not str(steps).strip() or str(steps).strip() in {"-", "無", "0", "略", "解略", "詳解略"}:
                 steps = "本題尚無已核對的參考解法，請參閱課本或請教老師。"
         if slot["reference_only"] == "fixed_statement_no_verified_variant" and source.id == 12491:
             steps = "過圓上一點的直線不一定是切線；在該點與半徑垂直的直線才是切線。"
@@ -1354,6 +1375,9 @@ def _general_high_chapter_worksheet(unit):
             "reference_solution": steps,
         }), "教材原題｜不自動評分")
 
+    fixed_tiling = volume == "數學2" and skill == "gh_CountingPrinciples" and slot["example"] == 12773
+    if fixed_tiling and request.method == "POST":
+        return redirect(here, code=303)
     key = f"gh:{volume}:{chapter}"
     rounds = dict(session.get("chapter_assessment_rounds") or {})
     if key not in rounds:
@@ -1376,6 +1400,14 @@ def _general_high_chapter_worksheet(unit):
             raise ValueError("Unexpected workbook variant")
         if generator_skill != skill:
             candidate["skill_id"] = skill
+
+        if fixed_tiling:
+            from models import TextbookExample
+            from core.question_image_assets import list_student_image_assets_from_notes
+
+            source = db.session.get(TextbookExample, 12773)
+            if source is not None:
+                candidate["image_assets"] = list_student_image_assets_from_notes(source.notes)
         steps = candidate.get("explanation_steps")
         if isinstance(steps, (list, tuple)) and steps:
             candidate["reference_solution"] = list(steps)
@@ -1393,11 +1425,11 @@ def _general_high_chapter_worksheet(unit):
                     session["chapter_assessment_revisions"] = revisions
                     return redirect(here, code=303)
             context["renew_notice"] = "目前沒有不同版本，保留這一題。"
-        context["assessment_can_regenerate"] = True
+        context["assessment_can_regenerate"] = not fixed_tiling
     except (TypeError, ValueError, RuntimeError, LookupError):
         current_app.logger.exception("General-high worksheet variant failed delivery")
         prepared = None
-    return _render_chapter_practice_index(context, prepared, "課本習作變題")
+    return _render_chapter_practice_index(context, prepared, "教材原題｜可自動評分" if fixed_tiling else "課本習作變題")
 
 
 def _render_chapter_practice_index(context, prepared, label):
@@ -1407,6 +1439,7 @@ def _render_chapter_practice_index(context, prepared, label):
     args = {"volume": volume, "chapter": chapter}
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
+        "math2_layout": volume == "數學2" and context.get("curriculum") == "general",
         "regenerate_url": (
             url_for("practice.chapter_self_practice", **args, item=pos) if context.get("assessment_can_regenerate") else ""
         ),
@@ -2955,13 +2988,20 @@ def practice(skill_id):
             chapter_review["resume_url"] = url_for("practice.practice", skill_id=skill_id, chapter_review="resume")
             chapter_review["restart_url"] = url_for("practice.practice", skill_id=skill_id, chapter_review="restart")
 
-    from core.fixed_textbook_practice import skill_has_selfcheck_rows
+    from core.fixed_textbook_practice import math2_classroom_links, skill_has_selfcheck_rows
     from models import TextbookExample
 
     from core.b4_practice_policy import B4_REFERENCE_ONLY_SKILLS
 
     reference_only = skill_id in B4_REFERENCE_ONLY_SKILLS
-    streak_without_target = not reference_only and skill_has_selfcheck_rows(TextbookExample.query.filter_by(skill_id=skill_id).all())
+    textbook_rows = TextbookExample.query.filter_by(skill_id=skill_id).all()
+    streak_without_target = not reference_only and skill_has_selfcheck_rows(textbook_rows)
+    math2_original_links = (
+        math2_classroom_links(skill_id, textbook_rows)
+        if skill_id.startswith("gh_") and not is_guest_demo() and not chapter_review
+        else []
+    )
+    selected_math2_original = request.args.get("textbook_example_id", type=int) if math2_original_links else None
     from core.b1_practice_stages import is_staged_skill, pick_stage
 
     stages = []
@@ -3003,7 +3043,9 @@ def practice(skill_id):
                            review_next_skill_url=review_next_skill_url,
                            review_next_skill_label=review_next_skill_label,
                            practice_mode='standard',
-                           manual_review_unavailable=manual_review_info)
+                           manual_review_unavailable=manual_review_info,
+                           math2_original_links=math2_original_links,
+                           selected_math2_original=selected_math2_original)
 
 
 @practice_bp.route('/practice/similar_questions')

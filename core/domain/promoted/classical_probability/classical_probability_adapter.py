@@ -247,7 +247,22 @@ def _coded(matrix: dict[str, Any]) -> dict[str, Any]:
         zero, one = "反面", "正面"
     lines = [f"寫出「{_event_phrase(ask, zero, one)}」的樣本點集合。" for ask in g["asks"]]
     builders = [_set_builder("樣本點集合") for _ in g["asks"]]
-    return _from_parts(matrix, (intro, lines), builders, "coded_event_sets")
+    if story != "coin":
+        return _from_parts(matrix, (intro, lines), builders, "coded_event_sets")
+    width = g["n"]
+    intro += f"\u8acb\u7528 {width} \u4f4d 0/1 \u8868\u793a\u6bcf\u500b\u7d50\u679c\uff0c\u958b\u982d\u7684 0 \u4e5f\u8981\u4fdd\u7559\u3002"
+    raw_parts = matrix["answer"]["parts"]
+    matrix = {**matrix, "answer": {**matrix["answer"], "parts": [
+        {**part, "values": [format(value, f"0{width}b") for value in part["values"]],
+         "work": "\u6a23\u672c\u9ede\uff1a{" + ", ".join(format(value, f"0{width}b") for value in part["values"]) + "}\u3002"}
+        for part in raw_parts
+    ]}}
+    label = "\u6a23\u672c\u9ede\u96c6\u5408"
+    def binary_part(i, item):
+        return _part(i, item["values"], *_SET, solution_members="fixed_binary",
+                     binary_width=width, label=label, prompt=label,
+                     answer_format_example="{" + "0" * width + ", " + "0" * (width - 1) + "1}")
+    return _from_parts(matrix, (intro, lines), [(label, binary_part) for _ in raw_parts], "coded_event_sets")
 
 
 def _pred(spec: dict[str, Any]) -> str:
@@ -509,7 +524,7 @@ def _solve(matrix: dict[str, Any]) -> dict[str, Any]:
     g = matrix["givens"]
     question = (
         f"袋中有 {g['white']} 顆白球和 n 顆黑球。從袋中同時取出兩球，每球被取出的機會均等，"
-        f"已知兩球同為白球的機率是 {_frac(g['target'])}，求 n 的值。"
+        f"已知兩球同為白球的機率是 {_frac(g['target'])} 。求 n 的值。"
     )
     return _from_parts(matrix, question, [_rational_builder("n")], "solve_urn_count")
 

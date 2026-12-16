@@ -724,6 +724,12 @@ def _b4_transform_grouped_answers(value, keys, ctx):
     return mapped
 
 
+def is_math2_handwriting_component(skill_id, component_id):
+    """Math2 source anchors in the active textbook imports and their projections."""
+    match = re.fullmatch(r"src_(\d{5})(?:_\w+)?", str(component_id or ""))
+    return str(skill_id or "").startswith("gh_") and bool(match and 12667 <= int(match[1]) <= 12972)
+
+
 def _math2_sequence_grouped_answers(value, keys, ctx):
     """Map textbook question (1) to a1 and d, and (2) to the term index."""
     if (ctx.skill_id, ctx.component_id, ctx.problem_type_id) != (
@@ -738,7 +744,26 @@ def _math2_sequence_grouped_answers(value, keys, ctx):
         text = text.replace("\uff08", "(").replace("\uff09", ")")
         text = _OCR_ESCAPED_PART_BREAK.sub("\n", text)
         marks = list(re.finditer(r"(?:^|[\s;\uff1b])\(([12])\)", text))
-        if not marks or text[:marks[0].start()].strip():
+        if not marks:
+            # OCR also returns an ordinary labeled final line. Accept labels,
+            # not order, and never infer a value from an intermediate equation.
+            labels = {"a1": "part_1", "d": "part_2", "n": "part_3"}
+            named_answers = dict.fromkeys(keys, "")
+            assignments = re.split(r"[,，、;；\n]+", text.strip())
+            for assignment in assignments:
+                found = re.fullmatch(
+                    r"\s*(a_?\{?1\}?|a₁|d|n)\s*=\s*([+-]?[0-9]{1,9}(?:/[0-9]{1,9}|\.[0-9]{1,9})?)\s*",
+                    assignment, re.I,
+                )
+                if found is None:
+                    return None
+                name = found[1].lower().translate(str.maketrans({"_": "", "{": "", "}": "", "₁": "1"}))
+                key = labels[name]
+                if named_answers[key]:
+                    return dict.fromkeys(keys, "")
+                named_answers[key] = found[2]
+            return named_answers
+        if text[:marks[0].start()].strip():
             return None
         grouped = [(int(m[1]), text[m.end():marks[i+1].start() if i+1<len(marks) else len(text)])
                    for i,m in enumerate(marks)]
@@ -753,7 +778,13 @@ def _math2_sequence_grouped_answers(value, keys, ctx):
         values = entry if isinstance(entry, (list,tuple)) else re.split(r"[,，、]", str(entry).strip(" \t\r\n;；"))
         for key,val in zip(keys[:2] if n == 1 else keys[2:], values):
             token = str(val).strip().replace("\u2212", "-")
-            token = re.sub(r"^(?:a_?\{?1\}?|d|n)\s*=\s*", "", token)
+            explicit = re.fullmatch(r"(a_?\{?1\}?|d|n)\s*=\s*(.*)", token, re.I)
+            if explicit:
+                named = explicit[1].lower()
+                specified = "part_2" if named == "d" else "part_3" if named == "n" else "part_1"
+                if specified not in (keys[:2] if n == 1 else keys[2:]) or mapped[specified]:
+                    return dict.fromkeys(keys, "")
+                key, token = specified, explicit[2]
             if re.fullmatch(r"[+-]?[0-9]{1,9}(?:/[0-9]{1,9}|\.[0-9]{1,9})?", token):
                 mapped[key] = token
         if len(values) > (2 if n == 1 else 1):
@@ -1174,6 +1205,10 @@ def build_handwriting_check_response(
             }
 
     if isinstance(ai_result, dict) and ai_result.get("recognition_uncertain") is True:
+        math2 = is_math2_handwriting_component(ctx.skill_id, ctx.component_id)
+        if math2:
+            normalized["confirmation_answer"] = normalized.get("normalized_answer")
+            normalized["recognition_alternative"] = ai_result.get("verification_transcription") or ""
         return {
             **normalized,
             "mode": "unrecognized",
@@ -1247,6 +1282,14 @@ def build_handwriting_check_response(
                 normalized["error_type"] = "arithmetic"
     is_qr_question = _has_quotient_remainder_parts(ctx)
     if completion_state == "in_progress" or confidence < LOW_CONFIDENCE_THRESHOLD:
+        if confidence < LOW_CONFIDENCE_THRESHOLD and is_math2_handwriting_component(ctx.skill_id, ctx.component_id) and normalized.get("recognized_answer"):
+            return {
+                **normalized, "completion_state": "recognition_uncertain", "is_correct": False,
+                "final_answer_correct": None, "process_correct": None, "error_type": "recognition_uncertain",
+                "confirmation_answer": normalized.get("normalized_answer"),
+                "feedback": "辨識結果需要你確認；這次還沒判分。",
+                "should_record_attempt": False, "is_blank": False, "vision_invoked": True,
+            }
         feedback = normalized["feedback"]
         if (
             is_qr_question

@@ -144,6 +144,20 @@ def entries_for_skill(skill_id: str, rows: list[Any]) -> list[dict[str, Any]]:
     return out
 
 
+
+def math2_classroom_links(skill_id: str, rows: list[Any]) -> list[dict[str, Any]]:
+    """Reviewed textbook originals available from the normal Math 2 Skill page."""
+    out = []
+    for row in sorted(rows, key=lambda row: row.id):
+        if (getattr(row, "skill_id", None) != skill_id
+                or not str(getattr(row, "source_description", "")).startswith(("隨堂練習", "例題"))):
+            continue
+        entry = _math2_late_in_class_reference(row) or math2_preview_reference_for_row(row)
+        if entry:
+            out.append({"id": row.id, "label": entry["label"]})
+    return out
+
+
 def skill_has_selfcheck_rows(rows: list[Any]) -> bool:
     """True when some row of the skill is reviewed self-check practice (no verdict): such a skill mixes graded and ungraded rows."""
     return any((entry_for_row(row) or {}).get("mode") == "ungraded" for row in rows)

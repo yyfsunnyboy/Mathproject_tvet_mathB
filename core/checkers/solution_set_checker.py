@@ -109,9 +109,39 @@ def parse_exact_solution_set(
     return frozenset(members) if members else None
 
 
+def _parse_fixed_binary_set(value: object, width: int) -> frozenset[str] | None:
+    if not 1 <= width <= 20:
+        return None
+    if isinstance(value, (list, tuple)):
+        parts = [str(part).strip() for part in value]
+    elif isinstance(value, str):
+        from core.checkers.math_input_normalization import latex_to_plain
+
+        raw = latex_to_plain(value).strip().replace("\uFF0C", ",").replace("\u3001", ",")
+        raw = raw.replace("\uFF5B", "{").replace("\uFF5D", "}")
+        if raw.startswith("{") and raw.endswith("}"):
+            raw = raw[1:-1].strip()
+        if not raw:
+            return frozenset() if "{" in value else None
+        parts = [part.strip() for part in raw.split(",")]
+    else:
+        return None
+    members = frozenset(parts)
+    if len(members) != len(parts) or any(not re.fullmatch("[01]{" + str(width) + "}", part) for part in members):
+        return None
+    return members
+
+
 def check_solution_set_answer(
     user_answer: object, correct_answer: object, *, answer_contract: dict | None = None
 ) -> bool:
+    if isinstance(answer_contract, dict) and answer_contract.get("solution_members") == "fixed_binary":
+        width = answer_contract.get("binary_width")
+        if type(width) is not int:
+            return False
+        actual = _parse_fixed_binary_set(user_answer, width)
+        expected = _parse_fixed_binary_set(correct_answer, width)
+        return actual is not None and expected is not None and actual == expected
     if isinstance(answer_contract, dict) and answer_contract.get("solution_members") == EXACT_RATIONAL_MEMBERS:
         expected_variable = str(answer_contract.get("expected_variable") or "")
         user_exact = parse_exact_solution_set(

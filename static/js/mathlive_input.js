@@ -799,8 +799,17 @@
             const bottom = Math.min(STATE.drawerEl.getBoundingClientRect().top,
                 paneBounds?.bottom ?? window.innerHeight) - 12;
             if (bottom <= top || !field.height) return;
-            const delta = field.bottom > bottom ? field.bottom - bottom :
-                field.top < top ? field.top - top : 0;
+            let visibleField = field;
+            if (pane?.classList.contains('math2-chapter-layout') && window.innerWidth < 900) {
+                const submit = pane.querySelector('#submit-button')?.getBoundingClientRect();
+                if (submit?.height) {
+                    const t = Math.min(field.top, submit.top);
+                    const b = Math.max(field.bottom, submit.bottom);
+                    if (b - t <= bottom - top) visibleField = { top: t, bottom: b };
+                }
+            }
+            const delta = visibleField.bottom > bottom ? visibleField.bottom - bottom :
+                visibleField.top < top ? visibleField.top - top : 0;
             if (delta) scroller.scrollTop += delta;
         });
     }
