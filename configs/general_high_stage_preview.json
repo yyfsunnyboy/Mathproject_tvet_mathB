@@ -1742,6 +1742,11 @@
                 12539,
                 12542
               ]
+            },
+            "lesson_12539_guided_quotient_reconstruction": {
+              "operation": "solve_polynomial_from_remainder_congruences",
+              "projection": "guided_quotient_reconstruction",
+              "examples": [12539]
             }
           }
         },

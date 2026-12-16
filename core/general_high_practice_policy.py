@@ -148,6 +148,8 @@ def _validated_routes(skill_id: str):
                                           {12425, 12426, 12428, 12429}, "_foundation"),
                 "reflected_path": ("gh_ParallelAndPerpendicularLines", "solve_line_constructions", "advanced",
                                    {12418}, "_reflection_path"),
+                "guided_quotient_reconstruction": ("gh_RemainderTheorem", "solve_polynomial_from_remainder_congruences",
+                                                   "advanced", {12539}, "_reconstruction"),
             }
             suffix = ""
             if projection is not None:
