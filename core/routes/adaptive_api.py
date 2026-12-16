@@ -151,6 +151,7 @@ def _call_ai_handwriting_checker(payload: dict[str, object], ctx: HandwritingChe
         api_key=None,
         prerequisite_skills=[],
         correct_answer=str(ctx.correct_answer or ctx.semantic_answer or ""),
+        **({"remainder_ink": True} if ctx.skill_id == "gh_RemainderTheorem" else {}),
     )
 
 

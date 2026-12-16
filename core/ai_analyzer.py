@@ -820,7 +820,7 @@ def _needs_handwriting_image_verification(value):
         return False
     return bool(re.fullmatch(r"[0-9A-Za-z.+\-*/^=()√±×÷]+", compact))
 
-def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_answer=""):
+def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_answer="", *, remainder_ink=False):
     """
     強制 Gemini 回傳純 JSON，失敗時自動重試一次
     """
@@ -862,6 +862,13 @@ def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_
                 "看不清的行不要猜、不要補。不可只回最後一行而把前面的行留空。"
             )
 
+            if remainder_ink:
+                prompt += (
+                    "\n【餘式定理】多小題用同題號的 part_1、part_2 物件；沒有寫末答的小題留空。"
+                    "若所求是數值，recognized_answer 只抄最後寫出的值（如 -43 或 -19/3），"
+                    "不要附 f(3)=；每行完整算式仍須放在 recognized_steps，不可跳過錯行或自行算出末答。"
+                )
+
             # Use the same role-aware client factory and credential resolver as
             # tutor. Avoid the legacy SDK upload path, which consults its
             # process-global credential before role resolution.
@@ -883,6 +890,11 @@ def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_
                 verification_prompt = """只看這張原始白板圖片，獨立抄錄學生實際寫下的最終答案。
 不要解題、不要推測題目或正確答案、不要補上圖片中不存在的字元。
 只輸出 JSON：{\"recognized_answer\": \"圖片中實際看到的內容\"}。"""
+                if remainder_ink:
+                    verification_prompt += (
+                        "\n若最後一行為等式且右端是明確寫出的數值，只抄等號右端。"
+                        "若有分數，保留正負號並寫成分子/分母。"
+                    )
                 verification_resp = model.generate_content(
                     verification_prompt,
                     image_path=temp_path,
@@ -899,6 +911,12 @@ def analyze(image_data_url, context, api_key, prerequisite_skills=None, correct_
                     first_transcription, verified_transcription,
                     data.get("recognized_steps") if isinstance(data.get("recognized_steps"), list) else (),
                 )
+                if remainder_ink and not agreed_numeric:
+                    from core.gh_remainder_handwriting import agreed_scalar
+                    agreed_numeric = agreed_scalar(
+                        first_transcription, verified_transcription,
+                        data.get("recognized_steps") if isinstance(data.get("recognized_steps"), list) else (),
+                    )
                 if agreed_numeric:
                     # Do not replace or infer any steps. Two reads agree only
                     # on the final number; process feedback remains separate.
