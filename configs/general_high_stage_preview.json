@@ -978,6 +978,13 @@
               "examples": [
                 12417
               ]
+            },
+            "lesson_12418_reflected_path_scaffold": {
+              "operation": "solve_line_constructions",
+              "examples": [
+                12418
+              ],
+              "projection": "reflected_path"
             }
           }
         },
