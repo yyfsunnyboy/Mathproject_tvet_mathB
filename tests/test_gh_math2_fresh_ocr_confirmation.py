@@ -1,5 +1,7 @@
 from dataclasses import replace
 
+import pytest
+
 from core.handwriting_ai_check import HandwritingCheckContext, build_handwriting_check_response
 from core.routes import adaptive_api
 from skills.gh_Sequence import generate
@@ -22,13 +24,14 @@ def test_fresh_math2_ocr_prompt_has_no_old_ink(monkeypatch):
     assert "ERASED 29" in seen["context"]
 
 
-def test_grouped_named_recognition_and_uncertainty_never_records():
+@pytest.mark.parametrize("label", ["a1", "a₁", "a_{1}"])
+def test_grouped_named_recognition_and_uncertainty_never_records(label):
     q = generate(seed=23, component_id="src_12681")
     ctx = HandwritingCheckContext(component_id=q["component_id"], skill_id=q["skill_id"],
         problem_type_id=q["problem_type_id"], answer_type=q["answer_type"],
         answer_contract=q["answer_contract"], correct_answer=q["correct_answer"])
     result = build_handwriting_check_response(image_base64="data:image/png;base64,ink", ctx=ctx,
-        ai_result={"recognized_answer":"(1) d=-3, a1=50\n(2) n=18", "confidence":.98,
+        ai_result={"recognized_answer":f"(1) d=-3, {label}=50\n(2) n=18", "confidence":.98,
                    "mode":"solution_with_steps","recognition_uncertain":True})
     assert result["confirmation_answer"] == {"part_1":"50","part_2":"-3","part_3":"18"}
     assert result["process_correct"] is None

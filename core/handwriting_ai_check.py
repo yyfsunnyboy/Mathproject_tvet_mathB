@@ -778,7 +778,7 @@ def _math2_sequence_grouped_answers(value, keys, ctx):
         values = entry if isinstance(entry, (list,tuple)) else re.split(r"[,，、]", str(entry).strip(" \t\r\n;；"))
         for key,val in zip(keys[:2] if n == 1 else keys[2:], values):
             token = str(val).strip().replace("\u2212", "-")
-            explicit = re.fullmatch(r"(a_?\{?1\}?|d|n)\s*=\s*(.*)", token, re.I)
+            explicit = re.fullmatch(r"(a_?\{?1\}?|a\u2081|d|n)\s*=\s*(.*)", token, re.I)
             if explicit:
                 named = explicit[1].lower()
                 specified = "part_2" if named == "d" else "part_3" if named == "n" else "part_1"
