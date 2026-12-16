@@ -72,4 +72,3 @@ def test_objective_projection_does_not_require_drawing(skill, source, n):
         assert grade_answer_for_current_question(good,question,skill_id)["correct"], (source,seed,answers)
         assert not grade_answer_for_current_question(bad,question,skill_id)["correct"], (source,seed)
     assert len(prompts) >= 8
-
