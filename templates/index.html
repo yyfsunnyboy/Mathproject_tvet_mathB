@@ -7969,9 +7969,12 @@ span[style*="粗細"],
                 || questionType === 'multiple_choice';
         }
 
-        function renderChoiceText(choiceText, index) {
+        function renderChoiceText(choiceText, index, skillId) {
             const rawText = String(choiceText || '').trim();
-            const displayText = CHAPTER_ASSESSMENT ? escapeHtml(rawText) : rawText;
+            // General-high options are plain text/TeX. Preserve comparison
+            // signs for MathJax rather than letting innerHTML parse <Q as a tag.
+            const plainMath = CHAPTER_ASSESSMENT || String(skillId || '').startsWith('gh_');
+            const displayText = plainMath ? escapeHtml(rawText) : rawText;
             if (choiceHasOwnLabel(rawText)) {
                 return `<span class="choice-text">${displayText}</span>`;
             }
@@ -8098,7 +8101,7 @@ span[style*="粗細"],
                 button.type = 'button';
                 button.className = 'choice-option';
                 if (multiSelect) button.setAttribute('aria-pressed', 'false');
-                button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx);
+                button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx, skillId);
                 button.addEventListener('click', () => {
                     if (isProcessing) return;
                     if (multiSelect) {
