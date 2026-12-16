@@ -121,6 +121,63 @@ with TemporaryDirectory(prefix="mathb-layout-", ignore_cleanup_errors=True) as t
             window.__chapterErrors = [];
             addEventListener('error', e => window.__chapterErrors.push(e.message));
         """)
+        # Follow the real basic-to-advanced button and solve from visible
+        # givens. Do not use raw choice payloads to compensate for broken text.
+        import re
+        from fractions import Fraction
+        cdp("Emulation.setDeviceMetricsOverride", width=1360, height=900, deviceScaleFactor=1, mobile=False)
+        cdp("Page.navigate", url=root + "/practice/gh_PointDivisionFormulaOnNumberLine")
+        wait("Boolean(currentQuestion?.question_text && document.querySelectorAll('.multi-part-input').length===2)")
+        # The isolated browser blocks the MathJax CDN. Resolve the renderer's
+        # offline startup queue so the real verdict flow is not stuck waiting.
+        # Keeping the source TeX intact also lets us assert < survived HTML.
+        js("""(() => {
+          window.MathJax = {startup:{promise:Promise.resolve()}, typesetPromise:()=>Promise.resolve()};
+          return true;
+        })()""")
+        basic = js("currentQuestion.question_text")
+        a, b = map(Fraction, re.search(r"A\((-?\d+)\).*?B\((-?\d+)\)", basic, re.S).groups())
+        lines = re.split(r"\n\s*\([12]\)\s*", basic.replace("$", ""))
+        def ratio(line, point):
+            parts = re.search(r"=(\d+):(\d+)", line)
+            if parts:
+                return tuple(map(Fraction, parts.groups()))
+            multiple = re.search(r"=\s*(\d+)\\overline\{B" + point + r"\}", line)
+            assert multiple, basic
+            return Fraction(multiple[1]), Fraction(1)
+        m, n = ratio(lines[1], "P")
+        h, k = ratio(lines[2], "Q")
+        answers = [str((n*a+m*b)/(m+n)), str((h*b-k*a)/(h-k))]
+        js("""(() => {
+          const a = %s;
+          [...document.querySelectorAll('.multi-part-input')].forEach((e,i) => {
+             e.value = a[i]; e.dispatchEvent(new Event('input', {bubbles:true}));
+          });
+          document.getElementById('submit-button').click();
+        })()""" % json.dumps(answers))
+        wait("document.querySelector('#b1-stage-stop')?.hidden === false", timeout=25)
+        assert js("document.getElementById('b1-stage-continue').innerText") == "繼續練進階"
+        js("document.getElementById('b1-stage-continue').click()")
+        wait("Boolean(currentQuestion?.question_text && document.querySelectorAll('#question-choices .choice-option').length===6)")
+        assert js("!location.search.includes('review_stage')")
+        assert js("document.querySelector('[data-b1-stage-counter=advanced]').textContent.includes('0/1')")
+        values = {name: Fraction(int(coeff), int(total)) for name, coeff, total in re.findall(
+            r"([PQR])=\\frac\{\d+a\+(\d+)b\}\{(\d+)\}", js("currentQuestion.question_text")
+        )}
+        assert len(set(values.values())) == 3
+        target_order = "<".join(sorted(values, key=values.get))
+        visible = js("[...document.querySelectorAll('#question-choices .choice-option')].map(e=>e.textContent)")
+        order_matches = [re.search(r"[PQR]\s*<\s*[PQR]\s*<\s*[PQR]", raw) for raw in visible]
+        assert all(order_matches), visible
+        orders = [re.sub(r"\s+", "", match[0]) for match in order_matches]
+        assert len(set(orders)) == 6 and orders.count(target_order) == 1, orders
+        idx = orders.index(target_order)
+        js(f"document.querySelectorAll('#question-choices .choice-option')[{idx}].click()")
+        wait("document.querySelector('[data-b1-stage-counter=advanced]').textContent.includes('1/1')")
+        cdp("Page.reload")
+        wait("document.querySelector('[data-b1-stage-counter=advanced]')?.textContent.includes('1/1')")
+        print("Number-line order: six complete visible options; actual Continue button and correct answer award one persistent advanced mastery.", flush=True)
+
         open_item("單元2 絕對值", 1, 1360, 900, 1)
         from core.gencode.answer_grading import grade_answer_for_current_question
         from core.practice_question_store import _STORE, _STORE_LOCK
@@ -202,6 +259,7 @@ with TemporaryDirectory(prefix="mathb-layout-", ignore_cleanup_errors=True) as t
         assert js("!document.querySelector('#question-text').innerText.includes('| ---')")
         assert js("document.querySelectorAll('#question-media-container input').length === 0")
         print("Phone at DPR 3: compact stem, scratchpad graph and 3-row readonly table.", flush=True)
+
     finally:
         if conn is not None:
             conn.close()
