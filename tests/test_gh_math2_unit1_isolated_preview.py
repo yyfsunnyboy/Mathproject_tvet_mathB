@@ -245,3 +245,25 @@ def test_public_math2_preview_never_exposes_late_scratch_ids(monkeypatch):
     finally:
         for f in (_profiles, _catalog, _validated_routes):
             f.cache_clear()
+
+
+
+def test_ink_draft_does_not_follow_a_new_variant(student):
+    def draft_key(pos):
+        response = student.get("/chapter-self-practice", query_string=dict(
+            volume="數學2", chapter=CHAPTER, item=pos,
+        ))
+        assert response.status_code == 200
+        payload = json.loads(re.search(r"const CHAPTER_ASSESSMENT = (\{.*?\}|null);",
+                                       response.get_data(as_text=True))[1])
+        return payload["ink_draft_key"]
+
+    original = draft_key(6)
+    assert re.fullmatch(r"[a-f0-9]{64}", original)
+    assert draft_key(7) != original
+    assert draft_key(6) == original
+    response = student.post("/chapter-self-practice", query_string=dict(
+        volume="數學2", chapter=CHAPTER, item=6,
+    ), data={"action":"regenerate"})
+    assert response.status_code == 303
+    assert draft_key(6) != original

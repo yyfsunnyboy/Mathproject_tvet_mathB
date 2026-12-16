@@ -1460,6 +1460,16 @@ def _render_chapter_practice_index(context, prepared, label):
     set_current(skill_id, candidate)
     saved = get_current()
     candidate.update(question_uid=saved["question_uid"], question_text_hash=saved["question_text_hash"])
+    if chapter_mode["math2_layout"]:
+        from hashlib import sha256
+        from hmac import new as hmac_digest
+        from core.chapter_assessment_generators import variant_signature
+
+        scope = repr((current_user.get_id(), volume, chapter, pos, variant_signature((skill_id, candidate))))
+        secret = current_app.secret_key
+        if secret:
+            key_bytes = secret.encode() if isinstance(secret, str) else secret
+            chapter_mode["ink_draft_key"] = hmac_digest(key_bytes, scope.encode(), sha256).hexdigest()
     response = current_app.make_response(render_template(
         "index.html", chapter_assessment=chapter_mode, chapter_question=student_question_payload(candidate),
         skill_id=skill_id, skill_ch_name="本章自我評量", prereq_skills=[],

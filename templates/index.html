@@ -47,6 +47,9 @@
     <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-14"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
+    {% if chapter_assessment and chapter_assessment.math2_layout %}
+    <script src="{{ url_for('static', filename='js/math2_handwriting_drafts.js') }}?v=1"></script>
+    {% endif %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/vocational_stem_layout.css') }}?v=1">
     <style>
         /* === 全局樣式 === */
@@ -5011,6 +5014,45 @@ span[style*="粗細"],
             }
         }
 
+        let math2DraftReady = false;
+
+        function restoreMath2InkDraft() {
+            const key = CHAPTER_ASSESSMENT?.ink_draft_key;
+            if (!key || !window.Math2HandwritingDrafts) return;
+            let value;
+            try {
+                value = window.Math2HandwritingDrafts.read(sessionStorage, key);
+            } catch (_) { return; }
+            if (!value) {
+                math2DraftReady = true;
+                return;
+            }
+            const img = new Image();
+            img.onload = () => {
+                if (isInkCanvasBlank()) {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.drawImage(img, 0, 0, currentGeometry.cssWidth || canvas.clientWidth,
+                        currentGeometry.cssHeight || canvas.clientHeight);
+                    ctx.restore();
+                    saveState();
+                }
+                math2DraftReady = true;
+            };
+            img.onerror = () => { math2DraftReady = true; };
+            img.src = value;
+        }
+
+        function persistMath2InkDraft() {
+            const key = CHAPTER_ASSESSMENT?.ink_draft_key;
+            if (!math2DraftReady || !key || !canvas || !window.Math2HandwritingDrafts) return;
+            try {
+                const png = isInkCanvasBlank() ? null : canvas.toDataURL('image/png');
+                window.Math2HandwritingDrafts.save(sessionStorage, key, png);
+            } catch (_) { /* Student drawing should work even with storage disabled. */ }
+        }
+        window.addEventListener('pagehide', persistMath2InkDraft);
+
         // === 繪圖核心 ===
         function saveState() {
             const current = canvas.toDataURL();
@@ -5214,6 +5256,7 @@ span[style*="粗細"],
                 inkStrokeLog = [];
                 currentStrokePoints = null;
                 saveState();
+                persistMath2InkDraft();
                 handwritingTransientState = applyHandwritingTransientLifecycle(
                     handwritingTransientState,
                     { type: 'clear-canvas' }
@@ -7829,6 +7872,8 @@ span[style*="粗細"],
                         }
                     }
 
+                    restoreMath2InkDraft();
+
                     // 3. MathJax 排版
                     const typesetPromise = () => {
                         return new Promise((resolve) => {
@@ -9088,6 +9133,13 @@ span[style*="粗細"],
                 return;
             }
             if (recognition.completion_state === 'in_progress') {
+                if (CHAPTER_ASSESSMENT?.math2_layout && recognition.first_error_step > 0
+                    && recognition.process_correct === false) {
+                    resultDisplay.textContent = '辨識到第 ' + recognition.first_error_step
+                        + ' 行可能有誤，請核對該行後再按 AI 檢查。尚未判分。';
+                    resultDisplay.className = '';
+                    return;
+                }
                 if (cq.skill_id === 'gh_RemainderTheorem') {
                     const message = '還沒辨識到完整答案。請補上最後答案；有多小題時請標上題號，再按「AI檢查」。';
                     resultDisplay.textContent = message;
@@ -9288,6 +9340,23 @@ span[style*="粗細"],
                 }
                 return rawAnswer;
             }
+            const math2MultiFields = CHAPTER_ASSESSMENT?.math2_layout
+                && cq.skill_id === 'gh_Sequence' && Number(CHAPTER_QUESTION?.textbook_example_id) === 12681
+                ? resolveMultiPartFields(cq) : [];
+            if (math2MultiFields.length > 1 && window.Math2HandwritingDrafts) {
+                const bindings = math2MultiFields.map(field => {
+                    const key = field.field_key || field.key;
+                    return [key, document.getElementById('multi-part-input-' + key)];
+                });
+                const shown = window.Math2HandwritingDrafts.fillRecognizedFields(bindings, handwritingAnswer,
+                    control => control.dispatchEvent(new Event('input', { bubbles: true })));
+                if (!shown) {
+                    resultDisplay.textContent = '這次手寫答案沒有完整對應到各答案欄，或和已填的內容不同。'
+                        + '原有答案沒有被覆蓋。請核對後再按「提交」或「AI檢查」。';
+                    resultDisplay.className = '';
+                    return;
+                }
+            }
             const { response: gradeResponse, body: grade } = await postJsonWithTimeout('/check_answer', handwritingPayload);
             if (isStaleHandwritingSubmission()) {
                 return;
@@ -9322,7 +9391,16 @@ span[style*="粗細"],
             if (grade.correct === true) {
                 consecutiveWrongs = 0;
                 clearTutorPromptSuggestions();
-                addBotMessage('手寫答案已由正式判分確認正確。');
+                const confirmed = addBotMessage('手寫答案已由正式判分確認正確。');
+                if (confirmed && CHAPTER_ASSESSMENT?.math2_layout) confirmed.dataset.math2HandwritingFeedback = 'true';
+                if (math2MultiFields.length > 1) {
+                    if (typeof window.releaseActiveAiCheck === 'function') window.releaseActiveAiCheck();
+                    if (submitBtn) submitBtn.disabled = true;
+                    if (analyzeBtn) analyzeBtn.disabled = true;
+                    const nextLabel = CHAPTER_ASSESSMENT.next_url ? '下一題' : '完成練習';
+                    enableHandwritingNextQuestion('手寫答案已填入各欄並判定答對。核對後可按「' + nextLabel + '」。');
+                    return;
+                }
                 // The completion modal waits for a click. Do not keep the AI check
                 // button spinning for that unrelated confirmation.
                 if (typeof window.releaseActiveAiCheck === 'function') window.releaseActiveAiCheck();
@@ -9393,6 +9471,7 @@ span[style*="粗細"],
                 const msg = document.createElement('div');
                 msg.className = 'bot-message latest';
                 msg.textContent = studentVisibleReply(feedback, '目前無法整理出回饋，請再試一次。');
+                if (CHAPTER_ASSESSMENT?.math2_layout) msg.dataset.math2HandwritingFeedback = 'true';
                 chatHistory.appendChild(msg);
                 showDynamicSuggestions(feedback.suggested_questions || feedback.follow_up_prompts || []);
                 renderTutorMath(msg);
@@ -9475,6 +9554,10 @@ span[style*="粗細"],
                     return;
                 }
 
+                if (CHAPTER_ASSESSMENT?.math2_layout) {
+                    chatHistory?.querySelectorAll('[data-math2-handwriting-feedback]').forEach(message => message.remove());
+                    clearTutorPromptSuggestions();
+                }
                 const runId = ++aiCheckRunId;
                 isProcessing = true;
                 analyzeBtn.textContent = '辨識並批改中...';
