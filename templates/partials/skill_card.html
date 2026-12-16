@@ -1,4 +1,4 @@
-<div class="skill-card status-{{ skill_card.card_status }}" data-skill-id="{{ skill_card.skill_id }}" style="height: 100%;">
+<div class="skill-card status-{{ skill_card.card_status }}" data-skill-id="{{ skill_card.skill_id }}"{% if skill_card.unit_review_url %} data-unit-review-card{% endif %} style="height: 100%;">
     <h3>{{ skill_card.skill_ch_name or skill_card.skill_name }}</h3>
     {% if skill_card.description and ('textbook_import' not in skill_card.description) and ('uploads/' not in skill_card.description) and ('\\\\' not in skill_card.description) %}
     <p class="skill-card-description">{{ skill_card.description }}</p>
@@ -36,7 +36,9 @@
         {% endif %}
     </div>
     {% endif %}
-    {% if skill_card.practice_enabled is defined and not skill_card.practice_enabled %}
+    {% if skill_card.unit_review_url %}
+    <a href="{{ skill_card.unit_review_url }}" class="btn-practice">本章自我評量</a>
+    {% elif skill_card.practice_enabled is defined and not skill_card.practice_enabled %}
     <span class="btn-practice btn-practice-disabled" aria-disabled="true" title="{{ skill_card.binding_issue_label or '暫無可練習題型' }}">
         暫不可練習
     </span>

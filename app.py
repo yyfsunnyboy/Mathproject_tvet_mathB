@@ -667,9 +667,23 @@ def create_app(*, production: bool | None = None):
                 for s in skills_raw:
                     prog = progress_dict.get(s['skill_id'], (s['skill_id'], 0, 0, 1))
                     mastery = card_metrics[s['skill_id']]
+                    unit_review = {}
+                    if ((curriculum, volume, chapter, s['skill_id']) ==
+                            ("general", "數學2", "單元11 廣義角三角比與極坐標", "gh_ComprehensiveExercises")):
+                        from core.general_high_practice_policy import math2_late_catalog_enabled
+
+                        if math2_late_catalog_enabled():
+                            # The legacy Skill ID is also used by the combinations unit.
+                            # Keep its grading and history; point only this card to Unit 11.
+                            unit_review = dict(
+                                description="綜合練習廣義角的三角比、象限判斷，以及直角坐標與極坐標互換。",
+                                progress_mode="reference_only",
+                                unit_review_url=url_for("practice.chapter_self_practice", volume=volume, chapter=chapter),
+                            )
                     all_skills_with_progress.append({
                         **s,
                         **mastery,
+                        **unit_review,
                         'consecutive_correct': mastery['current_streak'],
                         'questions_solved': prog[2],
                         'current_level': prog[3],

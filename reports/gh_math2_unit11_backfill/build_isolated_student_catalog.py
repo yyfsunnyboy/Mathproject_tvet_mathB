@@ -14,7 +14,7 @@ from rehearse_late_units import CHAPTERS, MANIFEST, append_practices, insert_onl
 ROOT = Path(__file__).resolve().parents[2]
 PROFILE = ROOT / 'configs/general_high_math2_late_isolated_preview.json'
 REF = 'late_unit_textbook_review_only'
-EXPECTED = {10: 11, 11: 19, 12: 22}
+EXPECTED = {10: 11, 11: 19, 12: 18}
 
 def worksheet_key(label):
     match = re.fullmatch(r'(?:\d+\s*)?習題\s*(?:(觀念澄清|基礎題|進階題)\s*)?(\d+|\(\d+\))?(?:\(\d+\))?', label)
@@ -52,15 +52,20 @@ def seed(source, destination):
             groups={}
             for row in result:
                 if (key:=worksheet_key(row['source_description'])) is not None:
+                    if unit == 12 and key[0] == 0:
+                        key = (0, 0)  # textbook's five statements make one question
                     groups.setdefault(key,[]).append(row)
             assert len(groups)==EXPECTED[unit],(unit,groups.keys())
             slots=[]
-            for _, group in sorted(groups.items()):
+            for group_key, group in sorted(groups.items()):
                 row,*others=group
                 slot=record(row)
                 slot['reference_only']=REF
                 if others:
                     slot['aliases']=[record(other) for other in others]
+                if unit == 12 and group_key == (0, 0):
+                    assert [g['id'] for g in group] == [1593, 1600, 1601, 1614, 1615]
+                    slot['group_prompt'] = '判斷下列敘述是否正確。'
                 if any(re.search(r'如右圖|利用右圖|右圖|下圖|如圖|[圖图][（(][a-d]|\\[圖片\\]',g['problem_text']) for g in group):
                     slot['requires_source_image']=True
                 slots.append(slot)

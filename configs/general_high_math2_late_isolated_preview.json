@@ -619,35 +619,34 @@
           "skill": "gh_TriangleAreaFormula",
           "source_label": "習題 觀念澄清(1)",
           "source_sha256": "99103edc95a133fa37c46c7c1d896d4b6c562426c39a28b032cc0e83b5223d6b",
-          "reference_only": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1600,
-          "skill": "gh_SineRule",
-          "source_label": "習題 觀念澄清(2)",
-          "source_sha256": "c028087b51789eac51efd3da81d622b3ada28425f3217baf0a8d5d91c52b6ce9",
-          "reference_only": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1601,
-          "skill": "gh_SineRule",
-          "source_label": "習題 觀念澄清(3)",
-          "source_sha256": "91e66a5853ec10bcaafb2a064fc00d9730d51b19aa21b85e578a5cc03942ea27",
-          "reference_only": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1614,
-          "skill": "gh_CosineRule",
-          "source_label": "習題 觀念澄清(4)",
-          "source_sha256": "139dfcf28b0d33694cceb89bc97ad5c02eadfaeece173063a07018c6e813230a",
-          "reference_only": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1615,
-          "skill": "gh_CosineRule",
-          "source_label": "習題 觀念澄清(5)",
-          "source_sha256": "babe68fb1e705aaa5cd9ba766ef83d3fd8deb0a64a70daa040154ad2dfbc2df5",
-          "reference_only": "late_unit_textbook_review_only"
+          "reference_only": "late_unit_textbook_review_only",
+          "aliases": [
+            {
+              "example": 1600,
+              "skill": "gh_SineRule",
+              "source_label": "習題 觀念澄清(2)",
+              "source_sha256": "c028087b51789eac51efd3da81d622b3ada28425f3217baf0a8d5d91c52b6ce9"
+            },
+            {
+              "example": 1601,
+              "skill": "gh_SineRule",
+              "source_label": "習題 觀念澄清(3)",
+              "source_sha256": "91e66a5853ec10bcaafb2a064fc00d9730d51b19aa21b85e578a5cc03942ea27"
+            },
+            {
+              "example": 1614,
+              "skill": "gh_CosineRule",
+              "source_label": "習題 觀念澄清(4)",
+              "source_sha256": "139dfcf28b0d33694cceb89bc97ad5c02eadfaeece173063a07018c6e813230a"
+            },
+            {
+              "example": 1615,
+              "skill": "gh_CosineRule",
+              "source_label": "習題 觀念澄清(5)",
+              "source_sha256": "babe68fb1e705aaa5cd9ba766ef83d3fd8deb0a64a70daa040154ad2dfbc2df5"
+            }
+          ],
+          "group_prompt": "判斷下列敘述是否正確。"
         },
         {
           "example": 1594,
@@ -779,26 +778,6 @@
         {
           "example": 1593,
           "skill": "gh_TriangleAreaFormula",
-          "reason": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1600,
-          "skill": "gh_SineRule",
-          "reason": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1601,
-          "skill": "gh_SineRule",
-          "reason": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1614,
-          "skill": "gh_CosineRule",
-          "reason": "late_unit_textbook_review_only"
-        },
-        {
-          "example": 1615,
-          "skill": "gh_CosineRule",
           "reason": "late_unit_textbook_review_only"
         },
         {

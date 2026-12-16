@@ -8577,6 +8577,10 @@ span[style*="粗細"],
                         questionText, source, isMultiPartQuestion(payload) && !isTableFillQuestion(payload), glueStemText,
                     );
                     usedStructuredStem = true;
+                } else if (CHAPTER_ASSESSMENT?.grouped_statements) {
+                    questionText.style.whiteSpace = 'pre-wrap';
+                    questionText.textContent = questionMainText;
+                    usedStructuredStem = true;
                 } else if (/^vh_數學B[1-4]_/.test(String(payload.skill_id || getSkillId()))
                     && window.VocationalStemLayout && !isTableFillQuestion(payload)) {
                     const structured = resolveStemStructure(payload);

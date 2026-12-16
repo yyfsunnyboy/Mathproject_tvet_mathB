@@ -95,7 +95,7 @@
   },
   "1618": {
     "chapter": "單元12 三角比的性質",
-    "slot": 11,
+    "slot": 7,
     "source_label": "習題 6",
     "source_sha256": "eed74fcbe92c2b5dada1b865462f0816b48984ece94692672c73330c46456c84",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
@@ -109,7 +109,7 @@
   },
   "1619": {
     "chapter": "單元12 三角比的性質",
-    "slot": 12,
+    "slot": 8,
     "source_label": "習題 7",
     "source_sha256": "55ec01fff1c44e0ed8535156ec8dab18942eed274bab7eb40e1a3a0b4e79142d",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
@@ -123,7 +123,7 @@
   },
   "1605": {
     "chapter": "單元12 三角比的性質",
-    "slot": 15,
+    "slot": 11,
     "source_label": "習題 10",
     "source_sha256": "8392a7344a6c388d4c50d158c4366f82460a6172e53114c8d148c50f69eee147",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
@@ -136,7 +136,7 @@
   },
   "1595": {
     "chapter": "單元12 三角比的性質",
-    "slot": 18,
+    "slot": 14,
     "source_label": "習題 13",
     "source_sha256": "4a7b832abedfe1dc48f7d2a9cd88f1b69444f7bd06dd009c4cd82c7fcbcf6372",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
@@ -150,7 +150,7 @@
   },
   "1621": {
     "chapter": "單元12 三角比的性質",
-    "slot": 19,
+    "slot": 15,
     "source_label": "習題 14",
     "source_sha256": "eee35b18177d50fee3051e855e63a0b7645430a249a2aa12114e3f80bbb3ce7c",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
@@ -164,7 +164,7 @@
   },
   "1622": {
     "chapter": "單元12 三角比的性質",
-    "slot": 20,
+    "slot": 16,
     "source_label": "習題 15",
     "source_sha256": "45001991a2d345eb01ea011e8a3dd5171d292f7b2e5cb503be7b964a1cd93944",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
@@ -178,7 +178,7 @@
   },
   "1623": {
     "chapter": "單元12 三角比的性質",
-    "slot": 22,
+    "slot": 18,
     "source_label": "習題 17",
     "source_sha256": "8456b9314b5ab2abd7b7606e096c11afb9cec8a6cf7de89f585ad752c33855c1",
     "source_docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",

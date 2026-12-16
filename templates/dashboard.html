@@ -915,7 +915,7 @@
             }
 
             function refreshVisibleMastery() {
-                var cards = Array.from(document.querySelectorAll('.skill-card[data-skill-id]'));
+                var cards = Array.from(document.querySelectorAll('.skill-card[data-skill-id]:not([data-unit-review-card])'));
                 if (!cards.length) return;
                 var params = new URLSearchParams();
                 cards.forEach(function (card) { params.append('skill_id', card.dataset.skillId); });

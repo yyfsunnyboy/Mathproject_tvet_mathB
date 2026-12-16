@@ -65,6 +65,7 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
         with client.session_transaction() as s:
             s.update(_user_id=str(uid),_fresh=True,current_curriculum='general')
         seen=[]
+        assert [len(u["worksheet"]) for u in profile["units"]] == [11, 19, 18]
         for u in profile['units']:
             for no,slot in enumerate(u['worksheet'],1):
                 resp=client.get('/chapter-self-practice',query_string=dict(volume='數學2',chapter=u['unit'],item=no))
@@ -80,6 +81,11 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
                         assert q['question_text'] == picture['aligned_prompt']
                 if slot.get('aliases'):
                     assert '(1)' in q['question_text'] and '(2)' in q['question_text']
+                if slot.get("group_prompt"):
+                    assert no == 1 and len(slot["aliases"]) == 4
+                    assert q["question_text"].splitlines()[0] == slot["group_prompt"]
+                    assert re.findall(r"^\((\d)\) ", q["question_text"], re.M) == list("12345")
+                    assert '"grouped_statements": true' in html and '第 1 題／共 18 題' in html
                 if slot.get('requires_source_image'):
                     assert q.get('image_assets') or '圖檔尚未接入' in q['question_text']
                 answer=client.post('/check_answer',json=dict(skill_id=q['skill_id'],question_uid=q['question_uid'],
@@ -91,13 +97,19 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
                 ), (slot["example"], explanation)
                 if slot.get("aliases"):
                     assert any(line.startswith("(2)") for line in explanation)
-                seen.append(slot['example'])
+                if slot.get("group_prompt"):
+                    assert all(any(line.startswith(f"({i})") for line in explanation) for i in range(1, 6))
+                seen.extend(x["example"] for x in (slot, *slot.get("aliases", [])))
         practice_count=0
         visited_skill_pages={}
         for u in profile['units']:
             dashboard = client.get("/dashboard", query_string=dict(
                 view="curriculum", curriculum="general", volume="數學2", chapter=u["unit"],
             )).get_data(as_text=True)
+            if "極坐標" in u["unit"]:
+                assert 'data-skill-id="gh_ComprehensiveExercises" data-unit-review-card' in dashboard
+                assert "綜合練習廣義角的三角比" in dashboard
+                assert 'href="/practice/gh_ComprehensiveExercises"' not in dashboard
             for sid in {item["skill"] for item in u["in_class"]}:
                 assert f'/practice/{sid}?classroom=1#math2-classroom-originals' in dashboard
             for item in u['in_class']:
@@ -128,7 +140,7 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
                 assert answer['graded'] is False
                 practice_count+=1
         assert practice_count==28
-        assert len(seen)==52 and len([i for i in seen if i>=2101000])==10
+        assert len(seen)==54 and len([i for i in seen if i>=2101000])==10
         with app.app_context():
             assert db.session.query(StudentProblemTypeMastery).count()==0
     finally:

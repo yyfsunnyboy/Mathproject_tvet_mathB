@@ -1338,6 +1338,8 @@ def _general_high_chapter_worksheet(unit):
                     stems.append(part.problem_text)
                     assets = assets + list_student_image_assets_from_notes(part.notes)
                 question = "\n".join(f"({i}) {stem}" for i, stem in enumerate(stems, 1))
+                if slot.get("group_prompt"):
+                    question = slot["group_prompt"] + "\n" + question
             from core.math2_late_chapter_figures import chapter_source_figure
 
             figure = chapter_source_figure(source, pos)
@@ -1373,6 +1375,7 @@ def _general_high_chapter_worksheet(unit):
             "graded": False,
             "check_mode": UNGRADED_SELF_STUDY_MODE,
             "reference_solution": steps,
+            "math2_grouped_statements": bool(slot.get("group_prompt")),
         }), "教材原題｜不自動評分")
 
     fixed_tiling = volume == "數學2" and skill == "gh_CountingPrinciples" and slot["example"] == 12773
@@ -1453,6 +1456,8 @@ def _render_chapter_practice_index(context, prepared, label):
                                chapter_question={"error": "本題暫時無法載入，請重新整理或前往下一題。"},
                                prereq_skills=[], practice_mode="chapter_assessment"), 503
     skill_id, candidate = prepared
+    if chapter_mode["math2_layout"] and candidate.get("math2_grouped_statements"):
+        chapter_mode["grouped_statements"] = True
     candidate = _finalize_practice_question_api_fields(candidate, skill_id=skill_id)
     # This mode is trusted only when set by the server on the stored question.
     candidate["chapter_assessment"] = True
