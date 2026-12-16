@@ -289,7 +289,15 @@
               ]
             }
           },
-          "advanced": {}
+          "advanced": {
+            "lesson_1029_compare_weighted_number_line_points": {
+              "operation": "select_extreme_weighted_point",
+              "examples": [
+                1029,
+                12323
+              ]
+            }
+          }
         },
         "gh_LinearEquationsWithAbsoluteValue": {
           "domain": "algebra.absolute_value_relations",
@@ -709,10 +717,15 @@
                 12380
               ]
             },
-            "lesson_12378_evaluate_scientific_notation_expression": {
+            "lesson_12378_scientific_notation_multiply_subtract": {
               "operation": "evaluate_scientific_notation_expression",
               "examples": [
-                12378,
+                12378
+              ]
+            },
+            "lesson_12381_scientific_notation_divide_add": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
                 12381
               ]
             }
