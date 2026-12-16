@@ -173,7 +173,7 @@
         element.replaceChildren(wrap);
     }
 
-    const api = { splitMultipart, pairItems, blocks, render };
+    const api = { proseMask, splitMultipart, pairItems, blocks, render };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     if (global) global.GeneralHighCompactStem = api;
 })(typeof window !== 'undefined' ? window : null);

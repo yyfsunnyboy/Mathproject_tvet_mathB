@@ -1,0 +1,6 @@
+.voc-stem-layout { display: block; min-width: 0; }
+.voc-stem-prose, .voc-stem-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.voc-stem-row { display: flex; flex-wrap: wrap; gap: .12em 1.15em; margin-top: .16em; white-space: normal; }
+.voc-stem-item { display: flex; gap: .24em; min-width: 0; max-width: 100%; }
+.voc-stem-marker { flex: none; white-space: nowrap; }
+.voc-stem-body { min-width: 0; }

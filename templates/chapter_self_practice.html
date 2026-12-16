@@ -7,6 +7,9 @@
     <script>
       window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]}};
     </script>
+    <script defer src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
+    <script defer src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vocational_stem_layout.css') }}?v=1">
     <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
     <style>
       *{box-sizing:border-box}
@@ -45,7 +48,7 @@
         {% if prior_image %}<figure><figcaption>接續題共用資料（上一題）</figcaption><img src="{{ prior_image }}" alt="上一題的共用資料"></figure>{% endif %}
         {% if original_image %}
           <figure><img src="{{ original_image }}" alt="{{ stem }}"></figure>
-        {% else %}<p class="stem">{{ stem }}</p>{% endif %}
+        {% else %}<p class="stem" data-vocational-stem>{{ stem }}</p>{% endif %}
         {% if variant_image %}<figure><img src="{{ variant_image }}" alt="本題的圖形"></figure>{% endif %}
         {% if visual_spec %}
         <figure id="chapter-visual"><canvas role="img" aria-label="題目圖形" style="width:100%"></canvas></figure>
@@ -103,5 +106,11 @@
     {% else %}
       <p>本章暫無可顯示的題目。</p>
     {% endif %}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const stem = document.querySelector('[data-vocational-stem]');
+    if (stem) window.VocationalStemLayout?.render(stem, stem.textContent);
+  });
+</script>
 </main></body>
 </html>

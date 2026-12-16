@@ -45,7 +45,9 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
     <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-14"></script>
-    <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=1"></script>
+    <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
+    <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/vocational_stem_layout.css') }}?v=1">
     <style>
         /* === 全局樣式 === */
         * {
@@ -8530,6 +8532,14 @@ span[style*="粗細"],
                         questionText, source, isMultiPartQuestion(payload) && !isTableFillQuestion(payload), glueStemText,
                     );
                     usedStructuredStem = true;
+                } else if (/^vh_數學B[1-4]_/.test(String(payload.skill_id || getSkillId()))
+                    && window.VocationalStemLayout && !isTableFillQuestion(payload)) {
+                    const structured = resolveStemStructure(payload);
+                    usedStructuredStem = window.VocationalStemLayout.render(questionText, questionMainText, {
+                        multipart: isMultiPartQuestion(payload),
+                        structured,
+                        choice: isChoiceQuestionPayload(payload),
+                    }, glueStemText) || Boolean(renderStructuredStem(questionText, payload));
                 } else {
                     usedStructuredStem = Boolean(renderStructuredStem(questionText, payload));
                 }
