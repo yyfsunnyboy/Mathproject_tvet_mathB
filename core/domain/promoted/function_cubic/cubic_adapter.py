@@ -520,7 +520,7 @@ def _item_tex(it: dict[str, Any]) -> str:
     return _poly_tex(it["coeffs"])
 
 
-def _graph_cubic_functions(matrix: dict[str, Any]) -> dict[str, Any]:
+def _graph_cubic_functions(matrix: dict[str, Any], *, objective_only: bool = False) -> dict[str, Any]:
     givens, answer = matrix["givens"], matrix["answer"]
     it, rec, ask = givens["items"][0], answer["items"][0], answer["ask"]
     expr = _item_tex(it)
@@ -542,6 +542,20 @@ def _graph_cubic_functions(matrix: dict[str, Any]) -> dict[str, Any]:
         question = f"描繪 {_t('y=' + expr)} 的圖形" + ("，並求其對稱中心。" if "center" in ask else "。")
         drawing_label, center_label = "圖形", "對稱中心"
         steps.append(f"把函數寫成 {_t('y=' + form_tex)}，對稱中心為 $({rec['h']['latex']},{rec['k']['latex']})$。")
+    if objective_only:
+        if "form" in ask:
+            question = (f"設三次函數 {_t(equation)}。\n"
+                        f"(1) 求實數 {_t('a, p, h, k')} 的值。\n"
+                        "(2) 求圖形的對稱中心。")
+        elif "center" in ask:
+            question = f"求三次函數 {_t('y=' + expr)} 圖形的對稱中心。"
+        else:
+            raise ValueError("form_or_center_required_for_objective_projection")
+        parts.append(_point_part(len(parts) + 1, rec["center"]["text"], center_label))
+        steps.append(f"圖形的對稱中心為點 {rec['center']['text']}。")
+        shown.append(f"{center_label}：{rec['center']['text']}")
+        return _parts_payload(matrix, question=question, parts=parts, display_answer="；".join(shown),
+                              explanation_steps=steps, shape="cubic_form_and_center" if "form" in ask else "cubic_center_point")
     spec = _cubic_spec(rec)
     feature_words = []
     if rec["turning"]:
@@ -626,4 +640,6 @@ def adapt_cubic_graph_matrix(matrix: dict[str, Any], *, domain_operation: str, *
     builder = _PAYLOAD_BUILDERS.get(operation)
     if builder is None:
         raise ValueError(f"unsupported_cubic_graph_operation:{operation}")
+    if _kwargs.get("objective_only") and operation == "graph_cubic_functions":
+        return builder(matrix, objective_only=True)
     return builder(matrix)

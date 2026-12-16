@@ -289,7 +289,15 @@
               ]
             }
           },
-          "advanced": {}
+          "advanced": {
+            "lesson_1029_compare_weighted_number_line_points": {
+              "operation": "select_extreme_weighted_point",
+              "examples": [
+                1029,
+                12323
+              ]
+            }
+          }
         },
         "gh_LinearEquationsWithAbsoluteValue": {
           "domain": "algebra.absolute_value_relations",
@@ -709,10 +717,15 @@
                 12380
               ]
             },
-            "lesson_12378_evaluate_scientific_notation_expression": {
+            "lesson_12378_scientific_notation_multiply_subtract": {
               "operation": "evaluate_scientific_notation_expression",
               "examples": [
-                12378,
+                12378
+              ]
+            },
+            "lesson_12381_scientific_notation_divide_add": {
+              "operation": "evaluate_scientific_notation_expression",
+              "examples": [
                 12381
               ]
             }
@@ -965,6 +978,13 @@
               "examples": [
                 12417
               ]
+            },
+            "lesson_12418_reflected_path_scaffold": {
+              "operation": "solve_line_constructions",
+              "examples": [
+                12418
+              ],
+              "projection": "reflected_path"
             }
           }
         },
@@ -1008,7 +1028,24 @@
         },
         "gh_LinearInequalityInTwoVariables": {
           "domain": "analytic_geometry.line_equations",
-          "basic": {},
+          "basic": {
+            "lesson_12425_half_plane_boundary_and_membership": {
+              "operation": "graph_inequality_system",
+              "examples": [
+                12425,
+                12428
+              ],
+              "projection": "half_plane_foundation"
+            },
+            "lesson_12426_half_plane_intersection_membership": {
+              "operation": "graph_inequality_system",
+              "examples": [
+                12426,
+                12429
+              ],
+              "projection": "half_plane_foundation"
+            }
+          },
           "advanced": {
             "lesson_12427_solve_triangle_region_system": {
               "operation": "solve_triangle_region_system",
@@ -1213,10 +1250,15 @@
                 12453
               ]
             },
-            "lesson_12454_analyze_general_circle": {
+            "lesson_12454_circle_standard_form_required": {
               "operation": "analyze_general_circle",
               "examples": [
-                12454,
+                12454
+              ]
+            },
+            "lesson_12459_circle_classification_only": {
+              "operation": "analyze_general_circle",
+              "examples": [
                 12459
               ]
             }
@@ -1700,6 +1742,11 @@
                 12539,
                 12542
               ]
+            },
+            "lesson_12539_guided_quotient_reconstruction": {
+              "operation": "solve_polynomial_from_remainder_congruences",
+              "projection": "guided_quotient_reconstruction",
+              "examples": [12539]
             }
           }
         },
@@ -1875,6 +1922,12 @@
         "gh_LinearFunctions": {
           "domain": "function.linear_quadratic",
           "basic": {
+            "lesson_12560_linear_formula_and_rate": {
+              "operation": "solve_linear_functions",
+              "examples": [
+                12560
+              ]
+            },
             "lesson_12561_solve_linear_functions": {
               "operation": "solve_linear_functions",
               "examples": [
@@ -1886,15 +1939,16 @@
               "examples": [
                 12562
               ]
-            },
+            }
+          },
+          "advanced": {
             "lesson_12563_solve_linear_functions": {
               "operation": "solve_linear_functions",
               "examples": [
                 12563
               ]
             }
-          },
-          "advanced": {}
+          }
         },
         "gh_QuadraticFunctions": {
           "domain": "function.linear_quadratic",
@@ -2031,7 +2085,8 @@
         {
           "skill": "gh_QuadraticFunctions",
           "example": 12587,
-          "reference_only": "no_validated_drawing_grader"
+          "type": "graph_quadratic_functions",
+          "mastery_type": "worksheet_src_12587_slot"
         },
         {
           "skill": "gh_QuadraticFunctions",
@@ -2104,7 +2159,7 @@
         {
           "example": 12560,
           "skill": "gh_LinearFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         },
         {
           "example": 12567,
@@ -2129,7 +2184,7 @@
         {
           "example": 12587,
           "skill": "gh_QuadraticFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         }
       ]
     },
@@ -2161,6 +2216,12 @@
                 12611
               ]
             },
+            "lesson_12606_center_from_shifted_form": {
+              "operation": "graph_cubic_functions",
+              "examples": [
+                12606
+              ]
+            },
             "lesson_12612_cubic_center_form": {
               "operation": "cubic_center_form",
               "examples": [
@@ -2175,6 +2236,13 @@
             }
           },
           "advanced": {
+            "lesson_12607_restore_center_form": {
+              "operation": "graph_cubic_functions",
+              "examples": [
+                12607,
+                12613
+              ]
+            },
             "lesson_12608_cubic_from_conditions": {
               "operation": "cubic_from_conditions",
               "examples": [
@@ -2289,17 +2357,17 @@
         {
           "example": 12606,
           "skill": "gh_GraphsOfCubicFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         },
         {
           "example": 12607,
           "skill": "gh_GraphsOfCubicFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         },
         {
           "example": 12613,
           "skill": "gh_GraphsOfCubicFunctions",
-          "reason": "no_validated_drawing_grader"
+          "reason": "drawing_subpart_not_auto_graded"
         }
       ]
     },

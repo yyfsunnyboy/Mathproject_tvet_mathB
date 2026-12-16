@@ -59,6 +59,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         DOMAIN_OPERATION,
         seed=seed,
         constraints=constraints,
+        objective_only=True,
     )
     component_id = str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID or "")
     if component_id:
