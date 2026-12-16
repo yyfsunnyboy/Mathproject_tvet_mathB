@@ -1079,6 +1079,45 @@ def build_handwriting_check_response(
             if normalized.get("mode") == "process_only":
                 normalized["mode"] = "solution_with_steps"
             break
+    remainder_error = None
+    if ctx.skill_id == "gh_RemainderTheorem":
+        from core.gh_remainder_handwriting import first_wrong_line, scalar
+        answer = normalized["normalized_answer"]
+        if isinstance(answer, dict):
+            normalized["normalized_answer"] = {
+                key: scalar(value) or value for key, value in answer.items()
+            }
+        elif isinstance(answer, str):
+            normalized["normalized_answer"] = scalar(answer) or answer
+        if normalized["confidence"] >= LOW_CONFIDENCE_THRESHOLD:
+            remainder_error = first_wrong_line(normalized["recognized_steps"])
+            if remainder_error is None and not normalized["recognized_steps"]:
+                remainder_error = first_wrong_line([normalized["recognized_latex"]])
+        if remainder_error is not None:
+            completed = handwriting_completion_state(normalized) == "completed"
+            certain = not (ai_result or {}).get("recognition_uncertain")
+            if completed and certain and (len(multi_part_keys) < 2 or _is_complete_multipart_dict(
+                normalized["normalized_answer"], multi_part_keys
+            )):
+                verified_final = deterministic_final_answer_check(
+                    normalized["normalized_answer"], ctx, checker=checker
+                )
+            else:
+                verified_final = None
+            return {
+                **normalized,
+                "completion_state": "needs_process_revision",
+                "is_correct": False,
+                "final_answer_correct": verified_final,
+                "process_correct": False,
+                "first_error_step": remainder_error,
+                "error_type": "arithmetic",
+                "feedback": f"辨識到第 {remainder_error} 行的等式不成立，請改正後再按一次「AI檢查」。",
+                "should_record_attempt": False,
+                "is_blank": False,
+                "vision_invoked": True,
+            }
+
     if isinstance(ai_result, dict) and ai_result.get("recognition_uncertain") is True:
         return {
             **normalized,
@@ -1088,7 +1127,11 @@ def build_handwriting_check_response(
             "final_answer_correct": None,
             "process_correct": None,
             "error_type": "recognition_uncertain",
-            "feedback": normalized["feedback"] or "辨識結果不一致，請確認或重寫。",
+            "feedback": (
+                "兩次辨識的末答不一致。原筆跡已保留，請把最後答案另寫一行，再按「AI檢查」；也可直接在答題欄輸入。"
+                if ctx.skill_id == "gh_RemainderTheorem"
+                else normalized["feedback"] or "辨識結果不一致，請確認或重寫。"
+            ),
             "should_record_attempt": False,
             "is_blank": False,
             "vision_invoked": True,

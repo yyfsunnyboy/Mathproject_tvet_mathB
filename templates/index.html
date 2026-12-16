@@ -4965,6 +4965,13 @@ span[style*="粗細"],
                 return;
             }
 
+            let liveInk = null;
+            if (currentQuestion?.skill_id === 'gh_RemainderTheorem' && canvas.width && canvas.height) {
+                liveInk = document.createElement('canvas');
+                liveInk.width = canvas.width;
+                liveInk.height = canvas.height;
+                liveInk.getContext('2d').drawImage(canvas, 0, 0);
+            }
             const previousSnapshot = undoStack.length > 0 ? undoStack[undoStack.length - 1] : null;
 
             lastCanvasDisplayWidth = geometry.cssWidth;
@@ -4982,7 +4989,12 @@ span[style*="粗細"],
             setPenStyle();
             redrawScratchpadQuestionBackground();
 
-            if (previousSnapshot) {
+            if (liveInk) {
+                ctx.save();
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.drawImage(liveInk, 0, 0, geometry.cssWidth, geometry.cssHeight);
+                ctx.restore();
+            } else if (previousSnapshot) {
                 const img = new Image();
                 img.onload = () => {
                     const dpr2 = window.devicePixelRatio || 1;
@@ -9018,6 +9030,13 @@ span[style*="粗細"],
                 return;
             }
             if (recognition.completion_state === 'in_progress') {
+                if (cq.skill_id === 'gh_RemainderTheorem') {
+                    const message = '還沒辨識到完整答案。請補上最後答案；有多小題時請標上題號，再按「AI檢查」。';
+                    resultDisplay.textContent = message;
+                    resultDisplay.className = '';
+                    addBotMessage(message);
+                    return;
+                }
                 // Missing fields need completion guidance, not a tutor hint
                 // request that would mark an independently completed item assisted.
                 if (String(cq.skill_id || '').startsWith('vh_數學B4_') && isMultiPartQuestion(cq)) {
