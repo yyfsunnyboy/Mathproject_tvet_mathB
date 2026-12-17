@@ -168,6 +168,177 @@
           "source_sha256": "725eef56df773f1da89526539d39374af2b8610a72d1c2e8fca20a5f83bfd84c"
         }
       }
+    },
+    "gh_MedianAndPercentiles": {
+      "domain": "statistics.univariate_descriptive",
+      "basic": {
+        "lesson_12918_median_unordered": {
+          "operation": "median_lists",
+          "examples": [
+            12918
+          ]
+        },
+        "lesson_12919_percentile_frequency": {
+          "operation": "percentile_frequency",
+          "examples": [
+            12919,
+            12922
+          ]
+        },
+        "lesson_12921_median_consecutive": {
+          "operation": "median_consecutive",
+          "examples": [
+            12921
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12920_quartile_frequency": {
+          "operation": "quartile_frequency",
+          "examples": [
+            12920
+          ]
+        },
+        "lesson_12923_quartile_inference": {
+          "operation": "statement_selection",
+          "examples": [
+            12923
+          ]
+        },
+        "lesson_12920_affine_percentile": {
+          "operation": "percentile_frequency",
+          "examples": [
+            12920
+          ],
+          "projection": "u8_affine_percentile"
+        }
+      },
+      "middle_sources": {
+        "12918": {
+          "source_label": "例題4 [source_type=textbook_example | dedupe=c9d6adb253e91c89]",
+          "source_sha256": "e069ffa71513f72ec5ea48c071c542e7298ef6f4c40bc98f574349f82024a015"
+        },
+        "12919": {
+          "source_label": "例題5 [source_type=textbook_example | dedupe=a772ee57ac9e7c96]",
+          "source_sha256": "e1aab28d1d82eef53759a5e7be6151f11db5a656a808813817aefb42320d23a2"
+        },
+        "12920": {
+          "source_label": "例題6 [source_type=textbook_example | dedupe=2145ba2860ee8af5]",
+          "source_sha256": "a80f50196287cf54747430b3467c97cf2190635a807c60959c212ee5e5ff4059"
+        },
+        "12921": {
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=deb62983f73d422f]",
+          "source_sha256": "68aa9e06cad8ef087379e70e958884aa9d5542a6f9dc46cb3068d1e40a39ca52"
+        },
+        "12922": {
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=f60b9d628655e0b6]",
+          "source_sha256": "3e43a980fbeaa256217cefd1804b1227ea4d0b2f42858dd3c8706701783aa1ab"
+        },
+        "12923": {
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=d1533afd541b390c]",
+          "source_sha256": "76779a2228514bba442bd26034372b7cc654ea942c4a2d3269940e65ec021530"
+        },
+        "12934": {
+          "source_label": "8習題 觀念澄清4 [source_type=chapter_exercise | dedupe=5088d5ee884d732e]",
+          "source_sha256": "a1f252fb88a51b17b3e699b7ab2b89c4c489ab649ab1f654e0838cae5a1163ab"
+        },
+        "12935": {
+          "source_label": "8習題 基礎題1 [source_type=basic_exercise | dedupe=5d1e0896663efe12]",
+          "source_sha256": "bb8eefd8bcfb79fc4ca5b4c00bcc246c4ec825a348f2958ada841a6375bb348c"
+        },
+        "12946": {
+          "source_label": "8習題 進階題6 [source_type=advanced_exercise | dedupe=57eca2768dce55cc]",
+          "source_sha256": "12cb8a75c1e99f1d8becdf4a2ea20e0d09603dbede803c66ccfa704ca77d4f6b"
+        }
+      }
+    },
+    "gh_VarianceAndStandardDeviation": {
+      "domain": "statistics.univariate_descriptive",
+      "basic": {
+        "lesson_12924_mean_variance_sd": {
+          "operation": "mean_variance_sd",
+          "examples": [
+            12924,
+            12927
+          ]
+        },
+        "lesson_12925_standard_deviation": {
+          "operation": "standard_deviation",
+          "examples": [
+            12925,
+            12929
+          ]
+        },
+        "lesson_12928_compare_spread": {
+          "operation": "compare_standard_deviation",
+          "examples": [
+            12928
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12926_distribution_claims_and_top_percentile": {
+          "operation": "grade_distribution_read",
+          "examples": [
+            12926
+          ]
+        },
+        "lesson_12930_chart_compare_75th_percentile": {
+          "operation": "grade_distribution_read",
+          "examples": [
+            12930
+          ]
+        },
+        "lesson_12925_inverse_sd": {
+          "operation": "unknown_given_sd",
+          "examples": [
+            12925
+          ],
+          "projection": "u8_inverse_sd"
+        }
+      },
+      "middle_sources": {
+        "12924": {
+          "source_label": "例題7 [source_type=textbook_example | dedupe=043247d8e0e4e558]",
+          "source_sha256": "78f0c6901b8f5290924ead97b0e95add2ef16669f475e69c216fc4d7790d5173"
+        },
+        "12925": {
+          "source_label": "例題8 [source_type=textbook_example | dedupe=3e5a5d5a83dc2e3b]",
+          "source_sha256": "683fe15706fab6e46b0704e9440889c6ee2454fd8b4ab19f07dda70746fb1f55"
+        },
+        "12926": {
+          "source_label": "例題9 [source_type=textbook_example | dedupe=56b7da4f1a0e6e02]",
+          "source_sha256": "14339ea714d2770a594a17a28dc13622624ec312fe721b9c3f36cf9694616690"
+        },
+        "12927": {
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=7c43449a2ada6ca1]",
+          "source_sha256": "79436d4c84a70c49dfe9ca3ebcaf0e3267e75f4ea413085c976e42c6c94ca593"
+        },
+        "12928": {
+          "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=9bb31aef1e7c4069]",
+          "source_sha256": "66ebfb867cd43ce8f9128b53d8bef08261eb6f622639a0a503266c02c5d78fc7"
+        },
+        "12929": {
+          "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=9a34c831d137174c]",
+          "source_sha256": "7a6edd83daaca083a05e21bc3848e4133ad7d70abcbf100678f64348c1a719a2"
+        },
+        "12930": {
+          "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | needs_review=true | dedupe=1eb86e5cd052709a]",
+          "source_sha256": "c85e3a862f3ca33ed78121c915ed6b21aac489b162bbafaa8b16576d941e884c"
+        },
+        "12932": {
+          "source_label": "8習題 觀念澄清2 [source_type=chapter_exercise | dedupe=8f71271811ffb985]",
+          "source_sha256": "ac32d0ad23d85c3df86c5c10282fcce555bcc219e4e74e3e2856f6433b45a863"
+        },
+        "12938": {
+          "source_label": "8習題 基礎題4 [source_type=basic_exercise | dedupe=cb8086f7d47dd950]",
+          "source_sha256": "c92b9d969055096337a242856eb5cfce332156cd20783c3be9aa93f226f8c47c"
+        },
+        "12940": {
+          "source_label": "8習題 進階題7 [source_type=advanced_exercise | dedupe=0f360ea40b9df41c]",
+          "source_sha256": "cb6911e60af1bfe052e632d27745f3aaa1498179cd63186bffd79c24dbe6b1dd"
+        }
+      }
     }
   },
   "worksheet": [
@@ -178,10 +349,28 @@
       "mastery_type": "worksheet_src_12931_slot"
     },
     {
+      "example": 12932,
+      "skill": "gh_VarianceAndStandardDeviation",
+      "type": "true_false_stat",
+      "mastery_type": "worksheet_src_12932_slot"
+    },
+    {
       "example": 12933,
       "skill": "gh_DataScalingAndShifting",
       "type": "true_false_stat",
       "mastery_type": "worksheet_src_12933_slot"
+    },
+    {
+      "example": 12934,
+      "skill": "gh_MedianAndPercentiles",
+      "type": "true_false_stat",
+      "mastery_type": "worksheet_src_12934_slot"
+    },
+    {
+      "example": 12935,
+      "skill": "gh_MedianAndPercentiles",
+      "type": "list_summary_stats",
+      "mastery_type": "worksheet_src_12935_slot"
     },
     {
       "example": 12936,
@@ -196,10 +385,28 @@
       "mastery_type": "worksheet_src_12937_slot"
     },
     {
+      "example": 12938,
+      "skill": "gh_VarianceAndStandardDeviation",
+      "type": "standard_deviation",
+      "mastery_type": "worksheet_src_12938_slot"
+    },
+    {
       "example": 12939,
       "skill": "gh_DataScalingAndShifting",
       "type": "linear_find_scale_sd",
       "mastery_type": "worksheet_src_12939_slot"
+    },
+    {
+      "example": 12946,
+      "skill": "gh_MedianAndPercentiles",
+      "type": "statement_selection",
+      "mastery_type": "worksheet_src_12946_slot"
+    },
+    {
+      "example": 12940,
+      "skill": "gh_VarianceAndStandardDeviation",
+      "type": "unknown_given_sd",
+      "mastery_type": "worksheet_src_12940_slot"
     },
     {
       "example": 12941,

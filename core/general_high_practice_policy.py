@@ -230,6 +230,10 @@ MATH2_MIDDLE_STAGE_SKILL = "gh_MathematicalExpectation"
 _MATH2_MIDDLE_SCOPES = {
     MATH2_MIDDLE_STAGE_SKILL: ("general_high_math2_middle_staged.json", "單元7 數學期望值",
                                set(range(12891,12901)),set(range(12901,12912))),
+    "gh_MedianAndPercentiles": ("general_high_math2_middle_u8_staged.json", "單元8 一維數據分析",
+                                set(range(12918,12924)), {12934,12935,12946}),
+    "gh_VarianceAndStandardDeviation": ("general_high_math2_middle_u8_staged.json", "單元8 一維數據分析",
+                                        set(range(12924,12931)), {12932,12938,12940}),
     "gh_Mean": ("general_high_math2_middle_u8_staged.json", "單元8 一維數據分析",
                 set(range(12912,12918)), {12931,12936,12937}),
     "gh_DataScalingAndShifting": ("general_high_math2_middle_u8_staged.json", "單元8 一維數據分析",
@@ -491,6 +495,10 @@ def _validated_routes(skill_id: str):
                        )}
             projection = group.get("projection")
             projection_rules = {
+                "u8_affine_percentile": ("gh_MedianAndPercentiles", "percentile_frequency", "advanced",
+                                          {12920}, "_affine_percentile"),
+                "u8_inverse_sd": ("gh_VarianceAndStandardDeviation", "unknown_given_sd", "advanced",
+                                   {12925}, "_inverse_sd"),
                 "u8_reverse_weighted": ("gh_Mean", "weighted_mean_unknown", "advanced",
                                          {12913}, "_reverse_weighted"),
                 "u8_scale_from_max": ("gh_DataScalingAndShifting", "linear_find_scale_sd", "advanced",

@@ -9,6 +9,8 @@ import pytest
 
 from core import general_high_practice_policy as policy
 from core.domain.promoted.univariate_statistics.gh_u8_stage_scaffolds import PROJECTIONS, generate_projection
+from core.general_high_math2_u8_scaffolds import PROJECTIONS as EXTRA_PROJECTIONS
+from core.general_high_math2_u8_scaffolds import generate_projection as generate_extra
 
 def test_u8_scaffolds_independently_recompute_from_printed_numbers():
     for cid in PROJECTIONS:
@@ -32,8 +34,28 @@ def test_u8_scaffolds_independently_recompute_from_printed_numbers():
             assert q["correct_answer"] == {f"part_{i}":str(value) for i,value in enumerate(computed,1)}
 
 
+def test_remaining_u8_scaffolds_recompute_from_visible_data():
+    for cid in EXTRA_PROJECTIONS:
+        for seed in range(32):
+            q=generate_extra(cid,seed)
+            nums=list(map(int,re.findall(r"[0-9]+",q["question_text"])))
+            answers=q["correct_answer"]
+            if cid.endswith("_affine_percentile"):
+                data,k,b=nums[:10],nums[10],nums[11]
+                p40=Fraction(data[3]+data[4],2)
+                assert answers=={"part_1":str(p40),"part_2":str(k*p40+b)}
+            else:
+                a,b,c,d,sd=nums
+                x=Fraction(answers["part_2"])
+                values=(a,b,c,x,d)
+                mean=sum(values)/5
+                assert c < x < d and sum((v-mean)**2 for v in values)/5 == sd**2
+                assert int(answers["part_1"])==a+b+c+d
+
+
 @pytest.mark.parametrize("SID,stage_counts", [
     ("gh_Mean",(2,4,3)), ("gh_DataScalingAndShifting",(3,4,3)),
+    ("gh_MedianAndPercentiles",(3,3,3)), ("gh_VarianceAndStandardDeviation",(3,3,3)),
 ])
 def test_u8_stages_through_student_http_without_altering_chapter(tmp_path, monkeypatch, SID, stage_counts):
     from _practice_served_question import stored_answer
@@ -99,13 +121,17 @@ def test_u8_stages_through_student_http_without_altering_chapter(tmp_path, monke
         assert kind not in visited, (n,kind)
         visited.add(kind)
         answer=stored_answer(payload)
+        if payload["component_id"] in {"src_12926","src_12930"}:
+            assert payload["visual_aids"], payload
         body={"skill_id":SID,"question_uid":payload["question_uid"]}
-        if payload["component_id"] in PROJECTIONS:
+        if payload["component_id"] in PROJECTIONS or payload["component_id"] in EXTRA_PROJECTIONS:
             wrong={**answer,"part_1":"-1"}
             trial=client.post("/check_answer",json={**body,"answers":wrong})
             assert trial.status_code==200 and not trial.get_json()["correct"]
         if kind == "worksheet_src_12941_slot":
             assert "逗號" in payload["question_text"]
+            body["answer"]=",".join(answer)
+        elif payload["component_id"] in {"src_12923","src_12946"}:
             body["answer"]=",".join(answer)
         else:
             body["answers" if isinstance(answer,(dict,list)) else "answer"]=answer
@@ -113,7 +139,7 @@ def test_u8_stages_through_student_http_without_altering_chapter(tmp_path, monke
         assert graded.status_code==200 and graded.get_json()["correct"], (kind,answer,graded.get_json())
     assert visited==set(routes)
     with app.app_context():
-        db.session.get(TextbookExample,12913 if SID=="gh_Mean" else 12942).problem_text="Unreviewed change"
+        db.session.get(TextbookExample,{"gh_Mean":12913,"gh_DataScalingAndShifting":12942,"gh_MedianAndPercentiles":12920,"gh_VarianceAndStandardDeviation":12925}[SID]).problem_text="Unreviewed change"
         db.session.commit()
         assert not policy.general_high_stage_routes(SID)
     for cache in caches:
