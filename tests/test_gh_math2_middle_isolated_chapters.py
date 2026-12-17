@@ -33,6 +33,16 @@ def student(tmp_path, monkeypatch, request):
     rows = [row for row in rows if row["skill_id"] in SKILLS]
     if not rows:
         pytest.skip("Math 2 source rows unavailable")
+    figure_source = os.environ.get("MATH2_QA_SOURCE_ROOT")
+    if figure_source and any(slot["example"] == 12960 for slot in unit["worksheet"]):
+        from core import math2_verified_scatter_originals as scatter
+
+        uploads = Path(figure_source).resolve() / "uploads"
+        verify_media = scatter.load_verified_scatter_media
+        # Load the genuine source attachment read-only; the real hash still
+        # gates grading in a detached checkout with no uploaded assets.
+        monkeypatch.setattr(scatter, "load_verified_scatter_media",
+                            lambda _, spec: verify_media(uploads, spec))
     monkeypatch.setenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW","1")
     _profiles.cache_clear()
     _catalog.cache_clear()
