@@ -149,6 +149,9 @@ def main():
                     w.get("mastery_type",w["type"]):("assessment",{f"src_{w['example']}"})
                     for w in unit["worksheet"] if w["skill"]==sid and not w.get("reference_only")
                 })
+                # One reviewed extra guide, bound to lesson 2101321 without reassigning it.
+                if sid == "gh_TriangleAreaFormula" and int(unit["unit"].split()[0][2:]) == 12:
+                    expected["u12_basic_heron_prerequisite"] = ("basic", {"src_2101294_guided_heron"})
                 if not expected:
                     continue
                 with app.test_request_context():
