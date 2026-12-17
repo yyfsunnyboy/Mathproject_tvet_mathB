@@ -26,11 +26,19 @@ def _f_of_c_plain(c: int) -> str:
     return f"f({c})"
 
 
-def _normalize_f_expr(value: Any) -> str:
-    text = str(value or "").strip().replace(" ", "").replace("$", "")
-    text = text.replace("{", "").replace("}", "")
-    text = text.replace("（", "(").replace("）", ")")
-    return text.lower()
+def _normalize_f_expr(value: Any) -> str | None:
+    import re
+    import unicodedata
+
+    if not isinstance(value, str):
+        return None
+    text = unicodedata.normalize("NFKC", value).replace("\u2212", "-").strip()
+    from core.gencode.b1_division_answer_notation import _outer_math
+
+    text = _outer_math(text)
+    text = re.sub(r"\\(?:left|right)\b|\s", "", text)
+    match = re.fullmatch(r"[fF]\(([+-]?[0-9]{1,8})\)", text)
+    return f"f({int(match[1])})" if match else None
 
 
 def generate_symbolic_remainder_statement(
@@ -77,7 +85,7 @@ def generate_symbolic_remainder_statement(
                 "checker_key": "text_short_checker",
                 "equivalence_type": "exact_string",
                 "answer": parts_answer["part_1"],
-                "accepted_formats": [parts_answer["part_1"], f"$f({roots[0]})$"],
+                "accepted_formats": [parts_answer["part_1"], f"$f({roots[0]})$", rf"f\left({roots[0]}\right)", f"F（{roots[0]}）"],
             },
             {
                 "key": "part_2",
@@ -85,7 +93,7 @@ def generate_symbolic_remainder_statement(
                 "checker_key": "text_short_checker",
                 "equivalence_type": "exact_string",
                 "answer": parts_answer["part_2"],
-                "accepted_formats": [parts_answer["part_2"], f"$f({roots[1]})$"],
+                "accepted_formats": [parts_answer["part_2"], f"$f({roots[1]})$", rf"f\left({roots[1]}\right)", f"F（{roots[1]}）"],
             },
         ],
         "answer_format_example": f"{parts_answer['part_1']}；{parts_answer['part_2']}",
@@ -133,4 +141,5 @@ def generate_symbolic_remainder_statement(
 
 
 def answers_equivalent_symbolic_f(user: Any, expected: Any) -> bool:
-    return _normalize_f_expr(user) == _normalize_f_expr(expected)
+    canonical = _normalize_f_expr(expected)
+    return canonical is not None and _normalize_f_expr(user) == canonical

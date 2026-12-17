@@ -386,13 +386,23 @@ def check_multi_part_answer(
         elif not supported:
             reason = "unsupported_part_checker"
         else:
-            correct = _check_part(
-                student_answer=student,
-                expected_answer=expected,
-                checker=checker,
-                equivalence_type=equivalence,
-                part=part_contract,
-            )
+            from core.gencode.b1_division_answer_notation import clean_allowed_notation, notation_for
+
+            context = payload or {}
+            notation = notation_for(context.get("skill_id"), context.get("component_id"), key)
+            if notation == "symbolic" and checker == "text_short_checker":
+                from core.gencode.remainder_theorem_symbolic import answers_equivalent_symbolic_f
+
+                correct = answers_equivalent_symbolic_f(student, expected)
+            else:
+                cleaned = clean_allowed_notation(student, notation) if notation else student
+                correct = cleaned is not None and _check_part(
+                    student_answer=cleaned,
+                    expected_answer=expected,
+                    checker=checker,
+                    equivalence_type=equivalence,
+                    part=part_contract,
+                )
             reason = "correct" if correct else "incorrect"
 
         normalized_student[key] = "[drawing]" if is_drawing else student

@@ -432,6 +432,13 @@ def _map_named_pairs_to_keys(
         return None
     var_to_key = _extract_part_variable_names(ctx, keys)
     mapped: dict[str, str] = {key: "" for key in keys}
+    if _has_b1_notation_parts(ctx):
+        # Labeled fields never infer a different variable by positional order.
+        if not var_to_key or len({var for var,_ in pairs}) != len(pairs) or any(var not in var_to_key for var,_ in pairs):
+            return mapped
+        for var, val in pairs:
+            mapped[var_to_key[var]] = f"{var}={val}"
+        return mapped
     if var_to_key:
         matched = 0
         for var, val in pairs:
@@ -545,7 +552,19 @@ def _strip_leading_formula_prefix(value: Any, expected: Any = "") -> Any:
     return stripped if stripped else text
 
 
+def _has_b1_notation_parts(ctx: HandwritingCheckContext) -> bool:
+    from core.gencode.b1_division_answer_notation import notation_for
+
+    parts = (ctx.answer_contract or {}).get("parts") or []
+    return any(isinstance(part,dict) and (
+        part.get("b1_32_notation") or notation_for(ctx.skill_id,ctx.component_id,part.get("key",""))
+    ) for part in parts)
+
+
 def _clean_multipart_values(mapped: dict[str, Any], ctx: HandwritingCheckContext) -> dict[str, Any]:
+    if _has_b1_notation_parts(ctx):
+        # Leave the prefix visible so the final checker can reject wrong labels.
+        return mapped
     return {
         key: _strip_leading_formula_prefix(val, _expected_answer_for_part(ctx, key))
         for key, val in mapped.items()
@@ -991,6 +1010,7 @@ def normalize_multi_part_handwriting_answer(
 def _checker_payload(ctx: HandwritingCheckContext) -> dict[str, Any]:
     payload: dict[str, Any] = {
         "skill_id": ctx.skill_id,
+        "component_id": ctx.component_id,
         "problem_type_id": ctx.problem_type_id,
         "presentation_mode": ctx.presentation_mode,
         "answer_type": ctx.answer_type,

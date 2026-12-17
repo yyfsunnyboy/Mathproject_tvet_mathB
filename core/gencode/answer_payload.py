@@ -236,6 +236,9 @@ def refresh_runtime_question_session(payload: dict[str, Any], *, skill_id: str =
         out = normalize_legacy_vocational_choices(out, skill_id=sid)
     ac = resolve_answer_contract_for_runtime(out, skill_id=sid)
     if ac:
+        from core.gencode.b1_division_answer_notation import annotate_contract
+
+        ac = annotate_contract(ac, sid, str(out.get("component_id") or ""))
         out["answer_contract"] = ac
         if ac.get("answer_type"):
             out["answer_type"] = str(ac.get("answer_type"))
