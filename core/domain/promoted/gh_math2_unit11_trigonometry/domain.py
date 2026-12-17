@@ -340,7 +340,7 @@ def adapt(m,*,domain_operation,**kw):
   q=f"設 θ 不是象限角，化簡下列各式。\n(1) ({k})[sin(180°−θ) sin(−θ) + cos(180°+θ) cos(−θ)]。\n(2) ({d})[sin(−θ)/sin(180°+θ)] + ({e})[tan(180°−θ)/tan(180°+θ)] + ({f})[cos(360°−θ)/cos(180°−θ)]。";labels=["(1)","(2)"];step="先用偶奇、補角與週期。第一括號為 −sin² θ−cos² θ=−1；第二小題三個比依序為 1、−1、−1。"
  elif o==O[34]:
   x,y,t,r,u,z=g
-  alpha=int(S.atan2(y,x)*180/S.pi);mag=str(S.sqrt(x*x+y*y))
+  alpha=int(S.atan2(y,x)*180/S.pi);mag=f"{abs(x)}\u221a2"  # All targets have |x| = |y|.
   dirs=[ang for ang in (45,135,-45,-135) if ang!=alpha]
   commands=[(dirs[0],mag),(dirs[1],mag),(dirs[2],mag),(alpha,"-"+mag)]
   commands.insert(int(a[0])-1,(alpha,mag))
