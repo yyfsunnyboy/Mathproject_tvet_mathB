@@ -26,7 +26,7 @@
 
     function createGhU12Svg(spec) {
         const allowed = ['shared_angle_nested_triangles', 'finger_two_cosine_directions',
-            'square_and_right_triangle', 'clock_diagram_orientation'];
+            'square_and_right_triangle', 'clock_diagram_orientation', 'area_split_interior_segment', 'reinhardt_equal_chain', 'river_collinear_sas'];
         if (!allowed.includes(spec.kind) || !spec.points || !Array.isArray(spec.segments)) return '';
         const items = Object.entries(spec.points);
         if (items.length < 3 || items.length > 7 || items.some(([key, p]) =>
@@ -52,10 +52,96 @@
             const [x,y]=pts[k]; const label=clock && k==='A' ? 'A（12）' : k;
             return '<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="#1e3a8a"/><text x="'+(x+(x>=180?7:-13))+'" y="'+(y+(y>=109?17:-10))+'">'+label+'</text>';
         }).join('');
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="題目幾何示意（不按比例）"><g stroke-width="2.5" font-family="sans-serif" font-size="15">'+circles+fingers+edges+labels+
+        const interior = spec.kind === 'reinhardt_equal_chain' ? Object.entries(spec.angle_labels || {}).map(([k, a]) => {
+            if (!Object.prototype.hasOwnProperty.call(pts,k) || ![60,90,120,150].includes(a)) return '';
+            const [x,y]=pts[k];
+            const bx=Object.values(pts).reduce((s,p)=>s+p[0],0)/items.length;
+            const by=Object.values(pts).reduce((s,p)=>s+p[1],0)/items.length;
+            const len=Math.hypot(bx-x,by-y)||1;
+            return '<text x="'+(x+23*(bx-x)/len)+'" y="'+(y+23*(by-y)/len+4)+'" text-anchor="middle" fill="#1e3a8a" font-size="12">'+a+'°</text>';
+        }).join('') : '';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="題目幾何示意（不按比例）"><g stroke-width="2.5" font-family="sans-serif" font-size="15">'+circles+fingers+edges+labels+interior+
             '<text x="12" y="211" fill="#475569" stroke="none">示意圖（不按比例）</text></g></svg>';
     }
+    function createGhU12Aperture(spec) {
+        const n=spec.blade_count, names=n===6 ? 'AFEDCB' : 'ACB';
+        if (n!==3 && n!==6) return '';
+        const o=spec.outer, p=spec.inner;
+        if (![o,p].every(a=>Array.isArray(a) && a.length===n &&
+          a.every(x=>Array.isArray(x) && x.length===2 && x.every(v=>Number.isFinite(v)&&Math.abs(v)<=1.00001)))) return '';
+        const project=([x,y])=>[180+x*80,108-y*80];
+        const str=xy=>xy.join(' ');
+        const O=o.map(project), I=p.map(project), colors=['#c7d2fe','#bfdbfe','#bbf7d0','#fef08a','#fed7aa','#fecaca'];
+        let sectors='',lines='',labels='';
+        for (let k=0;k<n;k++) {
+            const next=(k+1)%n;
+            sectors+='<path d="M '+str(O[k])+' A 80 80 0 0 1 '+str(O[next])+' L '+str(I[next])+' L '+str(I[k])+' Z" fill="'+colors[k]+'"/>';
+            lines+='<line x1="'+O[k][0]+'" y1="'+O[k][1]+'" x2="'+I[next][0]+'" y2="'+I[next][1]+'" stroke="white" stroke-width="2.8"/>';
+            labels+='<text x="'+(180+94*o[k][0])+'" y="'+(112-94*o[k][1])+'" text-anchor="middle">'+names[k]+'</text>';
+        }
+        const g=I[1], gx=g[0]+(g[0]>=180?8:-15);
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="Aperture geometry">'+sectors+
+          '<polygon points="'+I.map(q=>q.join(',')).join(' ')+'" fill="#334155"/>'+lines+
+          '<circle cx="180" cy="108" r="80" fill="none" stroke="#1e293b" stroke-width="2.5"/>'+
+          '<g font-family="sans-serif" font-size="16" fill="#0f172a">'+labels+
+          '<text x="'+gx+'" y="'+(g[1]+13)+'" paint-order="stroke" stroke="white" stroke-width="3">'+(n===6?'G':'D')+'</text></g></svg>';
+    }
+    function createGhU10PointSegments(spec) {
+        if (!Array.isArray(spec.panels) || ![1,3].includes(spec.panels.length)) return '';
+        const svgPanels = [];
+        for (const [i, panel] of spec.panels.entries()) {
+            const points = panel.points || {};
+            const keys = Object.keys(points);
+            if (![3,4].includes(keys.length) || !keys.every(k => /^[A-D]$/.test(k)
+                && Array.isArray(points[k]) && points[k].length === 2 && points[k].every(Number.isFinite))) return '';
+            const xs = keys.map(k => points[k][0]), ys = keys.map(k => points[k][1]);
+            const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys);
+            const scale = Math.min(130 / (w || 1), 110 / (h || 1));
+            const uv = {};
+            keys.forEach(k => { uv[k] = [95 + (points[k][0] - (Math.max(...xs)+Math.min(...xs))/2)*scale,
+                85 - (points[k][1] - (Math.max(...ys)+Math.min(...ys))/2)*scale]; });
+            const segs=panel.segments||[], right=panel.right_angles||[], lens=panel.lengths||[], angleLabels=panel.angle_labels||[];
+            if (segs.length>6 || right.length>2 || lens.length>3 || !Array.isArray(angleLabels) || angleLabels.length>2) return '';
+            const known = (k) => keys.includes(k);
+            if (!segs.every(a => Array.isArray(a) && a.length===2 && a.every(known))
+                || !right.every(a => Array.isArray(a) && a.length===3 && a.every(known))
+                || !lens.every(a => Array.isArray(a) && a.length===3 && known(a[0]) && known(a[1]) && /^\d{1,4}$/.test(a[2]))) return '';
+            const vec=(from,to,len) => {
+                const x=to[0]-from[0], y=to[1]-from[1], size=Math.hypot(x,y);
+                return !size ? [0,0] : [x*len/size,y*len/size];
+            };
+            const line=(a,b)=> '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';
+            const txt=(x,y,t)=> '<text x="'+x+'" y="'+y+'" text-anchor="middle">'+escapeXml(t)+'</text>';
+            let content=segs.map(([a,b])=>line(uv[a],uv[b])).join('');
+            content+=right.map(([a,b,c])=>{
+                const o=uv[b], u=vec(o,uv[a],10),v=vec(o,uv[c],10),sum=(p,q)=>[p[0]+q[0],p[1]+q[1]];
+                return line(sum(o,u),sum(sum(o,u),v))+line(sum(sum(o,u),v),sum(o,v)); }).join('');
+            const center=keys.map(k=>uv[k]).reduce((a,b)=>[a[0]+b[0]/keys.length,a[1]+b[1]/keys.length],[0,0]);
+            content+=keys.map(k=>{ const p=uv[k],v=vec(center,p,17);return txt(p[0]+v[0],p[1]+v[1]+4,k); }).join('');
+            content+=lens.map(([a,b,t])=>{
+                const p=[(uv[a][0]+uv[b][0])/2,(uv[a][1]+uv[b][1])/2],v=vec(center,p,14);
+                return txt(p[0]+v[0],p[1]+v[1]+4,t); }).join('');
+            for (const item of angleLabels) {
+                if (!Array.isArray(item) || item.length!==4 || !item.slice(0,3).every(known)
+                    || !/^\d{1,2}(?:\.5)?$/.test(item[3])) return '';
+                const [a,b,c,value]=item, o=uv[b], u=vec(o,uv[a],25), v=vec(o,uv[c],25);
+                const sum=[u[0]+v[0],u[1]+v[1]], displacement=vec([0,0],sum,35);
+                const start=[o[0]+u[0],o[1]+u[1]], end=[o[0]+v[0],o[1]+v[1]];
+                const sweep=(u[0]*v[1]-u[1]*v[0])>0 ? 1 : 0;
+                content+='<path fill="none" stroke="#172554" d="M '+start.join(' ')+' A 25 25 0 0 '+sweep+' '+end.join(' ')+'"/>';
+                content+=txt(o[0]+displacement[0],o[1]+displacement[1]-9,value+'&#176;').replace('&amp;#176;','&#176;');
+            }
+            if (spec.panels.length>1) content+=txt(95,160,'('+(i+1)+')');
+            svgPanels.push('<g transform="translate('+(190*i)+',0)">'+content+'</g>');
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" role="img" class="gh-u10-triangle-families" viewBox="0 0 '+(190*svgPanels.length)+' 170">'
+             + '<style>.gh-u10-triangle-families line{stroke:#172554;stroke-width:2}.gh-u10-triangle-families text{fill:#111827;font:14px Arial}</style>'
+             + svgPanels.join('')+'</svg>';
+    }
+
     function createSvgMarkup(spec) {
+        if (spec && spec.version === 1 && spec.type === "gh_u10_point_segments") return createGhU10PointSegments(spec);
+        if (spec && spec.version===1 && spec.type === "gh_u12_aperture") return createGhU12Aperture(spec);
         if (spec && spec.version === 1 && spec.type === 'gh_u12_geometry') return createGhU12Svg(spec);
         if (!isTriangleSpec(spec)) return '';
         const parameters = spec.parameters || {};

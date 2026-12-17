@@ -1,7 +1,7 @@
 {
   "skill_id": "gh_ApplicationOfTrigonometricRatios",
-  "publish_status": "native_candidate_pending_review",
-  "component_count": 13,
+  "publish_status": "production_manifest_compiled",
+  "component_count": 15,
   "components": [
     {
       "component_id": "src_2101321",
@@ -59,6 +59,17 @@
       "generate_py": "components/src_2101325/generate.py"
     },
     {
+      "component_id": "src_2101331",
+      "textbook_example_id": 2101331,
+      "status": "verified",
+      "problem_type_id": "reinhardt_equal_chain",
+      "domain_operation": "reinhardt_equal_chain",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101331/generate.py"
+    },
+    {
       "component_id": "src_2101334",
       "textbook_example_id": 2101334,
       "status": "verified",
@@ -68,6 +79,17 @@
       "answer_type": "expression",
       "source_kind": "exercise",
       "generate_py": "components/src_2101334/generate.py"
+    },
+    {
+      "component_id": "src_2101335",
+      "textbook_example_id": 2101335,
+      "status": "verified",
+      "problem_type_id": "river_collinear_sas",
+      "domain_operation": "river_collinear_sas",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101335/generate.py"
     },
     {
       "component_id": "src_2101336",

@@ -1,7 +1,7 @@
 {
   "skill_id": "gh_ConversionBetweenRectangularAndPolarCoordinates",
   "publish_status": "candidate_only",
-  "component_count": 3,
+  "component_count": 6,
   "components": [
     {
       "component_id": "src_2101290",
@@ -35,6 +35,39 @@
       "answer_type": "expression",
       "source_kind": "example",
       "generate_py": "components/src_2101293/generate.py"
+    },
+    {
+      "component_id": "src_2101281",
+      "textbook_example_id": 2101281,
+      "status": "verified",
+      "problem_type_id": "tessellation_scaled_coordinate",
+      "domain_operation": "tessellation_scaled_coordinate",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101281/generate.py"
+    },
+    {
+      "component_id": "src_2101283",
+      "textbook_example_id": 2101283,
+      "status": "verified",
+      "problem_type_id": "polar_plot_read_ab",
+      "domain_operation": "polar_plot_read_ab",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101283/generate.py"
+    },
+    {
+      "component_id": "src_2101291",
+      "textbook_example_id": 2101291,
+      "status": "verified",
+      "problem_type_id": "polar_plot_read_cd",
+      "domain_operation": "polar_plot_read_cd",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101291/generate.py"
     }
   ]
 }

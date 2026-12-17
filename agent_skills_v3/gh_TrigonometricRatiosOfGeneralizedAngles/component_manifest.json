@@ -1,7 +1,7 @@
 {
   "skill_id": "gh_TrigonometricRatiosOfGeneralizedAngles",
   "publish_status": "candidate_only",
-  "component_count": 23,
+  "component_count": 24,
   "components": [
     {
       "component_id": "src_2101255",
@@ -255,6 +255,17 @@
       "answer_type": "expression",
       "source_kind": "example",
       "generate_py": "components/src_2101279/generate.py"
+    },
+    {
+      "component_id": "src_2101280",
+      "textbook_example_id": 2101280,
+      "status": "verified",
+      "problem_type_id": "obtuse_projection_diagram",
+      "domain_operation": "obtuse_projection_diagram",
+      "presentation_mode": "short_answer",
+      "answer_type": "solution_set",
+      "source_kind": "example",
+      "generate_py": "components/src_2101280/generate.py"
     }
   ]
 }

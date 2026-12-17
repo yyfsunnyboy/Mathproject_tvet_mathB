@@ -1,7 +1,7 @@
 {
   "skill_id": "gh_TriangleAreaFormula",
-  "publish_status": "native_candidate_pending_review",
-  "component_count": 5,
+  "publish_status": "production_manifest_compiled",
+  "component_count": 6,
   "components": [
     {
       "component_id": "src_2101294",
@@ -13,6 +13,17 @@
       "answer_type": "multi_part",
       "source_kind": "example",
       "generate_py": "components/src_2101294/generate.py"
+    },
+    {
+      "component_id": "src_2101295",
+      "textbook_example_id": 2101295,
+      "status": "verified",
+      "problem_type_id": "area_split_interior_segment",
+      "domain_operation": "area_split_interior_segment",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101295/generate.py"
     },
     {
       "component_id": "src_2101296",

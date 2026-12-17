@@ -373,3 +373,121 @@ def register():
  apply_promoted_entry(KEY,dict(capabilities=list(O),domain_module=__name__,entrypoint="build",registry_revision="isolated-u11",
    skill_bindings={k:dict(allowed_operations=list(v),default_curriculum_profile="general_high") for k,v in B.items()},
    operations={op:dict(provided_capabilities=[op],handler="build",validator="validate",payload_adapter=__name__+".adapt",checker_keys=["rational_checker","expression_checker","multi_part_answer_checker","text_checker","choice_label_checker","solution_set_checker"],runtime_contract="u11_exact_v1",supported_answer_types=["rational","multi_part","expression","numeric_or_radical","text","single_choice","choice_label","solution_set"],supported_presentation_modes=["short_answer","multiple_inputs","single_choice"]) for op in O}))
+
+# Unapproved next revision, kept outside the reviewed bundle.
+GEO=("polar_plot_read_ab","polar_plot_read_cd","obtuse_projection_diagram")
+SOURCE_VISUAL={2101283:(GEO[0],[[3,90],[2,225],[2,45],[3,180]]),
+               2101291:(GEO[1],[[3,90],[2,225],[2,45],[3,180]]),
+               2101280:(GEO[2],[3,5,4,0,1,2,3])}
+O+=GEO
+B["gh_ConversionBetweenRectangularAndPolarCoordinates"]+=GEO[:2]
+B["gh_TrigonometricRatiosOfGeneralizedAngles"]+=GEO[2:]
+_old_build,_old_validate,_old_adapt=build,validate,adapt
+def build(seed=0, *, domain_operation, constraints=None, **kwargs):
+ import math, random
+ o=domain_operation
+ if o not in GEO:
+  return _old_build(seed=seed,domain_operation=o,constraints=constraints,**kwargs)
+ ran=random.Random(seed)
+ g=([ran.randint(2,4),ran.randint(2,4),ran.randint(2,4),*ran.sample(range(4),4)] if o==GEO[2]
+      else [[ran.randint(1,3),i] for i in ran.sample(range(0,360,45),4)])
+ if seed==0:g=(constraints or {}).get("u11_source_givens",g)
+ a=( [str(j) for j,i in enumerate(g[3:],1) if i!=2] if o==GEO[2]
+      else [str(v) for pair in (g[:2] if o==GEO[0] else g[2:]) for v in pair])
+ return dict(domain_operation=o,givens=g,answer=a,validation_facts={"domain_operation":o})
+def validate(m):
+ o=m["domain_operation"];g=m["givens"]
+ if o not in GEO:return _old_validate(m)
+ if o==GEO[2]:
+  return len(g)==7 and all(type(v) is int and v>0 for v in g[:3]) and sorted(g[3:])==list(range(4)) and m["answer"]==[str(j) for j,i in enumerate(g[3:],1) if i!=2]
+ return len(g)==4 and len({t for r,t in g})==4 and all(1<=r<=3 and t in range(0,360,45) for r,t in g) and m["answer"]==[str(v) for pair in (g[:2] if o==GEO[0] else g[2:]) for v in pair]
+def adapt(m,*,domain_operation,**kw):
+ import math
+ o,g,a=domain_operation,m["givens"],m["answer"]
+ if o not in GEO:return _old_adapt(m,domain_operation=o,**kw)
+ def polar(r,t):return [round(r*math.cos(math.radians(t)),7),round(r*math.sin(math.radians(t)),7)]
+ def point(label,xy):return dict(label=label,x=xy[0],y=xy[1])
+ def seg(p,q,**opts):return dict(through_points=[p,q],extend=False,**opts)
+ if o==GEO[2]:
+  u,c,h=g[:3];coords=dict(D=[0,0],A=[u,0],B=[u+c,0],C=[0,h])
+  visual=dict(kind="coordinate_plane",x_range=[-1,u+c+1],y_range=[-1,h+1],render_explicit_line_styles=True,show_grid=False,show_cartesian_axes=False,
+    points=[point(*i) for i in coords.items()],lines=[seg(*i) for i in (("C","A"),("C","B"),("A","B"))]+[seg("D","C",style="dashed"),seg("D","A",style="dashed"),seg([0,.32],[.32,.32]),seg([.32,.32],[.32,0])])
+  expr=["CD = a sin B","CD = b sin A","AD = b cos A","c = a cos B + b cos A"]
+  q="如圖，△ABC 的 ∠A 為鈍角，D 在 BA 的延長線上，CD ⟂ BD，BC=a、AC=b、AB=c。選出所有正確的選項（填選項編號，以逗號分隔）。"+"　".join(f"({j}) {expr[i]}" for j,i in enumerate(g[3:],1))
+  c=dict(answer_type="solution_set",checker="solution_set_checker",checker_key="solution_set_checker",answer_equivalence="unordered_solution_set",solution_members="numbered_selection",selection_count=4)
+  mode="short_answer";ans=a;step="由直角三角形 BCD，CD=a sin B、BD=a cos B。又 ∠CAD=180°−A，故 CD=b sin A、AD=−b cos A，且 AB=BD−AD。"
+ else:
+  letters="AB" if o==GEO[0] else "CD";mode="multiple_inputs"
+  visual=dict(kind="coordinate_plane",x_range=[-4.4,4.4],y_range=[-4.4,4.4],show_grid=False,show_cartesian_axes=False,
+    points=[point(name,polar(r,t)) for name,(r,t) in zip("ABCD",g)]+[{**point(f"{t}°",polar(3.9,t)),"label_only":True} for t in range(0,360,45)]+[{**point(str(r),polar(r,338)),"label_only":True} for r in range(1,4)],
+    circles=[dict(h=0,k=0,r=r,show_center=False) for r in range(1,4)],lines=[seg([0,0],polar(3.3,t),style="dashed") for t in range(0,360,45)])
+  q=f"觀察極坐標圖，寫出 {letters[0]}、{letters[1]} 兩點的極坐標 [r, θ]，其中 0° ≤ θ < 360°。"
+  names=[f"{n} 的 {x}" for n in letters for x in ("半徑 r","角度 θ（填度數）")]
+  c=dict(answer_type="multi_part",checker="multi_part_answer_checker",checker_key="multi_part_answer_checker",answer_equivalence="multi_part_answer",parts=[dict(key=f"part_{i}",label=n,prompt=n,answer_type="rational",checker="rational_checker",checker_key="rational_checker",expected_answer=v) for i,(n,v) in enumerate(zip(names,a),1)])
+  ans={p["key"]:p["expected_answer"] for p in c["parts"]};step="由同心圓讀出到極點的距離 r，再從 0° 的極軸逆時針讀出 θ。"
+ c["presentation_mode"]=mode
+ return dict(question_text=q,question=q,answer=ans,correct_answer=ans,display_answer="、".join(a),answer_type=c["answer_type"],presentation_mode=mode,answer_contract=c,explanation_steps=[step,"答案："+"、".join(a)],problem_type_id=o,domain_operation=o,fixed_domain_key=KEY,visual_spec=visual,math_core={"givens":g,"target":a,"validation_facts":m["validation_facts"]})
+
+_MORE=("signed_arc_diagram_read","tessellation_scaled_coordinate")
+O+=_MORE
+B["gh_GeneralizedAngle"]+=_MORE[:1]
+B["gh_ConversionBetweenRectangularAndPolarCoordinates"]+=_MORE[1:]
+SOURCE_VISUAL.update({2101246:(_MORE[0],[10,-2]),2101281:(_MORE[1],[1,0,1])})
+_geo_build,_geo_validate,_geo_adapt=build,validate,adapt
+def _tess_values(g):
+ import sympy as s
+ unit,rot,sign=g
+ A=(90+rot)%360; B=(90+rot+sign*150)%360
+ xy=[str(s.simplify(unit*f(s.pi*B/180))) for f in (s.cos,s.sin)]
+ return [str(unit),str(A),str(unit),str(B),*xy]
+def build(seed=0, *, domain_operation, constraints=None, **kwargs):
+ import random
+ o=domain_operation
+ if o not in _MORE:return _geo_build(seed=seed,domain_operation=o,constraints=constraints,**kwargs)
+ rng=random.Random(seed)
+ g=[rng.randint(2,11),-rng.randint(2,11)] if o==_MORE[0] else [rng.randint(1,8),rng.choice([0,90,180,270]),rng.choice([-1,1])]
+ if seed==0:g=(constraints or {}).get("u11_source_givens",g)
+ a=[str(30*v) for v in g] if o==_MORE[0] else _tess_values(g)
+ return dict(domain_operation=o,givens=g,answer=a,validation_facts={"domain_operation":o})
+def validate(m):
+ o=m["domain_operation"];g=m["givens"]
+ if o not in _MORE:return _geo_validate(m)
+ if o==_MORE[0]:return len(g)==2 and 2<=g[0]<=11 and -11<=g[1]<=-2 and m["answer"]==[str(k*30) for k in g]
+ return len(g)==3 and g[0]>0 and g[1] in (0,90,180,270) and g[2] in (-1,1) and m["answer"]==_tess_values(g)
+def adapt(m,*,domain_operation,**kw):
+ import math
+ o,g,a=domain_operation,m["givens"],m["answer"]
+ if o not in _MORE:return _geo_adapt(m,domain_operation=o,**kw)
+ def xy(r,t):return [round(r*math.cos(math.radians(t)),9),round(r*math.sin(math.radians(t)),9)]
+ def pt(label,p):return dict(label=label,x=p[0],y=p[1])
+ def seg(p,q,color='#1565c0'):return dict(through_points=[p,q],extend=False,color=color)
+ if o==_MORE[0]:
+  figures=[]
+  for i,n in enumerate(g,1):
+   end=30*n;n_sign=1 if n>0 else -1
+   arc=[xy(.59,t) for t in range(0,end,n_sign*3)]+[xy(.59,end)]
+   rays=[seg([0,0],xy(1,t)) for t in range(0,360,30)]
+   figures.append(dict(id=f"arc_{i}",label=f"({i})",show_grid=False,fixed_range=True,x_range=[-1.4,1.4],y_range=[-1.4,1.4],points=[pt("O",[0,0]),pt("A",[1.12,0])],
+     lines=rays+[seg(p,q,'#c81e1e') for p,q in zip(arc[:-2],arc[1:-1])],arrows=[dict(from_=arc[-2],to=arc[-1],color='#c81e1e',lineWidth=3)]))
+   figures[-1]["arrows"][0]["from"]=figures[-1]["arrows"][0].pop("from_")
+  v=dict(kind="coordinate_plane_multi_figure",diagram_role="signed_angle_pair",figures=figures,x_range=[-1.4,1.4],y_range=[-1.4,1.4],show_grid=False,render_required=True)
+  q="把一周平分為 12 等分，以射線 OA 為始邊。依圖中紅色箭頭的旋轉方向和轉過的格數，寫出兩個廣義角的角度。"
+  labels=["(1) 廣義角（度）","(2) 廣義角（度）"];step="每格為 30°；逆時針為正、順時針為負。以轉過格數乘上帶正負號的 30°。"
+ else:
+  unit,rot,sign=g
+  dirs=sorted((t+rot)%360 for t in (30,90,150,240,300)) if sign==1 else sorted((180-t+rot)%360 for t in (30,90,150,240,300))
+  ring=[(x,xy(unit,x)) for x in dirs]
+  lines=[];colors=['#1d4ed8','#64748b','#166534','#7c3aed','#b45309']
+  for i,((t,p),(u,w)) in enumerate(zip(ring,ring[1:]+ring[:1])):
+   steps=[p,w] if (u-t)%360==60 else [p,[round(p[0]+w[0],9),round(p[1]+w[1],9)],w]
+   lines.extend(seg(l,r,colors[i]) for l,r in zip([[0,0],*steps],[*steps,[0,0]]))
+  A=xy(unit,90+rot); target=(90+rot+sign*150)%360;Bpoint=xy(unit,target);edge=unit*1.67
+  v=dict(kind="coordinate_plane",x_range=[-edge,edge],y_range=[-edge,edge],show_grid=False,render_required=True,render_explicit_line_styles=True,
+         points=[pt("O",[0,0]),pt("A",A),pt("B",Bpoint)],lines=lines)
+  ax,ay=map(round,A)
+  q=f"將正三角形與正方形的平面鑲嵌中一個頂點 O 置於原點。圖中 O 周圍依原鑲嵌方式相接三個正三角形和兩個正方形，各邊等長；已知 A({ax},{ay})。求 A、B 的極坐標，並求 B 的直角坐標（極角取 0° ≤ θ < 360°）。"
+  labels=["(1) A 的 r","(1) A 的 θ（度）","(2) B 的 r","(2) B 的 θ（度）","(3) B 的 x","(3) B 的 y"]
+  step="OA、OB 均為鑲嵌的邊長。從 A 的射線算出到 B 夾過一個 60° 與一個 90° 的角；讀圖定方向，再以 B=(r cosθ, r sinθ) 換成直角坐標。"
+ c=dict(answer_type="multi_part",checker="multi_part_answer_checker",checker_key="multi_part_answer_checker",answer_equivalence="multi_part_answer",presentation_mode="multiple_inputs",parts=[dict(key=f"part_{i}",label=n,prompt=n,answer_type="numeric_or_radical",checker="expression_checker",checker_key="expression_checker",expected_answer=x) for i,(n,x) in enumerate(zip(labels,a),1)])
+ ans={p["key"]:p["expected_answer"] for p in c["parts"]}
+ return dict(question_text=q,question=q,answer=ans,correct_answer=ans,display_answer="、".join(a),answer_type=c["answer_type"],presentation_mode="multiple_inputs",answer_contract=c,explanation_steps=[step,"答案："+"、".join(a)],problem_type_id=o,domain_operation=o,fixed_domain_key=KEY,visual_spec=v,math_core={"givens":g,"target":a,"validation_facts":m["validation_facts"]})

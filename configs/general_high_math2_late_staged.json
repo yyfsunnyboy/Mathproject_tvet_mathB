@@ -475,6 +475,18 @@
           "skill": "gh_GeneralizedAngle",
           "type": "half_angle_quadrant_set",
           "mastery_type": "worksheet_src_2101258_slot"
+        },
+        {
+          "example": 2101280,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "type": "obtuse_projection_diagram",
+          "mastery_type": "worksheet_src_2101280_slot"
+        },
+        {
+          "example": 2101281,
+          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+          "type": "tessellation_scaled_coordinate",
+          "mastery_type": "worksheet_src_2101281_slot"
         }
       ],
       "skills": {
@@ -492,6 +504,12 @@
               "examples": [
                 2101250
               ]
+            },
+            "lesson_src_2101246_slot": {
+              "examples": [
+                2101246
+              ],
+              "operation": "signed_arc_diagram_read"
             }
           },
           "advanced": {
@@ -553,6 +571,11 @@
               "role": "worksheet",
               "source_label": "11習題 進階題13 [source_type=advanced_exercise | dedupe=eceb5c3c6d56a17c]",
               "source_sha256": "29aab8a77e46b504609cf4e6fa1706ce1428e42a3ffe17dcaaf2811281adeeea"
+            },
+            "2101246": {
+              "role": "lesson",
+              "source_label": "例題1 [source_type=textbook_example | dedupe=d487b37cedb64fdd]",
+              "source_sha256": "05661da1e4b06f99e254a0483103fab202d197f4dda42a7b77e619564e10346e"
             }
           }
         },
@@ -773,6 +796,11 @@
               "role": "worksheet",
               "source_label": "11習題 進階題10 [source_type=advanced_exercise | dedupe=8103293ddee937fd]",
               "source_sha256": "a73ad29b74f6f2054c2b737f22bfafd052be0d9c32bea072a8e936723d40c833"
+            },
+            "2101280": {
+              "role": "worksheet",
+              "source_label": "11習題 進階題12 [source_type=advanced_exercise | dedupe=e39ecdc7937bf7ab]",
+              "source_sha256": "c24c1f350430cd1f3f5d584c1a8c3664ba9b295e43a1f309f1c654064617880a"
             }
           }
         },
@@ -846,6 +874,12 @@
               "examples": [
                 2101290
               ]
+            },
+            "lesson_src_2101283_slot": {
+              "examples": [
+                2101283
+              ],
+              "operation": "polar_plot_read_ab"
             }
           },
           "advanced": {
@@ -854,6 +888,12 @@
               "examples": [
                 2101292
               ]
+            },
+            "lesson_src_2101291_slot": {
+              "examples": [
+                2101291
+              ],
+              "operation": "polar_plot_read_cd"
             }
           },
           "sources": {
@@ -871,34 +911,26 @@
               "role": "worksheet",
               "source_label": "11習題 基礎題8 [source_type=basic_exercise | dedupe=02971450c7c630ab]",
               "source_sha256": "bfb3573e3e0b513a0d82fc4616a1a5339557e84c8f7526baa600ca4b7831d3cc"
+            },
+            "2101281": {
+              "role": "worksheet",
+              "source_label": "11習題 進階題14 [source_type=advanced_exercise | dedupe=4dd378b03dba3bdb]",
+              "source_sha256": "729b43b11c4f3d5f24792d96f6b7dc1b19aeda79d776593953cae5285553ba36"
+            },
+            "2101283": {
+              "role": "lesson",
+              "source_label": "例題12 [source_type=textbook_example | dedupe=d8e2445908595e78]",
+              "source_sha256": "69bd8e641a490b25f8a102c77205d95218be5139e25b436cfe75b12d85c78ffd"
+            },
+            "2101291": {
+              "role": "lesson",
+              "source_label": "隨堂練習15 [source_type=in_class_practice | linked_example=例題13 | needs_review=true | dedupe=c072336fbfda9e82]",
+              "source_sha256": "0301d02dca445869718840d80d48b39f2458d99db924da1ed5800799e76ec3ba"
             }
           }
         }
       },
       "reference_only": [
-        {
-          "example": 2101246,
-          "skill": "gh_GeneralizedAngle",
-          "role": "lesson",
-          "source_label": "例題1 [source_type=textbook_example | dedupe=d487b37cedb64fdd]",
-          "source_sha256": "05661da1e4b06f99e254a0483103fab202d197f4dda42a7b77e619564e10346e",
-          "reason": "需同步生成紅色旋轉量、分割線與方向；先保留原圖。",
-          "assets": [
-            {
-              "sha256": "319758071124517befd3eb2205bf9062592ca2c651d58fc80f90b989b8e9dde6",
-              "page": 2,
-              "bbox": [
-                111.0,
-                459.0,
-                399.0,
-                560.0
-              ],
-              "status": "accepted"
-            }
-          ],
-          "active": false,
-          "operation": "signed_arc_diagram_original"
-        },
         {
           "example": 2101248,
           "skill": "gh_GeneralizedAngle",
@@ -909,89 +941,9 @@
           "assets": [],
           "active": false,
           "operation": "terminal_ray_draw_original"
-        },
-        {
-          "example": 2101280,
-          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
-          "role": "worksheet",
-          "source_label": "11習題 進階題12 [source_type=advanced_exercise | dedupe=e39ecdc7937bf7ab]",
-          "source_sha256": "c24c1f350430cd1f3f5d584c1a8c3664ba9b295e43a1f309f1c654064617880a",
-          "reason": "鈍角投影多選，需要 C/D、垂足與符號的原圖；不可沿用 U10 銳角。",
-          "assets": [
-            {
-              "sha256": "409e918cac60d0719ec155c5f0f87a19c3ae2760436ecbdbf71474e4fa1ac892",
-              "page": 24,
-              "bbox": [
-                418.0,
-                209.0,
-                528.0,
-                311.0
-              ],
-              "status": "accepted"
-            }
-          ],
-          "active": false,
-          "operation": "obtuse_projection_diagram_original"
-        },
-        {
-          "example": 2101281,
-          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
-          "role": "worksheet",
-          "source_label": "11習題 進階題14 [source_type=advanced_exercise | dedupe=4dd378b03dba3bdb]",
-          "source_sha256": "729b43b11c4f3d5f24792d96f6b7dc1b19aeda79d776593953cae5285553ba36",
-          "reason": "鑲嵌形狀推 B 的座標，再轉極坐標；保留 (a)/(b) 與三小題。",
-          "assets": [
-            {
-              "sha256": "87086d41c52b0b635077047f2d20a2af022104dae2ed7375a046f24fc5b695f9",
-              "page": 24,
-              "bbox": [
-                168.0,
-                461.0,
-                439.0,
-                583.0
-              ],
-              "status": "accepted"
-            }
-          ],
-          "active": false,
-          "operation": "tessellation_coordinate_original"
-        },
-        {
-          "example": 2101283,
-          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
-          "role": "lesson",
-          "source_label": "例題12 [source_type=textbook_example | dedupe=d8e2445908595e78]",
-          "source_sha256": "69bd8e641a490b25f8a102c77205d95218be5139e25b436cfe75b12d85c78ffd",
-          "reason": "讀極坐標圖 A/B，須讀出半徑與角；現掛技能疑似錯置。",
-          "assets": [
-            {
-              "sha256": "df567a81763214a3591ccf65949a3b71f9e56a4239b639b3cd6f1a2d6f17822e",
-              "page": 19,
-              "bbox": [
-                232.0,
-                366.0,
-                392.0,
-                475.0
-              ],
-              "status": "accepted"
-            }
-          ],
-          "active": false,
-          "operation": "polar_diagram_read_original"
-        },
-        {
-          "example": 2101291,
-          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
-          "role": "lesson",
-          "source_label": "隨堂練習15 [source_type=in_class_practice | linked_example=例題13 | needs_review=true | dedupe=c072336fbfda9e82]",
-          "source_sha256": "0301d02dca445869718840d80d48b39f2458d99db924da1ed5800799e76ec3ba",
-          "reason": "承例題12 讀 C/D；不是例題13，需綁同一張極坐標圖。",
-          "assets": [],
-          "active": false,
-          "operation": "polar_diagram_dependency_original"
         }
       ],
-      "candidate_state": "not_published"
+      "candidate_state": "isolated_browser_candidate_unapproved"
     },
     {
       "curriculum": "general",
@@ -1059,6 +1011,12 @@
           "mastery_type": "u12_assess_2101320_slot"
         },
         {
+          "example": 2101331,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "type": "reinhardt_equal_chain",
+          "mastery_type": "u12_assess_2101331_slot"
+        },
+        {
           "example": 2101332,
           "skill": "gh_CosineRule",
           "type": "finger_two_cosine_directions",
@@ -1075,6 +1033,12 @@
           "skill": "gh_ApplicationOfTrigonometricRatios",
           "type": "two_bearings_building",
           "mastery_type": "u12_assess_2101334_slot"
+        },
+        {
+          "example": 2101335,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "type": "river_collinear_sas",
+          "mastery_type": "u12_assess_2101335_slot"
         },
         {
           "example": 2101336,
@@ -1221,6 +1185,16 @@
               "role": "worksheet",
               "source_label": "12習題 進階題17 [source_type=advanced_exercise | dedupe=6c3da513ee3cdf8a]",
               "source_sha256": "143694dc45bbdebea868987358937b147f6bc3a74942e5e90033d8e47e0aafbb"
+            },
+            "2101331": {
+              "role": "worksheet",
+              "source_label": "12習題 基礎題6 [source_type=basic_exercise | dedupe=a9f91c079309b4d4]",
+              "source_sha256": "5dbd48ea6f399097e8a27f7ba37ff6d1b5ee3fa2f27766a24f1b43decf702b83"
+            },
+            "2101335": {
+              "role": "worksheet",
+              "source_label": "12習題 基礎題10 [source_type=basic_exercise | dedupe=8dd8815536fae653]",
+              "source_sha256": "914a37ab48c35df41ba30fc8e284c4bbb1a5b6c3aca4d607666105c01fc0583f"
             }
           }
         },
@@ -1281,6 +1255,24 @@
               "operation": "helicopter_orthogonal_ground_range",
               "examples": [
                 2101317
+              ]
+            },
+            "u12_advanced_2101309_slot": {
+              "operation": "aperture_hexagon_forward",
+              "examples": [
+                2101309
+              ]
+            },
+            "u12_advanced_2101315_slot": {
+              "operation": "aperture_triangle_inverse",
+              "examples": [
+                2101315
+              ]
+            },
+            "u12_advanced_2101311_slot": {
+              "operation": "tower_tangents_and_second_point",
+              "examples": [
+                2101311
               ]
             }
           },
@@ -1359,6 +1351,21 @@
               "role": "worksheet",
               "source_label": "12習題 基礎題7 [source_type=basic_exercise | dedupe=f473b69709685422]",
               "source_sha256": "163671cb9a05adbcb40cc8a3919a21d29aa7124dabd3a49a584b45436f4766ef"
+            },
+            "2101309": {
+              "role": "lesson",
+              "source_label": "例題9 [source_type=textbook_example | dedupe=576dd80aef433ce8]",
+              "source_sha256": "7246037c30433f0abd03aeb900b690ff9ca7f7530dba414a56dcb894b5690fe5"
+            },
+            "2101315": {
+              "role": "lesson",
+              "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=29431e2c57c50dc0]",
+              "source_sha256": "edc8ddb4609cf7815830c4d826af04cbe9e923698177e908c7c1e5f2e6aa4cb4"
+            },
+            "2101311": {
+              "role": "lesson",
+              "source_label": "例題11 [source_type=textbook_example | dedupe=1a8de4aa435fb143]",
+              "source_sha256": "3f871517bfe6037db7faa66702909bd313978b8ff9c9956f81bde92e2b07f0be"
             }
           }
         },
@@ -1395,6 +1402,12 @@
               "operation": "car_two_bearings_to_wheel",
               "examples": [
                 2101303
+              ]
+            },
+            "u12_advanced_2101300_slot": {
+              "operation": "boat_bearing_distance_and_path",
+              "examples": [
+                2101300
               ]
             }
           },
@@ -1443,6 +1456,11 @@
               "role": "worksheet",
               "source_label": "12習題 觀念澄清3 [source_type=chapter_exercise | dedupe=dd62ff825ae2611f]",
               "source_sha256": "15fb321da455584e821114a054ff238f34a60d335dd569512d5cf504c608d605"
+            },
+            "2101300": {
+              "role": "lesson",
+              "source_label": "例題5 [source_type=textbook_example | dedupe=92a7316b2953026b]",
+              "source_sha256": "d542a03e95876ee15962efeb4cbea590e2b7a8a63dac1cf19e2b11d453679e8d"
             }
           }
         },
@@ -1467,6 +1485,12 @@
               "operation": "internal_bisector_sas_length",
               "examples": [
                 2101297
+              ]
+            },
+            "u12_advanced_2101295_slot": {
+              "operation": "area_split_interior_segment",
+              "examples": [
+                2101295
               ]
             }
           },
@@ -1495,6 +1519,11 @@
               "role": "worksheet",
               "source_label": "12習題 基礎題8 [source_type=basic_exercise | dedupe=852effdcfc3dc167]",
               "source_sha256": "b8005392384bfb9744bdba0824bc6c70c9c57d8d5649a0e7ae7e56e453f794d3"
+            },
+            "2101295": {
+              "role": "lesson",
+              "source_label": "例題2 [source_type=textbook_example | dedupe=eb9230e81add3b38]",
+              "source_sha256": "e7af91aab73158f82747d514dcba0caeb81db5ee58413ee119d1a55d61ba9b4d"
             }
           }
         }

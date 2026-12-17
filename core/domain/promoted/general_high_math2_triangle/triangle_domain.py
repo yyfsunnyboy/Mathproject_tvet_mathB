@@ -62,12 +62,27 @@ SOURCES.update({
  2101339: ('gh_ApplicationOfTrigonometricRatios','square_and_right_triangle'),
  2101342: ('gh_ApplicationOfTrigonometricRatios','clock_diagram_orientation'),
 })
+SOURCES.update({2101295: ('gh_TriangleAreaFormula', 'area_split_interior_segment'), 2101300: ('gh_SineRule', 'boat_bearing_distance_and_path'), 2101309: ('gh_CosineRule', 'aperture_hexagon_forward'), 2101311: ('gh_CosineRule', 'tower_tangents_and_second_point'), 2101315: ('gh_CosineRule', 'aperture_triangle_inverse'), 2101331: ('gh_ApplicationOfTrigonometricRatios', 'reinhardt_equal_chain'), 2101335: ('gh_ApplicationOfTrigonometricRatios', 'river_collinear_sas')})
 OPS={v[1] for v in SOURCES.values()}
-MULTI={'sas_area_exact_and_rounded','sine_aas_and_ssa_two_angles','sss_prescribed_and_largest_angle','sss_prescribed_and_smallest_angle','sas_area_exact_and_integer','sine_aas_side_and_radius','sss_angle_and_median','angle_ratio_three_sides','sine_aas_bc_and_radius','sss_cosine_and_equal_distance','sas_area_and_bisector','slopes_and_exact_angle_pair','slopes_and_rounded_angle_pair','sss_bisector_ratios_and_length','finger_two_cosine_directions','square_and_right_triangle'}
+MULTI={'aperture_hexagon_forward','boat_bearing_distance_and_path','tower_tangents_and_second_point','sas_area_exact_and_rounded','sine_aas_and_ssa_two_angles','sss_prescribed_and_largest_angle','sss_prescribed_and_smallest_angle','sas_area_exact_and_integer','sine_aas_side_and_radius','sss_angle_and_median','angle_ratio_three_sides','sine_aas_bc_and_radius','sss_cosine_and_equal_distance','sas_area_and_bisector','slopes_and_exact_angle_pair','slopes_and_rounded_angle_pair','sss_bisector_ratios_and_length','finger_two_cosine_directions','square_and_right_triangle'}
 def rnd(x):
  return str(Decimal(str(x)).quantize(Decimal('0.1'),rounding=ROUND_HALF_UP))
 def author(operation, seed):
  r=Random(seed)
+ if operation=='area_split_interior_segment': return (r.randint(4,12),r.randint(3,10))
+ if operation=='reinhardt_equal_chain': return (r.randint(2,13),)
+ if operation=='river_collinear_sas':
+  c=r.randint(3,8)*5
+  t=r.randint(2,7)*5
+  return (2*(t+c),c)
+ if operation.startswith('aperture_'):
+  L=r.randint(7,15); return (L,r.randint(2,L-2))
+ if operation=='boat_bearing_distance_and_path':
+  a=r.randint(6,20); b=r.choice([30,45,60]); options=[30,45,60,75];r.shuffle(options)
+  return (a,b,tuple(options))
+ if operation=='tower_tangents_and_second_point':
+  a=r.randint(6,15)*5; t,u=r.choice([(30,45),(30,60),(45,60)]); choices=[30,45,60,0];r.shuffle(choices)
+  return (a,t,u,tuple(choices))
  if operation=='sas_area_exact_and_rounded':
   u,v,w,z,d=[r.choice(seq) for seq in (range(4,10,2),range(2,10,2),range(2,8),range(1,6),range(37,49))]
   return (u,v,w,z,d)
@@ -117,7 +132,31 @@ def author(operation, seed):
  if operation=='sine_ratio_actual_perimeter': return (*r.choice([(3,5,4),(4,3,5),(5,4,6),(5,7,8)]),r.randint(2,9))
  if operation=='angle_ratio_to_side_ratio': return r.choice([(3,4,5),(1,2,3),(2,3,1),(3,2,1),(1,3,8),(2,3,7)])
  return r.choice([(9,10,17),(5,12,13),(6,8,10),(13,14,15),(4,13,15),(7,15,20)])
+def cot30_45_60(angle):
+ return {30:radical(3),45:1,60:radical(3)/3}[angle]
+def exact_sine(angle):
+ return {30:radical(1)/2,45:radical(2)/2,60:radical(3)/2}[angle]
 def solve(op,g):
+ if op=='area_split_interior_segment':
+  b,c=g
+  return [str(simplify(b*c*radical(3)/(2*b+c)))]
+ if op=='reinhardt_equal_chain': return [str(g[0]*radical(3))]
+ if op=='river_collinear_sas':
+  b,c=g
+  return [str(radical((b//2-c)**2+3*(b//2)**2))]
+ if op.startswith('aperture_'):
+  L,s=g; e=L-s
+  if op.endswith('forward'): return ['60',str(radical(L*L+e*e-L*e))]
+  d2=L*L+e*e+L*e
+  positive=(-L+radical(4*d2-3*L*L))/2
+  return [str(simplify(L-positive))]
+ if op=='boat_bearing_distance_and_path':
+  a,b,options=g; theta=90-b; d=a*radical(2)/2
+  return ['ABCD'[options.index(theta)],str(simplify(d/exact_sine(theta))),str(d)]
+ if op=='tower_tangents_and_second_point':
+  a,t,u,choices=g; x,y=cot30_45_60(t),cot30_45_60(u)
+  h=simplify(a/radical(x*x+y*y))
+  return ['ABCD'[choices.index(t)],str(h),str(simplify(2*(h*y)**2/a))]
  if op=='sas_area_exact_and_rounded':
   a,b,c,d,t=g
   return [str(simplify(a*b*radical(2)/4)),rnd(c*d*sin(radians(t))/2)]
@@ -225,7 +264,35 @@ def build(*, domain_operation=None, seed=None, **_):
 def validate(m): return m['domain']==KEY and m['answer']==solve(m['domain_operation'],m['givens'])
 def adapt(m, **_):
  op=m['domain_operation'];g=m['givens'];a=m['answer']
- if op=='sas_area_exact_and_rounded':
+ if op=='area_split_interior_segment':
+  b,c=g
+  q=f'如圖，D 在線段 BC 上。已知 AB={b}、AC={c}、∠CAD=30°、∠DAB=90°，求 AD 的長度（精確值）。'
+  steps=['∠BAC=120°；把 △ABC 的面積寫成 △ABD 和 △ACD 面積和。',f'兩邊乘以 2：{b}×{c}×sin120° = AD×({b}×sin90°+{c}×sin30°)。','解出 AD。']
+ elif op=='reinhardt_equal_chain':
+  s=g[0]
+  q=f'如圖，賴因哈特的凸五邊形 ABCDE 滿足 AE=DE={s} 且 AB=BC=CD。內角 A、B、C、D、E 依序為 150°、60°、120°、90°、120°。求 AB（精確值）。'
+  steps=['設 BC 水平且 AB=BC=CD=x。由內角可知 BA 和 CD 都沿與水平成 60° 的方向。','因此 A 和 D 同高，水平距離 AD=x。','在 △AED 中，兩腰長相等，夾角為 120°。用餘弦定理求 AD，再得到 AB。']
+ elif op=='river_collinear_sas':
+  b,c=g
+  q=f'如圖，A、B、C 依序在同一直線上。從河岸 A、B 兩點測得 ∠DAC=30°、∠DBC=60°。已知 AB={b} 公尺、BC={c} 公尺，求 CD（精確值，單位：公尺）。'
+  steps=['∠ABD=120°，所以 ∠ADB=30°，從而 BD=AB。','在 △BCD 中，以 BC、BD 和夾角 60° 套用餘弦定理。']
+ elif op=='aperture_hexagon_forward':
+  L,s=g
+  q=f'如圖，一個圓由六條等長的白色線段分成七塊。每條白線長 {L}，中央黑色正六邊形邊長 {s}；外側 A、B、C、D、E、F 為另一個正六邊形的頂點。\n(1) 求白線銳夾角 ∠AGF 的度數。 (2) 求外側正六邊形邊長（精確值）。'
+  steps=['∠AGF 是內六邊形的外角，等於 360°÷6。',f'AG={L}，GF={L}−{s}。在 △AGF 用餘弦定理。']
+ elif op=='aperture_triangle_inverse':
+  L,s=g; e=L-s; d2=L*L+e*e+L*e
+  q=f'如圖，一個圓由三條等長的白色線段分成四塊。每條白線長 {L}，圓周上 A、C 兩點距離 $\\sqrt{{{d2}}}$。求中央黑色正三角形邊長（精確值）。'
+  steps=['設正三角形一邊為 x。AD 為整條白線，CD 為外段，故 AD=L、CD=L−x。','∠ADC 是內三角形外角，等於 120°。在 △ADC 用餘弦定理，選擇 0<CD<L 的根，再求 x。']
+ elif op=='boat_bearing_distance_and_path':
+  length,b,options=g
+  q=f'一艘船從碼頭 O 往東北方航行 {length} 公里到 A，再往正西方航行到 B。在 B 測得碼頭位於南 {b}° 東。\n(1) 選出 ∠ABO 的度數。 (2) 求 B 到 O 的距離。 (3) 求航行線段 AB 上各點到 O 的最短距離。後兩小題均答精確值，單位為公里。'
+  steps=[f'(1) BA 向東；BO 為南偏東 {b}°，故 ∠ABO=90°−{b}°。','(2) ∠OAB=45°，在 △OAB 用正弦定理。','(3) O 在 AB 的垂足位於線段內，垂距為 OA×sin45°。']
+ elif op=='tower_tangents_and_second_point':
+  length,t,u,options=g
+  q=f'塔的底部為 O，高度為 h。從 O 正東方的 A 測得塔頂仰角 {t}°，從 O 正南方的 B 測得塔頂仰角 {u}°，且 AB={length} 公尺。\n(1) 選出以 h 表示的 OA。 (2) 求塔高。 (3) 線段 AB 的內部有一點 C，在該點測得塔頂仰角亦為 {u}°，求 BC。後兩小題均答精確值，單位為公尺。'
+  steps=[f'(1) OA=h/tan{t}°。','(2) 以 OB=h/tan 仰角，代入直角三角形 OAB 的畢氏定理。','(3) C 與 B 的仰角相同，因此 OC=OB。對 △OBC 寫餘弦定理並去掉 BC=0，得 BC=2·OB·cos∠OBA。']
+ elif op=='sas_area_exact_and_rounded':
   x,y,u,v,t=g
   q=f'求下列各三角形的面積。(1) 兩邊為 {x}、{y}，夾角 135°。\n(2) 兩邊為 {u}、{v}，夾角 {t}°（四捨五入至小數第 1 位）。'
   steps=['(1) 兩邊乘積乘上 sin 135° 再除以 2。','(2) 同樣代入面積公式，最後才四捨五入。']
@@ -388,12 +455,12 @@ def adapt(m, **_):
  if op=='line_angle_pair': kind,checker,eq='solution_set','solution_set_checker','unordered_solution_set'
  if op=='point_angle_line_equation': kind,checker,eq='linear_equation','linear_equation_equivalent_checker','equation_equivalent'
  ans={f'part_{i}':v for i,v in enumerate(a,1)} if multi else a[0]
- labels={'sine_aas_and_ssa_two_angles':['AC','外接圓半徑 R','所有 ∠B'],
+ labels={'aperture_hexagon_forward':['銳夾角（度）','外側六邊形邊長'],'sine_aas_and_ssa_two_angles':['AC','外接圓半徑 R','所有 ∠B'],
   'angle_ratio_three_sides':['a','b','c'],'sine_aas_bc_and_radius':['BC','外接圓半徑 R'],
   'sss_cosine_and_equal_distance':['cos ∠C','距離'],'sas_area_and_bisector':['面積','AD'],
   'slopes_and_exact_angle_pair':['tan θ₁','tan θ₂','兩互補夾角'],
   'slopes_and_rounded_angle_pair':['tan θ₁','tan θ₂','兩互補夾角'],
-  'sss_bisector_ratios_and_length':['面積比','BD/CD','AD'],'square_and_right_triangle':['cos ∠BAE','BE','面積']}.get(op,['(1)','(2)'])
+  'sss_bisector_ratios_and_length':['面積比','BD/CD','AD'],'square_and_right_triangle':['cos ∠BAE','BE','面積']}.get(op,['(1)','(2)','(3)'])
  parts=[]
  if multi:
   for i,v in enumerate(a,1):
@@ -402,6 +469,13 @@ def adapt(m, **_):
     checker='solution_set_checker' if is_set else 'expression_checker',
     equivalence_type='unordered_solution_set' if is_set else 'algebraic_equivalent',
     answer_type='solution_set' if is_set else 'expression'))
+ if op in {'boat_bearing_distance_and_path','tower_tangents_and_second_point'}:
+  boat=op.startswith('boat')
+  display=[f'{v}°' if boat else {30:'√3 h',45:'h',60:'(√3/3) h',0:'√2 h'}[v] for v in g[-1]]
+  options=[dict(label=ch,value=ch,text=f'{ch}．{x}') for ch,x in zip('ABCD',display)]
+  labels=['∠ABO（度）','BO（公里）','最短距離（公里）'] if boat else ['以 h 表示的 OA','塔高（公尺）','BC（公尺）']
+  for part,label in zip(parts,labels):part['label']=label
+  parts[0].update(input_type='select',choices=options,checker='choice_label_checker',equivalence_type='choice_label',answer_type='choice_label')
  contract=dict(answer_type=kind,checker=checker,checker_key=checker,answer_equivalence=eq,presentation_mode=mode)
  if multi:contract['parts']=parts
  out=dict(question_text=q,question=q,answer=ans,correct_answer=ans,answer_type=kind,presentation_mode=mode,

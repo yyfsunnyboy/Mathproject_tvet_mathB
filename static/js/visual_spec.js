@@ -169,7 +169,8 @@
                     lines.push({
                         through_points: line.through_points,
                         extend: line.extend !== false,
-                        label: String(line.label || '')
+                        label: String(line.label || ''),
+                        ...(visualSpec.diagram_role === 'signed_angle_pair' ? {color: line.color, style: line.style} : {})
                     });
                 });
             } else {
@@ -206,6 +207,11 @@
             };
             if (curves.length) {
                 panelSpec.curves = curves;
+            }
+            if (visualSpec.diagram_role === 'signed_angle_pair') {
+                panelSpec.render_explicit_line_styles = true;
+                panelSpec.show_cartesian_axes = false;
+                panelSpec.arrows = Array.isArray(fig.arrows) ? fig.arrows : [];
             }
             if (fig.show_grid === false) {
                 panelSpec.show_grid = false;
@@ -820,7 +826,7 @@
         }
         if (scaleMode === SCALE_MODE.CARTESIAN_EQUAL_UNITS && isMultiFigureSpec(normalized)) {
             const panels = buildMultiFigurePanels(normalized);
-            return panels.length >= 6 && panels.every(function (panel) {
+            return (normalized.diagram_role === 'signed_angle_pair' ? panels.length === 2 : panels.length >= 6) && panels.every(function (panel) {
                 return panelSpecIsRenderable(panel.spec);
             });
         }
@@ -842,7 +848,7 @@
         }
         if (isMultiFigureSpec(normalized)) {
             const panels = buildMultiFigurePanels(normalized);
-            return panels.length >= 6 && panels.every(function (panel) {
+            return (normalized.diagram_role === 'signed_angle_pair' ? panels.length === 2 : panels.length >= 6) && panels.every(function (panel) {
                 return panelSpecIsRenderable(panel.spec);
             });
         }
@@ -1799,33 +1805,37 @@
             });
         }
 
-        context.strokeStyle = applyFadedColor('#374151', opacity);
-        context.lineWidth = 1.5;
-        if (xMin <= 0 && xMax >= 0) {
-            context.beginPath();
-            context.moveTo(mapX(0), gridTop);
-            context.lineTo(mapX(0), gridBottom);
-            context.stroke();
-        }
-        if (yMin <= 0 && yMax >= 0) {
-            context.beginPath();
-            context.moveTo(gridLeft, mapY(0));
-            context.lineTo(gridRight, mapY(0));
-            context.stroke();
-        }
+        let axisDecor = {labels: []};
+        if (visualSpec.show_cartesian_axes !== false) {
+            context.strokeStyle = applyFadedColor('#374151', opacity);
+            context.lineWidth = 1.5;
+            if (xMin <= 0 && xMax >= 0) {
+                context.beginPath();
+                context.moveTo(mapX(0), gridTop);
+                context.lineTo(mapX(0), gridBottom);
+                context.stroke();
+            }
+            if (yMin <= 0 && yMax >= 0) {
+                context.beginPath();
+                context.moveTo(gridLeft, mapY(0));
+                context.lineTo(gridRight, mapY(0));
+                context.stroke();
+            }
 
-        const axisDecor = drawCartesianAxisDecorations(context, mapX, mapY, {
-            xMin: xMin,
-            xMax: xMax,
-            yMin: yMin,
-            yMax: yMax,
-            clipBox: clipBox,
-            opacity: opacity,
-            unitScaleX: plot.unitScaleX,
-            unitScaleY: plot.unitScaleY,
-            compact: width < 220,
-            showTicks: showAxisTicks
-        });
+            axisDecor = drawCartesianAxisDecorations(context, mapX, mapY, {
+                xMin: xMin,
+                xMax: xMax,
+                yMin: yMin,
+                yMax: yMax,
+                clipBox: clipBox,
+                opacity: opacity,
+                unitScaleX: plot.unitScaleX,
+                unitScaleY: plot.unitScaleY,
+                compact: width < 220,
+                showTicks: showAxisTicks
+            });
+
+        }
 
         drawInequalityShade(context, mapX, mapY, visualSpec, xMin, xMax, yMin, yMax, opacity);
 
@@ -1846,7 +1856,7 @@
         const lineColors = ['#1565c0', '#c2410c'];
         const circleColors = ['#0f766e', '#7c3aed', '#b45309'];
         lines.forEach(function (line, lineIndex) {
-            const color = lineColors[lineIndex % lineColors.length];
+            const color = visualSpec.render_explicit_line_styles && /^#[0-9a-fA-F]{6}$/.test(String(line.color || '')) ? line.color : lineColors[lineIndex % lineColors.length];
             context.strokeStyle = applyFadedColor(color, opacity);
             context.lineWidth = 2.2;
             if (typeof context.setLineDash === 'function') {
@@ -2038,10 +2048,12 @@
             if (hideUnlabeled && !label) {
                 return;
             }
-            context.fillStyle = applyFadedColor('#111827', opacity);
-            context.beginPath();
-            context.arc(mapX(xValue), mapY(yValue), width < 180 ? 2 : 2.5, 0, Math.PI * 2);
-            context.fill();
+            if (!point.label_only) {
+                context.fillStyle = applyFadedColor('#111827', opacity);
+                context.beginPath();
+                context.arc(mapX(xValue), mapY(yValue), width < 180 ? 2 : 2.5, 0, Math.PI * 2);
+                context.fill();
+            }
             if (label) {
                 const display = formatDiagramLabel(label);
                 context.font = width < 180 ? '600 10px sans-serif' : '600 12px sans-serif';

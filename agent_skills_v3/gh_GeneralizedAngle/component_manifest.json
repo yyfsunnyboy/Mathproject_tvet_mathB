@@ -1,7 +1,7 @@
 {
   "skill_id": "gh_GeneralizedAngle",
   "publish_status": "candidate_only",
-  "component_count": 9,
+  "component_count": 10,
   "components": [
     {
       "component_id": "src_2101247",
@@ -101,6 +101,17 @@
       "answer_type": "solution_set",
       "source_kind": "example",
       "generate_py": "components/src_2101258/generate.py"
+    },
+    {
+      "component_id": "src_2101246",
+      "textbook_example_id": 2101246,
+      "status": "verified",
+      "problem_type_id": "signed_arc_diagram_read",
+      "domain_operation": "signed_arc_diagram_read",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101246/generate.py"
     }
   ]
 }
