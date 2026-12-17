@@ -928,7 +928,7 @@ def _build_quadratic_square_remainder_divisibility(rng: random.Random) -> dict[s
     # rem(f, (x-p)^2) divisible by (x-q)
     # rem(f, (x-q)^2) divisible by (x-p)
     # ask c. Safe pairs keep a unique integer solution.
-    safe_pairs = ((-1, 1), (1, -1), (-2, 1), (1, -2), (-1, 2), (2, -1))
+    safe_pairs = tuple((p, q) for p in range(-4, 5) for q in range(p + 1, 5) if p and q)
     p, q = rng.choice(safe_pairs)
     b_true, c_true = _solve_quadratic_square_remainder(p, q)
     # Independent remainder check (never hard-code c).
@@ -1658,10 +1658,42 @@ def _build_remainder_parity_choice(rng: random.Random) -> dict[str, Any]:
     )
 
 
+def _build_reviewed_remainder_pair(rng: random.Random, source_id: int) -> dict[str, Any]:
+    def nz(n):
+        return rng.choice([i for i in range(-n, n + 1) if i])
+
+    if source_id == 4639:
+        roots = (1, -1)
+        poly = {rng.randint(80, 200): nz(3), 1: nz(9), 0: nz(9)}
+        polys = [poly, poly]
+        question = f"求多項式 ${poly_latex(poly)}$ 除以下列各式的餘式：(1) $x-1$ (2) $x+1$。"
+    else:
+        m = rng.randint(2, 6)
+        roots = (1, Fraction(-1, m))
+        high = {rng.randint(700, 2020): nz(9), rng.randint(20, 90): nz(9), 0: nz(9)}
+        cubic = {i: nz(4)*m**i for i in range(4)}
+        polys = [high, cubic]
+        question = (
+            f"試求下列餘式：(1) ${poly_latex(high)}$ 除以 $x-1$。"
+            f"(2) ${poly_latex(cubic)}$ 除以 ${m}x+1$。"
+        )
+    values = [_frac_plain(_eval(poly, r)) for poly, r in zip(polys, roots)]
+    parts = {f"part_{i}": value for i, value in enumerate(values, 1)}
+    return {
+        "givens": {"question_text": question, "roots": list(map(str, roots)), "polynomials": polys},
+        "answer": _answer_bundle("；".join(values), parts=parts, value=parts),
+        "distractors": [],
+        "explanation_steps": ["先令各除式為 0，再用餘式定理分別代入；未給多項式時以函數值表示。"],
+    }
+
+
 def _build_remainder_theorem(rng: random.Random) -> dict[str, Any]:
     src = _constraint_source_text(rng)
     prefer_choice = bool(getattr(rng, "_prefer_choice", False))
     example_ids = _constraint_example_ids(rng)
+    for example_id in (4639, 4642):
+        if example_id in example_ids and not prefer_choice:
+            return _build_reviewed_remainder_pair(rng, example_id)
     for example_id in (4643, 4657, 4668, 4707):
         if example_id in example_ids:
             return _build_remainder_high_degree_value(rng, example_id=example_id, prefer_choice=prefer_choice)
@@ -2020,18 +2052,19 @@ def _build_factor_shifted_remainder(rng: random.Random) -> dict[str, Any]:
     if a.denominator != 1:
         rem = c * c + p + c * rng.choice([-2, -1, 1, 2])
         a = Fraction(rem - c * c - p, c)
-    h = 1
+    h = rng.choice([-3, -2, -1, 1, 2, 3]) if 4649 in _constraint_example_ids(rng) else 1
     d = c - h
+    shift = f"x{h:+}"
     ans = str(rem)
     question = (
         f"已知$f(x)=x^{{2}}+ax{_term_latex(Fraction(p), 0, first=False)}$，"
         f"以${_linear_factor_tex(c)}$除之所得餘式為${rem}$，"
-        f"則$f(x+{h})$除以${_linear_factor_tex(d)}$的餘式為何？"
+        f"則$f({shift})$除以${_linear_factor_tex(d)}$的餘式為何？"
     )
     return _scalar_bundle(
         question,
         ans,
-        extra_givens={"a": _frac_plain(a), "c": c, "rem": rem},
+        extra_givens={"a": _frac_plain(a), "c": c, "rem": rem, "shift": h, "shifted_root": d},
         explanation=["f(x+h) 除以 (x-(c-h)) 的餘式仍為 f(c)。"],
     )
 
@@ -2040,8 +2073,12 @@ def _build_factor_power_sum_remainder(rng: random.Random) -> dict[str, Any]:
     r1 = 1
     r2 = -1
     n = rng.choice([4, 6, 8, 10, 20])
+    if 4654 in _constraint_example_ids(rng):
+        r1 = rng.randint(1, 4)
+        r2 = -rng.choice([i for i in range(1, 5) if i != r1])
+        n = rng.randint(2, 6)
     ans = str(r1 ** n + r2 ** n)
-    m = rng.choice([2, 3])
+    m = rng.choice([2, 3, 4, 5]) if 4654 in _constraint_example_ids(rng) else rng.choice([2, 3])
     question = (
         f"已知兩多項式$f(x)$與$g(x)$除以${m}x-1$的餘式分別為${r1}$與${r2}$，"
         f"試求$\\left[f(x)\\right]^{{{n}}}+\\left[g(x)\\right]^{{{n}}}$除以$x-\\frac{{1}}{{{m}}}$的餘式。"
@@ -2049,7 +2086,7 @@ def _build_factor_power_sum_remainder(rng: random.Random) -> dict[str, Any]:
     return _scalar_bundle(
         question,
         ans,
-        extra_givens={"n": n, "r1": r1, "r2": r2},
+        extra_givens={"n": n, "r1": r1, "r2": r2, "m": m},
         explanation=["餘式為 r1^n + r2^n。"],
     )
 
