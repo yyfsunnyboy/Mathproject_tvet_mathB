@@ -1338,7 +1338,27 @@ def _general_high_chapter_worksheet(unit):
         if unit["volume"] == "數學2" and source.id == 1560:
             question = question.replace("*k*", r"\(k\)")
         assets = merge_image_assets(list_student_image_assets_from_notes(source.notes), dependency)
-        from core.fixed_textbook_practice import math2_preview_reference_for_row
+        from core.fixed_textbook_practice import (
+            math2_preview_reference_for_row, math2_verified_scatter_original_for_chapter,
+        )
+
+        if exact := math2_verified_scatter_original_for_chapter(source):
+            gradable = exact["mode"] == "graded"
+            return _render_chapter_practice_index(context, (skill, {
+                "question_text": exact.get("practice_prompt_override", question) if gradable else exact["missing_verified_figure_message"],
+                "textbook_example_id": source.id,
+                "image_assets": exact["figure_media"],
+                "_verified_figure_only": True,
+                "answer_type": exact["answer_contract"]["answer_type"] if gradable else "text",
+                "answer_contract": exact["answer_contract"] if gradable else {},
+                "presentation_mode": exact["presentation_mode"] if gradable else "short_answer",
+                "choices": exact.get("choices", []) if gradable else [],
+                "correct_answer": exact["answer"] if gradable else "",
+                "fixed_textbook_practice": exact["mode"],
+                "graded": gradable,
+                **({"check_mode": UNGRADED_SELF_STUDY_MODE} if not gradable else {}),
+                "chapter_reference_solution": exact.get("reference_solution", []),
+            }), "教材原題｜固定題" if gradable else "教材原題｜不自動評分")
 
         reference = math2_preview_reference_for_row(source) or {}
         steps = reference.get("reference_solution") or source.detailed_solution or ""

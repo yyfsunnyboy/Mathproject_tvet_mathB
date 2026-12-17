@@ -102,7 +102,7 @@ def _counts(db: Path) -> dict[str, int]:
         con.close()
 
 
-def test_five_deferred_rows_are_registered_ungraded_with_matching_stem_hash():
+def test_five_fixed_rows_have_ungraded_fallback_with_matching_stem_hash():
     entries = FTP.load_entries()
     prod = sqlite3.connect(f"file:{PROD.as_posix()}?mode=ro", uri=True)
     try:
@@ -144,8 +144,9 @@ def test_mixed_sequence_interleaves_verified_generators_and_deferred_originals(c
                 raise AssertionError(f"{skill}: deferred row never selected")
 
 
-@pytest.mark.parametrize("rid", DEFERRED)
-def test_deferred_original_served_intact_ungraded_and_leaves_no_record(client_and_db, rid):
+# The other four source originals grade only when their expected figure bytes exist.
+@pytest.mark.parametrize("rid", [12947])
+def test_freehand_original_served_intact_ungraded_and_leaves_no_record(client_and_db, rid):
     client, db = client_and_db
     skill, stem, assets = _stem(db, rid)
     before = _counts(db)
@@ -159,10 +160,6 @@ def test_deferred_original_served_intact_ungraded_and_leaves_no_record(client_an
     assert len(q.get("image_assets") or []) == len(assets) >= 1
     if rid == 12947:
         assert (q.get("answer_input_type") or q.get("answer_type")) == "handwriting"
-    if rid == 12963:
-        assert "散布圖" in stem and ("3.8" in stem and "66.4" in stem)
-    if rid == 12960:
-        assert any(token in stem for token in ("−1.1", "-1.1", "(1)", "(5)"))
     submit = client.post(
         "/check_answer",
         json={"skill_id": skill, "question_uid": q["question_uid"], "student_answer": "測試"},

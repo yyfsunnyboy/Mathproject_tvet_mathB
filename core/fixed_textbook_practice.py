@@ -130,11 +130,10 @@ def _math2_late_in_class_reference(row: Any) -> dict[str, Any] | None:
     }
 
 
-def _verified_math2_scatter_reading(row, entry):
-    """An original reading task may be graded only with its verified visible figure."""
-    from base64 import b64encode
-    from io import BytesIO
-    from PIL import Image
+def _verified_math2_scatter_original(row, entry):
+    """Grade an exact U9 original only with its authenticated source figure."""
+    from copy import deepcopy
+    from core.math2_verified_scatter_originals import ORIGINALS, load_verified_scatter_media
 
     if (
         getattr(row, "source_curriculum", "") != "general"
@@ -142,46 +141,34 @@ def _verified_math2_scatter_reading(row, entry):
         or getattr(row, "source_chapter", "") != "單元9 二維數據分析"
     ):
         return entry
-    path = (
-        CONFIG_PATH.parent.parent / "uploads/question_assets/general/longteng/數學2"
-        / "ch_unknown_單元9_二維數據分析/sec_unknown_9二維數據分析"
-        / "in_class_practice_隨堂練習1_source_typein_class_practice_linked_example例題1_dedupebdb3912c8fe3f983_general__fig1.png"
-    )
-    missing = {
-        **entry,
-        "verified_figure_only": True,
-        "figure_media": [],
-        "missing_verified_figure_message": "教材原圖未能載入，本題暫不判分。",
-    }
-    try:
-        content = path.read_bytes()
-        if hashlib.sha256(content).hexdigest() != "38246d6974bab718907520d540e9b0e93224b909d9274a74baa545b705793800":
-            return missing
-        with Image.open(BytesIO(content)) as original:
-            crop = original.crop((824, 52, 1212, 403))
-            result = BytesIO()
-            crop.save(result, format="PNG")
-    except (OSError, ValueError):
-        return missing
+    source_id = getattr(row, "id", 0)
+    spec = ORIGINALS.get(source_id)
+    if spec is None:
+        return entry
+    media = load_verified_scatter_media(CONFIG_PATH.parent.parent / "uploads", spec)
+    if not media:
+        return {
+            **entry,
+            "verified_figure_only": True,
+            "figure_media": [],
+            "missing_verified_figure_message": "教材原圖未能載入，本題暫不判分。",
+        }
     return {
         **entry,
+        **deepcopy(spec["practice"]),
         "mode": "graded",
-        "label": "隨堂練習1 讀散布圖判讀相關方向",
-        "answer": "A",
-        "presentation_mode": "single_choice",
-        "answer_contract": {
-            "answer_type": "single_choice",
-            "checker_key": "choice_label_checker",
-            "presentation_mode": "single_choice",
-            "answer_equivalence": "choice_label",
-        },
-        "choices": [{"label": label, "text": text} for label, text in
-                    zip("ABC", ("正相關", "負相關", "零相關"))],
-        "reference_solution": ["觀察散布圖，點群整體由左下往右上分布；體重增加時身高也大致增加，因此呈正相關。"],
         "verified_figure_only": True,
-        "figure_media": [{"url": "data:image/png;base64," + b64encode(result.getvalue()).decode("ascii")}],
-        "oracle": {"method": "verified_original_scatter_trend", "verified": True},
+        "figure_media": media,
+        "oracle": {"method": "verified_original_scatter", "verified": True},
     }
+
+
+def math2_verified_scatter_original_for_chapter(row):
+    """Only the reviewed rank/choice/fit workbook position is enabled in chapter mode."""
+    if getattr(row, "id", 0) != 12960:
+        return None
+    entry = entry_for_row(row)
+    return entry if entry and entry.get("verified_figure_only") else None
 
 
 def entry_for_row(row: Any) -> dict[str, Any] | None:
@@ -200,7 +187,8 @@ def entry_for_row(row: Any) -> dict[str, Any] | None:
         return None
     if str(getattr(row, "skill_id", "")) != str(entry.get("skill_id")) or stem_sha256(getattr(row, "problem_text", "")) != entry.get("problem_text_sha256"):
         return None
-    return _verified_math2_scatter_reading(row, entry) if getattr(row, "id", 0) == 12948 else entry
+    return (_verified_math2_scatter_original(row, entry)
+            if getattr(row, "id", 0) in {12948, 12954, 12960, 12963} else entry)
 
 
 def entries_for_skill(skill_id: str, rows: list[Any]) -> list[dict[str, Any]]:

@@ -7852,7 +7852,11 @@ span[style*="粗細"],
                         || (isReadonlyTableQuestion(data) && (tableModel.headers.length || tableModel.rows.length))
                         || Boolean(data.table_data && data.table_data.html);
                     if (tableVisible) renderTableQuestion(_qmcEl, data);
-                    const ghLayout = data.question_layout === 'general_high_math1';
+                    const exactChapterScatter = Boolean(CHAPTER_ASSESSMENT
+                        && data.skill_id === 'gh_CorrelationCoefficient'
+                        && Number(data.textbook_example_id) === 12960
+                        && data.fixed_textbook_practice === 'graded');
+                    const ghLayout = data.question_layout === 'general_high_math1' || exactChapterScatter;
                     const ghSpec = data.visual_spec || data.metadata?.visual_spec;
                     const choiceGallery = ghLayout && isChoiceQuestionPayload(data) && Boolean(
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
