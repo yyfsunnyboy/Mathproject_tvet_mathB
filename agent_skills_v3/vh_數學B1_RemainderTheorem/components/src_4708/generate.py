@@ -83,4 +83,5 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
     if component_id:
         payload["component_id"] = component_id
     payload["seed"] = seed
+    payload["solution_steps"] = list(matrix.get("explanation_steps") or [])
     return payload

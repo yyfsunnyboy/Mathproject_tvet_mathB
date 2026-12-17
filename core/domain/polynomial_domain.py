@@ -1416,7 +1416,11 @@ def _build_remainder_param_choice(rng: random.Random) -> dict[str, Any]:
         ans,
         distractors=_numeric_distractors(rng, ans),
         extra_givens={"a": a_true, "c": c, "remainder": rem},
-        explanation=[f"f({c}) 等於餘式，解出 a。"],
+        explanation=[
+            f"依餘式定理，令除式為零得 x={c}，所以 f({c})={rem}。",
+            f"代入：2×({c})³ + ({int(known[2])})×({c})² + ({int(known[1])})×({c}) + a = {rem}。",
+            f"已知項的和是 {rem-a_true}，所以 a={rem}−({rem-a_true})={a_true}。",
+        ],
     )
 
 
@@ -1434,7 +1438,10 @@ def _build_remainder_product_choice(rng: random.Random) -> dict[str, Any]:
         ans,
         distractors=_numeric_distractors(rng, ans),
         extra_givens={"c": c, "r1": r1, "r2": r2},
-        explanation=[f"(fg)({c})=f({c})g({c})={r1}·{r2}。"],
+        explanation=[
+            f"令共同的除式為零得 x={c}。依餘式定理，f({c})={r1}、g({c})={r2}。",
+            f"乘積除以同一個一次式，其餘式是 (fg)({c})={r1}×({r2})={ans}。",
+        ],
     )
 
 
@@ -1497,7 +1504,12 @@ def _build_remainder_two_cond_param(rng: random.Random, *, prefer_choice: bool, 
             ans,
             distractors=_numeric_distractors(rng, ans),
             extra_givens={"a": a_true, "b": b_true, "c1": c1, "c2": c2, "r1": r1, "r2": r2},
-            explanation=["分別代入兩個餘式條件，解出 a、b。"],
+            explanation=[
+                f"依餘式定理，分別代入 x={c1} 和 x={c2}；移項後得 "
+                f"({c1})a+b={a_true*c1+b_true}、({c2})a+b={a_true*c2+b_true}。",
+                f"兩式相減消去 b，得 ({c1-c2})a={(c1-c2)*a_true}，所以 a={a_true}。",
+                f"代回第一式，b={a_true*c1+b_true}−({c1})({a_true})={b_true}；所以 {label}={ans}。",
+            ],
         )
     question = (
         f"若$f(x)={display}$除以${_linear_factor_tex(c1)}$得餘式為${r1}$，"
@@ -1632,6 +1644,12 @@ def _build_remainder_high_degree_value(
         question = display + f"求：(1) $f({root})$ 的值 (2) $f(x)$ 除以${_linear_factor_tex(root)}$的餘式。"
     else:
         question = display + f"求$f({root})$的值。"
+    coefficients = [poly.get(power, Fraction(0)) for power in range(degree, -1, -1)]
+    accumulated = [coefficients[0]]
+    for coefficient in coefficients[1:]:
+        accumulated.append(accumulated[-1] * root + coefficient)
+    coefficient_list = ", ".join(map(_frac_plain, coefficients))
+    accumulated_list = ", ".join(map(_frac_plain, accumulated))
     return _scalar_bundle(
         question,
         ans,
@@ -1639,7 +1657,11 @@ def _build_remainder_high_degree_value(
         part_labels={"part_1": f"f({root})", "part_2": "餘式"} if two_parts else None,
         distractors=_numeric_distractors(rng, ans) if prefer_choice else None,
         extra_givens={"c": root, "f": {str(k): _frac_plain(v) for k, v in poly.items()}},
-        explanation=[f"以 {root} 做綜合除法，末項為 {remainder}，等於 f({root})。"],
+        explanation=[
+            f"依降冪排列係數（缺項補 0）：{coefficient_list}。",
+            f"把第一項抄下；每一步都以 {root} 乘上一步的結果，再加下一個係數，得到 {accumulated_list}。",
+            f"最後一項是餘式，因此 f({root})={remainder}。",
+        ],
     )
 
 
@@ -1656,7 +1678,11 @@ def _build_remainder_parity_choice(rng: random.Random) -> dict[str, Any]:
         ans,
         distractors=_numeric_distractors(rng, ans),
         extra_givens={"c": -1, "f": {str(k): _frac_plain(v) for k, v in poly.items()}},
-        explanation=["代入 −1：偶次方為 1，奇次方為 −1。"],
+        explanation=[
+            "令 x+1=0 得 x=−1。依餘式定理，所求是 f(−1)。",
+            f"{odd} 和 {other} 都是奇數，{even} 是偶數，所以對應的冪次值依序是 −1、−1、1。",
+            f"逐項代入：f(−1)=−1+({b})(−1)+({c})(1)+({d})={ans}。",
+        ],
     )
 
 
@@ -1873,7 +1899,12 @@ def _build_factor_linear_param(rng: random.Random, *, prefer_choice: bool, src: 
             k_ans,
             distractors=_numeric_distractors(rng, k_ans),
             extra_givens=extra,
-            explanation=["因式定理：f(根)=0，解出參數。"],
+            explanation=[
+                f"使一次因式為零得 x={_frac_plain(root)}。依因式定理，f({_frac_plain(root)})=0。",
+                f"代入並移項：({_frac_plain(root**2)})k="
+                f"{lead}×({_frac_plain(root)})³+({p})×({_frac_plain(root)})+({_frac_plain(const)})。",
+                f"右邊化簡為 {_frac_plain(lead*root**3+p*root+const)}；除以 {_frac_plain(root**2)} 得 k={k_ans}。",
+            ],
         )
     return _scalar_bundle(
         question.replace("則$k$之值為？", "試求$k$之值。"),

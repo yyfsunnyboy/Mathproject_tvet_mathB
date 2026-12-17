@@ -135,9 +135,15 @@ def run(db_path,bank):
                         verdict = a.post("/check_answer", json={**body, "answer": answer})
                         assert verdict.status_code == 200 and verdict.get_json()["correct"] is expected,(correct,answer,verdict.get_json())
                         input_count += 1
-                    if pos == 1:
+                    if pos == 1 or (key == "B1-3" and 8 <= pos <= 14):
                         ref = a.post("/check_answer", json={**body,"reference_only":True})
                         assert ref.status_code == 200 and ref.get_json()["reference_solution"]
+                        if key == "B1-3" and 8 <= pos <= 14:
+                            steps = ref.get_json()["reference_solution"]
+                            required_step = {8: "逐項代入", 9: "已知項的和", 10: "再加下一個係數",
+                                             11: "兩式相減", 12: "乘積除以", 13: "代入並移項",
+                                             14: "代入並移項"}[pos]
+                            assert len(steps) >= 3 and any(required_step in line for line in steps[:-1]), steps
                         assert snapshot(load(a, params)[1]) == snapshot(data)
                     neighbour = {**params, "item": pos + 1} if pos < total else {**params, "item": pos - 1}
                     neighbour_before = snapshot(load(a, neighbour)[1])

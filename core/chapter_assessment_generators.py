@@ -251,6 +251,11 @@ def build_variant(row, *, round_id, key, position, revision=0, slot=None):
                        for index, option in enumerate(candidate.get("choices") or ())]
             if (not _question_delivery_errors(candidate) and len(choices) == 4
                     and len({text for _, text in choices}) == 4):
+                if (key == "B1-3" and 8 <= position <= 14 and
+                        slot.component_id == f"src_{(4721, 4722, 4707, 4708, 4709, 4710, 4711)[position - 8]}"):
+                    steps = raw.get("explanation_steps") or raw.get("solution_steps")
+                    if isinstance(steps, (list, tuple)) and steps:
+                        candidate["reference_solution"] = list(steps)
                 return slot.skill_id, candidate
         except (ValueError, RuntimeError, LookupError, ImportError, TypeError):
             current_app.logger.warning("Rejected a chapter variant for %s/%s (try %s)", key, position, retry+1)
