@@ -1,128 +1,197 @@
-from hashlib import sha256
+"""Run with MATH2_QA_SOURCE_DB pointing to an isolated V3 textbook SQLite snapshot."""
 import json
+import math
 import os
 from pathlib import Path
 import re
-import shutil
 import sqlite3
 
 import pytest
 
 
-def test_real_v3_textbook_snapshot_restores_all_late_workbook_positions(tmp_path, monkeypatch):
+def test_late_chapter_slots(tmp_path, monkeypatch):
     from app import create_app
     from config import Config
     from core import math2_late_chapter_v3 as late
-    from core.general_high_practice_policy import _profiles, _catalog, _validated_routes
-    from models import db, SkillInfo, StudentProblemTypeMastery, TextbookExample, User
+    from core.general_high_practice_policy import _profiles, _catalog, _validated_routes, _late_stage_profiles
+    from core.practice_question_store import _STORE
+    from models import (db, MistakeLog, PracticeAttempt, SkillInfo, StudentProblemTypeMastery,
+                        TextbookExample, User)
 
-    source_checkout = os.environ.get("MATH2_QA_SOURCE_ROOT")
-    if not source_checkout:
-        pytest.skip("run against a read-only V3 textbook snapshot with MATH2_QA_SOURCE_ROOT")
-    source_root = Path(source_checkout).resolve()
-    source = source_root / "instance/kumon_math.db"
+    root = os.environ.get("MATH2_QA_SOURCE_ROOT")
+    snapshot = os.environ.get("MATH2_QA_SOURCE_DB")
+    if not root and not snapshot:
+        pytest.skip("requires an isolated V3 textbook snapshot")
+    source = Path(snapshot).resolve() if snapshot else Path(root).resolve() / "instance/kumon_math.db"
     catalog = late._profiles()
-    slots = [entry for group in catalog.values() for entry in group]
-    originals = [part for slot in slots for part in (slot, *slot.get("aliases", []))]
-    assert len(slots) == 48 and len(originals) == 55
-    with sqlite3.connect(source.as_uri()+"?mode=ro", uri=True) as oracle:
+    assert list(map(len, catalog.values())) == [11, 19, 18]
+    originals = [e for slots in catalog.values() for w in slots for e in [w, *w.get("aliases", [])]]
+    assert len(originals) == 55
+    for unit_no, slots in enumerate(catalog.values(), 10):
+        count = {10: 4, 11: 5, 12: 5}[unit_no]
+        labels = [part["source_label"].split("[")[0].strip() for slot in slots
+                  for part in [slot, *slot.get("aliases", [])]]
+        assert labels[:count] == [f"{unit_no}習題 觀念澄清{i}" for i in range(1, count + 1)]
+        for n, label in enumerate(labels[count:], 1):
+            assert label in (f"{unit_no}習題 基礎題{n}", f"{unit_no}習題 進階題{n}")
+        assert len(slots[0].get("aliases", [])) == {10: 3, 11: 0, 12: 4}[unit_no]
+    with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as oracle:
         oracle.row_factory = sqlite3.Row
-        rows = []
-        for unit in catalog:
-            criterion = ("general", "數學2", unit, "%習題%")
-            rows.extend(dict(r) for r in oracle.execute(
-                "select * from textbook_examples where source_curriculum=? and source_volume=? "
-                "and source_chapter=? and source_description like ?", criterion))
-    assert {row["id"] for row in rows} == {entry["example"] for entry in originals}
-    for e in originals:
-        for fig in e.get("figures", []):
-            asset = source_root / fig["path"]
-            assert sha256(asset.read_bytes()).hexdigest() == fig["sha256"]
-            fixture = tmp_path / fig["path"]
-            fixture.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(asset, fixture)
-    monkeypatch.setattr(late, "_ROOT", tmp_path)
-    path = tmp_path / "student-qa.sqlite"
+        rows = [dict(r) for ch in catalog for r in oracle.execute(
+            "SELECT * FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=?",
+            ("general", "數學2", ch))]
+    assert {r["id"] for r in rows if "習題" in r["source_description"]} == {e["example"] for e in originals}
+    path = tmp_path / "chapter.sqlite"
     uri = f"sqlite:///{path.as_posix()}"
     monkeypatch.setenv("MATHPROJECT_DATABASE_URI", uri)
-    monkeypatch.setenv("MATHPROJECT_MATH2_PUBLIC_PREVIEW", "1")
-    monkeypatch.setenv("MATHPROJECT_MATH2_LATE_CATALOG", "1")
-    monkeypatch.delenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW", raising=False)
-    monkeypatch.setenv("SEED_DB_ONLY", "1")
-    monkeypatch.setenv("SECRET_KEY", "late-u10-u12-chapter-qa-isolated-only")
     monkeypatch.setattr(Config, "SQLALCHEMY_DATABASE_URI", uri)
-    for f in (_profiles, _catalog, _validated_routes):
-        f.cache_clear()
+    for flag in ("PUBLIC_PREVIEW", "LATE_CATALOG", "LATE_STAGED", "MIDDLE_STAGED"):
+        monkeypatch.setenv("MATHPROJECT_MATH2_" + flag, "1")
+    monkeypatch.setenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW", "0")
+    monkeypatch.setenv("SEED_DB_ONLY", "1")
+    monkeypatch.setenv("SECRET_KEY", "isolated-chapter-test-do-not-use-in-production")
+    caches = (_profiles, _catalog, _validated_routes, _late_stage_profiles)
+    for fn in caches:
+        fn.cache_clear()
     app = create_app(production=True)
     app.config.update(TESTING=True, SESSION_COOKIE_SECURE=False, WTF_CSRF_ENABLED=False)
     try:
         with app.app_context():
             assert Path(db.engine.url.database).resolve() == path
-            student = User(username="late_chapter_snapshot_qa", password_hash="unused", role="student", curriculum_code="general")
+            student = User(username="chapter_qa", password_hash="unused", role="student", curriculum_code="general")
             db.session.add(student)
             for skill in {r["skill_id"] for r in rows}:
-                db.session.add(SkillInfo(skill_id=skill,skill_en_name=skill,skill_ch_name=skill,category="qa",description="qa",gemini_prompt="qa",is_active=True))
+                db.session.add(SkillInfo(skill_id=skill, skill_en_name=skill, skill_ch_name=skill,
+                                         category="qa", description="qa", gemini_prompt="qa", is_active=True))
             cols = set(TextbookExample.__table__.columns.keys())
-            db.session.add_all([TextbookExample(**{k:v for k,v in src.items() if k in cols}) for src in rows])
+            db.session.add_all([TextbookExample(**{k: v for k, v in row.items() if k in cols}) for row in rows])
             db.session.commit()
             uid = student.id
-        with app.test_client() as client:
-            with client.session_transaction() as login:
-                login.update(_user_id=str(uid), _fresh=True, current_curriculum="general")
-            def request_slot(chapter,no):
-                return client.get("/chapter-self-practice",query_string=dict(volume="數學2",chapter=chapter,item=no))
-            def read_question(response):
-                html = response.get_data(as_text=True)
-                assert response.status_code==200,html[:250]
-                return json.loads(re.search(r"const CHAPTER_QUESTION = (\{.*?\}|null);",html)[1]),html
-            def reference(q):
-                req=client.post("/check_answer",json=dict(skill_id=q["skill_id"],question_uid=q["question_uid"],reference_only=True))
-                assert req.status_code==200
-                assert req.get_json()["graded"] is False
-                return req.get_json().get("reference_solution", [])
-            assert list(map(len,catalog.values()))==[11,19,18]
-            for chapter,chap_slots in catalog.items():
-                for n,entry in enumerate(chap_slots,1):
-                    response = request_slot(chapter,n)
-                    assert response.status_code==200,(chapter,n,response.status_code)
-                    q,html = read_question(response)
-                    assert q["textbook_example_id"]==entry["example"]
-                    assert not q["graded"] and "重新出這一題" not in html
-                    if entry.get("figures"):
-                        assert q["image_assets"][0]["url"].startswith("data:image/png;base64,")
-                    if entry.get("aliases"):
-                        count=len(entry["aliases"])+1
-                        assert list(map(int,re.findall(r"^\((\d+)\) ",q["question_text"],re.M)))==list(range(1,count+1))
-                        assert len(reference(q))==count
-                    if not entry.get("aliases"):
-                        assert entry["verified_steps"] and reference(q)==entry["verified_steps"]
-            for field,value in (("problem_text","changed"),("source_description","習題 altered"),("skill_id","gh_GeneralizedAngle")):
-                with app.app_context():
-                    row=db.session.get(TextbookExample,2101275)
-                    old=getattr(row,field)
-                    setattr(row,field,value)
-                    db.session.commit()
-                assert request_slot(next(ch for ch in catalog if ch.startswith("單元11 ")),9).status_code==503
-                with app.app_context():
-                    row=db.session.get(TextbookExample,2101275)
-                    setattr(row,field,old)
-                    db.session.commit()
-            for rid in (2101243, 2101342):
-                slot=next(e for e in slots if e["example"]==rid)
-                chapter=next(ch for ch,entries in catalog.items() if slot in entries)
-                pos=catalog[chapter].index(slot)+1
-                figure=tmp_path / slot["figures"][0]["path"]
-                figure.write_bytes(b"not the verified figure")
-                q,_=read_question(request_slot(chapter,pos))
-                assert not q.get("image_assets") and "教材原圖尚未載入" in q["question_text"]
-                # No diagram-dependent solution (e.g. 4 rather than 8 o'clock) while the source is absent.
-                assert reference(q)==["這一題的參考解法尚未核對，請參閱課本或詢問老師。"]
-                figure.unlink()
-                q,_=read_question(request_slot(chapter,pos))
-                assert not q.get("image_assets") and "教材原圖尚未載入" in q["question_text"]
-                assert reference(q)==["這一題的參考解法尚未核對，請參閱課本或詢問老師。"]
+        client = app.test_client()
+        with client.session_transaction() as login:
+            login.update(_user_id=str(uid), _fresh=True, current_curriculum="general")
+            login["chapter_assessment_rounds"] = {f"gh:數學2:{ch}": "qa-v3" for ch in catalog}
+
+        def get(ch, pos, renew=False):
+            params = dict(volume="數學2", chapter=ch, item=pos)
+            if renew:
+                response = client.post("/chapter-self-practice", query_string=params, data={"action": "regenerate"})
+                assert response.status_code == 303, (ch, pos, response.status_code)
+                response = client.get(response.location)
+            else:
+                response = client.get("/chapter-self-practice", query_string=params)
+            assert response.status_code == 200, (ch, pos)
+            html = response.get_data(as_text=True)
+            assert 'value="regenerate"' in html
+            q = json.loads(re.search(r"const CHAPTER_QUESTION = (.*?);\s*\n", html)[1])
+            chapter = json.loads(re.search(r"const CHAPTER_ASSESSMENT = (.*?);\s*\n", html)[1])
+            assert chapter["total"] == len(catalog[ch]) and chapter["pos"] == pos
+            assert bool(chapter["next_url"]) == (pos != len(catalog[ch]))
+            assert not {"answer", "correct_answer", "reference_solution", "display_answer", "explanation_steps"} & q.keys()
+            return q
+
+        def submit(q, value, ref=False):
+            response = client.post("/check_answer", json={
+                "skill_id": q["skill_id"], "question_uid": q["question_uid"], "answer": value,
+                "question_text_hash": q["question_text_hash"], "problem_type_id": q["problem_type_id"],
+                "reference_only": ref,
+            })
+            assert response.status_code == 200
+            return response.get_json()
+
+        def check(q, slot):
+            number = slot["example"]
+            assert q["graded"] and q["skill_id"] == slot["skill"]
+            assert q["textbook_example_id"] == number and q["component_id"] == f"src_{number}"
+            assert q["question_text"] and q["answer_contract"] and not q.get("image_assets")
+            raw = next(g[q["question_uid"]] for g in _STORE.values() if q["question_uid"] in g)
+            steps = raw["chapter_reference_solution"]
+            ref = submit(q, "", True)
+            assert not ref["graded"] and steps and ref["reference_solution"][:len(steps)] == steps
+            assert "part_" not in ref["reference_solution"][-1]
+            for step in ref["reference_solution"]:
+                assert "sqrt(" not in step and "*" not in step, (number, step)
+            answer = raw["correct_answer"]
+            wrong = "-987654321"
+            if isinstance(answer, dict):
+                parts = q["answer_contract"]["parts"]
+                assert [p["key"] for p in parts] == list(answer)
+                assert all("expected_answer" not in p for p in parts)
+                assert ref["reference_solution"][-1] == "參考答案：" + raw["display_answer"]
+                if slot.get("aliases"):
+                    assert len(parts) == len(slot["aliases"]) + 1 == len(steps)
+                    for i, key in enumerate(answer, 1):
+                        assert f"({i})" in q["question_text"]
+                        assert steps[i-1].startswith(f"({i}) " + ("○" if answer[key] == "A" else "×"))
+                        wrong = {**answer, key: "B" if answer[key] == "A" else "A"}
+                        assert not submit(q, wrong)["correct"]
+                else:
+                    wrong = {**answer, next(iter(answer)): wrong}
+            elif number == 2101225:
+                assert q["presentation_mode"] == "multi_choice"
+                extra = next(c["label"] for c in q["choices"] if c["label"] not in answer)
+                assert not submit(q, ",".join(answer + [extra]))["correct"]
+                wrong = ",".join(answer[1:])
+                answer = ",".join(reversed(answer))
+            elif isinstance(answer, list):
+                answer = ",".join(answer)
+            elif q["answer_type"] == "single_choice":
+                wrong = "B" if answer == "A" else "A"
+            if number in (2101225, 2101242, 2101243, 2101331, 2101332, 2101335, 2101339, 2101342):
+                assert q["diagram_spec"]["version"] == 1
+            if number in (2101280, 2101281):
+                assert q["visual_spec"]["kind"] == "coordinate_plane"
+            assert submit(q, wrong)["correct"] is False, number
+            assert submit(q, answer)["correct"] is True, (number, answer)
+            return [q.get(k) for k in ("question_text", "choices", "diagram_spec", "visual_spec")]
+
+        for ch, slots in catalog.items():
+            for pos, slot in enumerate(slots, 1):
+                neighbor = 1 if pos == len(slots) else pos + 1
+                before = get(ch, neighbor)
+                first = check(get(ch, pos), slot)
+                new = check(get(ch, pos, True), slot)
+                assert first != new, slot["example"]
+                assert get(ch, pos)["question_text"] == new[0]
+                assert get(ch, neighbor)["question_text"] == before["question_text"]
+                print("QA slot PASS", pos, slot["example"], flush=True)
+        for field, value in (("problem_text", "changed"), ("source_description", "altered"), ("skill_id", "gh_GeneralizedAngle")):
+            with app.app_context():
+                row = db.session.get(TextbookExample, 2101275)
+                old = getattr(row, field)
+                setattr(row, field, value)
+                db.session.commit()
+                response = client.get("/chapter-self-practice", query_string=dict(
+                    volume="數學2", chapter=list(catalog)[1], item=9))
+                assert response.status_code == 503
+                setattr(row, field, old)
+                db.session.commit()
+        monkeypatch.setenv("MATHPROJECT_MATH2_LATE_STAGED", "0")
+        for chapter in catalog:
+            response = client.get("/chapter-self-practice", query_string=dict(volume="數學2", chapter=chapter, item=1))
+            assert response.status_code == 503
         with app.app_context():
-            assert db.session.query(StudentProblemTypeMastery).count()==0
+            for model in (StudentProblemTypeMastery, PracticeAttempt, MistakeLog):
+                assert db.session.query(model).count() == 0
     finally:
-        for f in (_profiles,_catalog,_validated_routes):
-            f.cache_clear()
+        for fn in caches:
+            fn.cache_clear()
+
+
+def test_clock_matches_chord_and_direction():
+    from agent_skills_v3.gh_ApplicationOfTrigonometricRatios.components.src_2101342.generate import generate
+    from core.math2_late_chapter_v3 import _clock_diagram
+
+    hours = set()
+    for seed in range(24):
+        q = generate(seed=seed)
+        diagram = _clock_diagram(q)
+        x, y = diagram["points"]["B"]
+        hour = int(q["correct_answer"])
+        hours.add(hour)
+        assert math.isclose(math.degrees(math.atan2(x, y)) % 360, hour * 30)
+        radius, length, angle, direction = q["math_core"]["givens"]
+        chord2 = radius**2 + length**2 - (1 if angle == 60 else -1) * radius * length
+        assert math.isclose((radius**2 + length**2 - chord2) / (2 * radius * length), y / math.hypot(x, y))
+        assert x * direction > 0
+    assert hours == {2, 4, 8, 10}

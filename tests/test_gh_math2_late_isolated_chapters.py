@@ -69,36 +69,9 @@ def test_late_units_chapter_slots(tmp_path, monkeypatch):
         for u in profile['units']:
             for no,slot in enumerate(u['worksheet'],1):
                 resp=client.get('/chapter-self-practice',query_string=dict(volume='數學2',chapter=u['unit'],item=no))
-                assert resp.status_code==200,(u['unit'],no,resp.status_code)
-                html=resp.get_data(as_text=True)
-                q=json.loads(re.search(r'const CHAPTER_QUESTION = (\{.*?\}|null);',html)[1])
-                assert q['textbook_example_id']==slot['example'] and q['graded'] is False
-                from core.math2_late_chapter_figures import _source_manifest
-                picture = _source_manifest().get(str(slot['example']))
-                if picture:
-                    assert q['image_assets'][0]['url'].startswith('data:image/png;base64,')
-                    if picture.get('aligned_prompt'):
-                        assert q['question_text'] == picture['aligned_prompt']
-                if slot.get('aliases'):
-                    assert '(1)' in q['question_text'] and '(2)' in q['question_text']
-                if slot.get("group_prompt"):
-                    assert no == 1 and len(slot["aliases"]) == 4
-                    assert q["question_text"].splitlines()[0] == slot["group_prompt"]
-                    assert re.findall(r"^\((\d)\) ", q["question_text"], re.M) == list("12345")
-                    assert '"grouped_statements": true' in html and '第 1 題／共 18 題' in html
-                if slot.get('requires_source_image'):
-                    assert q.get('image_assets') or '圖檔尚未接入' in q['question_text']
-                answer=client.post('/check_answer',json=dict(skill_id=q['skill_id'],question_uid=q['question_uid'],
-                    reference_only=True)).get_json()
-                assert answer['graded'] is False
-                explanation = answer.get("reference_solution") or []
-                assert explanation and not any(
-                    line in {"略", "解略", "詳解略"} or "尚無已核對的參考解法" in line for line in explanation
-                ), (slot["example"], explanation)
-                if slot.get("aliases"):
-                    assert any(line.startswith("(2)") for line in explanation)
-                if slot.get("group_prompt"):
-                    assert all(any(line.startswith(f"({i})") for line in explanation) for i in range(1, 6))
+                # This legacy fixture has only 54 rows. It cannot stand in for
+                # the 55 verified V3 sources, even for an ungraded preview.
+                assert resp.status_code == 503, (u["unit"], no, resp.status_code)
                 seen.extend(x["example"] for x in (slot, *slot.get("aliases", [])))
         practice_count=0
         visited_skill_pages={}

@@ -6402,6 +6402,18 @@ span[style*="粗細"],
             const previousDisplay = host.style.display;
             host.style.display = 'block';
 
+            // The clock direction is given data. Keep it above the answer and keyboard.
+            if (CHAPTER_ASSESSMENT?.math2_layout && payload.component_id === 'src_2101342') {
+                const svg = window.TriangleDiagramRuntime?.createSvgMarkup(payload.diagram_spec);
+                if (svg) {
+                    const clock = document.createElement('img');
+                    clock.alt = '手錶示意圖（不按比例）';
+                    clock.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+                    clock.style.cssText = 'width:auto;min-width:0;max-width:100%;height:min(19vh,200px)';
+                    wrap.appendChild(clock);
+                    return true;
+                }
+            }
             if (runtime && images.length <= 1 && runtime.isVisualSpecRenderable(spec)) {
                 const figure = document.createElement('canvas');
                 figure.className = 'visual-spec-canvas';
@@ -6409,8 +6421,11 @@ span[style*="粗細"],
                 figure.setAttribute('aria-label', label);
                 const maxWidth = kind === 'polygon' ? 440 : 660;
                 const width = Math.min(maxWidth, wrap.clientWidth || 440);
-                const height = Math.round(Math.max(216, Math.min(330, width * .56)));
+                const compactTiling = CHAPTER_ASSESSMENT?.math2_layout && payload.component_id === 'src_2101281';
+                const height = compactTiling ? Math.round(Math.min(280, Math.max(160, innerHeight * .2)))
+                    : Math.round(Math.max(216, Math.min(330, width * .56)));
                 figure.style.cssText = 'max-width:' + maxWidth + 'px;height:' + height + 'px';
+                if (compactTiling) figure.style.minHeight = '0';
                 wrap.appendChild(figure);
                 if (runtime.renderToCanvas(figure, spec, {
                     width, height, manageCanvasSize: true, devicePixelRatio: window.devicePixelRatio || 1,
@@ -8632,7 +8647,8 @@ span[style*="粗細"],
                         questionText, source, isMultiPartQuestion(payload) && !isTableFillQuestion(payload), glueStemText,
                     );
                     usedStructuredStem = true;
-                } else if (CHAPTER_ASSESSMENT?.grouped_statements) {
+                } else if (CHAPTER_ASSESSMENT?.grouped_statements ||
+                    (CHAPTER_ASSESSMENT?.math2_layout && payload.component_id === 'src_2101276')) {
                     questionText.style.whiteSpace = 'pre-wrap';
                     questionText.textContent = questionMainText;
                     usedStructuredStem = true;

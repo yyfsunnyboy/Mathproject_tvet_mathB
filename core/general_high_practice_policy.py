@@ -428,7 +428,7 @@ def _checked_math2_preview_slots(unit, rows):
             if ((slot["example"], slot["skill"], slot["reference_only"]) not in references
                     or "type" in slot or "mastery_type" in slot):
                 raise ValueError("Unreviewed Math 2 reference")
-        elif not slot.get("type") or slot.get("aliases"):
+        elif not slot.get("type") or (slot.get("aliases") and not slot.get("late_math2_assessment")):
             raise ValueError("Unvalidated Math 2 generated slot")
     return tuple(slots)
 
