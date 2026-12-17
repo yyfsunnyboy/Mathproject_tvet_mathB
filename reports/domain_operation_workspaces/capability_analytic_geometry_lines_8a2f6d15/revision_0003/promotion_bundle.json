@@ -16,9 +16,9 @@
   "package_dir": "production_package",
   "files": {
     "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "figures.py": "034317008d2c6c6ff01a46a5442415b262583983f718f452ac4982a611147e10",
+    "figures.py": "e61fe76330ad66ee928ee52a1186f6941705df52a9ccf0c9abbabe9f33d16563",
     "line_equations_adapter.py": "0a3a8d2e31338a80e63a3ed4e0d5225828234d61fcb4a88cbbb6b781b48d57f7",
-    "line_equations_domain.py": "897d7ddfef5ddc2c1d6733f54242fa25dfba32825c06bf06f3c690eeb178d23b",
+    "line_equations_domain.py": "4c975abcd25c8acb49529aa17f460cf7a61d9d4341cbafdf2d2507f39c9be0c8",
     "line_geometry.py": "b57c812db671fe8ad05aa9f23815f8dff74f57d1499ed127ffd00fa5644650c2"
   },
   "domain_module": "line_equations_domain",

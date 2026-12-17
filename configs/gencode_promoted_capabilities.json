@@ -1974,7 +1974,7 @@
     },
     "analytic_geometry.line_equations": {
       "approved_by": "admin",
-      "bundle_sha256": "302ac956c9b470d3a79c523f681b6e1d65089544a6c81ab17d2c950389b614da",
+      "bundle_sha256": "5756237981126987cfccea5f20b6332c03aaf6d21d18a910256e36118be2081a",
       "capabilities": [
         "compute_line_distances",
         "evaluate_line_statement_truth",
@@ -2416,16 +2416,16 @@
       },
       "package_files": {
         "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "figures.py": "034317008d2c6c6ff01a46a5442415b262583983f718f452ac4982a611147e10",
+        "figures.py": "e61fe76330ad66ee928ee52a1186f6941705df52a9ccf0c9abbabe9f33d16563",
         "line_equations_adapter.py": "0a3a8d2e31338a80e63a3ed4e0d5225828234d61fcb4a88cbbb6b781b48d57f7",
-        "line_equations_domain.py": "897d7ddfef5ddc2c1d6733f54242fa25dfba32825c06bf06f3c690eeb178d23b",
+        "line_equations_domain.py": "4c975abcd25c8acb49529aa17f460cf7a61d9d4341cbafdf2d2507f39c9be0c8",
         "line_geometry.py": "b57c812db671fe8ad05aa9f23815f8dff74f57d1499ed127ffd00fa5644650c2"
       },
       "package_import": "core.domain.promoted.analytic_geometry_lines",
       "package_name": "analytic_geometry_lines",
       "proposal_id": "capability_analytic_geometry_lines_8a2f6d15",
       "proposal_revision": 3,
-      "registry_revision": "promoted-302ac956c9b4",
+      "registry_revision": "promoted-575623798112",
       "skill_bindings": {
         "gh_DistanceFromPointToLine": {
           "allowed_operations": [
