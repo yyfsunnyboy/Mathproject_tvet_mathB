@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元7 數學期望值",
+  "skills": {
+    "gh_MathematicalExpectation": {
+      "domain": "discrete.mathematical_expectation",
+      "middle_sources": {
+        "12891": {
+          "source_label": "例題1 [source_type=textbook_example | dedupe=22dc5d1fd7a45c59]",
+          "source_sha256": "cc2c6c1a8dd0986d99c4e13e9555463a0925335a4152d22719bab3ea7484d67c"
+        },
+        "12892": {
+          "source_label": "例題2 [source_type=textbook_example | dedupe=7cdcd936e4a59c11]",
+          "source_sha256": "bb8fbeeeeff8f9c55c61ef723cf4475702bd30798a81463802da4f3048cad7ed"
+        },
+        "12893": {
+          "source_label": "例題3 [source_type=textbook_example | dedupe=0e39dbf7c1218a0e]",
+          "source_sha256": "a461ebd2b042bbded23f5f72e0aec696f95e6b1bfc220177a6a9546ef35c4a0f"
+        },
+        "12894": {
+          "source_label": "例題4 [source_type=textbook_example | dedupe=eb6c348e1b534654]",
+          "source_sha256": "1018334b28c99d54487962d9a85d4a81105804e04788bceee8b51bf80a589efd"
+        },
+        "12895": {
+          "source_label": "例題5 [source_type=textbook_example | dedupe=688022b4b1b75380]",
+          "source_sha256": "6e29f70055f9cb9d28339b1070a7091be9adba6324ca3a0cb3879ba2df3a8de8"
+        },
+        "12896": {
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=8979e6d93c7279a0]",
+          "source_sha256": "36f1b1749b18bb28128013b12a28261eb762108fa014159f7d6b94538932fda8"
+        },
+        "12897": {
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=baa5f80e2221d93e]",
+          "source_sha256": "27e50c5bdf74ab3429f555b9e7f37c5930d0c3664a865d4ee6a090c9dc29febb"
+        },
+        "12898": {
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=4cf6ccbf562be087]",
+          "source_sha256": "068566f7b1b86aee9f79b6cb920f539126c3d87bd84a952fbe5dbca4ca627682"
+        },
+        "12899": {
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=715a8b2fd3b6cc9b]",
+          "source_sha256": "2a405c50332872889bcd871707c820e193e06264d5d7ee374edc103fcba2f61b"
+        },
+        "12900": {
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=4b8fab2b870a46c0]",
+          "source_sha256": "e1c59b42af14f0bf5f818bc3fa031e83fb831d1142e908469b8017da98514fda"
+        },
+        "12901": {
+          "source_label": "7習題 觀念澄清1 [source_type=chapter_exercise | dedupe=9b6df3a02bf47d6d]",
+          "source_sha256": "ea114f4f3ee5dae89725934f273ec6e301a9494c7c78855581e093a57eef5895"
+        },
+        "12902": {
+          "source_label": "7習題 觀念澄清2 [source_type=chapter_exercise | dedupe=77d1f57cd158de7c]",
+          "source_sha256": "6e2200de99edb0e69e98571c7049d12bf5b92fb84c842409917d4d42b8023fcd"
+        },
+        "12903": {
+          "source_label": "7習題 基礎題1 [source_type=basic_exercise | dedupe=e28e7f140f9e92a2]",
+          "source_sha256": "a5e65b2e606ab5e1da4d6d8620c366bf8ee7143f3063bb754da8ec6fdcfa30f4"
+        },
+        "12904": {
+          "source_label": "7習題 基礎題2 [source_type=basic_exercise | dedupe=e232fd0302810405]",
+          "source_sha256": "772d6c747f8bdb31a2545006f9b5fcb8ddd3d743dd10c1d7ae7dddc31991b56e"
+        },
+        "12905": {
+          "source_label": "7習題 基礎題3 [source_type=basic_exercise | dedupe=3df73f0a311e1f4c]",
+          "source_sha256": "3663ffd48bd90a70e2df6f5d60eb8bd5ee0663dc2ee5fa5ffc0450519b2d85f5"
+        },
+        "12906": {
+          "source_label": "7習題 基礎題4 [source_type=basic_exercise | dedupe=184f4f73ead0f0b6]",
+          "source_sha256": "dae58ad610d1b1f8f3d128cb182945b41073f881c9875249cbf8efb5d30b240f"
+        },
+        "12907": {
+          "source_label": "7習題 基礎題5 [source_type=basic_exercise | dedupe=825a5b1be081a7ce]",
+          "source_sha256": "f3f05dc9d3985ca8d5e1a07a6b37ebcb55903911736b972511d889dbb9480e0e"
+        },
+        "12908": {
+          "source_label": "7習題 基礎題6 [source_type=basic_exercise | dedupe=6edfdd40a5882ab6]",
+          "source_sha256": "987b1351c0fb09d0293f6e252af297f8dd8903550142e438890fa0c7a98e3908"
+        },
+        "12909": {
+          "source_label": "7習題 進階題7 [source_type=advanced_exercise | dedupe=0e2d030b5c13f173]",
+          "source_sha256": "4fc89deca8f317040be65f030e4a8e4ada24744c7f5265ab6a8362851fc810ce"
+        },
+        "12910": {
+          "source_label": "7習題 進階題8 [source_type=advanced_exercise | dedupe=1f544980249e75bb]",
+          "source_sha256": "c645225348440e907e6b3c1c8f4dc1a91b6f99fb066fe21e999626226db8409b"
+        },
+        "12911": {
+          "source_label": "7習題 進階題9 [source_type=advanced_exercise | dedupe=ebcf94d558ffce15]",
+          "source_sha256": "f8958c31f2a1ffb05d5964987da9cf88ac594bb9d900511d88420c5d61081107"
+        }
+      },
+      "basic": {
+        "lesson_12891_die_payout": {
+          "operation": "die_payout_expectation",
+          "examples": [
+            12891
+          ]
+        },
+        "lesson_12897_one_card_payout": {
+          "operation": "urn_draw_expectation",
+          "examples": [
+            12897
+          ]
+        },
+        "lesson_12893_selected_item_count": {
+          "operation": "urn_draw_expectation",
+          "examples": [
+            12893,
+            12898
+          ]
+        },
+        "lesson_12896_coin_payout_no_loss": {
+          "operation": "coin_payout_expectation",
+          "examples": [
+            12896
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12892_multiple_card_payout": {
+          "operation": "urn_draw_expectation",
+          "examples": [
+            12892
+          ]
+        },
+        "lesson_12894_coin_net_payout": {
+          "operation": "coin_payout_expectation",
+          "examples": [
+            12894
+          ]
+        },
+        "lesson_12895_insurance_forward_profit": {
+          "operation": "insurance_expectation",
+          "examples": [
+            12895
+          ]
+        },
+        "lesson_12895_reverse_premium": {
+          "operation": "insurance_expectation",
+          "examples": [
+            12895
+          ],
+          "projection": "u7_reverse_premium"
+        },
+        "lesson_12899_fair_payment": {
+          "operation": "two_dice_match_game",
+          "examples": [
+            12899
+          ]
+        },
+        "lesson_12900_compare_decisions": {
+          "operation": "decision_by_expectation",
+          "examples": [
+            12900
+          ]
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12901,
+      "skill": "gh_MathematicalExpectation",
+      "type": "expectation_claim",
+      "mastery_type": "worksheet_src_12901_slot"
+    },
+    {
+      "example": 12902,
+      "skill": "gh_MathematicalExpectation",
+      "type": "expectation_claim",
+      "mastery_type": "worksheet_src_12902_slot"
+    },
+    {
+      "example": 12903,
+      "skill": "gh_MathematicalExpectation",
+      "type": "die_payout_expectation",
+      "mastery_type": "worksheet_src_12903_slot"
+    },
+    {
+      "example": 12904,
+      "skill": "gh_MathematicalExpectation",
+      "type": "urn_draw_expectation",
+      "mastery_type": "worksheet_src_12904_slot"
+    },
+    {
+      "example": 12905,
+      "skill": "gh_MathematicalExpectation",
+      "type": "urn_draw_expectation",
+      "mastery_type": "worksheet_src_12905_slot"
+    },
+    {
+      "example": 12906,
+      "skill": "gh_MathematicalExpectation",
+      "type": "urn_draw_expectation",
+      "mastery_type": "worksheet_src_12906_slot"
+    },
+    {
+      "example": 12907,
+      "skill": "gh_MathematicalExpectation",
+      "type": "single_die_game",
+      "mastery_type": "worksheet_src_12907_slot"
+    },
+    {
+      "example": 12908,
+      "skill": "gh_MathematicalExpectation",
+      "type": "insurance_expectation",
+      "mastery_type": "worksheet_src_12908_slot"
+    },
+    {
+      "example": 12909,
+      "skill": "gh_MathematicalExpectation",
+      "type": "multiple_choice_guess_expectation",
+      "mastery_type": "worksheet_src_12909_slot"
+    },
+    {
+      "example": 12910,
+      "skill": "gh_MathematicalExpectation",
+      "type": "lottery_expectation",
+      "mastery_type": "worksheet_src_12910_slot"
+    },
+    {
+      "example": 12911,
+      "skill": "gh_MathematicalExpectation",
+      "type": "prize_ball_expectation",
+      "mastery_type": "worksheet_src_12911_slot"
+    }
+  ]
+}

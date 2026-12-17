@@ -226,6 +226,62 @@ def late_math2_candidate_allowed(skill_id, component_id, *, operation=None):
                for kind, (_, routes) in stages.items())
 
 
+MATH2_MIDDLE_STAGE_SKILL = "gh_MathematicalExpectation"
+
+
+def _math2_middle_stage_enabled():
+    return math2_review_enabled() and os.environ.get("MATHPROJECT_MATH2_MIDDLE_STAGED") == "1"
+
+
+@lru_cache(maxsize=1)
+def _math2_middle_unit():
+    path = Path(__file__).resolve().parent.parent / "configs/general_high_math2_middle_staged.json"
+    unit = json.loads(path.read_text(encoding="utf8"))
+    if (unit["schema"], unit["curriculum"], unit["volume"], unit["unit"], set(unit["skills"])) != (
+        1, "general", "數學2", "單元7 數學期望值", {MATH2_MIDDLE_STAGE_SKILL},
+    ):
+        raise ValueError("Invalid Math2 middle staged scope")
+    entry = unit["skills"][MATH2_MIDDLE_STAGE_SKILL]
+    sources = entry["middle_sources"]
+    lessons = {i for stage in ("basic", "advanced") for g in entry[stage].values() for i in g["examples"]}
+    exams = {r["example"] for r in unit["worksheet"]}
+    legacy = next(u for u in _profiles() if u["volume"] == unit["volume"] and u["unit"] == unit["unit"])
+    if (lessons != set(range(12891,12901)) or exams != set(range(12901,12912))
+            or set(sources) != {str(i) for i in lessons | exams}
+            or len(unit["worksheet"]) != len(exams)
+            or [(r["example"],r["skill"],r["type"]) for r in unit["worksheet"]]
+            != [(r["example"],r["skill"],r["type"]) for r in legacy["worksheet"]]
+            or any(not r.get("mastery_type") or r.get("reference_only") for r in unit["worksheet"])):
+        raise ValueError("Math2 middle staged sources diverged from audited U7")
+    return unit
+
+
+def _math2_middle_entry():
+    if not _math2_middle_stage_enabled():
+        return {}
+    try:
+        return _math2_middle_unit()["skills"]
+    except (ValueError, OSError, LookupError, TypeError):
+        logger.exception("Math2 middle staged profile rejected")
+        return {}
+
+
+def _math2_middle_sources_valid(entry):
+    from core.fixed_textbook_practice import stem_sha256
+    from models import TextbookExample
+
+    specs = entry["middle_sources"]
+    unit = _math2_middle_unit()
+    rows = TextbookExample.query.filter(TextbookExample.id.in_([int(key) for key in specs])).all()
+    return len(rows) == len(specs) and all(
+        row.skill_id == MATH2_MIDDLE_STAGE_SKILL and row.source_curriculum == unit["curriculum"]
+        and row.source_volume == unit["volume"] and row.source_chapter == unit["unit"]
+        and row.source_description == specs[str(row.id)]["source_label"]
+        and stem_sha256(row.problem_text) == specs[str(row.id)]["source_sha256"]
+        for row in rows
+    )
+
+
 @lru_cache(maxsize=1)
 def _catalog():
     entries = {key: value for unit in _profiles() for key, value in unit["skills"].items() if not unit.get("chapter_only")}
@@ -235,6 +291,7 @@ def _catalog():
                 logger.error("Late Math2 staged skill overlaps an existing staged scope: %s", skill_id)
                 continue
             entries[skill_id] = entry
+    entries.update(_math2_middle_entry())
     return entries
 
 
@@ -329,9 +386,12 @@ def general_high_preview_enabled(skill_id: str) -> bool:
     entry = _catalog().get(skill_id)
     if not entry or entry.get("reference_only_skill"):
         return False
-    if "sources" not in entry:
+    if "middle_sources" in entry:
+        if not _math2_middle_stage_enabled() or not _math2_middle_sources_valid(entry):
+            return False
+    elif "sources" not in entry:
         return True
-    if _checked_late_stage_sources(skill_id) is None:
+    elif _checked_late_stage_sources(skill_id) is None:
         return False
     try:
         _validated_routes(skill_id)
@@ -350,8 +410,9 @@ def _validated_routes(skill_id: str):
     entry = _catalog()[skill_id]
     _check_general_high_domain_binding(skill_id, entry["domain"])
     pool = get_practice_type_pool(skill_id)
-    worksheet = (_late_stage_profiles()[skill_id][2] if "sources" in entry
-                 else next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"]))
+    worksheet = (_math2_middle_unit()["worksheet"] if "middle_sources" in entry else
+                 _late_stage_profiles()[skill_id][2] if "sources" in entry else
+                 next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"]))
     # Learning groups and assessment slots have independent mastery identifiers,
     # even when they share a mathematical Domain operation.
     assessment = {}
@@ -390,6 +451,8 @@ def _validated_routes(skill_id: str):
                        )}
             projection = group.get("projection")
             projection_rules = {
+                "u7_reverse_premium": (MATH2_MIDDLE_STAGE_SKILL, "insurance_expectation", "advanced",
+                                        {12895}, "_reverse_premium"),
                 "math2_arithmetic_reconstruct": ("gh_Sequence", "arithmetic_from_terms", "basic",
                                                  {12667}, "_arithmetic_reconstruct"),
                 "math2_first_negative": ("gh_Sequence", "arithmetic_from_terms", "advanced",
@@ -412,6 +475,11 @@ def _validated_routes(skill_id: str):
                     raise ValueError(f"Unverified stage projection: {skill_id}:{kind}")
                 suffix = rule[4]
             routes = tuple(f"src_{value}{suffix}" for value in examples)
+            if "middle_sources" in entry:
+                allowed = {item["component_id"] for item in pool.get(operation, [])
+                           if type(item.get("textbook_example_id")) is int
+                           and item["textbook_example_id"] in examples
+                           and item["component_id"] == f"src_{item['textbook_example_id']}{suffix}"}
             if not set(routes) <= allowed or used.intersection(routes):
                 raise ValueError(f"Unverified stage route: {skill_id}:{kind}")
             used.update(routes)
