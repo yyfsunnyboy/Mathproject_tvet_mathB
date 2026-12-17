@@ -585,3 +585,24 @@ def test_b4_drawing_deduplicates_inline_figure_and_uses_full_canvas():
         assert 0 <= box["x"] and box["x"] + box["w"] <= width
         assert 0 <= box["y"] and box["y"] + box["h"] <= 500
         assert abs(box["w"] / box["h"] - 1200 / 540) < 0.001
+
+def test_polar_reading_background_highlights_only_requested_points_and_keeps_ticks():
+    script = r"""
+const assert=require('node:assert/strict');
+const layer=require(process.argv[1]);
+const original={kind:'coordinate_plane',
+    points:[{label:'A'},{label:'B'},{label:'C'},{label:'D'},
+            {label:'270°',label_only:true},{label:'3',label_only:true}]};
+const payload={skill_id:'gh_ConversionBetweenRectangularAndPolarCoordinates',visual_spec:original};
+assert.deepEqual(layer.polarReadingVisual({...payload,problem_type_id:'polar_plot_read_ab'}).points.map(p=>p.label),['A','B','270°','3']);
+assert.deepEqual(layer.polarReadingVisual({...payload,problem_type_id:'polar_plot_read_cd'}).points.map(p=>p.label),['C','D','270°','3']);
+assert.equal(original.points.length,6);
+assert.equal(layer.polarReadingVisual({...payload,problem_type_id:'tessellation_scaled_coordinate'}),null);
+assert.equal(layer.polarReadingVisual({...payload,problem_type_id:'polar_plot_read_ab',skill_id:'some_other_skill'}),null);
+for (const [w,h,minSize] of [[352,360,250],[554,360,320],[804,360,320]]) {
+    const r=layer.computePolarFigureRegion(w,h);
+    assert(r.height>=minSize && r.width===r.height);
+    assert(r.x>=0 && r.x+r.width<=w && r.y+r.height<=h);
+}
+"""
+    _run_node(script, str(SCRATCHPAD_LAYERS_PATH))

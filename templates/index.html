@@ -1796,6 +1796,10 @@
             min-height: 500px;
         }
 
+        #scratchpad-container.scratchpad-polar-reading .canvas-wrap {
+            min-height: 360px;
+        }
+
         .canvas-wrap {
             position: relative;
             width: 100%;
@@ -2269,7 +2273,7 @@
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=math2-signed-angle-hidpi-5"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
-    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=compact-figure-2"></script>
+    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=math2-readable-polar-3"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-8-native-text"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
@@ -4013,7 +4017,7 @@ span[style*="粗細"],
             const layer = getScratchpadBackgroundLayer();
             if (layer) layer.resetQuestionBackground();
             const scratchpad = document.getElementById('scratchpad-container');
-            if (scratchpad) scratchpad.classList.remove('scratchpad-has-figures');
+            if (scratchpad) scratchpad.classList.remove('scratchpad-has-figures', 'scratchpad-polar-reading');
             const cw = currentGeometry.cssWidth || canvas.clientWidth || 300;
             const ch = currentGeometry.cssHeight || canvas.clientHeight || 200;
             if (layer && backgroundCtx) {
@@ -4120,7 +4124,11 @@ span[style*="粗細"],
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)));
             }
-            const bgInfo = layer.shouldRenderBackgroundForPayload(payload, window.VisualSpecRuntime);
+            const polar = layer.polarReadingVisual?.(payload);
+            const bgInfo = layer.shouldRenderBackgroundForPayload(
+                polar ? {...payload, visual_spec: polar} : payload, window.VisualSpecRuntime
+            );
+            document.getElementById('scratchpad-container')?.classList.toggle('scratchpad-polar-reading', Boolean(polar));
             if (bgInfo.kind === 'none') {
                 layer.resetQuestionBackground();
                 layer.clearBackgroundCanvas(backgroundCtx, size.cw, size.ch);
@@ -4147,7 +4155,17 @@ span[style*="粗細"],
                     window.VisualSpecRuntime
                 );
                 if (qmc && !keepQuestionMedia) {
-                    if (isMulti) {
+                    if (polar) {
+                        qmc.innerHTML = '<div class="visual-spec-caption">極坐標圖｜在下方手寫區讀取半徑與角度 '
+                            + '<button type="button" class="answer-math-chip" data-view-polar-figure>看完整圖</button></div>';
+                        qmc.style.display = 'block';
+                        qmc.querySelector('[data-view-polar-figure]').addEventListener('click', () => {
+                            window.PracticeMathLive?.closeDrawer?.();
+                            requestAnimationFrame(() => {
+                                backgroundCanvas?.scrollIntoView({ block: 'start', behavior: 'instant' });
+                            });
+                        });
+                    } else if (isMulti) {
                         qmc.innerHTML = '<div class="visual-spec-caption">圖形在下方計算紙，可直接對照作答。</div>';
                         qmc.style.display = 'block';
                     } else if (ok) {

@@ -85,6 +85,29 @@
         });
     }
 
+    function polarReadingVisual(payload) {
+        const names = {
+            polar_plot_read_ab: ['A', 'B'],
+            polar_plot_read_cd: ['C', 'D']
+        }[payload && payload.problem_type_id];
+        const spec = payload && payload.visual_spec;
+        if (!names || payload.skill_id !== 'gh_ConversionBetweenRectangularAndPolarCoordinates'
+                || !spec || spec.kind !== 'coordinate_plane' || !Array.isArray(spec.points)) return null;
+        if (!names.every(name => spec.points.some(point => point && point.label === name))) return null;
+        return {
+            ...spec,
+            readable_polar_reference: true,
+            points: spec.points.filter(point => point && (point.label_only === true || names.includes(point.label)))
+        };
+    }
+
+    function computePolarFigureRegion(canvasWidth, canvasHeight) {
+        const base = computeFullCanvasRegion(canvasWidth, canvasHeight, 12);
+        const side = Math.min(base.width, base.height, canvasWidth < 460 ? 268 : 340);
+        return {...base, width: side, height: side,
+            x: canvasWidth < 460 ? Math.max(base.x, (canvasWidth - side) / 2) : base.x};
+    }
+
     function computeFullCanvasRegion(canvasWidth, canvasHeight, edgePadding) {
         const pad = Number.isFinite(edgePadding) ? edgePadding : REGION_EDGE_PADDING;
         const cw = Math.max(1, Number(canvasWidth) || 1);
@@ -324,8 +347,9 @@
             return false;
         }
         const isMulti = runtime.isMultiFigureSpec && runtime.isMultiFigureSpec(storedVisualSpec);
-        const region = isMulti
-            ? computeFullCanvasRegion(cssWidth, cssHeight)
+        const region = storedVisualSpec.readable_polar_reference
+            ? computePolarFigureRegion(cssWidth, cssHeight)
+            : isMulti ? computeFullCanvasRegion(cssWidth, cssHeight)
             : computeQuestionFigureRegion(cssWidth, cssHeight);
         const ok = runtime.renderToCanvas(ctx.canvas, storedVisualSpec, {
             width: cssWidth,
@@ -578,6 +602,8 @@
         computeQuestionBackgroundRegion: computeQuestionBackgroundRegion,
         computeQuestionFigureRegion: computeQuestionFigureRegion,
         setCompactQuestionFigure: setCompactQuestionFigure,
+        polarReadingVisual: polarReadingVisual,
+        computePolarFigureRegion: computePolarFigureRegion,
         computeFullCanvasRegion: computeFullCanvasRegion,
         computeImageGrid: computeImageGrid,
         computeContainRect: computeContainRect,
