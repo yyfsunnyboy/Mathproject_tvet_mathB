@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元9 二維數據分析",
+  "skills": {
+    "gh_CorrelationCoefficient": {
+      "profile_plugin": "u9",
+      "domain": "statistics.bivariate_descriptive",
+      "basic": {
+        "u9_general_plot_and_r": {
+          "operation": "correlation_from_table",
+          "examples": [
+            12950,
+            12952
+          ]
+        },
+        "u9_positive_perfect_r": {
+          "operation": "correlation_from_table",
+          "examples": [
+            12951
+          ]
+        },
+        "u9_negative_perfect_r": {
+          "operation": "correlation_from_table",
+          "examples": [
+            12953
+          ]
+        }
+      },
+      "advanced": {
+        "u9_compare_r_after_addition": {
+          "operation": "correlation_change_add_point",
+          "examples": [
+            12967
+          ]
+        }
+      },
+      "middle_sources": {
+        "12949": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 觀念澄清1 [source_type=chapter_exercise | dedupe=92407dda3bbe8452]",
+          "source_sha256": "22381392c9550b715df4d8681eb99795484c2bdb7cdce7bcee325bdea5b23638"
+        },
+        "12950": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "例題2 [source_type=textbook_example | dedupe=e88536e9f8fa29f9]",
+          "source_sha256": "5d9859ce0424b34a05f4fe148609373e01a18a7dddf6dc5dec694669d1eefabf"
+        },
+        "12951": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "例題3 [source_type=textbook_example | dedupe=7386c14e06808f98]",
+          "source_sha256": "000750fe09dc58b31d3ae7c9f8804952c4e22471c00d2376321e34a88d388502"
+        },
+        "12952": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=b94c828459889c9a]",
+          "source_sha256": "eefc637e140fb5d847ff2eb07fc6d36849f59df9dbe0bb8eb5c6138b05a0a9fb"
+        },
+        "12953": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=cef353eac353ac34]",
+          "source_sha256": "44761d12b9b4ac4cec96b51c363e1bfa6a43809eba5c5c65a577236a987c4e88"
+        },
+        "12954": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=1751adcb74026c7c]",
+          "source_sha256": "f36b71a9e36d6e8fe69964eb7ba07e139cebf95f9e60f6720bf9bdcfdb7856fb"
+        },
+        "12957": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 觀念澄清4 [source_type=chapter_exercise | dedupe=827c62709be8390f]",
+          "source_sha256": "b65c79e9a16b7e81a5373526ef586e4a134adaef228f855dc4126ac3dd855ef2"
+        },
+        "12958": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 觀念澄清5 [source_type=chapter_exercise | dedupe=67eb6ef9a2c4e446]",
+          "source_sha256": "62a69dfad9ff5b02af7d172b188f57c37ef19960a2f94da2673540231d583b5f"
+        },
+        "12959": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 基礎題1 [source_type=basic_exercise | dedupe=1568f917a1a6a848]",
+          "source_sha256": "9a77ec0ed20ec8fc23439013ec1d9c67b2872841ba90f1ba444193f514652a36"
+        },
+        "12960": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 基礎題2 [source_type=basic_exercise | dedupe=5adf3c5428a36a96]",
+          "source_sha256": "24455f46c51a66699cb8fd1a201c03f11258d024851a9023aa1528a6617ed7fa"
+        },
+        "12967": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=bf2cb2c6f403e343]",
+          "source_sha256": "c6cdf0ffceb8766d9a960ee9891e1ab58fa1dcfd5661cc6e198ea82ae31b504d"
+        },
+        "12968": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 基礎題3 [source_type=basic_exercise | dedupe=03f0abc0d0f554c0]",
+          "source_sha256": "1bd7353e6fc8b76549b37f8e38d4e76f55297dc05082fae8007d6cbd3c367fc5"
+        },
+        "12972": {
+          "skill": "gh_CorrelationCoefficient",
+          "source_label": "9習題 進階題7 [source_type=advanced_exercise | dedupe=2350f332b1068db2]",
+          "source_sha256": "4be15bb2965ce51c997cb1763bfca0183c758c8faa388d5330c44e97616c09cd"
+        }
+      }
+    },
+    "gh_LeastSquaresMethodAndRegressionLine": {
+      "profile_plugin": "u9",
+      "domain": "statistics.bivariate_descriptive",
+      "basic": {
+        "u9_regression_from_summary": {
+          "operation": "regression_from_summary",
+          "examples": [
+            12961
+          ]
+        },
+        "u9_regression_table_predict": {
+          "operation": "regression_from_table",
+          "examples": [
+            12962,
+            12966
+          ]
+        }
+      },
+      "advanced": {
+        "u9_regression_table_rounding": {
+          "operation": "regression_rounded_from_table",
+          "examples": [
+            12964
+          ]
+        },
+        "u9_reverse_r_from_line_point": {
+          "operation": "correlation_from_regression_point",
+          "examples": [
+            12965
+          ]
+        }
+      },
+      "middle_sources": {
+        "12955": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 觀念澄清2 [source_type=chapter_exercise | dedupe=f7c940a3c2b99ef2]",
+          "source_sha256": "b4a1bb08e6c71190b6c7ff9d920090170d30c7db90f4c3d94197cb953c90afcc"
+        },
+        "12956": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 觀念澄清3 [source_type=chapter_exercise | dedupe=aeafb1c2e6607c4e]",
+          "source_sha256": "de4ce8cb962549745da6023d1eeee6d3ec9af8c3b6c48d07d86168b41f1d1c9a"
+        },
+        "12961": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "例題4 [source_type=textbook_example | dedupe=c9f6f01b250cb174]",
+          "source_sha256": "785e02997de5bcc1b53cbc5b1672ad9e7e8f1babed07baace15265c54f622709"
+        },
+        "12962": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "例題5 [source_type=textbook_example | dedupe=63f4a121fb15059b]",
+          "source_sha256": "e2e647ef6144f5e5334007de65598f604778d548fee785ad69ec6c72828f5452"
+        },
+        "12963": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "例題6 [source_type=textbook_example | dedupe=0e45140c36d8eef5]",
+          "source_sha256": "98f2d7cd6709db22e2a3577dc2f661db1ba1a55f5f90dd28b3074ab881753092"
+        },
+        "12964": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "例題7 [source_type=textbook_example | dedupe=1dc9c73255c2709d]",
+          "source_sha256": "62a681791cdb0bdc3b43c292698b932a1f04ab3c2395c7b4e5a9d11bd26adc47"
+        },
+        "12965": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=eeb945dd640e16e4]",
+          "source_sha256": "47fb0a450ff023fbee840a08f266e1dc542bee576e6987cd53827e4b7984bbdf"
+        },
+        "12966": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=542471fe692b1f00]",
+          "source_sha256": "8e67792543d109e091aa1c181b6141a7a6573e6c973ce85ba6a91b1740f55e48"
+        },
+        "12969": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 基礎題4 [source_type=basic_exercise | dedupe=a18b8ec3ce9777d5]",
+          "source_sha256": "80c5c074e55e880d2127d754f3633035ae118707bb89123f0cd6126222ea1218"
+        },
+        "12970": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 基礎題5 [source_type=basic_exercise | dedupe=46c6345e0dcf25a3]",
+          "source_sha256": "c7264aed8ed26edcb20c6e5ebae4c229412076a38b45ba71316c9145c35e8728"
+        },
+        "12971": {
+          "skill": "gh_LeastSquaresMethodAndRegressionLine",
+          "source_label": "9習題 進階題6 [source_type=advanced_exercise | dedupe=a3326bdf8fb3dffc]",
+          "source_sha256": "8d6759c5037c9710d09fa341d99f67fae4254ed612bcb5c01898a520fb99dd06"
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12949,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 觀念澄清1 [source_type=chapter_exercise | dedupe=92407dda3bbe8452]",
+      "source_sha256": "22381392c9550b715df4d8681eb99795484c2bdb7cdce7bcee325bdea5b23638",
+      "type": "true_false_bivariate",
+      "mastery_type": "u9_assess_12949_slot"
+    },
+    {
+      "example": 12955,
+      "skill": "gh_LeastSquaresMethodAndRegressionLine",
+      "source_label": "9習題 觀念澄清2 [source_type=chapter_exercise | dedupe=f7c940a3c2b99ef2]",
+      "source_sha256": "b4a1bb08e6c71190b6c7ff9d920090170d30c7db90f4c3d94197cb953c90afcc",
+      "type": "true_false_bivariate",
+      "mastery_type": "u9_assess_12955_slot"
+    },
+    {
+      "example": 12956,
+      "skill": "gh_LeastSquaresMethodAndRegressionLine",
+      "source_label": "9習題 觀念澄清3 [source_type=chapter_exercise | dedupe=aeafb1c2e6607c4e]",
+      "source_sha256": "de4ce8cb962549745da6023d1eeee6d3ec9af8c3b6c48d07d86168b41f1d1c9a",
+      "type": "true_false_bivariate",
+      "mastery_type": "u9_assess_12956_slot"
+    },
+    {
+      "example": 12957,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 觀念澄清4 [source_type=chapter_exercise | dedupe=827c62709be8390f]",
+      "source_sha256": "b65c79e9a16b7e81a5373526ef586e4a134adaef228f855dc4126ac3dd855ef2",
+      "type": "true_false_bivariate",
+      "mastery_type": "u9_assess_12957_slot"
+    },
+    {
+      "example": 12958,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 觀念澄清5 [source_type=chapter_exercise | dedupe=67eb6ef9a2c4e446]",
+      "source_sha256": "62a69dfad9ff5b02af7d172b188f57c37ef19960a2f94da2673540231d583b5f",
+      "type": "true_false_bivariate",
+      "mastery_type": "u9_assess_12958_slot"
+    },
+    {
+      "example": 12959,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 基礎題1 [source_type=basic_exercise | dedupe=1568f917a1a6a848]",
+      "source_sha256": "9a77ec0ed20ec8fc23439013ec1d9c67b2872841ba90f1ba444193f514652a36",
+      "type": "correlation_remove_point",
+      "mastery_type": "u9_assess_12959_slot"
+    },
+    {
+      "example": 12960,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 基礎題2 [source_type=basic_exercise | dedupe=5adf3c5428a36a96]",
+      "source_sha256": "24455f46c51a66699cb8fd1a201c03f11258d024851a9023aa1528a6617ed7fa",
+      "reference_only": "source_only_no_verified_variant"
+    },
+    {
+      "example": 12968,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 基礎題3 [source_type=basic_exercise | dedupe=03f0abc0d0f554c0]",
+      "source_sha256": "1bd7353e6fc8b76549b37f8e38d4e76f55297dc05082fae8007d6cbd3c367fc5",
+      "type": "correlation_from_table",
+      "mastery_type": "u9_assess_12968_slot"
+    },
+    {
+      "example": 12969,
+      "skill": "gh_LeastSquaresMethodAndRegressionLine",
+      "source_label": "9習題 基礎題4 [source_type=basic_exercise | dedupe=a18b8ec3ce9777d5]",
+      "source_sha256": "80c5c074e55e880d2127d754f3633035ae118707bb89123f0cd6126222ea1218",
+      "type": "regression_from_table",
+      "mastery_type": "u9_assess_12969_slot"
+    },
+    {
+      "example": 12970,
+      "skill": "gh_LeastSquaresMethodAndRegressionLine",
+      "source_label": "9習題 基礎題5 [source_type=basic_exercise | dedupe=46c6345e0dcf25a3]",
+      "source_sha256": "c7264aed8ed26edcb20c6e5ebae4c229412076a38b45ba71316c9145c35e8728",
+      "type": "regression_line_unknown_intercept",
+      "mastery_type": "u9_assess_12970_slot"
+    },
+    {
+      "example": 12971,
+      "skill": "gh_LeastSquaresMethodAndRegressionLine",
+      "source_label": "9習題 進階題6 [source_type=advanced_exercise | dedupe=a3326bdf8fb3dffc]",
+      "source_sha256": "8d6759c5037c9710d09fa341d99f67fae4254ed612bcb5c01898a520fb99dd06",
+      "type": "regression_statement_selection",
+      "mastery_type": "u9_assess_12971_slot"
+    },
+    {
+      "example": 12972,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 進階題7 [source_type=advanced_exercise | dedupe=2350f332b1068db2]",
+      "source_sha256": "4be15bb2965ce51c997cb1763bfca0183c758c8faa388d5330c44e97616c09cd",
+      "type": "correlation_rescale",
+      "mastery_type": "u9_assess_12972_slot"
+    }
+  ],
+  "originals": [
+    {
+      "example": 12947,
+      "skill": "gh_ScatterPlot",
+      "source_label": "例題1 [source_type=textbook_example | dedupe=8055be3d03f4a9ab]",
+      "source_sha256": "4ed434f95d2d301cb4c28788f110225fa221a9ff559e32adcd4f450fb2ffc804",
+      "mode": "reference_only"
+    },
+    {
+      "example": 12948,
+      "skill": "gh_ScatterPlot",
+      "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=bdb3912c8fe3f983]",
+      "source_sha256": "e1f48aacc9e8c718cfccdd8344613365d2768276ee101afa3ed82ac7d40dc3a6",
+      "mode": "verified_figure_fixed"
+    },
+    {
+      "example": 12954,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=1751adcb74026c7c]",
+      "source_sha256": "f36b71a9e36d6e8fe69964eb7ba07e139cebf95f9e60f6720bf9bdcfdb7856fb",
+      "mode": "verified_figure_fixed"
+    },
+    {
+      "example": 12960,
+      "skill": "gh_CorrelationCoefficient",
+      "source_label": "9習題 基礎題2 [source_type=basic_exercise | dedupe=5adf3c5428a36a96]",
+      "source_sha256": "24455f46c51a66699cb8fd1a201c03f11258d024851a9023aa1528a6617ed7fa",
+      "mode": "verified_figure_fixed"
+    },
+    {
+      "example": 12963,
+      "skill": "gh_LeastSquaresMethodAndRegressionLine",
+      "source_label": "例題6 [source_type=textbook_example | dedupe=0e45140c36d8eef5]",
+      "source_sha256": "98f2d7cd6709db22e2a3577dc2f661db1ba1a55f5f90dd28b3074ab881753092",
+      "mode": "verified_figure_fixed"
+    }
+  ]
+}

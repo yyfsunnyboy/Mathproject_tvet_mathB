@@ -306,6 +306,7 @@ def _math2_middle_plugins():
         general_high_math2_u4_staged,
         general_high_math2_u5_staged,
         general_high_math2_u6_staged,
+        general_high_math2_u9_staged,
     )
 
     return {
@@ -314,6 +315,7 @@ def _math2_middle_plugins():
         "u4": general_high_math2_u4_staged,
         "u5": general_high_math2_u5_staged,
         "u6": general_high_math2_u6_staged,
+        "u9": general_high_math2_u9_staged,
     }
 
 
