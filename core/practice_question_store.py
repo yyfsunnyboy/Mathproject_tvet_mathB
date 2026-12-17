@@ -268,6 +268,12 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         )}})
         if worked:
             stored["worked_solution"] = worked
+    from core.b1_worked_solution import SKILLS as B1_WORKED_SKILLS, b1_worked_solution
+
+    if stored["skill_id"] in B1_WORKED_SKILLS:
+        worked = b1_worked_solution({**data, "skill_id": stored["skill_id"]})
+        if worked:
+            stored["worked_solution"] = worked
     if data.get("chapter_assessment") is True:
         stored["chapter_assessment"] = True
         stored["chapter_historical"] = data.get("chapter_historical") is True

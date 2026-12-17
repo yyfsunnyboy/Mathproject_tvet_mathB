@@ -1994,8 +1994,22 @@ def _emit_check_result(
         from core.gencode.answer_grading import attach_correct_answer_feedback
 
         out = attach_correct_answer_feedback(out, current_question)
-        if out.get("correct") is True and current_question.get("worked_solution"):
-            out["worked_solution"] = current_question["worked_solution"]
+        worked = current_question.get("worked_solution") or {}
+        if worked.get("kind") == "b1_remainder_factor":
+            if (type(out.get("correct")) is bool and not out.get("system_error")
+                    and not out.get("invalid_input") and out.get("graded") is not False
+                    and out.get("status", "") in {"", "correct", "incorrect"}):
+                out["worked_solution"] = dict(worked)
+                if out["correct"] is False:
+                    errors = [part for part in (out.get("per_part_results") or [])
+                              if isinstance(part, dict) and part.get("correct") is False]
+                    if errors and len(out.get("per_part_results") or []) > 1:
+                        labels = "、".join(str(part.get("label") or part.get("key")) for part in errors)
+                        out["worked_solution"]["diagnostic"] = f"{labels} 尚未正確。請對照對應步驟重算。"
+                    else:
+                        out["worked_solution"]["diagnostic"] = "請先確認代入的是除式等於 0 的根，再比對以下各步。"
+        elif out.get("correct") is True and worked:
+            out["worked_solution"] = worked
     if uid:
         out["question_uid"] = uid
     _verdict_status = str(out.get("status", "")).strip()
