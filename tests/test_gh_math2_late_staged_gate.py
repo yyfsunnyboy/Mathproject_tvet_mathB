@@ -1,5 +1,5 @@
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 import json
 import sys
 
@@ -64,12 +64,13 @@ def trial(tmp_path, monkeypatch, request):
     monkeypatch.setattr(Path, "read_text", config_read)
     fallback_resolve = skill_fixed_domain_authority.resolve_domain_authority
     monkeypatch.setattr(skill_fixed_domain_authority, "resolve_domain_authority",
-        lambda sid, *a, **kw: SimpleNamespace(binding_status="confirmed",curriculum_profile="general_high",
-          fixed_domain_key="test.late",selected_operation=operation) if sid == sid else fallback_resolve(sid,*a,**kw))
+        lambda requested_sid, *a, **kw: SimpleNamespace(binding_status="confirmed",curriculum_profile="general_high",
+          fixed_domain_key="test.late",selected_operation=operation)
+        if requested_sid == sid else fallback_resolve(requested_sid,*a,**kw))
     spec = {"component_id":f"src_{src}", "textbook_example_id":src,"problem_type_id":operation}
     fallback_pool = practice_type_rotation.get_practice_type_pool
     monkeypatch.setattr(practice_type_rotation, "get_practice_type_pool",
-        lambda sid, *a, **kw: {operation:[spec]} if sid == sid else fallback_pool(sid,*a,**kw))
+        lambda requested_sid, *a, **kw: {operation:[spec]} if requested_sid == sid else fallback_pool(requested_sid,*a,**kw))
 
     def generate(level=1, seed=None, **kw):
         return wrapper.dispatch_generate(sid,[spec["component_id"]],[spec],v3_package_root="fixture",level=level,seed=seed,**kw)
@@ -94,8 +95,24 @@ def trial(tmp_path, monkeypatch, request):
 
         return SimpleNamespace(generate=payload)
     monkeypatch.setattr(wrapper, "_load_v3_skill_router", fixture_router)
-    facade = SimpleNamespace(generate=generate, check=lambda answer, expected, *a, **kw: str(answer) == str(expected), GENERATOR_KEYS=[spec["component_id"]], GENERATOR_SPECS=[spec])
-    monkeypatch.setitem(sys.modules, f"skills.{sid}", facade)
+    # The published candidate now has a real facade file in this checkout.
+    # get_skill() reloads cached modules if this mtime marker is missing.
+    facade = ModuleType(f"skills.{sid}")
+    facade_file = Path(__file__).resolve().parents[1] / "skills" / f"{sid}.py"
+    if facade_file.is_file():
+        facade.__file__ = str(facade_file)
+        facade.__runtime_mtime_ns__ = facade_file.stat().st_mtime_ns
+    facade.generate = generate
+    facade.GENERATOR_KEYS = [spec["component_id"]]
+    facade.GENERATOR_SPECS = [spec]
+    facade.check_calls = []
+
+    def check(answer, expected, question_payload=None):
+        facade.check_calls.append((answer, expected, question_payload))
+        return wrapper.check_answer(answer, expected, payload=question_payload)
+
+    facade.check = check
+    monkeypatch.setitem(sys.modules, facade.__name__, facade)
     original_decision = practice.resolve_runtime_route_decision
     monkeypatch.setattr(practice, "resolve_runtime_route_decision",
         lambda **kw: RuntimeRouteDecision(mode="v3", skill_id=sid, module=facade, wrapper_loaded=True)
@@ -138,12 +155,16 @@ def test_late_stage_gate_uses_student_question_and_grade_routes(trial, monkeypat
     payload=q.get_json()
     assert payload.get("mastery_problem_type_id")==KIND, payload
     assert payload["practice_stage"]=="basic"
+    assert payload["component_id"]==f"src_{SRC}" and payload["question_text"]=="Compute 2+3."
     assert "correct_answer" not in payload
     request = {"skill_id":SID,"question_uid":payload["question_uid"]}
     wrong = client.post("/check_answer", json={**request,"answer":"6"})
     assert wrong.status_code == 200 and not wrong.get_json()["correct"]
     outcome=client.post("/check_answer",json={**request,"answer":"5"})
     assert outcome.get_json()["correct"], outcome.get_json()
+    calls = sys.modules[f"skills.{SID}"].check_calls
+    assert [(str(answer), str(expected)) for answer,expected,_ in calls] == [("6","5"),("5","5")]
+    assert all(contract["problem_type_id"] == OP for _,_,contract in calls)
     with app.app_context():
         assert policy.general_high_chapter_preview("數學2",chapter_unit["unit"]) is chapter_unit
         source=db.session.get(TextbookExample,SRC)
