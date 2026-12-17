@@ -4263,6 +4263,7 @@ span[style*="粗細"],
             // 檢查 MathJax 是否已載入並準備好
             const afterTypeset = () => {
                 if (element.id === 'question-text') {
+                    keepTrailingPunctuationWithMath(element);
                     keepMarkersWithMath(element);
                     settleMultipartItems(element);
                 }
@@ -8399,15 +8400,20 @@ span[style*="粗細"],
 
         function glueStemText(text) {
             const source = String(text || '');
+            // Chinese glyphs inside SVG \text can paint outside the math box
+            // on the B1 division practice page. Keep these prose marks native.
+            const nativePunctuation = /^vh_數學B1_(?:RemainderTheorem|FactorTheorem|PolynomialSyntheticDivision)$/
+                .test(String(currentQuestion?.skill_id || getSkillId() || ''));
             const mathGlued = source.replace(MATH_THEN_PUNCT, (match, dollarBody, dollarPunct, parenBody, parenPunct) => {
                 const dollar = dollarBody !== undefined;
                 const body = dollar ? dollarBody : parenBody;
                 const punct = (dollar ? dollarPunct : parenPunct) || '';
                 const pieces = body.length >= LONG_INLINE_MATH ? splitAtTopLevelEquals(body) : [body];
-                if (punct) pieces[pieces.length - 1] += '\\text{' + punct + '}';
+                if (punct && !nativePunctuation) pieces[pieces.length - 1] += '\\text{' + punct + '}';
                 const open = dollar ? '$' : '\\(';
                 const close = dollar ? '$' : '\\)';
-                return pieces.map((piece) => open + piece + close).join('\u200b');
+                const formula = pieces.map((piece) => open + piece + close).join('\u200b');
+                return nativePunctuation && punct ? formula + '\u2060' + punct : formula;
             });
             return mathGlued.replace(/[\(（]\s*\d{1,2}\s*[\)）][ \t]+(?=\S)/g, (match, offset) => {
                 if (insideInlineMath(mathGlued.slice(0, offset))) return match;
@@ -8424,7 +8430,8 @@ span[style*="粗細"],
             let node = walker.nextNode();
             while (node) {
                 const next = node.nextSibling;
-                if (marker.test(node.nodeValue) && next && next.nodeName === 'MJX-CONTAINER') hits.push(node);
+                if (marker.test(node.nodeValue) && (next?.nodeName === 'MJX-CONTAINER' ||
+                    next?.classList?.contains('stem-math-punctuation'))) hits.push(node);
                 node = walker.nextNode();
             }
             hits.forEach((textNode) => {
@@ -8438,6 +8445,28 @@ span[style*="粗細"],
                 glue.appendChild(root.ownerDocument.createTextNode(found[0]));
                 glue.appendChild(mathNode);
             });
+        }
+
+        function keepTrailingPunctuationWithMath(root) {
+            const doc = root.ownerDocument;
+            const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const hits = [];
+            while (walker.nextNode()) {
+                const node = walker.currentNode;
+                const math = node.previousSibling;
+                if (math?.nodeName === 'MJX-CONTAINER' && /^\u2060[，。、；：？！]/.test(node.nodeValue)) {
+                    hits.push([node, math]);
+                }
+            }
+            for (const [node, math] of hits) {
+                const glue = doc.createElement('span');
+                glue.className = 'stem-math-punctuation';
+                glue.style.whiteSpace = 'nowrap';
+                const mark = node.nodeValue[1];
+                node.nodeValue = node.nodeValue.slice(2);
+                math.parentNode.insertBefore(glue, math);
+                glue.append(math, doc.createTextNode(mark));
+            }
         }
 
         // The sub-question run is an inline-block so a short run stays on the prompt's line.  An inline-block that

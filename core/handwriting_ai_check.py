@@ -561,15 +561,50 @@ def _has_b1_notation_parts(ctx: HandwritingCheckContext) -> bool:
     ) for part in parts)
 
 
+# These are OCR presentation labels, not mathematical assignments.
+_B1_OCR_ANSWER_PREFIX = re.compile(r"^\s*(答案|答|餘式|餘)\s*[=＝:：]\s*")
+_B1_OCR_REMAINDER_FIELDS = {
+    "src_4616": {"part_2", "part_4"},
+    "src_4626": {"part_2", "part_4"},
+    "src_4637": {"part_2", "part_4"},
+    "src_4639": {"part_1", "part_2"},
+    "src_4642": {"part_1", "part_2"},
+    "src_4643": {"part_2"},
+    "src_4649": {"part_1"},
+    "src_4654": {"part_1"},
+    "src_4656": {"part_1"},
+    "src_4665": {"part_1", "part_2"},
+    "src_4667": {"part_1"},
+}
+
+
+def _clean_b1_ocr_numeric(value: Any, component_id: str, key: str) -> Any:
+    if not isinstance(value, str):
+        return value
+    from core.gencode.b1_division_answer_notation import _outer_math
+
+    text = _outer_math(value.strip())
+    match = _B1_OCR_ANSWER_PREFIX.match(text)
+    if not match:
+        return value
+    if match[1] in {"餘式", "餘"} and key not in _B1_OCR_REMAINDER_FIELDS.get(component_id, ()):
+        return value
+    rhs = text[match.end():].strip()
+    # Never strip a malformed or chained label: leave it for strict rejection.
+    return rhs if rhs and not re.search(r"[=＝:：]", rhs) else value
+
+
 def _clean_multipart_values(mapped: dict[str, Any], ctx: HandwritingCheckContext) -> dict[str, Any]:
     from core.gencode.b1_division_answer_notation import is_scoped_numeric_field
 
-    if _has_b1_notation_parts(ctx):
-        # Leave the prefix visible so the final checker can reject wrong labels.
-        return mapped
+    preserve_notation = _has_b1_notation_parts(ctx)
     return {
-        key: (val if is_scoped_numeric_field(ctx.skill_id, ctx.component_id, key)
-              else _strip_leading_formula_prefix(val, _expected_answer_for_part(ctx, key)))
+        key: (
+            _clean_b1_ocr_numeric(val, ctx.component_id, key)
+            if is_scoped_numeric_field(ctx.skill_id, ctx.component_id, key)
+            else val if preserve_notation
+            else _strip_leading_formula_prefix(val, _expected_answer_for_part(ctx, key))
+        )
         for key, val in mapped.items()
     }
 

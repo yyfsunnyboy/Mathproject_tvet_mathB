@@ -99,6 +99,48 @@ def run_browser(app, client, chromium):
             key=app.config["SESSION_COOKIE_NAME"]
             cdp("Network.setCookie",name=key,value=client.get_cookie(key).value,url=root)
             cdp("Page.enable")
+            real_mathjax = os.environ.get("MATHB_VERIFY_MATHJAX") == "1"
+            if real_mathjax:
+                cdp("Network.setBlockedURLs", urls=[])
+                for width, height, dpr in ((1280, 900, 1), (390, 844, 3)):
+                    cdp("Emulation.setDeviceMetricsOverride", width=width, height=height,
+                        deviceScaleFactor=dpr, mobile=width < 450)
+                    for src, seed, phrase in ((4709, 0, "兩多項式"), (4654, 7, "兩多項式"), (4657, 7, "綜合除法")):
+                        path = "/practice/vh_數學B1_RemainderTheorem?" + urlencode(
+                            {"component_id": f"src_{src}", "gen_seed": seed}
+                        )
+                        cdp("Page.navigate", url=root+path)
+                        wait("document.querySelector('#question-text')?.textContent.includes(" + json.dumps(phrase) + ")")
+                        wait("document.querySelectorAll('#question-text mjx-container svg').length > 1", timeout=25)
+                        wait("Boolean(document.querySelector('#question-text .stem-math-punctuation'))")
+                        punctuation = js(r"""(() => {
+                            const root = document.querySelector('#question-text');
+                            const svgCommas = [...root.querySelectorAll('mjx-container svg text')]
+                                .filter(node => node.textContent.includes('，')).length;
+                            const paired = [...root.querySelectorAll('.stem-math-punctuation')];
+                            let check = 0, outOfOrder = 0;
+                            for (const glue of paired) {
+                                const text = glue.lastChild;
+                                if (text?.nodeType !== Node.TEXT_NODE || text.nodeValue !== '，') continue;
+                                check++;
+                                const math = glue.firstChild;
+                                if (math?.nodeName !== 'MJX-CONTAINER') { outOfOrder++; continue; }
+                                const range = document.createRange();
+                                range.selectNodeContents(text);
+                                const mark = range.getBoundingClientRect();
+                                const equation = math.querySelector('svg').getBoundingClientRect();
+                                if (mark.right < equation.right - 1 || mark.top > equation.bottom + 4
+                                    || mark.bottom < equation.top) outOfOrder++;
+                            }
+                            const prose = root.cloneNode(true);
+                            prose.querySelectorAll('mjx-container').forEach(el => el.replaceWith('【式】'));
+                            return {check, svgCommas, outOfOrder, prose:prose.textContent};
+                        })()""")
+                        assert punctuation["check"] >= 1 and punctuation["svgCommas"] == 0, (src, width, punctuation)
+                        assert punctuation["outOfOrder"] == 0, (src, width, punctuation)
+                        assert not any(x in punctuation["prose"] for x in ("和，", "與，", "設，")), punctuation
+                        print(f"B1_STEM_PUNCTUATION_NATIVE {src} WIDTH={width}", flush=True)
+                cdp("Network.setBlockedURLs", urls=["https://*"])
             open_chapter("B1",1,4,390,844)
             item="""({stem:document.querySelector('#question-text').innerText,opts:[...document.querySelectorAll('.choice-option')].map(o=>o.innerText)})"""
             before=js(item)
@@ -136,7 +178,6 @@ def run_browser(app, client, chromium):
             assert not js("document.querySelector('img[src*=chapter-self-practice-image]')")
             # B1 3-2: check the actual student-facing reference panel, not
             # only the generated steps in the API payload.
-            real_mathjax = os.environ.get("MATHB_VERIFY_MATHJAX") == "1"
             if real_mathjax:
                 cdp("Network.setBlockedURLs", urls=[])
             reference_steps = "#result-display ol li"

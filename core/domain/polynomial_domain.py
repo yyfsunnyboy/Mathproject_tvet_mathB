@@ -1495,6 +1495,10 @@ def _build_remainder_two_cond_param(rng: random.Random, *, prefer_choice: bool, 
             val = a_true - b_true
         label = "a-b" if (ask_diff or (prefer_choice and not ask_sum)) else "a+b"
         ans = str(val)
+
+        def a_term(coefficient: int) -> str:
+            return {1: "a", -1: "-a"}.get(coefficient, f"{coefficient}a")
+
         question = (
             f"若$f(x)={display}$除以${_linear_factor_tex(c1)}$得餘式為${r1}$，"
             f"除以${_linear_factor_tex(c2)}$得餘式為${r2}$，則${label}$之值為？"
@@ -1506,8 +1510,8 @@ def _build_remainder_two_cond_param(rng: random.Random, *, prefer_choice: bool, 
             extra_givens={"a": a_true, "b": b_true, "c1": c1, "c2": c2, "r1": r1, "r2": r2},
             explanation=[
                 f"依餘式定理，分別代入 x={c1} 和 x={c2}；移項後得 "
-                f"({c1})a+b={a_true*c1+b_true}、({c2})a+b={a_true*c2+b_true}。",
-                f"兩式相減消去 b，得 ({c1-c2})a={(c1-c2)*a_true}，所以 a={a_true}。",
+                f"{a_term(c1)}+b={a_true*c1+b_true}、{a_term(c2)}+b={a_true*c2+b_true}。",
+                f"兩式相減消去 b，得 {a_term(c1-c2)}={(c1-c2)*a_true}，所以 a={a_true}。",
                 f"代回第一式，b={a_true*c1+b_true}−({c1})({a_true})={b_true}；所以 {label}={ans}。",
             ],
         )
@@ -1604,17 +1608,16 @@ def _build_remainder_reconstruct_qr(rng: random.Random) -> dict[str, Any]:
 
 def _build_remainder_power_composition(rng: random.Random) -> dict[str, Any]:
     m = rng.choice([2, 3])
-    n = rng.choice([-1, 1])
+    cubic = 4667 in _constraint_example_ids(rng)
+    n = -1 if cubic else rng.choice([-1, 1])
     root = Fraction(-n, m)
-    inner_val = rng.choice([-2, -1, 1, 2])
-    # Build a simple inner poly with inner(root)=inner_val: lead x^2 + bx + c
-    lead = m * m
-    # lead*root^2 + b*root + c = inner_val
-    # n^2 + b*(-n/m) + c = inner_val  if lead=m^2
+    inner_val = rng.choice([-4, -3, -2, 2, 3, 4] if cubic else [-2, -1, 1, 2])
+    degree = 3 if cubic else 2
+    lead = m ** degree
     b = rng.choice([-2, -1, 1, 2]) * m
-    c = inner_val - lead * (root ** 2) - Fraction(b) * root
-    inner = {2: Fraction(lead), 1: Fraction(b), 0: Fraction(c)}
-    k = rng.choice([2, 3, 4])
+    c = inner_val - lead * (root ** degree) - Fraction(b) * root
+    inner = {degree: Fraction(lead), 1: Fraction(b), 0: Fraction(c)}
+    k = 4 if cubic else rng.choice([2, 3, 4])
     rem = inner_val ** k
     ans = str(rem)
     divisor = f"{m}x{_term_latex(Fraction(n), 0, first=False)}"
@@ -1894,6 +1897,11 @@ def _build_factor_linear_param(rng: random.Random, *, prefer_choice: bool, src: 
     )
     question = f"設${factor_tex}$為$f(x)={display}$之因式，則$k$之值為？"
     if prefer_choice:
+        square = root**2
+        k_term = "k" if square == 1 else f"({_frac_plain(square)})k"
+        sum_value = _frac_plain(lead*root**3+p*root+const)
+        solve_step = (f"右邊化簡為 {sum_value}，所以 k={k_ans}。" if square == 1 else
+                      f"右邊化簡為 {sum_value}；除以 {_frac_plain(square)} 得 k={k_ans}。")
         return _scalar_bundle(
             question,
             k_ans,
@@ -1901,9 +1909,9 @@ def _build_factor_linear_param(rng: random.Random, *, prefer_choice: bool, src: 
             extra_givens=extra,
             explanation=[
                 f"使一次因式為零得 x={_frac_plain(root)}。依因式定理，f({_frac_plain(root)})=0。",
-                f"代入並移項：({_frac_plain(root**2)})k="
+                f"代入並移項：{k_term}="
                 f"{lead}×({_frac_plain(root)})³+({p})×({_frac_plain(root)})+({_frac_plain(const)})。",
-                f"右邊化簡為 {_frac_plain(lead*root**3+p*root+const)}；除以 {_frac_plain(root**2)} 得 k={k_ans}。",
+                solve_step,
             ],
         )
     return _scalar_bundle(
@@ -1949,6 +1957,30 @@ def _build_factor_common_linear_param(rng: random.Random, *, prefer_choice: bool
 
 
 def _build_factor_quadratic_params(rng: random.Random, *, prefer_choice: bool, src: str) -> dict[str, Any]:
+    if 4652 in _constraint_example_ids(rng) and not prefer_choice:
+        r1 = rng.randint(1, 3)
+        r2 = -rng.choice([j for j in range(1, 5) if j != r1])
+        root_sum, root_prod = r1 + r2, r1 * r2
+        # f(x)=x^4-3ax^2+bx+c. Set 3a to a nonmultiple of 3.
+        scaled = rng.choice([-5, -4, -2, -1, 1, 2, 4, 5])
+        a = Fraction(scaled, 3)
+        b = scaled * root_sum - root_sum ** 3 + 2 * root_sum * root_prod
+        c = -scaled * root_prod - root_prod ** 2 + root_sum ** 2 * root_prod
+        divisor = poly_plain({2: Fraction(1), 1: Fraction(-root_sum), 0: Fraction(root_prod)})
+        question = (
+            f"已知 ${divisor}$ 為 $f(x)=x^{{4}}-3ax^{{2}}+bx"
+            f"{_term_latex(Fraction(c), 0, first=False)}$ 的因式，試求 $a$、$b$ 之值。"
+        )
+        parts = {"part_1": _frac_plain(a), "part_2": str(b)}
+        return {
+            "givens": {"question_text": question, "roots": [r1, r2], "a": _frac_plain(a), "b": b},
+            "answer": _answer_bundle("；".join(parts.values()), parts=parts, value=parts),
+            "distractors": [],
+            "explanation_steps": [
+                f"將二次因式分解，得到兩根 {r1}、{r2}。",
+                "分別代入 f(x)=0，解二元一次聯立方程式求 a、b。",
+            ],
+        }
     r1 = rng.choice([-2, -1, 1, 2])
     r2 = rng.choice([-3, 1, 2, 3])
     while r2 == r1 or r1 + r2 == 0 or (r1 * r2 * (r1 * r1 - r2 * r2) == 0):
