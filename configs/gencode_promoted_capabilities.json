@@ -1973,8 +1973,8 @@
       }
     },
     "analytic_geometry.line_equations": {
-      "approved_by": "project_owner (explicit written approval in Claude Code chat, 2026-10-23; reviewed bundle sha256 06ccd656d366f333c8c3382ef307cf732563736b0f9071136629ba40f9a22a5e)",
-      "bundle_sha256": "c89270ccd2a376e8f070ba2e8a3edb52f06fcad5175b7063b04751757c2c298f",
+      "approved_by": "admin",
+      "bundle_sha256": "302ac956c9b470d3a79c523f681b6e1d65089544a6c81ab17d2c950389b614da",
       "capabilities": [
         "compute_line_distances",
         "evaluate_line_statement_truth",
@@ -2417,15 +2417,15 @@
       "package_files": {
         "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "figures.py": "034317008d2c6c6ff01a46a5442415b262583983f718f452ac4982a611147e10",
-        "line_equations_adapter.py": "e6aed65fa8880cfe2660344f213d24d46155e316cf90510b5203d2ff285c1444",
+        "line_equations_adapter.py": "0a3a8d2e31338a80e63a3ed4e0d5225828234d61fcb4a88cbbb6b781b48d57f7",
         "line_equations_domain.py": "897d7ddfef5ddc2c1d6733f54242fa25dfba32825c06bf06f3c690eeb178d23b",
         "line_geometry.py": "b57c812db671fe8ad05aa9f23815f8dff74f57d1499ed127ffd00fa5644650c2"
       },
       "package_import": "core.domain.promoted.analytic_geometry_lines",
       "package_name": "analytic_geometry_lines",
       "proposal_id": "capability_analytic_geometry_lines_8a2f6d15",
-      "proposal_revision": 2,
-      "registry_revision": "promoted-c89270ccd2a3",
+      "proposal_revision": 3,
+      "registry_revision": "promoted-302ac956c9b4",
       "skill_bindings": {
         "gh_DistanceFromPointToLine": {
           "allowed_operations": [
@@ -9336,8 +9336,8 @@
       }
     },
     "statistics.univariate_descriptive": {
-      "approved_by": "同意第二冊 Unit 8「一維數據分析」revision_0004 的 35 個 Component、4 個 Skill 依正式 SOP 進行 Promotion／Publish。 | teacher checklist reviewer: admin at 2026/11/06 | approved components: 35/35 | excluded (teacher rejected, not published): none",
-      "bundle_sha256": "0a33ae94fd3a4c960e31149bc64453766a435a5650767389664e2857c4ff634e",
+      "approved_by": "admin",
+      "bundle_sha256": "8cfb33598678a06268e46b5a5d2f1d492f0848e0b1182b4bac96149f585ef957",
       "capabilities": [
         "arithmetic_mean",
         "compare_standard_deviation",
@@ -9777,15 +9777,15 @@
       },
       "package_files": {
         "__init__.py": "98c06e9f02353b9c01ae8a5feaf66283fde7d4358ca2af2a663eac7b442cb2d3",
-        "univariate_statistics_adapter.py": "7c42836891d164d796445d3be74ba0efff118abec97cbe66959f54852d5db313",
+        "univariate_statistics_adapter.py": "5666bb621f6081c76429017a6db27c7f9a92e62fdc8d386bc6de45cf89ec46c6",
         "univariate_statistics_chart.py": "644f77b8a51d0143166cdcf798cb5da745efbe931174e0a827025ac6ae4c23df",
         "univariate_statistics_domain.py": "60b85e39c657f5c2853a5baca5d57457caf81125325872294784b4f6cfc3f5fd"
       },
       "package_import": "core.domain.promoted.univariate_statistics",
       "package_name": "univariate_statistics",
       "proposal_id": "capability_statistics_univariate_descriptive_3b91cfbb",
-      "proposal_revision": 4,
-      "registry_revision": "promoted-0a33ae94fd3a",
+      "proposal_revision": 5,
+      "registry_revision": "promoted-8cfb33598678",
       "skill_bindings": {
         "gh_DataScalingAndShifting": {
           "allowed_operations": [
