@@ -8,7 +8,7 @@ import re
 import pytest
 
 from core import general_high_practice_policy as policy
-from core.domain.promoted.mathematical_expectation.gh_reverse_premium_scaffold import generate_reverse_premium
+from core.general_high_math2_u7_scaffolds import generate_reverse_premium
 
 SID = "gh_MathematicalExpectation"
 

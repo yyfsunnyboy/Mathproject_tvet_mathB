@@ -2,7 +2,7 @@
 from fractions import Fraction
 import random
 
-from .univariate_statistics_domain import weighted_mean_unknown, linear_mean_sd, linear_find_scale_sd
+from core.domain.promoted.univariate_statistics.univariate_statistics_domain import weighted_mean_unknown, linear_mean_sd, linear_find_scale_sd
 
 PROJECTIONS = {
     "src_12913_reverse_weighted": ("gh_Mean",12913,"weighted_mean_unknown"),

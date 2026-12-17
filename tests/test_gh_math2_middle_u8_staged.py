@@ -8,7 +8,7 @@ import re
 import pytest
 
 from core import general_high_practice_policy as policy
-from core.domain.promoted.univariate_statistics.gh_u8_stage_scaffolds import PROJECTIONS, generate_projection
+from core.general_high_math2_u8_prerequisites import PROJECTIONS, generate_projection
 from core.general_high_math2_u8_scaffolds import PROJECTIONS as EXTRA_PROJECTIONS
 from core.general_high_math2_u8_scaffolds import generate_projection as generate_extra
 
