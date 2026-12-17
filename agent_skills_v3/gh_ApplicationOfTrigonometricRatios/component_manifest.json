@@ -1,0 +1,150 @@
+{
+  "skill_id": "gh_ApplicationOfTrigonometricRatios",
+  "publish_status": "native_candidate_pending_review",
+  "component_count": 13,
+  "components": [
+    {
+      "component_id": "src_2101321",
+      "textbook_example_id": 2101321,
+      "status": "verified",
+      "problem_type_id": "heron_area",
+      "domain_operation": "heron_area",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101321/generate.py"
+    },
+    {
+      "component_id": "src_2101322",
+      "textbook_example_id": 2101322,
+      "status": "verified",
+      "problem_type_id": "slopes_and_exact_angle_pair",
+      "domain_operation": "slopes_and_exact_angle_pair",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "example",
+      "generate_py": "components/src_2101322/generate.py"
+    },
+    {
+      "component_id": "src_2101323",
+      "textbook_example_id": 2101323,
+      "status": "verified",
+      "problem_type_id": "heron_area",
+      "domain_operation": "heron_area",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101323/generate.py"
+    },
+    {
+      "component_id": "src_2101324",
+      "textbook_example_id": 2101324,
+      "status": "verified",
+      "problem_type_id": "point_angle_line_equation",
+      "domain_operation": "point_angle_line_equation",
+      "presentation_mode": "short_answer",
+      "answer_type": "linear_equation",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101324/generate.py"
+    },
+    {
+      "component_id": "src_2101325",
+      "textbook_example_id": 2101325,
+      "status": "verified",
+      "problem_type_id": "slopes_and_rounded_angle_pair",
+      "domain_operation": "slopes_and_rounded_angle_pair",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101325/generate.py"
+    },
+    {
+      "component_id": "src_2101334",
+      "textbook_example_id": 2101334,
+      "status": "verified",
+      "problem_type_id": "two_bearings_building",
+      "domain_operation": "two_bearings_building",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101334/generate.py"
+    },
+    {
+      "component_id": "src_2101336",
+      "textbook_example_id": 2101336,
+      "status": "verified",
+      "problem_type_id": "line_angle_pair",
+      "domain_operation": "line_angle_pair",
+      "presentation_mode": "short_answer",
+      "answer_type": "solution_set",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101336/generate.py"
+    },
+    {
+      "component_id": "src_2101337",
+      "textbook_example_id": 2101337,
+      "status": "verified",
+      "problem_type_id": "orthogonal_sight_mountain_height",
+      "domain_operation": "orthogonal_sight_mountain_height",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101337/generate.py"
+    },
+    {
+      "component_id": "src_2101338",
+      "textbook_example_id": 2101338,
+      "status": "verified",
+      "problem_type_id": "sss_bisector_ratios_and_length",
+      "domain_operation": "sss_bisector_ratios_and_length",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101338/generate.py"
+    },
+    {
+      "component_id": "src_2101339",
+      "textbook_example_id": 2101339,
+      "status": "verified",
+      "problem_type_id": "square_and_right_triangle",
+      "domain_operation": "square_and_right_triangle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101339/generate.py"
+    },
+    {
+      "component_id": "src_2101340",
+      "textbook_example_id": 2101340,
+      "status": "verified",
+      "problem_type_id": "cyclic_quad_diagonal",
+      "domain_operation": "cyclic_quad_diagonal",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101340/generate.py"
+    },
+    {
+      "component_id": "src_2101341",
+      "textbook_example_id": 2101341,
+      "status": "verified",
+      "problem_type_id": "sss_cosine_and_equal_distance",
+      "domain_operation": "sss_cosine_and_equal_distance",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101341/generate.py"
+    },
+    {
+      "component_id": "src_2101342",
+      "textbook_example_id": 2101342,
+      "status": "verified",
+      "problem_type_id": "clock_diagram_orientation",
+      "domain_operation": "clock_diagram_orientation",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101342/generate.py"
+    }
+  ]
+}

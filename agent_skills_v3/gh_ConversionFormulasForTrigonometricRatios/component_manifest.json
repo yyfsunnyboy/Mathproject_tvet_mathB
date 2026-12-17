@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_ConversionFormulasForTrigonometricRatios",
+  "publish_status": "candidate_only",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2101282",
+      "textbook_example_id": 2101282,
+      "status": "verified",
+      "problem_type_id": "compare_sine_with_ties",
+      "domain_operation": "compare_sine_with_ties",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101282/generate.py"
+    },
+    {
+      "component_id": "src_2101284",
+      "textbook_example_id": 2101284,
+      "status": "verified",
+      "problem_type_id": "exact_trig_conversion",
+      "domain_operation": "exact_trig_conversion",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101284/generate.py"
+    },
+    {
+      "component_id": "src_2101285",
+      "textbook_example_id": 2101285,
+      "status": "verified",
+      "problem_type_id": "compare_cosine_with_ties",
+      "domain_operation": "compare_cosine_with_ties",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101285/generate.py"
+    },
+    {
+      "component_id": "src_2101286",
+      "textbook_example_id": 2101286,
+      "status": "verified",
+      "problem_type_id": "trig_periodicity_true_false",
+      "domain_operation": "trig_periodicity_true_false",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101286/generate.py"
+    },
+    {
+      "component_id": "src_2101287",
+      "textbook_example_id": 2101287,
+      "status": "verified",
+      "problem_type_id": "trig_parity_true_false",
+      "domain_operation": "trig_parity_true_false",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101287/generate.py"
+    },
+    {
+      "component_id": "src_2101288",
+      "textbook_example_id": 2101288,
+      "status": "verified",
+      "problem_type_id": "compound_shifted_symbolic_trig",
+      "domain_operation": "compound_shifted_symbolic_trig",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101288/generate.py"
+    },
+    {
+      "component_id": "src_2101289",
+      "textbook_example_id": 2101289,
+      "status": "verified",
+      "problem_type_id": "cosine_parameter_reference_angle",
+      "domain_operation": "cosine_parameter_reference_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101289/generate.py"
+    }
+  ]
+}

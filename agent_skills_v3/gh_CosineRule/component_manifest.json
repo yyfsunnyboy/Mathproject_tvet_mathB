@@ -1,0 +1,172 @@
+{
+  "skill_id": "gh_CosineRule",
+  "publish_status": "native_candidate_pending_review",
+  "component_count": 15,
+  "components": [
+    {
+      "component_id": "src_2101306",
+      "textbook_example_id": 2101306,
+      "status": "verified",
+      "problem_type_id": "sas_missing_side",
+      "domain_operation": "sas_missing_side",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101306/generate.py"
+    },
+    {
+      "component_id": "src_2101307",
+      "textbook_example_id": 2101307,
+      "status": "verified",
+      "problem_type_id": "sss_prescribed_and_largest_angle",
+      "domain_operation": "sss_prescribed_and_largest_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "example",
+      "generate_py": "components/src_2101307/generate.py"
+    },
+    {
+      "component_id": "src_2101308",
+      "textbook_example_id": 2101308,
+      "status": "verified",
+      "problem_type_id": "shared_angle_nested_triangles",
+      "domain_operation": "shared_angle_nested_triangles",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101308/generate.py"
+    },
+    {
+      "component_id": "src_2101310",
+      "textbook_example_id": 2101310,
+      "status": "verified",
+      "problem_type_id": "survey_lake_sas_integer",
+      "domain_operation": "survey_lake_sas_integer",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101310/generate.py"
+    },
+    {
+      "component_id": "src_2101312",
+      "textbook_example_id": 2101312,
+      "status": "verified",
+      "problem_type_id": "sas_missing_side",
+      "domain_operation": "sas_missing_side",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101312/generate.py"
+    },
+    {
+      "component_id": "src_2101313",
+      "textbook_example_id": 2101313,
+      "status": "verified",
+      "problem_type_id": "sss_prescribed_and_smallest_angle",
+      "domain_operation": "sss_prescribed_and_smallest_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101313/generate.py"
+    },
+    {
+      "component_id": "src_2101314",
+      "textbook_example_id": 2101314,
+      "status": "verified",
+      "problem_type_id": "sss_median_only",
+      "domain_operation": "sss_median_only",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101314/generate.py"
+    },
+    {
+      "component_id": "src_2101316",
+      "textbook_example_id": 2101316,
+      "status": "verified",
+      "problem_type_id": "survey_hill_sas_integer",
+      "domain_operation": "survey_hill_sas_integer",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101316/generate.py"
+    },
+    {
+      "component_id": "src_2101317",
+      "textbook_example_id": 2101317,
+      "status": "verified",
+      "problem_type_id": "helicopter_orthogonal_ground_range",
+      "domain_operation": "helicopter_orthogonal_ground_range",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101317/generate.py"
+    },
+    {
+      "component_id": "src_2101318",
+      "textbook_example_id": 2101318,
+      "status": "verified",
+      "problem_type_id": "sas_area_and_bisector",
+      "domain_operation": "sas_area_and_bisector",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101318/generate.py"
+    },
+    {
+      "component_id": "src_2101319",
+      "textbook_example_id": 2101319,
+      "status": "verified",
+      "problem_type_id": "sas_missing_side_given_cosine",
+      "domain_operation": "sas_missing_side_given_cosine",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101319/generate.py"
+    },
+    {
+      "component_id": "src_2101320",
+      "textbook_example_id": 2101320,
+      "status": "verified",
+      "problem_type_id": "sss_angle_and_median",
+      "domain_operation": "sss_angle_and_median",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101320/generate.py"
+    },
+    {
+      "component_id": "src_2101329",
+      "textbook_example_id": 2101329,
+      "status": "verified",
+      "problem_type_id": "tf_obtuse_opposite_square",
+      "domain_operation": "tf_obtuse_opposite_square",
+      "presentation_mode": "single_choice",
+      "answer_type": "single_choice",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101329/generate.py"
+    },
+    {
+      "component_id": "src_2101330",
+      "textbook_example_id": 2101330,
+      "status": "verified",
+      "problem_type_id": "tf_acute_from_three_sides",
+      "domain_operation": "tf_acute_from_three_sides",
+      "presentation_mode": "single_choice",
+      "answer_type": "single_choice",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101330/generate.py"
+    },
+    {
+      "component_id": "src_2101332",
+      "textbook_example_id": 2101332,
+      "status": "verified",
+      "problem_type_id": "finger_two_cosine_directions",
+      "domain_operation": "finger_two_cosine_directions",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101332/generate.py"
+    }
+  ]
+}

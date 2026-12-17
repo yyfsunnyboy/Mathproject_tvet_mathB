@@ -1,0 +1,106 @@
+{
+  "skill_id": "gh_SineRule",
+  "publish_status": "native_candidate_pending_review",
+  "component_count": 9,
+  "components": [
+    {
+      "component_id": "src_2101298",
+      "textbook_example_id": 2101298,
+      "status": "verified",
+      "problem_type_id": "sine_aas_and_ssa_two_angles",
+      "domain_operation": "sine_aas_and_ssa_two_angles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "example",
+      "generate_py": "components/src_2101298/generate.py"
+    },
+    {
+      "component_id": "src_2101299",
+      "textbook_example_id": 2101299,
+      "status": "verified",
+      "problem_type_id": "angle_ratio_three_sides",
+      "domain_operation": "angle_ratio_three_sides",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "example",
+      "generate_py": "components/src_2101299/generate.py"
+    },
+    {
+      "component_id": "src_2101301",
+      "textbook_example_id": 2101301,
+      "status": "verified",
+      "problem_type_id": "sine_aas_side_and_radius",
+      "domain_operation": "sine_aas_side_and_radius",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101301/generate.py"
+    },
+    {
+      "component_id": "src_2101302",
+      "textbook_example_id": 2101302,
+      "status": "verified",
+      "problem_type_id": "sine_ratio_actual_perimeter",
+      "domain_operation": "sine_ratio_actual_perimeter",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101302/generate.py"
+    },
+    {
+      "component_id": "src_2101303",
+      "textbook_example_id": 2101303,
+      "status": "verified",
+      "problem_type_id": "car_two_bearings_to_wheel",
+      "domain_operation": "car_two_bearings_to_wheel",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101303/generate.py"
+    },
+    {
+      "component_id": "src_2101304",
+      "textbook_example_id": 2101304,
+      "status": "verified",
+      "problem_type_id": "sine_aas_bc_and_radius",
+      "domain_operation": "sine_aas_bc_and_radius",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101304/generate.py"
+    },
+    {
+      "component_id": "src_2101305",
+      "textbook_example_id": 2101305,
+      "status": "verified",
+      "problem_type_id": "angle_ratio_to_side_ratio",
+      "domain_operation": "angle_ratio_to_side_ratio",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101305/generate.py"
+    },
+    {
+      "component_id": "src_2101327",
+      "textbook_example_id": 2101327,
+      "status": "verified",
+      "problem_type_id": "tf_angle_ratio_side_ratio",
+      "domain_operation": "tf_angle_ratio_side_ratio",
+      "presentation_mode": "single_choice",
+      "answer_type": "single_choice",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101327/generate.py"
+    },
+    {
+      "component_id": "src_2101328",
+      "textbook_example_id": 2101328,
+      "status": "verified",
+      "problem_type_id": "tf_circumradius_side",
+      "domain_operation": "tf_circumradius_side",
+      "presentation_mode": "single_choice",
+      "answer_type": "single_choice",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101328/generate.py"
+    }
+  ]
+}

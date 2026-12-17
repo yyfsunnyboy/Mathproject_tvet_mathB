@@ -75,6 +75,15 @@ def validate_answer_input(user_answer: Any, answer_contract: dict[str, Any] | No
     if user_answer is None:
         return dict(parse_error)
     if isinstance(user_answer, _UNPARSEABLE_TYPES):
+        if (
+            isinstance(answer_contract, dict)
+            and answer_contract.get("checker") == "solution_set_checker"
+            and answer_contract.get("solution_members") == "numbered_selection"
+            and isinstance(user_answer, (list, tuple))
+            and user_answer
+        ):
+            if all(type(item) in (str, int) and str(item).strip() for item in user_answer):
+                return None
         if _allows_structured_answer(answer_contract) and isinstance(user_answer, (dict, list, tuple)):
             if isinstance(user_answer, dict) and not user_answer:
                 return dict(parse_error)

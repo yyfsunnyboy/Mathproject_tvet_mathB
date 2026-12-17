@@ -132,9 +132,37 @@ def _parse_fixed_binary_set(value: object, width: int) -> frozenset[str] | None:
     return members
 
 
+def _parse_numbered_selection(value: object, count: int) -> frozenset[int] | None:
+    """Accept only actual option numbers, not arithmetic, decimals, or duplicates."""
+    from unicodedata import normalize
+
+    if isinstance(value, (list, tuple)):
+        if any(type(item) not in (str, int) for item in value):
+            return None
+        parts = [normalize("NFKC", str(item)).strip() for item in value]
+    elif isinstance(value, str):
+        raw = normalize("NFKC", value).strip()
+        if raw.startswith("{") and raw.endswith("}"):
+            raw = raw[1:-1]
+        parts = [part.strip() for part in re.split(r"[,\u3001]", raw)]
+    else:
+        return None
+    allowed = {str(i) for i in range(1, count + 1)}
+    if not parts or any(part not in allowed for part in parts) or len(parts) != len(set(parts)):
+        return None
+    return frozenset(map(int, parts))
+
+
 def check_solution_set_answer(
     user_answer: object, correct_answer: object, *, answer_contract: dict | None = None
 ) -> bool:
+    if isinstance(answer_contract, dict) and answer_contract.get("solution_members") == "numbered_selection":
+        count = answer_contract.get("selection_count")
+        if type(count) is not int or not 1 <= count <= 20:
+            return False
+        actual = _parse_numbered_selection(user_answer, count)
+        expected = _parse_numbered_selection(correct_answer, count)
+        return actual is not None and expected is not None and actual == expected
     if isinstance(answer_contract, dict) and answer_contract.get("solution_members") == "fixed_binary":
         width = answer_contract.get("binary_width")
         if type(width) is not int:

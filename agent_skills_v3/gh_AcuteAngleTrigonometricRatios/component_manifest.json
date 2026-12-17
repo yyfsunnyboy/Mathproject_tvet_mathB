@@ -1,0 +1,139 @@
+{
+  "skill_id": "gh_AcuteAngleTrigonometricRatios",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 12,
+  "components": [
+    {
+      "component_id": "src_2101215",
+      "textbook_example_id": 2101215,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_ratios_from_triangle_sides",
+      "domain_operation": "gh_math2_acute_ratios_from_triangle_sides",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101215/generate.py"
+    },
+    {
+      "component_id": "src_2101216",
+      "textbook_example_id": 2101216,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_ratios_from_sine",
+      "domain_operation": "gh_math2_acute_ratios_from_sine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101216/generate.py"
+    },
+    {
+      "component_id": "src_2101217",
+      "textbook_example_id": 2101217,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_shared_diagonal",
+      "domain_operation": "gh_math2_trig_shared_diagonal",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101217/generate.py"
+    },
+    {
+      "component_id": "src_2101218",
+      "textbook_example_id": 2101218,
+      "status": "verified",
+      "problem_type_id": "gh_math2_special_sines_and_inverse_angle",
+      "domain_operation": "gh_math2_special_sines_and_inverse_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101218/generate.py"
+    },
+    {
+      "component_id": "src_2101219",
+      "textbook_example_id": 2101219,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_read_three_triangles",
+      "domain_operation": "gh_math2_trig_read_three_triangles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101219/generate.py"
+    },
+    {
+      "component_id": "src_2101220",
+      "textbook_example_id": 2101220,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_ratios_from_cosine",
+      "domain_operation": "gh_math2_acute_ratios_from_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101220/generate.py"
+    },
+    {
+      "component_id": "src_2101221",
+      "textbook_example_id": 2101221,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_altitude_cosine_tangent",
+      "domain_operation": "gh_math2_trig_altitude_cosine_tangent",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101221/generate.py"
+    },
+    {
+      "component_id": "src_2101222",
+      "textbook_example_id": 2101222,
+      "status": "verified",
+      "problem_type_id": "gh_math2_special_angle_table_and_decimal",
+      "domain_operation": "gh_math2_special_angle_table_and_decimal",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101222/generate.py"
+    },
+    {
+      "component_id": "src_2101223",
+      "textbook_example_id": 2101223,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_sine_range_statement",
+      "domain_operation": "gh_math2_acute_sine_range_statement",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101223/generate.py"
+    },
+    {
+      "component_id": "src_2101224",
+      "textbook_example_id": 2101224,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_complement_tangent_statement",
+      "domain_operation": "gh_math2_acute_complement_tangent_statement",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101224/generate.py"
+    },
+    {
+      "component_id": "src_2101225",
+      "textbook_example_id": 2101225,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_altitude_projection_select",
+      "domain_operation": "gh_math2_trig_altitude_projection_select",
+      "presentation_mode": "multi_choice",
+      "answer_type": "multi_choice",
+      "source_kind": "example",
+      "generate_py": "components/src_2101225/generate.py"
+    },
+    {
+      "component_id": "src_2101226",
+      "textbook_example_id": 2101226,
+      "status": "verified",
+      "problem_type_id": "gh_math2_special_angles_product_and_square_sum",
+      "domain_operation": "gh_math2_special_angles_product_and_square_sum",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101226/generate.py"
+    }
+  ]
+}

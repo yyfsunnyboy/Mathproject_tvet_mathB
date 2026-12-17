@@ -1,0 +1,216 @@
+{
+  "skill_id": "gh_BasicTrigonometricIdentities",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 19,
+  "components": [
+    {
+      "component_id": "src_2101227",
+      "textbook_example_id": 2101227,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_cofunction_and_reciprocal_identities",
+      "domain_operation": "gh_math2_acute_cofunction_and_reciprocal_identities",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101227/generate.py"
+    },
+    {
+      "component_id": "src_2101228",
+      "textbook_example_id": 2101228,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_sum_to_product_and_cube_sum",
+      "domain_operation": "gh_math2_acute_sum_to_product_and_cube_sum",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101228/generate.py"
+    },
+    {
+      "component_id": "src_2101229",
+      "textbook_example_id": 2101229,
+      "status": "verified",
+      "problem_type_id": "gh_math2_parallel_sun_rays_shadow_height",
+      "domain_operation": "gh_math2_parallel_sun_rays_shadow_height",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101229/generate.py"
+    },
+    {
+      "component_id": "src_2101230",
+      "textbook_example_id": 2101230,
+      "status": "verified",
+      "problem_type_id": "gh_math2_sign_top_bottom_elevations",
+      "domain_operation": "gh_math2_sign_top_bottom_elevations",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101230/generate.py"
+    },
+    {
+      "component_id": "src_2101231",
+      "textbook_example_id": 2101231,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_complement_identity_select",
+      "domain_operation": "gh_math2_trig_complement_identity_select",
+      "presentation_mode": "multi_choice",
+      "answer_type": "multi_choice",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101231/generate.py"
+    },
+    {
+      "component_id": "src_2101232",
+      "textbook_example_id": 2101232,
+      "status": "verified",
+      "problem_type_id": "gh_math2_paired_complement_and_reciprocal_squares",
+      "domain_operation": "gh_math2_paired_complement_and_reciprocal_squares",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101232/generate.py"
+    },
+    {
+      "component_id": "src_2101233",
+      "textbook_example_id": 2101233,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_difference_to_product_sum_and_cube_difference",
+      "domain_operation": "gh_math2_acute_difference_to_product_sum_and_cube_difference",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101233/generate.py"
+    },
+    {
+      "component_id": "src_2101234",
+      "textbook_example_id": 2101234,
+      "status": "verified",
+      "problem_type_id": "gh_math2_slope_rise_floor_choice",
+      "domain_operation": "gh_math2_slope_rise_floor_choice",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101234/generate.py"
+    },
+    {
+      "component_id": "src_2101235",
+      "textbook_example_id": 2101235,
+      "status": "verified",
+      "problem_type_id": "gh_math2_two_observation_positions_height",
+      "domain_operation": "gh_math2_two_observation_positions_height",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101235/generate.py"
+    },
+    {
+      "component_id": "src_2101236",
+      "textbook_example_id": 2101236,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_sin_cos_square_statement",
+      "domain_operation": "gh_math2_acute_sin_cos_square_statement",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101236/generate.py"
+    },
+    {
+      "component_id": "src_2101237",
+      "textbook_example_id": 2101237,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_complementary_sine_square_statement",
+      "domain_operation": "gh_math2_acute_complementary_sine_square_statement",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101237/generate.py"
+    },
+    {
+      "component_id": "src_2101238",
+      "textbook_example_id": 2101238,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_ratios_from_cosine",
+      "domain_operation": "gh_math2_acute_ratios_from_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101238/generate.py"
+    },
+    {
+      "component_id": "src_2101239",
+      "textbook_example_id": 2101239,
+      "status": "verified",
+      "problem_type_id": "gh_math2_binomial_cancellation_and_cofunction_product",
+      "domain_operation": "gh_math2_binomial_cancellation_and_cofunction_product",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101239/generate.py"
+    },
+    {
+      "component_id": "src_2101240",
+      "textbook_example_id": 2101240,
+      "status": "verified",
+      "problem_type_id": "gh_math2_acute_sum_to_reciprocal_ratios",
+      "domain_operation": "gh_math2_acute_sum_to_reciprocal_ratios",
+      "presentation_mode": "short_answer",
+      "answer_type": "rational",
+      "source_kind": "example",
+      "generate_py": "components/src_2101240/generate.py"
+    },
+    {
+      "component_id": "src_2101241",
+      "textbook_example_id": 2101241,
+      "status": "verified",
+      "problem_type_id": "gh_math2_reverse_bridge_horizontal_extension",
+      "domain_operation": "gh_math2_reverse_bridge_horizontal_extension",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101241/generate.py"
+    },
+    {
+      "component_id": "src_2101242",
+      "textbook_example_id": 2101242,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_altitude_two_sines",
+      "domain_operation": "gh_math2_trig_altitude_two_sines",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101242/generate.py"
+    },
+    {
+      "component_id": "src_2101243",
+      "textbook_example_id": 2101243,
+      "status": "verified",
+      "problem_type_id": "gh_math2_trig_angle_bisector_construction",
+      "domain_operation": "gh_math2_trig_angle_bisector_construction",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101243/generate.py"
+    },
+    {
+      "component_id": "src_2101244",
+      "textbook_example_id": 2101244,
+      "status": "verified",
+      "problem_type_id": "gh_math2_symbolic_acute_sine_to_cosine_tangent",
+      "domain_operation": "gh_math2_symbolic_acute_sine_to_cosine_tangent",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101244/generate.py"
+    },
+    {
+      "component_id": "src_2101245",
+      "textbook_example_id": 2101245,
+      "status": "verified",
+      "problem_type_id": "gh_math2_from_two_depressions_tree_height",
+      "domain_operation": "gh_math2_from_two_depressions_tree_height",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101245/generate.py"
+    }
+  ]
+}

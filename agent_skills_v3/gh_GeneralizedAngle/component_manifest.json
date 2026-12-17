@@ -1,0 +1,106 @@
+{
+  "skill_id": "gh_GeneralizedAngle",
+  "publish_status": "candidate_only",
+  "component_count": 9,
+  "components": [
+    {
+      "component_id": "src_2101247",
+      "textbook_example_id": 2101247,
+      "status": "verified",
+      "problem_type_id": "robot_heading_and_two_movements",
+      "domain_operation": "robot_heading_and_two_movements",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101247/generate.py"
+    },
+    {
+      "component_id": "src_2101249",
+      "textbook_example_id": 2101249,
+      "status": "verified",
+      "problem_type_id": "coterminal_selection",
+      "domain_operation": "coterminal_selection",
+      "presentation_mode": "short_answer",
+      "answer_type": "solution_set",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101249/generate.py"
+    },
+    {
+      "component_id": "src_2101250",
+      "textbook_example_id": 2101250,
+      "status": "verified",
+      "problem_type_id": "quadrant_of_angles",
+      "domain_operation": "quadrant_of_angles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101250/generate.py"
+    },
+    {
+      "component_id": "src_2101251",
+      "textbook_example_id": 2101251,
+      "status": "verified",
+      "problem_type_id": "robot_same_command",
+      "domain_operation": "robot_same_command",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101251/generate.py"
+    },
+    {
+      "component_id": "src_2101252",
+      "textbook_example_id": 2101252,
+      "status": "verified",
+      "problem_type_id": "coterminal_true_false",
+      "domain_operation": "coterminal_true_false",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101252/generate.py"
+    },
+    {
+      "component_id": "src_2101253",
+      "textbook_example_id": 2101253,
+      "status": "verified",
+      "problem_type_id": "quadrant_statement",
+      "domain_operation": "quadrant_statement",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101253/generate.py"
+    },
+    {
+      "component_id": "src_2101254",
+      "textbook_example_id": 2101254,
+      "status": "verified",
+      "problem_type_id": "quadrant_from_signs_statement",
+      "domain_operation": "quadrant_from_signs_statement",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101254/generate.py"
+    },
+    {
+      "component_id": "src_2101256",
+      "textbook_example_id": 2101256,
+      "status": "verified",
+      "problem_type_id": "positive_trig_selection",
+      "domain_operation": "positive_trig_selection",
+      "presentation_mode": "short_answer",
+      "answer_type": "solution_set",
+      "source_kind": "example",
+      "generate_py": "components/src_2101256/generate.py"
+    },
+    {
+      "component_id": "src_2101258",
+      "textbook_example_id": 2101258,
+      "status": "verified",
+      "problem_type_id": "half_angle_quadrant_set",
+      "domain_operation": "half_angle_quadrant_set",
+      "presentation_mode": "short_answer",
+      "answer_type": "solution_set",
+      "source_kind": "example",
+      "generate_py": "components/src_2101258/generate.py"
+    }
+  ]
+}

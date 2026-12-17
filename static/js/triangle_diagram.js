@@ -24,7 +24,39 @@
             && spec.side_vertices && typeof spec.side_vertices === 'object';
     }
 
+    function createGhU12Svg(spec) {
+        const allowed = ['shared_angle_nested_triangles', 'finger_two_cosine_directions',
+            'square_and_right_triangle', 'clock_diagram_orientation'];
+        if (!allowed.includes(spec.kind) || !spec.points || !Array.isArray(spec.segments)) return '';
+        const items = Object.entries(spec.points);
+        if (items.length < 3 || items.length > 7 || items.some(([key, p]) =>
+            !/^[A-EOM]$/.test(key) || !Array.isArray(p) || p.length !== 2 ||
+                !p.every(x => Number.isFinite(x) && Math.abs(x) < 10000))) return '';
+        const clock = spec.kind === 'clock_diagram_orientation';
+        let minX = Math.min(...items.map(([, xy]) => xy[0])), maxX = Math.max(...items.map(([, xy]) => xy[0]));
+        let minY = Math.min(...items.map(([, xy]) => xy[1])), maxY = Math.max(...items.map(([, xy]) => xy[1]));
+        if (clock) { minX = minY = -5; maxX = maxY = 5; }
+        const scale = Math.min(300 / Math.max(1, maxX - minX), 158 / Math.max(1, maxY - minY));
+        const transform = ([x,y]) => [180+scale*(x-(minX+maxX)/2),109-scale*(y-(minY+maxY)/2)];
+        const pts = Object.fromEntries(items.map(([key, xy]) => [key, transform(xy)]));
+        if (spec.segments.length < 2 || spec.segments.length > 9 || spec.segments.some(pair =>
+            !Array.isArray(pair) || pair.length !== 2 || pair.some(key => !Object.prototype.hasOwnProperty.call(pts,key)))) return '';
+        const line = ([x1,y1],[x2,y2], style='') => '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" '+style+'/>';
+        const finger = spec.kind === 'finger_two_cosine_directions';
+        const circles = clock ? '<circle cx="180" cy="109" r="79" fill="none" stroke="#64748b" stroke-width="2"/>' : '';
+        const fingers = finger ? spec.segments.map(([a,b]) =>
+            line(pts[a],pts[b],'stroke="#fdba74" stroke-width="16" stroke-linecap="round"')).join('') : '';
+        const edges = spec.segments.map(([a,b]) => line(pts[a],pts[b],clock && b==='A' ?
+            'stroke="#64748b" stroke-dasharray="4 5"' : 'stroke="#1e3a8a"')).join('');
+        const labels = items.map(([k]) => {
+            const [x,y]=pts[k]; const label=clock && k==='A' ? 'A（12）' : k;
+            return '<circle cx="'+x+'" cy="'+y+'" r="3.2" fill="#1e3a8a"/><text x="'+(x+(x>=180?7:-13))+'" y="'+(y+(y>=109?17:-10))+'">'+label+'</text>';
+        }).join('');
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="題目幾何示意（不按比例）"><g stroke-width="2.5" font-family="sans-serif" font-size="15">'+circles+fingers+edges+labels+
+            '<text x="12" y="211" fill="#475569" stroke="none">示意圖（不按比例）</text></g></svg>';
+    }
     function createSvgMarkup(spec) {
+        if (spec && spec.version === 1 && spec.type === 'gh_u12_geometry') return createGhU12Svg(spec);
         if (!isTriangleSpec(spec)) return '';
         const parameters = spec.parameters || {};
         const angles = parameters.angles_deg || {};

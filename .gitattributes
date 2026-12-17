@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Preserve the exact teacher-approved V3 package bytes for SHA-256 verification.
+core/domain/promoted/gh_math2_unit10_candidate/** -text
+core/domain/promoted/gh_math2_unit11_trigonometry/** -text
+core/domain/promoted/general_high_math2_triangle/** -text

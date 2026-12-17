@@ -1,0 +1,260 @@
+{
+  "skill_id": "gh_TrigonometricRatiosOfGeneralizedAngles",
+  "publish_status": "candidate_only",
+  "component_count": 23,
+  "components": [
+    {
+      "component_id": "src_2101255",
+      "textbook_example_id": 2101255,
+      "status": "verified",
+      "problem_type_id": "two_points_trig_ratios",
+      "domain_operation": "two_points_trig_ratios",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101255/generate.py"
+    },
+    {
+      "component_id": "src_2101257",
+      "textbook_example_id": 2101257,
+      "status": "verified",
+      "problem_type_id": "cosine_from_sine_and_quadrant",
+      "domain_operation": "cosine_from_sine_and_quadrant",
+      "presentation_mode": "short_answer",
+      "answer_type": "numeric_or_radical",
+      "source_kind": "example",
+      "generate_py": "components/src_2101257/generate.py"
+    },
+    {
+      "component_id": "src_2101259",
+      "textbook_example_id": 2101259,
+      "status": "verified",
+      "problem_type_id": "trig_ratios_from_point",
+      "domain_operation": "trig_ratios_from_point",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101259/generate.py"
+    },
+    {
+      "component_id": "src_2101260",
+      "textbook_example_id": 2101260,
+      "status": "verified",
+      "problem_type_id": "exact_positive_reference_angle",
+      "domain_operation": "exact_positive_reference_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101260/generate.py"
+    },
+    {
+      "component_id": "src_2101261",
+      "textbook_example_id": 2101261,
+      "status": "verified",
+      "problem_type_id": "exact_negative_reference_angle",
+      "domain_operation": "exact_negative_reference_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101261/generate.py"
+    },
+    {
+      "component_id": "src_2101262",
+      "textbook_example_id": 2101262,
+      "status": "verified",
+      "problem_type_id": "trig_axis_values",
+      "domain_operation": "trig_axis_values",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101262/generate.py"
+    },
+    {
+      "component_id": "src_2101263",
+      "textbook_example_id": 2101263,
+      "status": "verified",
+      "problem_type_id": "exact_revolution_reduction",
+      "domain_operation": "exact_revolution_reduction",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101263/generate.py"
+    },
+    {
+      "component_id": "src_2101264",
+      "textbook_example_id": 2101264,
+      "status": "verified",
+      "problem_type_id": "calculator_sine_cosine_pair",
+      "domain_operation": "calculator_sine_cosine_pair",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101264/generate.py"
+    },
+    {
+      "component_id": "src_2101265",
+      "textbook_example_id": 2101265,
+      "status": "verified",
+      "problem_type_id": "remaining_trig_ratios",
+      "domain_operation": "remaining_trig_ratios",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101265/generate.py"
+    },
+    {
+      "component_id": "src_2101266",
+      "textbook_example_id": 2101266,
+      "status": "verified",
+      "problem_type_id": "exact_trig_conversion",
+      "domain_operation": "exact_trig_conversion",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101266/generate.py"
+    },
+    {
+      "component_id": "src_2101267",
+      "textbook_example_id": 2101267,
+      "status": "verified",
+      "problem_type_id": "two_points_trig_ratios",
+      "domain_operation": "two_points_trig_ratios",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101267/generate.py"
+    },
+    {
+      "component_id": "src_2101268",
+      "textbook_example_id": 2101268,
+      "status": "verified",
+      "problem_type_id": "exact_positive_reference_angle",
+      "domain_operation": "exact_positive_reference_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101268/generate.py"
+    },
+    {
+      "component_id": "src_2101269",
+      "textbook_example_id": 2101269,
+      "status": "verified",
+      "problem_type_id": "exact_negative_reference_angle",
+      "domain_operation": "exact_negative_reference_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101269/generate.py"
+    },
+    {
+      "component_id": "src_2101270",
+      "textbook_example_id": 2101270,
+      "status": "verified",
+      "problem_type_id": "axis_trig_table",
+      "domain_operation": "axis_trig_table",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101270/generate.py"
+    },
+    {
+      "component_id": "src_2101271",
+      "textbook_example_id": 2101271,
+      "status": "verified",
+      "problem_type_id": "exact_revolution_reduction",
+      "domain_operation": "exact_revolution_reduction",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101271/generate.py"
+    },
+    {
+      "component_id": "src_2101272",
+      "textbook_example_id": 2101272,
+      "status": "verified",
+      "problem_type_id": "calculator_trig_rounding",
+      "domain_operation": "calculator_trig_rounding",
+      "presentation_mode": "short_answer",
+      "answer_type": "rational",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101272/generate.py"
+    },
+    {
+      "component_id": "src_2101273",
+      "textbook_example_id": 2101273,
+      "status": "verified",
+      "problem_type_id": "quadrant_from_sign_pair",
+      "domain_operation": "quadrant_from_sign_pair",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101273/generate.py"
+    },
+    {
+      "component_id": "src_2101274",
+      "textbook_example_id": 2101274,
+      "status": "verified",
+      "problem_type_id": "remaining_trig_given_sine",
+      "domain_operation": "remaining_trig_given_sine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101274/generate.py"
+    },
+    {
+      "component_id": "src_2101275",
+      "textbook_example_id": 2101275,
+      "status": "verified",
+      "problem_type_id": "exact_mixed_angle_four",
+      "domain_operation": "exact_mixed_angle_four",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101275/generate.py"
+    },
+    {
+      "component_id": "src_2101276",
+      "textbook_example_id": 2101276,
+      "status": "verified",
+      "problem_type_id": "compound_exact_trig_subexpressions",
+      "domain_operation": "compound_exact_trig_subexpressions",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101276/generate.py"
+    },
+    {
+      "component_id": "src_2101277",
+      "textbook_example_id": 2101277,
+      "status": "verified",
+      "problem_type_id": "compare_sine_with_ties",
+      "domain_operation": "compare_sine_with_ties",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101277/generate.py"
+    },
+    {
+      "component_id": "src_2101278",
+      "textbook_example_id": 2101278,
+      "status": "verified",
+      "problem_type_id": "trig_equality_given_linear_combination",
+      "domain_operation": "trig_equality_given_linear_combination",
+      "presentation_mode": "short_answer",
+      "answer_type": "rational",
+      "source_kind": "example",
+      "generate_py": "components/src_2101278/generate.py"
+    },
+    {
+      "component_id": "src_2101279",
+      "textbook_example_id": 2101279,
+      "status": "verified",
+      "problem_type_id": "shifted_ratios_from_known_sine",
+      "domain_operation": "shifted_ratios_from_known_sine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101279/generate.py"
+    }
+  ]
+}

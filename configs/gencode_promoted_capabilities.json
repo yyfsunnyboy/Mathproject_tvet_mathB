@@ -4837,6 +4837,3087 @@
         }
       }
     },
+    "general_high.math2_trigonometry": {
+      "approved_by": "葉士瑋",
+      "bundle_sha256": "5e7ad3c3665f767256c355ca9e8697a4f2bec9db6cb888e963c9326336065f32",
+      "capabilities": [
+        "gh_math2_acute_cofunction_and_reciprocal_identities",
+        "gh_math2_acute_complement_tangent_statement",
+        "gh_math2_acute_complementary_sine_square_statement",
+        "gh_math2_acute_difference_to_product_sum_and_cube_difference",
+        "gh_math2_acute_ratios_from_cosine",
+        "gh_math2_acute_ratios_from_sine",
+        "gh_math2_acute_ratios_from_triangle_sides",
+        "gh_math2_acute_sin_cos_square_statement",
+        "gh_math2_acute_sine_range_statement",
+        "gh_math2_acute_sum_to_product_and_cube_sum",
+        "gh_math2_acute_sum_to_reciprocal_ratios",
+        "gh_math2_binomial_cancellation_and_cofunction_product",
+        "gh_math2_from_two_depressions_tree_height",
+        "gh_math2_paired_complement_and_reciprocal_squares",
+        "gh_math2_parallel_sun_rays_shadow_height",
+        "gh_math2_reverse_bridge_horizontal_extension",
+        "gh_math2_sign_top_bottom_elevations",
+        "gh_math2_slope_rise_floor_choice",
+        "gh_math2_special_angle_table_and_decimal",
+        "gh_math2_special_angles_product_and_square_sum",
+        "gh_math2_special_sines_and_inverse_angle",
+        "gh_math2_symbolic_acute_sine_to_cosine_tangent",
+        "gh_math2_trig_altitude_cosine_tangent",
+        "gh_math2_trig_altitude_projection_select",
+        "gh_math2_trig_altitude_two_sines",
+        "gh_math2_trig_angle_bisector_construction",
+        "gh_math2_trig_complement_identity_select",
+        "gh_math2_trig_read_three_triangles",
+        "gh_math2_trig_shared_diagonal",
+        "gh_math2_two_observation_positions_height"
+      ],
+      "domain_module": "core.domain.promoted.gh_math2_unit10_candidate.domain",
+      "entrypoint": "build",
+      "operations": {
+        "gh_math2_acute_cofunction_and_reciprocal_identities": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_cofunction_and_reciprocal_identities"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_complement_tangent_statement": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_complement_tangent_statement"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_complementary_sine_square_statement": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_complementary_sine_square_statement"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_difference_to_product_sum_and_cube_difference": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_difference_to_product_sum_and_cube_difference"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_ratios_from_cosine": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_ratios_from_cosine"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_ratios_from_sine": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_ratios_from_sine"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_ratios_from_triangle_sides": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_ratios_from_triangle_sides"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_sin_cos_square_statement": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_sin_cos_square_statement"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_sine_range_statement": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_sine_range_statement"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_sum_to_product_and_cube_sum": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_sum_to_product_and_cube_sum"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_acute_sum_to_reciprocal_ratios": {
+          "checker_keys": [
+            "rational_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_acute_sum_to_reciprocal_ratios"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "rational"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_binomial_cancellation_and_cofunction_product": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_binomial_cancellation_and_cofunction_product"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_from_two_depressions_tree_height": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_from_two_depressions_tree_height"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_paired_complement_and_reciprocal_squares": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_paired_complement_and_reciprocal_squares"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_parallel_sun_rays_shadow_height": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_parallel_sun_rays_shadow_height"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_reverse_bridge_horizontal_extension": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_reverse_bridge_horizontal_extension"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_sign_top_bottom_elevations": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_sign_top_bottom_elevations"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_slope_rise_floor_choice": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_slope_rise_floor_choice"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_special_angle_table_and_decimal": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_special_angle_table_and_decimal"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_special_angles_product_and_square_sum": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_special_angles_product_and_square_sum"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_special_sines_and_inverse_angle": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_special_sines_and_inverse_angle"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_symbolic_acute_sine_to_cosine_tangent": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_symbolic_acute_sine_to_cosine_tangent"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_altitude_cosine_tangent": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_altitude_cosine_tangent"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_altitude_projection_select": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_altitude_projection_select"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_altitude_two_sines": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_altitude_two_sines"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_angle_bisector_construction": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_angle_bisector_construction"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_complement_identity_select": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_complement_identity_select"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_read_three_triangles": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_read_three_triangles"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_trig_shared_diagonal": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_trig_shared_diagonal"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "gh_math2_two_observation_positions_height": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit10_candidate.domain.adapt",
+          "provided_capabilities": [
+            "gh_math2_two_observation_positions_height"
+          ],
+          "runtime_contract": "general_high_math2_u10_v1",
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "acute.py": "a537ce7f1d1d6e4ffaf9ef25089b8f48cc18262fc4059e444919a9dbe97b4ae9",
+        "domain.py": "cafc2d11d16a2fde7342dfe4aac7596fca3c4c2a9fd28ac4de8a81108df93303",
+        "figures.py": "d69a138969b61f362e666ec5b4b2dcc660ab04d8254052fffc3e6fd0b9411687",
+        "multipick.py": "74f8c8dd6bdf8112735054616092d1fbc20153011d4e96e34ea95b4067716f1f"
+      },
+      "package_import": "core.domain.promoted.gh_math2_unit10_candidate",
+      "package_name": "gh_math2_unit10_candidate",
+      "proposal_id": "gh-math2-u10",
+      "proposal_revision": "ee94cb4b353ce8a8c6e2143974393343c7d3b74de6f9e0f017aa32c9e51bfa14",
+      "registry_revision": "promoted-5e7ad3c3665f",
+      "skill_bindings": {
+        "gh_AcuteAngleTrigonometricRatios": {
+          "allowed_operations": [
+            "gh_math2_acute_ratios_from_triangle_sides",
+            "gh_math2_acute_ratios_from_sine",
+            "gh_math2_trig_shared_diagonal",
+            "gh_math2_special_sines_and_inverse_angle",
+            "gh_math2_trig_read_three_triangles",
+            "gh_math2_acute_ratios_from_cosine",
+            "gh_math2_trig_altitude_cosine_tangent",
+            "gh_math2_special_angle_table_and_decimal",
+            "gh_math2_acute_sine_range_statement",
+            "gh_math2_acute_complement_tangent_statement",
+            "gh_math2_trig_altitude_projection_select",
+            "gh_math2_special_angles_product_and_square_sum"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_BasicTrigonometricIdentities": {
+          "allowed_operations": [
+            "gh_math2_acute_cofunction_and_reciprocal_identities",
+            "gh_math2_acute_sum_to_product_and_cube_sum",
+            "gh_math2_parallel_sun_rays_shadow_height",
+            "gh_math2_sign_top_bottom_elevations",
+            "gh_math2_trig_complement_identity_select",
+            "gh_math2_paired_complement_and_reciprocal_squares",
+            "gh_math2_acute_difference_to_product_sum_and_cube_difference",
+            "gh_math2_slope_rise_floor_choice",
+            "gh_math2_two_observation_positions_height",
+            "gh_math2_acute_sin_cos_square_statement",
+            "gh_math2_acute_complementary_sine_square_statement",
+            "gh_math2_acute_ratios_from_cosine",
+            "gh_math2_binomial_cancellation_and_cofunction_product",
+            "gh_math2_acute_sum_to_reciprocal_ratios",
+            "gh_math2_reverse_bridge_horizontal_extension",
+            "gh_math2_trig_altitude_two_sines",
+            "gh_math2_trig_angle_bisector_construction",
+            "gh_math2_symbolic_acute_sine_to_cosine_tangent",
+            "gh_math2_from_two_depressions_tree_height"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
+    "general_high.trigonometry_generalized_angles": {
+      "approved_by": "葉士瑋",
+      "bundle_sha256": "34178c1d04d8aaff529acdc6cddabbf0f42be21ca228cef9a02631b014b26591",
+      "capabilities": [
+        "axis_trig_table",
+        "calculator_sine_cosine_pair",
+        "calculator_trig_rounding",
+        "compare_cosine_with_ties",
+        "compare_sine_with_ties",
+        "compound_exact_trig_subexpressions",
+        "compound_shifted_symbolic_trig",
+        "cosine_from_sine_and_quadrant",
+        "cosine_parameter_reference_angle",
+        "coterminal_selection",
+        "coterminal_true_false",
+        "exact_mixed_angle_four",
+        "exact_negative_reference_angle",
+        "exact_positive_reference_angle",
+        "exact_revolution_reduction",
+        "exact_trig_conversion",
+        "half_angle_quadrant_set",
+        "positive_trig_selection",
+        "quadrant_from_sign_pair",
+        "quadrant_from_signs_statement",
+        "quadrant_of_angles",
+        "quadrant_statement",
+        "rect_polar_axis_reverse",
+        "rectangular_polar_conversion",
+        "remaining_trig_given_sine",
+        "remaining_trig_ratios",
+        "robot_heading_and_two_movements",
+        "robot_same_command",
+        "shifted_ratios_from_known_sine",
+        "trig_axis_values",
+        "trig_equality_given_linear_combination",
+        "trig_parity_true_false",
+        "trig_periodicity_true_false",
+        "trig_ratios_from_point",
+        "two_points_trig_ratios"
+      ],
+      "domain_module": "core.domain.promoted.gh_math2_unit11_trigonometry.domain",
+      "entrypoint": "build",
+      "operations": {
+        "axis_trig_table": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "axis_trig_table"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "calculator_sine_cosine_pair": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "calculator_sine_cosine_pair"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "calculator_trig_rounding": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "calculator_trig_rounding"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "compare_cosine_with_ties": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "compare_cosine_with_ties"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "compare_sine_with_ties": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "compare_sine_with_ties"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "compound_exact_trig_subexpressions": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "compound_exact_trig_subexpressions"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "compound_shifted_symbolic_trig": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "compound_shifted_symbolic_trig"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "cosine_from_sine_and_quadrant": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "cosine_from_sine_and_quadrant"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "cosine_parameter_reference_angle": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "cosine_parameter_reference_angle"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "coterminal_selection": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "coterminal_selection"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "coterminal_true_false": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "coterminal_true_false"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "exact_mixed_angle_four": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "exact_mixed_angle_four"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "exact_negative_reference_angle": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "exact_negative_reference_angle"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "exact_positive_reference_angle": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "exact_positive_reference_angle"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "exact_revolution_reduction": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "exact_revolution_reduction"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "exact_trig_conversion": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "exact_trig_conversion"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "half_angle_quadrant_set": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "half_angle_quadrant_set"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "positive_trig_selection": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "positive_trig_selection"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "quadrant_from_sign_pair": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "quadrant_from_sign_pair"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "quadrant_from_signs_statement": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "quadrant_from_signs_statement"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "quadrant_of_angles": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "quadrant_of_angles"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "quadrant_statement": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "quadrant_statement"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "rect_polar_axis_reverse": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "rect_polar_axis_reverse"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "rectangular_polar_conversion": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "rectangular_polar_conversion"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "remaining_trig_given_sine": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "remaining_trig_given_sine"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "remaining_trig_ratios": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "remaining_trig_ratios"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "robot_heading_and_two_movements": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "robot_heading_and_two_movements"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "robot_same_command": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "robot_same_command"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "shifted_ratios_from_known_sine": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "shifted_ratios_from_known_sine"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "trig_axis_values": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "trig_axis_values"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "trig_equality_given_linear_combination": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "trig_equality_given_linear_combination"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "trig_parity_true_false": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "trig_parity_true_false"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "trig_periodicity_true_false": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "trig_periodicity_true_false"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "trig_ratios_from_point": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "trig_ratios_from_point"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "two_points_trig_ratios": {
+          "checker_keys": [
+            "rational_checker",
+            "expression_checker",
+            "multi_part_answer_checker",
+            "text_checker",
+            "choice_label_checker",
+            "solution_set_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.gh_math2_unit11_trigonometry.domain.adapt",
+          "provided_capabilities": [
+            "two_points_trig_ratios"
+          ],
+          "runtime_contract": "u11_exact_v1",
+          "supported_answer_types": [
+            "rational",
+            "multi_part",
+            "expression",
+            "numeric_or_radical",
+            "text",
+            "single_choice",
+            "choice_label",
+            "solution_set"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        }
+      },
+      "package_files": {
+        "__init__.py": "1d13ffb8617e38bf58cad6a0c8511ef29c0fc4fbb4d0525819bf57c8ea5d065a",
+        "domain.py": "69b9d4bc93d4dd63a152f64ead27795bc000301211dc689a491efe65bdeecb03"
+      },
+      "package_import": "core.domain.promoted.gh_math2_unit11_trigonometry",
+      "package_name": "gh_math2_unit11_trigonometry",
+      "proposal_id": "gh-math2-u11-exact-source-candidate",
+      "proposal_revision": "69b9d4bc93d4dd63a152f64ead27795bc000301211dc689a491efe65bdeecb03",
+      "registry_revision": "promoted-34178c1d04d8",
+      "skill_bindings": {
+        "gh_ConversionBetweenRectangularAndPolarCoordinates": {
+          "allowed_operations": [
+            "rect_polar_axis_reverse",
+            "rectangular_polar_conversion"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_ConversionFormulasForTrigonometricRatios": {
+          "allowed_operations": [
+            "compare_cosine_with_ties",
+            "compare_sine_with_ties",
+            "compound_shifted_symbolic_trig",
+            "cosine_parameter_reference_angle",
+            "exact_trig_conversion",
+            "trig_parity_true_false",
+            "trig_periodicity_true_false"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_GeneralizedAngle": {
+          "allowed_operations": [
+            "coterminal_selection",
+            "coterminal_true_false",
+            "half_angle_quadrant_set",
+            "positive_trig_selection",
+            "quadrant_from_signs_statement",
+            "quadrant_of_angles",
+            "quadrant_statement",
+            "robot_heading_and_two_movements",
+            "robot_same_command"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_TrigonometricRatiosOfGeneralizedAngles": {
+          "allowed_operations": [
+            "axis_trig_table",
+            "calculator_sine_cosine_pair",
+            "calculator_trig_rounding",
+            "compare_sine_with_ties",
+            "compound_exact_trig_subexpressions",
+            "cosine_from_sine_and_quadrant",
+            "exact_mixed_angle_four",
+            "exact_negative_reference_angle",
+            "exact_positive_reference_angle",
+            "exact_revolution_reduction",
+            "exact_trig_conversion",
+            "quadrant_from_sign_pair",
+            "remaining_trig_given_sine",
+            "remaining_trig_ratios",
+            "shifted_ratios_from_known_sine",
+            "trig_axis_values",
+            "trig_equality_given_linear_combination",
+            "trig_ratios_from_point",
+            "two_points_trig_ratios"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
+    "geometry.general_high_triangle_calculation": {
+      "approved_by": "葉士瑋",
+      "bundle_sha256": "a19fbf2a7c52bdba0465f3f2dd2b346111dbfdf8890e94876e5f248013e8f22a",
+      "capabilities": [
+        "angle_ratio_three_sides",
+        "angle_ratio_to_side_ratio",
+        "car_two_bearings_to_wheel",
+        "clock_diagram_orientation",
+        "cyclic_quad_diagonal",
+        "finger_two_cosine_directions",
+        "helicopter_orthogonal_ground_range",
+        "heron_area",
+        "internal_bisector_sas_length",
+        "line_angle_pair",
+        "orthogonal_sight_mountain_height",
+        "point_angle_line_equation",
+        "sas_area_and_bisector",
+        "sas_area_exact_and_integer",
+        "sas_area_exact_and_rounded",
+        "sas_missing_side",
+        "sas_missing_side_given_cosine",
+        "shared_angle_nested_triangles",
+        "sine_aas_and_ssa_two_angles",
+        "sine_aas_bc_and_radius",
+        "sine_aas_side_and_radius",
+        "sine_ratio_actual_perimeter",
+        "slopes_and_exact_angle_pair",
+        "slopes_and_rounded_angle_pair",
+        "square_and_right_triangle",
+        "sss_angle_and_median",
+        "sss_bisector_ratios_and_length",
+        "sss_cosine_and_equal_distance",
+        "sss_median_only",
+        "sss_prescribed_and_largest_angle",
+        "sss_prescribed_and_smallest_angle",
+        "survey_hill_sas_integer",
+        "survey_lake_sas_integer",
+        "tf_acute_from_three_sides",
+        "tf_angle_ratio_side_ratio",
+        "tf_area_included_sides",
+        "tf_circumradius_side",
+        "tf_obtuse_opposite_square",
+        "two_bearings_building"
+      ],
+      "domain_module": "core.domain.promoted.general_high_math2_triangle.triangle_domain",
+      "entrypoint": "build",
+      "operations": {
+        "angle_ratio_three_sides": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "angle_ratio_three_sides"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "angle_ratio_to_side_ratio": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "angle_ratio_to_side_ratio"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "car_two_bearings_to_wheel": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "car_two_bearings_to_wheel"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "clock_diagram_orientation": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "clock_diagram_orientation"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "cyclic_quad_diagonal": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "cyclic_quad_diagonal"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "finger_two_cosine_directions": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "finger_two_cosine_directions"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "helicopter_orthogonal_ground_range": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "helicopter_orthogonal_ground_range"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "heron_area": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "heron_area"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "internal_bisector_sas_length": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "internal_bisector_sas_length"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "line_angle_pair": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "line_angle_pair"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "orthogonal_sight_mountain_height": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "orthogonal_sight_mountain_height"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "point_angle_line_equation": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "point_angle_line_equation"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sas_area_and_bisector": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sas_area_and_bisector"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sas_area_exact_and_integer": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sas_area_exact_and_integer"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sas_area_exact_and_rounded": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sas_area_exact_and_rounded"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sas_missing_side": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sas_missing_side"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sas_missing_side_given_cosine": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sas_missing_side_given_cosine"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "shared_angle_nested_triangles": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "shared_angle_nested_triangles"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sine_aas_and_ssa_two_angles": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sine_aas_and_ssa_two_angles"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sine_aas_bc_and_radius": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sine_aas_bc_and_radius"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sine_aas_side_and_radius": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sine_aas_side_and_radius"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sine_ratio_actual_perimeter": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sine_ratio_actual_perimeter"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "slopes_and_exact_angle_pair": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "slopes_and_exact_angle_pair"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "slopes_and_rounded_angle_pair": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "slopes_and_rounded_angle_pair"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "square_and_right_triangle": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "square_and_right_triangle"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sss_angle_and_median": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sss_angle_and_median"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sss_bisector_ratios_and_length": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sss_bisector_ratios_and_length"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sss_cosine_and_equal_distance": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sss_cosine_and_equal_distance"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sss_median_only": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sss_median_only"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sss_prescribed_and_largest_angle": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sss_prescribed_and_largest_angle"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "sss_prescribed_and_smallest_angle": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "sss_prescribed_and_smallest_angle"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "survey_hill_sas_integer": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "survey_hill_sas_integer"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "survey_lake_sas_integer": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "survey_lake_sas_integer"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "tf_acute_from_three_sides": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "tf_acute_from_three_sides"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "tf_angle_ratio_side_ratio": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "tf_angle_ratio_side_ratio"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "tf_area_included_sides": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "tf_area_included_sides"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "tf_circumradius_side": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "tf_circumradius_side"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "tf_obtuse_opposite_square": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "tf_obtuse_opposite_square"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "two_bearings_building": {
+          "checker_keys": [
+            "expression_checker",
+            "multi_part_answer_checker",
+            "solution_set_checker",
+            "choice_label_checker",
+            "linear_equation_equivalent_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.general_high_math2_triangle.triangle_domain.adapt",
+          "provided_capabilities": [
+            "two_bearings_building"
+          ],
+          "runtime_contract": "math2_u12_candidate_v1",
+          "supported_answer_types": [
+            "expression",
+            "multi_part",
+            "solution_set",
+            "single_choice",
+            "linear_equation"
+          ],
+          "supported_presentation_modes": [
+            "short_answer",
+            "multiple_inputs",
+            "single_choice"
+          ],
+          "validator": "validate"
+        }
+      },
+      "package_files": {
+        "__init__.py": "f36dbf0434a63339a9bf7976e019814e8a487d485e42323eb9aebfd5695ad497",
+        "triangle_domain.py": "ca8f70656886d627e31758860b02d320918b7dc583a4ad9ab906339248ad95b0",
+        "visual_specs.py": "0a7c54b5e97acab9b78cc1bf10183fd0d74f85af3f351164b5d97cec5b569152"
+      },
+      "package_import": "core.domain.promoted.general_high_math2_triangle",
+      "package_name": "general_high_math2_triangle",
+      "proposal_id": "gh_math2_u12_triangle_calculation",
+      "proposal_revision": 1,
+      "registry_revision": "promoted-a19fbf2a7c52",
+      "skill_bindings": {
+        "gh_ApplicationOfTrigonometricRatios": {
+          "allowed_operations": [
+            "clock_diagram_orientation",
+            "cyclic_quad_diagonal",
+            "heron_area",
+            "line_angle_pair",
+            "orthogonal_sight_mountain_height",
+            "point_angle_line_equation",
+            "slopes_and_exact_angle_pair",
+            "slopes_and_rounded_angle_pair",
+            "square_and_right_triangle",
+            "sss_bisector_ratios_and_length",
+            "sss_cosine_and_equal_distance",
+            "two_bearings_building"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_CosineRule": {
+          "allowed_operations": [
+            "finger_two_cosine_directions",
+            "helicopter_orthogonal_ground_range",
+            "sas_area_and_bisector",
+            "sas_missing_side",
+            "sas_missing_side_given_cosine",
+            "shared_angle_nested_triangles",
+            "sss_angle_and_median",
+            "sss_median_only",
+            "sss_prescribed_and_largest_angle",
+            "sss_prescribed_and_smallest_angle",
+            "survey_hill_sas_integer",
+            "survey_lake_sas_integer",
+            "tf_acute_from_three_sides",
+            "tf_obtuse_opposite_square"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_SineRule": {
+          "allowed_operations": [
+            "angle_ratio_three_sides",
+            "angle_ratio_to_side_ratio",
+            "car_two_bearings_to_wheel",
+            "sine_aas_and_ssa_two_angles",
+            "sine_aas_bc_and_radius",
+            "sine_aas_side_and_radius",
+            "sine_ratio_actual_perimeter",
+            "tf_angle_ratio_side_ratio",
+            "tf_circumradius_side"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_TriangleAreaFormula": {
+          "allowed_operations": [
+            "heron_area",
+            "internal_bisector_sas_length",
+            "sas_area_exact_and_integer",
+            "sas_area_exact_and_rounded",
+            "tf_area_included_sides"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "inequality.polynomial": {
       "approved_by": "Yang-Fu Yeh (chat approval 2026-10-24)",
       "bundle_sha256": "6635cb397ad67816ea5d2d7c1e11eb84a18ad3fba8e8df300e29ac725019facf",

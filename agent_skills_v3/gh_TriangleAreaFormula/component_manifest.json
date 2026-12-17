@@ -1,0 +1,62 @@
+{
+  "skill_id": "gh_TriangleAreaFormula",
+  "publish_status": "native_candidate_pending_review",
+  "component_count": 5,
+  "components": [
+    {
+      "component_id": "src_2101294",
+      "textbook_example_id": 2101294,
+      "status": "verified",
+      "problem_type_id": "sas_area_exact_and_rounded",
+      "domain_operation": "sas_area_exact_and_rounded",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "example",
+      "generate_py": "components/src_2101294/generate.py"
+    },
+    {
+      "component_id": "src_2101296",
+      "textbook_example_id": 2101296,
+      "status": "verified",
+      "problem_type_id": "sas_area_exact_and_integer",
+      "domain_operation": "sas_area_exact_and_integer",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "multi_part",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101296/generate.py"
+    },
+    {
+      "component_id": "src_2101297",
+      "textbook_example_id": 2101297,
+      "status": "verified",
+      "problem_type_id": "internal_bisector_sas_length",
+      "domain_operation": "internal_bisector_sas_length",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101297/generate.py"
+    },
+    {
+      "component_id": "src_2101326",
+      "textbook_example_id": 2101326,
+      "status": "verified",
+      "problem_type_id": "tf_area_included_sides",
+      "domain_operation": "tf_area_included_sides",
+      "presentation_mode": "single_choice",
+      "answer_type": "single_choice",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101326/generate.py"
+    },
+    {
+      "component_id": "src_2101333",
+      "textbook_example_id": 2101333,
+      "status": "verified",
+      "problem_type_id": "heron_area",
+      "domain_operation": "heron_area",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "exercise",
+      "generate_py": "components/src_2101333/generate.py"
+    }
+  ]
+}

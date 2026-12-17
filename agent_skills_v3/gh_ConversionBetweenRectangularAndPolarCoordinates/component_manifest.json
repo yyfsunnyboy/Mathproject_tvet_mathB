@@ -1,0 +1,40 @@
+{
+  "skill_id": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+  "publish_status": "candidate_only",
+  "component_count": 3,
+  "components": [
+    {
+      "component_id": "src_2101290",
+      "textbook_example_id": 2101290,
+      "status": "verified",
+      "problem_type_id": "rectangular_polar_conversion",
+      "domain_operation": "rectangular_polar_conversion",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101290/generate.py"
+    },
+    {
+      "component_id": "src_2101292",
+      "textbook_example_id": 2101292,
+      "status": "verified",
+      "problem_type_id": "rect_polar_axis_reverse",
+      "domain_operation": "rect_polar_axis_reverse",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101292/generate.py"
+    },
+    {
+      "component_id": "src_2101293",
+      "textbook_example_id": 2101293,
+      "status": "verified",
+      "problem_type_id": "rectangular_polar_conversion",
+      "domain_operation": "rectangular_polar_conversion",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101293/generate.py"
+    }
+  ]
+}
