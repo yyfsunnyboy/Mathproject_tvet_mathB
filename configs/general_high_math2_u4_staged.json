@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元4 排列",
+  "skills": {
+    "gh_LinearPermutation": {
+      "domain": "discrete.permutations",
+      "profile_plugin": "u4",
+      "basic": {
+        "lesson_src_12774_slot": {
+          "operation": "selected_arrangement",
+          "examples": [
+            12774
+          ]
+        },
+        "lesson_src_12775_slot": {
+          "operation": "selected_arrangement",
+          "examples": [
+            12775
+          ]
+        },
+        "lesson_src_12776_slot": {
+          "operation": "distinct_digit_numbers",
+          "examples": [
+            12776
+          ]
+        },
+        "lesson_src_12779_slot": {
+          "operation": "selected_arrangement",
+          "examples": [
+            12779
+          ]
+        },
+        "lesson_src_12780_slot": {
+          "operation": "selected_arrangement",
+          "examples": [
+            12780
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_src_12777_slot": {
+          "operation": "adjacent_separated",
+          "examples": [
+            12777
+          ]
+        },
+        "lesson_src_12778_slot": {
+          "operation": "restricted_assignment",
+          "examples": [
+            12778
+          ]
+        },
+        "lesson_src_12781_slot": {
+          "operation": "restricted_assignment",
+          "examples": [
+            12781
+          ]
+        },
+        "lesson_src_12782_slot": {
+          "operation": "two_group_line",
+          "examples": [
+            12782
+          ]
+        },
+        "lesson_src_12783_slot": {
+          "operation": "restricted_assignment",
+          "examples": [
+            12783
+          ]
+        }
+      },
+      "middle_sources": {
+        "12774": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "例題1 [source_type=textbook_example | dedupe=f8aa9c13945d7f1d]",
+          "source_sha256": "1752d463045567a9205064659ce98cc0153672c98b60673213d2369f22fff59d"
+        },
+        "12775": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "例題2 [source_type=textbook_example | dedupe=6a40f24a8353e3ba]",
+          "source_sha256": "c09e47f73f1f5dc9c75c1359b3eaa88cc5cba7759b39a480f0f087f21d5c2b32"
+        },
+        "12776": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "例題3 [source_type=textbook_example | dedupe=baa6d957c3b3c555]",
+          "source_sha256": "ff0aa0982b048d8e49094e4d8d5bae1f88771367e7caeb335b8308a3a242b999"
+        },
+        "12777": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "例題4 [source_type=textbook_example | dedupe=ec0a8ff7997d444e]",
+          "source_sha256": "3b7e90914b9eba5ebec360b420064e5356a0353dd8b3b2114e1efdb6566a707f"
+        },
+        "12778": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "例題5 [source_type=textbook_example | dedupe=ab6c5ee8169a2648]",
+          "source_sha256": "79c166058b327a1ecde14fb2358099bb761d269cc6b47675a170da2d4e148dab"
+        },
+        "12779": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=f13848c2a4fc5039]",
+          "source_sha256": "725788fdaa3bbac815dc942cff5d1b29dc908a25d08233a1ac8744922d1c0efe"
+        },
+        "12780": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=17638536736cd731]",
+          "source_sha256": "046c33858bdafb54cc3effb1aac36921643fe943f3b9c50b6dd5667e901ebc9f"
+        },
+        "12781": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=e70ddacf14f63b66]",
+          "source_sha256": "35845637475b9affc89ebc106acb172bfeb34968259c89fc16abd9a13defd807"
+        },
+        "12782": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=e7755087afe45201]",
+          "source_sha256": "bc460da82986204441f2f2ebfbf687265507ea37ade055d17ffc270514a63502"
+        },
+        "12783": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=4526efca29e63ada]",
+          "source_sha256": "9063771117a8ec562adccb474e6fc1bc67bfab79f8a6b29b33919489a1d2ea67"
+        },
+        "12784": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 觀念澄清1 [source_type=chapter_exercise | dedupe=77644c1301e17235]",
+          "source_sha256": "f72ee76db9d8b76fabc7a59b6cba3189235ab13d13c9e4c637f9b2c2550336e7"
+        },
+        "12785": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 觀念澄清2 [source_type=chapter_exercise | dedupe=ab9c031704d9cee9]",
+          "source_sha256": "eba74943969681db2ccdde9afeaf793b394c44245433f37816422ea1c397294f"
+        },
+        "12786": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題1 [source_type=basic_exercise | dedupe=304ae87fad905698]",
+          "source_sha256": "5c44bfafec21583b84a1c29aa81018b62563ec77e28496650ed91d5896ee66cf"
+        },
+        "12787": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題2 [source_type=basic_exercise | dedupe=65f5336633fad527]",
+          "source_sha256": "483566441619b6b6d1085cf8c8a306567e1602cb4fd353e27681d9469d5eb432"
+        },
+        "12788": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題4 [source_type=basic_exercise | dedupe=5938dfb2d812e744]",
+          "source_sha256": "dca287809cb1be8a7bc0132acff81663418494a23109cb10d0e36af9357b5e9f"
+        },
+        "12789": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題8 [source_type=basic_exercise | dedupe=4b595e72e30ffb84]",
+          "source_sha256": "2bd5ad5a6f39aef8223053a3d660443848e901b80a510b444056944d7a1157f6"
+        },
+        "12790": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 基礎題9 [source_type=basic_exercise | dedupe=d9407698eaeaee89]",
+          "source_sha256": "def1297e33aff43f7fe466cea76b5d7d233e38e73ec5c5a8e370c3812e5da795"
+        },
+        "12791": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 進階題12 [source_type=advanced_exercise | dedupe=291b89eb5f816060]",
+          "source_sha256": "8162c5d18129f6557c959d19ff0b6d0c3d9312788d6f825a1ad695e0ce935719"
+        },
+        "12792": {
+          "skill": "gh_LinearPermutation",
+          "source_label": "4習題 進階題13 [source_type=advanced_exercise | dedupe=a5e9ae99e1e01562]",
+          "source_sha256": "7bc1e29a07d070a8677a0974b32e926a28460ee906b4f7e90c767de831644fc3"
+        }
+      }
+    },
+    "gh_PermutationWithIdenticalItems": {
+      "domain": "discrete.permutations",
+      "profile_plugin": "u4",
+      "basic": {
+        "lesson_src_12793_slot": {
+          "operation": "identical_arrangement",
+          "examples": [
+            12793
+          ]
+        },
+        "lesson_src_12795_slot": {
+          "operation": "multiset_digit_numbers",
+          "examples": [
+            12795
+          ]
+        },
+        "lesson_src_12796_slot": {
+          "operation": "identical_arrangement",
+          "examples": [
+            12796
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_src_12794_slot": {
+          "operation": "grid_paths",
+          "examples": [
+            12794
+          ]
+        },
+        "lesson_src_12797_slot": {
+          "operation": "grid_paths",
+          "examples": [
+            12797
+          ]
+        },
+        "lesson_src_12798_slot": {
+          "operation": "multiset_digit_numbers",
+          "examples": [
+            12798
+          ]
+        }
+      },
+      "middle_sources": {
+        "12793": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "例題6 [source_type=textbook_example | dedupe=3a251cdd52e6afd4]",
+          "source_sha256": "1a71ebaba088b6f7d7964e910ac8659163b707db26487b0dd76c0c4ee0717eac"
+        },
+        "12794": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "例題7 [source_type=textbook_example | dedupe=e31fb8aaafb02cd5]",
+          "source_sha256": "ff486cbecd62962a99dcd3c95150ea75ac59b67b03494db117ba888955727c1a"
+        },
+        "12795": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "例題8 [source_type=textbook_example | dedupe=575c2c2927fd348e]",
+          "source_sha256": "539a943ba3c5b7fb13fd52bd3870382250dd6893b7b686aec7bc8c989317eca0"
+        },
+        "12796": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=159cc6eab6760c92]",
+          "source_sha256": "8f26267808555e926a8cae76d6e1acc14dc90fd1dfc33888d4ebf02d3bb4091d"
+        },
+        "12797": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=81fc84bddbe2f0d6]",
+          "source_sha256": "39660cb4af943c43cad07c67a88c2583a190f541d57ac67d071f4c3c58ab5fc8"
+        },
+        "12798": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=5a332b69e08766eb]",
+          "source_sha256": "b40ef69bb562494599edf255a88fef3016b985fafe8da8f668fb742073dca7b5"
+        },
+        "12799": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 觀念澄清3 [source_type=chapter_exercise | dedupe=ce94d11b9f1e8ab9]",
+          "source_sha256": "b5e46b2ff0807d216369710cd2b174719e87f27bc61ced14c3c8df0035b3c018"
+        },
+        "12800": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 基礎題3 [source_type=basic_exercise | dedupe=2be621d6888bea96]",
+          "source_sha256": "316fc9cff9401f69c4bf5175b2d5b1d051a68cea63c39fc007f84f9b95fd28ca"
+        },
+        "12801": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 基礎題6 [source_type=basic_exercise | dedupe=079474ecc88b88ca]",
+          "source_sha256": "8d4cac1d65fc363e02da58f22074518b63e07453de56ebeec294bb799d120da8"
+        },
+        "12802": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 進階題11 [source_type=advanced_exercise | dedupe=712df5e7f5f714be]",
+          "source_sha256": "d24d2cbcc1f05aaff48a7c264dfcee8b24190f71fe14e32f727bad6618b0360e"
+        },
+        "12803": {
+          "skill": "gh_PermutationWithIdenticalItems",
+          "source_label": "4習題 進階題14 [source_type=advanced_exercise | dedupe=4ab1efa3bbc33cc3]",
+          "source_sha256": "c86fd5070245947c77538e21f2d913207f17c3affebbe47afa6233a64bfaee41"
+        }
+      }
+    },
+    "gh_RepeatedPermutation": {
+      "domain": "discrete.permutations",
+      "profile_plugin": "u4",
+      "basic": {
+        "unrestricted_choices_and_full_coverage": {
+          "operation": "distribute_distinct",
+          "examples": [
+            12804
+          ],
+          "learning_action": "任意選擇／每一類至少用一次"
+        },
+        "choices_with_or_without_repetition": {
+          "operation": "distribute_distinct",
+          "examples": [
+            12806
+          ],
+          "learning_action": "可重複／不得重複"
+        }
+      },
+      "advanced": {
+        "designated_recipient_at_least_or_exactly": {
+          "operation": "distribute_distinct",
+          "examples": [
+            12805
+          ],
+          "learning_action": "指定對象至少／恰好取得"
+        },
+        "capacity_limit_crossing": {
+          "operation": "distribute_distinct",
+          "examples": [
+            12807
+          ],
+          "learning_action": "容量達上限及超過時的分配"
+        }
+      },
+      "middle_sources": {
+        "12804": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "例題9 [source_type=textbook_example | dedupe=4a6c61e75d2786d6]",
+          "source_sha256": "4703b07c62ee30f849905c9f30ae2334be881e94d045fbf8cc5384b9ccd007f3"
+        },
+        "12805": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "例題10 [source_type=textbook_example | dedupe=cceffcaa8a0f6733]",
+          "source_sha256": "147f527fdcb9801fe54e59a1ce1f727dce3b59a86e7a8d1311b577ec0e17fc90"
+        },
+        "12806": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=af20849918978bbe]",
+          "source_sha256": "3b006a95a6df218369702d26f47fd94f7efc702c67e9f8e139aaa965954180d1"
+        },
+        "12807": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=0076167ce82f8fe0]",
+          "source_sha256": "1b40726b37194417346c06aa6284a563687a28fbb1adf393f99a855eb742e9f4"
+        },
+        "12808": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 觀念澄清4 [source_type=chapter_exercise | dedupe=242a09e966446c59]",
+          "source_sha256": "bb5f6276b5fc9eab69c5539a6fa8c4f4ac04e6623ae280d743412cec6b65de58"
+        },
+        "12809": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 基礎題5 [source_type=basic_exercise | dedupe=89a859e331c9b7d3]",
+          "source_sha256": "afac751b9ae6553eef1cfb50689b537fecb59e53c5c11a4ed1b8d012a97b810c"
+        },
+        "12810": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 基礎題7 [source_type=basic_exercise | dedupe=6a4a411e0edcf30c]",
+          "source_sha256": "4c68e543e2335e4aade5963b24f0c87c8405226232d6f17a3a9d1b6ab85549c9"
+        },
+        "12811": {
+          "skill": "gh_RepeatedPermutation",
+          "source_label": "4習題 進階題10 [source_type=advanced_exercise | dedupe=abd60ca1a5554cba]",
+          "source_sha256": "59511f981ec915cb51d1d1bfa7486eac48d0dae4846556be624aa64e263106df"
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12784,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 觀念澄清1 [source_type=chapter_exercise | dedupe=77644c1301e17235]",
+      "source_sha256": "f72ee76db9d8b76fabc7a59b6cba3189235ab13d13c9e4c637f9b2c2550336e7",
+      "type": "counting_claim",
+      "mastery_type": "worksheet_src_12784_slot"
+    },
+    {
+      "example": 12785,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 觀念澄清2 [source_type=chapter_exercise | dedupe=ab9c031704d9cee9]",
+      "source_sha256": "eba74943969681db2ccdde9afeaf793b394c44245433f37816422ea1c397294f",
+      "type": "counting_claim",
+      "mastery_type": "worksheet_src_12785_slot"
+    },
+    {
+      "example": 12799,
+      "skill": "gh_PermutationWithIdenticalItems",
+      "source_label": "4習題 觀念澄清3 [source_type=chapter_exercise | dedupe=ce94d11b9f1e8ab9]",
+      "source_sha256": "b5e46b2ff0807d216369710cd2b174719e87f27bc61ced14c3c8df0035b3c018",
+      "type": "counting_claim",
+      "mastery_type": "worksheet_src_12799_slot"
+    },
+    {
+      "example": 12808,
+      "skill": "gh_RepeatedPermutation",
+      "source_label": "4習題 觀念澄清4 [source_type=chapter_exercise | dedupe=242a09e966446c59]",
+      "source_sha256": "bb5f6276b5fc9eab69c5539a6fa8c4f4ac04e6623ae280d743412cec6b65de58",
+      "type": "counting_claim",
+      "mastery_type": "worksheet_src_12808_slot"
+    },
+    {
+      "example": 12786,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 基礎題1 [source_type=basic_exercise | dedupe=304ae87fad905698]",
+      "source_sha256": "5c44bfafec21583b84a1c29aa81018b62563ec77e28496650ed91d5896ee66cf",
+      "type": "selected_arrangement",
+      "mastery_type": "worksheet_src_12786_slot"
+    },
+    {
+      "example": 12787,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 基礎題2 [source_type=basic_exercise | dedupe=65f5336633fad527]",
+      "source_sha256": "483566441619b6b6d1085cf8c8a306567e1602cb4fd353e27681d9469d5eb432",
+      "type": "distinct_digit_numbers",
+      "mastery_type": "worksheet_src_12787_slot"
+    },
+    {
+      "example": 12800,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 基礎題3 [source_type=basic_exercise | dedupe=2be621d6888bea96]",
+      "source_sha256": "316fc9cff9401f69c4bf5175b2d5b1d051a68cea63c39fc007f84f9b95fd28ca",
+      "type": "colored_distinct_items",
+      "generator_skill": "gh_PermutationWithIdenticalItems"
+    },
+    {
+      "example": 12788,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 基礎題4 [source_type=basic_exercise | dedupe=5938dfb2d812e744]",
+      "source_sha256": "dca287809cb1be8a7bc0132acff81663418494a23109cb10d0e36af9357b5e9f",
+      "type": "restricted_assignment",
+      "mastery_type": "worksheet_src_12788_slot"
+    },
+    {
+      "example": 12809,
+      "skill": "gh_RepeatedPermutation",
+      "source_label": "4習題 基礎題5 [source_type=basic_exercise | dedupe=89a859e331c9b7d3]",
+      "source_sha256": "afac751b9ae6553eef1cfb50689b537fecb59e53c5c11a4ed1b8d012a97b810c",
+      "type": "identical_arrangement",
+      "mastery_type": "worksheet_src_12809_slot"
+    },
+    {
+      "example": 12801,
+      "skill": "gh_PermutationWithIdenticalItems",
+      "source_label": "4習題 基礎題6 [source_type=basic_exercise | dedupe=079474ecc88b88ca]",
+      "source_sha256": "8d4cac1d65fc363e02da58f22074518b63e07453de56ebeec294bb799d120da8",
+      "reference_only": "source_only_no_verified_variant"
+    },
+    {
+      "example": 12810,
+      "skill": "gh_RepeatedPermutation",
+      "source_label": "4習題 基礎題7 [source_type=basic_exercise | dedupe=6a4a411e0edcf30c]",
+      "source_sha256": "4c68e543e2335e4aade5963b24f0c87c8405226232d6f17a3a9d1b6ab85549c9",
+      "type": "distribute_distinct",
+      "mastery_type": "worksheet_src_12810_slot"
+    },
+    {
+      "example": 12789,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 基礎題8 [source_type=basic_exercise | dedupe=4b595e72e30ffb84]",
+      "source_sha256": "2bd5ad5a6f39aef8223053a3d660443848e901b80a510b444056944d7a1157f6",
+      "type": "ends_from_group",
+      "mastery_type": "worksheet_src_12789_slot"
+    },
+    {
+      "example": 12790,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 基礎題9 [source_type=basic_exercise | dedupe=d9407698eaeaee89]",
+      "source_sha256": "def1297e33aff43f7fe466cea76b5d7d233e38e73ec5c5a8e370c3812e5da795",
+      "type": "ends_and_block",
+      "mastery_type": "worksheet_src_12790_slot"
+    },
+    {
+      "example": 12811,
+      "skill": "gh_RepeatedPermutation",
+      "source_label": "4習題 進階題10 [source_type=advanced_exercise | dedupe=abd60ca1a5554cba]",
+      "source_sha256": "59511f981ec915cb51d1d1bfa7486eac48d0dae4846556be624aa64e263106df",
+      "type": "distribute_distinct",
+      "mastery_type": "worksheet_src_12811_slot"
+    },
+    {
+      "example": 12802,
+      "skill": "gh_PermutationWithIdenticalItems",
+      "source_label": "4習題 進階題11 [source_type=advanced_exercise | dedupe=712df5e7f5f714be]",
+      "source_sha256": "d24d2cbcc1f05aaff48a7c264dfcee8b24190f71fe14e32f727bad6618b0360e",
+      "type": "line_walk",
+      "mastery_type": "worksheet_src_12802_slot"
+    },
+    {
+      "example": 12791,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 進階題12 [source_type=advanced_exercise | dedupe=291b89eb5f816060]",
+      "source_sha256": "8162c5d18129f6557c959d19ff0b6d0c3d9312788d6f825a1ad695e0ce935719",
+      "type": "fixed_order_insertion",
+      "mastery_type": "worksheet_src_12791_slot"
+    },
+    {
+      "example": 12792,
+      "skill": "gh_LinearPermutation",
+      "source_label": "4習題 進階題13 [source_type=advanced_exercise | dedupe=a5e9ae99e1e01562]",
+      "source_sha256": "7bc1e29a07d070a8677a0974b32e926a28460ee906b4f7e90c767de831644fc3",
+      "type": "relative_order_three",
+      "mastery_type": "worksheet_src_12792_slot"
+    },
+    {
+      "example": 12803,
+      "skill": "gh_PermutationWithIdenticalItems",
+      "source_label": "4習題 進階題14 [source_type=advanced_exercise | dedupe=4ab1efa3bbc33cc3]",
+      "source_sha256": "c86fd5070245947c77538e21f2d913207f17c3affebbe47afa6233a64bfaee41",
+      "type": "column_shooting_order",
+      "mastery_type": "worksheet_src_12803_slot"
+    }
+  ],
+  "stage_hold": {
+    "12800": "章末保留已精準驗證的 gh_LinearPermutation 修正；正式來源與原 facade 仍是 gh_PermutationWithIdenticalItems，暫不進卡片評量以免計錯歸屬。"
+  },
+  "stage_origin": {
+    "12801": "章末保留原圖、自學參考，不納入階段掌握。"
+  }
+}
