@@ -17,7 +17,7 @@ def test_stage_partition_includes_each_source_without_counting_fixed():
     totals["assessment"]=sum(not s.get("reference_only") for s in u["worksheet"])
     route_ids.update(r["example"] for r in u["worksheet"] if not r.get("reference_only"))
     fixed={r["example"] for r in u["originals"]}
-    assert totals==dict(basic=5,advanced=3,assessment=11)
+    assert totals==dict(basic=5,advanced=5,assessment=11)
     assert len(route_ids)==21 and len(fixed)==5 and not (route_ids&fixed)
 
 
@@ -45,3 +45,41 @@ def test_u9_plot_scaffolds_and_exact_pearson_values(monkeypatch):
             assert len(set(answers))>5
     monkeypatch.delenv("MATHPROJECT_MATH2_MIDDLE_STAGED")
     assert "diagram_spec" not in corr.generate(component_id="src_12951",seed=1)
+
+def test_independent_u9_bridge_math_seed_sweep():
+    from decimal import Decimal, ROUND_HALF_UP, localcontext
+    from core.gencode.answer_grading import grade_answer_for_current_question
+    from core.general_high_math2_u9_bridges import CASES, SKILL, generate
+
+    def sums(a,b):
+        n=len(a)
+        return n*sum(i*i for i in a)-sum(a)**2, n*sum(j*j for j in b)-sum(b)**2, n*sum(i*j for i,j in zip(a,b))-sum(a)*sum(b)
+    def pearson(a,b):
+        u,v,w=sums(a,b)
+        with localcontext() as ctx:
+            ctx.prec=42
+            return Decimal(w)/Decimal(u*v).sqrt()
+    for component,(source,_operation) in CASES.items():
+        answers=set()
+        for seed in range(100):
+            q=generate(component,seed)
+            ans=q["correct_answer"]
+            given=q["math_core"]["givens"]
+            x,y=given["x"],given["y"]
+            if source==12967:
+                full,remaining=pearson(x,y),pearson(x[:-1],y[:-1])
+                assert Decimal(ans["part_1"])==full.quantize(Decimal(".01"),rounding=ROUND_HALF_UP)
+                assert Decimal(ans["part_2"])==remaining.quantize(Decimal(".01"),rounding=ROUND_HALF_UP)
+                assert ans["part_3"]==("A" if remaining>full else "B")
+            else:
+                z=[given["a"]*i+given["b"] for i in x]
+                old,old_y,old_product=sums(x,y); new,new_y,new_product=sums(z,y)
+                assert old_product and new_y==old_y
+                assert int(ans["part_1"])==Fraction(new,old)
+                assert int(ans["part_2"])==Fraction(new_product,old_product)
+                from math import isqrt
+                assert Fraction(ans["part_3"])==Fraction(new_product,isqrt(new*new_y))
+            assert grade_answer_for_current_question(ans,q,SKILL)["correct"] is True
+            assert grade_answer_for_current_question(dict(ans,part_1="9999999"),q,SKILL)["correct"] is False
+            answers.add(tuple(ans.values()))
+        assert len(answers)>5

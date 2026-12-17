@@ -4,7 +4,7 @@ from random import Random
 
 def plot_scaffold_enabled(example_id):
     from core.general_high_practice_policy import _math2_middle_stage_enabled
-    return example_id in {12951,12952,12953} and _math2_middle_stage_enabled()
+    return example_id in {12951,12952,12953,12959} and _math2_middle_stage_enabled()
 
 
 def materialize_perfect_correlation(example_id, seed, constraints):

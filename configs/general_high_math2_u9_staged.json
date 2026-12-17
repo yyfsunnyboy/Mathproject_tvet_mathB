@@ -34,6 +34,22 @@
           "examples": [
             12967
           ]
+        },
+        "u9_remove_marked_case": {
+          "operation": "correlation_change_add_point",
+          "examples": [
+            12967
+          ],
+          "projection": "u9_remove_marked_case",
+          "linked_assessment": 12959
+        },
+        "u9_convert_covariance_scale": {
+          "operation": "correlation_from_table",
+          "examples": [
+            12950
+          ],
+          "projection": "u9_convert_covariance_scale",
+          "linked_assessment": 12972
         }
       },
       "middle_sources": {

@@ -8,7 +8,11 @@ R="gh_LeastSquaresMethodAndRegressionLine"
 FIXED={"gh_ScatterPlot": {12947,12948}, C: {12954,12960}, R: {12963}}
 LEARNING={C:{12950,12951,12952,12953,12967},R:{12961,12962,12964,12965,12966}}
 PLOTTING={12950,12951,12952,12953}
-PROJECTIONS={}
+PROJECTIONS={
+    "u9_remove_marked_case": (C,"correlation_change_add_point","advanced",{12967},"_remove_marked_case"),
+    "u9_convert_covariance_scale": (C,"correlation_from_table","advanced",{12950},"_convert_covariance_scale"),
+}
+BRIDGE_LINKS={"u9_remove_marked_case":12959,"u9_convert_covariance_scale":12972}
 
 
 @lru_cache(maxsize=1)
@@ -31,7 +35,17 @@ def unit():
         raise ValueError("U9 fixed scope mismatch")
     coverage=set(FIXED["gh_ScatterPlot"])
     for sid,entry in data["skills"].items():
-        roles=[i for stage in ("basic","advanced") for group in entry[stage].values() for i in group["examples"]]
+        roles=[]
+        for stage in ("basic","advanced"):
+            for group in entry[stage].values():
+                projection=group.get("projection")
+                if projection:
+                    if (sid != C or projection not in BRIDGE_LINKS
+                            or group.get("linked_assessment") != BRIDGE_LINKS[projection]
+                            or stage != "advanced"):
+                        raise ValueError("Unverified U9 bridge link")
+                    continue
+                roles.extend(group["examples"])
         dynamic={r["example"] for r in data["worksheet"] if not r.get("reference_only") and r["skill"]==sid}
         if entry.get("profile_plugin")!="u9" or len(roles)!=len(set(roles)) or set(roles)!=LEARNING[sid]:
             raise ValueError("U9 lesson source mismatch")
@@ -67,3 +81,13 @@ def source_valid(skill_id,entry):
         and row.source_description==specs[str(row.id)]["source_label"]
         and stem_sha256(row.problem_text)==specs[str(row.id)]["source_sha256"]
         for row in rows)
+
+
+def generate_scaffold(skill,component,seed=None):
+    from core.general_high_practice_policy import general_high_stage_routes
+    from core.general_high_math2_u9_bridges import generate
+
+    if skill!=C or not any(component in routes for stage,routes in general_high_stage_routes(skill).values()
+                           if stage=="advanced"):
+        raise RuntimeError("math2_u9_bridge_not_enabled")
+    return generate(component,seed)

@@ -46,7 +46,7 @@ with app.test_client() as client:
             totals[q["practice_stage"]]+=1
             seen.add(k)
             current=load_current_question();answer=current["correct_answer"]
-            if int(c.split("_")[1]) in (12950,12951,12952,12953):
+            if len(c.split("_"))==2 and int(c.split("_")[1]) in (12950,12951,12952,12953,12959):
                 assert "作圖供自我檢查，不自動評分" in q["question_text"]
                 assert q["diagram_spec"]["type"]=="gh_scatter_blank_grid"
             bad=attempt(client,current,wrong_value(answer))
@@ -55,14 +55,14 @@ with app.test_client() as client:
             assert good.status_code==200 and good.get_json()["correct"] is True,(c,good.status_code,good.get_json())
             print("U9_STAGED_HTTP_PASS",c,k,q["practice_stage"],flush=True)
         assert seen==set(routes)
-    assert dict(totals)==dict(basic=5,advanced=3,assessment=11)
+    assert dict(totals)==dict(basic=5,advanced=5,assessment=11)
     def mastery_counts():
         from flask import session
         with app.test_request_context():
             session["current_curriculum"]="general"
             return {sk:get_skill_type_progress(student_id,sk)["mastered_count"] for sk in skills}
     before=mastery_counts()
-    assert sum(before.values())==19,before
+    assert sum(before.values())==21,before
     for rid,ans in ((12948,"A"),(12954,dict(part_1="D",part_2="B",part_3="A",part_4="C")),
                     (12960,"C"),(12963,dict(part_1="A",part_2="168"))):
         q,current=request_fixed(client,rid)
