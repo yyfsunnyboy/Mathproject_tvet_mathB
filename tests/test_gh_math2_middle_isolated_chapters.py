@@ -82,6 +82,16 @@ def test_every_middle_chapter_position_renders_in_source_order(student):
         assert r.status_code == 200, (unit["unit"], n, slot["example"])
         data = json.loads(re.search(r"const CHAPTER_QUESTION = (\{.*?\}|null);",r.get_data(as_text=True))[1])
         assert data["question_text"] and data["textbook_example_id"] == slot["example"]
+        if slot["example"] == 12960:
+            # Verified original at the same position, not a generated variant.
+            assert n == 7 and len(unit["worksheet"]) == 12
+            assert data.get("graded") is True
+            posted = dict(skill_id=data["skill_id"], question_uid=data["question_uid"])
+            wrong = client.post("/check_answer", json=dict(posted, answer="B")).get_json()
+            right = client.post("/check_answer", json=dict(posted, answer="C")).get_json()
+            assert wrong.get("graded") and wrong.get("correct") is False
+            assert right.get("graded") and right.get("correct") is True
+            continue
         assert (data.get("graded") is False) == bool(slot.get("reference_only"))
         if not slot.get("reference_only"):
             assert data["component_id"] == f"src_{slot['example']}"
