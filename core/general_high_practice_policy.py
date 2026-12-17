@@ -7,12 +7,15 @@ from __future__ import annotations
 
 import json
 import os
+import logging
+import re
 from functools import lru_cache
 from pathlib import Path
 
 from flask import has_app_context
 
 STAGE_KEYS = ("basic", "advanced", "assessment")
+logger = logging.getLogger(__name__)
 
 
 def math2_isolated_preview() -> bool:
@@ -72,9 +75,115 @@ def _profiles():
     return tuple(units)
 
 
+def _math2_late_stage_enabled():
+    return math2_late_catalog_enabled() and os.environ.get("MATHPROJECT_MATH2_LATE_STAGED") == "1"
+
+
+@lru_cache(maxsize=1)
+def _late_stage_profiles():
+    path = Path(__file__).resolve().parent.parent / "configs/general_high_math2_late_staged.json"
+    data = json.loads(path.read_text(encoding="utf8"))
+    if data.get("schema") != 1:
+        raise ValueError("Unsupported late Math2 staged profile")
+    skills = {}
+    source_ids = set()
+    late_chapters = {u["unit"] for u in _profiles() if u.get("chapter_only")
+                     and u["unit"].split()[0] in {"單元10", "單元11", "單元12"}}
+    for unit in data["units"]:
+        if unit["volume"] != "數學2" or unit["curriculum"] != "general" or unit["unit"] not in late_chapters:
+            raise ValueError("Unexpected late Math2 staged scope")
+        for skill, entry in unit["skills"].items():
+            if not skill.startswith("gh_") or skill in skills:
+                raise ValueError("Duplicate late Math2 staged skill")
+            worksheet = [r for r in unit["worksheet"] if r["skill"] == skill]
+            rows = entry["sources"]
+            roles = {int(key): val["role"] for key, val in rows.items()}
+            claimed = [(i, "lesson") for stage in ("basic","advanced")
+                       for group in entry[stage].values() for i in group["examples"]]
+            claimed += [(r["example"], "worksheet") for r in worksheet]
+            if (not claimed or len(claimed) != len(roles) or len({i for i,_ in claimed}) != len(claimed)
+                    or dict(claimed) != roles or source_ids.intersection(roles)
+                    or any(not _is_late_source_id(i) for i in roles)
+                    or any(not r.get("mastery_type") or r.get("reference_only") for r in worksheet)):
+                raise ValueError("Unbound or duplicate late Math2 staged source")
+            for spec in rows.values():
+                label = spec.get("source_label", "")
+                if (not re.fullmatch(r"[0-9a-f]{64}", spec.get("source_sha256", ""))
+                        or (spec["role"] == "worksheet") != ("習題" in label)
+                        or not label.strip()):
+                    raise ValueError("Invalid staged source provenance")
+            source_ids.update(roles)
+            skills[skill] = (unit, entry, tuple(worksheet))
+        if any(row["skill"] not in unit["skills"] for row in unit["worksheet"]):
+            raise ValueError("Late Math2 worksheet outside declared unit")
+    return skills
+
+
+def _available_late_stage_profiles():
+    try:
+        return _late_stage_profiles()
+    except (OSError, ValueError, KeyError, TypeError):
+        logger.exception("Late Math2 staged profile rejected")
+        return {}
+
+
+def _is_late_source_id(value):
+    return 2101215 <= value < 2101350
+
+
+def is_late_math2_candidate_component(skill_id, component_id):
+    match = re.fullmatch(r"src_([0-9]+)(?:_\w+)?", str(component_id or ""))
+    return skill_id.startswith("gh_") and bool(match and _is_late_source_id(int(match[1])))
+
+
+def _checked_late_stage_sources(skill_id):
+    from core.fixed_textbook_practice import stem_sha256
+    from core.guest_demo import is_guest_demo
+    from models import TextbookExample
+
+    if not _math2_late_stage_enabled() or not has_app_context() or is_guest_demo():
+        return None
+    profile = _available_late_stage_profiles().get(skill_id)
+    if not profile:
+        return None
+    unit, entry, _ = profile
+    specs = entry["sources"]
+    rows = TextbookExample.query.filter(TextbookExample.id.in_([int(i) for i in specs])).all()
+    if len(rows) != len(specs):
+        return None
+    for row in rows:
+        spec = specs[str(row.id)]
+        if (row.source_curriculum != "general" or row.source_volume != "數學2"
+                or row.source_chapter != unit["unit"] or row.skill_id != skill_id
+                or row.source_description != spec["source_label"]
+                or stem_sha256(row.problem_text) != spec["source_sha256"]):
+            return None
+    return profile
+
+
+def late_math2_candidate_allowed(skill_id, component_id, *, operation=None):
+    profile = _checked_late_stage_sources(skill_id)
+    if profile is None:
+        return False
+    try:
+        stages, operations = _validated_routes(skill_id)
+    except (ValueError, KeyError, TypeError, LookupError):
+        logger.exception("Late Math2 staged component rejected: %s", skill_id)
+        return False
+    return any(component_id in routes and (operation is None or operations[kind] == operation)
+               for kind, (_, routes) in stages.items())
+
+
 @lru_cache(maxsize=1)
 def _catalog():
-    return {key: value for unit in _profiles() for key, value in unit["skills"].items() if not unit.get("chapter_only")}
+    entries = {key: value for unit in _profiles() for key, value in unit["skills"].items() if not unit.get("chapter_only")}
+    if _math2_late_stage_enabled():
+        for skill_id, (_, entry, _) in _available_late_stage_profiles().items():
+            if skill_id in entries:
+                logger.error("Late Math2 staged skill overlaps an existing staged scope: %s", skill_id)
+                continue
+            entries[skill_id] = entry
+    return entries
 
 
 def general_high_chapter_preview(volume: str, chapter: str):
@@ -163,10 +272,21 @@ def _checked_math2_preview_slots(unit, rows):
 def general_high_preview_enabled(skill_id: str) -> bool:
     from core.guest_demo import is_guest_demo
 
-    return bool(
-        str(skill_id).startswith("gh_") and has_app_context() and not is_guest_demo()
-        and skill_id in _catalog() and not _catalog()[skill_id].get("reference_only_skill")
-    )
+    if not str(skill_id).startswith("gh_") or not has_app_context() or is_guest_demo():
+        return False
+    entry = _catalog().get(skill_id)
+    if not entry or entry.get("reference_only_skill"):
+        return False
+    if "sources" not in entry:
+        return True
+    if _checked_late_stage_sources(skill_id) is None:
+        return False
+    try:
+        _validated_routes(skill_id)
+    except (ValueError, KeyError, TypeError, LookupError):
+        logger.exception("Late Math2 staged route rejected: %s", skill_id)
+        return False
+    return True
 
 
 @lru_cache(maxsize=16)
@@ -185,7 +305,8 @@ def _validated_routes(skill_id: str):
     ):
         raise ValueError(f"General-high Domain is shared across curricula: {entry['domain']}")
     pool = get_practice_type_pool(skill_id)
-    worksheet = next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"])
+    worksheet = (_late_stage_profiles()[skill_id][2] if "sources" in entry
+                 else next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"]))
     # Learning groups and assessment slots have independent mastery identifiers,
     # even when they share a mathematical Domain operation.
     assessment = {}
@@ -216,7 +337,12 @@ def _validated_routes(skill_id: str):
                 or resolved.selected_operation != operation
             ):
                 raise ValueError(f"Unverified general-high Domain: {skill_id}:{kind}")
-            allowed = {item["component_id"] for item in pool.get(operation, [])}
+            allowed = {item["component_id"] for item in pool.get(operation, [])
+                       if "sources" not in entry or (
+                           type(item.get("textbook_example_id")) is int
+                           and item["textbook_example_id"] in examples
+                           and item["component_id"] == f"src_{item['textbook_example_id']}"
+                       )}
             projection = group.get("projection")
             projection_rules = {
                 "math2_arithmetic_reconstruct": ("gh_Sequence", "arithmetic_from_terms", "basic",

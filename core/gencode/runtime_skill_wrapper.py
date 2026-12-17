@@ -817,6 +817,20 @@ def dispatch_generate(
         specs = apply_b2_mastery_specs(skill_id, generator_specs)
     else:
         specs = generator_specs
+    if skill_id.startswith("gh_"):
+        from core.general_high_practice_policy import is_late_math2_candidate_component, late_math2_candidate_allowed
+
+        def blocked(cid):
+            return (is_late_math2_candidate_component(skill_id, cid)
+                    and not late_math2_candidate_allowed(skill_id, cid))
+
+        if requested_cid and blocked(requested_cid):
+            raise RuntimeError("late_math2_candidate_not_released")
+        if any(is_late_math2_candidate_component(skill_id, cid) for cid in generator_keys):
+            generator_keys = [cid for cid in generator_keys if not blocked(cid)]
+            specs = [item for item in specs if not blocked(item.get("component_id", ""))]
+            if not generator_keys:
+                raise RuntimeError("late_math2_candidate_not_released")
     resolved_component_id = resolve_component_dispatch(
         specs, generator_keys, component_id=requested_cid, problem_type_id=requested_type, seed=seed,
     )
@@ -831,6 +845,16 @@ def dispatch_generate(
     if effective_problem_type_id and not b2:
         router_kwargs["problem_type_id"] = effective_problem_type_id
     payload = generate_fn(level=level, seed=seed, **router_kwargs)
+    if skill_id.startswith("gh_"):
+        actual_component = payload.get("component_id", "") if isinstance(payload, dict) else ""
+        if blocked(actual_component) or (
+            is_late_math2_candidate_component(skill_id, resolved_component_id)
+            and (actual_component != resolved_component_id or payload.get("skill_id", skill_id) != skill_id
+                 or not late_math2_candidate_allowed(
+                     skill_id, actual_component, operation=str(payload.get("problem_type_id") or ""),
+                 ))
+        ):
+            raise RuntimeError("unverified_late_math2_candidate_payload")
     if isinstance(payload, dict):
         # The production facade owns the skill identity. Individual component
         # generators may omit it, but every outward payload must carry it.
