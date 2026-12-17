@@ -1331,36 +1331,6 @@ def _general_high_chapter_worksheet(unit):
         if request.method == "POST":
             return redirect(here, code=303)
         source = db.session.get(TextbookExample, slot["example"])
-        if slot.get("late_math2_v3_original"):
-            from core.math2_late_chapter_v3 import grouped_text, verified_figure_media
-
-            parts = [slot, *slot.get("aliases", [])]
-            rows = [db.session.get(TextbookExample, entry["example"]) for entry in parts]
-            text = source.problem_text if len(rows)==1 else grouped_text([row.problem_text for row in rows])
-            assets = verified_figure_media(slot)
-            expected_assets = sum(len(part.get("figures", [])) for part in parts)
-            steps = []
-            if len(parts)==1:
-                steps = list(slot.get("verified_steps", []))
-            else:
-                for no,part in enumerate(parts,1):
-                    steps.extend(f"({no}) {step}" for step in part.get("verified_steps", []))
-            if expected_assets and len(assets)!=expected_assets:
-                text = "本題所需教材原圖尚未載入，請對照課本原題。"
-                steps = []
-            return _render_chapter_practice_index(context, (skill, {
-                "question_text": text,
-                "new_question_text": text,
-                "textbook_example_id": source.id,
-                "image_assets": assets,
-                "_verified_figure_only": True,
-                "answer_type": "text",
-                "correct_answer": "",
-                "graded": False,
-                "check_mode": UNGRADED_SELF_STUDY_MODE,
-                "reference_solution": steps or ["這一題的參考解法尚未核對，請參閱課本或詢問老師。"],
-                "math2_grouped_statements": len(parts)>1,
-            }), "教材原題｜不自動評分")
         dependency = resolve_for_model_row(source)
         if standalone_blocked(dependency):
             return _render_chapter_practice_index(context, None, "教材原題")
@@ -1460,6 +1430,9 @@ def _general_high_chapter_worksheet(unit):
     def generate(revision):
         token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
         seed = int.from_bytes(sha256(token).digest()[:4], "big")
+        if slot.get("late_math2_assessment"):
+            from core.math2_late_chapter_v3 import generate_assessment
+            return skill, generate_assessment(slot, seed)
         candidate = module.generate(component_id=component, seed=seed)
         if (candidate.get("component_id") != component
                 or candidate.get("problem_type_id") != slot["type"]
@@ -1485,7 +1458,8 @@ def _general_high_chapter_worksheet(unit):
         if request.method == "POST":
             if request.form.get("action") != "regenerate":
                 return redirect(here, code=303)
-            for offset in range(1, 9):
+            limit = len(alphabet) if slot.get("late_math2_assessment") else 9
+            for offset in range(1, limit):
                 attempted = (previous + offset) % len(alphabet)
                 if variant_signature(generate(attempted), ignore_choice_order=True) != variant_signature(prepared, ignore_choice_order=True):
                     revisions[key] = counters[:pos - 1] + alphabet[attempted] + counters[pos:]
@@ -1569,10 +1543,20 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         else:
             display = str(answer)
     if reference_only:
+        from core.general_high_practice_policy import is_late_math2_candidate_component
+        if (is_late_math2_candidate_component(current["skill_id"], current.get("component_id"))
+                and current.get("answer_type") != "single_choice" and current.get("display_answer")):
+            display = current["display_answer"]
         return jsonify(graded=False, correct=None, result="參考解法",
                        reference_solution=[*solution, f"參考答案：{display}"])
     if general_question:
-        verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
+        if (current.get("component_id") == "src_2101225"
+                and current.get("problem_type_id") == "gh_math2_trig_altitude_projection_select"
+                and current.get("answer_type") == "multi_choice"):
+            from core.checkers.exact_multi_choice import exact_choice_set_matches
+            verdict = {"correct": exact_choice_set_matches(student_answer, answer, options)}
+        else:
+            verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
         okay = bool(verdict.get("correct", verdict.get("status") == "correct"))
         per_part = [
             {field: row[field] for field in ("key", "label", "display_label", "correct", "reason") if field in row}
