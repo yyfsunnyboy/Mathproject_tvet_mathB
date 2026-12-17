@@ -8,7 +8,8 @@ def test_math2_percentile_dependent_request_uses_standalone_generated_chart(tmp_
 
     d = tmp_path / "u8-percentile.db"
     uri = f"sqlite:///{d.as_posix()}"
-    monkeypatch.setenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW", "1")
+    monkeypatch.delenv("MATHPROJECT_MATH2_ISOLATED_PREVIEW", raising=False)
+    monkeypatch.delenv("MATHPROJECT_MATH2_PUBLIC_PREVIEW", raising=False)
     monkeypatch.setenv("MATHPROJECT_DATABASE_URI", uri)
     monkeypatch.setenv("SEED_DB_ONLY", "1")
     monkeypatch.setenv("SECRET_KEY", "isolated-math2-u8-test-only-key-not-production")
@@ -33,3 +34,12 @@ def test_math2_percentile_dependent_request_uses_standalone_generated_chart(tmp_
         assert q["component_id"] == "src_12930"
         assert q["visual_aids"] and q["choices"]
         assert not q.get("correct_answer")
+        from core.practice_question_store import load_current_question
+
+        expected = load_current_question()["correct_answer"]
+        incorrect = next(c["label"] for c in q["choices"] if c["label"] != expected)
+        body = {"skill_id": skill, "question_uid": q["question_uid"]}
+        for answer, correct in ((incorrect, False), (expected, True)):
+            graded = client.post("/check_answer", json={**body, "answer": answer})
+            assert graded.status_code == 200
+            assert graded.get_json()["correct"] is correct

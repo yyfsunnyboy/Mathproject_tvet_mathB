@@ -440,6 +440,11 @@ def _attach_student_image_assets(payload: dict[str, Any]) -> dict[str, Any]:
                 out["visual_backed"] = bool(out.get("visual_backed") or normalized)
                 return out
 
+        if out.get("_verified_figure_only"):
+            out["image_assets"] = []
+            out["visual_backed"] = False
+            return out
+
         may_reuse_textbook_image = _may_reuse_textbook_image(out)
         notes = out.get("notes")
         assets: list[dict[str, Any]] = []
@@ -576,6 +581,10 @@ def _build_textbook_example_practice_response(
         assets = math2_reviewed_reference_media(fixed)
         if not assets:
             stem = "本題需要教材原圖；圖檔尚未接入，請先查看課本原題。"
+    if fixed and fixed.get("verified_figure_only"):
+        assets = list(fixed.get("figure_media") or [])
+        if not assets:
+            stem = fixed.get("missing_verified_figure_message") or stem
     fixed_graded = bool(fixed and fixed["mode"] == "graded")
     if fixed_graded:
         answer = fixed["answer"] if isinstance(fixed["answer"], dict) else str(fixed["answer"])  # multi_part: per-part keys
@@ -624,6 +633,8 @@ def _build_textbook_example_practice_response(
         if fixed_graded:
             fixed_extra["answer_contract"] = dict(fixed["answer_contract"])
             fixed_extra["presentation_mode"] = fixed.get("presentation_mode", "short_answer")
+            if fixed.get("verified_figure_only") and fixed.get("choices"):
+                fixed_extra["choices"] = list(fixed["choices"])
             if fixed.get("reviewed_practice_adaptation") is True:
                 stem = fixed.get("practice_prompt_override") or stem
                 appendix = fixed.get("practice_prompt_append") or ""
@@ -701,6 +712,7 @@ def _build_textbook_example_practice_response(
             "image_base64": "",
             "visual_aids": [],
             "image_assets": assets,
+            "_verified_figure_only": bool(fixed and fixed.get("verified_figure_only")),
             "answer_type": input_type,
             "answer_input_type": input_type,
             "textbook_example_id": te.id,
@@ -711,7 +723,7 @@ def _build_textbook_example_practice_response(
             "route_reason": "no_generator_serve_textbook_example",
             **({"check_mode": UNGRADED_SELF_STUDY_MODE, "grading_mode": UNGRADED_SELF_STUDY_MODE, "graded": False} if ungraded else {}),
             **{k: v for k, v in fixed_extra.items() if k in ("fixed_textbook_practice", "practice_scaffold", "answer_contract", "presentation_mode",
-                                  "reviewed_practice_adaptation", "practice_reflection_reference")},
+                                  "reviewed_practice_adaptation", "practice_reflection_reference", "choices")},
             **({
                 k: session_data[k]
                 for k in ("table_data", "table_question", "ui_contract", "subquestions")
@@ -3961,13 +3973,12 @@ def next_question():
         # Supports optional ?textbook_example_id= for verifying a specific TE.
         _te_id_raw = None if moved or b4_chapter_review else request.args.get("textbook_example_id", type=int)
         # This Math 2 exercise depends on the preceding textbook chart. In the
-        # reviewed preview deliver its standalone generated version,
-        # with its own matching chart, rather than grade the dependent original.
-        from core.general_high_practice_policy import math2_review_enabled
+        # ordinary general-high student route delivers its reviewed, standalone
+        # generator with a matching chart rather than the dependent original.
         if (
             _te_id_raw == 12930
             and skill_id == "gh_VarianceAndStandardDeviation"
-            and math2_review_enabled()
+            and session.get("current_curriculum") == "general"
             and not is_guest_demo()
             and not requested_component_id
             and wrapper_loaded

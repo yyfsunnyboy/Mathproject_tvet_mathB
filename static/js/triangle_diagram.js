@@ -139,9 +139,33 @@
              + svgPanels.join('')+'</svg>';
     }
 
+    function createScatterPracticeGrid(spec) {
+        const {x_max, y_max} = spec;
+        if (![x_max,y_max].every(n=>Number.isInteger(n) && n>=2 && n<=24)) return '';
+        const left=38, bottom=194, width=299, height=166;
+        const dx=width/x_max, dy=height/y_max;
+        const line=(x1,y1,x2,y2,color)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'"/>';
+        const text=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
+        const tickX=x_max>11 ? 2 : 1, tickY=y_max>11 ? 2 : 1;
+        let grid='', labels=text(25,209,0)+text(344,200,'x')+text(28,22,'y');
+        for (let i=1;i<=x_max;i++) {
+            const x=left+i*dx;
+            grid+=line(x,bottom,x,bottom-height,'#cbd5e1');
+            if (i%tickX===0) labels+=text(x-5,bottom+15,i);
+        }
+        for (let i=1;i<=y_max;i++) {
+            const y=bottom-i*dy;
+            grid+=line(left,y,left+width,y,'#cbd5e1');
+            if (i%tickY===0) labels+=text(i<10?23:16,y+4,i);
+        }
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" role="img" aria-label="散布圖作答座標格">'
+            +grid+line(left,bottom,left+width+4,bottom,'#1e3a8a')+line(left,bottom,left,bottom-height-6,'#1e3a8a')
+            +'<g font-family="sans-serif" font-size="12" fill="#1e3a8a">'+labels+'</g></svg>';
+    }
     function createSvgMarkup(spec) {
         if (spec && spec.version === 1 && spec.type === "gh_u10_point_segments") return createGhU10PointSegments(spec);
         if (spec && spec.version===1 && spec.type === "gh_u12_aperture") return createGhU12Aperture(spec);
+        if (spec && spec.version === 1 && spec.type === 'gh_scatter_blank_grid') return createScatterPracticeGrid(spec);
         if (spec && spec.version === 1 && spec.type === 'gh_u12_geometry') return createGhU12Svg(spec);
         if (!isTriangleSpec(spec)) return '';
         const parameters = spec.parameters || {};

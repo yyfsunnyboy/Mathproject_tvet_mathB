@@ -72,5 +72,26 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
         "selected_operation": resolution.selected_operation,
         "registry_revision": resolution.registry_revision,
     }
+    # This textbook position asks for BOTH drawing and computation.
+    # Keep the validated coefficient contract; the drawing is a separate self-check.
+    givens = _matrix["givens"]
+    points = list(zip(givens["x"], givens["y"]))
+    stem = str(payload.get("question_text") or payload.get("question") or "")
+    data, sep, existing_calculation = stem.rpartition("\n")
+    if not sep or not points:
+        raise ValueError("scatter_draw_source_missing_data")
+    drawing_task = "(1) 請在手寫區把表中各組 (x, y) 標成散布圖，不必連線。作圖供自我檢查，不自動評分。"
+    stem = f"{data}\n{drawing_task}\n(2) {existing_calculation}"
+    payload.update(question_text=stem, question=stem)
+    payload["diagram_spec"] = {
+        "version": 1, "type": "gh_scatter_blank_grid",
+        "x_max": max(x for x, _ in points) + 1,
+        "y_max": max(y for _, y in points) + 1,
+    }
+    check_points = "、".join(f"({x}, {y})" for x, y in points)
+    payload["explanation_steps"] = [
+        f"作圖自我檢查：橫軸為 x、縱軸為 y，圖上應有這些點：{check_points}。不連線。",
+        *payload.get("explanation_steps", []),
+    ]
     payload["seed"] = seed
     return payload

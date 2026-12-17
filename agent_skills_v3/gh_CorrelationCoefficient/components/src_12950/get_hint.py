@@ -14,13 +14,7 @@ def get_hint(step: int, question_payload: dict[str, Any] | None = None) -> str:
     givens = math_core.get("givens") or payload.get("metadata", {}).get("givens") or []
 
     if step == 1:
-        given_text = "、".join(str(g) for g in givens) if givens else "題目給定的條件"
-        return (
-            f"請先閱讀題目，找出已知條件與要求的量。"
-            f"{'情境：' + story_ctx if story_ctx else ''}"
-            f"目前已知：{given_text}。請用一句話說明「要求什麼」。"
-        )
-
+        return "先把每一欄的 x、y 配成一對。橫軸找 x、縱軸找 y，每欄只點一次，畫在手寫區。不需要把點連起來。"
     if step == 2:
         target = str(math_core.get("target") or payload.get("metadata", {}).get("target") or "未知量")
         objects = math_core.get("math_objects") or []
