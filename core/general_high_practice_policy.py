@@ -300,9 +300,21 @@ def _math2_middle_sources_valid(skill_id, entry):
 
 
 def _math2_middle_plugins():
-    from core import general_high_math2_u2_staged, general_high_math2_u3_staged
+    from core import (
+        general_high_math2_u2_staged,
+        general_high_math2_u3_staged,
+        general_high_math2_u4_staged,
+        general_high_math2_u5_staged,
+        general_high_math2_u6_staged,
+    )
 
-    return {"u2": general_high_math2_u2_staged, "u3": general_high_math2_u3_staged}
+    return {
+        "u2": general_high_math2_u2_staged,
+        "u3": general_high_math2_u3_staged,
+        "u4": general_high_math2_u4_staged,
+        "u5": general_high_math2_u5_staged,
+        "u6": general_high_math2_u6_staged,
+    }
 
 
 def _math2_middle_plugin(entry):
