@@ -394,7 +394,7 @@ def _linear_mean_sd(matrix):
 def _linear_find_scale_sd(matrix):
     g = matrix["givens"]
     q = (f"全班平均 {_n(g['old_mean'])} 分、標準差 {_n(g['old_sd'])} 分、最高分 {_n(g['old_max'])} 分。"
-         f"經 {_t('y=ax+b')} 後最高分變為 {_m(_num_tex(g['new_max']))}、平均變為 {_m(_num_tex(g['new_mean']))}，求新標準差。")
+         f"經 {_t('y=ax+b, a>0')} 後最高分變為 {_m(_num_tex(g['new_max']))}、平均變為 {_m(_num_tex(g['new_mean']))}，求新標準差。")
     return _from_parts(matrix, q, [("標準差", lambda i, item: _value_part(i, item, "標準差"))], "linear_find_scale_sd")
 
 
@@ -543,6 +543,8 @@ def _statement_selection(matrix):
     else:
         raise ValueError("unknown_statement_scenario")
     q = intro + "\n" + "\n".join(f"({i}) {line}" for i, line in enumerate(lines, 1))
+    if "div" in sc:
+        q += "\n請輸入所有正確選項的編號，以逗號分隔，例如 1,3。"
     return _from_parts(matrix, q, [("選項", lambda i, item: _selected_part(i, item, "選項"))], "statement_selection")
 
 

@@ -227,54 +227,67 @@ def late_math2_candidate_allowed(skill_id, component_id, *, operation=None):
 
 
 MATH2_MIDDLE_STAGE_SKILL = "gh_MathematicalExpectation"
+_MATH2_MIDDLE_SCOPES = {
+    MATH2_MIDDLE_STAGE_SKILL: ("general_high_math2_middle_staged.json", "單元7 數學期望值",
+                               set(range(12891,12901)),set(range(12901,12912))),
+    "gh_Mean": ("general_high_math2_middle_u8_staged.json", "單元8 一維數據分析",
+                set(range(12912,12918)), {12931,12936,12937}),
+    "gh_DataScalingAndShifting": ("general_high_math2_middle_u8_staged.json", "單元8 一維數據分析",
+                                   set(range(12942,12946)), {12933,12939,12941}),
+}
 
 
 def _math2_middle_stage_enabled():
     return math2_review_enabled() and os.environ.get("MATHPROJECT_MATH2_MIDDLE_STAGED") == "1"
 
 
-@lru_cache(maxsize=1)
-def _math2_middle_unit():
-    path = Path(__file__).resolve().parent.parent / "configs/general_high_math2_middle_staged.json"
+@lru_cache(maxsize=4)
+def _math2_middle_unit(skill_id=MATH2_MIDDLE_STAGE_SKILL):
+    name, chapter, required_lessons, required_exams = _MATH2_MIDDLE_SCOPES[skill_id]
+    path = Path(__file__).resolve().parent.parent / "configs" / name
     unit = json.loads(path.read_text(encoding="utf8"))
+    permitted_skills = {sid for sid, spec in _MATH2_MIDDLE_SCOPES.items() if spec[0] == name}
     if (unit["schema"], unit["curriculum"], unit["volume"], unit["unit"], set(unit["skills"])) != (
-        1, "general", "數學2", "單元7 數學期望值", {MATH2_MIDDLE_STAGE_SKILL},
-    ):
+        1, "general", "數學2", chapter, permitted_skills,
+    ) or any(row["skill"] not in permitted_skills for row in unit["worksheet"]):
         raise ValueError("Invalid Math2 middle staged scope")
-    entry = unit["skills"][MATH2_MIDDLE_STAGE_SKILL]
+    entry = unit["skills"][skill_id]
     sources = entry["middle_sources"]
     lessons = {i for stage in ("basic", "advanced") for g in entry[stage].values() for i in g["examples"]}
-    exams = {r["example"] for r in unit["worksheet"]}
+    slots = [r for r in unit["worksheet"] if r["skill"] == skill_id]
+    exams = {r["example"] for r in slots}
     legacy = next(u for u in _profiles() if u["volume"] == unit["volume"] and u["unit"] == unit["unit"])
-    if (lessons != set(range(12891,12901)) or exams != set(range(12901,12912))
+    if (lessons != required_lessons or exams != required_exams
             or set(sources) != {str(i) for i in lessons | exams}
-            or len(unit["worksheet"]) != len(exams)
-            or [(r["example"],r["skill"],r["type"]) for r in unit["worksheet"]]
-            != [(r["example"],r["skill"],r["type"]) for r in legacy["worksheet"]]
-            or any(not r.get("mastery_type") or r.get("reference_only") for r in unit["worksheet"])):
-        raise ValueError("Math2 middle staged sources diverged from audited U7")
+            or len(slots) != len(exams)
+            or [(r["example"],r["skill"],r["type"]) for r in slots]
+            != [(r["example"],r["skill"],r["type"]) for r in legacy["worksheet"] if r["skill"] == skill_id]
+            or any(not r.get("mastery_type") or r.get("reference_only") for r in slots)):
+        raise ValueError("Math2 middle staged sources diverged from the audited profile")
     return unit
 
 
 def _math2_middle_entry():
     if not _math2_middle_stage_enabled():
         return {}
-    try:
-        return _math2_middle_unit()["skills"]
-    except (ValueError, OSError, LookupError, TypeError):
-        logger.exception("Math2 middle staged profile rejected")
-        return {}
+    entries = {}
+    for sid in _MATH2_MIDDLE_SCOPES:
+        try:
+            entries[sid] = _math2_middle_unit(sid)["skills"][sid]
+        except (ValueError, OSError, LookupError, TypeError):
+            logger.exception("Math2 middle staged profile rejected: %s", sid)
+    return entries
 
 
-def _math2_middle_sources_valid(entry):
+def _math2_middle_sources_valid(skill_id, entry):
     from core.fixed_textbook_practice import stem_sha256
     from models import TextbookExample
 
     specs = entry["middle_sources"]
-    unit = _math2_middle_unit()
+    unit = _math2_middle_unit(skill_id)
     rows = TextbookExample.query.filter(TextbookExample.id.in_([int(key) for key in specs])).all()
     return len(rows) == len(specs) and all(
-        row.skill_id == MATH2_MIDDLE_STAGE_SKILL and row.source_curriculum == unit["curriculum"]
+        row.skill_id == skill_id and row.source_curriculum == unit["curriculum"]
         and row.source_volume == unit["volume"] and row.source_chapter == unit["unit"]
         and row.source_description == specs[str(row.id)]["source_label"]
         and stem_sha256(row.problem_text) == specs[str(row.id)]["source_sha256"]
@@ -387,7 +400,7 @@ def general_high_preview_enabled(skill_id: str) -> bool:
     if not entry or entry.get("reference_only_skill"):
         return False
     if "middle_sources" in entry:
-        if not _math2_middle_stage_enabled() or not _math2_middle_sources_valid(entry):
+        if not _math2_middle_stage_enabled() or not _math2_middle_sources_valid(skill_id, entry):
             return False
     elif "sources" not in entry:
         return True
@@ -410,7 +423,7 @@ def _validated_routes(skill_id: str):
     entry = _catalog()[skill_id]
     _check_general_high_domain_binding(skill_id, entry["domain"])
     pool = get_practice_type_pool(skill_id)
-    worksheet = (_math2_middle_unit()["worksheet"] if "middle_sources" in entry else
+    worksheet = (tuple(r for r in _math2_middle_unit(skill_id)["worksheet"] if r["skill"] == skill_id) if "middle_sources" in entry else
                  _late_stage_profiles()[skill_id][2] if "sources" in entry else
                  next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"]))
     # Learning groups and assessment slots have independent mastery identifiers,
@@ -451,6 +464,14 @@ def _validated_routes(skill_id: str):
                        )}
             projection = group.get("projection")
             projection_rules = {
+                "u8_reverse_weighted": ("gh_Mean", "weighted_mean_unknown", "advanced",
+                                         {12913}, "_reverse_weighted"),
+                "u8_scale_from_max": ("gh_DataScalingAndShifting", "linear_find_scale_sd", "advanced",
+                                       {12942}, "_scale_from_max"),
+                "u8_inverse_affine": ("gh_DataScalingAndShifting", "linear_mean_sd", "advanced",
+                                       {12942}, "_inverse_affine"),
+                "u8_negative_scale": ("gh_DataScalingAndShifting", "linear_mean_sd", "basic",
+                                       {12942}, "_negative_scale"),
                 "u7_reverse_premium": (MATH2_MIDDLE_STAGE_SKILL, "insurance_expectation", "advanced",
                                         {12895}, "_reverse_premium"),
                 "math2_arithmetic_reconstruct": ("gh_Sequence", "arithmetic_from_terms", "basic",

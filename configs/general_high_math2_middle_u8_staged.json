@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元8 一維數據分析",
+  "skills": {
+    "gh_Mean": {
+      "domain": "statistics.univariate_descriptive",
+      "basic": {
+        "lesson_12912_arithmetic_mean": {
+          "operation": "arithmetic_mean",
+          "examples": [
+            12912,
+            12915
+          ]
+        },
+        "lesson_12913_weighted_score": {
+          "operation": "weighted_mean",
+          "examples": [
+            12913
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12916_weighted_insurance": {
+          "operation": "weighted_mean",
+          "examples": [
+            12916
+          ]
+        },
+        "lesson_12914_direct_geometric_growth": {
+          "operation": "geometric_growth_mean",
+          "examples": [
+            12914
+          ]
+        },
+        "lesson_12917_inverse_geometric_growth": {
+          "operation": "geometric_growth_unknown",
+          "examples": [
+            12917
+          ]
+        },
+        "lesson_12913_reverse_weighted": {
+          "operation": "weighted_mean_unknown",
+          "examples": [
+            12913
+          ],
+          "projection": "u8_reverse_weighted"
+        }
+      },
+      "middle_sources": {
+        "12912": {
+          "source_label": "例題1 [source_type=textbook_example | dedupe=8c2c090ce81ad266]",
+          "source_sha256": "de656d632efd6a8bbc6f35384792bc2fdaa5585268507462d0873d2e146c8188"
+        },
+        "12913": {
+          "source_label": "例題2 [source_type=textbook_example | dedupe=05a999fa9824d38d]",
+          "source_sha256": "49bc22d2c6aa7e7b07a12596428f0c2bb6c502810bf7bafa6dd7eb4d2cb032d2"
+        },
+        "12914": {
+          "source_label": "例題3 [source_type=textbook_example | dedupe=7ed92b762478733a]",
+          "source_sha256": "4e4640549abf812044a63f31dfc83c8d0d90c72d62e205cbda1914ad2d64341b"
+        },
+        "12915": {
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=c3da0f5c5f0d4d7f]",
+          "source_sha256": "845f2568b94940a4bebc73d59da2ab67b56d97f3513c0ca2727e79843d3d9147"
+        },
+        "12916": {
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=09d79296e1af9803]",
+          "source_sha256": "87eb39ec0c1c075ef14ae2b2b4a4c5e7630d6c2b97f5af600c316ae3af693920"
+        },
+        "12917": {
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=7b62deed7b886622]",
+          "source_sha256": "a84c844e3a0203b42139016100b3fd3a6200c2e70847c2c26c08387579a36b54"
+        },
+        "12931": {
+          "source_label": "8習題 觀念澄清1 [source_type=chapter_exercise | dedupe=b669fb734857bd53]",
+          "source_sha256": "cd5bfaa31c48665d7ebf1e9222e276646104c5bd8a7feb6683ea190829d447b0"
+        },
+        "12936": {
+          "source_label": "8習題 基礎題2 [source_type=basic_exercise | dedupe=b760dd05e49625dc]",
+          "source_sha256": "f50fb63a03eac132946b07c0f7f460214b4ae476e47299e53f87ceea71a71bbd"
+        },
+        "12937": {
+          "source_label": "8習題 基礎題3 [source_type=basic_exercise | dedupe=a3d1cb4407b68780]",
+          "source_sha256": "e8e14ea5302db5cffa73f1030c8ba2fd77f654f9d798e31513b323db90e6381a"
+        }
+      }
+    },
+    "gh_DataScalingAndShifting": {
+      "domain": "statistics.univariate_descriptive",
+      "basic": {
+        "lesson_12942_direct_affine": {
+          "operation": "linear_mean_sd",
+          "examples": [
+            12942
+          ]
+        },
+        "lesson_12942_negative_scale": {
+          "operation": "linear_mean_sd",
+          "examples": [
+            12942
+          ],
+          "projection": "u8_negative_scale"
+        },
+        "lesson_12945_model_score_change": {
+          "operation": "linear_mean_sd",
+          "examples": [
+            12945
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12943_standardize_compare": {
+          "operation": "standardize_scores",
+          "examples": [
+            12943
+          ]
+        },
+        "lesson_12944_monthly_software_summary": {
+          "operation": "monthly_mean_sd",
+          "examples": [
+            12944
+          ]
+        },
+        "lesson_12942_scale_from_max": {
+          "operation": "linear_find_scale_sd",
+          "examples": [
+            12942
+          ],
+          "projection": "u8_scale_from_max"
+        },
+        "lesson_12942_inverse_affine": {
+          "operation": "linear_mean_sd",
+          "examples": [
+            12942
+          ],
+          "projection": "u8_inverse_affine"
+        }
+      },
+      "middle_sources": {
+        "12933": {
+          "source_label": "8習題 觀念澄清3 [source_type=chapter_exercise | dedupe=32fc7276ca8dbc27]",
+          "source_sha256": "30235202af96de80b9e3b5a686d23aec2dbc91e5e02f6e00f39998d4410c1d51"
+        },
+        "12939": {
+          "source_label": "8習題 基礎題5 [source_type=basic_exercise | dedupe=abfb1b79cc390db9]",
+          "source_sha256": "89f51eb96d04fe62b2b364e235d1f86ec3ef9f67079d745471bce1c7a06ca51a"
+        },
+        "12941": {
+          "source_label": "8習題 進階題8 [source_type=advanced_exercise | dedupe=c7cd6890e7cd2267]",
+          "source_sha256": "42e1ca70e7a63c6204a512e2cb6d88af820313bdf5fe44d2c096a210f83da8f6"
+        },
+        "12942": {
+          "source_label": "例題10 [source_type=textbook_example | dedupe=9df2aca86f0d28b3]",
+          "source_sha256": "32d1f061133a2552284f2c5af39154c77c573f2a5d663e69e4d1ca6d3832eb4d"
+        },
+        "12943": {
+          "source_label": "例題11 [source_type=textbook_example | dedupe=a052ca219c256ef8]",
+          "source_sha256": "5bc31da81b82d13286322375dab4a3a71506a439c6669fb4b2653df56c0705f5"
+        },
+        "12944": {
+          "source_label": "例題12 [source_type=textbook_example | dedupe=b127349dc5b53cb7]",
+          "source_sha256": "cfa11fbc5b7fce34aa350f4b0e6e466a07fa85b3404620d9ab555db3acd17619"
+        },
+        "12945": {
+          "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題11 | dedupe=a40361bcbb9ed5b7]",
+          "source_sha256": "725eef56df773f1da89526539d39374af2b8610a72d1c2e8fca20a5f83bfd84c"
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12931,
+      "skill": "gh_Mean",
+      "type": "true_false_stat",
+      "mastery_type": "worksheet_src_12931_slot"
+    },
+    {
+      "example": 12933,
+      "skill": "gh_DataScalingAndShifting",
+      "type": "true_false_stat",
+      "mastery_type": "worksheet_src_12933_slot"
+    },
+    {
+      "example": 12936,
+      "skill": "gh_Mean",
+      "type": "weighted_mean_unknown",
+      "mastery_type": "worksheet_src_12936_slot"
+    },
+    {
+      "example": 12937,
+      "skill": "gh_Mean",
+      "type": "geometric_growth_mean",
+      "mastery_type": "worksheet_src_12937_slot"
+    },
+    {
+      "example": 12939,
+      "skill": "gh_DataScalingAndShifting",
+      "type": "linear_find_scale_sd",
+      "mastery_type": "worksheet_src_12939_slot"
+    },
+    {
+      "example": 12941,
+      "skill": "gh_DataScalingAndShifting",
+      "type": "statement_selection",
+      "mastery_type": "worksheet_src_12941_slot"
+    }
+  ]
+}
