@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+import random
 from typing import Any
 
 from core.gencode.registered_operation_dispatch import dispatch_registered_operation
@@ -54,10 +55,23 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
 
     constraints = _materialize_generation_constraints(dict({'v3_induced_spec': {'classification_status': 'resolved', 'source_hash': '04b8ea1dfb4ee1c4f30067b3f49ae120', 'classification_source': 'isolated_human_reviewed_u11_candidate', 'fixed_domain_key': 'general_high.trigonometry_generalized_angles', 'required_capabilities': ['quadrant_from_sign_pair'], 'domain_operation': 'quadrant_from_sign_pair', 'selected_operation': 'quadrant_from_sign_pair', 'problem_type_id': 'quadrant_from_sign_pair', 'presentation_mode': 'multiple_inputs', 'answer_type': 'multi_part', 'generation_constraints': {'variants': [{'u11_source_givens': [['sin', '<', 'cos', '>'], ['tan', '>', 'cos', '<']]}]}}, 'phase1_classification': {'classification_status': 'resolved', 'source_hash': '04b8ea1dfb4ee1c4f30067b3f49ae120', 'classification_source': 'isolated_human_reviewed_u11_candidate', 'fixed_domain_key': 'general_high.trigonometry_generalized_angles', 'required_capabilities': ['quadrant_from_sign_pair'], 'domain_operation': 'quadrant_from_sign_pair', 'selected_operation': 'quadrant_from_sign_pair', 'problem_type_id': 'quadrant_from_sign_pair', 'presentation_mode': 'multiple_inputs', 'answer_type': 'multi_part', 'generation_constraints': {'variants': [{'u11_source_givens': [['sin', '<', 'cos', '>'], ['tan', '>', 'cos', '<']]}]}}, 'problem_type_id': 'quadrant_from_sign_pair', 'required_capabilities': ['quadrant_from_sign_pair'], 'classification_source': 'isolated_human_reviewed_u11_candidate', 'source_hash': '04b8ea1dfb4ee1c4f30067b3f49ae120', 'presentation_mode': 'multiple_inputs', 'answer_contract': {}, 'generation_constraints': {'variants': [{'u11_source_givens': [['sin', '<', 'cos', '>'], ['tan', '>', 'cos', '<']]}]}, 'exact_task_operation': '', 'domain_resolution': {'skill_id': 'gh_TrigonometricRatiosOfGeneralizedAngles', 'fixed_domain_key': 'general_high.trigonometry_generalized_angles', 'resolution_source': 'confirmed_binding', 'binding_status': 'confirmed', 'required_capabilities': ['quadrant_from_sign_pair'], 'matched_capabilities': ['quadrant_from_sign_pair'], 'selected_operation': 'quadrant_from_sign_pair', 'registry_revision': 'isolated-u11', 'domain_module': 'core.domain.promoted.gh_math2_unit11_trigonometry', 'entrypoint': 'build', 'allowed_operations': ['trig_ratios_from_point', 'calculator_trig_rounding', 'exact_positive_reference_angle', 'exact_negative_reference_angle', 'trig_axis_values', 'quadrant_from_sign_pair', 'remaining_trig_ratios'], 'curriculum_profile': 'general_high'}, 'skill_id': 'gh_TrigonometricRatiosOfGeneralizedAngles'}), seed)
     constraints["skill_id"] = SKILL_ID
+    if seed != 0:
+        # Keep the reviewed source at seed 0; for variants, sample two
+        # different quadrants before selecting the signs to show. The same
+        # approved Domain still computes and validates both answers.
+        rng = random.Random(seed)
+        signs = ((">", ">", ">"), (">", "<", "<"),
+                 ("<", "<", ">"), ("<", ">", "<"))
+        names = ("sin", "cos", "tan")
+        givens = []
+        for quadrant in rng.sample(signs, 2):
+            first, second = sorted(rng.sample(range(len(names)), 2))
+            givens.append([names[first], quadrant[first], names[second], quadrant[second]])
+        constraints["u11_source_givens"] = givens
     _matrix, payload = dispatch_registered_operation(
         resolution.fixed_domain_key,
         DOMAIN_OPERATION,
-        seed=seed,
+        seed=0,  # Domain's explicit-constraints path; the public seed remains unchanged.
         constraints=constraints,
     )
     component_id = str(kwargs.get("component_id") or DEFAULT_COMPONENT_ID or "")
