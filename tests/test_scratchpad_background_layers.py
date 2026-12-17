@@ -533,7 +533,7 @@ def test_multi_image_grid_contains_two_images_without_cropping() -> None:
 
 def test_standard_practice_routes_image_assets_to_scratchpad_not_question_media() -> None:
     index_html = INDEX_TEMPLATE_PATH.read_text(encoding="utf-8")
-    load_branch = index_html[index_html.index("if (isTableFillQuestion(data))") :]
+    load_branch = index_html[index_html.index("const tableVisible = isTableFillQuestion(data)") :]
     load_branch = load_branch[: load_branch.index("// 3. MathJax")]
     assert "renderQuestionImageAssets(data)" not in load_branch
     assert "applyQuestionScratchpadBackground(data)" in load_branch
