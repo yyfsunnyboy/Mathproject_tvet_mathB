@@ -175,6 +175,10 @@ def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
     from core.b4_reviewed_textbook_written import resolve_b4_written_entry
 
+    if getattr(row, "id", None) == 12277:
+        from core.math1_number_line_reference import math1_number_line_reference
+
+        return math1_number_line_reference(row)
     b4_entry = resolve_b4_written_entry(row)
     if b4_entry:
         return b4_entry
@@ -203,13 +207,18 @@ def entries_for_skill(skill_id: str, rows: list[Any]) -> list[dict[str, Any]]:
 
 
 def math2_classroom_links(skill_id: str, rows: list[Any]) -> list[dict[str, Any]]:
-    """Reviewed textbook originals available from the normal Math 2 Skill page."""
+    """Reviewed classroom originals reachable from their normal general-high Skill page."""
     out = []
     for row in sorted(rows, key=lambda row: row.id):
         if (getattr(row, "skill_id", None) != skill_id
                 or not str(getattr(row, "source_description", "")).startswith(("隨堂練習", "例題"))):
             continue
-        entry = _math2_late_in_class_reference(row) or math2_preview_reference_for_row(row)
+        if getattr(row, "id", None) == 12277:
+            from core.math1_number_line_reference import math1_number_line_reference
+
+            entry = math1_number_line_reference(row)
+        else:
+            entry = _math2_late_in_class_reference(row) or math2_preview_reference_for_row(row)
         if entry:
             out.append({"id": row.id, "label": entry["label"]})
     return out

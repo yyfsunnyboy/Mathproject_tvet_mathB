@@ -7638,7 +7638,9 @@ span[style*="粗細"],
                 reflection.append(summary, guide);
                 tag.appendChild(reflection);
             }
-            if (selfStudy && String(data.skill_id || '').startsWith('vh_數學B4_')) {
+            const math1NumberLineReference = data.skill_id === 'gh_RationalNumbers'
+                && Number(data.textbook_example_id) === 12277;
+            if (selfStudy && (String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference)) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
