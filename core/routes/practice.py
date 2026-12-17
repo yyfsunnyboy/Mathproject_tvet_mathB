@@ -4744,6 +4744,7 @@ def check_answer():
             )
             if isinstance(mapped, dict) and any(str(v or "").strip() for v in mapped.values()):
                 user_ans = mapped
+    raw_choice_submission = user_ans
     if not isinstance(user_ans, (list, tuple, dict)):
         user_ans = _normalize_choice_alias_answer(user_ans, current)
     attempt_ctx = _build_attempt_context(user_ans, current, body)
@@ -4821,6 +4822,33 @@ def check_answer():
             question_uid, skill_id,
             {"correct": is_correct_set,
              "result": "答對了！" if is_correct_set else f"答錯了，正確選項是 {expected_set}"},
+            attempt_context=attempt_ctx,
+        )
+
+    # Only these reviewed native U10 select-all components use exact sets in
+    # staged practice. Legacy chapter-only choice handling is separate.
+    native_u10_multi = {
+        "src_2101225": "gh_math2_trig_altitude_projection_select",
+        "src_2101231": "gh_math2_trig_complement_identity_select",
+    }
+    component = current.get("component_id")
+    operation = native_u10_multi.get(component)
+    if skill_id.startswith("gh_") and operation and current.get("mastery_problem_type_id"):
+        from core.general_high_practice_policy import general_high_stage_routes, late_math2_candidate_allowed
+        from core.checkers.exact_multi_choice import exact_choice_set_matches
+
+        selected = general_high_stage_routes(skill_id).get(current["mastery_problem_type_id"])
+        if (not selected or component not in selected[1] or current.get("problem_type_id") != operation
+                or current.get("presentation_mode") != "multi_choice"
+                or current.get("answer_type") != "multi_choice"
+                or not late_math2_candidate_allowed(skill_id, component, operation=operation)):
+            return jsonify({"correct": False, "error_code": "MATH2_STAGED_CHOICE_NOT_AVAILABLE",
+                            "result": "這道題目前無法判分，請重新出題。"}), 409
+        expected_set = current.get("correct_answer") or current.get("answer")
+        valid = exact_choice_set_matches(raw_choice_submission, expected_set, current.get("choices"))
+        return _emit_check_result(
+            question_uid, skill_id,
+            {"correct": valid, "result": "答對了！" if valid else "選項不正確，請重新確認。"},
             attempt_context=attempt_ctx,
         )
 

@@ -18,7 +18,12 @@ OP = "gh_math2_special_sines_and_inverse_angle"
 
 
 @pytest.fixture
-def trial(tmp_path, monkeypatch):
+def trial(tmp_path, monkeypatch, request):
+    multiple = getattr(request, "param", False)
+    sid, src, operation = (
+        ("gh_BasicTrigonometricIdentities", 2101231, "gh_math2_trig_complement_identity_select")
+        if multiple else (SID, SRC, OP)
+    )
     from app import create_app
     from config import Config
     from core import practice_type_rotation
@@ -43,8 +48,8 @@ def trial(tmp_path, monkeypatch):
     chapter_unit = next(u for u in policy._profiles() if u["volume"] == "數學2" and u["unit"].startswith("單元10"))
     chapter = chapter_unit["unit"]
     fixture = {"schema":1, "units":[{"curriculum":"general", "volume":"數學2", "unit":chapter,
-        "worksheet":[], "skills":{SID:{"domain":"test.late", "basic":{KIND:{"operation":OP,"examples":[SRC]}},
-        "advanced":{}, "sources":{str(SRC):{"role":"lesson", "source_sha256":stem_sha256(STEM),"source_label":LABEL}}}}}]}
+        "worksheet":[], "skills":{sid:{"domain":"test.late", "basic":{KIND:{"operation":operation,"examples":[src]}},
+        "advanced":{}, "sources":{str(src):{"role":"lesson", "source_sha256":stem_sha256(STEM),"source_label":LABEL}}}}}]}
     real_read = Path.read_text
 
     def config_read(path, *args, **kwargs):
@@ -52,7 +57,7 @@ def trial(tmp_path, monkeypatch):
             return json.dumps(fixture)
         if path.name == "gencode_promoted_capabilities.json":
             data = json.loads(real_read(path, *args, **kwargs))
-            data["domains"]["test.late"] = {"skill_bindings":{SID:{"default_curriculum_profile":"general_high"}}}
+            data["domains"]["test.late"] = {"skill_bindings":{sid:{"default_curriculum_profile":"general_high"}}}
             return json.dumps(data)
         return real_read(path, *args, **kwargs)
 
@@ -60,38 +65,52 @@ def trial(tmp_path, monkeypatch):
     fallback_resolve = skill_fixed_domain_authority.resolve_domain_authority
     monkeypatch.setattr(skill_fixed_domain_authority, "resolve_domain_authority",
         lambda sid, *a, **kw: SimpleNamespace(binding_status="confirmed",curriculum_profile="general_high",
-          fixed_domain_key="test.late",selected_operation=OP) if sid == SID else fallback_resolve(sid,*a,**kw))
-    spec = {"component_id":f"src_{SRC}", "textbook_example_id":SRC,"problem_type_id":OP}
+          fixed_domain_key="test.late",selected_operation=operation) if sid == sid else fallback_resolve(sid,*a,**kw))
+    spec = {"component_id":f"src_{src}", "textbook_example_id":src,"problem_type_id":operation}
     fallback_pool = practice_type_rotation.get_practice_type_pool
     monkeypatch.setattr(practice_type_rotation, "get_practice_type_pool",
-        lambda sid, *a, **kw: {OP:[spec]} if sid == SID else fallback_pool(sid,*a,**kw))
+        lambda sid, *a, **kw: {operation:[spec]} if sid == sid else fallback_pool(sid,*a,**kw))
 
     def generate(level=1, seed=None, **kw):
-        return wrapper.dispatch_generate(SID,[spec["component_id"]],[spec],v3_package_root="fixture",level=level,seed=seed,**kw)
+        return wrapper.dispatch_generate(sid,[spec["component_id"]],[spec],v3_package_root="fixture",level=level,seed=seed,**kw)
 
     original_router = wrapper._load_v3_skill_router
     def fixture_router(skill, root):
-        return SimpleNamespace(generate=lambda **kw: {"component_id":kw["component_id"],"problem_type_id":OP,
-            "skill_id":SID,"question_text":"Compute 2+3.","answer_type":"rational","answer":"5",
-            "correct_answer":"5","checker":"rational_checker","textbook_example_id":SRC}) if skill == SID else original_router(skill, root)
+        if skill != sid:
+            return original_router(skill, root)
+
+        def payload(**kw):
+            base = {"component_id":kw["component_id"],"problem_type_id":operation,
+                "skill_id":sid,"question_text":"Compute 2+3.","answer_type":"rational","answer":"5",
+                "correct_answer":"5","checker":"rational_checker","textbook_example_id":src}
+            if multiple:
+                options = [{"key": key, "label": key, "text": f"Statement {key}"} for key in "ABCDE"]
+                base.update(question_text="Select every true statement.", answer_type="multi_choice",
+                    presentation_mode="multi_choice", answer=["A","E"], correct_answer=["A","E"],
+                    choices=options, checker="choice_label_checker",
+                    answer_contract={"answer_type":"multi_choice","presentation_mode":"multi_choice",
+                                     "checker":"choice_label_checker","choices":options})
+            return base
+
+        return SimpleNamespace(generate=payload)
     monkeypatch.setattr(wrapper, "_load_v3_skill_router", fixture_router)
     facade = SimpleNamespace(generate=generate, check=lambda answer, expected, *a, **kw: str(answer) == str(expected), GENERATOR_KEYS=[spec["component_id"]], GENERATOR_SPECS=[spec])
-    monkeypatch.setitem(sys.modules, f"skills.{SID}", facade)
+    monkeypatch.setitem(sys.modules, f"skills.{sid}", facade)
     original_decision = practice.resolve_runtime_route_decision
     monkeypatch.setattr(practice, "resolve_runtime_route_decision",
-        lambda **kw: RuntimeRouteDecision(mode="v3", skill_id=SID, module=facade, wrapper_loaded=True)
-        if kw["skill_id"] == SID else original_decision(**kw))
+        lambda **kw: RuntimeRouteDecision(mode="v3", skill_id=sid, module=facade, wrapper_loaded=True)
+        if kw["skill_id"] == sid else original_decision(**kw))
     app = create_app(production=True)
     app.config.update(TESTING=True, SESSION_COOKIE_SECURE=False)
     with app.app_context():
         assert Path(db.engine.url.database) == dbpath
         user = User(username="isolated_late_math2", password_hash="unused", role="student", curriculum_code="general")
         db.session.add(user)
-        db.session.add(SkillInfo(skill_id=SID,skill_en_name=SID,skill_ch_name=SID,category="test",
+        db.session.add(SkillInfo(skill_id=sid,skill_en_name=sid,skill_ch_name=sid,category="test",
             description="test",gemini_prompt="test",is_active=True))
-        db.session.add(SkillCurriculum(skill_id=SID,curriculum="general",grade=1,volume="數學2",
+        db.session.add(SkillCurriculum(skill_id=sid,curriculum="general",grade=1,volume="數學2",
             chapter=chapter,section=chapter,display_order=1))
-        db.session.add(TextbookExample(id=SRC,skill_id=SID,source_curriculum="general",
+        db.session.add(TextbookExample(id=src,skill_id=sid,source_curriculum="general",
             source_volume="數學2",source_chapter=chapter,source_section=chapter,source_description=LABEL,problem_text=STEM,problem_type="calculation"))
         db.session.commit()
         uid=user.id
@@ -142,3 +161,25 @@ def test_candidate_identity_is_reserved_for_general_high_late_id_range():
     assert policy.is_late_math2_candidate_component("gh_SineLaw", "src_2101342")
     assert not policy.is_late_math2_candidate_component("vh_example", "src_2101218")
     assert not policy.is_late_math2_candidate_component("gh_Sequence", "src_12681")
+
+@pytest.mark.parametrize("trial", [True], indirect=True)
+def test_reviewed_u10_staged_multiselect_checks_all_issued_labels(trial, monkeypatch):
+    _, client, _, _ = trial
+    monkeypatch.setenv("MATHPROJECT_MATH2_LATE_STAGED", "1")
+    policy._catalog.cache_clear()
+    sid = "gh_BasicTrigonometricIdentities"
+    args = {"skill": sid, "mode": "type_rotation", "level": 1}
+    q = client.get("/get_next_question", query_string=args)
+    assert q.status_code == 200, q.get_json()
+    item = q.get_json()
+    assert item["component_id"] == "src_2101231"
+    assert item["presentation_mode"] == "multi_choice"
+    assert [choice["label"] for choice in item["choices"]] == list("ABCDE")
+    assert "correct_answer" not in item
+
+    common = {"skill_id":sid, "question_uid":item["question_uid"]}
+    for answer in (["A"], ["E","A","A"], ["E","A","B"], ["E","A","F"], "Statement E"):
+        response = client.post("/check_answer", json={**common,"answer":answer})
+        assert response.status_code == 200 and not response.get_json()["correct"], response.get_json()
+    passed = client.post("/check_answer", json={**common,"answers":["E","A"]})
+    assert passed.status_code == 200 and passed.get_json()["correct"], passed.get_json()
