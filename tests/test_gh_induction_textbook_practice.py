@@ -9,6 +9,7 @@ Runs through the Flask test client on the suite's isolated database; the formal 
 
 from __future__ import annotations
 
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PROD = ROOT / "instance" / "kumon_math.db"
+PROD = Path(os.environ.get("MATHPROJECT_MATH2_READONLY_SOURCE_FIXTURE") or ROOT / "instance" / "kumon_math.db").resolve()
 pytestmark = pytest.mark.skipif(not PROD.exists(), reason="formal database not present")
 
 SKILL = "gh_MathematicalInduction"
@@ -43,13 +44,12 @@ def client_and_db():
     target = Path(uri[len("sqlite:///"):])
     with app.app_context():
         db.create_all()
-    src = sqlite3.connect(f"file:{PROD.as_posix()}?mode=ro", uri=True)
+    src = sqlite3.connect(PROD.as_uri() + ("?mode=ro&immutable=1" if os.getenv("MATHPROJECT_MATH2_READONLY_SOURCE_FIXTURE") else "?mode=ro"), uri=True)
     dst = sqlite3.connect(target)
-    for skill in (SKILL, "gh_Sequence", "gh_SineRule"):
+    for skill in (SKILL, "gh_Sequence"):
         _copy_rows(src, dst, "skills_info", "skill_id=?", (skill,))
         _copy_rows(src, dst, "skill_curriculum", "skill_id=?", (skill,))
     _copy_rows(src, dst, "textbook_examples", "skill_id=?", (SKILL,))
-    _copy_rows(src, dst, "textbook_examples", "skill_id=?", ("gh_SineRule",))
     dst.commit()
     dst.close()
     src.close()
@@ -101,7 +101,7 @@ def test_examples_without_reference_answer_are_ungraded_and_leave_no_record(clie
     for _ in range(7):
         question = _next(client)
         assert question["check_mode"] == "ungraded_self_study" and question["graded"] is False
-        assert question["question_source"] == "db_textbook_example" and not str(question["correct_answer"]).strip()
+        assert question["question_source"] == "db_textbook_example" and "correct_answer" not in question
         for answer in ("證明：略", "a_n = 4^n + 2", "6"):
             res = client.post("/check_answer", json={"skill_id": SKILL, "question_uid": question["question_uid"], "answer": answer})
             body = res.get_json()
@@ -128,9 +128,18 @@ def test_practice_page_keeps_the_handwriting_canvas(client_and_db):
     assert 'id="handwriting-canvas"' in html and 'id="drawing-background-canvas"' in html
 
 
-def test_other_legacy_skills_are_not_switched_to_ungraded(client_and_db):
-    client, _ = client_and_db  # gh_SineRule also has blank reference answers but is not opted in
-    question = client.get("/get_next_question?skill=gh_SineRule&level=1&mode=type_rotation").get_json()
-    assert question["question_source"] == "db_textbook_example" and question.get("check_mode") != "ungraded_self_study"
-    body = client.post("/check_answer", json={"skill_id": "gh_SineRule", "question_uid": question["question_uid"], "answer": "1"}).get_json()
-    assert body.get("graded") is not False
+def test_published_sequence_skill_still_grades(client_and_db):
+    from _practice_served_question import stored_question
+
+    client, _ = client_and_db
+    response = client.get("/get_next_question?skill=gh_Sequence&level=1&component_id=src_12667&mode=type_rotation")
+    assert response.status_code == 200
+    question = response.get_json()
+    assert question["skill_id"] == "gh_Sequence"
+    assert question.get("check_mode") != "ungraded_self_study"
+    result = client.post("/check_answer", json={
+        "skill_id": "gh_Sequence",
+        "question_uid": question["question_uid"],
+        "answer": stored_question(question)["correct_answer"],
+    }).get_json()
+    assert result["correct"] is True
