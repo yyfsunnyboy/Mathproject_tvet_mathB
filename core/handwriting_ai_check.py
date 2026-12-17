@@ -562,11 +562,14 @@ def _has_b1_notation_parts(ctx: HandwritingCheckContext) -> bool:
 
 
 def _clean_multipart_values(mapped: dict[str, Any], ctx: HandwritingCheckContext) -> dict[str, Any]:
+    from core.gencode.b1_division_answer_notation import is_scoped_numeric_field
+
     if _has_b1_notation_parts(ctx):
         # Leave the prefix visible so the final checker can reject wrong labels.
         return mapped
     return {
-        key: _strip_leading_formula_prefix(val, _expected_answer_for_part(ctx, key))
+        key: (val if is_scoped_numeric_field(ctx.skill_id, ctx.component_id, key)
+              else _strip_leading_formula_prefix(val, _expected_answer_for_part(ctx, key)))
         for key, val in mapped.items()
     }
 

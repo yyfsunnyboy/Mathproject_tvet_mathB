@@ -75,8 +75,10 @@ def b1_worked_solution(q):
     try:
         if family=="remainder_theorem_state_symbolic":
             steps=["由餘式定理，除以 "+M("x-c")+" 的餘式就是 "+M("f(c)")+"。"]
-            steps += [f"第 {i} 小題：令 "+M(tok+"=0")+"，解得 "+equal("x",R(root))+"，所以餘式為 "+M(call(R(root)))+"。"
-                      for i,(tok,root) in enumerate(zip(toks,g["roots"]),1)]
+            # Each symbolic generator supplies one ordered root per issued monic
+            # divisor x-c. The leading f(x) in the stem is not a divisor.
+            for i, root in enumerate(map(R, g["roots"]), 1):
+                steps.append(f"第 {i} 小題：令 "+M(P(X-root)+"=0")+"，解得 "+equal("x",root)+"，所以餘式為 "+M(call(root))+"。")
         elif family in {"remainder_theorem_direct_eval","remainder_theorem_high_deg_value","remainder_theorem_parity_eval"}:
             roots=[R(v) for v in (g["roots"] if "roots" in g else [g["c"]])]
             parts=g.get("polynomials") or [g["f"]]*len(roots)

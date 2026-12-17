@@ -1933,6 +1933,7 @@ def _build_factor_common_linear_param(rng: random.Random, *, prefer_choice: bool
         f"被${_linear_factor_tex(c)}$除盡，則$a$之值為？"
     )
     if prefer_choice:
+        a_term = "a" if c * c == 1 else f"{c*c}a"
         return _scalar_bundle(
             question,
             ans,
@@ -1941,7 +1942,7 @@ def _build_factor_common_linear_param(rng: random.Random, *, prefer_choice: bool
             explanation=[
                 f"提出公因式：f(x)=({_linear_factor_plain(r)})(ax²+{p}x{_term_latex(Fraction(q), 0, first=False)})。",
                 f"依因式定理 f({c})=0，且 {c}−({r})={c-r} 不為 0，因此另一個因式在 x={c} 時必為 0。",
-                f"代入並移項：{c*c}a+({p})({c})+({q})=0，所以 {c*c}a={-p*c-q}，得 a={ans}。",
+                f"代入並移項：{a_term}+({p})({c})+({q})=0，所以 {a_term}={-p*c-q}，得 a={ans}。",
             ],
         )
     return _scalar_bundle(question.replace("則$a$之值為？", "試求$a$之值。"), ans, extra_givens={"a": ans})

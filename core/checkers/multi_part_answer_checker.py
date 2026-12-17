@@ -386,11 +386,14 @@ def check_multi_part_answer(
         elif not supported:
             reason = "unsupported_part_checker"
         else:
-            from core.gencode.b1_division_answer_notation import clean_allowed_notation, notation_for
+            from core.gencode.b1_division_answer_notation import clean_allowed_notation, grade_scoped_numeric, notation_for
 
             context = payload or {}
             notation = notation_for(context.get("skill_id"), context.get("component_id"), key)
-            if notation == "symbolic" and checker == "text_short_checker":
+            numeric = grade_scoped_numeric(student, expected, context, key, checker)
+            if numeric is not None:
+                correct = numeric
+            elif notation == "symbolic" and checker == "text_short_checker":
                 from core.gencode.remainder_theorem_symbolic import answers_equivalent_symbolic_f
 
                 correct = answers_equivalent_symbolic_f(student, expected)

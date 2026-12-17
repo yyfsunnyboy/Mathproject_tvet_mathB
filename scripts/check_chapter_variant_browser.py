@@ -134,6 +134,30 @@ def run_browser(app, client, chromium):
             open_chapter("B1",1,21,390,844)
             assert js("Boolean(document.querySelector('#chapter-assessment-header form'))")
             assert not js("document.querySelector('img[src*=chapter-self-practice-image]')")
+            # B1 3-2: check the actual student-facing reference panel, not
+            # only the generated steps in the API payload.
+            real_mathjax = os.environ.get("MATHB_VERIFY_MATHJAX") == "1"
+            if real_mathjax:
+                cdp("Network.setBlockedURLs", urls=[])
+            reference_steps = "#result-display ol li"
+            for pos in range(8, 15):
+                open_chapter("B1", 3, pos, 390 if pos % 2 == 0 else 1024,
+                             844 if pos % 2 == 0 else 768, dpr=3 if pos % 2 == 0 else 2)
+                if real_mathjax:
+                    wait("Boolean(document.querySelector('#question-text mjx-container svg'))", timeout=25)
+                    assert not js("document.querySelector('#question-text mjx-merror,#question-text [data-mml-node=merror]')")
+                answer, = current_answer_labels()
+                select(next(label for label in "ABCD" if label != answer))
+                wait("document.querySelector('#result-display')?.classList.contains('incorrect')")
+                js("document.querySelector('#chapter-assessment-reference').click()")
+                wait(f"document.querySelectorAll('{reference_steps}').length >= 2")
+                steps = js(f"Array.from(document.querySelectorAll('{reference_steps}'), el => el.innerText)")
+                assert js(check_position(pos)), (pos, steps)
+                assert all(step.strip() for step in steps), (pos, steps)
+                assert not js("document.querySelector('#result-display mjx-merror,#result-display [data-mml-node=merror]')")
+                print(f"B1_CH3_REFERENCE_BROWSER Q{pos} STEPS={len(steps)}", flush=True)
+            if real_mathjax:
+                cdp("Network.setBlockedURLs", urls=["https://*"])
             open_chapter("B2",3,22,390,844)
             unit_before = js(item)
             assert "單位向量" in unit_before["stem"]
