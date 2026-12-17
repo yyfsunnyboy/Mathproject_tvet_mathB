@@ -821,6 +821,9 @@ def dispatch_generate(
         from core.general_high_practice_policy import is_late_math2_candidate_component, late_math2_facade_operation
 
         checked_operations = {}
+        candidate_only = bool(generator_keys) and all(
+            is_late_math2_candidate_component(skill_id, cid) for cid in generator_keys
+        )
 
         def blocked(cid):
             if not is_late_math2_candidate_component(skill_id, cid):
@@ -852,13 +855,17 @@ def dispatch_generate(
     payload = generate_fn(level=level, seed=seed, **router_kwargs)
     if skill_id.startswith("gh_"):
         actual_component = payload.get("component_id", "") if isinstance(payload, dict) else ""
-        if blocked(actual_component) or (
-            (is_late_math2_candidate_component(skill_id, resolved_component_id)
-             or is_late_math2_candidate_component(skill_id, actual_component))
-            and (actual_component != resolved_component_id or payload.get("skill_id", skill_id) != skill_id
-                 or payload.get("problem_type_id") != checked_operations[actual_component])
-        ):
-            raise RuntimeError("unverified_late_math2_candidate_payload")
+        actual_is_candidate = is_late_math2_candidate_component(skill_id, actual_component)
+        resolved_is_candidate = is_late_math2_candidate_component(skill_id, resolved_component_id)
+        if candidate_only or actual_is_candidate or resolved_is_candidate:
+            # With no explicit component/type, a compiled router can pick its
+            # own concrete component. Only accept a pick in the filtered facade
+            # pool; an explicitly resolved component must still match exactly.
+            if (not actual_is_candidate or actual_component not in generator_keys
+                    or (resolved_component_id and actual_component != resolved_component_id)
+                    or blocked(actual_component) or payload.get("skill_id", skill_id) != skill_id
+                    or payload.get("problem_type_id") != checked_operations[actual_component]):
+                raise RuntimeError("unverified_late_math2_candidate_payload")
     if isinstance(payload, dict):
         # The production facade owns the skill identity. Individual component
         # generators may omit it, but every outward payload must carry it.

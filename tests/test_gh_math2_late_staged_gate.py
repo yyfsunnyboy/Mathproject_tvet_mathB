@@ -204,3 +204,33 @@ def test_staging_facade_smoke_does_not_require_live_inventory(trial, monkeypatch
             spec = {"component_id":component,"textbook_example_id":source,"problem_type_id":operation}
             with pytest.raises(RuntimeError, match="late_math2_candidate_not_released"):
                 wrapper.dispatch_generate(SID,[component],[spec],v3_package_root="fixture",component_id=component)
+
+def test_compiled_style_router_can_choose_concrete_candidate_without_explicit_id(trial, monkeypatch):
+    app, _, _, facade = trial
+    monkeypatch.setenv("MATHPROJECT_MATH2_LATE_STAGED", "1")
+    policy._catalog.cache_clear()
+    component = f"src_{SRC}"
+    namespace = {"component":component,"operation":OP,"skill":SID}
+    program = """
+def generate(level=1, seed=None, component_id=None, **kwargs):
+    actual = component_id or component
+    return {"component_id": actual, "problem_type_id": operation, "skill_id": skill}
+"""
+    exec(compile(program, "staging_router/__init__.py", "exec"), namespace)
+    monkeypatch.setattr(wrapper, "_load_v3_skill_router",
+        lambda *_: SimpleNamespace(generate=namespace["generate"]))
+    with app.test_request_context():
+        assert facade(seed=42)["component_id"] == component
+        assert facade(seed=42,component_id=component)["component_id"] == component
+        for invalid in ("src_2101219","legacy_component",""):
+            namespace["component"] = invalid
+            with pytest.raises(RuntimeError,match="unverified_late_math2_candidate_payload"):
+                facade(seed=42)
+        namespace["component"] = component
+        namespace["operation"] = "wrong_operation"
+        with pytest.raises(RuntimeError,match="unverified_late_math2_candidate_payload"):
+            facade(seed=42)
+        namespace["operation"] = OP
+        namespace["skill"] = "gh_different_skill"
+        with pytest.raises(RuntimeError,match="unverified_late_math2_candidate_payload"):
+            facade(seed=42)
