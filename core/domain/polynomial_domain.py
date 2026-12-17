@@ -1938,7 +1938,11 @@ def _build_factor_common_linear_param(rng: random.Random, *, prefer_choice: bool
             ans,
             distractors=_numeric_distractors(rng, ans),
             extra_givens={"a": ans, "r": r, "c": c},
-            explanation=["提出公因式後，另一因式條件 f(c)=0 解出 a。"],
+            explanation=[
+                f"提出公因式：f(x)=({_linear_factor_plain(r)})(ax²+{p}x{_term_latex(Fraction(q), 0, first=False)})。",
+                f"依因式定理 f({c})=0，且 {c}−({r})={c-r} 不為 0，因此另一個因式在 x={c} 時必為 0。",
+                f"代入並移項：{c*c}a+({p})({c})+({q})=0，所以 {c*c}a={-p*c-q}，得 a={ans}。",
+            ],
         )
     return _scalar_bundle(question.replace("則$a$之值為？", "試求$a$之值。"), ans, extra_givens={"a": ans})
 

@@ -93,7 +93,7 @@ def run(db_path,bank):
         raw = re.search(r"const CHAPTER_QUESTION = (.*?);\s*\n", text)
         assert raw, "Missing public question"
         data = json.loads(raw[1])
-        assert not ({"correct_answer", "reference_solution", "answer"} & data.keys())
+        assert not ({"correct_answer", "reference_solution", "solution_steps", "answer"} & data.keys())
         assert len(data["choices"]) == 4
         return html, data
     def snapshot(q):
@@ -142,7 +142,7 @@ def run(db_path,bank):
                             steps = ref.get_json()["reference_solution"]
                             required_step = {8: "逐項代入", 9: "已知項的和", 10: "再加下一個係數",
                                              11: "兩式相減", 12: "乘積除以", 13: "代入並移項",
-                                             14: "代入並移項"}[pos]
+                                             14: "提出公因式"}[pos]
                             assert len(steps) >= 3 and any(required_step in line for line in steps[:-1]), steps
                         assert snapshot(load(a, params)[1]) == snapshot(data)
                     neighbour = {**params, "item": pos + 1} if pos < total else {**params, "item": pos - 1}
