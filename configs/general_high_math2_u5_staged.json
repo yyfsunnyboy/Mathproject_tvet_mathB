@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "unit": "單元5 組合",
+  "curriculum": "general",
+  "volume": "數學2",
+  "skills": {
+    "gh_Combination": {
+      "domain": "discrete.combinations",
+      "profile_plugin": "u5",
+      "middle_sources": {
+        "12812": {
+          "source_label": "例題1 [source_type=textbook_example | dedupe=e883f1916470a0e3]",
+          "source_sha256": "5b58702f271a73e05db729d1ac4b1a59a282a28a7da2c754d86ce2ac5f97c17a"
+        },
+        "12813": {
+          "source_label": "例題2 [source_type=textbook_example | dedupe=d582a45872ab2464]",
+          "source_sha256": "4037903f0da2e991d154ee483e2ddd3bcfcba96e4965a9ee5cefa8f98e97a1ab"
+        },
+        "12814": {
+          "source_label": "例題3 [source_type=textbook_example | dedupe=9582ed01b39bbae9]",
+          "source_sha256": "b134ab790f37bd7c0d3a7a5c80f78d1f9e5d930ac2b8dd90a4d26e263bd08fd9"
+        },
+        "12815": {
+          "source_label": "例題4 [source_type=textbook_example | dedupe=4129bf6001ea09d4]",
+          "source_sha256": "6bce4919be372a426898f9d41ee9464e2c3c5bd3e21f22cf5ff4680e0c03020c"
+        },
+        "12816": {
+          "source_label": "例題5 [source_type=textbook_example | dedupe=c1d812aedf1349fc]",
+          "source_sha256": "6dfaa62e86787d7bb71d2e5de91a2156f90bec4efee391c70fbd98366798f78f"
+        },
+        "12817": {
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=f306ed0276d43082]",
+          "source_sha256": "15d7eb648e188b8c602442fca3c55b7b913c3beaaaa82d8deb9acbeda4dd1ef8"
+        },
+        "12818": {
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=a569156d048f4208]",
+          "source_sha256": "c06f0687a83ea2874dff94b7857b1af0510c4c0860f27c72f756131bef3b0c5e"
+        },
+        "12819": {
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=8f4ec1315718d16a]",
+          "source_sha256": "7dec6351ffadbc2861e301609c239e7107c019a82755fa7dbefa23d4ba281317"
+        },
+        "12820": {
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=2279e0a12546d9d1]",
+          "source_sha256": "59248fa2142094f311cd59c54890a9664e02f74d9d52edf070fcca2a000a00ec"
+        },
+        "12821": {
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=8fd3534cf50b079f]",
+          "source_sha256": "48fd1647dec914083d2b8ce23097d23cdf1fd4ef2f5ee006d401b6e3cbaaa2e6"
+        },
+        "12822": {
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | needs_review=true | dedupe=1e17215cac533c6b]",
+          "source_sha256": "74be387be5ce9eab8bf10507b01851d98eec5099ad91073688cc4d86688216dd"
+        },
+        "12823": {
+          "source_label": "5習題 觀念澄清1 [source_type=chapter_exercise | dedupe=9982342010fe90e4]",
+          "source_sha256": "8ab516492f37168754a63f7fbe40f4237726654b84372762f3fcc1e5bd3695dd"
+        },
+        "12824": {
+          "source_label": "5習題 觀念澄清2 [source_type=chapter_exercise | dedupe=1e0a33b1c4058c57]",
+          "source_sha256": "b858e5e28c84319964520cfbdf1261410185b9ff2b88dd69f0a1fad6ce8652a5"
+        },
+        "12825": {
+          "source_label": "5習題 觀念澄清3 [source_type=chapter_exercise | dedupe=e439b7672ee28c6c]",
+          "source_sha256": "f673cb95a0ef7de0d19ab9d6c291382fca987814706340b794e401e6f004f820"
+        },
+        "12826": {
+          "source_label": "5習題 基礎題1 [source_type=basic_exercise | dedupe=bc93f478fb5a7961]",
+          "source_sha256": "9e7cfebd53ed6281ef46b4e9445f523037037eca1085fd3ab4349b183073b0bc"
+        },
+        "12827": {
+          "source_label": "5習題 基礎題2 [source_type=basic_exercise | dedupe=f20c414b9ebb7c1d]",
+          "source_sha256": "d8744bf093022a5dc6200437cf66f5fc292dd258c42264e390f4cbfabd04dcbc"
+        },
+        "12828": {
+          "source_label": "5習題 基礎題3 [source_type=basic_exercise | dedupe=0f9a2466d0a10c52]",
+          "source_sha256": "459dbfebd089cb4095cb18d855eac4a05c3c00c0a584718b405c4fa55e10d67a"
+        },
+        "12829": {
+          "source_label": "5習題 基礎題4 [source_type=basic_exercise | dedupe=75044bc8062a310a]",
+          "source_sha256": "195992e8c6a2828f45cc8a1e91bd8316038f7a8c940f02c5504d4b2a532d4d6d"
+        },
+        "12830": {
+          "source_label": "5習題 基礎題5 [source_type=basic_exercise | dedupe=661faf0a00880e57]",
+          "source_sha256": "2bc7a9506cba403c76fa66de925641bf703aa039a272acbdf987141c05c8ad1c"
+        },
+        "12831": {
+          "source_label": "5習題 進階題8 [source_type=advanced_exercise | dedupe=ab9bcdf703d7464a]",
+          "source_sha256": "b5f9268872bce0248353feb9242c52880157b2fded060c9ca82d9eb052bbe488"
+        },
+        "12832": {
+          "source_label": "5習題 進階題9 [source_type=advanced_exercise | dedupe=68ce98aec305ba4e]",
+          "source_sha256": "3eb97a2372db4ff34f301f5b97d17effb57e2d54cb1262376b9a72998e5955e9"
+        },
+        "12833": {
+          "source_label": "5習題 進階題10 [source_type=advanced_exercise | dedupe=1dd8a28866a113ba]",
+          "source_sha256": "eb447b4b22c5578aa9a74ba2bed8f8494f12eccb434a1afc5a50f32be1fc3e27"
+        },
+        "12834": {
+          "source_label": "5習題 進階題12 [source_type=advanced_exercise | dedupe=3a304875a7b5ee9d]",
+          "source_sha256": "f9a8343e5583597ce274ada05b885309c35beb517174ed17661aa123c65b5806"
+        }
+      },
+      "basic": {
+        "lesson_src_12812_slot": {
+          "examples": [
+            12812
+          ],
+          "operation": "combination_evaluate"
+        },
+        "lesson_src_12813_slot": {
+          "examples": [
+            12813
+          ],
+          "operation": "select_with_members"
+        },
+        "lesson_src_12815_slot": {
+          "examples": [
+            12815
+          ],
+          "operation": "group_partition"
+        },
+        "lesson_src_12817_slot": {
+          "examples": [
+            12817
+          ],
+          "operation": "combination_evaluate"
+        },
+        "lesson_src_12818_slot": {
+          "examples": [
+            12818
+          ],
+          "operation": "select_with_members"
+        },
+        "lesson_src_12820_slot": {
+          "examples": [
+            12820
+          ],
+          "operation": "group_partition"
+        }
+      },
+      "advanced": {
+        "lesson_src_12814_slot": {
+          "examples": [
+            12814
+          ],
+          "operation": "mixed_group_ordered"
+        },
+        "lesson_src_12816_slot": {
+          "examples": [
+            12816
+          ],
+          "operation": "group_partition"
+        },
+        "lesson_src_12819_slot": {
+          "examples": [
+            12819
+          ],
+          "operation": "mixed_group_ordered"
+        },
+        "lesson_src_12821_slot": {
+          "examples": [
+            12821
+          ],
+          "operation": "group_partition"
+        },
+        "lesson_src_12822_slot": {
+          "examples": [
+            12822
+          ],
+          "operation": "combination_identity_select"
+        },
+        "lesson_u5_multiset_foundation": {
+          "examples": [
+            12813
+          ],
+          "operation": "select_with_members",
+          "projection": "u5_multiset_foundation"
+        }
+      }
+    },
+    "gh_BinomialTheorem": {
+      "domain": "discrete.combinations",
+      "profile_plugin": "u5",
+      "middle_sources": {
+        "12835": {
+          "source_label": "例題6 [source_type=textbook_example | dedupe=535b7cf32c21348b]",
+          "source_sha256": "63f0ca8d675c85b84e88e6453757778a1d989f7c0a9af67b9e585ffa4352dd85"
+        },
+        "12836": {
+          "source_label": "例題7 [source_type=textbook_example | dedupe=44d7b5b079b7d3de]",
+          "source_sha256": "2ca0790b30e47297dffac136cc853be9f0df90de12eb4007f3e4e183cb13b219"
+        },
+        "12837": {
+          "source_label": "例題8 [source_type=textbook_example | dedupe=238c3323c40840a9]",
+          "source_sha256": "7b0ae085cf1bb07bc7298cb6c541f1cbbf13816f60214c19b1221c3fe0eb8755"
+        },
+        "12838": {
+          "source_label": "例題9 [source_type=textbook_example | dedupe=ce2ba5b8afb6a3d7]",
+          "source_sha256": "0419e5e4847283b1fee11288c76da1473a4f6c6ef13eceb1928d64fefe549e65"
+        },
+        "12839": {
+          "source_label": "例題10 [source_type=textbook_example | dedupe=2cb4f6b65c7e236a]",
+          "source_sha256": "30162e78371c96f0db66d2411ff19e1a4e2ad4f14473137872833590ab44602e"
+        },
+        "12840": {
+          "source_label": "5習題 觀念澄清4 [source_type=chapter_exercise | dedupe=1c6f371e58647b41]",
+          "source_sha256": "ccf438482764952bf9053fc4091cd4791ddd94fe03cff97cbf7c18a98768010d"
+        },
+        "12841": {
+          "source_label": "5習題 基礎題7 [source_type=basic_exercise | dedupe=02672853a93dae2f]",
+          "source_sha256": "4ef75cffad657d660d9ef4c990fc31c8422edc0d5b091d92d6992e7b559fe5cc"
+        },
+        "12842": {
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=8d5c29e07da4fdbd]",
+          "source_sha256": "5804a93a859e81609db056347b5d512adc0fbcd902012ec645133c8741d2bb24"
+        },
+        "12843": {
+          "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=215a068678d4e76e]",
+          "source_sha256": "45c180b825072d4e9b551d8e5a2f88a9a4734f42bbd77312f4b8d4dc4a1805e3"
+        },
+        "12844": {
+          "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=05979f9980c76152]",
+          "source_sha256": "308f20a0b2da73a7e1c8b8782bb00d2208e44c0cb888f10e8f5927d61d6e6487"
+        },
+        "12845": {
+          "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=ec25b15a5efa13a7]",
+          "source_sha256": "6c584303b87798d08d3a8365dd8238a2f7b58bd0488a82a011dc5e56dca60586"
+        },
+        "12846": {
+          "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | needs_review=true | dedupe=b5950f038496ddde]",
+          "source_sha256": "c2f40825b0894a61fab17d7ea219f84cc0f0f1eef8b72528d8ab1011ee1d689e"
+        },
+        "12847": {
+          "source_label": "5習題 基礎題6 [source_type=basic_exercise | dedupe=001ecebb0ff7a1de]",
+          "source_sha256": "564418673ae865f5a09ee099adc387e7d1c84a40f15a6cc6e5e8d41a24cd7953"
+        },
+        "12848": {
+          "source_label": "5習題 進階題11 [source_type=advanced_exercise | dedupe=bc0847ed2cb6d34d]",
+          "source_sha256": "e5a18678552490ec6df25262ab6918f5c81f85aa41423fe19a3b1bb34183b8aa"
+        }
+      },
+      "basic": {
+        "lesson_src_12835_slot": {
+          "examples": [
+            12835
+          ],
+          "operation": "binomial_expansion"
+        },
+        "lesson_src_12836_slot": {
+          "examples": [
+            12836
+          ],
+          "operation": "binomial_expansion"
+        },
+        "lesson_src_12842_slot": {
+          "examples": [
+            12842
+          ],
+          "operation": "binomial_expansion"
+        }
+      },
+      "advanced": {
+        "lesson_src_12837_slot": {
+          "examples": [
+            12837
+          ],
+          "operation": "general_term_coefficient"
+        },
+        "lesson_src_12839_slot": {
+          "examples": [
+            12839
+          ],
+          "operation": "at_least_k_selection"
+        },
+        "lesson_src_12843_slot": {
+          "examples": [
+            12843
+          ],
+          "operation": "radical_binomial_power"
+        },
+        "lesson_src_12844_slot": {
+          "examples": [
+            12844
+          ],
+          "operation": "general_term_coefficient"
+        },
+        "lesson_src_12846_slot": {
+          "examples": [
+            12846
+          ],
+          "operation": "at_least_k_selection"
+        },
+        "lesson_u5_inverse_coefficient": {
+          "examples": [
+            12837
+          ],
+          "operation": "general_term_coefficient",
+          "projection": "u5_inverse_coefficient"
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12823,
+      "skill": "gh_Combination",
+      "source_label": "5習題 觀念澄清1 [source_type=chapter_exercise | dedupe=9982342010fe90e4]",
+      "source_sha256": "8ab516492f37168754a63f7fbe40f4237726654b84372762f3fcc1e5bd3695dd",
+      "type": "combination_claim",
+      "mastery_type": "worksheet_src_12823_slot"
+    },
+    {
+      "example": 12824,
+      "skill": "gh_Combination",
+      "source_label": "5習題 觀念澄清2 [source_type=chapter_exercise | dedupe=1e0a33b1c4058c57]",
+      "source_sha256": "b858e5e28c84319964520cfbdf1261410185b9ff2b88dd69f0a1fad6ce8652a5",
+      "type": "combination_claim",
+      "mastery_type": "worksheet_src_12824_slot"
+    },
+    {
+      "example": 12825,
+      "skill": "gh_Combination",
+      "source_label": "5習題 觀念澄清3 [source_type=chapter_exercise | dedupe=e439b7672ee28c6c]",
+      "source_sha256": "f673cb95a0ef7de0d19ab9d6c291382fca987814706340b794e401e6f004f820",
+      "type": "combination_claim",
+      "mastery_type": "worksheet_src_12825_slot"
+    },
+    {
+      "example": 12840,
+      "skill": "gh_BinomialTheorem",
+      "source_label": "5習題 觀念澄清4 [source_type=chapter_exercise | dedupe=1c6f371e58647b41]",
+      "source_sha256": "ccf438482764952bf9053fc4091cd4791ddd94fe03cff97cbf7c18a98768010d",
+      "type": "combination_claim",
+      "mastery_type": "worksheet_src_12840_slot"
+    },
+    {
+      "example": 12826,
+      "skill": "gh_Combination",
+      "source_label": "5習題 基礎題1 [source_type=basic_exercise | dedupe=bc93f478fb5a7961]",
+      "source_sha256": "9e7cfebd53ed6281ef46b4e9445f523037037eca1085fd3ab4349b183073b0bc",
+      "type": "pair_count",
+      "mastery_type": "worksheet_src_12826_slot"
+    },
+    {
+      "example": 12827,
+      "skill": "gh_Combination",
+      "source_label": "5習題 基礎題2 [source_type=basic_exercise | dedupe=f20c414b9ebb7c1d]",
+      "source_sha256": "d8744bf093022a5dc6200437cf66f5fc292dd258c42264e390f4cbfabd04dcbc",
+      "type": "sequential_selection",
+      "mastery_type": "worksheet_src_12827_slot"
+    },
+    {
+      "example": 12828,
+      "skill": "gh_Combination",
+      "source_label": "5習題 基礎題3 [source_type=basic_exercise | dedupe=0f9a2466d0a10c52]",
+      "source_sha256": "459dbfebd089cb4095cb18d855eac4a05c3c00c0a584718b405c4fa55e10d67a",
+      "type": "gender_committee",
+      "mastery_type": "worksheet_src_12828_slot"
+    },
+    {
+      "example": 12829,
+      "skill": "gh_Combination",
+      "source_label": "5習題 基礎題4 [source_type=basic_exercise | dedupe=75044bc8062a310a]",
+      "source_sha256": "195992e8c6a2828f45cc8a1e91bd8316038f7a8c940f02c5504d4b2a532d4d6d",
+      "type": "paired_group_assignment",
+      "mastery_type": "worksheet_src_12829_slot"
+    },
+    {
+      "example": 12830,
+      "skill": "gh_Combination",
+      "source_label": "5習題 基礎題5 [source_type=basic_exercise | dedupe=661faf0a00880e57]",
+      "source_sha256": "2bc7a9506cba403c76fa66de925641bf703aa039a272acbdf987141c05c8ad1c",
+      "type": "surjective_distribution",
+      "mastery_type": "worksheet_src_12830_slot"
+    },
+    {
+      "example": 12847,
+      "skill": "gh_BinomialTheorem",
+      "source_label": "5習題 基礎題6 [source_type=basic_exercise | dedupe=001ecebb0ff7a1de]",
+      "source_sha256": "564418673ae865f5a09ee099adc387e7d1c84a40f15a6cc6e5e8d41a24cd7953",
+      "type": "general_term_coefficient",
+      "mastery_type": "worksheet_src_12847_slot"
+    },
+    {
+      "example": 12841,
+      "skill": "gh_BinomialTheorem",
+      "source_label": "5習題 基礎題7 [source_type=basic_exercise | dedupe=02672853a93dae2f]",
+      "source_sha256": "4ef75cffad657d660d9ef4c990fc31c8422edc0d5b091d92d6992e7b559fe5cc",
+      "type": "binomial_sum_bound",
+      "mastery_type": "worksheet_src_12841_slot"
+    },
+    {
+      "example": 12831,
+      "skill": "gh_Combination",
+      "source_label": "5習題 進階題8 [source_type=advanced_exercise | dedupe=ab9bcdf703d7464a]",
+      "source_sha256": "b5f9268872bce0248353feb9242c52880157b2fded060c9ca82d9eb052bbe488",
+      "type": "pair_count",
+      "mastery_type": "worksheet_src_12831_slot"
+    },
+    {
+      "example": 12832,
+      "skill": "gh_Combination",
+      "source_label": "5習題 進階題9 [source_type=advanced_exercise | dedupe=68ce98aec305ba4e]",
+      "source_sha256": "3eb97a2372db4ff34f301f5b97d17effb57e2d54cb1262376b9a72998e5955e9",
+      "type": "parity_sum_selection",
+      "mastery_type": "worksheet_src_12832_slot"
+    },
+    {
+      "example": 12833,
+      "skill": "gh_Combination",
+      "source_label": "5習題 進階題10 [source_type=advanced_exercise | dedupe=1dd8a28866a113ba]",
+      "source_sha256": "eb447b4b22c5578aa9a74ba2bed8f8494f12eccb434a1afc5a50f32be1fc3e27",
+      "type": "multiset_select_arrange",
+      "mastery_type": "worksheet_src_12833_slot"
+    },
+    {
+      "example": 12848,
+      "skill": "gh_BinomialTheorem",
+      "source_label": "5習題 進階題11 [source_type=advanced_exercise | dedupe=bc0847ed2cb6d34d]",
+      "source_sha256": "e5a18678552490ec6df25262ab6918f5c81f85aa41423fe19a3b1bb34183b8aa",
+      "type": "coefficient_solve_parameter",
+      "mastery_type": "worksheet_src_12848_slot"
+    },
+    {
+      "example": 12834,
+      "skill": "gh_Combination",
+      "source_label": "5習題 進階題12 [source_type=advanced_exercise | dedupe=3a304875a7b5ee9d]",
+      "source_sha256": "f9a8343e5583597ce274ada05b885309c35beb517174ed17661aa123c65b5806",
+      "reference_only": "source_only_no_verified_variant"
+    }
+  ],
+  "lesson_references": [
+    {
+      "example": 12838,
+      "skill": "gh_BinomialTheorem",
+      "reason": "proof_reference_only"
+    },
+    {
+      "example": 12845,
+      "skill": "gh_BinomialTheorem",
+      "reason": "proof_reference_only"
+    }
+  ]
+}

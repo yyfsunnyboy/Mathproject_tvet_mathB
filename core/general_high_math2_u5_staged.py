@@ -1,0 +1,71 @@
+"""Explicit opt-in source profile for General High Math 2 Unit 5."""
+from functools import lru_cache
+from pathlib import Path
+import json
+
+SKILLS={"gh_Combination","gh_BinomialTheorem"}
+PROJECTIONS={
+ "u5_multiset_foundation": ("gh_Combination","select_with_members","advanced",{12813},"_multiset_foundation"),
+ "u5_inverse_coefficient": ("gh_BinomialTheorem","general_term_coefficient","advanced",{12837},"_inverse_coefficient"),
+}
+
+
+@lru_cache(maxsize=1)
+def unit():
+    root=Path(__file__).resolve().parents[1]/"configs"
+    data=json.loads((root/"general_high_math2_u5_staged.json").read_text(encoding="utf8"))
+    legacy=json.loads((root/"general_high_math2_middle_isolated_preview.json").read_text(encoding="utf8"))
+    old=next(u for u in legacy["units"] if u["curriculum"]==data["curriculum"] and u["volume"]==data["volume"] and u["unit"]==data["unit"])
+    if (data["schema"]!=1 or set(data["skills"])!=SKILLS or not data["unit"].startswith("\u55ae\u51435 ")
+        or data["curriculum"]!="general" or data["volume"]!="\u6578\u5b782"
+        or [{k:v for k,v in r.items() if k!="mastery_type"} for r in data["worksheet"]]!=old["worksheet"]
+        or [r["example"] for r in data["lesson_references"]]!=[12838,12845]):
+        raise ValueError("U5 review scope changed")
+    known=set()
+    for sid,e in data["skills"].items():
+        if e.get("profile_plugin")!="u5":
+            raise ValueError("U5 profile plugin missing")
+        ids={int(i) for i in e["middle_sources"]}
+        if known.intersection(ids):
+            raise ValueError("U5 duplicate source")
+        known.update(ids)
+        used={i for stage in ("basic","advanced") for g in e[stage].values() for i in g["examples"]}
+        slots={r["example"] for r in data["worksheet"] if r["skill"]==sid}
+        refs={r["example"] for r in data["lesson_references"] if r["skill"]==sid}
+        if (used & (slots|refs)) or ids!=used|slots|refs:
+            raise ValueError("U5 lesson/assessment/reference source mismatch")
+    if known!=set(range(12812,12849)):
+        raise ValueError("U5 exact source scope changed")
+    return data
+
+
+def entries():
+    return unit()["skills"]
+
+
+def worksheet():
+    return unit()["worksheet"]
+
+
+def source_valid(skill_id,entry):
+    from core.fixed_textbook_practice import stem_sha256
+    from models import TextbookExample
+
+    u=unit()
+    specs=entry["middle_sources"]
+    rows=TextbookExample.query.filter(TextbookExample.id.in_([int(key) for key in specs])).all()
+    return len(rows)==len(specs) and all(
+        row.skill_id==skill_id and row.source_curriculum==u["curriculum"] and row.source_volume==u["volume"]
+        and row.source_chapter==u["unit"] and row.source_description==specs[str(row.id)]["source_label"]
+        and stem_sha256(row.problem_text)==specs[str(row.id)]["source_sha256"]
+        for row in rows)
+
+
+def generate_scaffold(skill,component,seed=None):
+    """Approved operations remain the owner of each distinct, opt-in learning projection."""
+    from .general_high_practice_policy import general_high_stage_routes
+    from .general_high_math2_u5_scaffolds import generate
+
+    if not any(component in routes for _,routes in general_high_stage_routes(skill).values()):
+        raise RuntimeError("math2_u5_scaffold_not_enabled")
+    return generate(skill,component,seed)
