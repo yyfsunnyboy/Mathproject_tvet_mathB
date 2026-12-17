@@ -183,3 +183,24 @@ def test_reviewed_u10_staged_multiselect_checks_all_issued_labels(trial, monkeyp
         assert response.status_code == 200 and not response.get_json()["correct"], response.get_json()
     passed = client.post("/check_answer", json={**common,"answers":["E","A"]})
     assert passed.status_code == 200 and passed.get_json()["correct"], passed.get_json()
+
+
+def test_staging_facade_smoke_does_not_require_live_inventory(trial, monkeypatch):
+    from core import practice_type_rotation
+
+    app, _, _, generate = trial
+    monkeypatch.setenv("MATHPROJECT_MATH2_LATE_STAGED", "1")
+    policy._catalog.cache_clear()
+
+    def missing_inventory(*args, **kwargs):
+        raise LookupError("candidate is present only in the staging facade")
+
+    monkeypatch.setattr(practice_type_rotation, "get_practice_type_pool", missing_inventory)
+    with app.test_request_context():
+        assert policy.general_high_stage_routes(SID) == {}
+        component = f"src_{SRC}"
+        assert generate(component_id=component)["component_id"] == component
+        for source, operation in ((SRC+1,OP),(SRC,"other_operation")):
+            spec = {"component_id":component,"textbook_example_id":source,"problem_type_id":operation}
+            with pytest.raises(RuntimeError, match="late_math2_candidate_not_released"):
+                wrapper.dispatch_generate(SID,[component],[spec],v3_package_root="fixture",component_id=component)

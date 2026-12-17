@@ -161,6 +161,58 @@ def _checked_late_stage_sources(skill_id):
     return profile
 
 
+def _check_general_high_domain_binding(skill_id, domain):
+    root = Path(__file__).resolve().parent.parent
+    providers = json.loads((root / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf8"))["domains"]
+    bindings = providers[domain]["skill_bindings"]
+    if skill_id not in bindings or any(
+        not bound.startswith("gh_") or info.get("default_curriculum_profile") != "general_high"
+        for bound, info in bindings.items()
+    ):
+        raise ValueError(f"General-high Domain is shared across curricula: {domain}")
+
+
+def late_math2_facade_operation(skill_id, component_id, generator_specs):
+    """Authorize a source-pinned facade during both staging smoke and runtime.
+
+    Its specs are supplied by the trusted V3 Python facade, never by an HTTP
+    request. Do not import the live facade here: the staging facade precedes
+    publication. HTTP catalog validation still checks the installed inventory.
+    """
+    from core.gencode.skill_fixed_domain_authority import resolve_domain_authority
+
+    if not is_late_math2_candidate_component(skill_id, component_id):
+        return None
+    profile = _checked_late_stage_sources(skill_id)
+    if profile is None:
+        return None
+    _, entry, worksheet = profile
+    matched = [row for row in generator_specs if row.get("component_id") == component_id]
+    if len(matched) != 1:
+        return None
+    spec = matched[0]
+    source_id = spec.get("textbook_example_id")
+    if (type(source_id) is not int or component_id != f"src_{source_id}"
+            or str(source_id) not in entry["sources"]):
+        return None
+    operation = spec.get("problem_type_id")
+    declared = [group["operation"] for stage in ("basic", "advanced") for group in entry[stage].values()
+                if source_id in group["examples"]]
+    declared += [row["type"] for row in worksheet if source_id == row["example"]]
+    if not operation or declared != [operation]:
+        return None
+    try:
+        _check_general_high_domain_binding(skill_id, entry["domain"])
+        resolved = resolve_domain_authority(skill_id, selected_operation=operation)
+    except (OSError, ValueError, KeyError, TypeError, LookupError):
+        logger.exception("Late Math2 facade authority rejected: %s", component_id)
+        return None
+    if (resolved.binding_status != "confirmed" or resolved.curriculum_profile != "general_high"
+            or resolved.fixed_domain_key != entry["domain"] or resolved.selected_operation != operation):
+        return None
+    return operation
+
+
 def late_math2_candidate_allowed(skill_id, component_id, *, operation=None):
     profile = _checked_late_stage_sources(skill_id)
     if profile is None:
@@ -296,14 +348,7 @@ def _validated_routes(skill_id: str):
     from core.practice_type_rotation import get_practice_type_pool
 
     entry = _catalog()[skill_id]
-    root = Path(__file__).resolve().parent.parent
-    providers = json.loads((root / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf8"))["domains"]
-    bindings = providers[entry["domain"]]["skill_bindings"]
-    if skill_id not in bindings or any(
-        not bound.startswith("gh_") or info.get("default_curriculum_profile") != "general_high"
-        for bound, info in bindings.items()
-    ):
-        raise ValueError(f"General-high Domain is shared across curricula: {entry['domain']}")
+    _check_general_high_domain_binding(skill_id, entry["domain"])
     pool = get_practice_type_pool(skill_id)
     worksheet = (_late_stage_profiles()[skill_id][2] if "sources" in entry
                  else next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"]))

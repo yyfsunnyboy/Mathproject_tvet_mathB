@@ -818,11 +818,16 @@ def dispatch_generate(
     else:
         specs = generator_specs
     if skill_id.startswith("gh_"):
-        from core.general_high_practice_policy import is_late_math2_candidate_component, late_math2_candidate_allowed
+        from core.general_high_practice_policy import is_late_math2_candidate_component, late_math2_facade_operation
+
+        checked_operations = {}
 
         def blocked(cid):
-            return (is_late_math2_candidate_component(skill_id, cid)
-                    and not late_math2_candidate_allowed(skill_id, cid))
+            if not is_late_math2_candidate_component(skill_id, cid):
+                return False
+            if cid not in checked_operations:
+                checked_operations[cid] = late_math2_facade_operation(skill_id, cid, generator_specs)
+            return checked_operations[cid] is None
 
         if requested_cid and blocked(requested_cid):
             raise RuntimeError("late_math2_candidate_not_released")
@@ -848,11 +853,10 @@ def dispatch_generate(
     if skill_id.startswith("gh_"):
         actual_component = payload.get("component_id", "") if isinstance(payload, dict) else ""
         if blocked(actual_component) or (
-            is_late_math2_candidate_component(skill_id, resolved_component_id)
+            (is_late_math2_candidate_component(skill_id, resolved_component_id)
+             or is_late_math2_candidate_component(skill_id, actual_component))
             and (actual_component != resolved_component_id or payload.get("skill_id", skill_id) != skill_id
-                 or not late_math2_candidate_allowed(
-                     skill_id, actual_component, operation=str(payload.get("problem_type_id") or ""),
-                 ))
+                 or payload.get("problem_type_id") != checked_operations[actual_component])
         ):
             raise RuntimeError("unverified_late_math2_candidate_payload")
     if isinstance(payload, dict):
