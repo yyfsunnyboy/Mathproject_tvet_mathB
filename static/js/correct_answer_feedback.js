@@ -116,13 +116,13 @@
     return true;
   }
 
-  function appendWorkedSyntheticDivision(root, worked) {
+  function appendWorkedSyntheticDivision(root, worked, showTitle = true) {
     if (!worked || worked.kind !== "synthetic_division" || !Array.isArray(worked.rows) ||
         worked.rows.length !== 3 || !Array.isArray(worked.rows[0]) ||
         !worked.rows.every(row => Array.isArray(row) && row.length === worked.rows[0].length)) return;
     const section = document.createElement("section");
     section.className = "worked-synthetic-division";
-    appendText(section, "div", "參考解法", "correct-answer-title");
+    if (showTitle) appendText(section, "div", "參考解法", "correct-answer-title");
     (Array.isArray(worked.steps) ? worked.steps : []).forEach(step => {
       appendText(section, "p", mathText(step), "worked-synthetic-step", "answer");
     });
@@ -173,6 +173,9 @@
     const sequence = document.createElement("ol");
     steps.forEach(step => appendText(sequence, "li", mathText(step), "worked-b1-step", "answer"));
     section.appendChild(sequence);
+    if (worked.table && typeof worked.table === "object") {
+      appendWorkedSyntheticDivision(section, {...worked.table, kind: "synthetic_division"}, false);
+    }
     root.appendChild(section);
   }
 

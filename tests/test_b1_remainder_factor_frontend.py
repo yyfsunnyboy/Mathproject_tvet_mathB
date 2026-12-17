@@ -32,12 +32,12 @@ def test_worked_steps_are_text_safe_and_never_visible_for_invalid_request():
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const createElement=tag=>({tag,textContent:'',children:[],setAttribute(k,v){this[k]=v},appendChild(n){this.children.push(n)}});
+const createElement=tag=>({tag,textContent:'',children:[],setAttribute(k,v){this[k]=v},appendChild(n){this.children.push(n)},style:{}});
 let mathRuns=0;
 const window={MathDisplayNormalizer:{typesetMathDisplay:async()=>{mathRuns++}}};
 vm.runInNewContext(fs.readFileSync('./static/js/correct_answer_feedback.js','utf8'),{window,document:{createElement}});
 const run=window.CorrectAnswerFeedback.render;
-const worked_solution={kind:'b1_remainder_factor',steps:['代入 $f(2)$','<img onerror=alert(1)>'],diagnostic:'只檢查第 (1) 格。'};
+const worked_solution={kind:'b1_remainder_factor',table:{root:'2',rows:[['1','3'],['','2'],['1','5']]},steps:['代入 $f(2)$','<img onerror=alert(1)>'],diagnostic:'只檢查第 (1) 格。'};
 (async()=>{
  for (const correct of [true,false]) {
     const host=createElement('div');await run(host,{correct,worked_solution});
@@ -48,6 +48,11 @@ const worked_solution={kind:'b1_remainder_factor',steps:['代入 $f(2)$','<img o
     assert.equal(items[0].textContent,'代入 $f(2)$');
     assert.equal(items[1].textContent,'<img onerror=alert(1)>');
     assert.equal(items[1].children.length,0);
+    const synthetic = section.children.find(x=>x.className==='worked-synthetic-division');
+    assert(synthetic && synthetic.children[0].className==='worked-synthetic-scroll');
+    const table=synthetic.children[0].children[0];
+    assert.equal(table.tag,'table');
+    assert.equal(table.children[1].children[2].children[2].textContent,'5');
  }
  for (const invalid of [{}, {correct:false,graded:false},{correct:false,invalid_input:true},{correct:false,status:'parse_error'},{correct:false,system_error:true}]) {
     const host=createElement('div');await run(host,{...invalid,worked_solution});
