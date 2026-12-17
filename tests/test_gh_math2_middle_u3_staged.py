@@ -102,3 +102,15 @@ def test_bridge_ignores_no_actual_math():
         # Enumerate occupancy count outside A, and hence every attainable overlap.
         overlaps=[b-out for out in range(b+1) if out<=n-a and 0<=b-out<=a]
         assert list(map(int,q["answer"].values()))==[b-min(overlaps),min(overlaps),max(overlaps)]
+
+
+def test_tree_drawing_and_numeric_grading_are_clearly_distinct():
+    from skills import gh_CountingPrinciples
+    note = '請在手寫區畫樹狀圖，完成後可依參考解自我檢查。系統只檢核作答欄的個數，不自動評判圖形。'
+    for component in ("src_12749", "src_12756"):
+        for seed in (4, 14, 24):
+            problem = gh_CountingPrinciples.generate(component_id=component, seed=seed)
+            assert problem["question_text"].endswith(note)
+            assert problem["question"].endswith(note)
+            assert problem["answer_contract"]["presentation_mode"] in ("short_answer", "multiple_inputs")
+            assert problem["explanation_steps"]

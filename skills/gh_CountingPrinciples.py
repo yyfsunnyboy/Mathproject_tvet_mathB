@@ -42,7 +42,7 @@ def generate(
         from core.general_high_math2_u3_staged import generate_scaffold
 
         return generate_scaffold(SKILL_ID, _U3_BRIDGE, seed)
-    return dispatch_generate(
+    payload = dispatch_generate(
         SKILL_ID,
         list(_BOOK_GENERATOR_KEYS),
         list(_BOOK_GENERATOR_SPECS),
@@ -52,6 +52,14 @@ def generate(
         difficulty=difficulty,
         **kwargs,
     )
+    if payload.get("component_id") in ("src_12749", "src_12756"):
+        # The drawing is a separate exercise; the existing numerical grader
+        # must not be presented as validating it.
+        note = '請在手寫區畫樹狀圖，完成後可依參考解自我檢查。系統只檢核作答欄的個數，不自動評判圖形。'
+        for key in ("question_text", "question"):
+            if isinstance(payload.get(key), str) and payload[key]:
+                payload[key] += "\n" + note
+    return payload
 
 
 def check(
