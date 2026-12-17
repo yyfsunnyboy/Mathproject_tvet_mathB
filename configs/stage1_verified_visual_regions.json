@@ -273,6 +273,468 @@
           ]
         }
       }
+    },
+    {
+      "pdf_sha256": "e5262d9030e4ce0c0d8b86b0425b3c2188620f89f4cd46c1843253894860e288",
+      "curriculum": "general",
+      "volume": "數學2",
+      "chapter": "單元11 廣義角三角比與極坐標",
+      "verified_on": "2026-12-17",
+      "verified_by": "longteng_math2_unit11_original_pdf_visual_review",
+      "regions": {
+        "例題1": [
+          {
+            "page": 2,
+            "bbox": [
+              111,
+              459,
+              399,
+              560
+            ],
+            "why": "Both original rotation diagrams"
+          }
+        ],
+        "例題2": [
+          {
+            "page": 4,
+            "bbox": [
+              201,
+              627,
+              409,
+              756
+            ],
+            "why": "Original robot diagrams (a)/(b), before the worked solution"
+          }
+        ],
+        "隨堂練習5": [
+          {
+            "page": 7,
+            "bbox": [
+              112,
+              515,
+              408,
+              630
+            ],
+            "why": "Both terminal rays and coordinate labels"
+          }
+        ],
+        "隨堂練習8": [
+          {
+            "page": 10,
+            "bbox": [
+              111,
+              562,
+              512,
+              686
+            ],
+            "why": "Original partially filled quadrantal-value table including the given 90-degree column"
+          }
+        ],
+        "例題12": [
+          {
+            "page": 19,
+            "bbox": [
+              232,
+              366,
+              392,
+              475
+            ],
+            "why": "Original polar-axis diagram with points A to D"
+          }
+        ],
+        "11習題 進階題12": [
+          {
+            "page": 24,
+            "bbox": [
+              418,
+              209,
+              528,
+              311
+            ],
+            "why": "Obtuse triangle and perpendicular projection with labels"
+          }
+        ],
+        "11習題 進階題14": [
+          {
+            "page": 24,
+            "bbox": [
+              168,
+              461,
+              439,
+              583
+            ],
+            "why": "Both original tessellation diagrams"
+          }
+        ]
+      },
+      "answer_workspaces": {
+        "隨堂練習1": [
+          {
+            "page": 3,
+            "bbox": [
+              112,
+              165,
+              406,
+              263
+            ],
+            "docx_picture_sha256": "f95101b80c140d2abc1bb2425c6724264a49c60e26947a355d8401b539f52013",
+            "why": "Two blank angle workspaces. No supplied solution or condition."
+          }
+        ]
+      },
+      "docx_sha256": "6411097a807b99137e848471f97117011a6010f5db795fde6c7b7782babd6811",
+      "verified_stems": {
+        "例題2": {
+          "page": 5,
+          "why": "Verified continuously across PDF pp4-5: robot instructions/diagrams on p4, three questions on p5.",
+          "stem_sha256": "434a5786cf49f18333b7efaec56be334564589c7563bbb331353a7f0a7bd85d5"
+        },
+        "11習題 進階題11": {
+          "page": 24,
+          "why": "Printed p233: cos(-130 deg) question has no figure. The attached DOCX obtuse triangle belongs to the next question.",
+          "stem_sha256": "06069dd8eaacb531461e2e1c5b8fce86164af170429b08d94253c1b5d65935c2",
+          "misattributed_pictures": [
+            "cec594c818e207505960830a99c67df2034114bca1573e58617c171bf5cf0d6f"
+          ]
+        },
+        "例題12": {
+          "page": 19,
+          "why": "Read A and B directly from the polar-axis picture.",
+          "stem_sha256": "69bd8e641a490b25f8a102c77205d95218be5139e25b436cfe75b12d85c78ffd",
+          "skill_id": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+          "classification_reason": "Read A and B directly from the polar-axis picture."
+        },
+        "11習題 進階題14": {
+          "page": 24,
+          "why": "Convert A and B to polar coordinates and return B to rectangular form.",
+          "stem_sha256": "729b43b11c4f3d5f24792d96f6b7dc1b19aeda79d776593953cae5285553ba36",
+          "skill_id": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+          "classification_reason": "Convert A and B to polar coordinates and return B to rectangular form."
+        }
+      }
+    },
+    {
+      "pdf_sha256": "355b72eed2ef83af6969fc3fc10866d96fcfe57cc3f64127938634fe03137c45",
+      "curriculum": "general",
+      "volume": "數學2",
+      "chapter": "單元12 三角比的性質",
+      "verified_on": "2026-12-17",
+      "verified_by": "longteng_math2_unit12_original_pdf_visual_review",
+      "regions": {
+        "例題2": [
+          {
+            "page": 3,
+            "bbox": [
+              361,
+              291,
+              514,
+              359
+            ],
+            "why": "Stem triangle interior length and angle"
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 3,
+            "bbox": [
+              356,
+              676,
+              515,
+              742
+            ],
+            "why": "Triangle and angle bisector before solution"
+          }
+        ],
+        "例題8": [
+          {
+            "page": 11,
+            "bbox": [
+              407,
+              156,
+              515,
+              217
+            ],
+            "why": "Cosine-law nested triangle diagram"
+          }
+        ],
+        "隨堂練習8": [
+          {
+            "page": 11,
+            "bbox": [
+              419,
+              520,
+              482,
+              570
+            ],
+            "why": "Median in the original triangle"
+          }
+        ],
+        "例題9": [
+          {
+            "page": 12,
+            "bbox": [
+              408,
+              151,
+              515,
+              263
+            ],
+            "why": "Six-blade logo with A to G, excluding solution construction"
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 12,
+            "bbox": [
+              412,
+              644,
+              515,
+              744
+            ],
+            "why": "Three-line logo with A B C D"
+          }
+        ],
+        "例題10": [
+          {
+            "page": 13,
+            "bbox": [
+              385,
+              180,
+              515,
+              309
+            ],
+            "why": "Lake and towers; exclude worked triangle below"
+          }
+        ],
+        "隨堂練習10": [
+          {
+            "page": 13,
+            "bbox": [
+              378,
+              542,
+              515,
+              648
+            ],
+            "why": "Original mountain and city figure"
+          }
+        ],
+        "例題11": [
+          {
+            "page": 14,
+            "bbox": [
+              383,
+              157,
+              515,
+              251
+            ],
+            "why": "Tower A and B directions and given heights"
+          }
+        ],
+        "隨堂練習11": [
+          {
+            "page": 15,
+            "bbox": [
+              408,
+              380,
+              515,
+              486
+            ],
+            "why": "Fire location and helicopter depression-angle diagram"
+          }
+        ],
+        "12習題 基礎題6": [
+          {
+            "page": 22,
+            "bbox": [
+              420,
+              301,
+              529,
+              393
+            ],
+            "why": "Original Reinhardt diagram"
+          }
+        ],
+        "12習題 基礎題7": [
+          {
+            "page": 22,
+            "bbox": [
+              445,
+              482,
+              529,
+              600
+            ],
+            "why": "Finger angle diagram and actual measurement anchors"
+          }
+        ],
+        "12習題 基礎題10": [
+          {
+            "page": 23,
+            "bbox": [
+              403,
+              491,
+              534,
+              589
+            ],
+            "why": "River diagram and corresponding endpoints"
+          }
+        ],
+        "12習題 進階題13": [
+          {
+            "page": 24,
+            "bbox": [
+              427,
+              469,
+              529,
+              544
+            ],
+            "why": "Triangle and supplied angle bisector"
+          }
+        ],
+        "12習題 進階題14": [
+          {
+            "page": 25,
+            "bbox": [
+              426,
+              137,
+              529,
+              245
+            ],
+            "why": "Square and adjacent triangle, all conditions in original source region"
+          }
+        ],
+        "12習題 進階題17": [
+          {
+            "page": 26,
+            "bbox": [
+              453,
+              137,
+              529,
+              243
+            ],
+            "why": "Original watch face, including its indicated side"
+          }
+        ],
+        "12習題 進階題15": [
+          {
+            "page": 25,
+            "bbox": [
+              423.5,
+              334.0,
+              528.7,
+              443.5
+            ],
+            "why": "Uncropped circular quadrilateral A B C D with all four edge lengths, without adjacent questions."
+          }
+        ]
+      },
+      "docx_sha256": "052e368a2f7bc1a08b344254a4e1d723afb4299d61a1ec4247007991c8764b79",
+      "verified_stems": {
+        "隨堂練習1": {
+          "page": 3,
+          "why": "Printed p238: two area questions with data in the stem; the neighboring artwork or box is not a given figure.",
+          "stem_sha256": "ec74c2fb54a4221839c7b340643db649b714ed76dd0767e89e90d6a1743451e7",
+          "misattributed_pictures": [
+            "b1f35c4e7aac952ae0ff9342ddc1d935c3f5fdd190d2c445e96d04462839ecfa"
+          ]
+        },
+        "12習題 觀念澄清2": {
+          "page": 20,
+          "why": "Printed p255: statement (2), angles in ratio 2:3:4 vs side lengths; the detected p16 was not the worksheet.",
+          "stem_sha256": "b87234ebbd6101a10e57094e1f0dc5717bf12751a17877b78b7a532656564a0d",
+          "skill_id": "gh_SineRule",
+          "classification_reason": "Distinguish angle ratios from side ratios using sine law."
+        },
+        "12習題 觀念澄清3": {
+          "page": 20,
+          "why": "Printed p255: statement (3), circumradius 5 and A=30 degrees; the detected p16 was not the worksheet.",
+          "stem_sha256": "15fb321da455584e821114a054ff238f34a60d335dd569512d5cf504c608d605",
+          "skill_id": "gh_SineRule",
+          "classification_reason": "Use the sine rule with the given circumradius."
+        },
+        "例題3": {
+          "page": 5,
+          "why": "Printed pp240-241: sine law and its two supplementary SSA solutions; reviewed calculator key missing from OCR.",
+          "stem_sha256": "576f23630e9efebe4855fe90294ea937fb8a8aeb0c66a82a0c18ebedec0964f5",
+          "detailed_solution_repair": {
+            "previous_sha256": "78b7247e4510886beac15a28a9518bcafcbb2b979611f5c5adca2ffd9ff520b3",
+            "text": "(1) 由正弦定理：\\(\\frac{\\sqrt{2}}{\\sin45^\\circ}=\\frac{\\overline{AC}}{\\sin60^\\circ}=2R=2\\)，所以 \\(\\overline{AC}=\\sqrt{3}\\)，外接圓半徑 \\(R=1\\)。\n(2) 由正弦定理：\\(\\frac{1}{\\sin25^\\circ}=\\frac{2}{\\sin B}\\)，所以 \\(\\sin B=2\\sin25^\\circ\\)。由反正弦求得 \\(\\angle B\\approx57.7^\\circ\\)，其補角為 \\(122.3^\\circ\\)。兩個角各與 \\(25^\\circ\\) 相加都小於 \\(180^\\circ\\)，所以兩解皆可。"
+          }
+        },
+        "隨堂練習7": {
+          "page": 10,
+          "why": "Printed p245: both SSS questions provide all required data; no source diagram belongs to the stem.",
+          "stem_sha256": "bef24e3418b5f17696551621b9f8da835dbd90553275d5385263788062d755ab",
+          "misattributed_pictures": [
+            "05c36aa8800ab3009b12107526454d0a7e5be95440945622dcb8efa5a60056df"
+          ]
+        },
+        "12習題 基礎題5": {
+          "page": 22,
+          "why": "Printed p257: SSS and the midpoint M are stated in the stem; no source diagram.",
+          "stem_sha256": "24f58a3bd27d8b4ae9fb9072a850d51a2acc91ff27a86c99ffb265440a5b6beb",
+          "misattributed_pictures": [
+            "d4b1c45c30196735ffa9de14629135c097643fddf0ffe4d277622b1344d06361"
+          ]
+        },
+        "12習題 進階題16": {
+          "page": 25,
+          "why": "Printed p260: distances between A, B, C are all stated for the wireless base station; no source diagram.",
+          "stem_sha256": "efbabeee795fd1987321e33dba6119ab03a605035100a40c4cd5da2919c0809f",
+          "misattributed_pictures": [
+            "60418a7d37917cf4d5393dec577c5228e6fe81891af0fe4ce860d188756e59e7"
+          ]
+        },
+        "12習題 基礎題9": {
+          "page": 23,
+          "why": "Printed p258: bearings and the 20 km distance are all stated; the adjacent river drawing is for item 10.",
+          "stem_sha256": "2c464e1ca8db47e02f5d1c36ebbb32854e95a27e22db768ae71cc286e5ab1e2e",
+          "misattributed_pictures": [
+            "9e82cdf1be1946055d10c4184dd2a29aa0789545c0401228cbf7a132a2c223be"
+          ]
+        },
+        "12習題 進階題12": {
+          "page": 24,
+          "why": "Printed p259: both depression angles, perpendicular directions, and 500 m distance are stated; no source figure.",
+          "stem_sha256": "f9bf7ea4197e210e60152c17ee1370fd06699b9883f827eb6489b45a252eb98a",
+          "misattributed_pictures": [
+            "5f460965281976f6ef98bd4ae763aa168980080b1f5dfae5e469e92039571fb1"
+          ]
+        },
+        "12習題 觀念澄清1": {
+          "page": 20,
+          "why": "Identify the two sides enclosing angle A in the area rule.",
+          "stem_sha256": "deb64de3a4ee1d019e52354cdea455173cbc15c6ec25400e2300a7cb75887a6b",
+          "skill_id": "gh_TriangleAreaFormula",
+          "classification_reason": "Identify the two sides enclosing angle A in the area rule."
+        },
+        "12習題 觀念澄清4": {
+          "page": 20,
+          "why": "Classify the opposite angle using its cosine.",
+          "stem_sha256": "332e5c1552e36dbe1b127c3fea6b8feb59484244dc840fc247452e42768d9fe8",
+          "skill_id": "gh_CosineRule",
+          "classification_reason": "Classify the opposite angle using its cosine."
+        },
+        "12習題 觀念澄清5": {
+          "page": 20,
+          "why": "Compare the longest side squared to the sum of squares of the others.",
+          "stem_sha256": "b2fd93631b573cf1973345dae146f5d2effab15d925237b308a5baefe7280ad9",
+          "skill_id": "gh_CosineRule",
+          "classification_reason": "Compare the longest side squared to the sum of squares of the others."
+        },
+        "12習題 基礎題7": {
+          "page": 22,
+          "why": "Use cosine law for both the angle from three lengths and the length from the given angle.",
+          "stem_sha256": "163671cb9a05adbcb40cc8a3919a21d29aa7124dabd3a49a584b45436f4766ef",
+          "skill_id": "gh_CosineRule",
+          "classification_reason": "Use cosine law for both the angle from three lengths and the length from the given angle."
+        },
+        "12習題 基礎題8": {
+          "page": 23,
+          "why": "Find triangle area from three sides, not a bearing or range problem.",
+          "stem_sha256": "b8005392384bfb9744bdba0824bc6c70c9c57d8d5649a0e7ae7e56e453f794d3",
+          "skill_id": "gh_TriangleAreaFormula",
+          "classification_reason": "Find triangle area from three sides, not a bearing or range problem."
+        }
+      }
     }
   ]
 }
