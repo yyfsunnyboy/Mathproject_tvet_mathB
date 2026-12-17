@@ -928,7 +928,9 @@ def _build_quadratic_square_remainder_divisibility(rng: random.Random) -> dict[s
     # rem(f, (x-p)^2) divisible by (x-q)
     # rem(f, (x-q)^2) divisible by (x-p)
     # ask c. Safe pairs keep a unique integer solution.
-    safe_pairs = tuple((p, q) for p in range(-4, 5) for q in range(p + 1, 5) if p and q)
+    safe_pairs = ((-1, 1), (1, -1), (-2, 1), (1, -2), (-1, 2), (2, -1))
+    if 4628 in _constraint_example_ids(rng):
+        safe_pairs = tuple((p, q) for p in range(-4, 5) for q in range(p + 1, 5) if p and q)
     p, q = rng.choice(safe_pairs)
     b_true, c_true = _solve_quadratic_square_remainder(p, q)
     # Independent remainder check (never hard-code c).
