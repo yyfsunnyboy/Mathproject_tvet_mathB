@@ -567,12 +567,14 @@ def _build_textbook_example_practice_response(
 
     # A textbook example without a reference answer (proofs, figure patterns) has nothing a checker can compare with: serve it
     # for self-study, never as a graded attempt (no right/wrong, no streak, no mastery or progress record).
-    from core.fixed_textbook_practice import entry_for_row
+    from core.fixed_textbook_practice import entry_for_row, math2_reviewed_reference_media
 
     fixed = entry_for_row(te)  # reviewed fixed practice (graded with an independent oracle, or ungraded with a reference solution)
     if fixed and fixed.get("math2_late_reference"):
         assets = assets + fixed.get("math2_source_media", [])
-        if fixed.get("math2_requires_source_image") and not assets:
+    if fixed and fixed.get("math2_requires_source_image") and not assets:
+        assets = math2_reviewed_reference_media(fixed)
+        if not assets:
             stem = "本題需要教材原圖；圖檔尚未接入，請先查看課本原題。"
     fixed_graded = bool(fixed and fixed["mode"] == "graded")
     if fixed_graded:

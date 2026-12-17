@@ -68,6 +68,21 @@ def math2_preview_reference_for_row(row: Any) -> dict[str, Any] | None:
     return None
 
 
+def math2_reviewed_reference_media(entry: dict[str, Any]) -> list[dict[str, str]]:
+    """Fallback for the specific hash-bound original; never expose a teacher-source page."""
+    figure = entry.get("reviewed_source_figure")
+    expected_path = "static/question_assets/general/math2_u1_12673_verified_finger_count.png"
+    if not isinstance(figure, dict) or figure.get("path") != expected_path:
+        return []
+    path = CONFIG_PATH.parent.parent / expected_path
+    try:
+        if hashlib.sha256(path.read_bytes()).hexdigest() != figure.get("sha256"):
+            return []
+    except OSError:
+        return []
+    return [{"url": "/" + expected_path, "path": expected_path, "display_path": expected_path}]
+
+
 @lru_cache(maxsize=1)
 def _math2_late_in_class_entries():
     path = CONFIG_PATH.with_name("general_high_math2_late_isolated_preview.json")

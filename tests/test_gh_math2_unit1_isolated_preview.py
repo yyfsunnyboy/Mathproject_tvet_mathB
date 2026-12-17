@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 import re
 import sqlite3
 
@@ -22,7 +23,7 @@ def student(tmp_path, monkeypatch):
     from config import Config
     from models import SkillCurriculum, SkillInfo, TextbookExample, User, db
 
-    src = Path(__file__).resolve().parents[1] / "instance/kumon_math.db"
+    src = Path(os.environ.get("MATHPROJECT_MATH2_READONLY_SOURCE_FIXTURE") or (Path(__file__).resolve().parents[1] / "instance/kumon_math.db"))
     if not src.is_file():
         pytest.skip("Math 2 textbook snapshot not available")
     with sqlite3.connect(src.as_uri()+"?mode=ro&immutable=1",uri=True) as conn:
@@ -165,11 +166,35 @@ def test_textbook_finger_counting_stays_original_with_figure(student):
     assert q["check_mode"] == "ungraded_self_study" and "999" in q["question_text"]
     paths = q.get("image_assets") or q.get("images")
     assert paths, q
-    assert "fig1.png" in json.dumps(paths, ensure_ascii=False)
+    path = next(x["url"] for x in paths)
+    result_img = student.get(path)
+    assert result_img.status_code == 200 and result_img.content_type == "image/png"
+    import hashlib
+    assert hashlib.sha256(result_img.data).hexdigest() == "ad007c36cc5c547c4dbec5f40c6fdbc1d954b6850023d581996f9622f5fdd947"
     result = student.post("/check_answer", json=dict(
         skill_id=SKILLS[0], question_uid=q["question_uid"], reference_only=True)).get_json()
     assert result["graded"] is False and "中指" in json.dumps(result["reference_solution"], ensure_ascii=False)
 
+
+
+def test_finger_counting_falls_back_only_to_exact_reviewed_crop(student, monkeypatch):
+    from core import question_image_assets
+    from core.fixed_textbook_practice import math2_reviewed_reference_media, math2_preview_reference_for_row
+    from models import TextbookExample, db
+    monkeypatch.setattr(question_image_assets, "list_student_image_assets_from_notes", lambda *_a, **_k: [])
+    q = student.get("/get_next_question", query_string=dict(
+        skill=SKILLS[0], textbook_example_id=12673, level=1, mode="type_rotation"
+    )).get_json()
+    assert q["check_mode"] == "ungraded_self_study"
+    path = q["image_assets"][0]["url"]
+    assert path.endswith("/math2_u1_12673_verified_finger_count.png")
+    assert student.get(path).status_code == 200
+    with student.application.app_context():
+        e = math2_preview_reference_for_row(db.session.get(TextbookExample, 12673))
+        assert math2_reviewed_reference_media(e)
+        assert not math2_reviewed_reference_media({**e, "reviewed_source_figure": {
+            **e["reviewed_source_figure"], "sha256": "0" * 64,
+        }})
 
 
 def test_chapter_arithmetic_handwriting_http_retry_and_wrong_process(student, monkeypatch):
