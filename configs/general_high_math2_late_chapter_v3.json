@@ -153,8 +153,9 @@
           ],
           "reference_only": "late_unit_textbook_review_only",
           "verified_steps": [
-            "令 t＝tan 22.5°，因 0＜22.5°＜45°，所以 0＜t＜1。",
-            "tan 45°＝2t/(1−t²)＝1，整理得 t²＋2t−1＝0；取正根 t＝√2−1。"
+            "依圖，△BCD 在 C 為直角，且 ∠BDC＝45°，所以設 BC＝DC＝m，則 BD＝√2m。",
+            "△ABC 的 ∠ABC＝67.5°，扣去 ∠DBC＝45°，得 ∠ABD＝22.5°＝∠BAD。故 AD＝BD＝√2m。",
+            "AC＝AD＋DC＝(√2＋1)m，所以 tan 22.5°＝BC/AC＝1/(√2＋1)＝√2−1。"
           ]
         },
         {

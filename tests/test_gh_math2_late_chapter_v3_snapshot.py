@@ -107,12 +107,20 @@ def test_real_v3_textbook_snapshot_restores_all_late_workbook_positions(tmp_path
                     row=db.session.get(TextbookExample,2101275)
                     setattr(row,field,old)
                     db.session.commit()
-            slot=next(e for e in slots if e.get("figures"))
-            chapter=next(ch for ch,entries in catalog.items() if slot in entries)
-            pos=catalog[chapter].index(slot)+1
-            (tmp_path / slot["figures"][0]["path"]).write_bytes(b"not the verified figure")
-            q,_=read_question(request_slot(chapter,pos))
-            assert not q.get("image_assets") and "教材原圖尚未載入" in q["question_text"]
+            for rid in (2101243, 2101342):
+                slot=next(e for e in slots if e["example"]==rid)
+                chapter=next(ch for ch,entries in catalog.items() if slot in entries)
+                pos=catalog[chapter].index(slot)+1
+                figure=tmp_path / slot["figures"][0]["path"]
+                figure.write_bytes(b"not the verified figure")
+                q,_=read_question(request_slot(chapter,pos))
+                assert not q.get("image_assets") and "教材原圖尚未載入" in q["question_text"]
+                # No diagram-dependent solution (e.g. 4 rather than 8 o'clock) while the source is absent.
+                assert reference(q)==["這一題的參考解法尚未核對，請參閱課本或詢問老師。"]
+                figure.unlink()
+                q,_=read_question(request_slot(chapter,pos))
+                assert not q.get("image_assets") and "教材原圖尚未載入" in q["question_text"]
+                assert reference(q)==["這一題的參考解法尚未核對，請參閱課本或詢問老師。"]
         with app.app_context():
             assert db.session.query(StudentProblemTypeMastery).count()==0
     finally:
