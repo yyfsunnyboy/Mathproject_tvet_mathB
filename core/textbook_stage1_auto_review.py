@@ -14,7 +14,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable
 
-from core.textbook_stage1_gate import evaluate_stage1_gate
+from core.textbook_stage1_gate import evaluate_stage1_gate, math_fidelity_issues, private_use_symbols
 
 SYMBOLS = {"F0C7": "∩", "F0C8": "∪", "F0A2": "′", "F03E": ">", "F03C": "<", "F03D": "="}
 MARKER = re.compile(r"\[MATH_PARSE_FAILED:symbol:Symbol:([0-9A-F]{4})\]")
@@ -101,6 +101,80 @@ def _from_current_source(row: Any, docx_hash: str, pdf_hash: str) -> bool:
     provenance = _notes(row).get("source_provenance") or {}
     return ((provenance.get("primary") or {}).get("sha256") == docx_hash
             and (provenance.get("optional_enrich_pdf") or {}).get("sha256") == pdf_hash)
+
+
+def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
+                               docx_hash: str, pdf_hash: str, page_count: int,
+                               allowed_skills: dict[str, str] | None = None) -> int | None:
+    """Apply a source-specific human decision to an identical, verified stem."""
+    if not review or review.get("docx_sha256") != docx_hash:
+        return None
+    spec = (review.get("verified_stems") or {}).get(_row_label(row))
+    if not isinstance(spec, dict):
+        return None
+    stem = str(getattr(row, "problem_text", "") or "")
+    stem_hash = hashlib.sha256(stem.encode("utf-8")).hexdigest()
+    page = spec.get("page")
+    if not isinstance(page, int) or not 1 <= page <= page_count or stem_hash != spec.get("stem_sha256"):
+        return None
+    if not spec.get("why") or not review.get("verified_by") or not review.get("verified_on"):
+        return None
+    target_skill = spec.get("skill_id")
+    if target_skill and (target_skill not in (allowed_skills or {}) or not spec.get("classification_reason")):
+        return None
+    solution_repair = spec.get("detailed_solution_repair")
+    if solution_repair:
+        if not isinstance(solution_repair, dict):
+            return None
+        current_solution = str(getattr(row, "detailed_solution", "") or "")
+        replacement = str(solution_repair.get("text") or "").strip()
+        if (not replacement
+                or hashlib.sha256(current_solution.encode("utf-8")).hexdigest() != solution_repair.get("previous_sha256")
+                or math_fidelity_issues(replacement) or private_use_symbols(replacement)):
+            return None
+    ignored = set(spec.get("misattributed_pictures") or [])
+    if ignored:
+        evidence = notes.get("source_evidence") or {}
+        pictures = [
+            p for p in (evidence.get("pictures") or [])
+            if isinstance(p, dict) and p.get("location") == "stem" and p.get("expected", True)
+        ]
+        # Never mark a real attached figure, a new stem picture, or an unreviewed referent as optional.
+        if (notes.get("image_assets") or {p.get("sha256") for p in pictures} != ignored
+                or re.search(r"如圖|附圖|上圖|下圖|右圖|左圖|圖中", stem)):
+            return None
+        for picture in pictures:
+            picture["expected"] = False
+            picture["role"] = "misattributed_neighbor_figure"
+        notes["pdf_visual_status"] = "NO_VISUAL_REQUIRED"
+        notes.pop("visual_required_missing", None)
+        notes.pop("needs_image_review", None)
+        notes["manual_visual_review"] = {"source_pdf_sha256": pdf_hash, "result": spec["why"]}
+    if target_skill:
+        previous_skill = str(getattr(row, "skill_id", "") or "")
+        setattr(row, "skill_id", target_skill)
+        notes["skill_binding"] = {
+            "source": "reviewed_exact_source_stem", "previous_skill_id": previous_skill,
+            "confidence": 1.0, "evidence": spec["classification_reason"], "source_pdf_sha256": pdf_hash,
+        }
+        _record(notes, kind="reviewed_exact_skill", before=previous_skill,
+                after=target_skill, source_hash=docx_hash, confidence=1.0)
+    if solution_repair:
+        setattr(row, "detailed_solution", replacement)
+        _record(notes, kind="reviewed_exact_solution_repair", before=current_solution,
+                after=replacement, source_hash=docx_hash, confidence=1.0)
+    notes["manual_stem_review"] = {
+        "source_pdf_sha256": pdf_hash, "source_docx_sha256": docx_hash,
+        "page": page, "reviewed_stem_sha256": stem_hash,
+        "verified_by": review["verified_by"], "verified_on": review["verified_on"],
+        "result": spec["why"],
+    }
+    notes.pop("review_required_by_confidence", None)
+    if notes.get("pdf_visual_status") == "NO_VISUAL_REQUIRED" or (
+        notes.get("pdf_visual_status") == "VISUAL_ATTACHED" and not notes.get("needs_image_review")
+    ):
+        notes.pop("needs_review", None)
+    return page
 
 
 def _source_symbol_codes(docx: Path) -> set[str]:
@@ -359,6 +433,13 @@ def review_and_heal_rows(
             if isinstance(asset, dict) and asset.get("sha256"):
                 sha_owners[asset["sha256"]] = sha_owners.get(asset["sha256"], 0) + 1
     source_codes = _source_symbol_codes(docx)
+    reviewed_sources = {}
+    for row in rows:
+        scope = tuple(str(getattr(row, field, "") or "") for field in ("source_curriculum", "source_volume", "source_chapter"))
+        if scope not in reviewed_sources:
+            reviewed_sources[scope] = verified_visual_regions(
+                pdf, curriculum=scope[0], volume=scope[1], chapter=scope[2]
+            )
     issues: list[dict] = []
     changes: list[dict] = []
     if stale_rows:
@@ -377,7 +458,13 @@ def review_and_heal_rows(
         rid = getattr(row, "id", None)
         stem = str(getattr(row, "problem_text", "") or "")
         solution = str(getattr(row, "detailed_solution", "") or "")
-        fidelity = _pdf_fidelity(row, notes, pages, raw_pages, page_blocks, rows)
+        scope = tuple(str(getattr(row, field, "") or "") for field in ("source_curriculum", "source_volume", "source_chapter"))
+        reviewed_page = apply_verified_text_review(
+            row, notes, reviewed_sources[scope], docx_hash=docx_hash, pdf_hash=pdf_hash,
+            page_count=len(pages), allowed_skills=allowed_skills,
+        )
+        fidelity = ((reviewed_page, "verified_exact_source_stem") if reviewed_page else
+                    _pdf_fidelity(row, notes, pages, raw_pages, page_blocks, rows))
         faithful = fidelity is not None
         if not faithful:
             issues.append({"id": rid, "reason": "stem_not_verified_against_pdf"})

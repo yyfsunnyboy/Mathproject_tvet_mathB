@@ -66,6 +66,213 @@
         "9習題 基礎題1": [{"page": 21, "bbox": [256.0, 534.0, 381.0, 656.0], "docx_picture_sha256": "3c28092809d19aacc797eacd3261c0febdb0c64e8031389970525c28bef63834", "why": "Blank grid x 0..12, y 0..12 for the student to draw the scatter plot of (1); grid lines, axis ticks and x/y labels only, 0 data dots; all data is in the stem table"}],
         "9習題 基礎題3": [{"page": 22, "bbox": [256.0, 476.0, 381.0, 598.0], "docx_picture_sha256": "3c28092809d19aacc797eacd3261c0febdb0c64e8031389970525c28bef63834", "why": "Blank grid x 0..12, y 0..12 (same DOCX picture as 基礎題1) for the student to draw the scatter plot of (1); grid lines, axis ticks and x/y labels only, 0 data dots; all data is in the stem table"}]
       }
+    },
+    {
+      "pdf_sha256": "43f3e1bddfea35de8075ada31d6a8d3adfbebb2a32bca646150fd3529d7294cc",
+      "curriculum": "general",
+      "volume": "數學2",
+      "chapter": "單元10 直角三角形的三角比",
+      "verified_by": "longteng_math2_unit10_original_pdf_visual_review",
+      "verified_on": "2026-12-17",
+      "regions": {
+        "例題1": [
+          {
+            "page": 2,
+            "bbox": [
+              413.9,
+              580,
+              516.5,
+              645.2
+            ],
+            "why": "5-12-13 triangle in example stem"
+          }
+        ],
+        "隨堂練習1": [
+          {
+            "page": 3,
+            "bbox": [
+              123.5,
+              144.3,
+              470.4,
+              226.1
+            ],
+            "why": "All three labelled triangles supplying the side lengths"
+          }
+        ],
+        "例題3": [
+          {
+            "page": 4,
+            "bbox": [
+              446.1,
+              339.1,
+              517.4,
+              447.8
+            ],
+            "why": "Joined right triangles ABD and BCD with angle markers"
+          }
+        ],
+        "隨堂練習3": [
+          {
+            "page": 4,
+            "bbox": [
+              408.7,
+              653.9,
+              517.4,
+              737.4
+            ],
+            "why": "Triangle ABC with AD perpendicular to BC and D inside BC"
+          }
+        ],
+        "例題4": [
+          {
+            "page": 7,
+            "bbox": [
+              440.9,
+              126.1,
+              519.1,
+              199.1
+            ],
+            "why": "Right triangle in part (2), not the three figures in the solution"
+          }
+        ],
+        "例題7": [
+          {
+            "page": 11,
+            "bbox": [
+              391.3,
+              507,
+              514.8,
+              621.7
+            ],
+            "why": "Two shadow triangles in the flagpole example stem"
+          }
+        ],
+        "隨堂練習8": [
+          {
+            "page": 12,
+            "bbox": [
+              392.2,
+              262.6,
+              516.5,
+              386.1
+            ],
+            "why": "Original bridge illustration accompanying the exercise"
+          }
+        ],
+        "例題8": [
+          {
+            "page": 13,
+            "bbox": [
+              237.4,
+              200.9,
+              387.8,
+              314.8
+            ],
+            "why": "Building with points A B C O and the marked elevation angles"
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 14,
+            "bbox": [
+              429.6,
+              121.7,
+              514.8,
+              230.4
+            ],
+            "why": "Taipei 101 source photo, illustrative, not used in computation"
+          }
+        ],
+        "10習題 基礎題2": [
+          {
+            "page": 15,
+            "bbox": [
+              428.7,
+              504.3,
+              532.2,
+              581.7
+            ],
+            "why": "Triangle ABC with foot D and side labels b and c"
+          }
+        ],
+        "10習題 基礎題6": [
+          {
+            "page": 17,
+            "bbox": [
+              169.6,
+              237.4,
+              440,
+              324.3
+            ],
+            "why": "The two road slopes and horizontal length labels x and 200"
+          }
+        ],
+        "10習題 進階題7": [
+          {
+            "page": 17,
+            "bbox": [
+              429.6,
+              439.1,
+              530.4,
+              519.1
+            ],
+            "why": "Triangle with AB=25 and perpendicular altitude AD"
+          }
+        ],
+        "10習題 進階題8": [
+          {
+            "page": 18,
+            "bbox": [
+              387.8,
+              134.8,
+              530.4,
+              213
+            ],
+            "why": "22.5 and 45 degree nested triangles ADBC, no answer"
+          }
+        ],
+        "10習題 進階題10": [
+          {
+            "page": 18,
+            "bbox": [
+              407.8,
+              469.6,
+              529.6,
+              592.2
+            ],
+            "why": "Building, tree, and both lines of sight"
+          }
+        ]
+      },
+      "docx_sha256": "1f5bd881f0c8ec01797dfb4926fe76f6651be3c63e88cce9a70f2f3d5acc77d8",
+      "verified_stems": {
+        "隨堂練習2": {
+          "page": 3,
+          "stem_sha256": "c184b33aa7378ada56cf73c7298375f8727046528690a67c2bc3b5a248ed5888",
+          "why": "Printed p194: acute A, cos A=24/25, find sine and tangent. Auto alignment chose the wrong page."
+        },
+        "隨堂練習9": {
+          "page": 14,
+          "stem_sha256": "0d9893feb5dba012442cde4453391a980ed15dbc7ecc0cc54af3cf1a52265c05",
+          "why": "Printed p205: Taipei 101 measured at 45 and 75 degrees with 370 m between observation points; original photo checked separately."
+        },
+        "10習題 基礎題1": {
+          "page": 15,
+          "stem_sha256": "4b7dc6343038ad94276892eea2978d302edd71b5040dd86c75d0ec2bcd34b4d2",
+          "why": "Printed p206: basic 1 is text only. The attached DOCX shape is the triangle for basic 2 below.",
+          "misattributed_pictures": [
+            "a254a8e69619d940a57bd020637ada85429f547e2c16b1fac2bd0315459ea163"
+          ]
+        },
+        "10習題 進階題9": {
+          "page": 18,
+          "stem_sha256": "b1b52090a6362cdf9f60916c1d128b16b89ca702905e031671b38cd78d38b308",
+          "why": "Printed p209: advanced 9 is text only. Nearby figures belong to items 8 and 10.",
+          "misattributed_pictures": [
+            "a01a768c8cda404fc2bc35e72ba1f749d8f8963ea0b505644bf0d522c435c528"
+          ]
+        }
+      }
     }
   ]
 }
