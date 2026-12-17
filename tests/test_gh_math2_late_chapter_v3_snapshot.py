@@ -94,8 +94,8 @@ def test_real_v3_textbook_snapshot_restores_all_late_workbook_positions(tmp_path
                         count=len(entry["aliases"])+1
                         assert list(map(int,re.findall(r"^\((\d+)\) ",q["question_text"],re.M)))==list(range(1,count+1))
                         assert len(reference(q))==count
-                    if entry.get("verified_steps") and not entry.get("aliases"):
-                        assert reference(q)==entry["verified_steps"]
+                    if not entry.get("aliases"):
+                        assert entry["verified_steps"] and reference(q)==entry["verified_steps"]
             for field,value in (("problem_text","changed"),("source_description","習題 altered"),("skill_id","gh_GeneralizedAngle")):
                 with app.app_context():
                     row=db.session.get(TextbookExample,2101275)
