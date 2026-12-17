@@ -156,6 +156,26 @@
     root.appendChild(section);
   }
 
+  function appendWorkedB1RemainderFactor(root, data) {
+    if (!data || typeof data.correct !== "boolean" || data.graded === false ||
+        data.invalid_input || data.system_error || data.status === "parse_error" ||
+        data.status === "system_error") return;
+    const worked = data.worked_solution;
+    if (!worked || worked.kind !== "b1_remainder_factor" || !Array.isArray(worked.steps)) return;
+    const steps = worked.steps.filter(step => typeof step === "string" && step.trim());
+    if (!steps.length) return;
+    const section = document.createElement("section");
+    section.className = "worked-b1-remainder-factor";
+    appendText(section, "div", "參考解法", "correct-answer-title");
+    if (typeof worked.diagnostic === "string" && worked.diagnostic.trim()) {
+      appendText(section, "p", mathText(worked.diagnostic), "worked-b1-diagnostic", "answer");
+    }
+    const sequence = document.createElement("ol");
+    steps.forEach(step => appendText(sequence, "li", mathText(step), "worked-b1-step", "answer"));
+    section.appendChild(sequence);
+    root.appendChild(section);
+  }
+
   async function render(target, data, message) {
     if (!target) return;
     target.textContent = "";
@@ -168,6 +188,7 @@
     }
     appendDisplay(target, data ? data.correct_answer_display : undefined);
     if (data && data.correct === true) appendWorkedSyntheticDivision(target, data.worked_solution);
+    appendWorkedB1RemainderFactor(target, data);
     await typeset(target);
   }
 

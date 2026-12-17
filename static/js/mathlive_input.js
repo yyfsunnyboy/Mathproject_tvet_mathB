@@ -312,8 +312,22 @@
         return [...unique.values()];
     }
 
+    // These two Skills comprise vocational B1 3-2. Keep the familiar
+    // fixed keypad; the common-function and parameter keys are extra chips.
+    const b1RemainderFactorSkill = /^vh_數學B1_(?:RemainderTheorem|FactorTheorem)$/;
+    const functionCallKey = name => ({label: name + '(', latex: name + '(#0)', plain: name + '('});
+
     function splitQuestionShortcuts(skillId, groups) {
         const all = getQuestionShortcuts(skillId, groups);
+        if (b1RemainderFactorSkill.test(String(skillId || ''))) {
+            const priority = ['f', 'g'].map(functionCallKey).concat(literalKeys('a', 'b', 'k', 'x'));
+            const unique = new Map();
+            for (const item of [...priority, ...all]) {
+                if (!unique.has(item.label)) unique.set(item.label, item);
+            }
+            const b1Keys = [...unique.values()];
+            return [b1Keys.slice(0, 8), b1Keys.slice(8)];
+        }
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();
         for (const group of groups) {
