@@ -136,6 +136,9 @@ def parse_structure_fields(example: dict[str, Any]) -> dict[str, Any]:
     practice_label, practice_number = parse_practice_label(title_head)
 
     linked_raw = str(meta.get("linked_example", "")).strip() or str(example.get("linked_example", "")).strip()
+    from core.textbook_source_dependency import reviewed_linked_example
+
+    linked_raw = reviewed_linked_example(example) or linked_raw
     linked_label, linked_num = parse_example_label(linked_raw)
     if not linked_label and linked_raw:
         linked_label = linked_raw.split(" [", 1)[0].strip()

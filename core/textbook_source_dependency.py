@@ -99,6 +99,27 @@ def split_example_setup(example_text: Any) -> tuple[str, str]:
     return setup, ""
 
 
+# These two textbook continuations each borrow only setup facts from a worked
+# example with no numbered subquestion boundary. Hash both stems before applying.
+_REVIEWED_MATH1_SETUP = {
+    12350: (12346, "5cc5059d97b06b7d867fa5884821f611f2b5a0c7aa77ec1c90e54c45de042cda",
+            "42d90996563cb0f86bd687601b1b414da0bd9d5a0ed4a431da34d235f502f6b2",
+            "\u6aaf\u71c8\u539f\u5148\u9ad8 0.4 \u516c\u5c3a\uff1b\u8a2d\u6aaf\u71c8\u8207\u684c\u9762\u4e0a\u6b63\u4e0b\u65b9\u9ede\u8ddd\u96e2\u70ba " r"\(d\)" "\uff08\u516c\u5c3a\uff09\uff0c\u8a72\u9ede\u7167\u5ea6\u70ba " r"\(E=300d^{-2}\)" "\uff08\u52d2\u514b\u65af\uff09\u3002"),
+    12461: (12456, "9727143cd9f413ceeaead8972406872771f39f9f8c7338500c24ab72831ac8ce",
+            "61c0c66e00c1bc448800616ff5a59f72f1ca98d8ac1db45b27c7b1e617456c1f",
+            r"\(A=(0,0),\ B=(6,0),\ P=(x,y)\)" "\u3002"),
+}
+
+
+def reviewed_linked_example(row: dict[str, Any]) -> str | None:
+    """Only repair the known imported link; don't change the textbook stem."""
+    if (row.get("id", row.get("example_id")) == 12393
+            and hashlib.sha256(str(row.get("problem_text") or row.get("question_text") or "").encode()).hexdigest()
+            == "15d6e9167f3d338b3844b08da316737054ce6a04681d4f893895581b1f68ca92"):
+        return _example_label("8")
+    return None
+
+
 def resolve_source_dependency(
     row: dict[str, Any],
     chapter_rows: Iterable[dict[str, Any]],
@@ -112,7 +133,8 @@ def resolve_source_dependency(
     """
     found = detect_source_dependency(row.get("problem_text"), row.get("notes"), row.get("source_description"))
     if found["status"] != "pending":
-        return found
+        linked = reviewed_linked_example(row)
+        return dict(found, linked_example=linked) if linked and found["status"] == STATUS_RELATED else found
     title = found["example_title"]
     candidates = [
         r for r in chapter_rows
@@ -137,6 +159,11 @@ def resolve_source_dependency(
             "example_problem_text_sha256": hashlib.sha256(example_text.encode("utf-8")).hexdigest(),
         },
     }
+    review = _REVIEWED_MATH1_SETUP.get(row.get("id"))
+    if (reason == "example_boundary_uncertain" and review and review[0] == example.get("id")
+            and review[1] == hashlib.sha256(str(row.get("problem_text") or "").encode()).hexdigest()
+            and review[2] == base["provenance"]["example_problem_text_sha256"]):
+        setup, reason = review[3], ""
     if reason:
         return {**base, "status": STATUS_BLOCKED, "reason": reason}
     needs = [NEED_TEXT]
@@ -211,7 +238,7 @@ def resolve_for_model_row(te: Any) -> dict[str, Any]:
     """SQLAlchemy TextbookExample row; scope is curriculum + volume + chapter of the row itself."""
     problem_text, notes = getattr(te, "problem_text", ""), getattr(te, "notes", None)
     if not has_source_dependency_signal(problem_text, notes):
-        return detect_source_dependency(problem_text, notes, getattr(te, "source_description", ""))
+        return resolve_source_dependency({k: getattr(te, k, None) for k in _CHAPTER_COLUMNS}, ())
     from models import TextbookExample
 
     peers = TextbookExample.query.filter_by(
@@ -236,7 +263,7 @@ def resolve_from_conn(conn: Any, textbook_example_id: int, *, problem_text_hint:
         return {"status": STATUS_NONE}
     row = dict(zip(names, found))
     if not has_source_dependency_signal(row["problem_text"], row["notes"]):
-        return detect_source_dependency(row["problem_text"], row["notes"], row["source_description"])
+        return resolve_source_dependency(row, ())
     cur = conn.execute(
         f"SELECT {', '.join(_CHAPTER_COLUMNS)} FROM textbook_examples "
         "WHERE source_curriculum IS ? AND source_volume IS ? AND source_chapter IS ?",

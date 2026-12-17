@@ -1,0 +1,98 @@
+[
+  {
+    "id": 12346,
+    "skill_id": "gh_IntegerExponentsAndLaws",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元3 指數",
+    "source_section": "3.指數",
+    "source_description": "例題6 [source_type=textbook_example | dedupe=18a97f1d14dc79c3]",
+    "problem_text": "設某檯燈與被照明物的距離為d公尺時，被照明物表面的照度為E勒克斯，且E與d的關係式為\n\\(E=300d ^ { -2 }\\)。\n已知此檯燈高度為0.4公尺，求放置於桌面上時，檯燈正下方的照度E的值。",
+    "problem_type": "textbook_example",
+    "notes": "{}"
+  },
+  {
+    "id": 12350,
+    "skill_id": "gh_IntegerExponentsAndLaws",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元3 指數",
+    "source_section": "3.指數",
+    "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=ffb0521551e7f2d9]",
+    "problem_text": "承例題6，已知可將此檯燈調高至0.8公尺，求調整後的照度 \\(E_{ 1 }\\) 是原先的照度 \\(E_{ 2 }\\) 之幾倍？",
+    "problem_type": "in_class_practice",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_in_class_practice_006_012\", \"anchor_key\": \"general|longteng|1|3|section|in_class_practice|6|12\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"3\", \"section\": \"\", \"question_type\": \"in_class_practice\", \"question_number\": \"6\", \"source_order\": 12, \"block_index\": 11, \"occurrence_index\": 1, \"question_label\": \"隨堂練習6\", \"source_type\": \"in_class_practice\", \"text_fingerprint\": \"48969e0888fd71b5773da69b358775f287e5ad0afd7c48939dadce867e132b0f\"}}"
+  },
+  {
+    "id": 12389,
+    "skill_id": "gh_CommonLogarithms",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元4 科學記號與常用對數",
+    "source_section": "4.科學記號與常用對數",
+    "source_description": "例題8 [source_type=textbook_example | dedupe=f1f9a48c9d1178d8]",
+    "problem_text": "盧卡斯證明了 \\(2 ^ { 127 } -1\\) 為質數，問：此質數是幾位數？",
+    "problem_type": "textbook_example",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_example_008_014\", \"anchor_key\": \"general|longteng|1|4|section|example|8|14\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"4\", \"section\": \"\", \"question_type\": \"example\", \"question_number\": \"8\", \"source_order\": 14, \"block_index\": 13, \"occurrence_index\": 1, \"question_label\": \"例8\", \"source_type\": \"textbook_example\", \"text_fingerprint\": \"554a43c8f4844f3d98b23a0391f163894859ce88af5a20ff6226b62beefc2f0f\"}}"
+  },
+  {
+    "id": 12393,
+    "skill_id": "gh_CommonLogarithms",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元4 科學記號與常用對數",
+    "source_section": "4.科學記號與常用對數",
+    "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=a37e4d4f223b8540]",
+    "problem_text": "已知 \\(2 ^ { 31 } -1\\) 是質數，求此質數的位數。",
+    "problem_type": "in_class_practice",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_in_class_practice_007_015\", \"anchor_key\": \"general|longteng|1|4|section|in_class_practice|7|15\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"4\", \"section\": \"\", \"question_type\": \"in_class_practice\", \"question_number\": \"7\", \"source_order\": 15, \"block_index\": 14, \"occurrence_index\": 1, \"question_label\": \"隨堂練習7\", \"source_type\": \"in_class_practice\", \"text_fingerprint\": \"ac23d42e93f202cc5451f65fa45fcf7d93beb212e482d29f88f6676882575888\"}}"
+  },
+  {
+    "id": 12421,
+    "skill_id": "gh_DistanceFromPointToLine",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元5 直線方程式",
+    "source_section": "5.直線方程式",
+    "source_description": "例題11 [source_type=textbook_example | dedupe=ac49305c944b17ee]",
+    "problem_text": "設計師設計一款寬34、高 \\(44\\) 的矩形窗戶，內部的裝飾線是一組以 \\(3\\sqrt[] { 2 }\\) 為間隔距離的平行線，由右上往左下鋪設裝飾線。右圖是設計師將窗戶坐標化後的示意圖，並僅畫兩條裝飾線為代表，其中一條裝飾線通過窗戶的中心點 \\(\\left ( { 17,22 } \\right )\\)，而且這條裝飾線也通過窗邊的點 \\(\\left ( { 34,5 } \\right )\\)。不考慮裝飾線本身的寬度，回答下列問題。\n(1)已知 \\(L_{ 1 }\\) 為通過窗戶中心點 \\(\\left ( { 17,22 } \\right )\\) 的裝飾線所在的直線，求 \\(L_{ 1 }\\) 的方程式。\n(2)已知 \\(L_{ 2 }\\) 為圖中不通過窗戶中心點 \\(\\left ( { 17,22 } \\right )\\) 的裝飾線所在的直線，求 \\(L_{ 2 }\\) 的方程式。",
+    "problem_type": "textbook_example",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_example_011_021\", \"anchor_key\": \"general|longteng|1|5|section|example|11|21\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"5\", \"section\": \"\", \"question_type\": \"example\", \"question_number\": \"11\", \"source_order\": 21, \"block_index\": 20, \"occurrence_index\": 1, \"question_label\": \"例11\", \"source_type\": \"textbook_example\", \"text_fingerprint\": \"232b69d3ba645410771a38886e7e29bf642e228c5e479a5b81079b6d00275f86\"}}"
+  },
+  {
+    "id": 12424,
+    "skill_id": "gh_DistanceFromPointToLine",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元5 直線方程式",
+    "source_section": "5.直線方程式",
+    "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題11 | dedupe=fa78189047f0a4dc]",
+    "problem_text": "承例題11，回答下列問題：\n(1)求原點O到直線 \\(L_{ 1 }\\) 的距離。\n(2)試問此款窗戶共有幾條裝飾線？",
+    "problem_type": "in_class_practice",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_in_class_practice_011_022\", \"anchor_key\": \"general|longteng|1|5|section|in_class_practice|11|22\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"5\", \"section\": \"\", \"question_type\": \"in_class_practice\", \"question_number\": \"11\", \"source_order\": 22, \"block_index\": 21, \"occurrence_index\": 1, \"question_label\": \"隨堂練習11\", \"source_type\": \"in_class_practice\", \"text_fingerprint\": \"fcfb46087b6711a4c0a6aa3c022df7b7664e4a56daed0a6b9ec6e1f097b55566\"}}"
+  },
+  {
+    "id": 12456,
+    "skill_id": "gh_GeneralFormOfACircle",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元6 圓方程式",
+    "source_section": "6.圓方程式",
+    "source_description": "例題6 [source_type=textbook_example | dedupe=924c992830e73220]",
+    "problem_text": "已知 \\(A\\left ( { 0,\\ 0 } \\right )\\)、\\(B\\left ( { 6,\\ 0 } \\right )\\) 及 \\(P\\left ( { x,\\ y } \\right )\\) 三點滿足 \\({\\overline{ PA }} =2 {\\overline{ PB }}\\)，求所有P點所成圖形的方程式。",
+    "problem_type": "textbook_example",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_example_006_011\", \"anchor_key\": \"general|longteng|1|6|section|example|6|11\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"6\", \"section\": \"\", \"question_type\": \"example\", \"question_number\": \"6\", \"source_order\": 11, \"block_index\": 10, \"occurrence_index\": 1, \"question_label\": \"例6\", \"source_type\": \"textbook_example\", \"text_fingerprint\": \"8fc73d47da1ad84ffa4f2a408746e991250f57888086662f7c03b36d50bbf104\"}}"
+  },
+  {
+    "id": 12461,
+    "skill_id": "gh_GeneralFormOfACircle",
+    "source_curriculum": "general",
+    "source_volume": "數學1",
+    "source_chapter": "單元6 圓方程式",
+    "source_section": "6.圓方程式",
+    "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=34ef1c90d55566c7]",
+    "problem_text": "承例題6，已知A, B及P三點滿足 \\({\\overline{ PA }} =\\frac { 1 } { 2 } {\\overline{ PB }}\\)，求所有點P所成圖形的方程式。",
+    "problem_type": "in_class_practice",
+    "notes": "{\"question_anchor\": {\"anchor_id\": \"general_1_section_in_class_practice_006_012\", \"anchor_key\": \"general|longteng|1|6|section|in_class_practice|6|12\", \"curriculum\": \"general\", \"publisher\": \"longteng\", \"volume\": \"數學1\", \"chapter\": \"6\", \"section\": \"\", \"question_type\": \"in_class_practice\", \"question_number\": \"6\", \"source_order\": 12, \"block_index\": 11, \"occurrence_index\": 1, \"question_label\": \"隨堂練習6\", \"source_type\": \"in_class_practice\", \"text_fingerprint\": \"1aecd310bea6b72e2ac43cbb56ab96af3da2ad526d2103ac2f079c7c5ee9f7e7\"}}"
+  }
+]

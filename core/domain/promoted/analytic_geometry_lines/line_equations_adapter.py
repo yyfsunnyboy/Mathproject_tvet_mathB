@@ -617,7 +617,13 @@ def _solve_window_decorative_lines(matrix: dict[str, Any]) -> dict[str, Any]:
     if set(asks) == {"l1_equation", "l2_equation"}:
         stem = setup + "回答下列問題。"
     else:
-        stem = ("承例題 11：" + setup[:-1] + f"。已知 $L_1$ 為通過窗戶中心點 {centre_tex} 的裝飾線所在的直線。回答下列問題：")
+        w_tex,h_tex=frac_latex(w),frac_latex(h)
+        edge_tex=_ptex(pt(givens["edge_point"]))
+        distance=_t(answer["spacing"]["latex"])
+        stem = (f"\u5728\u5750\u6a19\u5e73\u9762\u4e0a\uff0c\u77e9\u5f62\u7a97\u6236\u7684\u7bc4\u570d\u662f $0\\le x\\le {w_tex}$\u3001$0\\le y\\le {h_tex}$\u3002"
+                f"\u88dd\u98fe\u7dda\u4e92\u76f8\u5e73\u884c\uff0c\u76f8\u9130\u5169\u7dda\u7684\u5782\u76f4\u8ddd\u96e2\u70ba {distance}\u3002"
+                f"\u5176\u4e2d\u76f4\u7dda $L_1$ \u901a\u904e\u7a97\u6236\u4e2d\u5fc3 {centre_tex} \u548c\u7a97\u908a\u4e0a\u7684\u9ede {_t(edge_tex)}\u3002"
+                "\u6240\u6709\u7a7f\u904e\u7a97\u6236\u5167\u90e8\u7684\u5e73\u884c\u7dda\u90fd\u6703\u88dd\u8a2d\uff0c\u53ea\u78b0\u5230\u89d2\u7684\u7dda\u4e0d\u8a08\u3002\u56de\u7b54\u4e0b\u5217\u554f\u984c\uff1a")
     return _items_payload(matrix, stem=stem, prompts=prompts, records=records, steps=[f"({i}) {s}" for i, s in enumerate(steps, 1)],
                           shape="window_decorative_lines", visual_spec=_window_visual(givens, answer))
 
