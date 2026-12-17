@@ -560,13 +560,32 @@ def _validated_routes(skill_id: str):
     return stages, operations
 
 
+def _late_heron_prerequisite_enabled(skill_id: str) -> bool:
+    from core import general_high_math2_u12_heron_prerequisite as heron
+
+    if skill_id != heron.SKILL:
+        return False
+    candidate = _checked_late_stage_sources(skill_id)
+    return candidate is not None and heron.source_valid(candidate[0])
+
+
 def general_high_stage_routes(skill_id: str):
     if not general_high_preview_enabled(skill_id):
         return {}
-    return dict(_validated_routes(skill_id)[0])
+    routes = dict(_validated_routes(skill_id)[0])
+    if _late_heron_prerequisite_enabled(skill_id):
+        from core import general_high_math2_u12_heron_prerequisite as heron
+
+        routes[heron.MASTERY] = ("basic", (heron.COMPONENT,))
+    return routes
 
 
 def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
     if not general_high_preview_enabled(skill_id):
         return mastery_type
+    if skill_id == "gh_TriangleAreaFormula":
+        from core import general_high_math2_u12_heron_prerequisite as heron
+
+        if mastery_type == heron.MASTERY and _late_heron_prerequisite_enabled(skill_id):
+            return heron.OPERATION
     return _validated_routes(skill_id)[1].get(mastery_type, mastery_type)

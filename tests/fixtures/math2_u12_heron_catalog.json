@@ -1,0 +1,79 @@
+[
+  {
+    "id": 2101294,
+    "skill_id": "gh_TriangleAreaFormula",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "例題1 [source_type=textbook_example | dedupe=59578667d24e6dca]",
+    "problem_text": "求下列各△ABC的面積。\n(1)\\({\\overline{ AC }} =10\\)、\\({\\overline{ BC }} =8\\)、\\(\\angle C=135{}^\\circ\\)。\n(2)\\({\\overline{ AC }} =2\\)、\\({\\overline{ BC }} =1\\)、\\(\\angle C=40{}^\\circ\\)。（四捨五入到小數點以下第 \\(1\\) 位）",
+    "problem_type": "textbook_example"
+  },
+  {
+    "id": 2101295,
+    "skill_id": "gh_TriangleAreaFormula",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "例題2 [source_type=textbook_example | dedupe=eb9230e81add3b38]",
+    "problem_text": "如右圖所示，已知 \\({\\overline{ AB }} =5\\)、\\({\\overline{ AC }} =4\\)、\\(\\angle CAD=30{}^\\circ\\)、\\(\\angle DAB=90{}^\\circ\\)，求 \\({\\overline{ AD }}\\) 的長度。",
+    "problem_type": "textbook_example"
+  },
+  {
+    "id": 2101296,
+    "skill_id": "gh_TriangleAreaFormula",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=f7c9ae7568b5f323]",
+    "problem_text": "求下列各△ABC的面積。\n(1)\\({\\overline{ BC }} =4\\)、\\({\\overline{ AB }} =3\\)、\\(\\angle B=120{}^\\circ\\)。\n(2)\\({\\overline{ AB }} =5\\)、\\({\\overline{ AC }} =6\\)、\\(\\angle A=37{}^\\circ\\)。（四捨五入到整數位）",
+    "problem_type": "in_class_practice"
+  },
+  {
+    "id": 2101297,
+    "skill_id": "gh_TriangleAreaFormula",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=4e40ec0aea63d96d]",
+    "problem_text": "在△ABC中，已知 \\({\\overline{ AB }} =1\\)、\\({\\overline{ AC }} =2\\)、\\(\\angle A=120{}^\\circ\\)，且 \\(\\angle A\\) 的內角平分線交 \\({\\overline{ BC }}\\) 於D，求 \\({\\overline{ AD }}\\) 的長度。",
+    "problem_type": "in_class_practice"
+  },
+  {
+    "id": 2101321,
+    "skill_id": "gh_ApplicationOfTrigonometricRatios",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "例題12 [source_type=textbook_example | dedupe=f4c9065c77038faf]",
+    "problem_text": "求三邊長分別為9, 10, 17的三角形之面積。",
+    "problem_type": "textbook_example"
+  },
+  {
+    "id": 2101326,
+    "skill_id": "gh_TriangleAreaFormula",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "12習題 觀念澄清1 [source_type=chapter_exercise | dedupe=4c462af051fec49b]",
+    "problem_text": "在△ABC中，若a, b, c分別表示三內角 \\(\\angle A\\)、\\(\\angle B\\)、\\(\\angle C\\) 的對邊長，下列敘述對的打「○」，錯的打「×」。\n當 \\(\\angle A=20{}^\\circ\\) 時，△ABC的面積 \\(=\\frac { 1 } { 2 }absin20{}^\\circ\\)。",
+    "problem_type": "chapter_exercise"
+  },
+  {
+    "id": 2101333,
+    "skill_id": "gh_TriangleAreaFormula",
+    "source_curriculum": "general",
+    "source_volume": "數學2",
+    "source_chapter": "單元12 三角比的性質",
+    "source_section": "12.三角比的性質",
+    "source_description": "12習題 基礎題8 [source_type=basic_exercise | dedupe=852effdcfc3dc167]",
+    "problem_text": "求三邊長分別為5, 7, 8的三角形之面積。",
+    "problem_type": "basic_exercise"
+  }
+]
