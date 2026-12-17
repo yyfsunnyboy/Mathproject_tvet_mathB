@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元6 古典機率",
+  "skills": {
+    "gh_SampleSpace": {
+      "profile_plugin": "u6",
+      "domain": "discrete.classical_probability",
+      "basic": {
+        "lesson_12849_ordered_tosses_and_head_count": {
+          "operation": "coin_outcome_space",
+          "examples": [
+            12849,
+            12851
+          ],
+          "projection": "u6_count_heads"
+        },
+        "lesson_12850_ordered_vs_simultaneous_draws": {
+          "operation": "draw_outcome_space",
+          "examples": [
+            12850
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12849_observe_one_position": {
+          "operation": "coin_outcome_space",
+          "examples": [
+            12849
+          ],
+          "projection": "u6_toss_position"
+        },
+        "lesson_12852_ordered_draw_with_replacement": {
+          "operation": "draw_outcome_space",
+          "examples": [
+            12852
+          ]
+        }
+      },
+      "middle_sources": {
+        "12849": {
+          "source_label": "例題1 [source_type=textbook_example | dedupe=cedb1220b07e91ac]",
+          "source_sha256": "ff3e3f58e1a9a241fb1f1915db8695d88b729f278755674e3a1f0eaf7ed1a307"
+        },
+        "12850": {
+          "source_label": "例題2 [source_type=textbook_example | dedupe=782ac2029dbb864b]",
+          "source_sha256": "8d7a7e56a63672b069b775b2bb7e5b7d37a35d9620e3a606d0cf18ecfbfc23c4"
+        },
+        "12851": {
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=fa1cb9d710d024a8]",
+          "source_sha256": "7cc041ad346e0fd13ccebe8115e825647bcaaa15523d26b775761bb3d0fc0c69"
+        },
+        "12852": {
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=b3a586a99eef9437]",
+          "source_sha256": "383ddae852e542e75d2e578ab73e6c00276c2f4190eff16c6660d785644913fa"
+        },
+        "12853": {
+          "source_label": "6習題 基礎題1 [source_type=basic_exercise | dedupe=d661a8bb3c0e0ca7]",
+          "source_sha256": "56bcfea9f6c2e07a83eea1a7fbee0a5769e5660b3a4a3ee933e3e95fb866da27"
+        },
+        "12854": {
+          "source_label": "6習題 基礎題2 [source_type=basic_exercise | dedupe=c15bbd1418d01e60]",
+          "source_sha256": "25993f33ac5a0ee82df41200a12444a6c8f9e9802f03bcf3f45a0f27fabfb2be"
+        }
+      }
+    },
+    "gh_Event": {
+      "profile_plugin": "u6",
+      "domain": "discrete.classical_probability",
+      "basic": {
+        "lesson_12856_complements_and_disjointness": {
+          "operation": "event_relation",
+          "examples": [
+            12856,
+            12858
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12855_list_intersection_and_union": {
+          "operation": "dice_event_sets",
+          "examples": [
+            12855,
+            12857
+          ]
+        }
+      },
+      "middle_sources": {
+        "12855": {
+          "source_label": "例題3 [source_type=textbook_example | dedupe=0c995c443d979ac7]",
+          "source_sha256": "c090a6085ef58aca50f3addf410e2c8c562022bded08f9278790f807b539742e"
+        },
+        "12856": {
+          "source_label": "例題4 [source_type=textbook_example | dedupe=c960a5a8ca2d85e3]",
+          "source_sha256": "9f8f4c224e45c7189537beb3a3850c29a0b057a42158f22df90e6e2031ca452e"
+        },
+        "12857": {
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=261a0ff63844a747]",
+          "source_sha256": "69a7aaec0dfedbf6555a3d5f7159029c3d1340453e3d57b098a742119833cc3b"
+        },
+        "12858": {
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=f1cf12e2c6fe0592]",
+          "source_sha256": "878ec4db334b5be7a3de0bbbf1ce86a75ab95bdfc5be21931348bd2abaf91b95"
+        },
+        "12859": {
+          "source_label": "6習題 基礎題3 [source_type=basic_exercise | dedupe=bc1c6db9b798c858]",
+          "source_sha256": "b860c251ac4f4e2e7db5e303d4124532cdc45c2104fc89a148746a0992e865aa"
+        }
+      }
+    },
+    "gh_DefinitionOfClassicalProbability": {
+      "profile_plugin": "u6",
+      "domain": "discrete.classical_probability",
+      "basic": {
+        "lesson_12860_single_uniform_die": {
+          "operation": "uniform_draw_probability",
+          "examples": [
+            12860
+          ]
+        },
+        "lesson_12866_single_uniform_card": {
+          "operation": "uniform_draw_probability",
+          "examples": [
+            12866
+          ]
+        },
+        "lesson_12861_exact_coin_toss_count": {
+          "operation": "coin_count_probability",
+          "examples": [
+            12861
+          ]
+        },
+        "lesson_12862_simultaneous_coin_count": {
+          "operation": "coin_count_probability",
+          "examples": [
+            12862,
+            12868
+          ]
+        },
+        "lesson_12863_dice_sum": {
+          "operation": "dice_count_probability",
+          "examples": [
+            12863
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12869_dice_one_hit_and_difference": {
+          "operation": "dice_count_probability",
+          "examples": [
+            12869
+          ]
+        },
+        "lesson_12865_three_dice_collision_pattern": {
+          "operation": "dice_count_probability",
+          "examples": [
+            12865
+          ]
+        },
+        "lesson_12871_three_dice_exact_hit": {
+          "operation": "dice_count_probability",
+          "examples": [
+            12871
+          ]
+        },
+        "lesson_12864_without_replacement_same_color": {
+          "operation": "urn_draw_probability",
+          "examples": [
+            12864
+          ]
+        },
+        "lesson_12870_without_replacement_mixed_colors": {
+          "operation": "urn_draw_probability",
+          "examples": [
+            12870
+          ]
+        },
+        "lesson_12867_with_replacement_at_least_or_exact": {
+          "operation": "replacement_count_probability",
+          "examples": [
+            12867
+          ]
+        },
+        "lesson_12864_inverse_urn_count": {
+          "operation": "solve_urn_count",
+          "examples": [
+            12864
+          ],
+          "projection": "u6_inverse_urn"
+        },
+        "lesson_12860_multiple_distinct_ordered_guesses": {
+          "operation": "password_guess",
+          "examples": [
+            12860
+          ],
+          "projection": "u6_ordered_guesses"
+        }
+      },
+      "middle_sources": {
+        "12860": {
+          "source_label": "例題5 [source_type=textbook_example | dedupe=681ec6b42cf29708]",
+          "source_sha256": "26124fe27137b133644afd6ac5ea5c06c067a7efea66c8e67855112a04e937bf"
+        },
+        "12861": {
+          "source_label": "例題6 [source_type=textbook_example | dedupe=98eaabd289c61353]",
+          "source_sha256": "3cf062a8f92111e2cff2e9cc8ff452533b116319369ed7e710eebc348d33d386"
+        },
+        "12862": {
+          "source_label": "例題7 [source_type=textbook_example | dedupe=ae4e8cd83c802adb]",
+          "source_sha256": "14425772aaa64a1d5137653fc0c94f97e0e384284d30f19cbb0c88d2a7b15d4f"
+        },
+        "12863": {
+          "source_label": "例題8 [source_type=textbook_example | dedupe=36a6add01c125360]",
+          "source_sha256": "8c394f64ea46f98d20bfce9741061c0f1dd47be8b963dfd1ece04b7eafd7f612"
+        },
+        "12864": {
+          "source_label": "例題9 [source_type=textbook_example | dedupe=8818f0146623de13]",
+          "source_sha256": "b4e44a16ba2040b37acaa628609945bf9df8e7ad13a6e68b6c9316d08f290c14"
+        },
+        "12865": {
+          "source_label": "例題10 [source_type=textbook_example | dedupe=54ed068dcc5f2f27]",
+          "source_sha256": "2eb0803baa11f21e5046e788f884ca2b2968b3ab92d20716bc00935bf8e0bad0"
+        },
+        "12866": {
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=b76ba683f6be69c3]",
+          "source_sha256": "f310d475a8d3b2fbc2bc667d66da9eb06940fa83b4da2cd7e4ebc290954f5a33"
+        },
+        "12867": {
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=162246d63855a258]",
+          "source_sha256": "f571436295be42e9cc18c5ae52c289edf357b3e59398e88bd21c1cea6c00b034"
+        },
+        "12868": {
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=ac500ecd07668ed9]",
+          "source_sha256": "1efab2a54f7327b7078bab58417922d7f5cfabf99709a00eb7432d5daf297214"
+        },
+        "12869": {
+          "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=c94ae112a2c4bdea]",
+          "source_sha256": "ad7d769ed51624d425794802caa4d7ff200f5f52dfda73134c5576ce7352d972"
+        },
+        "12870": {
+          "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=d6908ac6c32e10a2]",
+          "source_sha256": "97855c9dfbccb7c4a070dd45ba408ab85296b79f74d2c4880c33fb79ab16c09f"
+        },
+        "12871": {
+          "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=cd2dc7b44901d72a]",
+          "source_sha256": "0037fd0ff170cf660964941e2602d4dba3ba35d53daae04c2c55399acd55e530"
+        },
+        "12872": {
+          "source_label": "6習題 觀念澄清1 [source_type=chapter_exercise | dedupe=aa76a8bc26ca38c2]",
+          "source_sha256": "a6a45e28c673a0be9a8a47bf0a8ca7375a2247d47293ec9e5a0cc65322c08bd8"
+        },
+        "12873": {
+          "source_label": "6習題 觀念澄清2 [source_type=chapter_exercise | dedupe=9ba3f8389b6e049e]",
+          "source_sha256": "2599bf5323b821f1af3b6dd0f870930a95cace141bc18cbf1efc561e826be270"
+        },
+        "12874": {
+          "source_label": "6習題 觀念澄清3 [source_type=chapter_exercise | dedupe=62351a8bda10fa05]",
+          "source_sha256": "17ef3907f59f67a98e6b349e6140c6949d40db884655464041855c29cf6e3311"
+        },
+        "12875": {
+          "source_label": "6習題 基礎題4 [source_type=basic_exercise | dedupe=478a75dee670ebd5]",
+          "source_sha256": "2cb5afa36a1d25bff3c53e04e3082b846aec5ec703f9fad497faaba29c4f5d31"
+        },
+        "12876": {
+          "source_label": "6習題 基礎題5 [source_type=basic_exercise | dedupe=2e6b5c8a7ea1c15f]",
+          "source_sha256": "e8fc53755559427b6ef5a3ca9eecec679fdbcf164272660ea635d67edb8809ec"
+        },
+        "12877": {
+          "source_label": "6習題 基礎題6 [source_type=basic_exercise | dedupe=1153222c43064b44]",
+          "source_sha256": "5ea9eb8e1cfac489a9dd6a9216c3424d58095d8fa0b9e0dc1c816f880910511e"
+        },
+        "12878": {
+          "source_label": "6習題 基礎題7 [source_type=basic_exercise | dedupe=74e39c3ac8d18c9f]",
+          "source_sha256": "b128c9f9cdc567152af5dd2bc13a3b608e52839941ca9bbd523a33f6e5c979a1"
+        },
+        "12879": {
+          "source_label": "6習題 基礎題8 [source_type=basic_exercise | dedupe=395c4184321d6040]",
+          "source_sha256": "c229f1eedbffb1735fa772af11a7f6bcb8f200de1b3ac66617d325cd7a618a59"
+        },
+        "12880": {
+          "source_label": "6習題 基礎題9 [source_type=basic_exercise | dedupe=e4192e6d015144eb]",
+          "source_sha256": "31576516c9a0d6375b6983cff5067c051b1180efe0d6de20c0ca66ff2a87096c"
+        },
+        "12881": {
+          "source_label": "6習題 進階題10 [source_type=advanced_exercise | dedupe=8ad45a26b0541e33]",
+          "source_sha256": "9d4014d85ab428ffaea60b877ac6e7f521bc07592cfd1083f76bd10ee1ed3dc8"
+        },
+        "12882": {
+          "source_label": "6習題 進階題11 [source_type=advanced_exercise | dedupe=5429abe65bf4f27c]",
+          "source_sha256": "86a17a4fca2eaa672b4ba39d74d0af586814416053ec8ec9aeec9978e4a729b6"
+        },
+        "12883": {
+          "source_label": "6習題 進階題12 [source_type=advanced_exercise | dedupe=34044d5e04cc3cde]",
+          "source_sha256": "1b3ad4270342cf6945cf1d2b2af7ada214b3467356d17b8635921c980f8b0157"
+        },
+        "12884": {
+          "source_label": "6習題 進階題13 [source_type=advanced_exercise | dedupe=07087a9771fddcc2]",
+          "source_sha256": "19d87c53b82dcdf7dfd6b58dab21fbd4dfac78b4ed4dd441be052518c51adb09"
+        }
+      }
+    },
+    "gh_PropertiesOfProbability": {
+      "profile_plugin": "u6",
+      "domain": "discrete.classical_probability",
+      "basic": {
+        "lesson_12885_given_overlap_find_union_or_inverse": {
+          "operation": "probability_algebra",
+          "examples": [
+            12885
+          ]
+        },
+        "lesson_12888_two_or_three_pairwise_disjoint": {
+          "operation": "probability_algebra",
+          "examples": [
+            12888
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_12886_at_most_one_draw": {
+          "operation": "urn_draw_probability",
+          "examples": [
+            12886
+          ]
+        },
+        "lesson_12889_both_categories_by_complement": {
+          "operation": "urn_draw_probability",
+          "examples": [
+            12889
+          ]
+        },
+        "lesson_12887_collision_on_dice": {
+          "operation": "dice_count_probability",
+          "examples": [
+            12887
+          ]
+        },
+        "lesson_12890_collision_on_independent_choices": {
+          "operation": "replacement_count_probability",
+          "examples": [
+            12890
+          ]
+        }
+      },
+      "middle_sources": {
+        "12885": {
+          "source_label": "例題11 [source_type=textbook_example | dedupe=493f92ca99273b12]",
+          "source_sha256": "4a62f6621feae150521fe40837d4e65b5ae85494f4a66a79a655e8988112daff"
+        },
+        "12886": {
+          "source_label": "例題12 [source_type=textbook_example | dedupe=1c995649f3be5238]",
+          "source_sha256": "fd7424dd8a5046b81328c5035f12987666d437ad6dacd71175075040ea1ed97e"
+        },
+        "12887": {
+          "source_label": "例題13 [source_type=textbook_example | dedupe=c6052083f03071a7]",
+          "source_sha256": "f7b6f4efb7aac3663c25db594c159274446458e7ab2e6ed7f8313aefee363f87"
+        },
+        "12888": {
+          "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題11 | dedupe=335e0443046c0b4c]",
+          "source_sha256": "2919229276200150cff8c056128154cff759c2b608383d68eed173958ddbbded"
+        },
+        "12889": {
+          "source_label": "隨堂練習12 [source_type=in_class_practice | linked_example=例題12 | dedupe=6f8fe606c314cfc5]",
+          "source_sha256": "288855290d86dab098be8b9083d9fc626d95bd6f49e161829a4f33fc8ee39cfc"
+        },
+        "12890": {
+          "source_label": "隨堂練習13 [source_type=in_class_practice | linked_example=例題13 | dedupe=9502a9e3c7c08e19]",
+          "source_sha256": "7f78d6e5cd44be822c9b72a990667a16d780d1435ac16a09b85e0957df37fcf4"
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12872,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 觀念澄清1 [source_type=chapter_exercise | dedupe=aa76a8bc26ca38c2]",
+      "source_sha256": "a6a45e28c673a0be9a8a47bf0a8ca7375a2247d47293ec9e5a0cc65322c08bd8",
+      "type": "classical_claim",
+      "mastery_type": "worksheet_src_12872_slot"
+    },
+    {
+      "example": 12873,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 觀念澄清2 [source_type=chapter_exercise | dedupe=9ba3f8389b6e049e]",
+      "source_sha256": "2599bf5323b821f1af3b6dd0f870930a95cace141bc18cbf1efc561e826be270",
+      "type": "classical_claim",
+      "mastery_type": "worksheet_src_12873_slot"
+    },
+    {
+      "example": 12874,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 觀念澄清3 [source_type=chapter_exercise | dedupe=62351a8bda10fa05]",
+      "source_sha256": "17ef3907f59f67a98e6b349e6140c6949d40db884655464041855c29cf6e3311",
+      "type": "classical_claim",
+      "mastery_type": "worksheet_src_12874_slot"
+    },
+    {
+      "example": 12853,
+      "skill": "gh_SampleSpace",
+      "source_label": "6習題 基礎題1 [source_type=basic_exercise | dedupe=d661a8bb3c0e0ca7]",
+      "source_sha256": "56bcfea9f6c2e07a83eea1a7fbee0a5769e5660b3a4a3ee933e3e95fb866da27",
+      "type": "coded_event_sets",
+      "mastery_type": "worksheet_src_12853_slot"
+    },
+    {
+      "example": 12854,
+      "skill": "gh_SampleSpace",
+      "source_label": "6習題 基礎題2 [source_type=basic_exercise | dedupe=c15bbd1418d01e60]",
+      "source_sha256": "25993f33ac5a0ee82df41200a12444a6c8f9e9802f03bcf3f45a0f27fabfb2be",
+      "type": "coded_event_sets",
+      "mastery_type": "worksheet_src_12854_slot"
+    },
+    {
+      "example": 12859,
+      "skill": "gh_Event",
+      "source_label": "6習題 基礎題3 [source_type=basic_exercise | dedupe=bc1c6db9b798c858]",
+      "source_sha256": "b860c251ac4f4e2e7db5e303d4124532cdc45c2104fc89a148746a0992e865aa",
+      "type": "event_relation",
+      "mastery_type": "worksheet_src_12859_slot"
+    },
+    {
+      "example": 12875,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 基礎題4 [source_type=basic_exercise | dedupe=478a75dee670ebd5]",
+      "source_sha256": "2cb5afa36a1d25bff3c53e04e3082b846aec5ec703f9fad497faaba29c4f5d31",
+      "type": "dice_count_probability",
+      "mastery_type": "worksheet_src_12875_slot"
+    },
+    {
+      "example": 12876,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 基礎題5 [source_type=basic_exercise | dedupe=2e6b5c8a7ea1c15f]",
+      "source_sha256": "e8fc53755559427b6ef5a3ca9eecec679fdbcf164272660ea635d67edb8809ec",
+      "type": "dice_count_probability",
+      "mastery_type": "worksheet_src_12876_slot"
+    },
+    {
+      "example": 12877,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 基礎題6 [source_type=basic_exercise | dedupe=1153222c43064b44]",
+      "source_sha256": "5ea9eb8e1cfac489a9dd6a9216c3424d58095d8fa0b9e0dc1c816f880910511e",
+      "type": "urn_draw_probability",
+      "mastery_type": "worksheet_src_12877_slot"
+    },
+    {
+      "example": 12878,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 基礎題7 [source_type=basic_exercise | dedupe=74e39c3ac8d18c9f]",
+      "source_sha256": "b128c9f9cdc567152af5dd2bc13a3b608e52839941ca9bbd523a33f6e5c979a1",
+      "type": "urn_draw_probability",
+      "mastery_type": "worksheet_src_12878_slot"
+    },
+    {
+      "example": 12879,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 基礎題8 [source_type=basic_exercise | dedupe=395c4184321d6040]",
+      "source_sha256": "c229f1eedbffb1735fa772af11a7f6bcb8f200de1b3ac66617d325cd7a618a59",
+      "type": "uniform_draw_probability",
+      "mastery_type": "worksheet_src_12879_slot"
+    },
+    {
+      "example": 12880,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 基礎題9 [source_type=basic_exercise | dedupe=e4192e6d015144eb]",
+      "source_sha256": "31576516c9a0d6375b6983cff5067c051b1180efe0d6de20c0ca66ff2a87096c",
+      "type": "urn_draw_probability",
+      "mastery_type": "worksheet_src_12880_slot"
+    },
+    {
+      "example": 12881,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 進階題10 [source_type=advanced_exercise | dedupe=8ad45a26b0541e33]",
+      "source_sha256": "9d4014d85ab428ffaea60b877ac6e7f521bc07592cfd1083f76bd10ee1ed3dc8",
+      "type": "dice_count_probability",
+      "mastery_type": "worksheet_src_12881_slot"
+    },
+    {
+      "example": 12882,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 進階題11 [source_type=advanced_exercise | dedupe=5429abe65bf4f27c]",
+      "source_sha256": "86a17a4fca2eaa672b4ba39d74d0af586814416053ec8ec9aeec9978e4a729b6",
+      "type": "urn_draw_probability",
+      "mastery_type": "worksheet_src_12882_slot"
+    },
+    {
+      "example": 12883,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 進階題12 [source_type=advanced_exercise | dedupe=34044d5e04cc3cde]",
+      "source_sha256": "1b3ad4270342cf6945cf1d2b2af7ada214b3467356d17b8635921c980f8b0157",
+      "type": "password_guess",
+      "mastery_type": "worksheet_src_12883_slot"
+    },
+    {
+      "example": 12884,
+      "skill": "gh_DefinitionOfClassicalProbability",
+      "source_label": "6習題 進階題13 [source_type=advanced_exercise | dedupe=07087a9771fddcc2]",
+      "source_sha256": "19d87c53b82dcdf7dfd6b58dab21fbd4dfac78b4ed4dd441be052518c51adb09",
+      "type": "solve_urn_count",
+      "mastery_type": "worksheet_src_12884_slot"
+    }
+  ]
+}
