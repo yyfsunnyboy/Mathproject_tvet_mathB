@@ -1,0 +1,531 @@
+{
+  "schema": 1,
+  "units": [
+    {
+      "unit": "單元10 直角三角形的三角比",
+      "worksheet": [
+        {
+          "example": 2101223,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "10習題 觀念澄清1 [source_type=chapter_exercise | dedupe=ffe37a21a6acd94f]",
+          "source_sha256": "24bb79d4bbf5fb886432d0b7ea7977be858e30395a02a1b4b86ddfe04b9327a4",
+          "verified_steps": [
+            "○。銳角在第一象限，兩股皆正，對邊長也小於斜邊長，所以 0 < sin θ < 1。"
+          ],
+          "aliases": [
+            {
+              "example": 2101224,
+              "skill": "gh_AcuteAngleTrigonometricRatios",
+              "source_label": "10習題 觀念澄清2 [source_type=chapter_exercise | dedupe=d11c1b3bd99f89fe]",
+              "source_sha256": "ae3ac0c1267d86feefaf7fc4bc5832a5c4ac64c0a97c3c3b749067f6a2077ce9",
+              "verified_steps": [
+                "○。由互餘關係，\\(\\cos70^\\circ=\\sin20^\\circ\\)、\\(\\sin70^\\circ=\\cos20^\\circ\\)，相除得到 \\(\\tan20^\\circ\\)。"
+              ]
+            },
+            {
+              "example": 2101236,
+              "skill": "gh_BasicTrigonometricIdentities",
+              "source_label": "10習題 觀念澄清3 [source_type=chapter_exercise | dedupe=8ec1767ddc5f2f68]",
+              "source_sha256": "6d8b6bdd87d42da900a15a19b801f4d13c19f5eac6904f960ad734e583c8c69d",
+              "verified_steps": [
+                "×。恒等式為 \\(\\sin^210^\\circ+\\cos^210^\\circ=1\\)，不能把同角的 \\(10^\\circ\\) 換成 \\(20^\\circ\\)。"
+              ]
+            },
+            {
+              "example": 2101237,
+              "skill": "gh_BasicTrigonometricIdentities",
+              "source_label": "10習題 觀念澄清4 [source_type=chapter_exercise | dedupe=281740fa4a5db113]",
+              "source_sha256": "8278c3bc1c8922091fc94404e7aff5dd78d5cab9aee4578db0bb8beea2abda4e",
+              "verified_steps": [
+                "○。\\(\\sin80^\\circ=\\cos10^\\circ\\)，所以平方和為 1。"
+              ]
+            }
+          ],
+          "group_prompt": "判斷下列敘述是否正確（對的打「○」，錯的打「×」）。",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101238,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 基礎題1 [source_type=basic_exercise | dedupe=d54999407b8e5d08]",
+          "source_sha256": "4b7dc6343038ad94276892eea2978d302edd71b5040dd86c75d0ec2bcd34b4d2",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101225,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "10習題 基礎題2 [source_type=basic_exercise | dedupe=a3addc55841fa648]",
+          "source_sha256": "7207eb0b361904e1ab73e96e7a1ed47cc969d66505213b1c738498bea639cf57",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元10_直角三角形的三角比/sec_unknown_10直角三角形的三角比/basic_exercise_10習題_基礎題2_source_typebasic_exercise_dedupea3addc55841fa648_general__fig1.png",
+              "sha256": "b0f4e184536d716b96999e48c2baf408bb83627a731eadce3efa7eddda6138b9"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101226,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "10習題 基礎題3 [source_type=basic_exercise | dedupe=7bd07e6e67f55b16]",
+          "source_sha256": "55fad76e8a789a42cff23dc1402b5239585d1afc08a158a5d733fcbb3b1afe0b",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101239,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 基礎題4 [source_type=basic_exercise | dedupe=8c902b28b3f495da]",
+          "source_sha256": "99d2125b3c53fed8d56a3f3ede707ace6aa6ccfae2818a854bab223275fbbc14",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101240,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 基礎題5 [source_type=basic_exercise | dedupe=4f449a77791682a1]",
+          "source_sha256": "239fc2fb35cc6ca21dd9e5056c8c0d19d75939ec65a16a77a469266e342a4e8e",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101241,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 基礎題6 [source_type=basic_exercise | dedupe=8a7c7e9d089cf44d]",
+          "source_sha256": "2715de111f6b1b1ef4b6c82d5f4868b6f2f02e9768333754f628a154a08b6002",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元10_直角三角形的三角比/sec_unknown_10直角三角形的三角比/basic_exercise_10習題_基礎題6_source_typebasic_exercise_dedupe8a7c7e9d089cf44d_general__fig1.png",
+              "sha256": "46f950930ac4b63b68427bb848332356e129b5663364c7247668c154c21df5b7"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101242,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 進階題7 [source_type=advanced_exercise | dedupe=c037847e90b3b745]",
+          "source_sha256": "b4245c6e9b7ab9261133c6b238d6bb0ed2cbf3fb6c2db48b1117a5fcc6a2f19c",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元10_直角三角形的三角比/sec_unknown_10直角三角形的三角比/advanced_exercise_10習題_進階題7_source_typeadvanced_exercise_dedupec037847e90b3b745_general__fig1.png",
+              "sha256": "ff834f5f8b0d7cbb617849965d3cd86b0f80096e8e34766a4b096e06f09c3411"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101243,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 進階題8 [source_type=advanced_exercise | dedupe=ab41ab8a4384e55b]",
+          "source_sha256": "255c02e94b230efe3e71bbb3e5c1011d0a57aa4ff7937622a42ff39665f5c968",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元10_直角三角形的三角比/sec_unknown_10直角三角形的三角比/advanced_exercise_10習題_進階題8_source_typeadvanced_exercise_dedupeab41ab8a4384e55b_general__fig1.png",
+              "sha256": "5afe8ebc47ca97ce8280953f534ef1ee86e0a7fa7e77e184cbdcc7f4a6d056f2"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101244,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 進階題9 [source_type=advanced_exercise | dedupe=c557908abcb250c7]",
+          "source_sha256": "b1b52090a6362cdf9f60916c1d128b16b89ca702905e031671b38cd78d38b308",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101245,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 進階題10 [source_type=advanced_exercise | dedupe=4b405552cac10ca1]",
+          "source_sha256": "d4c1149e70778cd87444d9e42285489b91cefcbc1127add98268e04d280fce52",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元10_直角三角形的三角比/sec_unknown_10直角三角形的三角比/advanced_exercise_10習題_進階題10_source_typeadvanced_exercise_dedupe4b405552cac10ca1_general__fig1.png",
+              "sha256": "d8fcbb9fed2fa7723597ce5044b85a31f2000dd2c90c171065e3111e78fd08c5"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        }
+      ]
+    },
+    {
+      "unit": "單元11 廣義角三角比與極坐標",
+      "worksheet": [
+        {
+          "example": 2101252,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "11習題 觀念澄清1 [source_type=chapter_exercise | dedupe=259eb90e46d44908]",
+          "source_sha256": "afe5a9580297d0546500d933bcec96007722b6100bb9fb76418bb375d9ac68a6",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101253,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "11習題 觀念澄清2 [source_type=chapter_exercise | dedupe=4a1c92243fa6f464]",
+          "source_sha256": "e63caab346eab964a9a68f2fce61b4c13c04d031848cb39f482dae99079d2da0",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101254,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "11習題 觀念澄清3 [source_type=chapter_exercise | dedupe=6f0748e8a779cebe]",
+          "source_sha256": "ed607ff00e353c370dcff1932bd6a6a8d7ca763ccca61c68d2b730971040e027",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101286,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 觀念澄清4 [source_type=chapter_exercise | dedupe=227f8162a76c92c8]",
+          "source_sha256": "df2407f183fa68f4fa93442ed7cad82f577e05b4cc1b2c96f8ed72ab5abedbff",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101287,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 觀念澄清5 [source_type=chapter_exercise | dedupe=bea423f020de1377]",
+          "source_sha256": "7675dcfc64c0b0faab6db4d5c4a2b848680aeb452720caf2454c333a5d145495",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101255,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題1 [source_type=basic_exercise | dedupe=4e607652e20252a9]",
+          "source_sha256": "0174715fd876d530e22ef7c9333f088147f7430b27322d22f25745c922ae4225",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101256,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "11習題 基礎題2 [source_type=basic_exercise | dedupe=8399700ed1376ebe]",
+          "source_sha256": "92c9d9cc2d4f63753ebcd9885ee04709f7ba2fca87a690622d3eafccd4359353",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101257,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題3 [source_type=basic_exercise | dedupe=9b634e2b901c8bb2]",
+          "source_sha256": "44632b700e0248549d958295b071a85e0cbee75a40803ad1fdd9ad84fcb923d9",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101275,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題4 [source_type=basic_exercise | dedupe=7b76ea4ec5bbafb6]",
+          "source_sha256": "bede504813f76ee7ec739de3d34724444424c05f81f82cb8110fb395d5ca6647",
+          "verified_steps": [
+            "(1) \\(225^\\circ=180^\\circ+45^\\circ\\)，故 \\(\\sin225^\\circ=-\\sqrt2/2\\)。",
+            "(2) 餘弦是偶函數，\\(\\cos(-60^\\circ)=\\cos60^\\circ=1/2\\)。",
+            "(3) \\(150^\\circ=180^\\circ-30^\\circ\\)，故 \\(\\tan150^\\circ=-\\sqrt3/3\\)。",
+            "(4) \\(675^\\circ-360^\\circ=315^\\circ\\)，故 \\(\\cos675^\\circ=\\sqrt2/2\\)。"
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101276,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題5 [source_type=basic_exercise | dedupe=702e500306a5333a]",
+          "source_sha256": "d44a5908fabbfa399e00524bfd0c7ab88ce40f4a9efa1cea25dfe84b0cebdbbb",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101288,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 基礎題6 [source_type=basic_exercise | dedupe=dfec23f32f9193b2]",
+          "source_sha256": "9e3eebd5eea6589d1e880e77083af7e8b9f97d8f83c7501546d8c074c346090b",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101277,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 基礎題7 [source_type=basic_exercise | dedupe=478710144cd18afe]",
+          "source_sha256": "e4394907f4e2743a8a688485b573f3e92a4ec02bd822be164575e3e6467ec5d8",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101293,
+          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+          "source_label": "11習題 基礎題8 [source_type=basic_exercise | dedupe=02971450c7c630ab]",
+          "source_sha256": "bfb3573e3e0b513a0d82fc4616a1a5339557e84c8f7526baa600ca4b7831d3cc",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101278,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 進階題9 [source_type=advanced_exercise | dedupe=287b9090578dc001]",
+          "source_sha256": "aef5054a893f03afe91784094e6218c696e328936ad1c4153d6763c449d9ef3d",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101279,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 進階題10 [source_type=advanced_exercise | dedupe=8103293ddee937fd]",
+          "source_sha256": "a73ad29b74f6f2054c2b737f22bfafd052be0d9c32bea072a8e936723d40c833",
+          "verified_steps": [
+            "第二象限的 \\(\\cos\\theta=-12/13\\)，所以 \\(\\tan\\theta=-5/12\\)。",
+            "(1) \\(\\sin(180^\\circ+\\theta)=-\\sin\\theta=-5/13\\)。",
+            "(2) \\(\\cos(180^\\circ-\\theta)=-\\cos\\theta=12/13\\)。",
+            "(3) \\(\\tan(-\\theta)=-\\tan\\theta=5/12\\)。"
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101289,
+          "skill": "gh_ConversionFormulasForTrigonometricRatios",
+          "source_label": "11習題 進階題11 [source_type=advanced_exercise | dedupe=1ec7cf1617fac20e]",
+          "source_sha256": "06069dd8eaacb531461e2e1c5b8fce86164af170429b08d94253c1b5d65935c2",
+          "verified_steps": [
+            "(1) \\(k=\\cos130^\\circ=-\\cos50^\\circ\\)，所以 \\(\\cos50^\\circ=-k\\)。",
+            "(2) \\(50^\\circ\\) 為銳角，\\(\\sin50^\\circ=\\sqrt{1-k^2}\\)。因此 \\(\\tan50^\\circ=-\\sqrt{1-k^2}/k\\)。"
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101280,
+          "skill": "gh_TrigonometricRatiosOfGeneralizedAngles",
+          "source_label": "11習題 進階題12 [source_type=advanced_exercise | dedupe=e39ecdc7937bf7ab]",
+          "source_sha256": "c24c1f350430cd1f3f5d584c1a8c3664ba9b295e43a1f309f1c654064617880a",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元11_廣義角三角比與極坐標/sec_unknown_11廣義角三角比與極坐標/advanced_exercise_11習題_進階題12_source_typeadvanced_exercise_dedupee39ecdc7937bf7ab_general__fig1.png",
+              "sha256": "409e918cac60d0719ec155c5f0f87a19c3ae2760436ecbdbf71474e4fa1ac892"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101258,
+          "skill": "gh_GeneralizedAngle",
+          "source_label": "11習題 進階題13 [source_type=advanced_exercise | dedupe=eceb5c3c6d56a17c]",
+          "source_sha256": "29aab8a77e46b504609cf4e6fa1706ce1428e42a3ffe17dcaaf2811281adeeea",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101281,
+          "skill": "gh_ConversionBetweenRectangularAndPolarCoordinates",
+          "source_label": "11習題 進階題14 [source_type=advanced_exercise | dedupe=4dd378b03dba3bdb]",
+          "source_sha256": "729b43b11c4f3d5f24792d96f6b7dc1b19aeda79d776593953cae5285553ba36",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元11_廣義角三角比與極坐標/sec_unknown_11廣義角三角比與極坐標/advanced_exercise_11習題_進階題14_source_typeadvanced_exercise_dedupe4dd378b03dba3bdb_general__fig1.png",
+              "sha256": "87086d41c52b0b635077047f2d20a2af022104dae2ed7375a046f24fc5b695f9"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        }
+      ]
+    },
+    {
+      "unit": "單元12 三角比的性質",
+      "worksheet": [
+        {
+          "example": 2101326,
+          "skill": "gh_TriangleAreaFormula",
+          "source_label": "12習題 觀念澄清1 [source_type=chapter_exercise | dedupe=4c462af051fec49b]",
+          "source_sha256": "deb64de3a4ee1d019e52354cdea455173cbc15c6ec25400e2300a7cb75887a6b",
+          "verified_steps": [
+            "×。夾住 \\(A\\) 角的是 \\(b,c\\)，面積為 \\(bc\\sin A/2\\)。"
+          ],
+          "aliases": [
+            {
+              "example": 2101327,
+              "skill": "gh_SineRule",
+              "source_label": "12習題 觀念澄清2 [source_type=chapter_exercise | dedupe=ec8b0f8ea3513249]",
+              "source_sha256": "b87234ebbd6101a10e57094e1f0dc5717bf12751a17877b78b7a532656564a0d",
+              "verified_steps": [
+                "×。三角為 \\(40^\\circ,60^\\circ,80^\\circ\\)；由正弦定理，邊長比是這三角的正弦比，而非角度比。"
+              ]
+            },
+            {
+              "example": 2101328,
+              "skill": "gh_SineRule",
+              "source_label": "12習題 觀念澄清3 [source_type=chapter_exercise | dedupe=dd62ff825ae2611f]",
+              "source_sha256": "15fb321da455584e821114a054ff238f34a60d335dd569512d5cf504c608d605",
+              "verified_steps": [
+                "○。由擴充正弦定理，\\(a=2R\\sin A=2\\cdot5\\cdot\\sin30^\\circ=5\\)。"
+              ]
+            },
+            {
+              "example": 2101329,
+              "skill": "gh_CosineRule",
+              "source_label": "12習題 觀念澄清4 [source_type=chapter_exercise | dedupe=1839871d33d48b5c]",
+              "source_sha256": "332e5c1552e36dbe1b127c3fea6b8feb59484244dc840fc247452e42768d9fe8",
+              "verified_steps": [
+                "×。\\(A\\) 為鈍角故 \\(\\cos A<0\\)，由餘弦定理得 \\(a^2=b^2+c^2-2bc\\cos A>b^2+c^2\\)。"
+              ]
+            },
+            {
+              "example": 2101330,
+              "skill": "gh_CosineRule",
+              "source_label": "12習題 觀念澄清5 [source_type=chapter_exercise | dedupe=8c5353f136c70321]",
+              "source_sha256": "b2fd93631b573cf1973345dae146f5d2effab15d925237b308a5baefe7280ad9",
+              "verified_steps": [
+                "○。最大邊為 7，而 \\(7^2=49<5^2+6^2=61\\)，最大角為銳角。"
+              ]
+            }
+          ],
+          "group_prompt": "判斷下列敘述是否正確（對的打「○」，錯的打「×」）。",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101318,
+          "skill": "gh_CosineRule",
+          "source_label": "12習題 基礎題1 [source_type=basic_exercise | dedupe=f996e49bccae109c]",
+          "source_sha256": "90ed5e148eec857c18acdc6317135fccd8c426a631a3d9c37a2eb8668cc37fd0",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101304,
+          "skill": "gh_SineRule",
+          "source_label": "12習題 基礎題2 [source_type=basic_exercise | dedupe=0c311e4d5334694d]",
+          "source_sha256": "5acf11fc9fde6a6deb0e29cbe26037f4f3a7804421f32c9dc90322f2b2d5e7c8",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101305,
+          "skill": "gh_SineRule",
+          "source_label": "12習題 基礎題3 [source_type=basic_exercise | dedupe=3d0e792030baec78]",
+          "source_sha256": "7a4277eb98d97ed2576677a203368711eee8b5f0cdaaf2bef0d644d11f31fe24",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101319,
+          "skill": "gh_CosineRule",
+          "source_label": "12習題 基礎題4 [source_type=basic_exercise | dedupe=bd6dfeee05a2b686]",
+          "source_sha256": "b2dda2c4dbfa5ae0ca9fb5304c7344ddf7a5c20ec2027d3091cdf86cce2dc436",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101320,
+          "skill": "gh_CosineRule",
+          "source_label": "12習題 基礎題5 [source_type=basic_exercise | dedupe=72bcc17367463e14]",
+          "source_sha256": "24f58a3bd27d8b4ae9fb9072a850d51a2acc91ff27a86c99ffb265440a5b6beb",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101331,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 基礎題6 [source_type=basic_exercise | dedupe=a9f91c079309b4d4]",
+          "source_sha256": "5dbd48ea6f399097e8a27f7ba37ff6d1b5ee3fa2f27766a24f1b43decf702b83",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/basic_exercise_12習題_基礎題6_source_typebasic_exercise_dedupea9f91c079309b4d4_general__fig1.png",
+              "sha256": "c888c76ca6651167a36201a040da2ccaaae17b35bd61e6d857bc1756a5d294b7"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101332,
+          "skill": "gh_CosineRule",
+          "source_label": "12習題 基礎題7 [source_type=basic_exercise | dedupe=f473b69709685422]",
+          "source_sha256": "163671cb9a05adbcb40cc8a3919a21d29aa7124dabd3a49a584b45436f4766ef",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/basic_exercise_12習題_基礎題7_source_typebasic_exercise_dedupef473b69709685422_general__fig1.png",
+              "sha256": "df36aa1d9d6e5ce59eb96b81e87c76d1760cbd6a0579f7a111b8337b8960a927"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101333,
+          "skill": "gh_TriangleAreaFormula",
+          "source_label": "12習題 基礎題8 [source_type=basic_exercise | dedupe=852effdcfc3dc167]",
+          "source_sha256": "b8005392384bfb9744bdba0824bc6c70c9c57d8d5649a0e7ae7e56e453f794d3",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101334,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 基礎題9 [source_type=basic_exercise | dedupe=7db6846c44170b0d]",
+          "source_sha256": "2c464e1ca8db47e02f5d1c36ebbb32854e95a27e22db768ae71cc286e5ab1e2e",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101335,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 基礎題10 [source_type=basic_exercise | dedupe=8dd8815536fae653]",
+          "source_sha256": "914a37ab48c35df41ba30fc8e284c4bbb1a5b6c3aca4d607666105c01fc0583f",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/basic_exercise_12習題_基礎題10_source_typebasic_exercise_dedupe8dd8815536fae653_general__fig1.png",
+              "sha256": "785600ab6e5a89dbe872229881c4e81a22295d8025c862f52bd2e67751520e00"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101336,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 基礎題11 [source_type=basic_exercise | dedupe=8aae149567df819d]",
+          "source_sha256": "82412deeacb6a0dad6a3c41dbda51a65a22902ec6b8db151a236fff816cd054e",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101337,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 進階題12 [source_type=advanced_exercise | dedupe=36476999ec24dcf8]",
+          "source_sha256": "f9bf7ea4197e210e60152c17ee1370fd06699b9883f827eb6489b45a252eb98a",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101338,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 進階題13 [source_type=advanced_exercise | dedupe=84ebb33f4d0de6ee]",
+          "source_sha256": "8f3af08eeb93499dd2f64aaf89f61757c736dadd4c014758f88d4d7ca525eeb7",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/advanced_exercise_12習題_進階題13_source_typeadvanced_exercise_dedupe84ebb33f4d0de6ee_general__fig1.png",
+              "sha256": "7911969d816df3d3f74ca51a23154b0ad7e4b4dc34aa96ae6fc60e26d5542cac"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101339,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 進階題14 [source_type=advanced_exercise | dedupe=61a011e2710c08a6]",
+          "source_sha256": "e42019d585899b76c896a6f25200d33d5f99449fc412ada4bcc2e76944a3ebe9",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/advanced_exercise_12習題_進階題14_source_typeadvanced_exercise_dedupe61a011e2710c08a6_general__fig1.png",
+              "sha256": "778fbf030081d0da00c54e59449cfe58790205f59fbbb417211b15541563ab95"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101340,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 進階題15 [source_type=advanced_exercise | dedupe=bf53d3d620ab721d]",
+          "source_sha256": "0ef0f5ec5e852d22942805a82fb9a4fdf5cdc9fbd4694ca5858062c86a0a762f",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/advanced_exercise_12習題_進階題15_source_typeadvanced_exercise_dedupebf53d3d620ab721d_general__fig1.png",
+              "sha256": "e9d0ea95f70602019bcf085491fd730c6f6cc565fd01f309fe5252eb7a5cce74"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101341,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 進階題16 [source_type=advanced_exercise | dedupe=e5af6991c1fe7ed2]",
+          "source_sha256": "efbabeee795fd1987321e33dba6119ab03a605035100a40c4cd5da2919c0809f",
+          "reference_only": "late_unit_textbook_review_only"
+        },
+        {
+          "example": 2101342,
+          "skill": "gh_ApplicationOfTrigonometricRatios",
+          "source_label": "12習題 進階題17 [source_type=advanced_exercise | dedupe=6c3da513ee3cdf8a]",
+          "source_sha256": "143694dc45bbdebea868987358937b147f6bc3a74942e5e90033d8e47e0aafbb",
+          "figures": [
+            {
+              "path": "uploads/question_assets/general/longteng/數學2/ch_unknown_單元12_三角比的性質/sec_unknown_12三角比的性質/advanced_exercise_12習題_進階題17_source_typeadvanced_exercise_dedupe6c3da513ee3cdf8a_general__fig1.png",
+              "sha256": "2674a83284fb6811355564607c7067e42d7d811d3669344855dfddfe3e5b70f3"
+            }
+          ],
+          "reference_only": "late_unit_textbook_review_only"
+        }
+      ]
+    }
+  ]
+}

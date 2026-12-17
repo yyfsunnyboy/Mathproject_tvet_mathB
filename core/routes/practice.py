@@ -1331,6 +1331,36 @@ def _general_high_chapter_worksheet(unit):
         if request.method == "POST":
             return redirect(here, code=303)
         source = db.session.get(TextbookExample, slot["example"])
+        if slot.get("late_math2_v3_original"):
+            from core.math2_late_chapter_v3 import grouped_text, verified_figure_media
+
+            parts = [slot, *slot.get("aliases", [])]
+            rows = [db.session.get(TextbookExample, entry["example"]) for entry in parts]
+            text = source.problem_text if len(rows)==1 else grouped_text([row.problem_text for row in rows])
+            assets = verified_figure_media(slot)
+            expected_assets = sum(len(part.get("figures", [])) for part in parts)
+            steps = []
+            if len(parts)==1:
+                steps = list(slot.get("verified_steps", []))
+            else:
+                for no,part in enumerate(parts,1):
+                    steps.extend(f"({no}) {step}" for step in part.get("verified_steps", []))
+            if expected_assets and len(assets)!=expected_assets:
+                text = "本題所需教材原圖尚未載入，請對照課本原題。"
+                steps = []
+            return _render_chapter_practice_index(context, (skill, {
+                "question_text": text,
+                "new_question_text": text,
+                "textbook_example_id": source.id,
+                "image_assets": assets,
+                "_verified_figure_only": True,
+                "answer_type": "text",
+                "correct_answer": "",
+                "graded": False,
+                "check_mode": UNGRADED_SELF_STUDY_MODE,
+                "reference_solution": steps or ["這一題的參考解法尚未核對，請參閱課本或詢問老師。"],
+                "math2_grouped_statements": len(parts)>1,
+            }), "教材原題｜不自動評分")
         dependency = resolve_for_model_row(source)
         if standalone_blocked(dependency):
             return _render_chapter_practice_index(context, None, "教材原題")

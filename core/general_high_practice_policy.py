@@ -400,6 +400,11 @@ def _checked_math2_preview_slots(unit, rows):
     from collections import Counter
     from core.fixed_textbook_practice import stem_sha256
 
+    from core.math2_late_chapter_v3 import updated_chapter_profile
+
+    if math2_late_catalog_enabled():
+        unit = updated_chapter_profile(unit, rows) or unit
+
     actual = {row.id: row for row in rows if "習題" in (row.source_description or "")}
     slots = unit["worksheet"]
     all_ids = [x["example"] for slot in slots for x in (slot, *slot.get("aliases", []))]
