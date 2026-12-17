@@ -139,6 +139,9 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
                 wrong = "B" if answer == "A" else "A"
             if number in (2101225, 2101242, 2101243, 2101331, 2101332, 2101335, 2101339, 2101342):
                 assert q["diagram_spec"]["version"] == 1
+            if number == 2101342:
+                assert "如圖" in q["question_text"] and "手寫區" not in q["question_text"]
+                assert q["diagram_spec"]["kind"] == "clock_diagram_orientation"
             if number in (2101280, 2101281):
                 assert q["visual_spec"]["kind"] == "coordinate_plane"
             assert submit(q, wrong)["correct"] is False, number

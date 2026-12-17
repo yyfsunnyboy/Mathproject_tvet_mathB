@@ -168,6 +168,8 @@ def generate_assessment(slot, seed):
         }
     elif slot["example"] == 2101342:
         question["diagram_spec"] = _clock_diagram(question)
+        stem = question["question_text"].replace("如手寫區示意圖", "如圖")
+        question.update(question_text=stem, question=stem, new_question_text=stem)
     _prepare_reference(question, grouped=bool(slot["aliases"]))
     question.update(graded=True, _verified_figure_only=True)
     return question
