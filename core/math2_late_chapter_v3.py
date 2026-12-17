@@ -9,12 +9,18 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CONFIG = _ROOT / "configs/general_high_math2_late_chapter_v3.json"
+_CHAPTERS = {
+    "單元10 直角三角形的三角比",
+    "單元11 廣義角三角比與極坐標",
+    "單元12 三角比的性質",
+}
 
 
 @lru_cache(maxsize=1)
 def _profiles():
     data = json.loads(_CONFIG.read_text(encoding="utf8"))
-    if data.get("schema") != 1 or len(data["units"]) != 3:
+    if (data.get("schema") != 1 or len(data["units"]) != 3
+            or {u["unit"] for u in data["units"]} != _CHAPTERS):
         raise ValueError("Invalid late Math 2 V3 workbook inventory")
     return {u["unit"]: u["worksheet"] for u in data["units"]}
 
@@ -23,9 +29,9 @@ def updated_chapter_profile(unit, rows):
     """Select a complete exact-id catalog; never mix old and new textbook rows."""
     if (unit.get("curriculum"), unit.get("volume")) != ("general", "數學2"):
         return None
-    slots = _profiles().get(unit["unit"])
-    if slots is None:
+    if unit.get("unit") not in _CHAPTERS:
         return None
+    slots = _profiles()[unit["unit"]]
     rights = [(s["example"], s["skill"], s["reference_only"]) for s in slots]
     if len(slots) != len(unit["worksheet"]) or len({r[0] for r in rights}) != len(rights):
         raise ValueError("Late Math 2 chapter position count changed")
