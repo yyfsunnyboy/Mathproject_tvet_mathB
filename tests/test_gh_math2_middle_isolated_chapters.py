@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import os
 import re
 import sqlite3
 
@@ -21,7 +22,8 @@ def student(tmp_path, monkeypatch, request):
     from config import Config
     from models import SkillCurriculum, SkillInfo, TextbookExample, User, db
 
-    src = Path(__file__).resolve().parents[1] / "instance/kumon_math.db"
+    src = Path(os.environ.get("MATHPROJECT_MATH2_READONLY_SOURCE_FIXTURE")
+               or (Path(__file__).resolve().parents[1] / "instance/kumon_math.db")).resolve()
     if not src.is_file():
         pytest.skip("Math 2 textbook snapshot not available")
     with sqlite3.connect(src.as_uri()+"?mode=ro&immutable=1",uri=True) as conn:
