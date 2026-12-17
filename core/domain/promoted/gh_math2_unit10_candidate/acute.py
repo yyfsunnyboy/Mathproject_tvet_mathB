@@ -139,7 +139,7 @@ def adapt_acute_ratio_matrix(matrix,*,domain_operation,**_):
                 "choices":[],"options":[],"visual_spec":{"kind":"none"},
                 "math_core":{"givens":g,"target":ans,"validation_facts":matrix["validation_facts"]}}
     angle="A" if domain_operation==FROM_SIDES else r"\theta"
-    f=lambda key: "\\"+key+angle
+    f=lambda key: "\\"+key+" "+angle
     math=lambda x:r"\("+x+r"\)"
     diagram=None
     if domain_operation==FROM_SIDES:

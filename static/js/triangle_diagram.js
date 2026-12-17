@@ -186,7 +186,7 @@
             return { x: (first.x + second.x) / 2 + offset.x, y: (first.y + second.y) / 2 + offset.y };
         }
         const anglePosition = {
-            A: { x: 68, y: 176 }, B: { x: 121, y: 62 }, C: { x: 297, y: 177 }
+            A: { x: 68, y: 176 }, B: { x: 121, y: 62 }, C: { x: 262, y: 183 }
         };
         const labels = [];
         shownAngles.forEach(function (vertex) {

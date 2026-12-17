@@ -306,7 +306,7 @@ def adapt(m, **_):
   steps=['(1) 用餘弦定理由三邊長反求指定角。','(2) 最大角對應最長邊，再以餘弦定理反求。']
  elif op=='sss_prescribed_and_smallest_angle':
   n,x,y,z=g
-  q=f'(1) 在 △ABC 中，AB={13*n}、BC={8*n}、AC={7*n}，求 ∠C。\\n(2) 另一個三角形三邊長為 {x}、{y}、{z}，求最小角（四捨五入至小數第 1 位）。'
+  q=f'(1) 在 △ABC 中，AB={13*n}、BC={8*n}、AC={7*n}，求 ∠C。\n(2) 另一個三角形三邊長為 {x}、{y}、{z}，求最小角（四捨五入至小數第 1 位）。'
   steps=['(1) 用餘弦定理由三邊長反求 ∠C。','(2) 最小角對應最短邊，再用餘弦定理反求。']
  elif op=='angle_ratio_three_sides':
   x,y,z=g
