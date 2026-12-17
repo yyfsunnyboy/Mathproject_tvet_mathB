@@ -4587,6 +4587,9 @@ def next_question():
             "subquestions": session_data.get("subquestions", data.get("subquestions", [])),
             "table": session_data.get("table", {}),
             "table_title": session_data.get("table_title", ""),
+            **({"practice_scaffold": list(data["practice_scaffold"])}
+               if data.get("source_kind") == "guided_bridge" and isinstance(data.get("practice_scaffold"), (list, tuple))
+               else {}),
             "answer_type": session_data.get("answer_type", (skill_info.get("input_type", "text") if isinstance(skill_info, dict) else getattr(skill_info, "input_type", "text"))),
             "answer_input_type": session_data.get("answer_input_type", session_data.get("answer_type", (skill_info.get("input_type", "text") if isinstance(skill_info, dict) else getattr(skill_info, "input_type", "text")))),
             "question_type": session_data.get("question_type", ""),

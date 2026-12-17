@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "unit": "單元3 計數原理",
+  "curriculum": "general",
+  "volume": "數學2",
+  "skills": {
+    "gh_LogicAndSets": {
+      "domain": "discrete.sets_counting",
+      "profile_plugin": "u3",
+      "middle_sources": {
+        "12744": {
+          "source_label": "例題1 [source_type=textbook_example | dedupe=214c6028573ddeab]",
+          "source_sha256": "3fe8ce6070ad27e71c34f9a5aec962668932c35ae0e3ccdef33a3e7434f02a40"
+        },
+        "12745": {
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=95571b5631631596]",
+          "source_sha256": "6f0a5f88619dba976bb7fb2f864819f7c227cc527047f47442c966ad0227d255"
+        },
+        "12746": {
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題1 | needs_review=true | dedupe=4ed71fb55c321fe6]",
+          "source_sha256": "45cb03507fde0544fa75d425be5423ba2299ff226dc4f7ef586d4e1b00d89a87"
+        },
+        "12747": {
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題1 | needs_review=true | dedupe=e5ba18adc717e09c]",
+          "source_sha256": "62f1109905bd782e44c79371ff157e063421f9083ae8d04c703e9fa003bff0af"
+        },
+        "12748": {
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題1 | needs_review=true | dedupe=cb8222b31dfd293e]",
+          "source_sha256": "cc3703e5b63ff0de649c2cd552311d1795d9547e2e89b572645f46cce4e43731"
+        },
+        "12763": {
+          "source_label": "3習題 觀念澄清1 [source_type=chapter_exercise | dedupe=58bacb5bf3629cdc]",
+          "source_sha256": "8261b09b995895cf79e7f0ddaca4cc45443dc47747d07bacc5dc27802082c6b9"
+        },
+        "12764": {
+          "source_label": "3習題 觀念澄清2 [source_type=chapter_exercise | dedupe=7213ee954ac61fe5]",
+          "source_sha256": "118f21108b84ead663ffd97e34042a43bdb8b8dfac0ca7ba81ecd963eba1bd2a"
+        },
+        "12766": {
+          "source_label": "3習題 基礎題1 [source_type=basic_exercise | dedupe=42fafc8638b862ba]",
+          "source_sha256": "7909d904ff14d4ef35091635149af12c87aa563442ee30381b23d989cff8dc20"
+        },
+        "12767": {
+          "source_label": "3習題 基礎題2 [source_type=basic_exercise | dedupe=ace2c62f190e2843]",
+          "source_sha256": "9b9b6a7be51e393b07bb4794b07f8bb1eb9abb49c7c6e37dcdbd03eb65b086f6"
+        }
+      },
+      "basic": {
+        "lesson_src_12744_slot": {
+          "examples": [
+            12744
+          ],
+          "operation": "interval_set_operations"
+        },
+        "lesson_src_12745_slot": {
+          "examples": [
+            12745
+          ],
+          "operation": "proposition_truth"
+        },
+        "lesson_src_12747_slot": {
+          "examples": [
+            12747
+          ],
+          "operation": "condition_relation"
+        },
+        "lesson_src_12748_slot": {
+          "examples": [
+            12748
+          ],
+          "operation": "finite_set_operations"
+        }
+      },
+      "advanced": {
+        "lesson_u3_symbolic_negation": {
+          "examples": [
+            12745
+          ],
+          "operation": "proposition_truth",
+          "projection": "u3_symbolic_negation"
+        }
+      }
+    },
+    "gh_CountingPrinciples": {
+      "domain": "discrete.sets_counting",
+      "profile_plugin": "u3",
+      "middle_sources": {
+        "12749": {
+          "source_label": "例題2 [source_type=textbook_example | dedupe=e66dbcb2480e5507]",
+          "source_sha256": "47ba79eddb7cec73e91dc7fb06ecc423fe2d138ba64ab81e71f11166b2db6ac7"
+        },
+        "12750": {
+          "source_label": "例題3 [source_type=textbook_example | dedupe=4ce1d9c3245198f0]",
+          "source_sha256": "dbd7497b4042277a1904c8868c7aed018ca1654c1dca91675909eb00d4f2f613"
+        },
+        "12751": {
+          "source_label": "例題4 [source_type=textbook_example | dedupe=d0bd1bcd8c9cf3ae]",
+          "source_sha256": "54b79dcfe7ed488cf73e87506eec6780dcb9efaa2112500836e391cebf8e82d1"
+        },
+        "12752": {
+          "source_label": "例題5 [source_type=textbook_example | dedupe=25475f8ca0e2b063]",
+          "source_sha256": "c7d215d7e03f58c94b6097ecbbaabb62f449a60bd928d92a807c497c620c5286"
+        },
+        "12753": {
+          "source_label": "例題6 [source_type=textbook_example | dedupe=b080db93808c9774]",
+          "source_sha256": "4e99faf83f6d41e2158034e9ed46a61901bb9bb5671c12f76a68e544ef40de24"
+        },
+        "12754": {
+          "source_label": "例題7 [source_type=textbook_example | dedupe=02b8a55c96ec990b]",
+          "source_sha256": "3def7c4ee7901033dbcf5795bbd46cd6e0a3c55f11381d02da609f0b46e3e88b"
+        },
+        "12755": {
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=62da2115608c8fe0]",
+          "source_sha256": "9b52e8dd145a3b9229e8be70311ccf5da36ff554c5a64bec98e41704ff776b52"
+        },
+        "12756": {
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=9a208c96948d35b4]",
+          "source_sha256": "c74469eca8c8e3c9461b003411ca6ec2ee97edd68431f3ce080f47e34586a1af"
+        },
+        "12757": {
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=218cda87c7f01ab5]",
+          "source_sha256": "c4e6f2acb46684a25be4d2e2b344b9133e062d2776c1232bbae5d2cb8284035b"
+        },
+        "12758": {
+          "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | needs_review=true | dedupe=61ac7edf9dbca95e]",
+          "source_sha256": "9bfa98aefcdaf9736bfca34b7528bd3029f4d3cc9294461655498796475c0afb"
+        },
+        "12759": {
+          "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題7 | needs_review=true | dedupe=af530bf33cbca6d4]",
+          "source_sha256": "29bceaddc440f5d84d77661950edaa6631f351e229457be230ba33ebd62c91ea"
+        },
+        "12760": {
+          "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題7 | needs_review=true | dedupe=8c66bee2edf0897d]",
+          "source_sha256": "dd8041746758dcd7b1cacfce2996d2c9a21babbec9f73de4a69fac8c6687f5e3"
+        },
+        "12761": {
+          "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題7 | needs_review=true | dedupe=f06e3bd68557f964]",
+          "source_sha256": "ff0559ab51c44ff5243ccb51db67f016da346197da629a37a6bed222778e8fa5"
+        },
+        "12762": {
+          "source_label": "隨堂練習12 [source_type=in_class_practice | linked_example=例題7 | needs_review=true | dedupe=c21ca9977494e2fb]",
+          "source_sha256": "c1bd69f2b73e112dc73de78efa9b800da5ff53774f33f8899b7e0241eccdeb45"
+        },
+        "12765": {
+          "source_label": "3習題 觀念澄清3 [source_type=chapter_exercise | dedupe=a835e4f16fd50ac6]",
+          "source_sha256": "f63a9be40cfe67158505c3e3f6b97ea393a338adaa612659740fdd4f228d2434"
+        },
+        "12768": {
+          "source_label": "3習題 基礎題3 [source_type=basic_exercise | dedupe=f6a6bd98f6d244f5]",
+          "source_sha256": "7d1c64835972e2a53a44d8310c3a36cf59962a198c89f6f56989268c044cb66e"
+        },
+        "12769": {
+          "source_label": "3習題 基礎題4 [source_type=basic_exercise | dedupe=c71d32d25f1a816a]",
+          "source_sha256": "22e13f594f5bba80c66b4c67c9fbde08afb1043a1c1887b6254673809fb15e56"
+        },
+        "12770": {
+          "source_label": "3習題 基礎題5 [source_type=basic_exercise | dedupe=57e9131370d4013d]",
+          "source_sha256": "a5617ec996cbe64d3140f4cfbb1d1bb65a35776ffc16b959fe3c8cf931a867d7"
+        },
+        "12771": {
+          "source_label": "3習題 基礎題6 [source_type=basic_exercise | dedupe=3449db923d798c06]",
+          "source_sha256": "5f07956b1730c3be9067126fb2aa1133611b995d43f1953fc768d1533bcc8e89"
+        },
+        "12772": {
+          "source_label": "3習題 進階題7 [source_type=advanced_exercise | dedupe=766d9362ef0dcc30]",
+          "source_sha256": "2f179f8da8e721e48df68a5bbcee341e29ef8c277ddc597b7d054fe0920a6ee6"
+        },
+        "12773": {
+          "source_label": "3習題 進階題8 [source_type=advanced_exercise | dedupe=4a7b7dc528b2a973]",
+          "source_sha256": "51c9a01048ee897f9573b2ef130081c17225e9f89a27368703d40ec30ec62217"
+        }
+      },
+      "basic": {
+        "lesson_src_12749_slot": {
+          "examples": [
+            12749
+          ],
+          "operation": "race_outcomes"
+        },
+        "lesson_src_12750_slot": {
+          "examples": [
+            12750
+          ],
+          "operation": "choice_product"
+        },
+        "lesson_src_12753_slot": {
+          "examples": [
+            12753
+          ],
+          "operation": "two_set_counting"
+        },
+        "lesson_src_12755_slot": {
+          "examples": [
+            12755
+          ],
+          "operation": "coin_payment"
+        },
+        "lesson_src_12757_slot": {
+          "examples": [
+            12757
+          ],
+          "operation": "dice_sum_multiples"
+        },
+        "lesson_src_12758_slot": {
+          "examples": [
+            12758
+          ],
+          "operation": "choice_product"
+        }
+      },
+      "advanced": {
+        "lesson_src_12751_slot": {
+          "examples": [
+            12751
+          ],
+          "operation": "divisor_counting"
+        },
+        "lesson_src_12752_slot": {
+          "examples": [
+            12752
+          ],
+          "operation": "at_least_one_pairing"
+        },
+        "lesson_src_12754_slot": {
+          "examples": [
+            12754
+          ],
+          "operation": "three_set_counting"
+        },
+        "lesson_src_12756_slot": {
+          "examples": [
+            12756
+          ],
+          "operation": "graph_paths"
+        },
+        "lesson_src_12759_slot": {
+          "examples": [
+            12759
+          ],
+          "operation": "divisor_counting"
+        },
+        "lesson_src_12760_slot": {
+          "examples": [
+            12760
+          ],
+          "operation": "ordered_at_least_one"
+        },
+        "lesson_src_12761_slot": {
+          "examples": [
+            12761
+          ],
+          "operation": "two_set_counting"
+        },
+        "lesson_src_12762_slot": {
+          "examples": [
+            12762
+          ],
+          "operation": "multiples_counting"
+        },
+        "lesson_u3_overlap_bounds": {
+          "examples": [
+            12753
+          ],
+          "operation": "two_set_counting",
+          "projection": "u3_overlap_bounds"
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12763,
+      "skill": "gh_LogicAndSets",
+      "source_label": "3習題 觀念澄清1 [source_type=chapter_exercise | dedupe=58bacb5bf3629cdc]",
+      "source_sha256": "8261b09b995895cf79e7f0ddaca4cc45443dc47747d07bacc5dc27802082c6b9",
+      "type": "proposition_truth",
+      "mastery_type": "worksheet_src_12763_slot"
+    },
+    {
+      "example": 12764,
+      "skill": "gh_LogicAndSets",
+      "source_label": "3習題 觀念澄清2 [source_type=chapter_exercise | dedupe=7213ee954ac61fe5]",
+      "source_sha256": "118f21108b84ead663ffd97e34042a43bdb8b8dfac0ca7ba81ecd963eba1bd2a",
+      "type": "implication_truth",
+      "mastery_type": "worksheet_src_12764_slot"
+    },
+    {
+      "example": 12765,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 觀念澄清3 [source_type=chapter_exercise | dedupe=a835e4f16fd50ac6]",
+      "source_sha256": "f63a9be40cfe67158505c3e3f6b97ea393a338adaa612659740fdd4f228d2434",
+      "type": "region_pairs_claim",
+      "mastery_type": "worksheet_src_12765_slot"
+    },
+    {
+      "example": 12766,
+      "skill": "gh_LogicAndSets",
+      "source_label": "3習題 基礎題1 [source_type=basic_exercise | dedupe=42fafc8638b862ba]",
+      "source_sha256": "7909d904ff14d4ef35091635149af12c87aa563442ee30381b23d989cff8dc20",
+      "type": "finite_set_operations",
+      "mastery_type": "worksheet_src_12766_slot"
+    },
+    {
+      "example": 12767,
+      "skill": "gh_LogicAndSets",
+      "source_label": "3習題 基礎題2 [source_type=basic_exercise | dedupe=ace2c62f190e2843]",
+      "source_sha256": "9b9b6a7be51e393b07bb4794b07f8bb1eb9abb49c7c6e37dcdbd03eb65b086f6",
+      "type": "equation_root_sets",
+      "mastery_type": "worksheet_src_12767_slot"
+    },
+    {
+      "example": 12768,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 基礎題3 [source_type=basic_exercise | dedupe=f6a6bd98f6d244f5]",
+      "source_sha256": "7d1c64835972e2a53a44d8310c3a36cf59962a198c89f6f56989268c044cb66e",
+      "type": "coin_toss_sequences",
+      "mastery_type": "worksheet_src_12768_slot"
+    },
+    {
+      "example": 12769,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 基礎題4 [source_type=basic_exercise | dedupe=c71d32d25f1a816a]",
+      "source_sha256": "22e13f594f5bba80c66b4c67c9fbde08afb1043a1c1887b6254673809fb15e56",
+      "type": "grade_selection",
+      "mastery_type": "worksheet_src_12769_slot"
+    },
+    {
+      "example": 12770,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 基礎題5 [source_type=basic_exercise | dedupe=57e9131370d4013d]",
+      "source_sha256": "a5617ec996cbe64d3140f4cfbb1d1bb65a35776ffc16b959fe3c8cf931a867d7",
+      "type": "two_set_counting",
+      "mastery_type": "worksheet_src_12770_slot"
+    },
+    {
+      "example": 12771,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 基礎題6 [source_type=basic_exercise | dedupe=3449db923d798c06]",
+      "source_sha256": "5f07956b1730c3be9067126fb2aa1133611b995d43f1953fc768d1533bcc8e89",
+      "type": "three_set_counting",
+      "mastery_type": "worksheet_src_12771_slot"
+    },
+    {
+      "example": 12772,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 進階題7 [source_type=advanced_exercise | dedupe=766d9362ef0dcc30]",
+      "source_sha256": "2f179f8da8e721e48df68a5bbcee341e29ef8c277ddc597b7d054fe0920a6ee6",
+      "type": "two_set_counting",
+      "mastery_type": "worksheet_src_12772_slot"
+    },
+    {
+      "example": 12773,
+      "skill": "gh_CountingPrinciples",
+      "source_label": "3習題 進階題8 [source_type=advanced_exercise | dedupe=4a7b7dc528b2a973]",
+      "source_sha256": "51c9a01048ee897f9573b2ef130081c17225e9f89a27368703d40ec30ec62217",
+      "type": "tiling_count",
+      "mastery_type": "worksheet_src_12773_slot"
+    }
+  ],
+  "lesson_references": [
+    {
+      "example": 12746,
+      "skill": "gh_LogicAndSets",
+      "reason": "prose_negation_reference_only"
+    }
+  ]
+}

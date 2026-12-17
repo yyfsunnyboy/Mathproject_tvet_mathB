@@ -295,6 +295,16 @@ def _math2_middle_sources_valid(skill_id, entry):
     )
 
 
+def _math2_middle_plugins():
+    from core import general_high_math2_u2_staged, general_high_math2_u3_staged
+
+    return {"u2": general_high_math2_u2_staged, "u3": general_high_math2_u3_staged}
+
+
+def _math2_middle_plugin(entry):
+    return _math2_middle_plugins().get(entry.get("profile_plugin"))
+
+
 @lru_cache(maxsize=1)
 def _catalog():
     entries = {key: value for unit in _profiles() for key, value in unit["skills"].items() if not unit.get("chapter_only")}
@@ -305,6 +315,15 @@ def _catalog():
                 continue
             entries[skill_id] = entry
     entries.update(_math2_middle_entry())
+    if _math2_middle_stage_enabled():
+        for name, module in _math2_middle_plugins().items():
+            try:
+                scope = module.entries()
+                if set(scope) & set(entries):
+                    raise ValueError("Duplicate Math2 staged Skill")
+                entries.update(scope)
+            except (ValueError, OSError, LookupError, TypeError):
+                logger.exception("Math2 middle staged profile rejected: %s", name)
     return entries
 
 
@@ -400,7 +419,13 @@ def general_high_preview_enabled(skill_id: str) -> bool:
     if not entry or entry.get("reference_only_skill"):
         return False
     if "middle_sources" in entry:
-        if not _math2_middle_stage_enabled() or not _math2_middle_sources_valid(skill_id, entry):
+        if not _math2_middle_stage_enabled():
+            return False
+        plugin = _math2_middle_plugin(entry)
+        if plugin is not None:
+            if not plugin.source_valid(skill_id, entry):
+                return False
+        elif entry.get("profile_plugin") or not _math2_middle_sources_valid(skill_id, entry):
             return False
     elif "sources" not in entry:
         return True
@@ -423,7 +448,9 @@ def _validated_routes(skill_id: str):
     entry = _catalog()[skill_id]
     _check_general_high_domain_binding(skill_id, entry["domain"])
     pool = get_practice_type_pool(skill_id)
-    worksheet = (tuple(r for r in _math2_middle_unit(skill_id)["worksheet"] if r["skill"] == skill_id) if "middle_sources" in entry else
+    plugin = _math2_middle_plugin(entry) if "middle_sources" in entry else None
+    worksheet = (tuple(r for r in plugin.worksheet() if r["skill"] == skill_id) if plugin is not None else
+                 tuple(r for r in _math2_middle_unit(skill_id)["worksheet"] if r["skill"] == skill_id) if "middle_sources" in entry else
                  _late_stage_profiles()[skill_id][2] if "sources" in entry else
                  next(unit["worksheet"] for unit in _profiles() if skill_id in unit["skills"]))
     # Learning groups and assessment slots have independent mastery identifiers,
@@ -489,6 +516,8 @@ def _validated_routes(skill_id: str):
                 "guided_quotient_reconstruction": ("gh_RemainderTheorem", "solve_polynomial_from_remainder_congruences",
                                                    "advanced", {12539}, "_reconstruction"),
             }
+            if plugin is not None:
+                projection_rules.update(plugin.PROJECTIONS)
             suffix = ""
             if projection is not None:
                 rule = projection_rules.get(projection)

@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "curriculum": "general",
+  "volume": "數學2",
+  "unit": "單元2 級數",
+  "skills": {
+    "gh_Series": {
+      "domain": "sequence.series_sums",
+      "basic": {
+        "lesson_src_12707_slot": {
+          "operation": "arithmetic_series_items",
+          "examples": [
+            12707
+          ]
+        },
+        "lesson_src_12708_slot": {
+          "operation": "arithmetic_series_relation",
+          "examples": [
+            12708
+          ]
+        },
+        "lesson_src_12710_slot": {
+          "operation": "geometric_series_items",
+          "examples": [
+            12710
+          ]
+        },
+        "lesson_src_12714_slot": {
+          "operation": "arithmetic_series_items",
+          "examples": [
+            12714
+          ]
+        },
+        "lesson_src_12717_slot": {
+          "operation": "geometric_series_items",
+          "examples": [
+            12717
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_src_12709_slot": {
+          "operation": "fish_rows",
+          "examples": [
+            12709
+          ]
+        },
+        "lesson_src_12711_slot": {
+          "operation": "geometric_series_relation",
+          "examples": [
+            12711
+          ]
+        },
+        "lesson_src_12712_slot": {
+          "operation": "geometric_series_relation",
+          "examples": [
+            12712
+          ]
+        },
+        "lesson_src_12713_slot": {
+          "operation": "partial_sum_terms",
+          "examples": [
+            12713
+          ]
+        },
+        "lesson_src_12715_slot": {
+          "operation": "arithmetic_series_relation",
+          "examples": [
+            12715
+          ]
+        },
+        "lesson_src_12716_slot": {
+          "operation": "arithmetic_series_relation",
+          "examples": [
+            12716
+          ]
+        },
+        "lesson_src_12718_slot": {
+          "operation": "geometric_series_relation",
+          "examples": [
+            12718
+          ]
+        },
+        "lesson_src_12720_slot": {
+          "operation": "partial_sum_terms",
+          "examples": [
+            12720
+          ]
+        },
+        "u2_bridge_for_12726_slot": {
+          "operation": "geometric_series_relation",
+          "examples": [
+            12718
+          ],
+          "projection": "u2_reverse_geometric_series",
+          "linked_assessment": 12726
+        }
+      },
+      "middle_sources": {
+        "12707": {
+          "skill": "gh_Series",
+          "source_label": "例題1 [source_type=textbook_example | dedupe=b49ddb41e99495ed]",
+          "source_sha256": "eec62e68213dcab98209ce7babbfccbbd73c086446656cf29d6dec6846bb3304"
+        },
+        "12708": {
+          "skill": "gh_Series",
+          "source_label": "例題2 [source_type=textbook_example | dedupe=d1ba20b8577b44ad]",
+          "source_sha256": "18bf8669cdd0fa82a435803bc9502eae78ba93167186451243d87d967f4bce31"
+        },
+        "12709": {
+          "skill": "gh_Series",
+          "source_label": "例題3 [source_type=textbook_example | dedupe=b1d8df18149d045f]",
+          "source_sha256": "cfa0a25daf7aa9b062265f2f68f6c0844eab740f664a925edbcad2b51eddd3f3"
+        },
+        "12710": {
+          "skill": "gh_Series",
+          "source_label": "例題4 [source_type=textbook_example | dedupe=43958ab15fee5dc3]",
+          "source_sha256": "fe857e2abc23e7ce876c17fdf23972086d1dac04e780caf6adad145c248407fa"
+        },
+        "12711": {
+          "skill": "gh_Series",
+          "source_label": "例題5 [source_type=textbook_example | dedupe=a38e1cd41df77041]",
+          "source_sha256": "d48a531002757e12b21e0e387cf057110487e05336c3d91dbc1af6d514d005de"
+        },
+        "12712": {
+          "skill": "gh_Series",
+          "source_label": "例題6 [source_type=textbook_example | dedupe=633232dfdef9a762]",
+          "source_sha256": "baf04513080bcb9342d0dd6e78b372a18f685f16cfac6a8d853c9bb2e7bc77c1"
+        },
+        "12713": {
+          "skill": "gh_Series",
+          "source_label": "例題7 [source_type=textbook_example | dedupe=ab2c3d93aca8a0ec]",
+          "source_sha256": "c28d0bde61a9cbe0ba91eb4d9e9861dde4bc6a392c044790c6dcd3d343cd0d81"
+        },
+        "12714": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=ac100d64ce933e6e]",
+          "source_sha256": "0cf3cc5aab8409c4a82d0e6c02ab64869d397c764a691639697fc28de8e146fe"
+        },
+        "12715": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=bfce6ce8d51f9693]",
+          "source_sha256": "bca3a662e58e76872c3aa83b6c25e65f36b8f84727e643e22a8d2a69f83c8fbb"
+        },
+        "12716": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=abe95ec097dc3857]",
+          "source_sha256": "780c222afdcd2dee8f5962a0ac4c058caba14bec4ecdb1941d51f033432e8ce2"
+        },
+        "12717": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=632f579433ae3c8f]",
+          "source_sha256": "85385fc22c06e37fb4c64e39dd729a214f2d9d698b6ee2ac89fdf997748cc65a"
+        },
+        "12718": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=bc7baf4d99912a55]",
+          "source_sha256": "ba1e58f0e01b5799f785c0e4912253185822c374e581a53e207ac42e47385f49"
+        },
+        "12719": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=7531e1b3ed694f16]",
+          "source_sha256": "a9d813f688014f470bbf2d39d8ca9ae33e9396dca85c8fcf7f4ec65beb799c34"
+        },
+        "12720": {
+          "skill": "gh_Series",
+          "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=abff1ae463b581a7]",
+          "source_sha256": "44fa8e130f9baf42aeec2f598824a655e1c67531cdf9185f58ba239e680e23f9"
+        },
+        "12721": {
+          "skill": "gh_Series",
+          "source_label": "2習題 觀念澄清1 [source_type=chapter_exercise | dedupe=060505f91ba56b88]",
+          "source_sha256": "a22edb339ce63c599d40b6ee35ba1ee8b809d585388d74c1bf32f00c2a2219b6"
+        },
+        "12722": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題1 [source_type=basic_exercise | dedupe=f9f0a165b239c36e]",
+          "source_sha256": "86cd7a101d31d8932bb2b15c1f187d0a9d1ec496c8ae0ff6ef5b220fb160360e"
+        },
+        "12723": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題2 [source_type=basic_exercise | dedupe=e5ac186f078c889d]",
+          "source_sha256": "2e0c7250b0b2271920c75c7123337ce9f7cedc93c7d3d32cebff7e35b0d7740f"
+        },
+        "12724": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題3 [source_type=basic_exercise | dedupe=09a226ce5e7119a3]",
+          "source_sha256": "087dfd8d293476db7ab9a3e5d17c3d2b058c2729d509634d49fe466989f82e8e"
+        },
+        "12725": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題4 [source_type=basic_exercise | dedupe=9dc5fa050dfcb01d]",
+          "source_sha256": "e5f7325f170a4c1eddef2a07446eaaf8be45836b39a2740dc7096db43c2d0f81"
+        },
+        "12726": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題5 [source_type=basic_exercise | dedupe=3154cc3f66f51242]",
+          "source_sha256": "a25a45e5730eaf61cb6af64b417ef703a5dc38aa26f43aa755efe899848a1cea"
+        },
+        "12727": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題6 [source_type=basic_exercise | dedupe=620bc93fab22eb18]",
+          "source_sha256": "53491644b3c1483df4edd526e3c20959bf56499a4244badedcd657ff300485cd"
+        },
+        "12728": {
+          "skill": "gh_Series",
+          "source_label": "2習題 基礎題7 [source_type=basic_exercise | dedupe=54949813f0ab3441]",
+          "source_sha256": "118c396715befce600aa063fa2c72e95b005b80cdef6d923e4e86eb10bf16e88"
+        },
+        "12729": {
+          "skill": "gh_Series",
+          "source_label": "2習題 進階題9 [source_type=advanced_exercise | dedupe=3ad412e63bb3fd60]",
+          "source_sha256": "8190b0d8141f369175a0520f7ce8ec9de65021f8971625d66772d7667e4e90b3"
+        },
+        "12730": {
+          "skill": "gh_Series",
+          "source_label": "2習題 進階題11 [source_type=advanced_exercise | dedupe=75a5c2ccae888755]",
+          "source_sha256": "1f05e22548995c56920edd3dae2e113e6e00a7b1a370594fd36df204a8f0cfa2"
+        },
+        "12739": {
+          "skill": "gh_Series",
+          "source_label": "2習題 觀念澄清2 [source_type=chapter_exercise | dedupe=baee8c62e20b9563]",
+          "source_sha256": "b9db227c6bc0c5d9371bd9fcd7333280248fc64572d289e9dbb29da13f7c2556"
+        },
+        "12743": {
+          "skill": "gh_Series",
+          "source_label": "2習題 進階題12 [source_type=advanced_exercise | dedupe=4b1c697e6a7dae8a]",
+          "source_sha256": "b112994af9119fc52da9eb4584802fbc3889d157d85a0cfa8bdbb710ce02acfc"
+        }
+      },
+      "profile_plugin": "u2"
+    },
+    "gh_CommonSeriesSummationFormulas": {
+      "domain": "sequence.series_sums",
+      "basic": {
+        "lesson_src_12732_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12732
+          ]
+        },
+        "lesson_src_12736_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12736
+          ]
+        }
+      },
+      "advanced": {
+        "lesson_src_12733_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12733
+          ]
+        },
+        "lesson_src_12734_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12734
+          ]
+        },
+        "lesson_src_12737_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12737
+          ]
+        },
+        "lesson_src_12738_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12738
+          ]
+        },
+        "u2_bridge_for_12742_slot": {
+          "operation": "power_sums",
+          "examples": [
+            12736
+          ],
+          "projection": "u2_reverse_cube_sums",
+          "linked_assessment": 12742
+        }
+      },
+      "middle_sources": {
+        "12731": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "例題8 [source_type=textbook_example | dedupe=df98bca13b7615f9]",
+          "source_sha256": "cf0fda2776c552bdac3bc65fc8f8031d6cde67ab58642fe96d3af713e57364df"
+        },
+        "12732": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "例題9 [source_type=textbook_example | dedupe=c736095357c17059]",
+          "source_sha256": "b771cedb6c1ac68a14d3988c4afa76f2b8cdc502cf7fb62c4aa95eb0be589b8a"
+        },
+        "12733": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "例題10 [source_type=textbook_example | dedupe=beead44bb1489b4b]",
+          "source_sha256": "efee2538699061c4c8efc062ca7978b002724553e0ec0cc877d6142389d2c9ea"
+        },
+        "12734": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "例題11 [source_type=textbook_example | dedupe=152babd5e687bd84]",
+          "source_sha256": "f89dd003d34c52a7be6e448d9a5c03a3e306ec450f98ddf10c767a3eb0cccf97"
+        },
+        "12735": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=c2fd413c132bbcce]",
+          "source_sha256": "0fcd7bb238151e36b59047e0343834c95725e7672dcbc44ad4905fd4f47f84cc"
+        },
+        "12736": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=725213549d650068]",
+          "source_sha256": "4d568086ea9fdca15b2a2f1ba21279a4ceff3cddd68cb7c316a382e16147dce1"
+        },
+        "12737": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=824ec72dcd45d3e6]",
+          "source_sha256": "bdc708d61de8bbbada9472df6cbce0e979079ab42d482dacb5b3fdd3eb9dec80"
+        },
+        "12738": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題11 | dedupe=5db70d4e9f9b6b11]",
+          "source_sha256": "afa59af45587a8c6a5e833b44be76af08dee64309dea8979ae2895f34ef52838"
+        },
+        "12740": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "2習題 觀念澄清3 [source_type=chapter_exercise | dedupe=f075d382a4bc34dd]",
+          "source_sha256": "a9bd71e3446e44b51135157a61a0927b4eebe4c3593f43eccac735dce6b3a2c5"
+        },
+        "12741": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "2習題 基礎題8 [source_type=basic_exercise | dedupe=6d9faa65df0af53d]",
+          "source_sha256": "1c170d70810fbf2693d7bb1d378664629b8d45312b84c231fd2c39de916af44d"
+        },
+        "12742": {
+          "skill": "gh_CommonSeriesSummationFormulas",
+          "source_label": "2習題 進階題10 [source_type=advanced_exercise | dedupe=e28069072b51d5d5]",
+          "source_sha256": "cb36850e97cc932033875c41cfbf01c2c8b481f269715ef334aab98f30d8634c"
+        }
+      },
+      "profile_plugin": "u2"
+    }
+  },
+  "worksheet": [
+    {
+      "example": 12721,
+      "skill": "gh_Series",
+      "source_label": "2習題 觀念澄清1 [source_type=chapter_exercise | dedupe=060505f91ba56b88]",
+      "source_sha256": "a22edb339ce63c599d40b6ee35ba1ee8b809d585388d74c1bf32f00c2a2219b6",
+      "type": "series_statements",
+      "mastery_type": "worksheet_src_12721_slot"
+    },
+    {
+      "example": 12739,
+      "skill": "gh_Series",
+      "source_label": "2習題 觀念澄清2 [source_type=chapter_exercise | dedupe=baee8c62e20b9563]",
+      "source_sha256": "b9db227c6bc0c5d9371bd9fcd7333280248fc64572d289e9dbb29da13f7c2556",
+      "type": "series_statements",
+      "mastery_type": "worksheet_src_12739_slot"
+    },
+    {
+      "example": 12740,
+      "skill": "gh_CommonSeriesSummationFormulas",
+      "source_label": "2習題 觀念澄清3 [source_type=chapter_exercise | dedupe=f075d382a4bc34dd]",
+      "source_sha256": "a9bd71e3446e44b51135157a61a0927b4eebe4c3593f43eccac735dce6b3a2c5",
+      "type": "series_statements",
+      "mastery_type": "worksheet_src_12740_slot"
+    },
+    {
+      "example": 12722,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題1 [source_type=basic_exercise | dedupe=f9f0a165b239c36e]",
+      "source_sha256": "86cd7a101d31d8932bb2b15c1f187d0a9d1ec496c8ae0ff6ef5b220fb160360e",
+      "type": "arithmetic_series_items",
+      "mastery_type": "worksheet_src_12722_slot"
+    },
+    {
+      "example": 12723,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題2 [source_type=basic_exercise | dedupe=e5ac186f078c889d]",
+      "source_sha256": "2e0c7250b0b2271920c75c7123337ce9f7cedc93c7d3d32cebff7e35b0d7740f",
+      "type": "arithmetic_series_relation",
+      "mastery_type": "worksheet_src_12723_slot"
+    },
+    {
+      "example": 12724,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題3 [source_type=basic_exercise | dedupe=09a226ce5e7119a3]",
+      "source_sha256": "087dfd8d293476db7ab9a3e5d17c3d2b058c2729d509634d49fe466989f82e8e",
+      "type": "arithmetic_series_relation",
+      "mastery_type": "worksheet_src_12724_slot"
+    },
+    {
+      "example": 12725,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題4 [source_type=basic_exercise | dedupe=9dc5fa050dfcb01d]",
+      "source_sha256": "e5f7325f170a4c1eddef2a07446eaaf8be45836b39a2740dc7096db43c2d0f81",
+      "type": "geometric_series_items",
+      "mastery_type": "worksheet_src_12725_slot"
+    },
+    {
+      "example": 12726,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題5 [source_type=basic_exercise | dedupe=3154cc3f66f51242]",
+      "source_sha256": "a25a45e5730eaf61cb6af64b417ef703a5dc38aa26f43aa755efe899848a1cea",
+      "type": "geometric_series_relation",
+      "mastery_type": "worksheet_src_12726_slot"
+    },
+    {
+      "example": 12727,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題6 [source_type=basic_exercise | dedupe=620bc93fab22eb18]",
+      "source_sha256": "53491644b3c1483df4edd526e3c20959bf56499a4244badedcd657ff300485cd",
+      "reference_only": "source_only_no_verified_variant"
+    },
+    {
+      "example": 12728,
+      "skill": "gh_Series",
+      "source_label": "2習題 基礎題7 [source_type=basic_exercise | dedupe=54949813f0ab3441]",
+      "source_sha256": "118c396715befce600aa063fa2c72e95b005b80cdef6d923e4e86eb10bf16e88",
+      "type": "partial_sum_terms",
+      "mastery_type": "worksheet_src_12728_slot"
+    },
+    {
+      "example": 12741,
+      "skill": "gh_CommonSeriesSummationFormulas",
+      "source_label": "2習題 基礎題8 [source_type=basic_exercise | dedupe=6d9faa65df0af53d]",
+      "source_sha256": "1c170d70810fbf2693d7bb1d378664629b8d45312b84c231fd2c39de916af44d",
+      "type": "power_sums",
+      "mastery_type": "worksheet_src_12741_slot"
+    },
+    {
+      "example": 12729,
+      "skill": "gh_Series",
+      "source_label": "2習題 進階題9 [source_type=advanced_exercise | dedupe=3ad412e63bb3fd60]",
+      "source_sha256": "8190b0d8141f369175a0520f7ce8ec9de65021f8971625d66772d7667e4e90b3",
+      "type": "arithmetic_series_relation",
+      "mastery_type": "worksheet_src_12729_slot"
+    },
+    {
+      "example": 12742,
+      "skill": "gh_CommonSeriesSummationFormulas",
+      "source_label": "2習題 進階題10 [source_type=advanced_exercise | dedupe=e28069072b51d5d5]",
+      "source_sha256": "cb36850e97cc932033875c41cfbf01c2c8b481f269715ef334aab98f30d8634c",
+      "type": "power_sums",
+      "mastery_type": "worksheet_src_12742_slot"
+    },
+    {
+      "example": 12730,
+      "skill": "gh_Series",
+      "source_label": "2習題 進階題11 [source_type=advanced_exercise | dedupe=75a5c2ccae888755]",
+      "source_sha256": "1f05e22548995c56920edd3dae2e113e6e00a7b1a370594fd36df204a8f0cfa2",
+      "type": "geometric_series_relation",
+      "mastery_type": "worksheet_src_12730_slot"
+    },
+    {
+      "example": 12743,
+      "skill": "gh_Series",
+      "source_label": "2習題 進階題12 [source_type=advanced_exercise | dedupe=4b1c697e6a7dae8a]",
+      "source_sha256": "b112994af9119fc52da9eb4584802fbc3889d157d85a0cfa8bdbb710ce02acfc",
+      "type": "geometric_series_relation",
+      "mastery_type": "worksheet_src_12743_slot"
+    }
+  ],
+  "retained_originals": {
+    "12719": "原書圖形序列要讀圖；尚未驗證等價生成。",
+    "12727": "章末圖形序列保留教材原圖與參考，不計自動掌握。",
+    "12731": "原書完整證明，不以數值判分替代。",
+    "12735": "原書完整證明，不以數值判分替代。"
+  }
+}
