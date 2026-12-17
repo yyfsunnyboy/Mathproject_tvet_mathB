@@ -116,6 +116,46 @@
     return true;
   }
 
+  function appendWorkedSyntheticDivision(root, worked) {
+    if (!worked || worked.kind !== "synthetic_division" || !Array.isArray(worked.rows) ||
+        worked.rows.length !== 3 || !Array.isArray(worked.rows[0]) ||
+        !worked.rows.every(row => Array.isArray(row) && row.length === worked.rows[0].length)) return;
+    const section = document.createElement("section");
+    section.className = "worked-synthetic-division";
+    appendText(section, "div", "參考解法", "correct-answer-title");
+    (Array.isArray(worked.steps) ? worked.steps : []).forEach(step => {
+      appendText(section, "p", mathText(step), "worked-synthetic-step", "answer");
+    });
+    const scroll = document.createElement("div");
+    scroll.className = "worked-synthetic-scroll";
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", "綜合除法表格，可左右捲動");
+    scroll.style.cssText = "max-width:100%;overflow-x:auto";
+    const table = document.createElement("table");
+    table.style.cssText = "width:max-content;min-width:100%;border-collapse:collapse;text-align:center";
+    appendText(table, "caption", `綜合除法（代入 ${worked.root}）`, "worked-synthetic-caption");
+    const tbody = document.createElement("tbody");
+    ["被除式係數", "乘積", "商式係數與餘數"].forEach((label, rowIndex) => {
+      const row = document.createElement("tr");
+      const th = appendText(row, "th", label);
+      th.scope = "row";
+      th.style.cssText = "padding:.25rem .5rem;white-space:nowrap;border-right:1px solid currentColor";
+      if (rowIndex === 2) row.style.borderTop = "1px solid currentColor";
+      worked.rows[rowIndex].forEach((value, colIndex) => {
+        const cell = document.createElement("td");
+        if (rowIndex !== 1 || colIndex !== 0) cell.textContent = String(value);
+        cell.style.cssText = "padding:.25rem .5rem;white-space:nowrap";
+        row.appendChild(cell);
+      });
+      tbody.appendChild(row);
+    });
+    table.appendChild(tbody);
+    scroll.appendChild(table);
+    section.appendChild(scroll);
+    root.appendChild(section);
+  }
+
   async function render(target, data, message) {
     if (!target) return;
     target.textContent = "";
@@ -127,6 +167,7 @@
       if (data.correct_answer_display) appendText(target, "div", "正確答案格式：", "correct-answer-format-title");
     }
     appendDisplay(target, data ? data.correct_answer_display : undefined);
+    if (data && data.correct === true) appendWorkedSyntheticDivision(target, data.worked_solution);
     await typeset(target);
   }
 

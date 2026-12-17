@@ -2273,7 +2273,7 @@
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-8-native-text"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
-    <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-mathjax-ready-20261119"></script>
+    <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-synthetic-solution-20261217"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
     <style>
         /* Custom Alert Modal Styles */
@@ -5688,6 +5688,8 @@ span[style*="粗細"],
             if (updateB1PracticeStages(checkPayload)) {
                 return Promise.resolve();
             }
+            // Keep the worked table visible until the student chooses 下一題.
+            if (checkPayload?.worked_solution?.kind === 'synthetic_division') return Promise.resolve();
             return window.PracticeCorrectAnswerFlow.handleCorrectAnswer({
                 confirmMessage: (message) => new Promise((resolve) => {
                     showCustomAlert(message, resolve);

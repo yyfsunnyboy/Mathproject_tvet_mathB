@@ -1932,6 +1932,8 @@ def _emit_check_result(
         from core.gencode.answer_grading import attach_correct_answer_feedback
 
         out = attach_correct_answer_feedback(out, current_question)
+        if out.get("correct") is True and current_question.get("worked_solution"):
+            out["worked_solution"] = current_question["worked_solution"]
     if uid:
         out["question_uid"] = uid
     _verdict_status = str(out.get("status", "")).strip()

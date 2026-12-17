@@ -4,6 +4,7 @@ from fractions import Fraction
 from skills import gh_PointDivisionFormulaOnNumberLine as division
 from skills import gh_ScientificNotationAndItsOperations as science
 from core.general_high_practice_policy import _profiles, _validated_routes
+from core.practice_student_payload import student_question_payload
 
 
 def test_scientific_operations_are_two_independent_required_multipart_routes():
@@ -27,6 +28,9 @@ def test_weighted_order_requires_complete_order_and_drawing_sources_remain():
         for seed in range(20):
             q = division.generate(seed=seed, component_id=route)
             assert q["presentation_mode"] == "single_choice"
+            stem = student_question_payload(q)["question_text"]
+            assert "只評分課本第 (2) 小題的排序" in stem
+            assert "第 (1) 小題可在手寫區自行標點，不自動評分" in stem
             values = {
                 name: Fraction(int(denominator_coeff), int(total))
                 for name, _, denominator_coeff, total in re.findall(

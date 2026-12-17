@@ -136,6 +136,15 @@ def student_question_payload(
         if any(u["volume"] == "數學1" and skill_id in u["skills"] for u in _profiles()):
             out["question_layout"] = "general_high_math1"
 
+    if (skill_id == "gh_PointDivisionFormulaOnNumberLine"
+            and source.get("component_id") in {"src_1029", "src_12323"}
+            and source.get("problem_type_id") == "select_extreme_weighted_point"
+            and source.get("choices")):
+        notice = "本題只評分課本第 (2) 小題的排序；第 (1) 小題可在手寫區自行標點，不自動評分。"
+        for stem_key in ("question_text", "new_question_text"):
+            if isinstance(out.get(stem_key), str) and out[stem_key].strip():
+                out[stem_key] += "\n" + notice
+
     meta = out.get("metadata")
     if isinstance(meta, dict):
         out["metadata"] = {k: v for k, v in meta.items() if k in PUBLIC_METADATA}

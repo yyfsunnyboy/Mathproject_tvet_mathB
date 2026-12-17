@@ -259,6 +259,15 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "chapter_review_run_id": str(data.get("chapter_review_run_id") or "").strip(),
         "chapter_review_type_key": str(data.get("chapter_review_type_key") or "").strip(),
     }
+    # These two worked tables stay in trusted server state until a correct grade.
+    if stored["skill_id"] == "gh_FactorTheorem":
+        from core.math1_synthetic_feedback import math1_synthetic_solution
+
+        worked = math1_synthetic_solution({**data, **{k: stored[k] for k in (
+            "skill_id", "component_id", "textbook_example_id", "problem_type_id"
+        )}})
+        if worked:
+            stored["worked_solution"] = worked
     if data.get("chapter_assessment") is True:
         stored["chapter_assessment"] = True
         stored["chapter_historical"] = data.get("chapter_historical") is True
