@@ -456,13 +456,14 @@ def review_and_heal_rows(
     for row in rows:
         notes = _notes(row)
         rid = getattr(row, "id", None)
-        stem = str(getattr(row, "problem_text", "") or "")
-        solution = str(getattr(row, "detailed_solution", "") or "")
         scope = tuple(str(getattr(row, field, "") or "") for field in ("source_curriculum", "source_volume", "source_chapter"))
         reviewed_page = apply_verified_text_review(
             row, notes, reviewed_sources[scope], docx_hash=docx_hash, pdf_hash=pdf_hash,
             page_count=len(pages), allowed_skills=allowed_skills,
         )
+        # A hash-verified repair may have replaced the imported solution.
+        stem = str(getattr(row, "problem_text", "") or "")
+        solution = str(getattr(row, "detailed_solution", "") or "")
         fidelity = ((reviewed_page, "verified_exact_source_stem") if reviewed_page else
                     _pdf_fidelity(row, notes, pages, raw_pages, page_blocks, rows))
         faithful = fidelity is not None

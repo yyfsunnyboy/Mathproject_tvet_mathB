@@ -228,6 +228,78 @@
         "隨堂練習6": "例題5",
         "隨堂練習7": "例題6"
       }
+    },
+    {
+      "id": "general_math3a_u01_radians_stage1_20261218",
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元1 弧度量",
+      "confirmed_by": "dot_source_review_math3a_u01",
+      "titles": {
+        "例題1": "gh_DefinitionOfRadianMeasure",
+        "例題2": "gh_DefinitionOfRadianMeasure",
+        "例題3": "gh_DefinitionOfRadianMeasure",
+        "例題4": "gh_DefinitionOfRadianMeasure",
+        "例題5": "gh_ArcLengthAndAreaOfASector",
+        "例題6": "gh_ArcLengthAndAreaOfASector",
+        "例題7": "gh_ArcLengthAndAreaOfASector",
+        "例題8": "gh_ArcLengthAndAreaOfASector",
+        "例題9": "gh_TrigonometricRatiosInRadians",
+        "例題10": "gh_TrigonometricRatiosInRadians",
+        "隨堂練習1": "gh_DefinitionOfRadianMeasure",
+        "隨堂練習2": "gh_DefinitionOfRadianMeasure",
+        "隨堂練習3": "gh_DefinitionOfRadianMeasure",
+        "隨堂練習4": "gh_DefinitionOfRadianMeasure",
+        "隨堂練習5": "gh_DefinitionOfRadianMeasure",
+        "隨堂練習6": "gh_ArcLengthAndAreaOfASector",
+        "隨堂練習7": "gh_ArcLengthAndAreaOfASector",
+        "隨堂練習8": "gh_ArcLengthAndAreaOfASector",
+        "隨堂練習9": "gh_ArcLengthAndAreaOfASector",
+        "隨堂練習10": "gh_TrigonometricRatiosInRadians",
+        "隨堂練習11": "gh_TrigonometricRatiosInRadians",
+        "1習題 觀念澄清1": "gh_ArcLengthAndAreaOfASector",
+        "1習題 觀念澄清2": "gh_DefinitionOfRadianMeasure",
+        "1習題 觀念澄清3": "gh_DefinitionOfRadianMeasure",
+        "1習題 觀念澄清4": "gh_ArcLengthAndAreaOfASector",
+        "1習題 觀念澄清5": "gh_DefinitionOfRadianMeasure",
+        "1習題 基礎題1": "gh_DefinitionOfRadianMeasure",
+        "1習題 基礎題2": "gh_DefinitionOfRadianMeasure",
+        "1習題 基礎題3": "gh_ArcLengthAndAreaOfASector",
+        "1習題 基礎題4": "gh_ArcLengthAndAreaOfASector",
+        "1習題 基礎題5": "gh_ArcLengthAndAreaOfASector",
+        "1習題 基礎題6": "gh_TrigonometricRatiosInRadians",
+        "1習題 基礎題7": "gh_ArcLengthAndAreaOfASector",
+        "1習題 進階題8": "gh_ArcLengthAndAreaOfASector",
+        "1習題 進階題9": "gh_ArcLengthAndAreaOfASector",
+        "1習題 進階題10": "gh_ArcLengthAndAreaOfASector",
+        "1習題 進階題11": "gh_ArcLengthAndAreaOfASector"
+      },
+      "secondary_skills": {
+        "例題10": [
+          "gh_ArcLengthAndAreaOfASector"
+        ],
+        "1習題 進階題9": [
+          "gh_TrigonometricRatiosInRadians"
+        ],
+        "1習題 進階題10": [
+          "gh_TrigonometricRatiosInRadians"
+        ],
+        "1習題 進階題11": [
+          "gh_TrigonometricRatiosInRadians"
+        ]
+      },
+      "linked_examples": {
+        "隨堂練習2": "例題1",
+        "隨堂練習3": "例題2",
+        "隨堂練習4": "例題3",
+        "隨堂練習5": "例題4",
+        "隨堂練習6": "例題5",
+        "隨堂練習7": "例題6",
+        "隨堂練習8": "例題7",
+        "隨堂練習9": "例題8",
+        "隨堂練習10": "例題9",
+        "隨堂練習11": "例題10"
+      }
     }
   ]
 }
