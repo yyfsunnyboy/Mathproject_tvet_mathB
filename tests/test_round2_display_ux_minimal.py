@@ -87,7 +87,7 @@ def test_practice_page_keeps_tutor_markdown_and_handwriting_blank_guards():
     source = (ROOT / "templates" / "index.html").read_text(encoding="utf-8")
     assert "stripTutorMarkdownFences" in source
     assert "白板上的答案還無法對應到每一個填空" in source
-    assert "dataset.hadInitial" in source
+    assert "if (currentQuestion) showInitialStarterPrompts();" in source
 
 
 def test_skill_card_renderer_keeps_fraction_overflow_visible():

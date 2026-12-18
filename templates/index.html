@@ -4717,7 +4717,7 @@ span[style*="粗細"],
             console.log("showDynamicSuggestions called with:", prompts);
             const container = document.getElementById('dynamic-prompts'); // RENAMED
             const questions = Array.isArray(prompts)
-                ? prompts.map((item) => String(item || '').trim()).filter(Boolean).slice(0, 3)
+                ? [...new Set(prompts.filter(item => typeof item === 'string').map(item => item.trim()).filter(Boolean))].slice(0, 3)
                 : [];
 
             // 如果沒有動態建議容器，嘗試建立一個(容錯)
@@ -4734,10 +4734,15 @@ span[style*="粗細"],
             // 如果沒有動態提示，隱藏動態區；勿清掉靜態快捷內容
             if (questions.length === 0) {
                 container.style.display = 'none';
-                if (staticContainer && staticContainer.dataset.hadInitial === '1') {
-                    staticContainer.style.display = 'flex';
-                }
+                if (currentQuestion) showInitialStarterPrompts();
                 return;
+            }
+
+            // Keep valid context-specific prompts first; fill missing slots
+            // with the existing non-answer prompts for the current question.
+            for (const prompt of INITIAL_STARTER_PROMPTS) {
+                if (questions.length === 3) break;
+                if (!questions.includes(prompt)) questions.push(prompt);
             }
 
             if (staticContainer) {
@@ -9747,9 +9752,7 @@ span[style*="粗細"],
                             } catch (err) { }
                         }
 
-                        if ((data.suggested_questions || data.follow_up_prompts || []).length > 0) {
-                            showDynamicSuggestions(data.suggested_questions || data.follow_up_prompts);
-                        }
+                        showDynamicSuggestions(data.suggested_questions || data.follow_up_prompts || []);
 
                         const isTreeDiagramFreeResponse = window.currentProblemTypeId === 'tree_diagram_listing';
                         const isPascalTriangleFreeResponse = window.currentProblemTypeId === 'pascal_triangle_handwriting';
@@ -9900,6 +9903,7 @@ span[style*="粗細"],
                             ? '題目已經更新，請針對目前這一題再問一次。'
                             : 'AI 助教這次沒有成功回覆（不是你的問題問得不好），問題已放回輸入框，請再按一次送出。');
                         chatInput.value = question;
+                        if (currentQuestion) showInitialStarterPrompts();
                         return;
                     }
 
@@ -9917,7 +9921,7 @@ span[style*="粗細"],
                     // [修復] 提示詞也需要清洗反斜線
                     let safePrompts = finalData.suggested_questions || finalData.follow_up_prompts || [];
                     if (Array.isArray(safePrompts)) {
-                        safePrompts = safePrompts.map(p => p.replace(/\\\\/g, '\\'));
+                        safePrompts = safePrompts.filter(p => typeof p === 'string').map(p => p.replace(/\\\\/g, '\\'));
                     }
 
                     showDynamicSuggestions(safePrompts);
@@ -9930,8 +9934,10 @@ span[style*="粗細"],
                     if (thinkingDiv && thinkingDiv.parentNode) {
                         thinkingDiv.parentNode.removeChild(thinkingDiv);
                     }
+                    if (chatQuestionUid !== String(currentQuestion?.question_uid || '')) return;
                     addBotMessage("連線發生錯誤，問題已放回輸入框，請確認網路後再按一次送出。");
                     chatInput.value = question;
+                    if (currentQuestion) showInitialStarterPrompts();
                 } finally {
                     chatSendBtn.disabled = false;
                 }
@@ -10070,31 +10076,6 @@ span[style*="粗細"],
             }
         }
 
-        // 初始載入時顯示氣泡
-        document.addEventListener('DOMContentLoaded', function () {
-            const initialPrompts = [];
-            {% if skill %}
-            const p1 = "{{ skill.suggested_prompt_1 if skill.suggested_prompt_1 else '' }}";
-            const p2 = "{{ skill.suggested_prompt_2 if skill.suggested_prompt_2 else '' }}";
-            const p3 = "{{ skill.suggested_prompt_3 if skill.suggested_prompt_3 else '' }}";
-
-            // 簡單過濾無效值
-            if (p1 && p1 !== 'None' && p1.trim() !== '') initialPrompts.push(p1);
-            if (p2 && p2 !== 'None' && p2.trim() !== '') initialPrompts.push(p2);
-            if (p3 && p3 !== 'None' && p3.trim() !== '') initialPrompts.push(p3);
-            {% endif %}
-
-            if (initialPrompts.length > 0) {
-                const staticBox = document.getElementById('static-prompts');
-                if (staticBox) staticBox.dataset.hadInitial = '1';
-                // 延遲一點點確保容器已就緒
-                setTimeout(() => {
-                    if (typeof showSuggestions === 'function') {
-                        showSuggestions(initialPrompts);
-                    }
-                }, 100);
-            }
-        });
     </script>
     <script>
         // [MathJax 強制渲染補丁]

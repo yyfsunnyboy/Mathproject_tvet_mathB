@@ -21,6 +21,20 @@ def test_symbolic_remainder_tablet(student_entry,tmp_path,width,height):
     with app.app_context():
         db.session.add(TextbookExample(id=4638,skill_id=REMAINDER,source_curriculum="vocational",source_volume="\u6578\u5b78B1",source_chapter=CHAPTER_3,source_section=SECTION_32,source_description="fixture",problem_type="basic_exercise",problem_text="fixture"))
         db.session.commit()
+    # Exercise the real student page's prompt rendering without calling a live model.
+    from flask import jsonify, request
+
+    tutor_responses = iter((
+        {"reply": "先看除式是否為一次式。", "suggested_questions": []},
+        {"reply": "試著把一次式設成零。", "suggested_questions": ["除式為什麼要設成零？", None]},
+        {"ai_unavailable": True},
+    ))
+
+    @app.before_request
+    def mock_tutor_reply():
+        if request.path == "/chat_ai":
+            return jsonify(next(tutor_responses))
+
     server=make_server("127.0.0.1",0,app,threaded=True)
     Thread(target=server.serve_forever,daemon=True).start()
     base=f"http://127.0.0.1:{server.server_port}"
@@ -53,6 +67,27 @@ def test_symbolic_remainder_tablet(student_entry,tmp_path,width,height):
                 time.sleep(.30)  # Let the drawer transition/scroll and MathLive input event settle.
             def key(label,cls):
                 tap("[...document.querySelectorAll(" + json.dumps(cls) + ")].find(b=>b.textContent===" + json.dumps(label) + ")")
+            static_ready = "document.querySelector('#static-prompts').style.display==='flex' && document.querySelectorAll('#static-prompts button').length===3"
+            def tap_prompt(selector):
+                element = "document.querySelector(" + json.dumps(selector) + ")"
+                tab.wait(f"{element}?.getBoundingClientRect().height > 0")
+                tab.js(f"{element}.scrollIntoView({{block:'center'}})")
+                time.sleep(.30)
+                tap(element)
+
+            tab.wait(static_ready)
+            tap_prompt("#static-prompts button")
+            tab.wait("document.querySelectorAll('#chat-history .user-message').length===1 && !document.querySelector('#chat-send-button').disabled && " + static_ready)
+            tap_prompt("#static-prompts button")
+            tab.wait("document.querySelector('#dynamic-prompts').style.display==='flex' && document.querySelectorAll('#dynamic-prompts button').length===3")
+            assert tab.js("document.querySelector('#dynamic-prompts button').textContent") == "除式為什麼要設成零？"
+            tap_prompt("#dynamic-prompts button")
+            tab.wait("document.querySelectorAll('#chat-history .user-message').length===3 && !document.querySelector('#chat-send-button').disabled && " + static_ready)
+            tab.call("Page.reload",ignoreCache=True)
+            tab.wait(static_ready)
+            tab.wait("document.querySelectorAll('math-field.ml-variant-multipart').length===2",seconds=5)
+            tab.js("window.scrollTo(0,0); true")
+
             for i, digits in enumerate(("\u22122","1"),1):
                 tap(f"document.querySelector('#multi-part-input-part_{i}+math-field')")
                 tab.wait("document.querySelector('#ml-math-drawer')?.classList.contains('ml-drawer-open')",seconds=5)
