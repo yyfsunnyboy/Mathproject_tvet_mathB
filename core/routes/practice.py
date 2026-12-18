@@ -1174,8 +1174,11 @@ def chapter_self_practice():
         ))
     pos = min(max(request.args.get("item", default=1, type=int), 1), max(1, plan.total))
     question = plan.questions[pos - 1] if plan.total else None
+    from core.practice_breadcrumbs import chapter_breadcrumbs
+
     context = dict(volume=volume, chapter=chapter, total=plan.total, pos=pos,
-                   source_label=question.label if question else "", notices=[], submitted=[])
+                   source_label=question.label if question else "", notices=[], submitted=[],
+                   practice_crumbs=chapter_breadcrumbs("vocational", volume, chapter, pos))
     if not any(q.source == "textbook" for q in plan.questions):
         context["notices"].append("本章尚無已核對的課本自我評量原題。")
     if plan.missing_textbook_numbers or plan.ambiguous_textbook_numbers:
@@ -1476,7 +1479,11 @@ def _general_high_chapter_worksheet(unit):
 def _render_chapter_practice_index(context, prepared, label):
     from core.practice_student_payload import student_question_payload
 
+    from core.practice_breadcrumbs import chapter_breadcrumbs
+
     volume, chapter, pos, total = (context[key] for key in ("volume", "chapter", "pos", "total"))
+    curriculum = context.get("curriculum", "vocational")
+    practice_crumbs = context.get("practice_crumbs") or chapter_breadcrumbs(curriculum, volume, chapter, pos)
     args = {"volume": volume, "chapter": chapter}
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
@@ -1490,7 +1497,7 @@ def _render_chapter_practice_index(context, prepared, label):
         "dashboard_url": url_for("dashboard", view="curriculum", curriculum=context.get("curriculum", "vocational"), volume=volume),
     }
     if not prepared:
-        return render_template("index.html", chapter_assessment=chapter_mode,
+        return render_template("index.html", chapter_assessment=chapter_mode, practice_crumbs=practice_crumbs,
                                chapter_question={"error": "本題暫時無法載入，請重新整理或前往下一題。"},
                                prereq_skills=[], practice_mode="chapter_assessment"), 503
     skill_id, candidate = prepared
@@ -1515,6 +1522,7 @@ def _render_chapter_practice_index(context, prepared, label):
             chapter_mode["ink_draft_key"] = hmac_digest(key_bytes, scope.encode(), sha256).hexdigest()
     response = current_app.make_response(render_template(
         "index.html", chapter_assessment=chapter_mode, chapter_question=student_question_payload(candidate),
+        practice_crumbs=practice_crumbs,
         skill_id=skill_id, skill_ch_name="本章自我評量", prereq_skills=[],
         tutor_model_name=get_effective_model_config("tutor").get("model", "unknown"),
         practice_mode="chapter_assessment",
@@ -2873,7 +2881,16 @@ def adaptive_practice_page():
         chapter_bridge.get("starter_skill_id", "") if chapter_bridge_hit else "",
     )
 
-    return render_template('adaptive_practice_v2.html', 
+    from core.practice_breadcrumbs import catalog_scope, practice_breadcrumbs, skill_scope
+
+    breadcrumb_chapter = (chapter_id or skill_ids) if mode in ("single", "chapter") else ""
+    scope = catalog_scope(curriculum or session.get("current_curriculum"), volume, breadcrumb_chapter)
+    if mode == "single" and not chapter_bridge_hit and skill_id and not scope[2]:
+        resolved_skill_scope = skill_scope(skill_id)
+        if resolved_skill_scope[0]:
+            scope = resolved_skill_scope
+    return render_template('adaptive_practice_v2.html',
+                           practice_crumbs=practice_breadcrumbs(scope, "適性練習", request.full_path.rstrip("?")),
                            unit_name=unit_name,
                            mode=mode,
                            skill_ids=skill_ids,
@@ -3103,7 +3120,12 @@ def practice(skill_id):
             desired_review or b4_default_completed_review_stage(skill_id, stages)
         )
         active_stage = pick_stage(stages, selected_review)
+    from core.practice_breadcrumbs import skill_breadcrumbs
+
+    original_row = next((row for row in textbook_rows if row.id == selected_math2_original), None)
+    practice_crumbs = skill_breadcrumbs(skill_id, skill_ch_name, original_row)
     return render_template('index.html',
+                           practice_crumbs=practice_crumbs,
                            b1_stages=stages,
                            b1_active_stage=active_stage,
                            b1_review_stage=selected_review,
