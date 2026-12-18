@@ -9,6 +9,23 @@ import sqlite3
 import pytest
 
 
+def test_late_chapters_number_independent_statements_in_textbook_order():
+    from core.math2_late_chapter_v3 import _profiles
+
+    catalog = _profiles()
+    assert list(map(len, catalog.values())) == [14, 19, 22]
+    all_ids = []
+    for unit_no, slots in enumerate(catalog.values(), 10):
+        count = {10: 4, 11: 5, 12: 5}[unit_no]
+        labels = [slot["source_label"].split("[")[0].strip() for slot in slots]
+        assert labels[:count] == [f"{unit_no}習題 觀念澄清{i}" for i in range(1, count + 1)]
+        for n, label in enumerate(labels[count:], 1):
+            assert label in (f"{unit_no}習題 基礎題{n}", f"{unit_no}習題 進階題{n}")
+        assert all(slot["assessment"] and not slot.get("aliases") for slot in slots)
+        all_ids.extend(slot["example"] for slot in slots)
+    assert len(all_ids) == len(set(all_ids)) == 55
+
+
 def test_late_chapter_slots(tmp_path, monkeypatch):
     from app import create_app
     from config import Config
@@ -24,17 +41,7 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
         pytest.skip("requires an isolated V3 textbook snapshot")
     source = Path(snapshot).resolve() if snapshot else Path(root).resolve() / "instance/kumon_math.db"
     catalog = late._profiles()
-    assert list(map(len, catalog.values())) == [11, 19, 18]
-    originals = [e for slots in catalog.values() for w in slots for e in [w, *w.get("aliases", [])]]
-    assert len(originals) == 55
-    for unit_no, slots in enumerate(catalog.values(), 10):
-        count = {10: 4, 11: 5, 12: 5}[unit_no]
-        labels = [part["source_label"].split("[")[0].strip() for slot in slots
-                  for part in [slot, *slot.get("aliases", [])]]
-        assert labels[:count] == [f"{unit_no}習題 觀念澄清{i}" for i in range(1, count + 1)]
-        for n, label in enumerate(labels[count:], 1):
-            assert label in (f"{unit_no}習題 基礎題{n}", f"{unit_no}習題 進階題{n}")
-        assert len(slots[0].get("aliases", [])) == {10: 3, 11: 0, 12: 4}[unit_no]
+    originals = [entry for slots in catalog.values() for entry in slots]
     with sqlite3.connect(source.as_uri() + "?mode=ro", uri=True) as oracle:
         oracle.row_factory = sqlite3.Row
         rows = [dict(r) for ch in catalog for r in oracle.execute(
@@ -118,15 +125,7 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
                 assert [p["key"] for p in parts] == list(answer)
                 assert all("expected_answer" not in p for p in parts)
                 assert ref["reference_solution"][-1] == "參考答案：" + raw["display_answer"]
-                if slot.get("aliases"):
-                    assert len(parts) == len(slot["aliases"]) + 1 == len(steps)
-                    for i, key in enumerate(answer, 1):
-                        assert f"({i})" in q["question_text"]
-                        assert steps[i-1].startswith(f"({i}) " + ("○" if answer[key] == "A" else "×"))
-                        wrong = {**answer, key: "B" if answer[key] == "A" else "A"}
-                        assert not submit(q, wrong)["correct"]
-                else:
-                    wrong = {**answer, next(iter(answer)): wrong}
+                wrong = {**answer, next(iter(answer)): wrong}
             elif number == 2101225:
                 assert q["presentation_mode"] == "multi_choice"
                 extra = next(c["label"] for c in q["choices"] if c["label"] not in answer)
@@ -152,7 +151,12 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
             for pos, slot in enumerate(slots, 1):
                 neighbor = 1 if pos == len(slots) else pos + 1
                 before = get(ch, neighbor)
-                first = check(get(ch, pos), slot)
+                issued = get(ch, pos)
+                if pos <= (4 if ch.startswith("單元10 ") else 5):
+                    assert issued["answer_type"] == "single_choice"
+                    assert [choice["label"] for choice in issued["choices"]] == ["A", "B"]
+                    assert not issued["answer_contract"].get("parts")
+                first = check(issued, slot)
                 new = check(get(ch, pos, True), slot)
                 assert first != new, slot["example"]
                 assert get(ch, pos)["question_text"] == new[0]
