@@ -1,0 +1,457 @@
+{
+  "schema": "math3a_u01_pilot_coverage.v1",
+  "status": "planned_not_released",
+  "curriculum": "general",
+  "volume": "數學3A",
+  "chapter": "單元1 弧度量",
+  "sources": {
+    "2101343": {
+      "source_label": "例題1 [source_type=textbook_example | dedupe=1e3c3b1403c80ec2]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "824d45a46d55f0798f10cd47b2144c0b79cb2668482341e65051c2fc017086b3"
+    },
+    "2101344": {
+      "source_label": "例題2 [source_type=textbook_example | dedupe=8fd071fed7467bb9]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "1f8bfa9adfc39eafe3bff54771075bebffdfafe44ba1a23a4c6a3e0c65014885"
+    },
+    "2101345": {
+      "source_label": "例題3 [source_type=textbook_example | dedupe=bf57086795229567]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "00af198e5121ab5310242d1290e06b6bc6ca669f5332dd979cbd98ea9ca60eb8"
+    },
+    "2101346": {
+      "source_label": "例題4 [source_type=textbook_example | dedupe=9bc8792fd9ab33cb]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "261b22631c655b9b299539b37271287896a727ed3184cf8fa0b2d74c606cf630"
+    },
+    "2101347": {
+      "source_label": "例題5 [source_type=textbook_example | dedupe=3d60f3f1673c8909]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "eb0c7a27b604c92643425afb74ae10415c64679d51d81b0b60f6726cb9f132e3"
+    },
+    "2101348": {
+      "source_label": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=6387d139688d1ead]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "83f7f3f2eed48243aea5be7029538052a808da829e2af6812789611e2ddaf5c0"
+    },
+    "2101349": {
+      "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題1 | dedupe=77a20156ebfef662]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "6b74f3e707295602c3196b9b91bd6f3ace3ed29efdfe020de9463271b4945e7d"
+    },
+    "2101350": {
+      "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題2 | dedupe=0d4a9d89cb317958]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "97e02c3aabe70e79fb98df6cbdcbd8314e1f10f597c53da8ee7118194245a7ab"
+    },
+    "2101351": {
+      "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=a707ec0fb651a1f3]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "9fb628821587be622819c393f5c9346250368fbf531d945fb4083b9269a4ce22"
+    },
+    "2101352": {
+      "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=34395f71fac1626b]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "42bbe5bd2bb68b8c824863f92cf1b1cd05ac9dcc351b5f55ec8d76a73b84d6b7"
+    },
+    "2101353": {
+      "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=0f744e6b8e2b6536]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "efbab0264f66ea95f3c70477dd569d7d98d931590d5782461f765856189d973c"
+    },
+    "2101354": {
+      "source_label": "1習題 觀念澄清1 [source_type=chapter_exercise | dedupe=92e78f0c8b94e71c]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "cebab6b0b6b9368af4d267fdcb3d83337d4248d2a971b6df718f068fed85d4ee"
+    },
+    "2101355": {
+      "source_label": "1習題 觀念澄清2 [source_type=chapter_exercise | dedupe=5ca2475a34289755]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "0ce546316d9adfaa576bf0b474a9a4bd3a2faa2be269dbacbe952291dcfac4e5"
+    },
+    "2101356": {
+      "source_label": "1習題 觀念澄清3 [source_type=chapter_exercise | dedupe=4032defcb74598d4]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "9116b199d3556a4de89c166007ca76b95547b02fc99ddeaaebfe2ea2a81ee2b0"
+    },
+    "2101357": {
+      "source_label": "1習題 觀念澄清5 [source_type=chapter_exercise | dedupe=f73a27428f4f6c12]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "b6e1fbb1e9c0e2fac1f9b3cd6454b609c497f7acd43c4699f817a67136cb82a9"
+    },
+    "2101358": {
+      "source_label": "1習題 基礎題1 [source_type=basic_exercise | dedupe=308c53021e52a6aa]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "2ad189d804bda8d2178720cae09addae9836c7666dce244554f15d973e5da515"
+    },
+    "2101359": {
+      "source_label": "1習題 基礎題2 [source_type=basic_exercise | dedupe=724ae32b5681b028]",
+      "skill": "gh_DefinitionOfRadianMeasure",
+      "stem_sha256": "e114168f2e2e8ea69bf93a9ad5a50defb8a226b425cb4508c87d458b3922d175"
+    },
+    "2101360": {
+      "source_label": "1習題 基礎題6 [source_type=basic_exercise | dedupe=c60d28e2187fb8ed]",
+      "skill": "gh_TrigonometricRatiosInRadians",
+      "stem_sha256": "bd3819188972125bae0d2f4e0bfb5effa95d6155aa2e22e0c55f2054693c5b50"
+    },
+    "2101361": {
+      "source_label": "1習題 進階題9 [source_type=advanced_exercise | dedupe=ce6b72aacd053bf5]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "8af0c7ce045336fd7e3c4dfe49f7161453d44b9962db60dd0d19a77f21a1cff0"
+    },
+    "2101362": {
+      "source_label": "例題6 [source_type=textbook_example | dedupe=0ff3c945d5b6a517]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "99298a95c57a308b664f20333dadce3d5f1c93b49062e41df5f36a48215a5e7d"
+    },
+    "2101363": {
+      "source_label": "例題7 [source_type=textbook_example | dedupe=72d8c5279295f129]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "b43e7e45b512116bce6c4399563e64d1b9134064a6f5ba8e224f7860fc853379"
+    },
+    "2101364": {
+      "source_label": "例題8 [source_type=textbook_example | dedupe=2fbd1d7eae615e05]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "7bdf73bc6b6513b3daed4617f2a525ccf70816c9a7fe3a1ae6ae776577f423b9"
+    },
+    "2101365": {
+      "source_label": "例題9 [source_type=textbook_example | dedupe=52351e306788532f]",
+      "skill": "gh_TrigonometricRatiosInRadians",
+      "stem_sha256": "85b4f435eeaba8008a6fd3e4dc3c633c42b4dc426d97b6d63151a2c56054ca1a"
+    },
+    "2101366": {
+      "source_label": "例題10 [source_type=textbook_example | dedupe=49527ec6f3b375f8]",
+      "skill": "gh_TrigonometricRatiosInRadians",
+      "stem_sha256": "f7d8c84f1224ef307bd2acab53cdda0647bbe4c26516b5255919e71b7f29f110"
+    },
+    "2101367": {
+      "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=f67200ac56bb3b52]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "dba88e490ae4b4804fbd23de603de1946348ca7c5ba6ce0dab91300289ce9867"
+    },
+    "2101368": {
+      "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=b451e15fd494803a]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "c11d1981cf1b024f825c5782bde8d01873f3f11878ec6496ebaea56846651161"
+    },
+    "2101369": {
+      "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=773b879095f0c60d]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "7c31b26ed6dce17808bc5f8b9867cd80a14fb1584e9525623151ffb458e4b4c1"
+    },
+    "2101370": {
+      "source_label": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=c3b0f3b80507975a]",
+      "skill": "gh_TrigonometricRatiosInRadians",
+      "stem_sha256": "90cc1172bf9537dc6d2ba7ef87c4d12c0463f1afcb9ffa213d2f936c1bc95eff"
+    },
+    "2101371": {
+      "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | dedupe=32bcd64ed7f62e7b]",
+      "skill": "gh_TrigonometricRatiosInRadians",
+      "stem_sha256": "c63c209952bfc3ec0ce748561e3ec1458b581a0e261e3a99e3c974b2e4a96222"
+    },
+    "2101372": {
+      "source_label": "1習題 觀念澄清4 [source_type=chapter_exercise | dedupe=8c638651ee73e465]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "20d5204bd0b7f7d350f6979c34e7615ea05a10c6125e8be40f7ab6bef6073381"
+    },
+    "2101373": {
+      "source_label": "1習題 基礎題3 [source_type=basic_exercise | dedupe=173b6b0393d8d232]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "a99b0755e879a06402c426f111bbe5792f41fc8457ce3a1e70ac0ad3b4d5020d"
+    },
+    "2101374": {
+      "source_label": "1習題 基礎題4 [source_type=basic_exercise | dedupe=32ac4683b94327c1]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "09fa5b1c8f48081792e1da6b47322298fdd80fae986cf17e0dd0b2b4695ce853"
+    },
+    "2101375": {
+      "source_label": "1習題 基礎題5 [source_type=basic_exercise | dedupe=c5e79ccafedad667]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "7b913ea54a83473e8b7dfcab51b00205411ece80d177bf4cbc27f333a5944a5e"
+    },
+    "2101376": {
+      "source_label": "1習題 基礎題7 [source_type=basic_exercise | dedupe=0145f8e4d03d76b2]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "3274be9bf39392d3f6d865d0058cb7326b1b37edfa24cc29ec17effbb97bb77f"
+    },
+    "2101377": {
+      "source_label": "1習題 進階題8 [source_type=advanced_exercise | dedupe=d5c6b672df57d165]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "8777eb4ae2c87f21d991e76183376c44c97e4513a442710ee3942820f5bb1743"
+    },
+    "2101378": {
+      "source_label": "1習題 進階題10 [source_type=advanced_exercise | dedupe=0e1787d91b9032e6]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "7f94d5bbb0e0a62a37f24899335a9c3f38237df3a92aefd0241b770c113a8b82"
+    },
+    "2101379": {
+      "source_label": "1習題 進階題11 [source_type=advanced_exercise | dedupe=bba4c83dfab6a500]",
+      "skill": "gh_ArcLengthAndAreaOfASector",
+      "stem_sha256": "5a4039d371515549cfd2416a0db3641b36af2f1abdbf3ff2aa65f6f8da0144fc"
+    }
+  },
+  "learning": {
+    "gh_DefinitionOfRadianMeasure": {
+      "basic": {
+        "degree_to_radian": [
+          2101343,
+          2101349
+        ],
+        "radian_to_degree": [
+          2101344,
+          2101350
+        ]
+      },
+      "advanced": {
+        "closest_degree": [
+          2101348
+        ],
+        "signed_both_directions": [
+          2101345
+        ],
+        "conversion_table": [
+          2101351
+        ],
+        "coterminal_multiselect": [
+          2101346,
+          2101352
+        ]
+      }
+    },
+    "gh_ArcLengthAndAreaOfASector": {
+      "basic": {
+        "direct_sector": [
+          2101347
+        ],
+        "infer_angle_from_arc": [
+          2101353
+        ]
+      },
+      "advanced": {
+        "three_equal_tangent_circles": [
+          2101362
+        ],
+        "two_unequal_tangent_circles": [
+          2101367
+        ],
+        "earth_arc_and_radius": [
+          2101363
+        ],
+        "rolling_wheel_first_contact": [
+          2101368
+        ],
+        "pointed_arch_arc": [
+          2101364
+        ],
+        "pointed_arch_shaded_area": [
+          2101369
+        ]
+      }
+    },
+    "gh_TrigonometricRatiosInRadians": {
+      "basic": {
+        "special_angle_values": [
+          2101365,
+          2101370
+        ]
+      },
+      "advanced": {
+        "equilateral_circumradius_and_chord": [
+          2101366
+        ],
+        "equilateral_inradius_to_side": [
+          2101371
+        ]
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "position": 1,
+      "source_id": 2101354,
+      "format": "standalone_true_false",
+      "mastery_id": "math3a_u01_worksheet_01_slot"
+    },
+    {
+      "position": 2,
+      "source_id": 2101355,
+      "format": "standalone_true_false",
+      "mastery_id": "math3a_u01_worksheet_02_slot"
+    },
+    {
+      "position": 3,
+      "source_id": 2101356,
+      "format": "standalone_true_false",
+      "mastery_id": "math3a_u01_worksheet_03_slot"
+    },
+    {
+      "position": 4,
+      "source_id": 2101372,
+      "format": "standalone_true_false",
+      "mastery_id": "math3a_u01_worksheet_04_slot"
+    },
+    {
+      "position": 5,
+      "source_id": 2101357,
+      "format": "standalone_true_false",
+      "mastery_id": "math3a_u01_worksheet_05_slot"
+    },
+    {
+      "position": 6,
+      "source_id": 2101358,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_06_slot"
+    },
+    {
+      "position": 7,
+      "source_id": 2101359,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_07_slot"
+    },
+    {
+      "position": 8,
+      "source_id": 2101373,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_08_slot"
+    },
+    {
+      "position": 9,
+      "source_id": 2101374,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_09_slot"
+    },
+    {
+      "position": 10,
+      "source_id": 2101375,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_10_slot"
+    },
+    {
+      "position": 11,
+      "source_id": 2101360,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_11_slot"
+    },
+    {
+      "position": 12,
+      "source_id": 2101376,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_12_slot"
+    },
+    {
+      "position": 13,
+      "source_id": 2101377,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_13_slot"
+    },
+    {
+      "position": 14,
+      "source_id": 2101361,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_14_slot"
+    },
+    {
+      "position": 15,
+      "source_id": 2101378,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_15_slot"
+    },
+    {
+      "position": 16,
+      "source_id": 2101379,
+      "format": "preserve_textbook_response",
+      "mastery_id": "math3a_u01_worksheet_16_slot"
+    }
+  ],
+  "prerequisite_bridges": [
+    {
+      "target_source_id": 2101373,
+      "bridge": "inverse_area_arc",
+      "reason": "由弧長與面積反推角度；結合 A=rL/2 與 L=rθ。",
+      "related_learning_ids": [
+        2101347,
+        2101353
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101374,
+      "bridge": "minor_circular_segment",
+      "reason": "從扇形扣三角形、用弦取代兩條半徑；同時教周長與面積。",
+      "related_learning_ids": [
+        2101347,
+        2101366
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101375,
+      "bridge": "three_arc_enclosure",
+      "reason": "先辨識封閉區的三段邊界，再由扇形與正三角形拼補；勿誤當三外切圓。",
+      "related_learning_ids": [
+        2101362,
+        2101369
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101376,
+      "bridge": "major_circular_segment",
+      "reason": "由圖確定大弧，區分補面積與補弧長。",
+      "related_learning_ids": [
+        2101347,
+        2101366
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101377,
+      "bridge": "annular_sector",
+      "reason": "由一段弧反求共用圓心角，再相減扇形面積並加上兩邊徑差。",
+      "related_learning_ids": [
+        2101347,
+        2101353
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101361,
+      "bridge": "rotation_height",
+      "reason": "時間比例→角度→弧長；另教由最低點調整高度及垂直投影。",
+      "related_learning_ids": [
+        2101368,
+        2101365
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101378,
+      "bridge": "inscribed_square_in_sector",
+      "reason": "先用角平分線及正方形幾何建立邊長，再扣面積。",
+      "related_learning_ids": [
+        2101347,
+        2101369
+      ],
+      "status": "needed_before_assessment_release"
+    },
+    {
+      "target_source_id": 2101379,
+      "bridge": "regular_octagon_chord_region",
+      "reason": "等分圓心角與弦交區域要依原圖切割；教補形，不用單一扇形代替。",
+      "related_learning_ids": [
+        2101362,
+        2101369,
+        2101366
+      ],
+      "status": "needed_before_assessment_release"
+    }
+  ],
+  "dependencies": [
+    {
+      "source_id": 2101369,
+      "requires_source_id": 2101364,
+      "reconstruction": "變題必須附上可獨立解題的尖拱條件與圖，不讓學生靠記前題。"
+    }
+  ]
+}
