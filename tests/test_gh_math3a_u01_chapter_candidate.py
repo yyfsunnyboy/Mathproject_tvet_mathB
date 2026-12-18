@@ -55,6 +55,7 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
         q.update(textbook_example_id=source_id, skill_id=row["skill_id"], correct_answer=q["answer"],graded=True)
         return q
 
+    native = os.environ.get("MATHPROJECT_MATH3A_U01_NATIVE_REHEARSAL") == "1"
     skills={r["skill_id"] for r in originals.values()}
     stage_map={sid:{} for sid in skills}
     unit={"status":"released","curriculum":"general","volume":vol,"unit":chapter,
@@ -74,14 +75,20 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
             assert q["skill_id"]==skill
             return q
         return SimpleNamespace(generate=generate)
-    for s in skills:
-        monkeypatch.setitem(sys.modules,"skills."+s,facade(s))
-    normal_lookup=policy.general_high_chapter_preview
-    normal_stages=policy.general_high_stage_routes
-    monkeypatch.setattr(policy,"general_high_chapter_preview",
-                        lambda volume,ch:unit if (volume,ch)==(vol,chapter) else normal_lookup(volume,ch))
-    monkeypatch.setattr(policy,"general_high_stage_routes",
-                        lambda skill:stage_map[skill] if skill in stage_map else normal_stages(skill))
+    if not native:
+        for s in skills:
+            monkeypatch.setitem(sys.modules,"skills."+s,facade(s))
+        normal_lookup=policy.general_high_chapter_preview
+        normal_stages=policy.general_high_stage_routes
+        monkeypatch.setattr(policy,"general_high_chapter_preview",
+                            lambda volume,ch:unit if (volume,ch)==(vol,chapter) else normal_lookup(volume,ch))
+        monkeypatch.setattr(policy,"general_high_stage_routes",
+                            lambda skill:stage_map[skill] if skill in stage_map else normal_stages(skill))
+    else:
+        from agent_domains_candidate.gh_math3a_u01_review_dispatch import build_profile
+        from scripts.repair_math3a_u01_reviewed_table import _catalog
+        unit=build_profile()
+        originals[2101351]["problem_text"]=_catalog()["verified_stems"]["隨堂練習4"]["problem_text_repair"]
     isolated=tmp_path/"math3a-chapter.sqlite"
     uri="sqlite:///"+isolated.as_posix()
     monkeypatch.setenv("MATHPROJECT_DATABASE_URI",uri)
@@ -159,3 +166,36 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
     with app.app_context():
         for model in (StudentProblemTypeMastery,PracticeAttempt,MistakeLog):
             assert db.session.query(model).count()==0
+    if native:
+        with app.test_request_context():
+            plans={skill:policy.general_high_stage_routes(skill) for skill in skills}
+            by_skill=[]
+            for skill in unit["skills"]:
+                by_skill.append([sum(s==stage for s,_ in plans[skill].values()) for stage in policy.STAGE_KEYS])
+            assert by_skill==[[2,4,5],[2,6,10],[1,2,1]]
+        seen=set()
+        for skill, plan in plans.items():
+            observed=set()
+            for _ in plan:
+                resp=client.get("/get_next_question",query_string={"skill":skill,"mode":"type_rotation","level":1})
+                p=resp.get_json()
+                assert resp.status_code==200 and p,(skill,p)
+                assert "correct_answer" not in p and p["mastery_problem_type_id"] not in observed
+                key=p["mastery_problem_type_id"]
+                observed.add(key)
+                assert p["component_id"] in plan[key][1] and p["practice_stage"]==plan[key][0]
+                real=next(v[p["question_uid"]] for v in _STORE.values() if p["question_uid"] in v)
+                expected=real["correct_answer"]
+                if isinstance(expected, dict):
+                    wrong={**expected,next(iter(expected)):"999999999"}
+                    assert not grade(p,{})["correct"]
+                elif isinstance(expected,(list,tuple)):
+                    wrong=[expected[0]] # this lesson requires at least two selections
+                    expected=list(reversed(expected))
+                else:
+                    wrong="B" if expected=="A" else "A"
+                assert not grade(p,wrong)["correct"],(skill,key)
+                assert grade(p,expected)["correct"],(skill,key,expected,p["answer_contract"])
+            assert observed==set(plan)
+            seen.update(observed)
+        assert len(seen)==33
