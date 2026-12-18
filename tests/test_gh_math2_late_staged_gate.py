@@ -180,6 +180,7 @@ def test_late_stage_gate_uses_student_question_and_grade_routes(trial, monkeypat
 def test_candidate_identity_is_reserved_for_general_high_late_id_range():
     assert policy.is_late_math2_candidate_component("gh_GeneralizedAngle", "src_2101255")
     assert policy.is_late_math2_candidate_component("gh_SineLaw", "src_2101342")
+    assert not policy.is_late_math2_candidate_component("gh_DefinitionOfRadianMeasure", "src_2101343")
     assert not policy.is_late_math2_candidate_component("vh_example", "src_2101218")
     assert not policy.is_late_math2_candidate_component("gh_Sequence", "src_12681")
 

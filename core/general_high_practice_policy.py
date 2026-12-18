@@ -128,7 +128,8 @@ def _available_late_stage_profiles():
 
 
 def _is_late_source_id(value):
-    return 2101215 <= value < 2101350
+    # The completed Math2 reimport ends at 2101342; Math3A starts immediately after it.
+    return 2101215 <= value <= 2101342
 
 
 def is_late_math2_candidate_component(skill_id, component_id):
