@@ -450,6 +450,11 @@ def general_high_preview_enabled(skill_id: str) -> bool:
                 return False
         elif entry.get("profile_plugin") or not _math2_middle_sources_valid(skill_id, entry):
             return False
+    elif entry.get("reviewed_math3a_u01"):
+        from core.math3a_u01_source_gate import DOMAIN, live_math3a_u01_sources_match
+
+        if entry["domain"] != DOMAIN or not live_math3a_u01_sources_match():
+            return False
     elif "sources" not in entry:
         return True
     elif _checked_late_stage_sources(skill_id) is None:

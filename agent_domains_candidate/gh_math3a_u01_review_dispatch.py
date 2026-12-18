@@ -82,7 +82,7 @@ def build(source, seed):
 def build_profile():
     """Make the normal general-high profile for preflight, without writing the active catalog."""
     skills = {
-        skill: {"domain": DOMAIN, **{
+        skill: {"domain": DOMAIN, "reviewed_math3a_u01": True, **{
             stage: {
                 f"m3a_u01_{group}": {"operation": f"m3a_u01_{group}", "examples": list(sources)}
                 for group, sources in groups.items()
