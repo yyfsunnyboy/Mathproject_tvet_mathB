@@ -79,4 +79,5 @@ def generate_candidate(source_id, *, seed):
     labels = {"arc": "弧長", "angle": "圓心角（弳）", "area": "面積"}
     for part in q["answer_contract"].get("parts", ()):
         part["label"] = part["display_label"] = labels[part["key"]]
+    q["explanation_steps"] = matrix['explanation_steps']
     return q

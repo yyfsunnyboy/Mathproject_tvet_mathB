@@ -110,4 +110,5 @@ def generate_candidate(source_id, *, seed):
     for p in q["answer_contract"]["parts"]:
         p["label"]=p["display_label"]=labels[p["key"]]
     q["image_base64"]=visual
+    q["explanation_steps"] = explanations
     return q
