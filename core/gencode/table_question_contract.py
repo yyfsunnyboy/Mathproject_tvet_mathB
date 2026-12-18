@@ -160,6 +160,30 @@ def normalize_table_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
     table_data = dict(table_data)
     parts = _part_specs(out)
     sorted_blanks = _sorted_blank_cells(blank_cells)
+    if (
+        out.get("skill_id") == "gh_DefinitionOfRadianMeasure"
+        and out.get("component_id") == "src_2101351"
+        and out.get("problem_type_id") == "m3a_u01_conversion_table"
+    ):
+        # The textbook table alternates answer direction by column. The
+        # runtime sorts cells by row: align their typed contracts by key,
+        # not by the initial left-to-right pedagogical traversal.
+        by_key = {str(p.get("field_key") or p.get("key")): p for p in parts}
+        keys = [b["field_key"] for b in sorted_blanks]
+        if len(by_key) != 9 or len(keys) != 9 or set(by_key) != set(keys):
+            raise ValueError("Math3A conversion table has unmatched response fields")
+        parts = [
+            {
+                **by_key[key],
+                "equivalence_type": (
+                    "algebraic_equivalent"
+                    if (by_key[key].get("checker") or by_key[key].get("checker_key"))
+                    in {"expression_checker", "expression_equivalence_checker"}
+                    else "numeric_exact"
+                ),
+            }
+            for key in keys
+        ]
     auto_labels = _student_label_sequence(len(sorted_blanks))
     enriched_blanks: list[dict[str, Any]] = []
     answer_order: list[str] = []
