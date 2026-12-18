@@ -5473,6 +5473,718 @@
         }
       }
     },
+    "general_high.math3a_radian_measure": {
+      "approved_by": "admin",
+      "bundle_sha256": "89f9f5efb683c4ce862dfd0d76d51aabaffe77684a9a85466c7c858e688deb39",
+      "capabilities": [
+        "m3a_u01_closest_degree",
+        "m3a_u01_conversion_table",
+        "m3a_u01_coterminal_multiselect",
+        "m3a_u01_degree_to_radian",
+        "m3a_u01_direct_sector",
+        "m3a_u01_earth_arc_and_radius",
+        "m3a_u01_equilateral_circumradius_and_chord",
+        "m3a_u01_equilateral_inradius_to_side",
+        "m3a_u01_infer_angle_from_arc",
+        "m3a_u01_pointed_arch_arc",
+        "m3a_u01_pointed_arch_shaded_area",
+        "m3a_u01_radian_to_degree",
+        "m3a_u01_rolling_wheel_first_contact",
+        "m3a_u01_signed_both_directions",
+        "m3a_u01_special_angle_values",
+        "m3a_u01_three_equal_tangent_circles",
+        "m3a_u01_two_unequal_tangent_circles",
+        "m3a_u01_worksheet_01_task",
+        "m3a_u01_worksheet_02_task",
+        "m3a_u01_worksheet_03_task",
+        "m3a_u01_worksheet_04_task",
+        "m3a_u01_worksheet_05_task",
+        "m3a_u01_worksheet_06_task",
+        "m3a_u01_worksheet_07_task",
+        "m3a_u01_worksheet_08_task",
+        "m3a_u01_worksheet_09_task",
+        "m3a_u01_worksheet_10_task",
+        "m3a_u01_worksheet_11_task",
+        "m3a_u01_worksheet_12_task",
+        "m3a_u01_worksheet_13_task",
+        "m3a_u01_worksheet_14_task",
+        "m3a_u01_worksheet_15_task",
+        "m3a_u01_worksheet_16_task"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u01_radians.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u01_closest_degree": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_closest_degree"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_conversion_table": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_conversion_table"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_coterminal_multiselect": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_coterminal_multiselect"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_degree_to_radian": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_degree_to_radian"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_direct_sector": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_direct_sector"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_earth_arc_and_radius": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_earth_arc_and_radius"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_equilateral_circumradius_and_chord": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_equilateral_circumradius_and_chord"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_equilateral_inradius_to_side": {
+          "checker_keys": [
+            "expression_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_equilateral_inradius_to_side"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "expression"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_infer_angle_from_arc": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_infer_angle_from_arc"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_pointed_arch_arc": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_pointed_arch_arc"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_pointed_arch_shaded_area": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_pointed_arch_shaded_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_radian_to_degree": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_radian_to_degree"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_rolling_wheel_first_contact": {
+          "checker_keys": [
+            "integer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_rolling_wheel_first_contact"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_signed_both_directions": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_signed_both_directions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_special_angle_values": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_special_angle_values"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_three_equal_tangent_circles": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_three_equal_tangent_circles"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_two_unequal_tangent_circles": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_two_unequal_tangent_circles"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_01_task": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_01_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_02_task": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_02_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_03_task": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_03_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_04_task": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_04_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_05_task": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_05_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_06_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_06_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_07_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_07_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_08_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_08_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_09_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_09_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_10_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_10_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_11_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_11_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_12_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_12_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_13_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_13_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_14_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_14_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_15_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_15_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u01_worksheet_16_task": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u01_radians.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u01_worksheet_16_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/gh_math3a_u01_arc_applications_v3.py": "6fcd8f172ed041124adc632b87d0a3af28d705a26dc62a2be4f34354a155ef49",
+        "candidates/gh_math3a_u01_motion.py": "48f520ba4df680f18536d5616297790a61c0994d48af3ea2b1414045057d54df",
+        "candidates/gh_math3a_u01_motion_v3.py": "cfeff685da48d6df6ca0cbf6928b5cc9c915c47a89f03fc14c8971f0cb8a0105",
+        "candidates/gh_math3a_u01_review_dispatch.py": "12df164da0cf3626c12dac9ec7a6d46b8139418720aa9b8e85daead27258114d",
+        "candidates/gh_math3a_u01_sector_figure_v3.py": "72fc10904c73bf2cfe69e8aab72235f83bb6675cca5b90272820e5a0ceaaf58b",
+        "candidates/gh_math3a_u01_sector_geometry.py": "cd3dc03173cf9e6f3f17cae302c5273a1281b2df63d6ee4864101a28705c0b50",
+        "candidates/gh_math3a_u01_sector_guides.py": "1f62fdfed9713d32d282ca65a30db954351f7111b36ed389c9ddb0083b92a27c",
+        "candidates/gh_math3a_u01_sector_text_v3.py": "4ae2d6b69e1e3d8eccae5faa38fd2c80b1550bfbfd870b15895da57c9ba25207",
+        "candidates/gh_math3a_u01_tangent_circles_v3.py": "1303e196fa6c84fbb649d1f6fae7877389691cb0346a4676364bdef4d0708ab2",
+        "candidates/gh_math3a_u01_triangle_v3.py": "a0116e53baa9ef7bf921839266d9466b0fb8e95bccef007c2f17447709bf5a37",
+        "candidates/math3a_u01_angles/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/math3a_u01_angles/domain.py": "48059a88e0e53563effdc4de6403d08241bf7368756202e8648d5172b8dd848f",
+        "candidates/math3a_u01_angles/source_contracts.py": "aef97d0cd0ff3d4cda7bb318f308090d1f7ea2c21d579d08e284990889c32d50",
+        "configs/general_high_math3a_u01_pilot_coverage.json": "cc93e9ed54ded85aaffdcca5d3d3d4f11390adbb3a5fc9c379fae77eef9098c4",
+        "domain.py": "30162d9e87e7c8903e96f61a244427a7b1ca7cd0d6b63c359c4111195ed24257",
+        "source_rows.json": "3d358041e1a39be1c37e7c3524e11eb2338fec344185c9f2e9374e194dabfd4e"
+      },
+      "package_import": "core.domain.promoted.math3a_u01_radians",
+      "package_name": "math3a_u01_radians",
+      "proposal_id": "math3a_u01_radians",
+      "proposal_revision": "5a738f40145fee39a09d7d54f471fa0730381c66223c4199e1ec8e98772bd5c1",
+      "registry_revision": "promoted-89f9f5efb683",
+      "skill_bindings": {
+        "gh_ArcLengthAndAreaOfASector": {
+          "allowed_operations": [
+            "m3a_u01_direct_sector",
+            "m3a_u01_infer_angle_from_arc",
+            "m3a_u01_worksheet_01_task",
+            "m3a_u01_worksheet_14_task",
+            "m3a_u01_three_equal_tangent_circles",
+            "m3a_u01_earth_arc_and_radius",
+            "m3a_u01_pointed_arch_arc",
+            "m3a_u01_two_unequal_tangent_circles",
+            "m3a_u01_rolling_wheel_first_contact",
+            "m3a_u01_pointed_arch_shaded_area",
+            "m3a_u01_worksheet_04_task",
+            "m3a_u01_worksheet_08_task",
+            "m3a_u01_worksheet_09_task",
+            "m3a_u01_worksheet_10_task",
+            "m3a_u01_worksheet_12_task",
+            "m3a_u01_worksheet_13_task",
+            "m3a_u01_worksheet_15_task",
+            "m3a_u01_worksheet_16_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_DefinitionOfRadianMeasure": {
+          "allowed_operations": [
+            "m3a_u01_degree_to_radian",
+            "m3a_u01_radian_to_degree",
+            "m3a_u01_signed_both_directions",
+            "m3a_u01_coterminal_multiselect",
+            "m3a_u01_closest_degree",
+            "m3a_u01_conversion_table",
+            "m3a_u01_worksheet_02_task",
+            "m3a_u01_worksheet_03_task",
+            "m3a_u01_worksheet_05_task",
+            "m3a_u01_worksheet_06_task",
+            "m3a_u01_worksheet_07_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_TrigonometricRatiosInRadians": {
+          "allowed_operations": [
+            "m3a_u01_worksheet_11_task",
+            "m3a_u01_special_angle_values",
+            "m3a_u01_equilateral_circumradius_and_chord",
+            "m3a_u01_equilateral_inradius_to_side"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.trigonometry_generalized_angles": {
       "approved_by": "葉士瑋",
       "bundle_sha256": "4fe40762e3b8f3c92ec5a1a623925bfb88fa44515a21f6fed46b8786f660b1e1",

@@ -1,0 +1,510 @@
+{
+  "2101343": {
+    "id": 2101343,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題1 [source_type=textbook_example | dedupe=1e3c3b1403c80ec2]",
+    "problem_text": "試問 \\(60{}^\\circ\\) 與 \\(110{}^\\circ\\) 分別為多少弳？",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101344": {
+    "id": 2101344,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題2 [source_type=textbook_example | dedupe=8fd071fed7467bb9]",
+    "problem_text": "試問 \\(\\frac { 3\\pi } { 5 }\\) 弳與 \\(2\\) 弳分別為多少度？",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101345": {
+    "id": 2101345,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題3 [source_type=textbook_example | dedupe=bf57086795229567]",
+    "problem_text": "(1)試問 \\(-1200{}^\\circ\\) 為多少弳？ (2)試問 \\(\\frac { 50\\pi } { 3 }\\) 弳為多少度？",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101346": {
+    "id": 2101346,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題4 [source_type=textbook_example | dedupe=9bc8792fd9ab33cb]",
+    "problem_text": "選出所有 \\(\\frac { \\pi } { 3 }\\) 弳的同界角。\n(1)\\(\\frac { 7\\pi } { 3 }\\) 弳 (2)\\(-\\frac { \\pi } { 3 }\\) 弳 (3)\\(\\frac { 5\\pi } { 3 }\\) 弳 (4)\\(-\\frac { 11\\pi } { 3 }\\) 弳。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101347": {
+    "id": 2101347,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題5 [source_type=textbook_example | dedupe=3d60f3f1673c8909]",
+    "problem_text": "已知扇形的半徑為10，圓心角為72°，求扇形的弧長與面積。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101348": {
+    "id": 2101348,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=6387d139688d1ead]",
+    "problem_text": "下列哪一個角度最接近 \\(3\\) 弳？\n(1) 90° (2) 120° (3) 150° (4) 180° (5) 240°。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101349": {
+    "id": 2101349,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題1 | dedupe=77a20156ebfef662]",
+    "problem_text": "試問 \\(80{}^\\circ\\) 與 \\(140{}^\\circ\\) 分別為多少弳？",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101350": {
+    "id": 2101350,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題2 | dedupe=0d4a9d89cb317958]",
+    "problem_text": "試問 \\(\\frac { 2\\pi } { 5 }\\) 弳與 \\(\\frac { 5\\pi } { 9 }\\) 弳分別為多少度？",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101351": {
+    "id": 2101351,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=a707ec0fb651a1f3]",
+    "problem_text": "完成下表中度與弳的換算。\n\\(\\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|}\\hline \\text{度} & \\text{0°} & \\text{30°} & & \\text{60°} & \\text{90°} & & \\text{135°} & \\text{150°} & & & \\text{360°} \\\\ \\hline \\text{弳} & 0 & & & & & & & & & & \\\\ \\hline \\end{array}\\)",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101352": {
+    "id": 2101352,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=34395f71fac1626b]",
+    "problem_text": "選出所有 \\(-\\frac { 2\\pi } { 3 }\\) 弳的同界角。\n(1)\\(\\frac { 2\\pi } { 3 }\\) 弳 (2)\\(\\frac { 4\\pi } { 3 }\\) 弳 (3)\\(-\\frac { 8\\pi } { 3 }\\) 弳 (4)\\(\\frac { 10\\pi } { 3 }\\) 弳。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101353": {
+    "id": 2101353,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=0f744e6b8e2b6536]",
+    "problem_text": "已知扇形的半徑為6，弧長為 \\(4\\pi\\)，求此扇形的圓心角（弳）與其面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "5363fb9ec3934969fef77132527b921a0dc9adbb5731cba6cae41fb28a8c83c0"
+        }
+      ]
+    }
+  },
+  "2101354": {
+    "id": 2101354,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 觀念澄清1 [source_type=chapter_exercise | dedupe=92e78f0c8b94e71c]",
+    "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n半徑為1，弧長為 \\(3\\) 的扇形之圓心角為 \\(3\\) 弳。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101355": {
+    "id": 2101355,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 觀念澄清2 [source_type=chapter_exercise | dedupe=5ca2475a34289755]",
+    "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n\\(2\\pi\\) 弳 \\(=360{}^\\circ\\)。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101356": {
+    "id": 2101356,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 觀念澄清3 [source_type=chapter_exercise | dedupe=4032defcb74598d4]",
+    "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n\\(50{}^\\circ < 1\\) 弳 \\(< 60{}^\\circ\\)。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101357": {
+    "id": 2101357,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 觀念澄清5 [source_type=chapter_exercise | dedupe=f73a27428f4f6c12]",
+    "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n廣義角 \\(\\pi\\) 與 \\(-\\pi\\) 互為同界角。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101358": {
+    "id": 2101358,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題1 [source_type=basic_exercise | dedupe=308c53021e52a6aa]",
+    "problem_text": "將下列各度數換算成弳：\n(1) 18°。 (2)\\(-150{}^\\circ\\)。 (3) 300°。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101359": {
+    "id": 2101359,
+    "skill_id": "gh_DefinitionOfRadianMeasure",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題2 [source_type=basic_exercise | dedupe=724ae32b5681b028]",
+    "problem_text": "將下列各弳換算成度數：\n(1)\\(\\frac { \\pi } { 12 }\\) 弳。 (2)\\(-\\frac { 3\\pi } { 5 }\\) 弳。 (3) 3弳。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101360": {
+    "id": 2101360,
+    "skill_id": "gh_TrigonometricRatiosInRadians",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題6 [source_type=basic_exercise | dedupe=c60d28e2187fb8ed]",
+    "problem_text": "求下列各式的值：\n(1)\\(sin\\frac { 3\\pi } { 2 }\\)。 (2)\\(cos\\pi\\)。 (3)\\(tan\\frac { 4\\pi } { 3 }\\)。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101361": {
+    "id": 2101361,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 進階題9 [source_type=advanced_exercise | dedupe=ce6b72aacd053bf5]",
+    "problem_text": "遊樂區中有一圓形摩天輪，中心高 \\(22\\) 公尺，直徑 \\(40\\) 公尺，逆時針方向運轉一圈需時 \\(18\\) 分鐘。設摩天輪開始運轉時，甲車廂恰在離地最近的位置上，問：在運轉 \\(6\\) 分鐘後，\n(1)\t甲車廂繞圓心旋轉多少弳？\n(2)\t甲車廂共繞行多少公尺？\n(3)\t甲車廂離地面多少公尺？",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "ab0eb5c86556e4d16cae439b4a5c5ada595c5a271bca1aee821eec668012a8b7"
+        }
+      ]
+    }
+  },
+  "2101362": {
+    "id": 2101362,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題6 [source_type=textbook_example | dedupe=0ff3c945d5b6a517]",
+    "problem_text": "如右圖，大小相同半徑為 \\(2\\) 的三個圓互相外切，其中 \\(A,\\ B,\\ C\\) 為三圓的圓心，且 \\(P,\\ Q,\\ R\\) 為切點。\n(1)\t選出 \\(\\angle A\\) 的弧度值。\n①\\(\\frac { \\pi } { 2 }\\) 弳　②\\(\\frac { \\pi } { 3 }\\) 弳　③\\(\\frac { \\pi } { 4 }\\) 弳　④\\(\\frac { \\pi } { 5 }\\) 弳。\n(2)\t鋪色區域的周長。\n(3)\t鋪色區域的面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "d1fe265b1ea82ba9170be63ebf29804bccd3aff3ef7d3ccb4585ec3d6f031ed3"
+        }
+      ]
+    }
+  },
+  "2101363": {
+    "id": 2101363,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題7 [source_type=textbook_example | dedupe=72d8c5279295f129]",
+    "problem_text": "設O為地球球心，已知A與B兩地測得的距離為 \\(800\\) 公里，且兩地的太陽光入射角分別為 \\(7.2{}^\\circ\\) 與 \\(0{}^\\circ\\)，其示意圖如右，試問：\n(1)\t圓心角 \\(\\angle AOB\\) 為多少弳？\n(2)\t地球的半徑為多少公里？（四捨五入到整數位）",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "347ee7013e120977664312fa720cbd96f32705addcde1d3b615e19c3ab86164b"
+        }
+      ]
+    }
+  },
+  "2101364": {
+    "id": 2101364,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題8 [source_type=textbook_example | dedupe=2fbd1d7eae615e05]",
+    "problem_text": "圖(a)是歐洲常見的哥德式尖拱建築，其圓弧構造可用數學作圖來描述：如圖(b)，在水平線段 \\({\\overline{ O_{ 1 } O_{ 2 } }}\\) 上，分別以 \\(O_{ 1 }\\)、\\(O_{ 2 }\\) 為圓心，相同的半徑r畫弧 \\(\\overset \\frown { BC }\\) 與 \\(\\overset \\frown { AC }\\)，兩弧交於C點且分別交 \\({\\overline{ O_{ 1 } O_{ 2 } }}\\) 於B與A兩點。\n在圖(b)中，已知半徑 \\(r=5\\sqrt[] { 2 }\\) 且 \\({\\overline{ AB }} =10\\left ( { \\sqrt[] { 2 }-1 } \\right )\\)。\n(1)\t求 \\({\\overline{ O_{ 1 } O_{ 2 } }}\\) 的長度。\n(2)\t設弧 \\(\\overset \\frown { BC }\\) 所對的圓心角為 \\(\\theta\\)，求 \\(\\theta\\) 的值（以弳為單位來表示）。\n(3)\t求弧 \\(\\overset \\frown { BC }\\) 的長度。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "612e37d5332090d0f04db28394f703c1b51cc21846b235fc08797c5c4bbbf688"
+        }
+      ]
+    }
+  },
+  "2101365": {
+    "id": 2101365,
+    "skill_id": "gh_TrigonometricRatiosInRadians",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題9 [source_type=textbook_example | dedupe=52351e306788532f]",
+    "problem_text": "求下列各式的值：\n(1)\\(sin\\frac { \\pi } { 4 }\\)。 (2)\\(cos\\frac { 2\\pi } { 3 }\\)。 (3)\\(tan\\frac { 5\\pi } { 4 }\\)。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101366": {
+    "id": 2101366,
+    "skill_id": "gh_TrigonometricRatiosInRadians",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "例題10 [source_type=textbook_example | dedupe=49527ec6f3b375f8]",
+    "problem_text": "已知正三角形ABC的外接圓半徑為1，如右圖所示，求\n(1)\t圓心角∠AOB的弧度與扇形AOB的弧長。\n(2)\t正三角形邊長 \\({\\overline{ AB }}\\) 的長度。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "a71b4324d73cf87ce606be65b3f2f4661a5a38038b4fe5f4741d0c1226b64601"
+        }
+      ]
+    }
+  },
+  "2101367": {
+    "id": 2101367,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=f67200ac56bb3b52]",
+    "problem_text": "如右圖，已知半徑分別為 \\(1\\) 與3的兩圓外切，且直線AB為其外公切線，求鋪色區域的周長與面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "733cba88c661bd3bd69e62c492f365b6679f44574fa0d39a207480cc80cc1943"
+        }
+      ]
+    }
+  },
+  "2101368": {
+    "id": 2101368,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=b451e15fd494803a]",
+    "problem_text": "如右圖，設半徑為 \\(80\\) 公分的車輪上有 \\(A,\\ B\\) 兩點，且 \\(\\overset \\frown { AB }\\) 所對的圓心角為135°。將車輪的A點置於地面，開始往右滾動；當車輪的B點第一次接觸地面時停止，如右圖右所示，問此時車輪前進的距離為多少公分？（四捨五入到整數位）",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "dba5cdf056e413f0e20e16741bb45dd47f4892d605644b7ebb2922102a8fc953"
+        }
+      ]
+    }
+  },
+  "2101369": {
+    "id": 2101369,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=773b879095f0c60d]",
+    "problem_text": "承例題，求圖(b)鋪色區域的面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "0e6a765a442fb6f34c9ede309e9a9f0069e1b32d97b6314c6a5b3f3db0f91e64"
+        }
+      ]
+    }
+  },
+  "2101370": {
+    "id": 2101370,
+    "skill_id": "gh_TrigonometricRatiosInRadians",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=c3b0f3b80507975a]",
+    "problem_text": "求下列各式的值：\n(1)\\(sin\\frac { \\pi } { 2 }\\)。 (2)\\(cos\\left ( { -\\frac { \\pi } { 3 } } \\right )\\)。 (3)\\(tan\\frac { \\pi } { 6 }\\)。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101371": {
+    "id": 2101371,
+    "skill_id": "gh_TrigonometricRatiosInRadians",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | dedupe=32bcd64ed7f62e7b]",
+    "problem_text": "已知正三角形ABC的內切圓半徑為1，求正三角形邊長 \\({\\overline{ AB }}\\) 的值。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "188321a5bf82d81e52b01fd5ab7edc75f2d3138cb4f9d9d8b8d4d9bbc4420021"
+        }
+      ]
+    }
+  },
+  "2101372": {
+    "id": 2101372,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 觀念澄清4 [source_type=chapter_exercise | dedupe=8c638651ee73e465]",
+    "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n半徑為2，圓心角為 \\(30{}^\\circ\\) 的扇形之弧長為60。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101373": {
+    "id": 2101373,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題3 [source_type=basic_exercise | dedupe=173b6b0393d8d232]",
+    "problem_text": "已知扇形的面積為1，弧長為2，求其圓心角的弧度值（弳）。",
+    "notes": {
+      "image_assets": []
+    }
+  },
+  "2101374": {
+    "id": 2101374,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題4 [source_type=basic_exercise | dedupe=32ac4683b94327c1]",
+    "problem_text": "如右圖，已知圓O的半徑為 \\(1\\) 且 \\(\\angle AOB=60{}^\\circ\\)，求鋪色區域的周長與面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "8495bb0b47899932368a2f522c866feea46ffdb6fd1e3c44a64057cd944e281f"
+        }
+      ]
+    }
+  },
+  "2101375": {
+    "id": 2101375,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題5 [source_type=basic_exercise | dedupe=c5e79ccafedad667]",
+    "problem_text": "如右圖，三角形ABC為正三角形；分別以A、B、C為圓心，三角形的邊長為半徑，作圓弧 \\(\\overset \\frown { BC }\\)、\\(\\overset \\frown { CA }\\)、\\(\\overset \\frown { AB }\\)。已知三角形的邊長為1，求鋪色區域的周長與面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "141db954f84fbe40723fc2a984bd5806d5415a7b9bdb88e995a571d9709219cb"
+        }
+      ]
+    }
+  },
+  "2101376": {
+    "id": 2101376,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 基礎題7 [source_type=basic_exercise | dedupe=0145f8e4d03d76b2]",
+    "problem_text": "某婚禮企劃公司利用圓的部分圖形來設計婚禮貼紙，如右圖所示；已知O為圓心，圓半徑為 \\(2\\) 公分且 \\(\\angle AOB=120{}^\\circ\\)，求貼紙的周長與面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "25a25c52a9f9083eaeb2886fc09af888893eb497d650228474b1c0d3bef3b1d8"
+        }
+      ]
+    }
+  },
+  "2101377": {
+    "id": 2101377,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 進階題8 [source_type=advanced_exercise | dedupe=d5c6b672df57d165]",
+    "problem_text": "如右圖，已知二同心圓的半徑分別為 \\(3\\) 與6，且 \\(\\overset \\frown { AD }\\) 的弧長為2，求鋪色區域的周長與面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "dbb0dc3b067fa1166326e560e3bf9a707b14e2289b06b91e93b3ad154ba390ff"
+        }
+      ]
+    }
+  },
+  "2101378": {
+    "id": 2101378,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 進階題10 [source_type=advanced_exercise | dedupe=0e1787d91b9032e6]",
+    "problem_text": "如右圖，已知扇形的圓心角 \\(\\angle A=45{}^\\circ\\)，半徑 \\({\\overline{ AB }} =4\\sqrt[] { 5 }\\)，且四邊形DEFG為其內接正方形，求鋪色區域的面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "7ad7c85e04af4c831b5fcc6bb55e2287e6793970db73e58f727f724ff0b95188"
+        }
+      ]
+    }
+  },
+  "2101379": {
+    "id": 2101379,
+    "skill_id": "gh_ArcLengthAndAreaOfASector",
+    "source_curriculum": "general",
+    "source_volume": "數學3A",
+    "source_chapter": "單元1 弧度量",
+    "source_description": "1習題 進階題11 [source_type=advanced_exercise | dedupe=bba4c83dfab6a500]",
+    "problem_text": "如右圖，\\(A_{ 1 } ,\\ A_{ 2 } ,\\ \\cdots ,\\ A_{ 8 }\\) 八個點將圓的圓周八等分，並連接 \\({\\overline{ A_{ 1 } A_{ 6 } }}\\) 及 \\({\\overline{ A_{ 2 } A_{ 5 } }}\\)。已知圓的半徑為1，求鋪色區域的周長與面積。",
+    "notes": {
+      "image_assets": [
+        {
+          "sha256": "b5094dce374d45b18550c066a7c27316a933a0d694daa14ece28bf8a0aaf92be"
+        }
+      ]
+    }
+  }
+}

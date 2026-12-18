@@ -1,0 +1,18 @@
+{
+  "domain": "general_high.math3a_radian_measure",
+  "course": "Math3A U01",
+  "approval": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_at": "2026-12-18T06:27:06Z",
+    "approved_revision": "5a738f40145fee39a09d7d54f471fa0730381c66223c4199e1ec8e98772bd5c1"
+  },
+  "bundle_sha256": "89f9f5efb683c4ce862dfd0d76d51aabaffe77684a9a85466c7c858e688deb39",
+  "approved_grade_passes": 111,
+  "source_count": 37,
+  "group_count": [
+    5,
+    12,
+    16
+  ]
+}

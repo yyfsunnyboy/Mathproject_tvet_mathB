@@ -3,6 +3,242 @@
   "units": [
     {
       "curriculum": "general",
+      "volume": "數學3A",
+      "unit": "單元1 弧度量",
+      "status": "released",
+      "skills": {
+        "gh_DefinitionOfRadianMeasure": {
+          "domain": "general_high.math3a_radian_measure",
+          "reviewed_math3a_u01": true,
+          "basic": {
+            "m3a_u01_degree_to_radian": {
+              "operation": "m3a_u01_degree_to_radian",
+              "examples": [
+                2101343,
+                2101349
+              ]
+            },
+            "m3a_u01_radian_to_degree": {
+              "operation": "m3a_u01_radian_to_degree",
+              "examples": [
+                2101344,
+                2101350
+              ]
+            }
+          },
+          "advanced": {
+            "m3a_u01_closest_degree": {
+              "operation": "m3a_u01_closest_degree",
+              "examples": [
+                2101348
+              ]
+            },
+            "m3a_u01_signed_both_directions": {
+              "operation": "m3a_u01_signed_both_directions",
+              "examples": [
+                2101345
+              ]
+            },
+            "m3a_u01_conversion_table": {
+              "operation": "m3a_u01_conversion_table",
+              "examples": [
+                2101351
+              ]
+            },
+            "m3a_u01_coterminal_multiselect": {
+              "operation": "m3a_u01_coterminal_multiselect",
+              "examples": [
+                2101346,
+                2101352
+              ]
+            }
+          }
+        },
+        "gh_ArcLengthAndAreaOfASector": {
+          "domain": "general_high.math3a_radian_measure",
+          "reviewed_math3a_u01": true,
+          "basic": {
+            "m3a_u01_direct_sector": {
+              "operation": "m3a_u01_direct_sector",
+              "examples": [
+                2101347
+              ]
+            },
+            "m3a_u01_infer_angle_from_arc": {
+              "operation": "m3a_u01_infer_angle_from_arc",
+              "examples": [
+                2101353
+              ]
+            }
+          },
+          "advanced": {
+            "m3a_u01_three_equal_tangent_circles": {
+              "operation": "m3a_u01_three_equal_tangent_circles",
+              "examples": [
+                2101362
+              ]
+            },
+            "m3a_u01_two_unequal_tangent_circles": {
+              "operation": "m3a_u01_two_unequal_tangent_circles",
+              "examples": [
+                2101367
+              ]
+            },
+            "m3a_u01_earth_arc_and_radius": {
+              "operation": "m3a_u01_earth_arc_and_radius",
+              "examples": [
+                2101363
+              ]
+            },
+            "m3a_u01_rolling_wheel_first_contact": {
+              "operation": "m3a_u01_rolling_wheel_first_contact",
+              "examples": [
+                2101368
+              ]
+            },
+            "m3a_u01_pointed_arch_arc": {
+              "operation": "m3a_u01_pointed_arch_arc",
+              "examples": [
+                2101364
+              ]
+            },
+            "m3a_u01_pointed_arch_shaded_area": {
+              "operation": "m3a_u01_pointed_arch_shaded_area",
+              "examples": [
+                2101369
+              ]
+            }
+          }
+        },
+        "gh_TrigonometricRatiosInRadians": {
+          "domain": "general_high.math3a_radian_measure",
+          "reviewed_math3a_u01": true,
+          "basic": {
+            "m3a_u01_special_angle_values": {
+              "operation": "m3a_u01_special_angle_values",
+              "examples": [
+                2101365,
+                2101370
+              ]
+            }
+          },
+          "advanced": {
+            "m3a_u01_equilateral_circumradius_and_chord": {
+              "operation": "m3a_u01_equilateral_circumradius_and_chord",
+              "examples": [
+                2101366
+              ]
+            },
+            "m3a_u01_equilateral_inradius_to_side": {
+              "operation": "m3a_u01_equilateral_inradius_to_side",
+              "examples": [
+                2101371
+              ]
+            }
+          }
+        }
+      },
+      "worksheet": [
+        {
+          "example": 2101354,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_01_task",
+          "mastery_type": "math3a_u01_worksheet_01_slot"
+        },
+        {
+          "example": 2101355,
+          "skill": "gh_DefinitionOfRadianMeasure",
+          "type": "m3a_u01_worksheet_02_task",
+          "mastery_type": "math3a_u01_worksheet_02_slot"
+        },
+        {
+          "example": 2101356,
+          "skill": "gh_DefinitionOfRadianMeasure",
+          "type": "m3a_u01_worksheet_03_task",
+          "mastery_type": "math3a_u01_worksheet_03_slot"
+        },
+        {
+          "example": 2101372,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_04_task",
+          "mastery_type": "math3a_u01_worksheet_04_slot"
+        },
+        {
+          "example": 2101357,
+          "skill": "gh_DefinitionOfRadianMeasure",
+          "type": "m3a_u01_worksheet_05_task",
+          "mastery_type": "math3a_u01_worksheet_05_slot"
+        },
+        {
+          "example": 2101358,
+          "skill": "gh_DefinitionOfRadianMeasure",
+          "type": "m3a_u01_worksheet_06_task",
+          "mastery_type": "math3a_u01_worksheet_06_slot"
+        },
+        {
+          "example": 2101359,
+          "skill": "gh_DefinitionOfRadianMeasure",
+          "type": "m3a_u01_worksheet_07_task",
+          "mastery_type": "math3a_u01_worksheet_07_slot"
+        },
+        {
+          "example": 2101373,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_08_task",
+          "mastery_type": "math3a_u01_worksheet_08_slot"
+        },
+        {
+          "example": 2101374,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_09_task",
+          "mastery_type": "math3a_u01_worksheet_09_slot"
+        },
+        {
+          "example": 2101375,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_10_task",
+          "mastery_type": "math3a_u01_worksheet_10_slot"
+        },
+        {
+          "example": 2101360,
+          "skill": "gh_TrigonometricRatiosInRadians",
+          "type": "m3a_u01_worksheet_11_task",
+          "mastery_type": "math3a_u01_worksheet_11_slot"
+        },
+        {
+          "example": 2101376,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_12_task",
+          "mastery_type": "math3a_u01_worksheet_12_slot"
+        },
+        {
+          "example": 2101377,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_13_task",
+          "mastery_type": "math3a_u01_worksheet_13_slot"
+        },
+        {
+          "example": 2101361,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_14_task",
+          "mastery_type": "math3a_u01_worksheet_14_slot"
+        },
+        {
+          "example": 2101378,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_15_task",
+          "mastery_type": "math3a_u01_worksheet_15_slot"
+        },
+        {
+          "example": 2101379,
+          "skill": "gh_ArcLengthAndAreaOfASector",
+          "type": "m3a_u01_worksheet_16_task",
+          "mastery_type": "math3a_u01_worksheet_16_slot"
+        }
+      ]
+    },
+    {
+      "curriculum": "general",
       "volume": "數學1",
       "unit": "單元1 實數",
       "publisher": "longteng",
