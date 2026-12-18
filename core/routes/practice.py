@@ -3690,7 +3690,18 @@ def next_question():
                     return _question_delivery_failure_response(skill_id, 0)
                 previous_component = (get_current() or {}).get("component_id")
                 options = [cid for cid in selected[1] if cid != previous_component]
-                requested_component_id = random.choice(options or list(selected[1]))
+                if (
+                    mode == "type_rotation" and not review_stage
+                    and skill_id == "gh_DefinitionOfRadianMeasure" and selected_stage["id"] == "basic"
+                    and general_high_mastery_type == "m3a_u01_radian_to_degree"
+                    and general_high_mastery_type in selected_stage["pending"]
+                    and "src_2101344" in selected[1]
+                ):
+                    # The required pass must include both pi and non-pi radians.
+                    # The pi-only component stays available in review and explicit practice.
+                    requested_component_id = "src_2101344"
+                else:
+                    requested_component_id = random.choice(options or list(selected[1]))
                 problem_type = general_high_stage_generator_type(skill_id, general_high_mastery_type)
             if selected_stage["id"] == "assessment" and not skill_id.startswith("gh_"):
                 from core.b4_practice_policy import b4_staged_originals

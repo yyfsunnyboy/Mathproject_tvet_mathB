@@ -186,6 +186,13 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
                 assert p["component_id"] in plan[key][1] and p["practice_stage"]==plan[key][0]
                 real=next(v[p["question_uid"]] for v in _STORE.values() if p["question_uid"] in v)
                 expected=real["correct_answer"]
+                if key == "m3a_u01_radian_to_degree":
+                    assert p["component_id"] == "src_2101344"
+                    assert len(expected) == 2
+                    # The pi-only answer does not complete this required two-kind item.
+                    partial = grade(p, {next(iter(expected)): next(iter(expected.values()))})
+                    assert not partial["correct"]
+                    assert not partial.get("mastered_types") or partial["mastered_types"] == len(observed) - 1
                 if isinstance(expected, dict):
                     wrong={**expected,next(iter(expected)):"999999999"}
                     assert not grade(p,{})["correct"]
@@ -196,6 +203,20 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
                     wrong="B" if expected=="A" else "A"
                 assert not grade(p,wrong)["correct"],(skill,key)
                 assert grade(p,expected)["correct"],(skill,key,expected,p["answer_contract"])
+                if key == "m3a_u01_radian_to_degree":
+                    from core.routes import practice as practice_routes
+
+                    original_choice = practice_routes.random.choice
+                    with monkeypatch.context() as review_choice:
+                        review_choice.setattr(practice_routes.random, "choice", lambda options:
+                                               key if key in options else original_choice(options))
+                        review = client.get("/get_next_question", query_string={
+                            "skill": skill, "mode": "type_rotation", "review_stage": "basic",
+                        })
+                    assert review.status_code == 200, review.get_json()
+                    reviewed = review.get_json()
+                    assert reviewed["mastery_problem_type_id"] == key
+                    assert reviewed["component_id"] == "src_2101350"
             assert observed==set(plan)
             seen.update(observed)
         assert len(seen)==33
