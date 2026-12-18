@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 from sympy import latex
 
 from agent_domains_candidate.gh_math3a_u01_motion import motion_variant
+from agent_domains_candidate.gh_math3a_u01_sector_guides import reference_steps
 from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question_payload
 
 
@@ -76,12 +77,13 @@ def generate_candidate(source_id, *, seed):
                 "(1) 車廂繞圓心轉多少弳？\n(2) 車廂繞行多少公尺？\n(3) 車廂離地多少公尺？")
         steps = ["已轉時間除以一圈時間，乘上 2π 得轉角 θ。",
                  "半徑 r 是直徑的一半，弧長等於 rθ。車廂從最低處開始，離地高為中心高減 r cos θ。"]
+    guide = reference_steps(source_id)
     values = {k: str(v) for k,v in candidate.answers.items()}
     if source_id == 2101368:
         values = values["distance_cm"]
     op = OPS[source_id]
     matrix = {"givens":{"question_text":stem}, "answer":{"value":values,"canonical_form":values},
-              "visual_spec":{}, "distractors":[], "explanation_steps":steps,
+              "visual_spec":{}, "distractors":[], "explanation_steps":steps + guide,
               "validation_facts":{"domain_operation":op}}
     q = convert_domain_matrix_to_question_payload(
         matrix, presentation_mode="short_answer" if source_id==2101368 else "multiple_inputs",
@@ -97,5 +99,5 @@ def generate_candidate(source_id, *, seed):
     q["reference_solution"] = steps + [
         (labels.get(k, "行進距離（公分）") + rf"：\({latex(v)}\)")
         for k,v in candidate.answers.items()
-    ]
+    ] + guide
     return q

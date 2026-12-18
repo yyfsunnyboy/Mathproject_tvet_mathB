@@ -4,6 +4,7 @@ from random import Random
 
 from sympy import Rational, latex, pi
 
+from agent_domains_candidate.gh_math3a_u01_sector_guides import reference_steps
 from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question_payload
 
 SKILL = "gh_ArcLengthAndAreaOfASector"
@@ -56,7 +57,7 @@ def build_sector_matrix(source_id, *, seed):
         "explanation_steps": [
             "先確認圓心角以弳表示。設半徑為 r、弧長為 s、面積為 A，則 s=rθ，A=rs/2。",
             "依已知量代入；若面積和弧長已知，先求 r=2A/s。",
-        ],
+        ] + reference_steps(source_id),
         "validation_facts": {"domain_operation": operation},
     }
     if choices:
@@ -79,5 +80,6 @@ def generate_candidate(source_id, *, seed):
     labels = {"arc": "弧長", "angle": "圓心角（弳）", "area": "面積"}
     for part in q["answer_contract"].get("parts", ()):
         part["label"] = part["display_label"] = labels[part["key"]]
-    q["explanation_steps"] = matrix['explanation_steps']
+    q["explanation_steps"] = list(matrix["explanation_steps"])
+    q["reference_solution"] = list(q["explanation_steps"])
     return q

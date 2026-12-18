@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont
 from sympy import latex
 
 from agent_domains_candidate.gh_math3a_u01_sector_geometry import sector_variant
+from agent_domains_candidate.gh_math3a_u01_sector_guides import reference_steps
 from core.gencode.domain_matrix_adapter import convert_domain_matrix_to_question_payload
 
 OPS = {
@@ -123,11 +124,12 @@ def generate_candidate(source_id, *, seed):
     else:
         stem=(f"A₁ 至 A₈ 將圓周八等分，半徑為 {tex('radius')}。依圖連接 A₁A₆ 及 A₂A₅，求鋪色區域的周長與面積。")
         method="周長為兩條弦與兩段八分之一圓弧；面積為整圓減去兩個對應圓心角 135° 的小弓形。"
+    guide = reference_steps(s)
     values={k:str(v) for k,v in c.answers.items()}
     op=OPS[s]
     matrix={"givens":{"question_text":stem},"answer":{"value":values,"canonical_form":values},
             "visual_spec":{},"distractors":[],"validation_facts":{"domain_operation":op},
-            "explanation_steps":[method]}
+            "explanation_steps":[method] + guide}
     q=convert_domain_matrix_to_question_payload(
         matrix,presentation_mode="short_answer",answer_type="multi_part",
         answer_schema_key="multi_part_scalar",domain_operation=op,problem_type_id=op,
@@ -139,5 +141,5 @@ def generate_candidate(source_id, *, seed):
     q["image_base64"]=_figure(s,g)
     q["reference_solution"]=[method,*[
         rf"{labels[k]}：\({latex(v)}\)" for k,v in c.answers.items()
-    ]]
+    ] + guide]
     return q
