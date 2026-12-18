@@ -6385,6 +6385,22 @@ span[style*="粗細"],
             return true;
         }
 
+        function isMath3ARadianScratchpadFigure(payload) {
+            // Only the reviewed chapter's given calculation figures, never choices
+            // or figures the student is being asked to draw.
+            const positions = {2101374: '09', 2101375: '10', 2101376: '12',
+                               2101377: '13', 2101378: '15', 2101379: '16'};
+            const source = Number(payload?.textbook_example_id);
+            return Boolean(CHAPTER_ASSESSMENT && positions[source]
+                && payload.skill_id === 'gh_ArcLengthAndAreaOfASector'
+                && payload.component_id === 'src_' + source
+                && payload.problem_type_id === 'm3a_u01_worksheet_' + positions[source] + '_task'
+                && !isChoiceQuestionPayload(payload)
+                && !isDrawingQuestion(payload) && !isVectorDrawingCheckQuestion(payload)
+                && !window.VisualSpecRuntime?.isMultiFigureSpec?.(payload.visual_spec || payload.metadata?.visual_spec)
+                && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
+        }
+
         function renderB4ReadingFigure(payload, allowGeneralHighChoiceGallery = false) {
             const skill = String(payload && payload.skill_id || '');
             const host = document.getElementById('question-media-container');
@@ -7900,7 +7916,20 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (ghLayout && !choiceGallery) {
+                    if (isMath3ARadianScratchpadFigure(data)) {
+                        const issued = currentQuestion;
+                        applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
+                            if (currentQuestion !== issued) return;
+                            if (!drawn) {
+                                // The image loader may have replaced the question-media host.
+                                if (tableVisible) renderTableQuestion(_qmcEl, data);
+                                if (renderB4ReadingFigure(data)) {
+                                    _qmcEl?.querySelector('.question-media-error')?.remove();
+                                }
+                            }
+                            saveState();
+                        });
+                    } else if (ghLayout && !choiceGallery) {
                         // A given figure is calculation paper for this book. A table is
                         // still question data and must not be cleared by the scratchpad.
                         if (renderQuestionDiagramSpec(data)) saveState();

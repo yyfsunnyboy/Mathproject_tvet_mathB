@@ -606,3 +606,63 @@ for (const [w,h,minSize] of [[352,360,250],[554,360,320],[804,360,320]]) {
 }
 """
     _run_node(script, str(SCRATCHPAD_LAYERS_PATH))
+
+
+
+def test_math3a_calculation_chapter_figures_use_one_scratchpad_layer_and_fallback():
+    template = INDEX_TEMPLATE_PATH.read_text(encoding="utf-8")
+    helper = template.split("        function isMath3ARadianScratchpadFigure", 1)[1]
+    helper = "function isMath3ARadianScratchpadFigure" + helper.split(
+        "        function renderB4ReadingFigure", 1
+    )[0]
+    branch = template.split("                    if (isMath3ARadianScratchpadFigure(data)) {", 1)[1]
+    branch = branch.split("                    } else if (ghLayout", 1)[0]
+    js = r"""
+const assert = require('node:assert/strict');
+let CHAPTER_ASSESSMENT = {};
+let currentQuestion = {};
+const window = {VisualSpecRuntime: {isMultiFigureSpec: spec => spec?.multi}};
+const isChoiceQuestionPayload = q => q.choice;
+const isDrawingQuestion = q => q.drawing;
+const isVectorDrawingCheckQuestion = q => q.vector;
+const getScratchpadBackgroundLayer = () => ({extractImagesFromPayload: q => q.images});
+""" + helper + r"""
+const sample = {
+    textbook_example_id: 2101377, component_id: 'src_2101377',
+    skill_id: 'gh_ArcLengthAndAreaOfASector', problem_type_id: 'm3a_u01_worksheet_13_task',
+    images: ['img'],
+};
+assert.equal(isMath3ARadianScratchpadFigure(sample), true);
+for (const change of [{choice:true}, {drawing:true}, {vector:true}, {images:['a','b']},
+                      {images:[]}, {visual_spec:{multi:true}}, {problem_type_id:'other'},
+                      {skill_id:'gh_Other'}, {component_id:'src_2101374'}, {textbook_example_id:2}]) {
+    assert.equal(isMath3ARadianScratchpadFigure({...sample, ...change}), false);
+}
+CHAPTER_ASSESSMENT = null;
+assert.equal(isMath3ARadianScratchpadFigure(sample), false);
+async function run(drawSuccess, tableVisible, stale) {
+    const observed = [];
+    const data = sample;
+    const _qmcEl = {querySelector: () => ({remove: () => observed.push('remove-error')})};
+    const saveState = () => observed.push('save');
+    const renderTableQuestion = () => observed.push('table');
+    const renderB4ReadingFigure = () => (observed.push('fallback'), true);
+    const applyQuestionScratchpadBackground = (_, {keepQuestionMedia}) => {
+        assert.equal(keepQuestionMedia, tableVisible);
+        observed.push('scratchpad');
+        return Promise.resolve(drawSuccess);
+    };
+""" + branch + r"""
+    if (stale) currentQuestion = {};
+    await Promise.resolve();
+    return observed;
+}
+(async () => {
+    assert.deepEqual(await run(true, false, false), ['scratchpad','save']);
+    assert.deepEqual(await run(true, true, false), ['scratchpad','save']);
+    assert.deepEqual(await run(false, false, false), ['scratchpad','fallback','remove-error','save']);
+    assert.deepEqual(await run(false, true, false), ['scratchpad','table','fallback','remove-error','save']);
+    assert.deepEqual(await run(false, false, true), ['scratchpad']);
+})().catch(error => {console.error(error); process.exitCode = 1;});
+"""
+    _run_node(js)
