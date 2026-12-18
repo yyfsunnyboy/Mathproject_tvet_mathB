@@ -203,9 +203,22 @@ def resolve_source_dependency(
                 return {**base, "status": STATUS_BLOCKED, "reason": "reviewed_example_changed"}
             # Use the matched (b) crop already on the continuation, not the
             # full worked example's panel or its solution.
+            from core.question_image_assets import (
+                extract_raw_image_assets_from_notes, normalize_question_asset_relpath,
+                production_question_asset_relpath,
+            )
+
+            reviewed_paths = set()
+            for entry in extract_raw_image_assets_from_notes(row.get("notes")):
+                if entry.get("sha256") == _MATH3A_ARCH_FIGURE:
+                    for key in ("path", "display_path"):
+                        path = normalize_question_asset_relpath(entry.get(key) or "")
+                        if path:
+                            reviewed_paths.update((path, production_question_asset_relpath(path)))
             assets = [
                 asset for asset in image_assets_for(row.get("notes")) or []
-                if asset.get("sha256") == _MATH3A_ARCH_FIGURE
+                if (path := normalize_question_asset_relpath(asset.get("path") or ""))
+                and path in reviewed_paths
             ]
         else:
             assets = list(image_assets_for(example.get("notes")) or [])

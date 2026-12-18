@@ -10,26 +10,26 @@ def test_reviewed_continuation_uses_givens_and_its_own_verified_figure(monkeypat
     sha = lambda text: hashlib.sha256(text.encode()).hexdigest()
     monkeypatch.setattr(dep, "_MATH3A_ARCH_STEM", sha(stem))
     monkeypatch.setattr(dep, "_MATH3A_ARCH_EXAMPLE_STEM", sha(example))
-    asset = {"path": "correct-b.png", "sha256": dep._MATH3A_ARCH_FIGURE}
-    notes = {"question_anchor": {"anchor_id": dep._MATH3A_ARCH_ANCHOR}, "assets": [asset]}
+    asset = {"path": "uploads/question_assets/correct-b.png", "sha256": dep._MATH3A_ARCH_FIGURE}
+    notes = {"question_anchor": {"anchor_id": dep._MATH3A_ARCH_ANCHOR}, "image_assets": [asset]}
     row = {"id": 9, "source_description": "continuation", "problem_text": stem, "notes": notes}
     previous = {
         "id": 8, "source_description": "\u4f8b\u984c8", "problem_text": example,
         "notes": {"assets": [{"path": "other-panel.png"}]},
     }
     def assets(n):
-        return n.get("assets", [])
+        return [{"path": a["path"]} for a in n.get("image_assets", [])]
     assert dep.has_source_dependency_signal(stem, notes)
     result = dep.resolve_source_dependency(row, [previous], image_assets_for=assets)
     assert result["status"] == dep.STATUS_RESOLVED
     assert "5" in result["context_text"] and "Do not copy" not in result["context_text"]
-    assert result["image_assets"] == [asset]
+    assert result["image_assets"] == [{"path": asset["path"]}]
     assert dep.merge_image_assets([asset], result) == [asset]
     assert dep.generation_contract(result)["self_contained_required"]
     wrong = dep.resolve_source_dependency(row, [{**previous, "problem_text": example + "changed"}],
                                           image_assets_for=assets)
     assert wrong["status"] == dep.STATUS_BLOCKED
-    missing = dep.resolve_source_dependency({**row, "notes": {**notes, "assets": []}}, [previous],
+    missing = dep.resolve_source_dependency({**row, "notes": {**notes, "image_assets": []}}, [previous],
                                             image_assets_for=assets)
     assert missing["reason"] == "example_figure_missing"
 
