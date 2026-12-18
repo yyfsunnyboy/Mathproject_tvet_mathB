@@ -87,6 +87,9 @@ def has_abcd_choice_group(problem_text: str) -> bool:
 _TEXTBOOK_ROW_FIELDS: tuple[str, ...] = (
     "id",
     "skill_id",
+    "source_curriculum",
+    "source_volume",
+    "source_chapter",
     "source_description",
     "source_section",
     "source_paragraph",
