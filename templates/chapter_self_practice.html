@@ -29,9 +29,10 @@
       .again{margin:0;padding:0}
       .again button{padding:.3rem .7rem}
     </style>
+    {% if practice_crumbs %}<link rel="stylesheet" href="{{ url_for('static', filename='css/practice_breadcrumbs.css') }}">{% endif %}
 </head>
 <body><main>
-    <p><a href="{{ url_for('dashboard', view='curriculum', curriculum='vocational', volume=volume) }}">返回章節列表</a></p>
+    {% include 'partials/practice_breadcrumbs.html' %}
     <h1>本章自我評量</h1>
     <p>{{ volume }}｜{{ chapter }}</p>
     {% if generated_round %}

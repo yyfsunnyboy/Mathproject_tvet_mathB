@@ -32,7 +32,7 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
     from core import math2_late_chapter_v3 as late
     from core.general_high_practice_policy import _profiles, _catalog, _validated_routes, _late_stage_profiles
     from core.practice_question_store import _STORE
-    from models import (db, MistakeLog, PracticeAttempt, SkillInfo, StudentProblemTypeMastery,
+    from models import (db, MistakeLog, PracticeAttempt, SkillCurriculum, SkillInfo, StudentProblemTypeMastery,
                         TextbookExample, User)
 
     root = os.environ.get("MATH2_QA_SOURCE_ROOT")
@@ -72,6 +72,10 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
                                          category="qa", description="qa", gemini_prompt="qa", is_active=True))
             cols = set(TextbookExample.__table__.columns.keys())
             db.session.add_all([TextbookExample(**{k: v for k, v in row.items() if k in cols}) for row in rows])
+            for ch in catalog:
+                skill = next(row["skill_id"] for row in rows if row["source_chapter"] == ch)
+                db.session.add(SkillCurriculum(skill_id=skill, curriculum="general", grade=10,
+                                               volume="數學2", chapter=ch, section="1"))
             db.session.commit()
             uid = student.id
         client = app.test_client()
@@ -90,6 +94,8 @@ def test_late_chapter_slots(tmp_path, monkeypatch):
             assert response.status_code == 200, (ch, pos)
             html = response.get_data(as_text=True)
             assert 'value="regenerate"' in html
+            assert 'aria-label="學習路徑"' in html and 'aria-current="page"' in html
+            assert f'>{ch}</a>' in html
             q = json.loads(re.search(r"const CHAPTER_QUESTION = (.*?);\s*\n", html)[1])
             chapter = json.loads(re.search(r"const CHAPTER_ASSESSMENT = (.*?);\s*\n", html)[1])
             assert chapter["total"] == len(catalog[ch]) and chapter["pos"] == pos

@@ -822,7 +822,7 @@
             <h4>{{ section_group.section }}</h4>
             <div class="skill-grid curriculum-skills">
                 {% for skill in section_group.skills %}
-                {% with skill_card=skill %}{% include 'partials/skill_card.html' %}{% endwith %}
+                {% with skill_card=skill, nav_context=dict(nav_curriculum=curriculum, nav_volume=volume, nav_chapter=chapter) %}{% include 'partials/skill_card.html' %}{% endwith %}
                 {% endfor %}
             </div>
         </div>

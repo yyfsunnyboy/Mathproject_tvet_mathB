@@ -43,12 +43,12 @@
         暫不可練習
     </span>
     {% else %}
-    <a href="{{ url_for('practice.practice', skill_id=skill_card.skill_id) }}" class="btn-practice">
+    <a href="{{ url_for('practice.practice', skill_id=skill_card.skill_id, **(nav_context or {})) }}" class="btn-practice">
         {{ skill_card.action_label|default('開始練習') }}
     </a>
     {% endif %}
     {% if skill_card.math2_original_count %}
-    <a href="{{ url_for('practice.practice', skill_id=skill_card.skill_id, classroom=1) }}#math2-classroom-originals"
+    <a href="{{ url_for('practice.practice', skill_id=skill_card.skill_id, classroom=1, **(nav_context or {})) }}#math2-classroom-originals"
        class="btn-practice" data-math2-classroom-entry>教材原題（{{ skill_card.math2_original_count }} 題）</a>
     {% endif %}
 </div>
