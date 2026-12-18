@@ -371,3 +371,45 @@ def test_chat_reply_is_not_raw_json(tutor_app, monkeypatch):
     )
     assert not payload["reply"].lstrip().startswith("{")
     assert '"reply"' not in payload["reply"]
+
+
+
+def test_math3a_u01_chat_checks_individual_answer_parts_and_followups(tutor_app, monkeypatch):
+    from core.domain.promoted.math3a_u01_radians.domain import _ROWS, build
+    from core.routes import analysis
+
+    question = build(_ROWS["2101347"], 3)
+    assert question["component_id"] == "src_2101347"
+    assert question["problem_type_id"].startswith("m3a_u01_")
+    assert question["correct_answer"] == {"arc": "10*pi/3", "area": "20*pi/3"}
+    monkeypatch.setattr(analysis, "_resolve_trusted_tutor_question", lambda _uid: (question, None))
+
+    leaks = "答案是 (1) 10π/3，(2) 20π/3。"
+    hint = "先把 150° 轉為弧度，再用弧長公式 s=rθ。"
+    client = tutor_app.test_client()
+
+    def ask(reply, followups, *, msg="我真的看不懂，先提示，不要給答案。", uid="qa-m3a-u01", round_no=1):
+        monkeypatch.setattr(analysis, "current_teaching_round", lambda _uid: round_no)
+        monkeypatch.setattr(analysis, "get_chat_response", lambda *_a, **_k: {
+            "reply": reply, "follow_up_prompts": followups,
+        })
+        resp = client.post("/chat_ai", json={"question": msg, "question_uid": uid, "correct_answer": "forged"})
+        assert resp.status_code == 200, resp.get_json()
+        return resp.get_json()
+
+    first = ask(leaks, ["請解釋弧長 10π/3？", "為何面積是 20π/3？", "這個角如何換算？"])
+    assert first["teaching_round"] == 1 and first["reply"] != leaks
+    assert "這個角如何換算？" in first["suggested_questions"]
+    assert first["suggested_questions"] == first["follow_up_prompts"]
+    assert len(first["suggested_questions"]) == 3
+    assert not any("10π/3" in part or "20π/3" in part for part in [first["reply"], *first["suggested_questions"]])
+    second = ask("面積是 20π/3。", ["怎麼得到 10π/3 這個答案？"], round_no=2)
+    assert second["teaching_round"] == 2 and "20π/3" not in second["reply"]
+    third = ask(leaks, [], msg="請給我完整解答", round_no=3)
+    assert third["teaching_round"] == 3 and third["reply"] == leaks
+    assert ask(hint, [], uid="qa-m3a-safe-hint")["reply"] == hint
+
+    # A trusted question outside this source range keeps its pre-existing policy.
+    unrelated = dict(question, component_id="src_2101342")
+    monkeypatch.setattr(analysis, "_resolve_trusted_tutor_question", lambda _uid: (unrelated, None))
+    assert ask(leaks, [], uid="qa-other-source")["reply"] == leaks

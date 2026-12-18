@@ -1856,16 +1856,66 @@ def _tutor_cites_unseen_work(reply, student_work):
     return False
 
 
+_MATH3A_U01_TUTOR_SKILLS = {
+    "gh_DefinitionOfRadianMeasure", "gh_ArcLengthAndAreaOfASector", "gh_TrigonometricRatiosInRadians",
+}
+_MATH3A_U01_ANSWER_FALLBACK = "先寫出這個小題用到的公式，把題目給的量代進去；先保留算式，不用算出最後結果。"
+_MATH3A_U01_SAFE_PROMPTS = (
+    "這個小題會用到哪個公式？",
+    "題目給的量要代到公式的哪裡？",
+    "我可以怎麼檢查代入的式子？",
+)
+
+
+def _math3a_u01_tutor_answers(question):
+    """Use only registered U01 parts from the server-issued question."""
+    source = str(question.get("component_id") or "")
+    match = re.fullmatch(r"src_(21013[4-7][0-9])", source)
+    if not (
+        question.get("skill_id") in _MATH3A_U01_TUTOR_SKILLS
+        and match and 2101343 <= int(match[1]) <= 2101379
+        and re.fullmatch(r"m3a_u01_[a-z0-9_]+", str(question.get("problem_type_id") or ""))
+    ):
+        return ()
+    contract = question.get("answer_contract")
+    parts = contract.get("parts") if isinstance(contract, dict) else None
+    raw = question.get("correct_answer")
+    if not isinstance(raw, dict) or not isinstance(parts, list) or len(parts) < 2:
+        return ()
+    return tuple(
+        str(raw[part["key"]])
+        for part in parts
+        if isinstance(part, dict)
+        and (part.get("checker_key") or part.get("checker")) in {
+            "expression_checker", "integer_checker", "numeric_checker",
+        }
+        and isinstance(part.get("key"), str)
+        and isinstance(raw.get(part["key"]), (str, int, float))
+        and not isinstance(raw[part["key"]], bool)
+        and str(raw[part["key"]]).strip()
+    )
+
+
+def _tutor_exposes_part(text, answers, *, student_work="", require_marker=True):
+    return any(
+        find_answer_disclosure(
+            text, value, student_work=student_work, require_marker=require_marker,
+        ).disclosed for value in answers
+    )
+
+
 def _tutor_reply_compliance(user_message, reply, correct_answer, student_work, recognition_incomplete,
-                            teaching_round=1):
+                            teaching_round=1, *, scoped_answers=()):
     if _asks_where_wrong(user_message) and (
         recognition_incomplete or not str(student_work or "").strip()
     ):
         return "recognition_incomplete"
     if _tutor_cites_unseen_work(reply, student_work):
         return "missing_work"
-    if not full_solution_allowed(teaching_round, classify_tutor_intent(user_message)) and \
-            find_answer_disclosure(reply, correct_answer, student_work=student_work).disclosed:
+    if not full_solution_allowed(teaching_round, classify_tutor_intent(user_message)) and (
+        find_answer_disclosure(reply, correct_answer, student_work=student_work).disclosed
+        or _tutor_exposes_part(reply, scoped_answers, student_work=student_work)
+    ):
         return "over_reveal"
     return "display"
 
@@ -1892,11 +1942,12 @@ def _rewrite_tutor_reply_once(user_message, reply, question_text, correct_answer
 
 
 def _apply_tutor_disclosure(reply, user_message, question_text, correct_answer, student_work, recognition_incomplete,
-                            teaching_round=1):
+                            teaching_round=1, *, scoped_answers=()):
     from core.handwriting_ai_check import RECOGNITION_INCOMPLETE_REPLY
 
     verdict = _tutor_reply_compliance(
-        user_message, reply, correct_answer, student_work, recognition_incomplete, teaching_round
+        user_message, reply, correct_answer, student_work, recognition_incomplete, teaching_round,
+        scoped_answers=scoped_answers,
     )
     if verdict == "display":
         return reply
@@ -1906,7 +1957,8 @@ def _apply_tutor_disclosure(reply, user_message, question_text, correct_answer, 
         user_message, reply, question_text, correct_answer, student_work, verdict, teaching_round
     )
     second = _tutor_reply_compliance(
-        user_message, rewritten, correct_answer, student_work, recognition_incomplete, teaching_round
+        user_message, rewritten, correct_answer, student_work, recognition_incomplete, teaching_round,
+        scoped_answers=scoped_answers,
     )
     if second == "display" and rewritten:
         return rewritten
@@ -1914,6 +1966,9 @@ def _apply_tutor_disclosure(reply, user_message, question_text, correct_answer, 
         return _TUTOR_MISSING_WORK_FALLBACK
     if second == "recognition_incomplete":
         return RECOGNITION_INCOMPLETE_REPLY if recognition_incomplete else _TUTOR_MISSING_WORK_FALLBACK
+    if _tutor_exposes_part(rewritten or reply, scoped_answers, student_work=student_work):
+        # Replacing only the first marked scalar could leave another in the same sentence.
+        return _MATH3A_U01_ANSWER_FALLBACK
     redacted, _changed = enforce_teaching_round_disclosure(
         rewritten or reply, correct_answer=correct_answer, teaching_round=teaching_round,
         intent=classify_tutor_intent(user_message), student_work=student_work,
@@ -1997,6 +2052,9 @@ def chat_ai():
     )
     correct_answer = _handwriting_expected_answer(trusted_question)
     teaching_round = current_teaching_round(requested_question_uid)
+    scoped_answers = () if full_solution_allowed(teaching_round, classify_tutor_intent(user_question)) else (
+        _math3a_u01_tutor_answers(trusted_question)
+    )
     conversation_context = format_ai_context_for_prompt(requested_question_uid)
     from core.ai_conversation_context import get_context as get_ai_context
     stored_handwriting = next((str(turn.get('handwriting_summary') or '')
@@ -2456,6 +2514,7 @@ def chat_ai():
             student_answer,
             recognition_incomplete,
             teaching_round,
+            scoped_answers=scoped_answers,
         )
         result.setdefault("hint_focus", "")
         result.setdefault("guided_question", "")
@@ -2499,6 +2558,11 @@ def chat_ai():
             teaching_round=teaching_round, intent=classify_tutor_intent(user_question),
             student_work=student_answer,
         )
+    if scoped_answers and any(
+        _tutor_exposes_part(result.get(key, ""), scoped_answers, student_work=student_answer)
+        for key in ("reply", "hint_focus", "guided_question", "micro_step")
+    ):
+        result.update(reply=_MATH3A_U01_ANSWER_FALLBACK, hint_focus="", guided_question="", micro_step="")
     add_ai_context_turn(
         requested_question_uid, role="student", kind="chat_message", content=user_question,
         student_message=user_question, handwriting_summary=stored_handwriting,
@@ -2622,6 +2686,12 @@ def chat_ai():
 
 
 
+
+    if scoped_answers:
+        result["follow_up_prompts"] = [
+            prompt for prompt in result["follow_up_prompts"]
+            if not _tutor_exposes_part(prompt, scoped_answers, require_marker=False)
+        ]
 
     current_app.logger.info(
 
@@ -2908,6 +2978,16 @@ def chat_ai():
         student_work=student_answer, ai_reply=result.get('reply', ''),
         correct_answer=correct_answer,
     )
+    if scoped_answers:
+        # Normalization can interpolate model text or student work into its fallback chips.
+        safe = [
+            prompt for prompt in result["suggested_questions"]
+            if not _tutor_exposes_part(prompt, scoped_answers, require_marker=False)
+        ]
+        result["suggested_questions"] = list(dict.fromkeys([*safe, *_MATH3A_U01_SAFE_PROMPTS]))[:3]
+        session["chat_followup_state"] = {
+            **session.get("chat_followup_state", {}), "last_prompts": result["suggested_questions"],
+        }
     result['follow_up_prompts'] = result['suggested_questions']
     add_ai_context_turn(
         requested_question_uid, role="tutor", kind="tutor_reply", content=result.get('reply', ''),

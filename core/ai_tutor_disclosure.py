@@ -450,10 +450,10 @@ def _detect(text: str, correct_answer: Any, answer_items: Iterable[Any] | None,
 
 
 def find_answer_disclosure(reply: str, correct_answer: Any, *, student_work: str = "",
-                           answer_items: Iterable[Any] | None = None) -> DisclosureFinding:
+                           answer_items: Iterable[Any] | None = None, require_marker: bool = True) -> DisclosureFinding:
     """Does ``reply`` state every part of the final answer the student has not written yet?"""
     items = list(answer_items or [])
-    finding = _detect(reply, correct_answer, items, require_marker=True)
+    finding = _detect(reply, correct_answer, items, require_marker=require_marker)
     if finding.disclosed and str(student_work or "").strip():
         if _detect(student_work, correct_answer, items, require_marker=False).disclosed:
             return DisclosureFinding()
