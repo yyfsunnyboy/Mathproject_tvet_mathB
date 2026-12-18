@@ -32,10 +32,23 @@ def check_all(db):
                     assert not grade(payload, {k: answer[k] for k in keys[1:]})
                     assert not grade(payload, {**answer, keys[0]: "999999"})
                     if sid == 2101351:
-                        table = payload["table_spec"]
-                        assert len(table["columns"]) == 11
-                        assert [{i for i,c in enumerate(r,1) if "part_key" in c} for r in table["rows"]] == [
-                            {3,6,9,10},{2,5,7,8,11}]
+                        from core.practice_student_payload import student_question_payload
+                        table = payload["table_data"]
+                        assert len(table["headers"]) == 12  # 11 angle columns and the row label
+                        assert len(table["rows"]) == 2
+                        assert len(table["blank_cells"]) == 9
+                        expected_blanks = {(0,c) for c in (3,6,9,10)} | {(1,c) for c in (2,5,7,8,11)}
+                        assert {(c["row"],c["col"]) for c in table["blank_cells"]} == expected_blanks
+                        assert table["answer_order"] == list(keys)
+                        public = student_question_payload(payload)
+                        assert "answer" not in public and "solution_steps" not in public
+                        assert len(public["answer_contract"]["parts"]) == 9
+                        assert all("expected_answer" not in p for p in public["answer_contract"]["parts"])
+                        assert public["table_data"]["blank_cells"] == table["blank_cells"]
+                        assert all(public["table_data"]["rows"][r][c] == "" for r,c in expected_blanks)
+                        if seed == 0:
+                            assert table["rows"][0][4] == "60°"
+                            assert table["rows"][1][3] == r"\(\frac{\pi}{4}\)"
                     if sid in {2101360,2101365,2101370}:
                         assert len(keys) == 3
                         assert [row.split("\\")[2].split("left")[0].strip("\\")

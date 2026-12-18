@@ -106,14 +106,19 @@ def build(source, seed):
         missing_degrees = {3, 6, 9, 10}
         missing_radians = {2, 5, 7, 8, 11}
         heads = [str(i) for i in range(1, 12)]
-        rows = [[], []]
+        rows = [["度"], ["弧度"]]
+        blanks = []
         for i, value in enumerate(theta, 1):
             is_deg = i in missing_degrees
             is_rad = i in missing_radians
             rad = _pi_tex(Fraction(value, 180))
             key = f"part_{len(parts) + 1}"
-            rows[0].append({"part_key": key} if is_deg else {"text": str(value) + "°"})
-            rows[1].append({"part_key": key} if is_rad else {"text": _math(rad)})
+            rows[0].append("" if is_deg else str(value) + "°")
+            rows[1].append("" if is_rad else _math(rad))
+            if is_deg or is_rad:
+                row_index = 0 if is_deg else 1
+                blanks.append({"row":row_index,"col":i,"field_key":key,
+                               "label":f"第 {i} 欄" + ("度數" if is_deg else "弧度")})
             if is_deg or is_rad:
                 parts.append((f"第 {i} 欄的" + ("度數" if is_deg else "弧度"),
                               str(value) if is_deg else rad,
@@ -185,7 +190,11 @@ def build(source, seed):
             "solution_steps": solutions}
     if n == 1351:
         payload["question_text"] = headline
-        payload["table_spec"] = {"columns": heads, "row_labels": ["度", "弧度"], "rows": rows}
+        payload["table_data"] = {"type":"table_fill","headers":["單位", *heads],
+                                 "rows":rows,"visible_table":rows,
+                                 "blank_cells":blanks,
+                                 "answer_order":[cell["field_key"] for cell in blanks]}
+        payload["answer_contract"]["ui_contract"] = {"response_mode":"table_fill","inline_table_inputs":True}
     return payload
 
 
