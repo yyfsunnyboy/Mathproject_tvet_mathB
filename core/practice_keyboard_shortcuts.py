@@ -11,6 +11,21 @@ from typing import Any
 
 _VOCATIONAL = re.compile(r"^vh_數學B[1234]_")
 _NO_KEYBOARD = {"choice", "single_choice", "multiple_choice", "multi_choice", "drawing", "graph_drawing", "handwriting", "handwriting_drawing"}
+_MATH3A_U01_SKILLS = {
+    "gh_DefinitionOfRadianMeasure",
+    "gh_ArcLengthAndAreaOfASector",
+    "gh_TrigonometricRatiosInRadians",
+}
+_MODE_KEYS = ("presentation_mode", "response_mode", "answer_type", "answer_input_type")
+
+
+def _response_modes(*sources: dict[str, Any]) -> set[str]:
+    return {
+        str(source.get(key) or "").strip().lower()
+        for source in sources for key in _MODE_KEYS
+    } - {""}
+
+
 _TRIG = re.compile(r"(?<![A-Za-z])(?:a?(?:sin|cos|tan)|cot|sec|csc|theta|pi|deg|rad)(?![A-Za-z])|[πθ°∠]|角度|弧度|三角")
 _LOG = re.compile(r"(?<![A-Za-z])(?:log|ln)(?![A-Za-z])|對數")
 _REL = re.compile(r"[<>≤≥≠]|\\(?:leq?|geq?|lt|gt|neq?)\b")
@@ -38,15 +53,24 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
             isinstance(part, dict) and part.get("required_form") == "radical_notation" for part in parts
         ):
             return ["nth_root"]
-    if not _VOCATIONAL.match(skill):
+    math3a_u01 = skill in _MATH3A_U01_SKILLS and bool(
+        re.fullmatch(r"m3a_u01_[a-z0-9_]+", str(question.get("problem_type_id") or ""))
+    )
+    if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")
     contract = contract if isinstance(contract, dict) else {}
-    modes = {
-        str(source.get(k) or "").strip().lower()
-        for source in (question, contract)
-        for k in ("presentation_mode", "response_mode", "answer_type", "answer_input_type")
-    }
+    modes = _response_modes(question, contract)
+    if math3a_u01:
+        # In a multipart response, choice-only subparts must not suppress
+        # the palette for the written subparts (e.g. three tangent circles).
+        parts = contract.get("parts")
+        if isinstance(parts, list) and parts:
+            return ["angle"] if any(
+                isinstance(part, dict) and not _response_modes(part) & _NO_KEYBOARD
+                for part in parts
+            ) else []
+        return [] if modes & _NO_KEYBOARD else ["angle"]
     if modes & {"choice", "single_choice", "multiple_choice", "multi_choice"} or (
         modes & _NO_KEYBOARD and not contract.get("parts")
     ):

@@ -110,3 +110,43 @@ def test_b4_keeps_numeric_and_drawing_prompts_free_of_irrelevant_shortcuts():
         assert b4("BinomialTheorem", answer="x^2-2x+1",
                   answer_contract={"answer_type": mode, "required_form": "expanded"})["keyboard_groups"] == []
     assert "answer" not in expected
+
+
+def test_math3a_angle_palette_is_scoped_and_serializes_pi_on_primary_row():
+    import json
+    from pathlib import Path
+    import shutil
+    import subprocess
+    import pytest
+
+    from core.domain.promoted.math3a_u01_radians.domain import build_source, planned_type
+
+    def actual(source_id):
+        return build_source(
+            seed=0, domain_operation=planned_type(source_id), constraints={"source_id": source_id}
+        )["payload"]
+
+    for source_id in (2101343, 2101358, 2101347, 2101362, 2101360, 2101365):
+        q = actual(source_id)
+        public = student_question_payload(q)
+        assert public["keyboard_groups"] == ["angle"]
+        assert "answer" not in public and "reference_solution" not in public
+        assert "keyboard_groups" not in student_question_payload({**q, "problem_type_id": "other_volume"})
+        assert "keyboard_groups" not in student_question_payload({**q, "skill_id": "gh_AnotherSkill"})
+
+    for source_id in (2101346, 2101348, 2101354):
+        assert student_question_payload(actual(source_id))["keyboard_groups"] == []
+    q = actual(2101343)
+    assert student_question_payload({**q, "answer_type": "drawing", "answer_contract": {}})["keyboard_groups"] == []
+    groups = student_question_payload(q)["keyboard_groups"]
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node is required to test the production MathLive bridge")
+    bridge = Path(__file__).resolve().parents[1] / "static/js/mathlive_input.js"
+    code = r"""
+    const k = require(process.argv[1]);
+    const primary = k.splitQuestionShortcuts('gh_DefinitionOfRadianMeasure', JSON.parse(process.argv[2]))[0];
+    console.log(JSON.stringify(primary.map(key => [key.label, key.plain, k.mathliveLatexToPlain(key.latex)])));
+    """
+    result = json.loads(subprocess.check_output([node, "-e", code, str(bridge), json.dumps(groups)], encoding="utf8"))
+    assert ["π", "pi", "pi"] in result

@@ -28,15 +28,22 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
     from agent_domains_candidate.math3a_u01_angles import source_contracts as angles
 
     snapshot = os.environ.get("MATHPROJECT_MATH3A_U01_SOURCE_DB")
-    if not snapshot:
+    native = os.environ.get("MATHPROJECT_MATH3A_U01_NATIVE_REHEARSAL") == "1"
+    if not snapshot and not native:
         pytest.skip("an explicit immutable source database is required")
     candidate_catalog = angles.PIN
     vol, chapter = candidate_catalog["volume"], candidate_catalog["chapter"]
-    with sqlite3.connect(Path(snapshot).resolve().as_uri()+"?mode=ro",uri=True) as conn:
-        conn.row_factory=sqlite3.Row
-        originals={int(r["id"]):dict(r) for r in conn.execute(
-            "select * from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
-            ("general",vol,chapter))}
+    if snapshot:
+        with sqlite3.connect(Path(snapshot).resolve().as_uri()+"?mode=ro",uri=True) as conn:
+            conn.row_factory=sqlite3.Row
+            originals={int(r["id"]):dict(r) for r in conn.execute(
+                "select * from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
+                ("general",vol,chapter))}
+    else:
+        from copy import deepcopy
+        from core.domain.promoted.math3a_u01_radians.domain import _ROWS
+        originals = {int(key): {"source_section": "1", **deepcopy(row), "notes": json.dumps(row.get("notes") or {})}
+                     for key, row in _ROWS.items()}
     assert len(originals)==37
 
     def issue(source_id, seed):
@@ -55,7 +62,6 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
         q.update(textbook_example_id=source_id, skill_id=row["skill_id"], correct_answer=q["answer"],graded=True)
         return q
 
-    native = os.environ.get("MATHPROJECT_MATH3A_U01_NATIVE_REHEARSAL") == "1"
     skills={r["skill_id"] for r in originals.values()}
     stage_map={sid:{} for sid in skills}
     unit={"status":"released","curriculum":"general","volume":vol,"unit":chapter,
@@ -147,6 +153,8 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
         was=identity(get(neighbor))
         first=get(pos)
         assert first["textbook_example_id"]==slot["example"]
+        if native:
+            assert first["keyboard_groups"] == ([] if first["answer_type"] == "single_choice" else ["angle"])
         if pos<=5:
             assert first["answer_type"]=="single_choice"
             assert len(first["choices"])==2 and not first["answer_contract"].get("parts")
@@ -181,6 +189,7 @@ def test_math3a_candidate_chapter_uses_normal_practice(tmp_path, monkeypatch):
                 p=resp.get_json()
                 assert resp.status_code==200 and p,(skill,p)
                 assert "correct_answer" not in p and p["mastery_problem_type_id"] not in observed
+                assert p["keyboard_groups"] == ([] if p["answer_type"] in {"single_choice", "multi_choice"} else ["angle"])
                 key=p["mastery_problem_type_id"]
                 observed.add(key)
                 assert p["component_id"] in plan[key][1] and p["practice_stage"]==plan[key][0]
