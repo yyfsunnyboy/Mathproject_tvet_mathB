@@ -939,6 +939,12 @@
         ]
       },
       "verified_stems": {
+        "隨堂練習4": {
+          "page": 6,
+          "stem_sha256": "9fb628821587be622819c393f5c9346250368fbf531d945fb4083b9269a4ce22",
+          "why": "原版 PDF 彩表提供五格弧度值；重建來源表格，保留教材的九個作答空格。",
+          "problem_text_repair": "完成下表中度與弳的換算。\n\\(\\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|}\\hline \\text{度} & 0^\\circ & 30^\\circ & & 60^\\circ & 90^\\circ & & 135^\\circ & 150^\\circ & & & 360^\\circ \\\\ \\hline \\text{弳} & 0 & & \\frac{\\pi}{4} & \\frac{\\pi}{3} & & \\frac{2\\pi}{3} & & & \\pi & \\frac{3\\pi}{2} & \\\\ \\hline \\end{array}\\)"
+        },
         "例題1": {
           "page": 5,
           "stem_sha256": "824d45a46d55f0798f10cd47b2144c0b79cb2668482341e65051c2fc017086b3",
