@@ -1,0 +1,16 @@
+{
+  "curriculum": "general",
+  "volume": "Math2",
+  "unit": "U11",
+  "domain": "general_high.trigonometry_generalized_angles",
+  "approval": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_at": "2026-12-18T06:11:49Z",
+    "approved_revision": "8d2c0f0315b304ea3b4a1ade3cbed04e28516828301e80e909b857be8094571b"
+  },
+  "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
+  "verified_worksheet_and_skill_payloads": 94,
+  "published_components": 47,
+  "retained_original": 2101248
+}

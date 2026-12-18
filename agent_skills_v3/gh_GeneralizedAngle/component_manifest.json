@@ -1,6 +1,6 @@
 {
   "skill_id": "gh_GeneralizedAngle",
-  "publish_status": "candidate_only",
+  "publish_status": "package_ready",
   "component_count": 10,
   "components": [
     {
