@@ -7,10 +7,10 @@ from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
 _CONFIG = _ROOT / "configs/general_high_math2_late_chapter_v3.json"
-_CHAPTERS = {
-    "單元10 直角三角形的三角比",
-    "單元11 廣義角三角比與極坐標",
-    "單元12 三角比的性質",
+_POSITION_COUNTS = {
+    "單元10 直角三角形的三角比": 14,
+    "單元11 廣義角三角比與極坐標": 19,
+    "單元12 三角比的性質": 22,
 }
 
 
@@ -18,7 +18,7 @@ _CHAPTERS = {
 def _profiles():
     data = json.loads(_CONFIG.read_text(encoding="utf8"))
     if (data.get("schema") != 1 or len(data["units"]) != 3
-            or {u["unit"] for u in data["units"]} != _CHAPTERS):
+            or {u["unit"]: len(u["worksheet"]) for u in data["units"]} != _POSITION_COUNTS):
         raise ValueError("Invalid late Math 2 V3 workbook inventory")
     return {u["unit"]: u["worksheet"] for u in data["units"]}
 
@@ -28,15 +28,13 @@ def updated_chapter_profile(unit, rows):
     if (unit.get("curriculum"), unit.get("volume")) != ("general", "數學2"):
         return None
     chapter = unit.get("unit")
-    if chapter not in _CHAPTERS:
+    if chapter not in _POSITION_COUNTS:
         return None
     from core.general_high_practice_policy import _late_stage_profiles, _math2_late_stage_enabled
 
     if not _math2_late_stage_enabled():
         raise ValueError("Late Math 2 assessment unavailable")
     slots = _profiles()[chapter]
-    if len(slots) != len(unit["worksheet"]):
-        raise ValueError("Late Math 2 chapter position count changed")
     profiles = _late_stage_profiles()
     declared = {r["example"]: r for u, _, entries in profiles.values()
                 if u["unit"] == chapter for r in entries}
@@ -52,10 +50,9 @@ def updated_chapter_profile(unit, rows):
 
     bound = []
     for slot in slots:
-        if not slot.get("assessment"):
+        if not slot.get("assessment") or slot.get("aliases"):
             raise ValueError("Unreviewed late assessment")
         entry = bind(slot)
-        entry["aliases"] = [bind(part) for part in slot.get("aliases", [])]
         bound.append({**entry, "late_math2_assessment": True})
     if declared:
         raise ValueError("Incomplete late assessment inventory")
@@ -81,35 +78,6 @@ def _generate_part(entry, seed):
     return question
 
 
-def _group_statements(questions):
-    """One numbered position, one choice-label contract per issued statement."""
-    answers, parts, steps = {}, [], []
-    for i, q in enumerate(questions, 1):
-        key = f"part_{i}"
-        answer = q["correct_answer"]
-        if (q["answer_type"] != "single_choice" or answer not in ("A", "B")
-                or [c["label"] for c in q["choices"]] != ["A", "B"]):
-            raise ValueError("Unexpected true/false component")
-        answers[key] = answer
-        parts.append(dict(key=key, label=f"({i})", prompt=f"({i})", input_type="select",
-                          answer_type="single_choice", checker="choice_label_checker",
-                          checker_key="choice_label_checker", equivalence_type="choice_label",
-                          choices=[dict(label="A", value="A", text="對（○）"),
-                                   dict(label="B", value="B", text="錯（×）")]))
-        verdict = "○" if answer == "A" else "×"
-        steps.append(f"({i}) {verdict}　" + " ".join(q["explanation_steps"]))
-    contract = dict(answer_type="multi_part", presentation_mode="multiple_inputs",
-                    checker="multi_part_answer_checker", checker_key="multi_part_answer_checker",
-                    equivalence_type="multi_part_answer", answer_equivalence="multi_part_answer",
-                    parts=parts)
-    first = questions[0]
-    return dict(skill_id=first["skill_id"], component_id=first["component_id"],
-                textbook_example_id=first["textbook_example_id"], problem_type_id=first["problem_type_id"],
-                question_text=grouped_text([q["question_text"] for q in questions]),
-                math2_grouped_statements=True, answer_type="multi_part", presentation_mode="multiple_inputs",
-                correct_answer=answers, answer_contract=contract, explanation_steps=steps)
-
-
 def _clock_diagram(question):
     from math import cos, radians, sin
 
@@ -121,7 +89,7 @@ def _clock_diagram(question):
         **diagram["points"], "B": [3.3 * sin(theta), 3.3 * cos(theta)]}}
 
 
-def _prepare_reference(question, *, grouped):
+def _prepare_reference(question):
     """Format issued values for the solution only. Leave checker inputs untouched."""
     from core.gencode.choice_math_display import format_choice_math_display
 
@@ -132,9 +100,7 @@ def _prepare_reference(question, *, grouped):
 
     answer = question["correct_answer"]
     steps = list(question["explanation_steps"])
-    if grouped:
-        display = "、".join("○" if value == "A" else "×" for value in answer.values())
-    elif isinstance(answer, dict):
+    if isinstance(answer, dict):
         display = "；".join(
             f"{part['label']}：{show(answer[part['key']])}" for part in question["answer_contract"]["parts"])
     elif isinstance(answer, list):
@@ -155,10 +121,7 @@ def _prepare_reference(question, *, grouped):
 
 def generate_assessment(slot, seed):
     question = _generate_part(slot, seed)
-    if slot["aliases"]:
-        others = [_generate_part(part, seed + i) for i, part in enumerate(slot["aliases"], 1)]
-        question = _group_statements([question, *others])
-    elif slot["example"] == 2101225:
+    if slot["example"] == 2101225:
         # Only the projection statements vary. Draw the common altitude, never scanned options.
         question["diagram_spec"] = {
             "version": 1, "type": "gh_u10_point_segments",
@@ -170,14 +133,6 @@ def generate_assessment(slot, seed):
         question["diagram_spec"] = _clock_diagram(question)
         stem = question["question_text"].replace("如手寫區示意圖", "如圖")
         question.update(question_text=stem, question=stem, new_question_text=stem)
-    _prepare_reference(question, grouped=bool(slot["aliases"]))
+    _prepare_reference(question)
     question.update(graded=True, _verified_figure_only=True)
     return question
-
-
-def grouped_text(stems):
-    """Show the textbook's repeated shared instructions only once."""
-    lines = [stem.splitlines() for stem in stems]
-    if len(lines)>1 and all(len(x)>1 and x[0]==lines[0][0] for x in lines):
-        return lines[0][0]+"\n"+"\n".join(f"({i}) "+"\n".join(x[1:]) for i,x in enumerate(lines,1))
-    return "判斷下列敘述是否正確。\n"+"\n".join(f"({i}) {stem}" for i,stem in enumerate(stems,1))

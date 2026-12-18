@@ -12,36 +12,37 @@
           "verified_steps": [
             "○。銳角在第一象限，兩股皆正，對邊長也小於斜邊長，所以 0 < sin θ < 1。"
           ],
-          "aliases": [
-            {
-              "example": 2101224,
-              "skill": "gh_AcuteAngleTrigonometricRatios",
-              "source_label": "10習題 觀念澄清2 [source_type=chapter_exercise | dedupe=d11c1b3bd99f89fe]",
-              "source_sha256": "ae3ac0c1267d86feefaf7fc4bc5832a5c4ac64c0a97c3c3b749067f6a2077ce9",
-              "verified_steps": [
-                "○。由互餘關係，\\(\\cos70^\\circ=\\sin20^\\circ\\)、\\(\\sin70^\\circ=\\cos20^\\circ\\)，相除得到 \\(\\tan20^\\circ\\)。"
-              ]
-            },
-            {
-              "example": 2101236,
-              "skill": "gh_BasicTrigonometricIdentities",
-              "source_label": "10習題 觀念澄清3 [source_type=chapter_exercise | dedupe=8ec1767ddc5f2f68]",
-              "source_sha256": "6d8b6bdd87d42da900a15a19b801f4d13c19f5eac6904f960ad734e583c8c69d",
-              "verified_steps": [
-                "×。恒等式為 \\(\\sin^210^\\circ+\\cos^210^\\circ=1\\)，不能把同角的 \\(10^\\circ\\) 換成 \\(20^\\circ\\)。"
-              ]
-            },
-            {
-              "example": 2101237,
-              "skill": "gh_BasicTrigonometricIdentities",
-              "source_label": "10習題 觀念澄清4 [source_type=chapter_exercise | dedupe=281740fa4a5db113]",
-              "source_sha256": "8278c3bc1c8922091fc94404e7aff5dd78d5cab9aee4578db0bb8beea2abda4e",
-              "verified_steps": [
-                "○。\\(\\sin80^\\circ=\\cos10^\\circ\\)，所以平方和為 1。"
-              ]
-            }
-          ],
           "group_prompt": "判斷下列敘述是否正確（對的打「○」，錯的打「×」）。",
+          "assessment": true
+        },
+        {
+          "example": 2101224,
+          "skill": "gh_AcuteAngleTrigonometricRatios",
+          "source_label": "10習題 觀念澄清2 [source_type=chapter_exercise | dedupe=d11c1b3bd99f89fe]",
+          "source_sha256": "ae3ac0c1267d86feefaf7fc4bc5832a5c4ac64c0a97c3c3b749067f6a2077ce9",
+          "verified_steps": [
+            "○。由互餘關係，\\(\\cos70^\\circ=\\sin20^\\circ\\)、\\(\\sin70^\\circ=\\cos20^\\circ\\)，相除得到 \\(\\tan20^\\circ\\)。"
+          ],
+          "assessment": true
+        },
+        {
+          "example": 2101236,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 觀念澄清3 [source_type=chapter_exercise | dedupe=8ec1767ddc5f2f68]",
+          "source_sha256": "6d8b6bdd87d42da900a15a19b801f4d13c19f5eac6904f960ad734e583c8c69d",
+          "verified_steps": [
+            "×。恒等式為 \\(\\sin^210^\\circ+\\cos^210^\\circ=1\\)，不能把同角的 \\(10^\\circ\\) 換成 \\(20^\\circ\\)。"
+          ],
+          "assessment": true
+        },
+        {
+          "example": 2101237,
+          "skill": "gh_BasicTrigonometricIdentities",
+          "source_label": "10習題 觀念澄清4 [source_type=chapter_exercise | dedupe=281740fa4a5db113]",
+          "source_sha256": "8278c3bc1c8922091fc94404e7aff5dd78d5cab9aee4578db0bb8beea2abda4e",
+          "verified_steps": [
+            "○。\\(\\sin80^\\circ=\\cos10^\\circ\\)，所以平方和為 1。"
+          ],
           "assessment": true
         },
         {
@@ -423,45 +424,47 @@
           "verified_steps": [
             "×。夾住 \\(A\\) 角的是 \\(b,c\\)，面積為 \\(bc\\sin A/2\\)。"
           ],
-          "aliases": [
-            {
-              "example": 2101327,
-              "skill": "gh_SineRule",
-              "source_label": "12習題 觀念澄清2 [source_type=chapter_exercise | dedupe=ec8b0f8ea3513249]",
-              "source_sha256": "b87234ebbd6101a10e57094e1f0dc5717bf12751a17877b78b7a532656564a0d",
-              "verified_steps": [
-                "×。三角為 \\(40^\\circ,60^\\circ,80^\\circ\\)；由正弦定理，邊長比是這三角的正弦比，而非角度比。"
-              ]
-            },
-            {
-              "example": 2101328,
-              "skill": "gh_SineRule",
-              "source_label": "12習題 觀念澄清3 [source_type=chapter_exercise | dedupe=dd62ff825ae2611f]",
-              "source_sha256": "15fb321da455584e821114a054ff238f34a60d335dd569512d5cf504c608d605",
-              "verified_steps": [
-                "○。由擴充正弦定理，\\(a=2R\\sin A=2\\cdot5\\cdot\\sin30^\\circ=5\\)。"
-              ]
-            },
-            {
-              "example": 2101329,
-              "skill": "gh_CosineRule",
-              "source_label": "12習題 觀念澄清4 [source_type=chapter_exercise | dedupe=1839871d33d48b5c]",
-              "source_sha256": "332e5c1552e36dbe1b127c3fea6b8feb59484244dc840fc247452e42768d9fe8",
-              "verified_steps": [
-                "×。\\(A\\) 為鈍角故 \\(\\cos A<0\\)，由餘弦定理得 \\(a^2=b^2+c^2-2bc\\cos A>b^2+c^2\\)。"
-              ]
-            },
-            {
-              "example": 2101330,
-              "skill": "gh_CosineRule",
-              "source_label": "12習題 觀念澄清5 [source_type=chapter_exercise | dedupe=8c5353f136c70321]",
-              "source_sha256": "b2fd93631b573cf1973345dae146f5d2effab15d925237b308a5baefe7280ad9",
-              "verified_steps": [
-                "○。最大邊為 7，而 \\(7^2=49<5^2+6^2=61\\)，最大角為銳角。"
-              ]
-            }
-          ],
           "group_prompt": "判斷下列敘述是否正確（對的打「○」，錯的打「×」）。",
+          "assessment": true
+        },
+        {
+          "example": 2101327,
+          "skill": "gh_SineRule",
+          "source_label": "12習題 觀念澄清2 [source_type=chapter_exercise | dedupe=ec8b0f8ea3513249]",
+          "source_sha256": "b87234ebbd6101a10e57094e1f0dc5717bf12751a17877b78b7a532656564a0d",
+          "verified_steps": [
+            "×。三角為 \\(40^\\circ,60^\\circ,80^\\circ\\)；由正弦定理，邊長比是這三角的正弦比，而非角度比。"
+          ],
+          "assessment": true
+        },
+        {
+          "example": 2101328,
+          "skill": "gh_SineRule",
+          "source_label": "12習題 觀念澄清3 [source_type=chapter_exercise | dedupe=dd62ff825ae2611f]",
+          "source_sha256": "15fb321da455584e821114a054ff238f34a60d335dd569512d5cf504c608d605",
+          "verified_steps": [
+            "○。由擴充正弦定理，\\(a=2R\\sin A=2\\cdot5\\cdot\\sin30^\\circ=5\\)。"
+          ],
+          "assessment": true
+        },
+        {
+          "example": 2101329,
+          "skill": "gh_CosineRule",
+          "source_label": "12習題 觀念澄清4 [source_type=chapter_exercise | dedupe=1839871d33d48b5c]",
+          "source_sha256": "332e5c1552e36dbe1b127c3fea6b8feb59484244dc840fc247452e42768d9fe8",
+          "verified_steps": [
+            "×。\\(A\\) 為鈍角故 \\(\\cos A<0\\)，由餘弦定理得 \\(a^2=b^2+c^2-2bc\\cos A>b^2+c^2\\)。"
+          ],
+          "assessment": true
+        },
+        {
+          "example": 2101330,
+          "skill": "gh_CosineRule",
+          "source_label": "12習題 觀念澄清5 [source_type=chapter_exercise | dedupe=8c5353f136c70321]",
+          "source_sha256": "b2fd93631b573cf1973345dae146f5d2effab15d925237b308a5baefe7280ad9",
+          "verified_steps": [
+            "○。最大邊為 7，而 \\(7^2=49<5^2+6^2=61\\)，最大角為銳角。"
+          ],
           "assessment": true
         },
         {
