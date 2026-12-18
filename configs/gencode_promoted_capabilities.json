@@ -5474,8 +5474,8 @@
       }
     },
     "general_high.trigonometry_generalized_angles": {
-      "approved_by": "葉士瑋",
-      "bundle_sha256": "4fe40762e3b8f3c92ec5a1a623925bfb88fa44515a21f6fed46b8786f660b1e1",
+      "approved_by": "admin",
+      "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
       "capabilities": [
         "axis_trig_table",
         "calculator_sine_cosine_pair",
@@ -6804,13 +6804,13 @@
       },
       "package_files": {
         "__init__.py": "1d13ffb8617e38bf58cad6a0c8511ef29c0fc4fbb4d0525819bf57c8ea5d065a",
-        "domain.py": "7a1a22c501776c07dbccd1d122ad701ce56352f6c08425cbc898c5de9d3dfe53"
+        "domain.py": "8d2c0f0315b304ea3b4a1ade3cbed04e28516828301e80e909b857be8094571b"
       },
       "package_import": "core.domain.promoted.gh_math2_unit11_trigonometry",
       "package_name": "gh_math2_unit11_trigonometry",
       "proposal_id": "gh-math2-u11-visual-candidate-v2",
-      "proposal_revision": "7a1a22c501776c07dbccd1d122ad701ce56352f6c08425cbc898c5de9d3dfe53",
-      "registry_revision": "promoted-4fe40762e3b8",
+      "proposal_revision": "8d2c0f0315b304ea3b4a1ade3cbed04e28516828301e80e909b857be8094571b",
+      "registry_revision": "promoted-496d6b581c3b",
       "skill_bindings": {
         "gh_ConversionBetweenRectangularAndPolarCoordinates": {
           "allowed_operations": [
