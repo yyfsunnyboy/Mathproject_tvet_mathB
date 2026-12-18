@@ -80,8 +80,17 @@ def test_skill_catalog_links_are_clickable(client, sid, curriculum, volume, chap
     listing = client.get("/dashboard", query_string=query)
     assert listing.status_code == 200
     assert "nav_chapter=" in listing.get_data(as_text=True)
-    links = read(client.get("/practice/" + sid, query_string={
-        "nav_" + key: value for key, value in query.items() if key != "view"}))
+    page = client.get("/practice/" + sid, query_string={
+        "nav_" + key: value for key, value in query.items() if key != "view"})
+    html = page.get_data(as_text=True)
+    # Desktop uses named grid cells. The breadcrumb must be part of the header,
+    # not a separate child that auto-places after the scratchpad.
+    header = html.index('<div class="practice-header-block">')
+    crumb = html.index('<nav class="practice-breadcrumbs"')
+    title = html.index('id="skill-title"', header)
+    assert header < crumb < title
+    assert html.count('<nav class="practice-breadcrumbs"') == 1
+    links = read(page)
     assert [label for _, _, label in links] == [labels[0], volume, chapter, labels[1]]
     assert [mark for _, mark, _ in links] == [None, None, None, "page"]
     assert all(client.get(href).status_code == 200 for href, _, _ in links)
