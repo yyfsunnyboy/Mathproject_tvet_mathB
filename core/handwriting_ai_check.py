@@ -1317,7 +1317,21 @@ def build_handwriting_check_response(
 
     process_correct = normalized["process_correct"]
     verified_arithmetic_error = None
-    if str(ctx.skill_id).startswith("vh_數學B4_") and confidence >= LOW_CONFIDENCE_THRESHOLD:
+    math3a_u01_guard = bool(
+        ctx.question_uid
+        and ctx.skill_id in {
+            "gh_DefinitionOfRadianMeasure",
+            "gh_ArcLengthAndAreaOfASector",
+            "gh_TrigonometricRatiosInRadians",
+        }
+        and (
+            re.fullmatch(r"m3a_u01_[a-z0-9_]+", ctx.problem_type_id)
+            or re.fullmatch(r"src_21013(?:4[3-9]|[5-7][0-9])", ctx.component_id)
+        )
+    )
+    if (
+        str(ctx.skill_id).startswith("vh_數學B4_") or math3a_u01_guard
+    ) and confidence >= LOW_CONFIDENCE_THRESHOLD:
         # Vision can put the actual equation in recognized_latex/raw text
         # while recognized_steps contains only the final line or a summary.
         raw = ai_result if isinstance(ai_result, dict) else {}
@@ -1422,6 +1436,23 @@ def build_handwriting_check_response(
     final_correct = deterministic_final_answer_check(
         normalized["normalized_answer"], ctx, checker=checker
     )
+    if math3a_u01_guard and verified_arithmetic_error is not None:
+        return {
+            **normalized,
+            "completion_state": "needs_process_revision",
+            "is_correct": False,
+            "final_answer_correct": final_correct,
+            "process_correct": False,
+            "first_error_step": verified_arithmetic_error,
+            "error_type": "arithmetic",
+            "feedback": (
+                f"辨識到第 {verified_arithmetic_error} 行的等式不成立。"
+                "如果辨識無誤，請修正該行，再按一次 AI 檢查。"
+            ),
+            "should_record_attempt": False,
+            "is_blank": False,
+            "vision_invoked": True,
+        }
     if final_correct is None:
         return {
             **normalized,
