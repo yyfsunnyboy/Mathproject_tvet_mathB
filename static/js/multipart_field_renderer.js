@@ -18,6 +18,10 @@
         const cq = payload || {};
         const contract = cq.answer_contract || {};
         const parts = Array.isArray(contract.parts) ? contract.parts : [];
+        // These two symbolic remainder fields use the exact-text grader for f(c),
+        // but they are math input, not prose. Keep the grading contract intact.
+        const symbolicRemainder = cq.skill_id === "vh_數學B1_RemainderTheorem"
+            && cq.problem_type_id === "remainder_theorem_state_symbolic";
         const fromParts = parts
             .filter((part) => part && (part.key || part.field_key))
             .map((part, index) => ({
@@ -26,7 +30,8 @@
                 label: String(part.display_label || part.label || part.prompt || part.key || part.field_key || `欄位 ${index + 1}`),
                 prompt: String(part.display_label || part.label || part.prompt || part.key || part.field_key || `欄位 ${index + 1}`),
                 group_label: String(part.group_label || ""),
-                input_type: String(part.input_type || "text"),
+                input_type: symbolicRemainder && /^(?:part_1|part_2)$/.test(String(part.key || part.field_key))
+                    && !part.input_type ? "math_expression" : String(part.input_type || "text"),
                 canvas: part.canvas && typeof part.canvas === "object" ? part.canvas : null,
                 choices: Array.isArray(part.choices) ? part.choices : [],
                 checker: String(part.checker || part.checker_key || ""),
@@ -130,6 +135,7 @@
 
     function controlKind(part) {
         const checker = String((part && (part.checker || part.checker_key)) || "").toLowerCase();
+        if (part?.input_type === "math_expression") return "expression";
         if (["text_checker", "text_short_checker"].includes(checker)) return "text";
         const expected = String((part && part.expected_answer) || "");
         if (checker.includes("inequality") || /[<>≤≥]|\\le|\\ge/.test(expected)) return "inequality";
