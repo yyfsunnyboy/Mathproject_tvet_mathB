@@ -56,12 +56,35 @@ def _example_label(number: str) -> str:
     return f"例題{int(number)}"
 
 
+_MATH3A_ARCH_ANCHOR = "general_3A_section_in_class_practice_009_017"
+_MATH3A_ARCH_STEM = "7c31b26ed6dce17808bc5f8b9867cd80a14fb1584e9525623151ffb458e4b4c1"
+_MATH3A_ARCH_EXAMPLE_STEM = "7bdf73bc6b6513b3daed4617f2a525ccf70816c9a7fe3a1ae6ae776577f423b9"
+_MATH3A_ARCH_FIGURE = "0e6a765a442fb6f34c9ede309e9a9f0069e1b32d97b6314c6a5b3f3db0f91e64"
+
+
+def _reviewed_math3a_arch(text: str, notes: Any) -> bool:
+    anchor = _notes_dict(notes).get("question_anchor")
+    return (
+        isinstance(anchor, dict)
+        and anchor.get("anchor_id") == _MATH3A_ARCH_ANCHOR
+        and hashlib.sha256(text.encode("utf-8")).hexdigest() == _MATH3A_ARCH_STEM
+    )
+
+
 def detect_source_dependency(problem_text: Any, notes: Any, source_description: Any = "") -> dict[str, Any]:
     """Classify the row's relation to an example without touching any other row."""
     text = str(problem_text or "")
     recorded = _notes_dict(notes).get("source_dependency")
     recorded = recorded if isinstance(recorded, dict) and recorded.get("kind") == "continues_example" else None
     cues = sorted({_example_label(m.group(1)) for m in _CONTINUES_EXAMPLE_RE.finditer(text)})
+    if not recorded and _reviewed_math3a_arch(text, notes):
+        return {
+            "kind": "continues_example",
+            "example_title": _example_label("8"),
+            "evidence": "hash_bound_math3a_u01_continuation",
+            "stem_cues": cues,
+            "status": "pending",
+        }
     linked = _LINKED_EXAMPLE_RE.search(str(source_description or ""))
     if not recorded and not cues:
         if linked:
@@ -82,7 +105,8 @@ def detect_source_dependency(problem_text: Any, notes: Any, source_description: 
 
 def has_source_dependency_signal(problem_text: Any, notes: Any) -> bool:
     """Cheap pre-check so rows without any continuation evidence never pay for a lookup."""
-    if _CONTINUES_EXAMPLE_RE.search(str(problem_text or "")):
+    text = str(problem_text or "")
+    if _CONTINUES_EXAMPLE_RE.search(text) or _reviewed_math3a_arch(text, notes):
         return True
     return '"source_dependency"' in str(notes or "") if isinstance(notes, str) else "source_dependency" in _notes_dict(notes)
 
@@ -174,7 +198,30 @@ def resolve_source_dependency(
         needs.append(NEED_FIGURE)
         if image_assets_for is None:
             from core.question_image_assets import list_student_image_assets_from_notes as image_assets_for
-        assets = list(image_assets_for(example.get("notes")) or [])
+        if found.get("evidence") == "hash_bound_math3a_u01_continuation":
+            if base["provenance"]["example_problem_text_sha256"] != _MATH3A_ARCH_EXAMPLE_STEM:
+                return {**base, "status": STATUS_BLOCKED, "reason": "reviewed_example_changed"}
+            # Use the matched (b) crop already on the continuation, not the
+            # full worked example's panel or its solution.
+            from core.question_image_assets import (
+                extract_raw_image_assets_from_notes, normalize_question_asset_relpath,
+                production_question_asset_relpath,
+            )
+
+            reviewed_paths = set()
+            for entry in extract_raw_image_assets_from_notes(row.get("notes")):
+                if entry.get("sha256") == _MATH3A_ARCH_FIGURE:
+                    for key in ("path", "display_path"):
+                        path = normalize_question_asset_relpath(entry.get(key) or "")
+                        if path:
+                            reviewed_paths.update((path, production_question_asset_relpath(path)))
+            assets = [
+                asset for asset in image_assets_for(row.get("notes")) or []
+                if (path := normalize_question_asset_relpath(asset.get("path") or ""))
+                and path in reviewed_paths
+            ]
+        else:
+            assets = list(image_assets_for(example.get("notes")) or [])
         if not assets:
             return {**base, "needs": needs, "status": STATUS_BLOCKED, "reason": "example_figure_missing"}
     fingerprint = hashlib.sha256(json.dumps([setup, [a.get("path") for a in assets]], ensure_ascii=False).encode("utf-8")).hexdigest()

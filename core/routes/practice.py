@@ -4940,6 +4940,25 @@ def check_answer():
             attempt_context=attempt_ctx,
         )
 
+    # The two Math3A U01 coterminal-angle questions are reviewed select-all,
+    # not ordinary choice or an unordered mathematical solution-set field.
+    from core.math3a_u01_source_gate import (
+        grade_reviewed_math3a_u01_multiselect, is_reviewed_math3a_u01_multiselect,
+    )
+    if is_reviewed_math3a_u01_multiselect(skill_id, current):
+        from core.general_high_practice_policy import general_high_stage_routes
+        correct_set = grade_reviewed_math3a_u01_multiselect(
+            raw_choice_submission, current, general_high_stage_routes(skill_id),
+        )
+        if correct_set is None:
+            return jsonify({"correct": False, "error_code": "MATH3A_U01_CHOICE_NOT_AVAILABLE",
+                            "result": "此題目前無法判分，請重新出題。"}), 409
+        return _emit_check_result(
+            question_uid, skill_id,
+            {"correct": correct_set, "result": "答對了！" if correct_set else "選項不正確，請重新確認。"},
+            attempt_context=attempt_ctx,
+        )
+
     # Choice questions are graded by normalized label (A/B/C/...), not raw string.
     if _is_choice_question(current):
         choices = current.get("choices") or current.get("options") or []

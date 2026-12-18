@@ -1,0 +1,205 @@
+{
+  "skill_id": "gh_ArcLengthAndAreaOfASector",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 18,
+  "components": [
+    {
+      "component_id": "src_2101347",
+      "textbook_example_id": 2101347,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_direct_sector",
+      "domain_operation": "m3a_u01_direct_sector",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101347/generate.py"
+    },
+    {
+      "component_id": "src_2101353",
+      "textbook_example_id": 2101353,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_infer_angle_from_arc",
+      "domain_operation": "m3a_u01_infer_angle_from_arc",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101353/generate.py"
+    },
+    {
+      "component_id": "src_2101354",
+      "textbook_example_id": 2101354,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_01_task",
+      "domain_operation": "m3a_u01_worksheet_01_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101354/generate.py"
+    },
+    {
+      "component_id": "src_2101361",
+      "textbook_example_id": 2101361,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_14_task",
+      "domain_operation": "m3a_u01_worksheet_14_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101361/generate.py"
+    },
+    {
+      "component_id": "src_2101362",
+      "textbook_example_id": 2101362,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_three_equal_tangent_circles",
+      "domain_operation": "m3a_u01_three_equal_tangent_circles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101362/generate.py"
+    },
+    {
+      "component_id": "src_2101363",
+      "textbook_example_id": 2101363,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_earth_arc_and_radius",
+      "domain_operation": "m3a_u01_earth_arc_and_radius",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101363/generate.py"
+    },
+    {
+      "component_id": "src_2101364",
+      "textbook_example_id": 2101364,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_pointed_arch_arc",
+      "domain_operation": "m3a_u01_pointed_arch_arc",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101364/generate.py"
+    },
+    {
+      "component_id": "src_2101367",
+      "textbook_example_id": 2101367,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_two_unequal_tangent_circles",
+      "domain_operation": "m3a_u01_two_unequal_tangent_circles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101367/generate.py"
+    },
+    {
+      "component_id": "src_2101368",
+      "textbook_example_id": 2101368,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_rolling_wheel_first_contact",
+      "domain_operation": "m3a_u01_rolling_wheel_first_contact",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101368/generate.py"
+    },
+    {
+      "component_id": "src_2101369",
+      "textbook_example_id": 2101369,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_pointed_arch_shaded_area",
+      "domain_operation": "m3a_u01_pointed_arch_shaded_area",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101369/generate.py"
+    },
+    {
+      "component_id": "src_2101372",
+      "textbook_example_id": 2101372,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_04_task",
+      "domain_operation": "m3a_u01_worksheet_04_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101372/generate.py"
+    },
+    {
+      "component_id": "src_2101373",
+      "textbook_example_id": 2101373,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_08_task",
+      "domain_operation": "m3a_u01_worksheet_08_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101373/generate.py"
+    },
+    {
+      "component_id": "src_2101374",
+      "textbook_example_id": 2101374,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_09_task",
+      "domain_operation": "m3a_u01_worksheet_09_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101374/generate.py"
+    },
+    {
+      "component_id": "src_2101375",
+      "textbook_example_id": 2101375,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_10_task",
+      "domain_operation": "m3a_u01_worksheet_10_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101375/generate.py"
+    },
+    {
+      "component_id": "src_2101376",
+      "textbook_example_id": 2101376,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_12_task",
+      "domain_operation": "m3a_u01_worksheet_12_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101376/generate.py"
+    },
+    {
+      "component_id": "src_2101377",
+      "textbook_example_id": 2101377,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_13_task",
+      "domain_operation": "m3a_u01_worksheet_13_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101377/generate.py"
+    },
+    {
+      "component_id": "src_2101378",
+      "textbook_example_id": 2101378,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_15_task",
+      "domain_operation": "m3a_u01_worksheet_15_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101378/generate.py"
+    },
+    {
+      "component_id": "src_2101379",
+      "textbook_example_id": 2101379,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_16_task",
+      "domain_operation": "m3a_u01_worksheet_16_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101379/generate.py"
+    }
+  ]
+}

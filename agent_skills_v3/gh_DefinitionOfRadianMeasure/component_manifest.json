@@ -1,0 +1,161 @@
+{
+  "skill_id": "gh_DefinitionOfRadianMeasure",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 14,
+  "components": [
+    {
+      "component_id": "src_2101343",
+      "textbook_example_id": 2101343,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_degree_to_radian",
+      "domain_operation": "m3a_u01_degree_to_radian",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101343/generate.py"
+    },
+    {
+      "component_id": "src_2101344",
+      "textbook_example_id": 2101344,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_radian_to_degree",
+      "domain_operation": "m3a_u01_radian_to_degree",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101344/generate.py"
+    },
+    {
+      "component_id": "src_2101345",
+      "textbook_example_id": 2101345,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_signed_both_directions",
+      "domain_operation": "m3a_u01_signed_both_directions",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101345/generate.py"
+    },
+    {
+      "component_id": "src_2101346",
+      "textbook_example_id": 2101346,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_coterminal_multiselect",
+      "domain_operation": "m3a_u01_coterminal_multiselect",
+      "presentation_mode": "multi_choice",
+      "answer_type": "multi_choice",
+      "source_kind": "example",
+      "generate_py": "components/src_2101346/generate.py"
+    },
+    {
+      "component_id": "src_2101348",
+      "textbook_example_id": 2101348,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_closest_degree",
+      "domain_operation": "m3a_u01_closest_degree",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101348/generate.py"
+    },
+    {
+      "component_id": "src_2101349",
+      "textbook_example_id": 2101349,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_degree_to_radian",
+      "domain_operation": "m3a_u01_degree_to_radian",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101349/generate.py"
+    },
+    {
+      "component_id": "src_2101350",
+      "textbook_example_id": 2101350,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_radian_to_degree",
+      "domain_operation": "m3a_u01_radian_to_degree",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101350/generate.py"
+    },
+    {
+      "component_id": "src_2101351",
+      "textbook_example_id": 2101351,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_conversion_table",
+      "domain_operation": "m3a_u01_conversion_table",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101351/generate.py"
+    },
+    {
+      "component_id": "src_2101352",
+      "textbook_example_id": 2101352,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_coterminal_multiselect",
+      "domain_operation": "m3a_u01_coterminal_multiselect",
+      "presentation_mode": "multi_choice",
+      "answer_type": "multi_choice",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101352/generate.py"
+    },
+    {
+      "component_id": "src_2101355",
+      "textbook_example_id": 2101355,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_02_task",
+      "domain_operation": "m3a_u01_worksheet_02_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101355/generate.py"
+    },
+    {
+      "component_id": "src_2101356",
+      "textbook_example_id": 2101356,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_03_task",
+      "domain_operation": "m3a_u01_worksheet_03_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101356/generate.py"
+    },
+    {
+      "component_id": "src_2101357",
+      "textbook_example_id": 2101357,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_05_task",
+      "domain_operation": "m3a_u01_worksheet_05_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101357/generate.py"
+    },
+    {
+      "component_id": "src_2101358",
+      "textbook_example_id": 2101358,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_06_task",
+      "domain_operation": "m3a_u01_worksheet_06_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101358/generate.py"
+    },
+    {
+      "component_id": "src_2101359",
+      "textbook_example_id": 2101359,
+      "status": "verified",
+      "problem_type_id": "m3a_u01_worksheet_07_task",
+      "domain_operation": "m3a_u01_worksheet_07_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101359/generate.py"
+    }
+  ]
+}

@@ -132,6 +132,15 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
                 or hashlib.sha256(current_solution.encode("utf-8")).hexdigest() != solution_repair.get("previous_sha256")
                 or math_fidelity_issues(replacement) or private_use_symbols(replacement)):
             return None
+    stem_repair = spec.get("problem_text_repair")
+    if stem_repair is not None:
+        # Unlike inferred normalization, a stem repair changes givens. Both
+        # the exact old stem and the reviewed PDF/Word pair must match.
+        if not isinstance(stem_repair, str) or review.get("pdf_sha256") != pdf_hash:
+            return None
+        stem_repair = stem_repair.strip()
+        if not stem_repair or math_fidelity_issues(stem_repair) or private_use_symbols(stem_repair):
+            return None
     ignored = set(spec.get("misattributed_pictures") or [])
     if ignored:
         evidence = notes.get("source_evidence") or {}
@@ -159,6 +168,11 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
         }
         _record(notes, kind="reviewed_exact_skill", before=previous_skill,
                 after=target_skill, source_hash=docx_hash, confidence=1.0)
+    if stem_repair:
+        setattr(row, "problem_text", stem_repair)
+        notes.setdefault("raw_problem_backup", stem)
+        _record(notes, kind="reviewed_exact_problem_text_repair", before=stem,
+                after=stem_repair, source_hash=docx_hash, confidence=1.0)
     if solution_repair:
         setattr(row, "detailed_solution", replacement)
         _record(notes, kind="reviewed_exact_solution_repair", before=current_solution,
@@ -461,7 +475,7 @@ def review_and_heal_rows(
             row, notes, reviewed_sources[scope], docx_hash=docx_hash, pdf_hash=pdf_hash,
             page_count=len(pages), allowed_skills=allowed_skills,
         )
-        # A hash-verified repair may have replaced the imported solution.
+        # A hash-verified repair may have replaced the imported stem or solution.
         stem = str(getattr(row, "problem_text", "") or "")
         solution = str(getattr(row, "detailed_solution", "") or "")
         fidelity = ((reviewed_page, "verified_exact_source_stem") if reviewed_page else

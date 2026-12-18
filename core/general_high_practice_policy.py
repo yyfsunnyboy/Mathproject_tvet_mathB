@@ -128,7 +128,8 @@ def _available_late_stage_profiles():
 
 
 def _is_late_source_id(value):
-    return 2101215 <= value < 2101350
+    # The completed Math2 reimport ends at 2101342; Math3A starts immediately after it.
+    return 2101215 <= value <= 2101342
 
 
 def is_late_math2_candidate_component(skill_id, component_id):
@@ -449,6 +450,11 @@ def general_high_preview_enabled(skill_id: str) -> bool:
             if not plugin.source_valid(skill_id, entry):
                 return False
         elif entry.get("profile_plugin") or not _math2_middle_sources_valid(skill_id, entry):
+            return False
+    elif entry.get("reviewed_math3a_u01"):
+        from core.math3a_u01_source_gate import DOMAIN, live_math3a_u01_sources_match
+
+        if entry["domain"] != DOMAIN or not live_math3a_u01_sources_match():
             return False
     elif "sources" not in entry:
         return True

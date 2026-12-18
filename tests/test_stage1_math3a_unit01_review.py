@@ -73,6 +73,6 @@ def test_math3a_unit01_review_catalogue_is_complete_and_scoped():
     entry = next(x for x in json.loads(p.read_text(encoding="utf-8"))["sources"] if
                  (x["curriculum"], x["volume"], x["chapter"]) == ("general", volume, chapter))
     assert len(entry["regions"]) == 16
-    assert len(entry["verified_stems"]) == 8
+    assert len(entry["verified_stems"]) == 9
     assert not set(entry["regions"]) & set(entry["verified_stems"])
     assert set(entry["regions"]) | set(entry["verified_stems"]) <= set(source["titles"])

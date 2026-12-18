@@ -4741,6 +4741,18 @@ def _phase1_from_descriptive_domain_analyzer(
         fixed_domain = ""
     if fixed_domain and not str(fixed_domain).startswith("statistics."):
         return None
+    # Until its own domain is promoted, do not let numeric givens about
+    # arcs in the verified Math3A U01 source scope fall into statistics.
+    if (
+        textbook_row.get("source_curriculum") == "general"
+        and textbook_row.get("source_volume") == "\u6578\u5b783A"
+        and textbook_row.get("source_chapter") == "\u55ae\u51431 \u5f27\u5ea6\u91cf"
+        and skill_id in {
+            "gh_DefinitionOfRadianMeasure", "gh_ArcLengthAndAreaOfASector",
+            "gh_TrigonometricRatiosInRadians",
+        }
+    ):
+        return None
 
     example_id = int(textbook_row.get("id") or 0)
     analysis = analyze_textbook_row(textbook_row, presentation_mode=presentation_mode)
