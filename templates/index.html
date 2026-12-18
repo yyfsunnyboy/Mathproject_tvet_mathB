@@ -3579,7 +3579,7 @@ span[style*="粗細"],
 }
 
 </style>
-    {% if practice_crumbs %}<link rel="stylesheet" href="{{ url_for('static', filename='css/practice_breadcrumbs.css') }}">{% endif %}
+    {% if practice_crumbs %}<link rel="stylesheet" href="{{ url_for('static', filename='css/practice_breadcrumbs.css') }}?v=2">{% endif %}
 </head>
 
 <body data-practice-skill-id="{{ skill_id or '' }}"{% if chapter_review %} class="chapter-review-page"{% endif %}>
@@ -3596,8 +3596,8 @@ span[style*="粗細"],
                 此為展示頁面，AI 助教與 AI 批改功能需登入後使用。
             </div>
             {% endif %}
-            {% include 'partials/practice_breadcrumbs.html' %}
             <div class="practice-header-block">
+            {% include 'partials/practice_breadcrumbs.html' %}
             {% if chapter_assessment %}
             <div class="chapter-review-status-line" id="chapter-assessment-header">
                 <strong id="skill-title">本章自我評量</strong>
