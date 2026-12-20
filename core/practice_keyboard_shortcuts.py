@@ -56,6 +56,20 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     math3a_u01 = skill in _MATH3A_U01_SKILLS and bool(
         re.fullmatch(r"m3a_u01_[a-z0-9_]+", str(question.get("problem_type_id") or ""))
     )
+    from core.math3a_u02_candidate_runtime import enabled as u02_enabled, is_question as is_u02
+
+    if is_u02(question) and u02_enabled():
+        contract = question.get("answer_contract") or {}
+        if _response_modes(question, contract) & _NO_KEYBOARD or question.get("graded") is False:
+            return []
+        # Chosen by answer format (not values or endpoint direction).
+        checkers = {contract.get("checker"), *(p.get("checker") for p in contract.get("parts") or ())}
+        groups = ["angle"]
+        if "pi_interval_checker" in checkers:
+            groups.extend(("relation", "interval"))
+        if "pi_set_checker" in checkers:
+            groups.append("set_braces")
+        return groups
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

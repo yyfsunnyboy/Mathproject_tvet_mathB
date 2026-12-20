@@ -347,6 +347,11 @@ def _catalog():
 
 
 def general_high_chapter_preview(volume: str, chapter: str):
+    from core.math3a_u02_candidate_runtime import catalog as math3a_u02_catalog
+
+    candidate = math3a_u02_catalog()
+    if candidate and (volume, chapter) == (candidate["volume"], candidate["unit"]):
+        return candidate
     for unit in _profiles():
         if unit["volume"] == volume and unit["unit"] == chapter and (unit.get("chapter_only") or any(
             general_high_preview_enabled(sid) for sid in unit["skills"]
@@ -363,6 +368,11 @@ def checked_general_high_worksheet(unit):
     rows = TextbookExample.query.filter_by(
         source_curriculum=unit["curriculum"], source_volume=unit["volume"], source_chapter=unit["unit"]
     ).all()
+    if unit.get("isolated_math3a_u02_candidate"):
+        from core.math3a_u02_candidate_runtime import catalog
+        if catalog() is not unit:
+            raise ValueError("Unverified isolated Math3A U02 workbook")
+        return tuple(unit["worksheet"])
     if unit.get("chapter_only"):
         return _checked_math2_preview_slots(unit, rows)
     labels = {}
@@ -439,6 +449,10 @@ def general_high_preview_enabled(skill_id: str) -> bool:
 
     if not str(skill_id).startswith("gh_") or not has_app_context() or is_guest_demo():
         return False
+    from core.math3a_u02_candidate_runtime import SKILLS, staged
+
+    if skill_id in SKILLS and staged(skill_id)[0]:
+        return True
     entry = _catalog().get(skill_id)
     if not entry or entry.get("reference_only_skill"):
         return False
@@ -583,6 +597,10 @@ def _late_heron_prerequisite_enabled(skill_id: str) -> bool:
 def general_high_stage_routes(skill_id: str):
     if not general_high_preview_enabled(skill_id):
         return {}
+    from core.math3a_u02_candidate_runtime import SKILLS, staged
+
+    if skill_id in SKILLS and (trial_routes := staged(skill_id)[0]):
+        return trial_routes
     routes = dict(_validated_routes(skill_id)[0])
     if _late_heron_prerequisite_enabled(skill_id):
         from core import general_high_math2_u12_heron_prerequisite as heron
@@ -599,4 +617,8 @@ def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
 
         if mastery_type == heron.MASTERY and _late_heron_prerequisite_enabled(skill_id):
             return heron.OPERATION
+    from core.math3a_u02_candidate_runtime import SKILLS, staged
+
+    if skill_id in SKILLS and (operations := staged(skill_id)[1]):
+        return operations.get(mastery_type, mastery_type)
     return _validated_routes(skill_id)[1].get(mastery_type, mastery_type)

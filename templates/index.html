@@ -6406,6 +6406,23 @@ span[style*="粗細"],
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
         }
 
+        function isMath3AU02CandidateScratchpadFigure(payload) {
+            // Isolated V3 trial: only single given calculation figures. Keep the
+            // graph bank for select-all and all choice images in question media.
+            const positions = {2101411: '10', 2101413: '12', 2101414: '13',
+                               2101415: '14', 2101417: '17'};
+            const source = Number(payload?.textbook_example_id);
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(CHAPTER_ASSESSMENT?.isolated_math3a_u02_candidate && positions[source]
+                && payload.skill_id === 'gh_SineAndCosineFunctionGraphs'
+                && payload.component_id === 'src_' + source
+                && payload.problem_type_id === 'm3a_u02_worksheet_' + positions[source] + '_task'
+                && spec?.kind === 'image' && spec.usage === 'practice_scratchpad_background'
+                && !isChoiceQuestionPayload(payload)
+                && !isDrawingQuestion(payload) && !isVectorDrawingCheckQuestion(payload)
+                && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
+        }
+
         function renderB4ReadingFigure(payload, allowGeneralHighChoiceGallery = false) {
             const skill = String(payload && payload.skill_id || '');
             const host = document.getElementById('question-media-container');
@@ -7921,7 +7938,7 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (isMath3ARadianScratchpadFigure(data)) {
+                    if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;

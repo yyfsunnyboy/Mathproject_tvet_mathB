@@ -1324,6 +1324,8 @@ def _general_high_chapter_worksheet(unit):
     volume, chapter = unit["volume"], unit["unit"]
     here = url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos)
     context = dict(volume=volume, chapter=chapter, pos=pos, total=total, curriculum="general")
+    if unit.get("isolated_math3a_u02_candidate") is True:
+        context["isolated_math3a_u02_candidate"] = True
     if slot.get("reference_only"):
         from models import TextbookExample
         from core.question_image_assets import list_student_image_assets_from_notes
@@ -1428,7 +1430,8 @@ def _general_high_chapter_worksheet(unit):
     counters = (revisions.get(key) or "").ljust(total, "0")
     previous = alphabet.index(counters[pos - 1])
     generator_skill = slot.get("generator_skill", skill) if unit.get("chapter_only") else skill
-    module = import_module(f"skills.{generator_skill}")
+    isolated_u02 = unit.get("isolated_math3a_u02_candidate") is True
+    module = None if isolated_u02 else import_module(f"skills.{generator_skill}")
 
     def generate(revision):
         token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
@@ -1436,6 +1439,9 @@ def _general_high_chapter_worksheet(unit):
         if slot.get("late_math2_assessment"):
             from core.math2_late_chapter_v3 import generate_assessment
             return skill, generate_assessment(slot, seed)
+        if isolated_u02:
+            from core.math3a_u02_candidate_runtime import generate as generate_u02
+            return skill, generate_u02(skill, component, seed, operation=slot["type"])
         candidate = module.generate(component_id=component, seed=seed)
         if (candidate.get("component_id") != component
                 or candidate.get("problem_type_id") != slot["type"]
@@ -1459,7 +1465,9 @@ def _general_high_chapter_worksheet(unit):
     try:
         prepared = generate(previous)
         if request.method == "POST":
-            if request.form.get("action") != "regenerate":
+            if request.form.get("action") != "regenerate" or (
+                isolated_u02 and prepared[1].get("graded") is False
+            ):
                 return redirect(here, code=303)
             limit = len(alphabet) if slot.get("late_math2_assessment") else 9
             for offset in range(1, limit):
@@ -1469,7 +1477,9 @@ def _general_high_chapter_worksheet(unit):
                     session["chapter_assessment_revisions"] = revisions
                     return redirect(here, code=303)
             context["renew_notice"] = "目前沒有不同版本，保留這一題。"
-        context["assessment_can_regenerate"] = not fixed_tiling
+        context["assessment_can_regenerate"] = not fixed_tiling and not (
+            isolated_u02 and prepared[1].get("graded") is False
+        )
     except (TypeError, ValueError, RuntimeError, LookupError):
         current_app.logger.exception("General-high worksheet variant failed delivery")
         prepared = None
@@ -1496,6 +1506,8 @@ def _render_chapter_practice_index(context, prepared, label):
         "next_url": url_for("practice.chapter_self_practice", **args, item=pos + 1) if pos < total else "",
         "dashboard_url": url_for("dashboard", view="curriculum", curriculum=context.get("curriculum", "vocational"), volume=volume),
     }
+    if context.get("isolated_math3a_u02_candidate") is True:
+        chapter_mode["isolated_math3a_u02_candidate"] = True
     if not prepared:
         return render_template("index.html", chapter_assessment=chapter_mode, practice_crumbs=practice_crumbs,
                                chapter_question={"error": "本題暫時無法載入，請重新整理或前往下一題。"},
@@ -1558,7 +1570,13 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         return jsonify(graded=False, correct=None, result="參考解法",
                        reference_solution=[*solution, f"參考答案：{display}"])
     if general_question:
-        if (current.get("component_id") == "src_2101225"
+        from core.math3a_u02_candidate_runtime import grade as grade_u02, is_question as is_u02
+
+        if is_u02(current):
+            verdict = grade_u02(current, student_answer)
+            if verdict is None:
+                return jsonify(correct=False, graded=False, error_code="MATH3A_U02_CANDIDATE_NOT_AVAILABLE"), 409
+        elif (current.get("component_id") == "src_2101225"
                 and current.get("problem_type_id") == "gh_math2_trig_altitude_projection_select"
                 and current.get("answer_type") == "multi_choice"):
             from core.checkers.exact_multi_choice import exact_choice_set_matches
@@ -3748,6 +3766,27 @@ def next_question():
                     options = [cid for cid in b4_approved_components if cid != previous_component]
                     requested_component_id = review_source[1] if review_source else random.choice(options or list(b4_approved_components))
                     problem_type = b4_approved_components[requested_component_id]
+    from core.math3a_u02_candidate_runtime import SKILLS as U02_SKILLS, catalog as u02_catalog, generate as generate_u02
+
+    if skill_id in U02_SKILLS and u02_catalog() and not (request.args.get("chapter_review") or request.args.get("mistake_id")):
+        if not requested_component_id and not problem_type:
+            return _question_delivery_failure_response(skill_id, 0)
+        if not requested_component_id:
+            return _question_delivery_failure_response(skill_id, 0)
+        seed = request.args.get("gen_seed", type=int)
+        if seed is None:
+            seed = random.randrange(1_000_000_000)
+        try:
+            generated = generate_u02(skill_id, requested_component_id, seed, operation=problem_type or None)
+            if general_high_mastery_type:
+                generated.update(mastery_problem_type_id=general_high_mastery_type,
+                                 practice_stage=selected_stage["id"], practice_stage_review=bool(review_stage))
+            visible = _generated_skill_assessment_response(skill_id, generated)
+            if visible is not None:
+                return visible
+        except (ValueError, TypeError, RuntimeError, LookupError):
+            current_app.logger.exception("Math3A U02 isolated candidate failed delivery")
+        return _question_delivery_failure_response(skill_id, 1)
     if problem_type and not request.args.get("chapter_review") and not request.args.get("mistake_id"):
         from core.chapter_self_practice_legacy import assessment_candidates
         recovered = assessment_candidates(skill_id).get(str(problem_type))
@@ -4950,6 +4989,14 @@ def check_answer():
             {"correct": valid, "result": "答對了！" if valid else "選項不正確，請重新確認。"},
             attempt_context=attempt_ctx,
         )
+
+    from core.math3a_u02_candidate_runtime import grade as grade_u02, is_question as is_u02
+
+    if is_u02(current):
+        verdict = grade_u02(current, raw_choice_submission)
+        if verdict is None:
+            return jsonify(correct=False, graded=False, error_code="MATH3A_U02_CANDIDATE_NOT_AVAILABLE"), 409
+        return _emit_check_result(question_uid, skill_id, verdict, attempt_context=attempt_ctx)
 
     # The two Math3A U01 coterminal-angle questions are reviewed select-all,
     # not ordinary choice or an unordered mathematical solution-set field.
