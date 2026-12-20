@@ -884,11 +884,42 @@ _GH_CONTINUES_EXAMPLE_RE = re.compile(r"承\s*例題\s*(\d+)")
 _GH_LINKED_EXAMPLE_RE = re.compile(r"linked_example=([^|\]\s]+)")
 
 
-def _apply_confirmed_linked_example(row, notes: dict, title: str, example_title: str, entry: dict, summary: dict) -> None:
-    """Teacher-confirmed practice -> example link; a stem citing 承例題N must agree with it."""
+def _apply_confirmed_linked_example(row, notes: dict, title: str, example_title: str | None, entry: dict, summary: dict) -> None:
+    """Reviewed practice dependency; a stem citing 承例題N must agree with it."""
     desc = str(row.source_description or "")
     m = _GH_LINKED_EXAMPLE_RE.search(desc)
     previous = m.group(1) if m else None
+    if example_title is None:
+        binding = {"source": "general_high_source_skill_map", "map_id": entry.get("id"),
+                   "linked_example": None, "previous_linked_example": previous, "standalone": True}
+        cited = [f"例題{n}" for n in _GH_CONTINUES_EXAMPLE_RE.findall(str(row.problem_text or ""))]
+        if cited:
+            binding["conflict_with_stem"] = cited
+            notes["needs_review"] = True
+            notes["linked_example_binding"] = binding
+            summary.setdefault("link_conflicts", []).append(title)
+            return
+        inference = notes.pop("linked_example_inference", {}) or {}
+        clear_review = bool(inference.get("added_review_only"))
+        if clear_review:
+            notes["needs_review"] = bool(notes.get("visual_required_missing"))
+            if "needs_review_before_visual" in notes:
+                notes["needs_review_before_visual"] = False
+            notes["review_required_by_confidence"] = False
+            notes["import_confidence"] = inference.get("confidence_without_link_review", notes.get("import_confidence"))
+            binding["cleared_link_inference_review"] = True
+        suffix = re.search(r"\s*\[([^\[\]]*)\]\s*$", desc)
+        if suffix:
+            remaining = [part.strip() for part in suffix.group(1).split("|")]
+            remaining = [part for part in remaining if part and not part.startswith("linked_example=")
+                         and not (clear_review and part == "needs_review=true")]
+            desc = desc[:suffix.start()].rstrip() + (" [" + " | ".join(remaining) + "]" if remaining else "")
+        if (notes.get("source_dependency") or {}).get("kind") == "continues_example":
+            notes.pop("source_dependency", None)
+        row.source_description = desc
+        notes["linked_example_binding"] = binding
+        summary["linked"].append({"title": title, "from": previous, "to": None})
+        return
     if m:
         desc = desc[:m.start(1)] + example_title + desc[m.end(1):]
     elif desc.endswith("]"):
@@ -961,6 +992,7 @@ def apply_general_high_source_skill_map(
         }
         secondary = entry.get("secondary_skills") or {}
         linked = entry.get("linked_examples") or {}
+        standalone = set(entry.get("standalone_practices") or [])
         bad = sorted({s for s in entry["titles"].values() if s not in allowed}
                      | {s for ids in secondary.values() for s in ids if s not in allowed})
         if bad:
@@ -969,6 +1001,10 @@ def apply_general_high_source_skill_map(
         bad_links = sorted(t for t, ex in linked.items() if t not in entry["titles"] or ex not in entry["titles"])
         if bad_links:
             summary["error"] = f"linked_examples_not_in_map:{bad_links}"
+            break
+        bad_standalone = sorted((standalone - entry["titles"].keys()) | (standalone & linked.keys()))
+        if bad_standalone:
+            summary["error"] = f"standalone_practices_invalid:{bad_standalone}"
             break
         rows = TextbookExample.query.filter(
             TextbookExample.source_curriculum == "general",
@@ -982,6 +1018,8 @@ def apply_general_high_source_skill_map(
             notes = json.loads(row.notes) if row.notes else {}
             if title in linked:
                 _apply_confirmed_linked_example(row, notes, title, linked[title], entry, summary)
+            elif title in standalone:
+                _apply_confirmed_linked_example(row, notes, title, None, entry, summary)
             skill = entry["titles"].get(title)
             if skill is None:
                 notes["needs_review"] = True

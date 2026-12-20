@@ -149,9 +149,28 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
             if isinstance(p, dict) and p.get("location") == "stem" and p.get("expected", True)
         ]
         # Never mark a real attached figure, a new stem picture, or an unreviewed referent as optional.
-        if (notes.get("image_assets") or {p.get("sha256") for p in pictures} != ignored
+        assets = notes.get("image_assets") or []
+        # A verified false positive may already have been accepted by the PDF
+        # detector. Remove it only if every attached crop is individually named
+        # in the exact Word/PDF plus stem review, never on a label alone.
+        ignored_pdf = set(spec.get("misattributed_pdf_assets") or [])
+        if (bool(assets) != bool(ignored_pdf)
+                or (assets and (review.get("pdf_sha256") != pdf_hash
+                    or any(not isinstance(asset, dict) for asset in assets)
+                    or {asset.get("sha256") for asset in assets} != ignored_pdf))
+                or {p.get("sha256") for p in pictures} != ignored
                 or re.search(r"如圖|附圖|上圖|下圖|右圖|左圖|圖中", stem)):
             return None
+        if ignored_pdf:
+            notes.pop("image_assets", None)
+            notes["has_image"] = False
+            notes.pop("visual_status", None)
+            enrichment = notes.get("pdf_visual_enrichment")
+            if isinstance(enrichment, dict):
+                enrichment.update(result="reviewed_not_required", classification="not_required",
+                                  visual_bbox=None, visual_reason=spec["why"])
+            _record(notes, kind="reviewed_misattributed_pdf_crops", before=",".join(sorted(ignored_pdf)),
+                    after="", source_hash=pdf_hash, confidence=1.0)
         for picture in pictures:
             picture["expected"] = False
             picture["role"] = "misattributed_neighbor_figure"
