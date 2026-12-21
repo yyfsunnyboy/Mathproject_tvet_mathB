@@ -2204,6 +2204,81 @@
           "problem_text_repair": "如圖，菱形網由兩組等距離的平行線構成。格線上的五個交點標為 \\(O,A,B,P,Q\\)，令 \\(\\vec a=\\overrightarrow{OA}\\)、\\(\\vec b=\\overrightarrow{OB}\\)。試用 \\(\\vec a\\) 與 \\(\\vec b\\) 表示向量 \\(\\overrightarrow{PQ}\\)。"
         }
       }
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元10 二元一次聯立方程式",
+      "docx_sha256": "bcea2fe4be14acf4e488a860d015d9067b0d7142936521211fb299d3b3daf375",
+      "pdf_sha256": "cdd38b2efa37743d5ecfdbfdddbcf3e1341213a5ff7d3b7ef711d797fcb60cf0",
+      "verified_by": "unit-source-qa",
+      "verified_on": "2026-12-21",
+      "regions": {
+        "隨堂練習4": [
+          {
+            "page": 7,
+            "bbox": [
+              411,
+              103,
+              521,
+              266
+            ],
+            "why": "保留圖(a)長方形、圖(b)中空正方形與標籤，排除重複題幹及後續理論圖。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題10": {
+          "page": 15,
+          "stem_sha256": "4c7a88b52ac10864084c1c4c399b139337c8934c2516545d4e404b4a449eeffd",
+          "why": "PDF 第15頁核對已知行列式等於3，目標兩行的係數為 (3,2) 與 (5,-4)，公式短題不依賴圖。"
+        },
+        "隨堂練習10": {
+          "page": 15,
+          "stem_sha256": "a8c7a74c1676cdf057143e90a07eaddbe5a2cbd7860ddc94ab319eff721ad2dd",
+          "why": "PDF 第15頁核對已知行列式等於3，目標兩行的係數為 (1,-2) 與 (3,4)，公式短題不依賴圖。"
+        },
+        "10習題 基礎題7": {
+          "page": 21,
+          "stem_sha256": "e776cb8f3245e217c35b48c76c2e41d30e89625b64cd07cd71dcce97d090d199",
+          "why": "PDF 第21頁核對已知行列式等於2，目標第二行僅為原第二行的4倍。"
+        },
+        "隨堂練習8": {
+          "page": 12,
+          "stem_sha256": "21421e74435def5b542559688dff84d8d2d9f2c3c0d93c255e922e36fb495c42",
+          "why": "PDF 第12頁核對帶 k 的兩條方程及「恰有一組解」要求；第20頁為不同的習題。"
+        },
+        "例題4": {
+          "page": 6,
+          "stem_sha256": "5ade38066f261407a58ab0f5cc6da23b393069cc85fbe385bad09e4483681bb2",
+          "why": "PDF 第6頁安全帽僅裝飾，男女帽色與數量關係均已明示；Word 下一題的拼圖被誤列為本題所需。",
+          "misattributed_pictures": [
+            "ead7f53c3a1af7ba3a1947ce1c62a7b91b4d93163ec32b5c09a163ca2e73a640"
+          ],
+          "misattributed_pdf_assets": [
+            "3f2cb650a58c5f35fc430f71b32d31b823448e9782f6a5cc05899a02fd660f97"
+          ]
+        },
+        "隨堂練習3": {
+          "page": 6,
+          "stem_sha256": "60911dc1ae80130207f861c62913bc9f763ef683f47544af49d6472e626fdd1c",
+          "why": "PDF 第6頁只要求使用克拉瑪公式解題，兩條方程式完整；Word 相鄰圖片與外框均非解題資料。",
+          "misattributed_pictures": [
+            "80432876e91197d84f6868ffca5a9115f345b0bf79e5c9d3ed62f27c6ee18e18"
+          ],
+          "misattributed_pdf_assets": [
+            "327a2a39309b1468c891f07b920f25a0e8fa248ce2a6f12aecc61f5ce07882b3"
+          ]
+        },
+        "10習題 進階題9": {
+          "page": 22,
+          "stem_sha256": "a60a9f8967c6e1751482cab846fd3a34d73f4ec5b94dc4944ce98cebec0951f6",
+          "why": "PDF 第22頁第9題只有向量及面積條件，右下插畫屬第10題驢騾情境，不是平行四邊形圖。",
+          "misattributed_pictures": [
+            "af5ab27d8879ffca68c436d0752ff0b79c06ec487b505d53631084e1d1aae060"
+          ]
+        }
+      }
     }
   ]
 }
