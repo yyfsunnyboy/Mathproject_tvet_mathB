@@ -91,3 +91,36 @@ def test_fractional_log_operands_are_grouped_in_u06_variants():
             q = source.build(key, seed)
             for text in [q["question_text"], *q["reference_solution"]]:
                 assert not re.search(r"(?:\\)?log\s*\d+\s*/\s*\d+", text), (key, seed, text)
+
+
+@pytest.mark.parametrize(("entry", "expected"), [
+    ("log_{5}(125/25)", "1"),
+    ("log(1000000)", "6"),
+    ("log_{2}(2^40)", "40"),
+    ("log_{2}(1/(2^30))", "-30"),
+    ("log_{3}(3^20*37)-log_{3}(37)", "20"),
+    ("ln(49/9)", "2*ln(7)-2*ln(3)"),
+])
+def test_promoted_log_operands_preserve_exact_classroom_equivalences(entry, expected):
+    assert _check("scalar", entry, expected)
+
+
+@pytest.mark.parametrize("operand", ["37", "1/37", "2^25*37"])
+def test_bound_stops_before_trial_division_when_residual_exceeds_policy(monkeypatch, operand):
+    from core.domain.promoted.math3a_u06_logarithms.candidates import checkers
+
+    # Small test-only policy: observe refusals using ordinary classroom values.
+    monkeypatch.setattr(checkers, "MAX_LOG_FACTOR", 32)
+    calls = []
+    original = checkers.domain.rational_log_vector
+
+    def spy(value):
+        calls.append(value)
+        return original(value)
+
+    monkeypatch.setattr(checkers.domain, "rational_log_vector", spy)
+    assert _check("scalar", "log_{2}(32)", "5")
+    assert _check("scalar", "log_{2}(2^25)", "25")
+    assert not _check("scalar", f"ln({operand})", "0")
+    assert not _check("scalar", f"log_{{{operand}}}(1)", "0")
+    assert calls and all(max(value.numerator, value.denominator) <= 32 for value in calls)

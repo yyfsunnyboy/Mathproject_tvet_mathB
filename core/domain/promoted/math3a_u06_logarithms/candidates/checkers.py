@@ -16,6 +16,9 @@ MAX_DEPTH = 16
 MAX_STEPS = 160
 MAX_BITS = 160
 MAX_POWER = 40
+# At most about 500 odd trial divisors per numerator/denominator.
+MAX_LOG_FACTOR = 1_000_000
+_COMMON_LOG_PRIMES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31)
 
 NATURAL = "e"
 
@@ -178,6 +181,31 @@ def _reject(command):
     raise ParseError(f"unsupported command {command}")
 
 
+def _student_log_vector(value: Fraction) -> dict[int | str, Fraction]:
+    """Bound the work done by trial division on a submitted logarithm operand."""
+    numerator, denominator = value.numerator, value.denominator
+    if max(numerator, denominator) <= MAX_LOG_FACTOR:
+        return domain.rational_log_vector(value)
+
+    # Preserve ordinary powers of small bases even if the expanded integer
+    # exceeds the residual limit. Both operands already obey MAX_BITS.
+    vector = {}
+    for sign, part in ((1, numerator), (-1, denominator)):
+        for prime in _COMMON_LOG_PRIMES:
+            while part % prime == 0:
+                vector[prime] = vector.get(prime, Fraction(0)) + sign
+                part //= prime
+        if part > MAX_LOG_FACTOR:
+            raise ParseError("logarithm operand outside permitted factorization bounds")
+        if sign == 1:
+            numerator = part
+        else:
+            denominator = part
+
+    vector.update(domain.rational_log_vector(Fraction(numerator, denominator)))
+    return vector
+
+
 def _log_form(argument: Value, base: Value) -> Value:
     if not argument.denominator.is_constant() or not argument.numerator.is_constant():
         raise ParseError("logarithm argument must be a positive rational")
@@ -189,7 +217,7 @@ def _log_form(argument: Value, base: Value) -> Value:
         raise ParseError("logarithm argument must be positive")
     if base_value <= 0 or base_value == 1:
         raise ParseError("logarithm base must be positive and different from 1")
-    return Value(Form(0, domain.rational_log_vector(arg)), Form(0, domain.rational_log_vector(base_value)))
+    return Value(Form(0, _student_log_vector(arg)), Form(0, _student_log_vector(base_value)))
 
 
 def _natural_form(argument: Value) -> Value:
@@ -199,7 +227,7 @@ def _natural_form(argument: Value) -> Value:
     if arg <= 0:
         raise ParseError("logarithm argument must be positive")
     # ln(argument) / ln(e); denominator uses the formal symbol e.
-    return Value(Form(0, domain.rational_log_vector(arg)), Form(0, {NATURAL: Fraction(1)}))
+    return Value(Form(0, _student_log_vector(arg)), Form(0, {NATURAL: Fraction(1)}))
 
 
 class Parser:

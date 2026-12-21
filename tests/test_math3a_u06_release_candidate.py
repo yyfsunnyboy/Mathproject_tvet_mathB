@@ -58,7 +58,7 @@ def test_frozen_package_against_exact_replayed_sources(tmp_path):
         assert sum(map(len,smokes.values()))==76
         for row in rows:
             sid=row["id"]
-            for seed in (0,7):
+            for seed in range(40):
                 op=domain.planned_type(sid)
                 matrix=domain.build_source(seed=seed,domain_operation=op,constraints={"source_id":sid,"skill_id":row["skill_id"]})
                 result=domain.adapt_source(matrix,domain_operation=op)
