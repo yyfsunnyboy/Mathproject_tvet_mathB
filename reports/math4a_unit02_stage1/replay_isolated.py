@@ -198,4 +198,3 @@ print(json.dumps({
     "isolated_db_scope_unchanged": report["isolated_db_scope_unchanged"],
     "formal_db_unchanged": report["formal_db_unchanged"],
 }, ensure_ascii=False, indent=1))
-
