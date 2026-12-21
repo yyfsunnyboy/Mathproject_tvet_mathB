@@ -1010,9 +1010,11 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
 
     from core.math3a_u05_candidate_runtime import grade as grade_u05, is_verified_question as is_u05
 
-    verified_u05, verified_u04 = is_u05(trusted_question), is_u04(trusted_question)
+    from core.math3a_u06_candidate_runtime import grade as grade_u06, is_verified_question as is_u06
+
+    verified_u06, verified_u05, verified_u04 = (check(trusted_question) for check in (is_u06, is_u05, is_u04))
     # Do not treat drawings or table rows as scalar fields.
-    if not (verified_u05 or verified_u04) and contract.get("checker_key", contract.get("checker")) != "multi_part_answer_checker":
+    if not (verified_u06 or verified_u05 or verified_u04) and contract.get("checker_key", contract.get("checker")) != "multi_part_answer_checker":
         from core.math3a_u02_candidate_runtime import is_verified_released_question
 
         if (contract.get("source_checker") != "multi_part_answer_checker"
@@ -1024,8 +1026,8 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
     from core.math3a_u03_candidate_runtime import grade as grade_u03, is_verified_question as is_u03
 
     submitted = {key: value for key, _, _, value in fields}
-    if verified_u05 or verified_u04 or is_u03(trusted_question):
-        grade = grade_u05 if verified_u05 else grade_u04 if verified_u04 else grade_u03
+    if verified_u06 or verified_u05 or verified_u04 or is_u03(trusted_question):
+        grade = (grade_u06 if verified_u06 else grade_u05 if verified_u05 else grade_u04 if verified_u04 else grade_u03)
         verdict = grade(trusted_question, submitted)
         if verdict is None:
             return None
@@ -1972,6 +1974,20 @@ def _math3a_u05_tutor_answers(question):
     return tuple(hidden)
 
 
+def _math3a_u06_tutor_answers(question):
+    """Keep unsolved logarithm parts behind the normal tutor disclosure gate."""
+    from core.math3a_u06_candidate_runtime import is_verified_question
+
+    if not is_verified_question(question):
+        return ()
+    expected = question.get("correct_answer")
+    if not isinstance(expected, dict):
+        return ()
+    return tuple(str(expected[p["key"]]) for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if p.get("checker") in {"line", "scalar"} and isinstance(expected.get(p["key"]), (str, int, float))
+                 and not isinstance(expected[p["key"]], bool) and str(expected[p["key"]]).strip())
+
+
 _MATH3A_U04_COEFFICIENT_HINT = "\u5148\u627e\u632f\u5e45\uff1a\u5c07\u6b63\u5f26\u8207\u9918\u5f26\u7684\u4fc2\u6578\u5404\u81ea\u5e73\u65b9\u5f8c\u76f8\u52a0\uff0c\u518d\u958b\u6839\u865f\u3002"
 
 
@@ -2201,6 +2217,7 @@ def chat_ai():
     scoped_answers = () if full_solution_allowed(teaching_round, classify_tutor_intent(user_question)) else (
         _math3a_u01_tutor_answers(trusted_question) or _math3a_u03_tutor_answers(trusted_question)
         or _math3a_u04_tutor_answers(trusted_question) or _math3a_u05_tutor_answers(trusted_question)
+        or _math3a_u06_tutor_answers(trusted_question)
     )
     conversation_context = format_ai_context_for_prompt(requested_question_uid)
     from core.ai_conversation_context import get_context as get_ai_context

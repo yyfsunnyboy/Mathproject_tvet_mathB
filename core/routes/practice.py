@@ -1436,7 +1436,8 @@ def _general_high_chapter_worksheet(unit):
     isolated_u03 = unit.get("isolated_math3a_u03_candidate") is True
     isolated_u04 = unit.get("isolated_math3a_u04_candidate") is True
     isolated_u05 = unit.get("isolated_math3a_u05_candidate") is True
-    module = None if (isolated_u02 or isolated_u03 or isolated_u04 or isolated_u05) else import_module(f"skills.{generator_skill}")
+    isolated_u06 = unit.get("isolated_math3a_u06_candidate") is True
+    module = None if (isolated_u02 or isolated_u03 or isolated_u04 or isolated_u05 or isolated_u06) else import_module(f"skills.{generator_skill}")
 
     def generate(revision):
         token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
@@ -1444,6 +1445,9 @@ def _general_high_chapter_worksheet(unit):
         if slot.get("late_math2_assessment"):
             from core.math2_late_chapter_v3 import generate_assessment
             return skill, generate_assessment(slot, seed)
+        if isolated_u06:
+            from core.math3a_u06_candidate_runtime import generate as generate_u06
+            return skill, generate_u06(skill, component, seed, operation=slot["type"])
         if isolated_u05:
             from core.math3a_u05_candidate_runtime import generate as generate_u05
             return skill, generate_u05(skill, component, seed, operation=slot["type"])
@@ -1634,6 +1638,10 @@ def _grade_chapter_practice(current, student_answer, reference_only):
 
         from core.math3a_u04_candidate_runtime import is_verified_question as is_verified_u04
 
+        from core.math3a_u06_candidate_runtime import is_verified_question as is_verified_u06
+
+        if is_verified_u06(current):
+            return jsonify(graded=False, correct=None, result="參考解法", reference_solution=solution)
         from core.math3a_u05_candidate_runtime import is_verified_question as is_verified_u05
 
         if is_verified_u05(current):
@@ -1654,9 +1662,15 @@ def _grade_chapter_practice(current, student_answer, reference_only):
 
         from core.math3a_u04_candidate_runtime import grade as grade_u04, is_question as is_u04
 
+        from core.math3a_u06_candidate_runtime import grade as grade_u06, is_question as is_u06
+
         from core.math3a_u05_candidate_runtime import grade as grade_u05, is_question as is_u05
 
-        if is_u05(current):
+        if is_u06(current):
+            verdict = grade_u06(current, student_answer)
+            if verdict is None:
+                return jsonify(correct=False, graded=False, error_code="MATH3A_U06_CANDIDATE_NOT_AVAILABLE"), 409
+        elif is_u05(current):
             verdict = grade_u05(current, student_answer)
             if verdict is None:
                 return jsonify(correct=False, graded=False, error_code="MATH3A_U05_CANDIDATE_NOT_AVAILABLE"), 409
@@ -2089,6 +2103,7 @@ def _emit_check_result(
     record_progress: bool = True,
     attempt_context: dict[str, Any] | None = None,
     skip_practice_attempt: bool = False,
+    reveal_incorrect_answer: bool = True,
 ) -> Any:
     uid = str(question_uid or session.get("current_question_uid", "")).strip()
     out = dict(result)
@@ -2099,7 +2114,12 @@ def _emit_check_result(
     if isinstance(current_question, dict):
         from core.gencode.answer_grading import attach_correct_answer_feedback
 
-        out = attach_correct_answer_feedback(out, current_question)
+        if reveal_incorrect_answer:
+            out = attach_correct_answer_feedback(out, current_question)
+        else:
+            # Correct/incorrect status and diagnostic fields are public; the
+            # shared answer display would expose the solution before a retry.
+            out.setdefault("all_correct", out.get("correct") is True)
         worked = current_question.get("worked_solution") or {}
         if worked.get("kind") == "b1_remainder_factor":
             if (type(out.get("correct")) is bool and not out.get("system_error")
@@ -3881,11 +3901,14 @@ def next_question():
 
     from core.math3a_u05_candidate_runtime import SKILLS as U05_SKILLS, catalog as u05_catalog, generate as generate_u05
 
+    from core.math3a_u06_candidate_runtime import SKILLS as U06_SKILLS, catalog as u06_catalog, generate as generate_u06
+
     staged_math3a_generator = (
         generate_u02 if skill_id in U02_SKILLS and u02_catalog()
         else generate_u03 if skill_id in U03_SKILLS and u03_catalog()
         else generate_u04 if skill_id in U04_SKILLS and u04_catalog()
         else generate_u05 if skill_id in U05_SKILLS and u05_catalog()
+        else generate_u06 if skill_id in U06_SKILLS and u06_catalog()
         else None
     )
     if staged_math3a_generator and not (request.args.get("chapter_review") or request.args.get("mistake_id")):
@@ -5122,6 +5145,23 @@ def check_answer():
     from core.math3a_u03_candidate_runtime import grade as grade_u03, is_question as is_u03
 
     from core.math3a_u04_candidate_runtime import grade as grade_u04, is_question as is_u04
+
+    from core.math3a_u06_candidate_runtime import grade as grade_u06, is_question as is_u06
+
+    if is_u06(current):
+        verdict = grade_u06(current, raw_choice_submission)
+        if verdict is None:
+            return jsonify(correct=False, graded=False, error_code="MATH3A_U06_CANDIDATE_NOT_AVAILABLE"), 409
+        if verdict.get("correct") is False:
+            rows = verdict.get("per_part_results") or []
+            if len(rows) > 1:
+                status = {"correct": "\u6b63\u78ba", "missing_part": "\u5c1a\u672a\u586b\u5beb", "incorrect": "\u8acb\u518d\u6aa2\u67e5"}
+                verdict["result"] += " " + "\u3000".join(
+                    f"{row.get('label') or '(' + str(i) + ')'}\uff1a{status.get(row.get('reason'), status['incorrect'])}"
+                    for i, row in enumerate(rows, 1)
+                )
+        return _emit_check_result(question_uid, skill_id, verdict, attempt_context=attempt_ctx,
+                                  reveal_incorrect_answer=False)
 
     from core.math3a_u05_candidate_runtime import grade as grade_u05, is_question as is_u05
 

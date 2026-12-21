@@ -119,6 +119,15 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if "scalar" in checkers and str(question.get("component_id") or "") in {"src_2101509", "src_2101514", "src_2101522"}:
             return ["nth_root"]
         return []
+    from core.math3a_u06_candidate_runtime import is_verified_question as is_u06
+
+    if is_u06(question):
+        contract = question.get("answer_contract") or {}
+        parts = contract.get("parts") or ()
+        written = {p.get("checker") for p in parts if not p.get("choices")}
+        if question.get("graded") is False or not written - {"single_choice", "multi_choice", "true_false"}:
+            return []
+        return ["logarithm_line"] if "line" in written else ["logarithm_unit"]
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

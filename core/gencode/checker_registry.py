@@ -158,6 +158,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["math3a_u05_verified"],
         "module": "core.domain.promoted.math3a_u05_exponential_functions.domain",
     },
+    "math3a_u06_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_part", "short_answer"],
+        "equivalence_types": ["math3a_u06_verified"],
+        "module": "core.domain.promoted.math3a_u06_logarithms.domain",
+    },
     "ordered_inequality_checker": {
         "runtime_available": True,
         "answer_types": ["expression", "short_answer"],

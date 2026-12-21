@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_ChangeOfBaseFormula",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2101545",
+      "textbook_example_id": 2101545,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101545",
+      "domain_operation": "m3a_u06_src_2101545",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101545/generate.py"
+    },
+    {
+      "component_id": "src_2101547",
+      "textbook_example_id": 2101547,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101547",
+      "domain_operation": "m3a_u06_src_2101547",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101547/generate.py"
+    },
+    {
+      "component_id": "src_2101546",
+      "textbook_example_id": 2101546,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101546",
+      "domain_operation": "m3a_u06_src_2101546",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101546/generate.py"
+    },
+    {
+      "component_id": "src_2101548",
+      "textbook_example_id": 2101548,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101548",
+      "domain_operation": "m3a_u06_src_2101548",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101548/generate.py"
+    },
+    {
+      "component_id": "src_2101549",
+      "textbook_example_id": 2101549,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101549",
+      "domain_operation": "m3a_u06_src_2101549",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101549/generate.py"
+    },
+    {
+      "component_id": "src_2101550",
+      "textbook_example_id": 2101550,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101550",
+      "domain_operation": "m3a_u06_src_2101550",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101550/generate.py"
+    },
+    {
+      "component_id": "src_2101551",
+      "textbook_example_id": 2101551,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101551",
+      "domain_operation": "m3a_u06_src_2101551",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101551/generate.py"
+    }
+  ]
+}

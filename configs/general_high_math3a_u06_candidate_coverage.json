@@ -1,0 +1,180 @@
+{
+  "schema": "math3a_u06_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學3A",
+  "chapter": "單元6 對數與對數律",
+  "stage1_snapshot": {
+    "path": "instance/u06_verified_source/verified-stage1.json",
+    "sha256": "e818a94c54362773b08f00d3cf7557b174bc49a9bf54e78d4f0222d7a6df2b83",
+    "row_count": 38
+  },
+  "independent_audit": {
+    "path": "instance/u06_verified_source/independent-answer-audit.md",
+    "role": "independent human-verifiable answer and scope audit",
+    "pedagogical_categories_do_not_replace_skill_ids": true
+  },
+  "source": {
+    "docx_sha256": "66ebf540e9f6424bcd300a23c18cc398ea022fc0f5e7ab8ef0f7869b46340ed5",
+    "pdf_sha256": "220730edfc718457a50fa44e928a87ffc07b90db137b15550ec17b264d231443"
+  },
+  "canonical_skill_counts": {
+    "gh_DefinitionOfLogarithm": 10,
+    "gh_LogarithmicLaws": 12,
+    "gh_CommonLogarithmsAndApplications": 9,
+    "gh_ChangeOfBaseFormula": 7
+  },
+  "sources": {
+    "ex1": {"label": "例題1", "source_id": 2101523, "source_order": 1, "skill_id": "gh_DefinitionOfLogarithm", "stage": "basic", "operation": "m3a_u06_definition_values_with_zero", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "A"},
+    "pr1": {"label": "隨堂練習1", "source_id": 2101526, "source_order": 2, "skill_id": "gh_DefinitionOfLogarithm", "stage": "basic", "operation": "m3a_u06_definition_values_with_zero", "source_type": "in_class_practice", "linked_example": "例題1", "pedagogical_category": "A"},
+    "ex2": {"label": "例題2", "source_id": 2101524, "source_order": 3, "skill_id": "gh_DefinitionOfLogarithm", "stage": "basic", "operation": "m3a_u06_inverse_power_with_reciprocal", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "A"},
+    "pr2": {"label": "隨堂練習2", "source_id": 2101527, "source_order": 4, "skill_id": "gh_DefinitionOfLogarithm", "stage": "basic", "operation": "m3a_u06_inverse_power_direct_and_double", "source_type": "in_class_practice", "linked_example": "例題2", "pedagogical_category": "A"},
+    "ex3": {"label": "例題3", "source_id": 2101525, "source_order": 5, "skill_id": "gh_DefinitionOfLogarithm", "stage": "basic", "operation": "m3a_u06_common_log_product_and_quotient", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr3": {"label": "隨堂練習3", "source_id": 2101528, "source_order": 6, "skill_id": "gh_DefinitionOfLogarithm", "stage": "basic", "operation": "m3a_u06_common_log_product_and_quotient", "source_type": "in_class_practice", "linked_example": "例題3", "pedagogical_category": "B"},
+    "ex4": {"label": "例題4", "source_id": 2101533, "source_order": 7, "skill_id": "gh_LogarithmicLaws", "stage": "advanced", "operation": "m3a_u06_coefficient_combination_integer", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr4": {"label": "隨堂練習4", "source_id": 2101536, "source_order": 8, "skill_id": "gh_LogarithmicLaws", "stage": "advanced", "operation": "m3a_u06_coefficient_combination_fractional_arguments", "source_type": "in_class_practice", "linked_example": "例題4", "pedagogical_category": "B"},
+    "ex5": {"label": "例題5", "source_id": 2101534, "source_order": 9, "skill_id": "gh_LogarithmicLaws", "stage": "advanced", "operation": "m3a_u06_arithmetic_sequence_reverse_index", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr5": {"label": "隨堂練習5", "source_id": 2101537, "source_order": 10, "skill_id": "gh_LogarithmicLaws", "stage": "advanced", "operation": "m3a_u06_geometric_sequence_log_combination", "source_type": "in_class_practice", "linked_example": "例題5", "pedagogical_category": "B"},
+    "ex6": {"label": "例題6", "source_id": 2101535, "source_order": 11, "skill_id": "gh_LogarithmicLaws", "stage": "basic", "operation": "m3a_u06_reciprocal_log_product_and_radical", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr6": {"label": "隨堂練習6", "source_id": 2101538, "source_order": 12, "skill_id": "gh_LogarithmicLaws", "stage": "basic", "operation": "m3a_u06_three_base_chain_and_negative_fraction", "source_type": "in_class_practice", "linked_example": "例題6", "pedagogical_category": "B"},
+    "ex7": {"label": "例題7", "source_id": 2101545, "source_order": 13, "skill_id": "gh_ChangeOfBaseFormula", "stage": "advanced", "operation": "m3a_u06_arbitrary_base_product_quotient", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr7": {"label": "隨堂練習7", "source_id": 2101547, "source_order": 14, "skill_id": "gh_ChangeOfBaseFormula", "stage": "basic", "operation": "m3a_u06_same_base_quotient_exact_log", "source_type": "in_class_practice", "linked_example": "例題7", "pedagogical_category": "B"},
+    "ex8": {"label": "例題8", "source_id": 2101546, "source_order": 15, "skill_id": "gh_ChangeOfBaseFormula", "stage": "advanced", "operation": "m3a_u06_quadratic_exponential_substitution", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr8": {"label": "隨堂練習8", "source_id": 2101548, "source_order": 16, "skill_id": "gh_ChangeOfBaseFormula", "stage": "advanced", "operation": "m3a_u06_quadratic_exponential_substitution", "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_category": "B"},
+    "ex9": {"label": "例題9", "source_id": 2101552, "source_order": 17, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "advanced", "operation": "m3a_u06_tsunami_relative_height", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B"},
+    "pr9": {"label": "隨堂練習9", "source_id": 2101555, "source_order": 18, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "advanced", "operation": "m3a_u06_tsunami_absolute_height", "source_type": "in_class_practice", "linked_example": "例題9", "pedagogical_category": "B", "carried_relation": "I=1/2+log_2 H"},
+    "ex10": {"label": "例題10", "source_id": 2101553, "source_order": 19, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "advanced", "operation": "m3a_u06_log_linearization_and_relation_choice", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "B", "response": "line_and_single_choice"},
+    "pr10": {"label": "隨堂練習10", "source_id": 2101556, "source_order": 20, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "advanced", "operation": "m3a_u06_sound_model_affine_relation", "source_type": "in_class_practice", "linked_example": "例題10", "pedagogical_category": "B"},
+    "ex11": {"label": "例題11", "source_id": 2101554, "source_order": 21, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "basic", "operation": "m3a_u06_digit_count_three_parts", "source_type": "textbook_example", "linked_example": null, "pedagogical_category": "C"},
+    "pr11": {"label": "隨堂練習11", "source_id": 2101557, "source_order": 22, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "advanced", "operation": "m3a_u06_digit_count_and_leading_digit_four_parts", "source_type": "in_class_practice", "linked_example": "例題11", "pedagogical_category": "C"},
+    "tf1": {"label": "6習題 觀念澄清1", "source_id": 2101529, "source_order": 23, "skill_id": "gh_DefinitionOfLogarithm", "stage": "assessment", "operation": "m3a_u06_tf1", "source_type": "chapter_exercise", "linked_example": null},
+    "tf2": {"label": "6習題 觀念澄清2", "source_id": 2101539, "source_order": 24, "skill_id": "gh_LogarithmicLaws", "stage": "assessment", "operation": "m3a_u06_tf2", "source_type": "chapter_exercise", "linked_example": null},
+    "tf3": {"label": "6習題 觀念澄清3", "source_id": 2101540, "source_order": 25, "skill_id": "gh_LogarithmicLaws", "stage": "assessment", "operation": "m3a_u06_tf3", "source_type": "chapter_exercise", "linked_example": null},
+    "tf4": {"label": "6習題 觀念澄清4", "source_id": 2101549, "source_order": 26, "skill_id": "gh_ChangeOfBaseFormula", "stage": "assessment", "operation": "m3a_u06_tf4", "source_type": "chapter_exercise", "linked_example": null},
+    "tf5": {"label": "6習題 觀念澄清5", "source_id": 2101558, "source_order": 27, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "assessment", "operation": "m3a_u06_tf5", "source_type": "chapter_exercise", "linked_example": null},
+    "b1": {"label": "6習題 基礎題1", "source_id": 2101530, "source_order": 28, "skill_id": "gh_DefinitionOfLogarithm", "stage": "assessment", "operation": "m3a_u06_b1", "source_type": "basic_exercise", "linked_example": null},
+    "b2": {"label": "6習題 基礎題2", "source_id": 2101531, "source_order": 29, "skill_id": "gh_DefinitionOfLogarithm", "stage": "assessment", "operation": "m3a_u06_b2", "source_type": "basic_exercise", "linked_example": null},
+    "b3": {"label": "6習題 基礎題3", "source_id": 2101541, "source_order": 30, "skill_id": "gh_LogarithmicLaws", "stage": "assessment", "operation": "m3a_u06_b3", "source_type": "basic_exercise", "linked_example": null},
+    "b4": {"label": "6習題 基礎題4", "source_id": 2101542, "source_order": 31, "skill_id": "gh_LogarithmicLaws", "stage": "assessment", "operation": "m3a_u06_b4", "source_type": "basic_exercise", "linked_example": null},
+    "b5": {"label": "6習題 基礎題5", "source_id": 2101550, "source_order": 32, "skill_id": "gh_ChangeOfBaseFormula", "stage": "assessment", "operation": "m3a_u06_b5", "source_type": "basic_exercise", "linked_example": null},
+    "b6": {"label": "6習題 基礎題6", "source_id": 2101543, "source_order": 33, "skill_id": "gh_LogarithmicLaws", "stage": "assessment", "operation": "m3a_u06_b6", "source_type": "basic_exercise", "linked_example": null},
+    "b7": {"label": "6習題 基礎題7", "source_id": 2101559, "source_order": 34, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "assessment", "operation": "m3a_u06_b7", "source_type": "basic_exercise", "linked_example": null},
+    "b8": {"label": "6習題 基礎題8", "source_id": 2101560, "source_order": 35, "skill_id": "gh_CommonLogarithmsAndApplications", "stage": "assessment", "operation": "m3a_u06_b8", "source_type": "basic_exercise", "linked_example": null},
+    "a9": {"label": "6習題 進階題9", "source_id": 2101544, "source_order": 36, "skill_id": "gh_LogarithmicLaws", "stage": "assessment", "operation": "m3a_u06_a9", "source_type": "advanced_exercise", "linked_example": null},
+    "a10": {"label": "6習題 進階題10", "source_id": 2101551, "source_order": 37, "skill_id": "gh_ChangeOfBaseFormula", "stage": "assessment", "operation": "m3a_u06_a10", "source_type": "advanced_exercise", "linked_example": null},
+    "a11": {"label": "6習題 進階題11", "source_id": 2101532, "source_order": 38, "skill_id": "gh_DefinitionOfLogarithm", "stage": "assessment", "operation": "m3a_u06_a11", "source_type": "advanced_exercise", "linked_example": null}
+  },
+  "skills": {
+    "gh_DefinitionOfLogarithm": {
+      "basic": {
+        "definition_values_with_zero": ["ex1", "pr1"],
+        "inverse_power_with_reciprocal": ["ex2"],
+        "inverse_power_direct_and_double": ["pr2"],
+        "common_log_product_and_quotient": ["ex3", "pr3"]
+      },
+      "advanced": {},
+      "assessment": {
+        "tf1": ["tf1"],
+        "b1": ["b1"],
+        "b2": ["b2"],
+        "a11": ["a11"]
+      }
+    },
+    "gh_LogarithmicLaws": {
+      "basic": {
+        "reciprocal_log_product_and_radical": ["ex6"],
+        "three_base_chain_and_negative_fraction": ["pr6"]
+      },
+      "advanced": {
+        "coefficient_combination_integer": ["ex4"],
+        "coefficient_combination_fractional_arguments": ["pr4"],
+        "arithmetic_sequence_reverse_index": ["ex5"],
+        "geometric_sequence_log_combination": ["pr5"]
+      },
+      "assessment": {
+        "tf2": ["tf2"],
+        "tf3": ["tf3"],
+        "b3": ["b3"],
+        "b4": ["b4"],
+        "b6": ["b6"],
+        "a9": ["a9"]
+      }
+    },
+    "gh_ChangeOfBaseFormula": {
+      "basic": {
+        "same_base_quotient_exact_log": ["pr7"]
+      },
+      "advanced": {
+        "arbitrary_base_product_quotient": ["ex7"],
+        "quadratic_exponential_substitution": ["ex8", "pr8"]
+      },
+      "assessment": {
+        "tf4": ["tf4"],
+        "b5": ["b5"],
+        "a10": ["a10"]
+      }
+    },
+    "gh_CommonLogarithmsAndApplications": {
+      "basic": {
+        "digit_count_three_parts": ["ex11"]
+      },
+      "advanced": {
+        "tsunami_relative_height": ["ex9"],
+        "tsunami_absolute_height": ["pr9"],
+        "log_linearization_and_relation_choice": ["ex10"],
+        "sound_model_affine_relation": ["pr10"],
+        "digit_count_and_leading_digit_four_parts": ["pr11"]
+      },
+      "assessment": {
+        "tf5": ["tf5"],
+        "b7": ["b7"],
+        "b8": ["b8"]
+      }
+    }
+  },
+  "watch": {
+    "ex1_pr1_include_log_of_one": ["ex1", "pr1"],
+    "ex2_negative_exponent_reciprocal": ["ex2", "b2"],
+    "pr2_does_not_replace_reciprocal": ["pr2"],
+    "ex5_arithmetic_and_pr5_geometric_separate": ["ex5", "pr5"],
+    "pr9_carries_example9_relation": {"source": "pr9", "relation": "I=1/2+log_2 H", "answer": "2.8"},
+    "ex10_table_and_two_inputs": {"source": "ex10", "line": "y=x/2+1", "equivalent_line": "x-2y+2=0", "choice": "5", "table_is_input": false},
+    "pr10_denominator_and_line": {"source": "pr10", "denominator": "10^{-12}", "line": "y=10x+120"},
+    "pr11_four_answers": {"source": "pr11", "answers": ["72", "6", "40", "1"]},
+    "b8_first_nonzero_position": {"source": "b8", "answer": "5622", "method": "exact_integer_length"},
+    "a9_radical_base": {"source": "a9", "base": "sqrt(3)", "answer": "27"},
+    "a10_reciprocal_probabilities": {"source": "a10", "answer": "2"},
+    "a11_exact_log_and_invalid_root": {"source": "a11", "answer": "log_3 5", "rejected_substitution": "-9"}
+  },
+  "worksheet": [
+    {"position": 1, "local_key": "tf1", "skill_id": "gh_DefinitionOfLogarithm", "operation": "m3a_u06_tf1"},
+    {"position": 2, "local_key": "tf2", "skill_id": "gh_LogarithmicLaws", "operation": "m3a_u06_tf2"},
+    {"position": 3, "local_key": "tf3", "skill_id": "gh_LogarithmicLaws", "operation": "m3a_u06_tf3"},
+    {"position": 4, "local_key": "tf4", "skill_id": "gh_ChangeOfBaseFormula", "operation": "m3a_u06_tf4"},
+    {"position": 5, "local_key": "tf5", "skill_id": "gh_CommonLogarithmsAndApplications", "operation": "m3a_u06_tf5"},
+    {"position": 6, "local_key": "b1", "skill_id": "gh_DefinitionOfLogarithm", "operation": "m3a_u06_b1"},
+    {"position": 7, "local_key": "b2", "skill_id": "gh_DefinitionOfLogarithm", "operation": "m3a_u06_b2"},
+    {"position": 8, "local_key": "b3", "skill_id": "gh_LogarithmicLaws", "operation": "m3a_u06_b3"},
+    {"position": 9, "local_key": "b4", "skill_id": "gh_LogarithmicLaws", "operation": "m3a_u06_b4"},
+    {"position": 10, "local_key": "b5", "skill_id": "gh_ChangeOfBaseFormula", "operation": "m3a_u06_b5"},
+    {"position": 11, "local_key": "b6", "skill_id": "gh_LogarithmicLaws", "operation": "m3a_u06_b6"},
+    {"position": 12, "local_key": "b7", "skill_id": "gh_CommonLogarithmsAndApplications", "operation": "m3a_u06_b7"},
+    {"position": 13, "local_key": "b8", "skill_id": "gh_CommonLogarithmsAndApplications", "operation": "m3a_u06_b8"},
+    {"position": 14, "local_key": "a9", "skill_id": "gh_LogarithmicLaws", "operation": "m3a_u06_a9"},
+    {"position": 15, "local_key": "a10", "skill_id": "gh_ChangeOfBaseFormula", "operation": "m3a_u06_a10"},
+    {"position": 16, "local_key": "a11", "skill_id": "gh_DefinitionOfLogarithm", "operation": "m3a_u06_a11"}
+  ],
+  "chapter_behavior": {
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only",
+    "true_false_independent": true,
+    "dependent_subparts_grouped": true
+  },
+  "connection": {
+    "production_runtime": false,
+    "note": "Candidate only; runtime connection and publication are left for independent QA."
+  }
+}

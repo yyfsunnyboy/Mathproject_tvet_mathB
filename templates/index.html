@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u05-exponential-keys-17"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u06-logarithm-keys-18"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -6523,8 +6523,21 @@ span[style*="粗細"],
                 && spec?.kind === 'image' && spec.placement === 'stem');
         }
 
-        function math3AU05NativeChoicePart(payload) {
-            if (!isVerifiedMath3AU05Payload(payload) || !getChoiceItems(payload).length) return null;
+        function isVerifiedMath3AU06Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            const authorized = payload?.source_kind === 'gencode_isolated_candidate'
+                || (payload?.source_kind === 'gencode_promoted' && checker === 'math3a_u06_verified_answer_checker');
+            return Boolean(authorized
+                && ['gh_DefinitionOfLogarithm','gh_LogarithmicLaws','gh_ChangeOfBaseFormula',
+                    'gh_CommonLogarithmsAndApplications'].includes(payload.skill_id)
+                && source >= 2101523 && source <= 2101560 && Number.isInteger(source)
+                && payload.component_id === 'src_' + source && payload.problem_type_id === 'm3a_u06_src_' + source);
+        }
+
+        function math3ALiteralNativeChoicePart(payload) {
+            if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload))
+                || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
                 ? parts[0] : null;
@@ -6751,7 +6764,7 @@ span[style*="粗細"],
 
         function isMultiPartQuestion(payload) {
             const cq = payload || currentQuestion || {};
-            if (math3AU05NativeChoicePart(cq)) return false;
+            if (math3ALiteralNativeChoicePart(cq)) return false;
             if (isTableFillQuestion(cq)) return true;
             return resolveMultiPartFields(cq).length > 0;
         }
@@ -8454,20 +8467,20 @@ span[style*="粗細"],
             }
             questionChoices.style.display = '';
             questionChoices.classList.add('choice-list');
-            const unit5Part = math3AU05NativeChoicePart(payload);
-            const multiSelect = unit5Part?.checker === 'multi_choice'
+            const literalPart = math3ALiteralNativeChoicePart(payload);
+            const multiSelect = literalPart?.checker === 'multi_choice'
                 || String((payload && payload.presentation_mode) || '') === 'multi_choice';
             const selected = new Set();
             choices.forEach((choice, idx) => {
                 const rawText = extractChoiceText(choice).trim();
-                const nativeLabel = unit5Part && choice && typeof choice === 'object' ? String(choice.label || '') : '';
+                const nativeLabel = literalPart && choice && typeof choice === 'object' ? String(choice.label || '') : '';
                 const label = nativeLabel || extractChoiceLabel(choice, idx);
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'choice-option';
                 if (multiSelect) button.setAttribute('aria-pressed', 'false');
-                if (unit5Part?.checker === 'true_false') button.textContent = rawText;
-                else if (unit5Part && /^[1-9]$/.test(label)) {
+                if (literalPart?.checker === 'true_false') button.textContent = rawText;
+                else if (literalPart && /^[1-9]$/.test(label)) {
                     button.innerHTML = `<span class="choice-label">(${label})</span><span class="choice-text">${escapeHtml(rawText)}</span>`;
                 } else button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx, skillId);
                 button.addEventListener('click', () => {

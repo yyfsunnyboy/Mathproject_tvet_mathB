@@ -1,0 +1,117 @@
+{
+  "skill_id": "gh_DefinitionOfLogarithm",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 10,
+  "components": [
+    {
+      "component_id": "src_2101523",
+      "textbook_example_id": 2101523,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101523",
+      "domain_operation": "m3a_u06_src_2101523",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101523/generate.py"
+    },
+    {
+      "component_id": "src_2101526",
+      "textbook_example_id": 2101526,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101526",
+      "domain_operation": "m3a_u06_src_2101526",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101526/generate.py"
+    },
+    {
+      "component_id": "src_2101524",
+      "textbook_example_id": 2101524,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101524",
+      "domain_operation": "m3a_u06_src_2101524",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101524/generate.py"
+    },
+    {
+      "component_id": "src_2101527",
+      "textbook_example_id": 2101527,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101527",
+      "domain_operation": "m3a_u06_src_2101527",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101527/generate.py"
+    },
+    {
+      "component_id": "src_2101525",
+      "textbook_example_id": 2101525,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101525",
+      "domain_operation": "m3a_u06_src_2101525",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101525/generate.py"
+    },
+    {
+      "component_id": "src_2101528",
+      "textbook_example_id": 2101528,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101528",
+      "domain_operation": "m3a_u06_src_2101528",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101528/generate.py"
+    },
+    {
+      "component_id": "src_2101529",
+      "textbook_example_id": 2101529,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101529",
+      "domain_operation": "m3a_u06_src_2101529",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101529/generate.py"
+    },
+    {
+      "component_id": "src_2101530",
+      "textbook_example_id": 2101530,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101530",
+      "domain_operation": "m3a_u06_src_2101530",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101530/generate.py"
+    },
+    {
+      "component_id": "src_2101531",
+      "textbook_example_id": 2101531,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101531",
+      "domain_operation": "m3a_u06_src_2101531",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101531/generate.py"
+    },
+    {
+      "component_id": "src_2101532",
+      "textbook_example_id": 2101532,
+      "status": "verified",
+      "problem_type_id": "m3a_u06_src_2101532",
+      "domain_operation": "m3a_u06_src_2101532",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101532/generate.py"
+    }
+  ]
+}

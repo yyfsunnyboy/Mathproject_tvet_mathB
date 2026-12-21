@@ -123,6 +123,68 @@ def _public_contract(contract: Any) -> Any:
     return out
 
 
+_U06_READABLE_TABLE = re.compile(
+    r"\\\(\s*\\begin\{array\}\{[^\n{}]{1,50}\}(.*?)\\end\{array\}\s*\\\)", re.DOTALL,
+)
+_U06_CHOICE_GLYPHS = "\u2460\u2461\u2462\u2463\u2464"
+
+
+def _u06_logarithm_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    """Project literal choices and the exact E10/S10 writing controls."""
+    from core.math3a_u06_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    sid = source.get("textbook_example_id")
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") in {"true_false", "single_choice"} and parts[0].get("choices"):
+        # Preserve the checker tokens; A/B are not truth values for this unit.
+        out["choices"] = parts[0]["choices"]
+    if sid not in {2101553, 2101556, 2101557}:
+        return
+    for part in parts:
+        if part.get("checker") == "line":
+            part["input_type"] = "math_expression"
+    if sid != 2101553:
+        return
+    stem = out.get("question_text") or out.get("new_question_text") or ""
+    given = _U06_READABLE_TABLE.search(stem)
+    if given:
+        # Read the issued question's values, never a seed0 hardcoded row or a
+        # grading key. Unsupported syntax simply keeps the original TeX table.
+        rows = []
+        for row in re.split(r"\\\\", given.group(1)):
+            row = re.sub(r"\\hline\b", "", row).strip()
+            if row:
+                rows.append([cell.strip() for cell in row.split("&")])
+        if (len(rows) == 2 and all(len(row) == 6 and all(row) for row in rows)
+                and all(len(cell) <= 90 for row in rows for cell in row)):
+            if not out.get("table_data"):
+                out["table_data"] = {"type": "table", "interaction_mode": "readonly", "rows": rows,
+                                     "title": "\u5be6\u9a57\u8cc7\u6599", "show_caption": True}
+            for key in ("question_text", "new_question_text"):
+                if isinstance(out.get(key), str):
+                    out[key] = _U06_READABLE_TABLE.sub("", out[key], count=1)
+            stem = _U06_READABLE_TABLE.sub("", stem, count=1)
+    choice = next((p for p in parts if p.get("checker") == "single_choice"), None)
+    options = (choice or {}).get("choices") or []
+    if not (len(parts) == 2 and len(options) == 5 and all(isinstance(item, dict) and item.get("text") for item in options)):
+        return
+    has_printed_options = all(mark in stem for mark in _U06_CHOICE_GLYPHS)
+    if not has_printed_options:
+        appended = "\n" + "\n".join(f"{mark} {item['text']}" for mark,item in zip(_U06_CHOICE_GLYPHS, options))
+        for key in ("question_text", "new_question_text"):
+            if isinstance(out.get(key), str):
+                out[key] += appended
+    # Native HTML select labels cannot render MathJax; retain the formulas in
+    # the stem and put only their visible labels in the compact tap control.
+    choice["input_type"] = "select"
+    choice["choices"] = [{"label": str(i), "value": str(i), "text": mark}
+                         for i, mark in enumerate(_U06_CHOICE_GLYPHS, 1)]
+    out.pop("choices", None)
+    out.pop("choices_display", None)
+
+
 def student_question_payload(
     payload: dict[str, Any], *, keyboard_source: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -157,6 +219,8 @@ def student_question_payload(
             for key in ("question_text", "new_question_text"):
                 if isinstance(out.get(key), str):
                     out[key] = re.split(r"\n\s*[（(]1[）)]", out[key], maxsplit=1)[0].rstrip()
+
+    _u06_logarithm_fields(out, source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):
