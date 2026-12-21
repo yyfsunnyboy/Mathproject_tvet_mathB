@@ -23,6 +23,7 @@ def test_u04_keyboard_groups_only_for_verified_student_question(monkeypatch):
 
     q = _issued("ex1")
     monkeypatch.setattr(runtime, "is_verified_question", lambda data: data is q)
+    monkeypatch.setattr(runtime, "catalog", lambda: {"isolated_math3a_u04_candidate": True})
     assert keyboard_shortcut_groups(q) == ["superposition"]
     assert keyboard_shortcut_groups(dict(q)) is None
     assert "correct_answer" not in student_question_payload(q)
@@ -37,6 +38,7 @@ def test_u04_keyboard_groups_only_for_verified_student_question(monkeypatch):
 def test_u04_synthetic_work_reuses_verified_math_and_rejects_false_step(monkeypatch):
     q = _issued("b2")
     monkeypatch.setattr(runtime, "is_verified_question", lambda data: data is q)
+    monkeypatch.setattr(runtime, "catalog", lambda: {"isolated_math3a_u04_candidate": True})
     context = HandwritingCheckContext(
         skill_id=q["skill_id"], question_text=q["question_text"],
         problem_type_id=q["problem_type_id"], answer_contract=q["answer_contract"],
@@ -72,6 +74,7 @@ def test_u04_tutor_filters_partial_answer_and_reports_actual_missing_labels(monk
                                       _tutor_reply_compliance)
     q = _issued("b2")
     monkeypatch.setattr(runtime, "is_verified_question", lambda data: data is q)
+    monkeypatch.setattr(runtime, "catalog", lambda: {"isolated_math3a_u04_candidate": True})
     expected = q["correct_answer"]
     known = _math3a_u04_tutor_answers(q)
     assert known and _math3a_u04_tutor_answers(dict(q)) == ()

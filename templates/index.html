@@ -6479,19 +6479,22 @@ span[style*="粗細"],
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
         }
 
-        function isIsolatedMath3AU04FigurePayload(payload) {
+        function isVerifiedMath3AU04FigurePayload(payload) {
             const source = Number(payload?.textbook_example_id);
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
-            return Boolean(payload?.source_kind === 'gencode_isolated_candidate'
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            const authorized = payload?.source_kind === 'gencode_isolated_candidate'
+                || (payload?.source_kind === 'gencode_promoted' && checker === 'math3a_u04_verified_answer_checker');
+            return Boolean(authorized
                 && ['gh_SineAndCosineFunctionSuperposition', 'gh_UsingSuperpositionToFindExtrema'].includes(payload.skill_id)
                 && source > 0 && Number.isInteger(source) && payload.component_id === 'src_' + source
                 && /^m3a_u04_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && spec?.kind === 'image' && spec.usage === 'practice_scratchpad_background');
         }
 
-        function isMath3AU04CandidateScratchpadFigure(payload) {
+        function isMath3AU04ScratchpadFigure(payload) {
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
-            return Boolean(isIsolatedMath3AU04FigurePayload(payload)
+            return Boolean(isVerifiedMath3AU04FigurePayload(payload)
                 && spec.placement === 'stem_with_handwriting' && spec.handwriting_allowed === true
                 && !isChoiceQuestionPayload(payload)
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
@@ -6512,7 +6515,7 @@ span[style*="粗細"],
                 : kind === 'polygon' ? '題目用正多邊形' : '題目圖表';
             const wrap = document.createElement('div');
             wrap.className = 'question-visual b4-reading-figure';
-            if (isIsolatedMath3AU04FigurePayload(payload)) wrap.classList.add('math3a-u04-candidate-reading-figure');
+            if (isVerifiedMath3AU04FigurePayload(payload)) wrap.classList.add('math3a-u04-candidate-reading-figure');
             const verifiedRoundingPanels = isVerifiedMath3AU03FigurePayload(payload)
                 && payload.component_id === 'src_2101456' && images.length === 1
                 && payload.skill_id === 'gh_HalfAngleFormulas'
@@ -8044,7 +8047,7 @@ span[style*="粗細"],
                     );
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
-                        || isMath3AU04CandidateScratchpadFigure(data)) {
+                        || isMath3AU04ScratchpadFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -8065,7 +8068,7 @@ span[style*="粗細"],
                     } else {
                         const unit3Stem = isVerifiedMath3AU03FigurePayload(data)
                             && ghSpec?.kind === 'image' && ghSpec.placement === 'stem';
-                        const unit4Stem = isIsolatedMath3AU04FigurePayload(data) && ghSpec?.placement === 'stem';
+                        const unit4Stem = isVerifiedMath3AU04FigurePayload(data) && ghSpec?.placement === 'stem';
                         const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem || unit4Stem);
                         if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                             saveState();

@@ -1,6 +1,6 @@
 """Approved source pin / compiled-domain rehearsal, local SQLite only."""
 import json
-from hashlib import sha256
+import os
 from pathlib import Path
 
 from flask import Flask
@@ -38,6 +38,26 @@ def test_frozen_package_against_existing_accepted_asset_paths(tmp_path):
                      source_chapter=domain.PINS["chapter"],source_section=domain.PINS["section"],
                      notes=json.dumps({"question_anchor":anchor,"image_assets":assets})))
         db.session.commit()
+        bundle_path=os.environ.get("MATH3A_U04_APPROVED_LOCAL_BUNDLE")
+        if bundle_path:
+            # Explicitly activated only with the owner-reviewed hash bundle and scratch DB.
+            from core.gencode.reviewed_capability_promotion import promote_reviewed_workspace
+            from core.registry.promoted_capability_store import DEFAULT_PROMOTED_STORE
+            from shutil import copyfile
+
+            replay_store=tmp_path/"replayed_capability_store.json"
+            copyfile(DEFAULT_PROMOTED_STORE,replay_store)
+            outcome=promote_reviewed_workspace(bundle_path,teacher_approved=True,store_path=replay_store)
+            assert len(outcome["operations_executed"])==23
+            assert sum(outcome["operations_executed"].values())==56
+            assert set(outcome["skill_bindings"])=={row["skill_id"] for row in rows}
+            # Emit the actual registry result only to an explicitly chosen scratch artifact.
+            export=os.environ.get("MATH3A_U04_LOCAL_PROMOTED_STORE_OUTPUT")
+            if export:
+                output=Path(export).resolve()
+                assert output.is_relative_to(Path(os.environ["LOCALAPPDATA"]).resolve()/"Temp")
+                assert not output.exists()
+                output.write_bytes(replay_store.read_bytes())
         assert write_wrappers(tmp_path/"reviewed_facades")==28
         by_skill,ops,smokes,bindings=compile_sources()
         assert len(ops)==23 and set(by_skill)==set(bindings)

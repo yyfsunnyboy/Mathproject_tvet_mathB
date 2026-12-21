@@ -203,11 +203,12 @@ def is_verified_question(question):
 
 
 def grade(question,submitted):
-    if not is_verified_question(question):
+    profile=catalog() if is_question(question) else None
+    if not profile or not is_verified_question(question):
         return None
     from agent_domains_candidate.math3a_u04_superposition import checkers
 
-    if catalog().get("reviewed_math3a_u04_release"):
+    if profile.get("reviewed_math3a_u04_release"):
         from core.domain.promoted.math3a_u04_superposition.domain import grade_verified_details
         try:
             verdict,parts=grade_verified_details(question,submitted)
