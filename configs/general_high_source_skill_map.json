@@ -1276,6 +1276,69 @@
         "隨堂練習13": "例題13"
       },
       "taxonomy_note": "Preserve the four exact chapter Skills. The original workshop retains each assessment slot rather than a comprehensive catch-all. S14 is standalone probability reasoning; Q12 concerns sequential events with and without replacement and is kept separate from generic independent multiplication under the event ownership."
+    },
+    {
+      "id": "general_math4a_u08_three_variable_systems_exact_20261221",
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元8 三元一次聯立方程式",
+      "section": "8.三元一次聯立方程式",
+      "confirmed_by": "independent_u08_exact_word_pdf_source_audit",
+      "exact_source": {
+        "publisher": "longteng",
+        "count": 31,
+        "docx_sha256": "3cd748728351618503e9cfde438f32b256cde969f7317724286a7f324fb79560",
+        "pdf_sha256": "f4c5bb3b2c8dd8511de002110c079b4475b10fca8c58b0f6c126129789d64cba"
+      },
+      "titles": {
+        "例題1": "gh_AdditionSubtractionEliminationMethod",
+        "例題2": "gh_AdditionSubtractionEliminationMethod",
+        "例題3": "gh_AdditionSubtractionEliminationMethod",
+        "例題4": "gh_AdditionSubtractionEliminationMethod",
+        "例題5": "gh_AdditionSubtractionEliminationMethod",
+        "隨堂練習1": "gh_AdditionSubtractionEliminationMethod",
+        "隨堂練習2": "gh_AdditionSubtractionEliminationMethod",
+        "隨堂練習3": "gh_AdditionSubtractionEliminationMethod",
+        "隨堂練習4": "gh_AdditionSubtractionEliminationMethod",
+        "隨堂練習5": "gh_AdditionSubtractionEliminationMethod",
+        "8習題 基礎題1": "gh_AdditionSubtractionEliminationMethod",
+        "8習題 基礎題2": "gh_AdditionSubtractionEliminationMethod",
+        "例題6": "gh_GaussianElimination",
+        "例題7": "gh_GaussianElimination",
+        "例題8": "gh_GaussianElimination",
+        "例題9": "gh_GaussianElimination",
+        "例題10": "gh_GaussianElimination",
+        "隨堂練習6": "gh_GaussianElimination",
+        "隨堂練習7": "gh_GaussianElimination",
+        "隨堂練習8": "gh_GaussianElimination",
+        "隨堂練習9": "gh_GaussianElimination",
+        "隨堂練習10": "gh_GaussianElimination",
+        "隨堂練習11": "gh_GaussianElimination",
+        "8習題 觀念澄清1": "gh_AdditionSubtractionEliminationMethod",
+        "8習題 觀念澄清2": "gh_AdditionSubtractionEliminationMethod",
+        "8習題 觀念澄清3": "gh_GaussianElimination",
+        "8習題 基礎題3": "gh_GaussianElimination",
+        "8習題 基礎題4": "gh_GaussianElimination",
+        "8習題 進階題5": "gh_GaussianElimination",
+        "8習題 進階題6": "gh_GaussianElimination",
+        "8習題 進階題7": "gh_AdditionSubtractionEliminationMethod"
+      },
+      "standalone_practices": [
+        "隨堂練習6"
+      ],
+      "linked_examples": {
+        "隨堂練習1": "例題1",
+        "隨堂練習2": "例題2",
+        "隨堂練習3": "例題3",
+        "隨堂練習4": "例題4",
+        "隨堂練習5": "例題5",
+        "隨堂練習7": "例題6",
+        "隨堂練習8": "例題7",
+        "隨堂練習9": "例題8",
+        "隨堂練習10": "例題9",
+        "隨堂練習11": "例題10"
+      },
+      "taxonomy_note": "Keep model/application examples under the printed elimination section; U08 Q7 production rate is an applied system. The Gaussian Skill retains matrix-to-system conversions, rank/consistency and E10/S11 solving coefficients for linear combinations. T/F 1 and 2 assess solution structure under elimination; T/F 3 tests row swaps. No new Skill."
     }
   ]
 }

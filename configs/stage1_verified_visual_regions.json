@@ -6436,6 +6436,152 @@
           "problem_text_repair": "某飲料公司有甲、乙、丙三條生產線，其產量分別占總產量的 50％、30％、20％，且知此三條生產線的產品中分別有 \\(x\\)％、4％ 與 3％ 的瑕疵品。今任選一罐飲料，且在該罐飲料是瑕疵品的條件下，發現該飲料來自甲廠的機率為 \\(\\frac{25}{43}\\)，求 \\(x\\) 的值。"
         }
       }
+    },
+    {
+      "pdf_sha256": "f4c5bb3b2c8dd8511de002110c079b4475b10fca8c58b0f6c126129789d64cba",
+      "docx_sha256": "3cd748728351618503e9cfde438f32b256cde969f7317724286a7f324fb79560",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元8 三元一次聯立方程式",
+      "section": "8.三元一次聯立方程式",
+      "publisher": "longteng",
+      "verified_by": "Independent Math4A U08 Word/PDF source audit",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題5": [
+          {
+            "page": 6,
+            "bbox": [
+              368,
+              386,
+              516,
+              465
+            ],
+            "why": "教材題面單／雙／三球價目30、50、60元；不取用跨頁解答。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 2,
+          "stem_sha256": "7c6b202bed1b683cd17f21eea90ebb357af27db11d0c21bfc64813391bfd60b0",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "202cdbb27e11e1a4c66b899ed3dcd1a2ffd798d0f44be6187435c6684b5a6ecf",
+            "require_pdf_sha256": true,
+            "text": "將聯立方程式編號為\n\\(\\left \\{ \\begin{array}{l} 5x+3y+2z=19 \\\\ 3x+3y+z=13 \\\\ 2x+2y+z=10 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n首先，利用加減消去法先消去z：由\\(\\text{①}-\\text{③}\\times 2\\)，得\n\\(x-y=-1\\)，\t\\(\\text{④}\\)\n由\\(\\text{②}-\\text{③}\\)，得\n\\(x+y=3\\)。\t\\(\\text{⑤}\\)\n接著，再消去y：由\\(\\text{④}+\\text{⑤}\\)，得\n\\(2x=2\\)，\n解得\\(x=1\\)。最後，將\\(x=1\\)代入\\(\\text{⑤}\\)式，得\\(y=2\\)，再將\\(x=1,\\ y=2\\)代回\\(\\text{③}\\)式，得\\(z=4\\)。\n故聯立方程式的解為\\(x=1,\\ y=2,\\ z=4\\)。"
+          }
+        },
+        "例題2": {
+          "page": 3,
+          "stem_sha256": "24c4dbcf5022190e66056b6436234fc84a640d6bc2e0e932d041ee42abd7988c",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "2da665c2c66ec23e46e422312560df7cf5cff5ecc6f0fde2ceacb469bec3e5c8",
+            "require_pdf_sha256": true,
+            "text": "將聯立方程式編號為\n\\(\\left \\{ \\begin{array}{l} x-y+2z=3 \\\\ 3x-2y+5z=6 \\\\ 2x-5y+7z=10 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n首先，利用加減消去法先消去x：由\\(\\text{①}\\times 3-\\text{②}\\)，得\n\\(-y+z=3\\)，\t\\(\\text{④}\\)\n由\\(\\text{①}\\times 2-\\text{③}\\)，得\n\\(3y-3z=-4\\)。\t\\(\\text{⑤}\\)\n接著，再消去y：由\\(\\text{④}\\times 3+\\text{⑤}\\)，得\n\\(0z=5\\)（或\\(0=5\\)）。\n因為沒有任何實數z滿足上式，所以原聯立方程式無解。"
+          }
+        },
+        "例題3": {
+          "page": 4,
+          "stem_sha256": "65bffd02427b6d28bdc26f99492c2ce333329f1126e5064a2ded5d5bc95385bd",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "0dcedbd15e9d5808f39716e7667f93d2a41a9ebf6038b8f33e02d581c6597c4a",
+            "require_pdf_sha256": true,
+            "text": "將聯立方程式編號為\n\\(\\left \\{ \\begin{array}{l} x-y+2z=3 \\\\ 3x-2y+5z=6 \\\\ 2x-5y+7z=15 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n首先，利用加減消去法先消去x：由\\(\\text{①}\\times 3-\\text{②}\\)，得\n\\(-y+z=3\\)，\t\\(\\text{④}\\)\n由\\(\\text{①}\\times 2-\\text{③}\\)，得\n\\(3y-3z=-9\\)。\t\\(\\text{⑤}\\)\n接著，再消去y：由\\(\\text{④}\\times 3+\\text{⑤}\\)，得\n\\(0z=0\\)（或\\(0=0\\)）。\n因為任意實數z都滿足上式，所以令\\(z=t\\)代入\\(\\text{④}\\)式，得\n\\(y=-3+z=-3+t\\)，\n再將\\(y=-3+t,\\ z=t\\)代回\\(\\text{①}\\)式，得\n\\(x=3+y-2z=3+\\left ( { -3+t } \\right )-2t=-t\\)。\n因此，可得聯立方程式的解為\n\\(\\left \\{ \\begin{array}{l} x=-t \\\\ y=-3+t \\\\ z=t \\end{array} \\right.\\)，t為實數，\n即聯立方程式有無窮多組解。"
+          }
+        },
+        "例題4": {
+          "page": 5,
+          "stem_sha256": "c9a98961839e8a0eb964134dc005aee6eb6d425ef541999a76f4f6455d6d51f0",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "6134362f3b4197362c99226f6aad1965da508cd1e146aef1513a6a9c80160e6c",
+            "require_pdf_sha256": true,
+            "text": "將三點的坐標代入二次函數，可得\n\\(\\left \\{ \\begin{array}{l} a+b+c=5 \\\\ 4a+2b+c=3 \\\\ 9a+3b+c=7 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n首先，利用加減消去法先消去c：由\\(\\text{②}-\\text{①}\\)，得\n\\(3a+b=-2\\)，\t\\(\\text{④}\\)\n由\\(\\text{③}-\\text{②}\\)，得\n\\(5a+b=4\\)。\t\\(\\text{⑤}\\)\n接著，再消去b：由\\(\\text{⑤}-\\text{④}\\)，得\n\\(2a=6\\)，\n解得\\(a=3\\)。最後，將\\(a=3\\)代入\\(\\text{④}\\)式，得\\(b=-11\\)，再將\\(a=3,\\ b=-11\\)代回\\(\\text{①}\\)式，\n得\\(c=13\\)。\n故\\(a=3,\\ b=-11,\\ c=13\\)。\n像例題4這樣的題目，牛頓曾提出一個很漂亮的作法，可設通過\\(\\left ( { 1,\\ 5 } \\right ),\\ \\left ( { 2,\\ 3 } \\right ),\\ \\left ( { 3,\\ 7 } \\right )\\)三點的二次函數為\n\\(f\\left ( { x } \\right )=5+A\\left ( { x-1 } \\right )+B\\left ( { x-1 } \\right )\\left ( { x-2 } \\right )\\)，\n接著再利用\\(f\\left ( { 2 } \\right )=3\\)與\\(f\\left ( { 3 } \\right )=7\\)解出A與B的值，即可求出此二次函數。這樣的作法，稱作牛頓插值法。"
+          }
+        },
+        "例題5": {
+          "page": 6,
+          "stem_sha256": "5b91cc8b7450e6f0713e8268469a9c3a5fcbe3a4b632898841c782480df4abb5",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "0c131b1f3140f17c4a105698d09b78355c1b1450b445472921419f5d10a2d309",
+            "require_pdf_sha256": true,
+            "text": "設購買單球、雙球與三球的民眾分別為\\(x,\\ y,\\ z\\)人。由題意可列式得三元一次聯立方程式\n\\(\\left \\{ \\begin{array}{l} x+y+z=50 \\\\ x+2y+3z=100 \\\\ 30x+50y+60z=2310 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n將\\(\\text{③}\\)式\\(\\times \\frac { 1 } { 10 }\\)，得\n\\(3x+5y+6z=231\\)。\t\\(\\text{④}\\)\n首先，利用加減消去法先消去x：由\\(\\text{①}-\\text{②}\\)，得\n\\(-y-2z=-50\\)，\t\\(\\text{⑤}\\)\n由\\(\\text{②}\\times 3-\\text{④}\\)，得\n\\(y+3z=69\\)。\t\\(\\text{⑥}\\)\n接著，再消去y：由\\(\\text{⑤}+\\text{⑥}\\)，得\n\\(z=19\\)。\n最後，將\\(z=19\\)代入\\(\\text{⑤}\\)式，得\\(y=12\\)，再將\\(y=12,\\ z=19\\)代回\\(\\text{①}\\)式，得\\(x=19\\)。\n故購買單球、雙球與三球冰淇淋的民眾分別有19、12、19人。"
+          }
+        },
+        "例題6": {
+          "page": 13,
+          "stem_sha256": "37e57f7e6c74b2bca85b03888714562ba7b7c2fe007c1a0dded1e8cfbd057555",
+          "why": "核對第13頁最後階梯矩陣：代回第二式與第一式，還原未解析的方程式組及各式編號。",
+          "detailed_solution_repair": {
+            "previous_sha256": "3c1f085c9613f7daf9b2e49703078a902fed2bcffdce8ebdb3af7b4898eb62a5",
+            "require_pdf_sha256": true,
+            "text": "利用增廣矩陣計算如下：\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 1 \\\\ 3 & -1 & 0 & 0 \\\\ 0 & 2 & -3 & 0 \\end{array} \\right]\\) 　   \\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 1 \\\\ 0 & -4 & -3 & -3 \\\\ 0 & 2 & -3 & 0 \\end{array} \\right]\\)\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 1 \\\\ 0 & 1 & \\frac { 3 } { 4 } & \\frac { 3 } { 4 } \\\\ 0 & 2 & -3 & 0 \\end{array} \\right]\\)\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 1 \\\\ 0 & 1 & \\frac { 3 } { 4 } & \\frac { 3 } { 4 } \\\\ 0 & 0 & -\\frac { 9 } { 2 } & -\\frac { 3 } { 2 } \\end{array} \\right]\\)\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 1 \\\\ 0 & 1 & \\frac { 3 } { 4 } & \\frac { 3 } { 4 } \\\\ 0 & 0 & 1 & \\frac { 1 } { 3 } \\end{array} \\right]\\)。\n因為最後一個增廣矩陣所對應的聯立方程式為\n\\(\\left\\{\\begin{array}{l} x+y+z=1 \\\\ y+\\frac{3}{4}z=\\frac{3}{4} \\\\ z=\\frac{1}{3} \\end{array}\\right.\\)，依序記為①、②、③。\n所以將\\(z=\\frac { 1 } { 3 }\\)代入\\(\\text{②}\\)式，得\\(y=\\frac { 1 } { 2 }\\)，再將\\(y=\\frac { 1 } { 2 },\\ z=\\frac { 1 } { 3 }\\)代入\\(\\text{①}\\)式，得\\(x=\\frac { 1 } { 6 }\\)。\n故聯立方程式的解為\\(x=\\frac { 1 } { 6 },\\ y=\\frac { 1 } { 2 },\\ z=\\frac { 1 } { 3 }\\)。"
+          }
+        },
+        "例題7": {
+          "page": 14,
+          "stem_sha256": "ab924435ef0addb968a9d17ff47fd56c857de4d692f596e66fb7a9ab28f8728c",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "e0411c5eff260ddca81cf015173325a79e8cf734332dd7a769d39015c1da5637",
+            "require_pdf_sha256": true,
+            "text": "利用增廣矩陣計算如下﹕\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 2 \\\\ 1 & 2 & 1 & 3 \\\\ 2 & 5 & 2 & 5 \\end{array} \\right]\\)      \\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 2 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 3 & 0 & 1 \\end{array} \\right]\\)\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & 1 & 2 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 0 & 0 & -2 \\end{array} \\right]\\)。\n最後一個增廣矩陣所對應的聯立方程式為\n\\(\\left \\{ \\begin{array}{l} x+y+z=2 \\\\ y=1 \\\\ 0z=-2 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n因為沒有任何實數z能滿足\\(\\text{③}\\)式，所以原聯立方程式無解。\n由上面的解法可知：在增廣矩陣的化簡過程中，若某一列最右邊的數不為0，其餘的都是0，則原聯立方程式無解。"
+          }
+        },
+        "例題8": {
+          "page": 15,
+          "stem_sha256": "763fd0c15247541c3e69cff5788015ca639722d56cfd3ab0b39e87eaa8c93943",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "48dcc726f7b409056d671fcb86d8290d9f67cd3e559e5a3bb3d40b098fad9915",
+            "require_pdf_sha256": true,
+            "text": "利用增廣矩陣計算如下﹕\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & -2 & 1 \\\\ 2 & 3 & -6 & 5 \\\\ 3 & 4 & -8 & 6 \\end{array} \\right]\\)      \\(\\left[ \\begin{array}{cccc} 1 & 1 & -2 & 1 \\\\ 0 & 1 & -2 & 3 \\\\ 0 & 1 & -2 & 3 \\end{array} \\right]\\)\n\\(\\left[ \\begin{array}{cccc} 1 & 1 & -2 & 1 \\\\ 0 & 1 & -2 & 3 \\\\ 0 & 0 & 0 & 0 \\end{array} \\right]\\)。\n最後一個增廣矩陣所對應的聯立方程式為\n\\(\\left \\{ \\begin{array}{l} x+y-2z=1 \\\\ y-2z=3 \\\\ 0z=0 \\end{array} \\right.\\)，\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n因為任何實數z都能滿足\\(\\text{③}\\)式，所以令\\(z=t\\)代入\\(\\text{②}\\)式，得\n\\(y=3+2t\\)，\n再將\\(y=3+2t,\\ z=t\\)代回\\(\\text{①}\\)式，得\n\\(x=1-\\left ( { 3+2t } \\right )+2t=-2\\)。\n因此，聯立方程式的解為\n\\(\\left \\{ \\begin{array}{l} x=-2 \\\\ y=3+2t \\\\ z=t \\end{array} \\right.\\)，t為實數，\n即聯立方程式有無窮多組解。"
+          }
+        },
+        "例題9": {
+          "page": 17,
+          "stem_sha256": "a33f1ea6fe0669dd7f9b4cdb133483ba1be08d026f58f221188cc5887115b4dd",
+          "why": "核對教材消去步驟與法方程；恢復遺失的方程式編號，保留係數與答案。",
+          "detailed_solution_repair": {
+            "previous_sha256": "0976f294b90d30868232fa64c9a8fc6e8f4c2f951836073cff45f7e59f70baec",
+            "require_pdf_sha256": true,
+            "text": "利用增廣矩陣計算如下：\n\\(\\left[ \\begin{array}{cccc} 1 & 2 & 1 & 3 \\\\ 2 & 5 & -2 & 5 \\\\ 1 & 4 & -7 & a \\end{array} \\right]\\)      \\(\\left[ \\begin{array}{cccc} 1 & 2 & 1 & 3 \\\\ 0 & 1 & -4 & -1 \\\\ 0 & 2 & -8 & a-3 \\end{array} \\right]\\)\n\\(\\left[ \\begin{array}{cccc} 1 & 2 & 1 & 3 \\\\ 0 & 1 & -4 & -1 \\\\ 0 & 0 & 0 & a-1 \\end{array} \\right]\\)。\n最後一個增廣矩陣所對應的聯立方程式為\n\\(\\left \\{ \\begin{array}{l} x+2y+z=3 \\\\ y-4z=-1 \\\\ 0z=a-1 \\end{array} \\right.\\)。\t\\(\\text{①} \\\\ \\text{②} \\\\ \\text{③}\\)\n我們分以下二種情形討論。\n(1)\t當\\(a\\ne 1\\)時，因為沒有任何實數z能滿足\\(\\text{③}\\)式，所以原聯立方程式無解。\n(2)\t當\\(a=1\\)時，因為任何實數z都能滿足\\(\\text{③}\\)式，所以令\\(z=t\\)代入\\(\\text{②}\\)式，得\n\\(y=-1+4t\\)，\n再將\\(y=-1+4t,\\ z=t\\)代回\\(\\text{①}\\)式，得\n\\(x=3-2\\left ( { -1+4t } \\right )-t=5-9t\\)。\n因此，聯立方程式的解為\n\\(\\left \\{ \\begin{array}{l} x=5-9t \\\\ y=-1+4t \\\\ z=t \\end{array} \\right.\\)，t為實數。\n綜合(1)與(2)所得，當\\(a\\ne 1\\)時，原聯立方程式無解；當\\(a=1\\)時，原聯立方程式有無窮多組解。"
+          }
+        },
+        "隨堂練習11": {
+          "page": 18,
+          "stem_sha256": "30db6f6a485d58e28bbb38f364459eae760606a82a2a1a2b836d3e568f203800",
+          "why": "頁18底部只給四個向量與一個線性組合式；Word 鄰接的十張圖是後文三平面延伸，並非此題。",
+          "misattributed_pictures": [
+            "50f12253a1779d8972bb734cd69e05aaa0897d30ca62a831602d3ee4c7c538cd",
+            "08e18bdd390e52d40143fd2e2aecb0830bdc844c05ef19ab46b32f7b7701be2b",
+            "d0c8d9f7f54e4131760f420c36dfe46c1addb04c07b615cff030bbf627a34443",
+            "05a3c7e370029a96930d55f4fe6cb249fa20e9ca85da501726814b8749308850",
+            "1ebd5bd56f90335f7d871399df7d57def837e142d9daab9a2bee0d85a2d3397b",
+            "1d8b2028713c1be4e8ed180d7155c5a2234ba5714a09509fbb1fd333a710dcf8",
+            "e804c7cfaa360ce94cf1258458582faaded7c54ad681b0c995734d546d042abf",
+            "87653e3cb17f8cfe40d8e459c2a27050190381b41acca6be87d61dfc8dfb2663",
+            "42991169ead6f3e4d422cb69e3fa94ad9c5156f9779d9874d4277d78ba48e624",
+            "d995531a45c2d73e19b1e1ff5b16ba2d3a5b31e903fe2c18214546c583a9ae72"
+          ]
+        },
+        "隨堂練習6": {
+          "page": 9,
+          "stem_sha256": "a5c680ad038c7622b5f6e3c6603b459b0746b592176645edbddf292b29ce5e98",
+          "why": "第9頁題面題型雙向互轉。保留 (1) 已知聯立式、(2) 已知矩陣，另一欄仍留白；0 係數不得遺漏。",
+          "problem_text_repair": "寫出下列空格中的聯立方程式與增廣矩陣。\n\\(\\begin{array}{|c|c|c|}\\hline \\text{題號} & \\text{聯立方程式} & \\text{增廣矩陣} \\\\ \\hline \\text{(1)} & \\text{3x − 2y + z = 2；5x + 2y − z = 6；x + z = 4} & \\\\ \\hline \\text{(2)} & & \\text{［1, −2, 5, 7；2, 1, 0, 4；0, 3, −1, −6］} \\\\ \\hline \\end{array}\\)",
+          "source_table_transcription": {
+            "before": "9e77d6bbe8c049c51c23",
+            "after": "8fedabe8bad694e97cf4"
+          }
+        }
+      }
     }
   ]
 }
