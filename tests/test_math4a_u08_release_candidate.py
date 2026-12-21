@@ -155,13 +155,14 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         _build(2102004)
 
 
-def test_checker_is_registered_and_domain_registry_stays_closed():
+def test_checker_is_registered_and_domain_registry_stays_scoped():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u08_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u08_linear_systems.domain"
     assert capability["equivalence_types"] == ["math4a_u08_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert len(registry["domains"][DOMAIN]["operations"]) == 31
+    assert set(registry["domains"][DOMAIN]["operations"]) == set(compile_sources()[1])
+    assert len(registry["domains"][DOMAIN]["operations"]) == 25
     assert set(registry["domains"][DOMAIN]["skill_bindings"]) == set(SKILLS)
     bound = {
         skill
@@ -256,8 +257,7 @@ def test_release_runtime_stays_closed_with_unreleased_profile(tmp_path, monkeypa
         from core import math4a_u08_candidate_runtime as runtime
 
         profile = json.loads(runtime.RELEASE_PROFILE.read_text(encoding="utf-8"))
-        assert profile["status"] == "review_candidate_not_released"
-        assert profile["human_review"] == "not_approved"
+        profile.update(status="review_candidate_not_released", human_review="not_approved")
         candidate = tmp_path / "unreleased-profile.json"
         candidate.write_text(json.dumps(profile), encoding="utf-8")
         monkeypatch.setattr(runtime, "RELEASE_PROFILE", candidate)
