@@ -1020,7 +1020,9 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
 
     from core.math3a_u10_candidate_runtime import grade as grade_u10, is_verified_question as is_u10
 
-    verified_grade = next((grade for check, grade in ((is_u10, grade_u10), (is_u09, grade_u09), (is_u08, grade_u08), (is_u07, grade_u07), (is_u06, grade_u06),
+    from core.math4a_u01_candidate_runtime import grade as grade_m4a_u01, is_verified_question as is_m4a_u01
+
+    verified_grade = next((grade for check, grade in ((is_m4a_u01, grade_m4a_u01), (is_u10, grade_u10), (is_u09, grade_u09), (is_u08, grade_u08), (is_u07, grade_u07), (is_u06, grade_u06),
                                                      (is_u05, grade_u05), (is_u04, grade_u04))
                            if check(trusted_question)), None)
     # Do not treat drawings or table rows as scalar fields.
@@ -2006,7 +2008,9 @@ def _math3a_u07_tutor_answers(question):
 
     from core.math3a_u10_candidate_runtime import is_verified_question as is_u10
 
-    if not (is_verified_question(question) or is_u08(question) or is_u09(question) or is_u10(question)):
+    from core.math4a_u01_candidate_runtime import is_verified_question as is_m4a_u01
+
+    if not (is_verified_question(question) or is_u08(question) or is_u09(question) or is_u10(question) or is_m4a_u01(question)):
         return ()
     expected = question.get("correct_answer")
     if not isinstance(expected, dict):
@@ -2680,8 +2684,17 @@ def chat_ai():
 
 
 
-    result = _math3a_u04_phase_starter(
-        trusted_question, user_question, teaching_round=teaching_round, student_work=student_answer,
+    result = None
+    from core.math4a_u01_candidate_runtime import is_verified_question as is_m4a_u01_hint
+
+    if is_m4a_u01_hint(trusted_question) and 1 <= teaching_round <= 3 and classify_tutor_intent(user_question) != "full_solution":
+        hint_source = "handwriting_hints" if data.get("handwriting_analysis") or recognized_steps else "tutor_hints"
+        hints = [str(item).strip() for item in list(trusted_question.get(hint_source) or [])[:3] if str(item).strip()]
+        if len(hints) == 3:
+            result = {"reply": "下一步：" + hints[teaching_round - 1]}
+    if result is None:
+        result = _math3a_u04_phase_starter(
+            trusted_question, user_question, teaching_round=teaching_round, student_work=student_answer,
         recognition_incomplete=recognition_incomplete,
         has_diagnosis=bool(data.get("handwriting_analysis") or authoritative_correct is not None),
     )

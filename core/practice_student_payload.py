@@ -276,6 +276,34 @@ def _u09_vector_product_fields(out: dict[str, Any], source: dict[str, Any]) -> N
         out.pop("choices_display", None)
 
 
+def _m4a_u01_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    if not str(source.get("problem_type_id") or "").startswith("m4a_u01_"):
+        return
+    from core.math4a_u01_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    figures = source.get("figure_media")
+    if isinstance(figures, list):
+        out["figure_media"] = [
+            {"url": f["url"], "alt": str(f.get("alt") or "")}
+            for f in figures if isinstance(f, dict) and isinstance(f.get("url"), str)
+            and re.fullmatch(r"data:image/png;base64,[A-Za-z0-9+/]+={0,2}", f["url"])
+        ]
+    out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
+    out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
+    if source.get("graded") is False:
+        out["graded"] = False
+        out["check_mode"] = "ungraded_self_study"
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) > 1:
+        for part in parts:
+            if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no"}:
+                part["input_type"] = "select"
+        out.pop("choices", None)
+        out.pop("choices_display", None)
+
+
 def _u10_linear_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m3a_u10_"):
         return
@@ -343,6 +371,7 @@ def student_question_payload(
         exact_source["figure_media"] = source["figure_media"]
     _u09_vector_product_fields(out, exact_source)
     _u10_linear_system_fields(out, exact_source)
+    _m4a_u01_space_fields(out, exact_source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

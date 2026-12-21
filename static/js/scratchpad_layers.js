@@ -526,6 +526,9 @@
         if (Array.isArray(payload.image_assets)) {
             payload.image_assets.forEach(addObject);
         }
+        if (Array.isArray(payload.figure_media) && /^m4a_u01_/.test(String(payload.problem_type_id || ''))) {
+            payload.figure_media.forEach(addObject);
+        }
         if (payload.visual_aids) {
             if (typeof payload.visual_aids === 'string') {
                 add(payload.visual_aids);

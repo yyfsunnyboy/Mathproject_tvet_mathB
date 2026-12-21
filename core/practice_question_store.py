@@ -260,6 +260,13 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "chapter_review_run_id": str(data.get("chapter_review_run_id") or "").strip(),
         "chapter_review_type_key": str(data.get("chapter_review_type_key") or "").strip(),
     }
+    if stored["problem_type_id"].startswith("m4a_u01_"):
+        from core.math4a_u01_candidate_runtime import is_verified_question
+
+        if is_verified_question(data):
+            for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status", "source_kind"):
+                if field in data:
+                    stored[field] = data[field]
     if stored["problem_type_id"].startswith("m3a_u10_"):
         from core.math3a_u10_candidate_runtime import is_verified_question
 
@@ -422,6 +429,10 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
         from core.math3a_u10_candidate_runtime import is_question as is_u10
 
         u10_protected = is_u10(stored)
+    if str(stored.get("problem_type_id") or "").startswith("m4a_u01_"):
+        from core.math4a_u01_candidate_runtime import is_question as is_m4a_u01
+
+        u10_protected = u10_protected or is_m4a_u01(stored)
     if (is_u02(stored) or is_u03(stored) or is_u04(stored) or is_u05(stored) or u05_manual
             or is_u06(stored) or is_u07(stored) or u07_manual or u08_scored or u08_manual or u09_protected or u10_protected):
         # The signed Flask cookie is visible to its holder, not encrypted.

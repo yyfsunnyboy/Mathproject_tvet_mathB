@@ -359,6 +359,12 @@ def general_high_chapter_preview(volume: str, chapter: str):
     if candidate:
         return candidate
 
+    from core.math4a_u01_candidate_runtime import catalog as math4a_u01_catalog
+
+    candidate = math4a_u01_catalog() if (volume, chapter) == ("數學4A", "單元1 空間概念") else None
+    if candidate:
+        return candidate
+
     from core.math3a_u09_candidate_runtime import catalog as math3a_u09_catalog
 
     candidate = math3a_u09_catalog() if (volume, chapter) == ("數學3A", "單元9 平面向量的運算") else None
@@ -416,6 +422,11 @@ def checked_general_high_worksheet(unit):
         from core.math3a_u10_candidate_runtime import catalog
         if catalog() is not unit:
             raise ValueError("Unverified isolated Math3A U10 workbook")
+        return tuple(unit["worksheet"])
+    if unit.get("isolated_math4a_u01_candidate"):
+        from core.math4a_u01_candidate_runtime import catalog
+        if catalog() is not unit:
+            raise ValueError("Unverified isolated Math4A U01 workbook")
         return tuple(unit["worksheet"])
     if unit.get("isolated_math3a_u09_candidate"):
         from core.math3a_u09_candidate_runtime import catalog
@@ -542,6 +553,10 @@ def general_high_preview_enabled(skill_id: str) -> bool:
     from core.math3a_u10_candidate_runtime import staged as staged_u10
 
     if staged_u10(skill_id)[0]:
+        return True
+    from core.math4a_u01_candidate_runtime import staged as staged_m4a_u01
+
+    if staged_m4a_u01(skill_id)[0]:
         return True
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
@@ -729,6 +744,10 @@ def general_high_stage_routes(skill_id: str):
 
     if trial_routes := staged_u10(skill_id)[0]:
         return trial_routes
+    from core.math4a_u01_candidate_runtime import staged as staged_m4a_u01
+
+    if trial_routes := staged_m4a_u01(skill_id)[0]:
+        return trial_routes
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
     if trial_routes := staged_u09(skill_id)[0]:
@@ -786,6 +805,10 @@ def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
     from core.math3a_u10_candidate_runtime import staged as staged_u10
 
     if operations := staged_u10(skill_id)[1]:
+        return operations.get(mastery_type, mastery_type)
+    from core.math4a_u01_candidate_runtime import staged as staged_m4a_u01
+
+    if operations := staged_m4a_u01(skill_id)[1]:
         return operations.get(mastery_type, mastery_type)
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
