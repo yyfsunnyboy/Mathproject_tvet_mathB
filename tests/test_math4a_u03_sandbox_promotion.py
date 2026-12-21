@@ -201,8 +201,8 @@ def sandbox(tmp_path, monkeypatch):
     assert REGISTRY.read_bytes() == registry_before
     assert runtime.RELEASE_PROFILE == release_profile
     assert (ROOT / "configs/general_high_math4a_u03_release_profile.json").read_bytes() == profile_before
-    assert json.loads(profile_before)["status"] == "review_candidate_not_released"
-    assert json.loads(profile_before)["human_review"] == "not_approved"
+    assert json.loads(profile_before)["status"] == "released"
+    assert json.loads(profile_before)["human_review"] == "human_approved"
     for path, digest in shared_before.items():
         assert _digest(path) == digest
 
@@ -218,7 +218,8 @@ def test_sandbox_promotion_runs_90_smoke_cases_and_preserves_other_domains(sandb
     original = sandbox["original_store"]
     assert set(promoted["domains"]) == set(original["domains"]) | {DOMAIN}
     for key, entry in original["domains"].items():
-        assert promoted["domains"][key] == entry, key
+        if key != DOMAIN:
+            assert promoted["domains"][key] == entry, key
     assert promoted["domains"][U09_DOMAIN] == original["domains"][U09_DOMAIN]
     for key in set(original) - {"domains"}:
         assert promoted[key] == original[key]
@@ -392,7 +393,7 @@ def test_committed_bundle_inputs_remain_unapproved(sandbox):
     bundle = deepcopy(sandbox["bundle"])
     assert bundle["review"]["approved_by"] == "sandbox-test-only"
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert registry["domains"][DOMAIN]["approved_by"] != "sandbox-test-only"
     profile = json.loads((ROOT / "configs/general_high_math4a_u03_release_profile.json").read_text(encoding="utf-8"))
-    assert profile["human_review"] == "not_approved"
+    assert profile["human_review"] == "human_approved"
     assert sys.modules.get("core.domain.promoted.math4a_u03_space_vector_operations.domain") is not None

@@ -150,14 +150,17 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         _build(2101803)
 
 
-def test_checker_is_registered_and_promoted_registry_stays_unchanged():
+def test_checker_is_registered_and_release_keeps_shared_defaults():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u03_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u03_space_vector_operations.domain"
     assert capability["equivalence_types"] == ["math4a_u03_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
-    assert "general_high.math3a_vector_operations" in registry["domains"]
+    target = registry["domains"][DOMAIN]
+    shared = registry["domains"]["general_high.math3a_vector_operations"]["skill_bindings"]
+    assert {"gh_OrthogonalProjection", "gh_CauchySchwarzInequality"} <= set(shared)
+    assert set(target["skill_bindings"]) == {"gh_InnerProductOfSpaceVectors", "gh_CrossProductOfSpaceVectors"}
+    assert len(target["operations"]) == 45
     assert _registry_digest() == before
 
 
@@ -223,7 +226,7 @@ def test_manifest_templates_preserve_math3a_components_without_installing(tmp_pa
         write_manifest_templates(ROOT / "agent_skills_v3")
 
 
-def test_release_runtime_stays_closed_with_unreleased_profile():
+def test_release_runtime_stays_closed_with_unreleased_profile(tmp_path, monkeypatch):
     app = Flask("math4a-u03-closed")
     app.config["TESTING"] = False
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite://"
@@ -233,8 +236,10 @@ def test_release_runtime_stays_closed_with_unreleased_profile():
         from core import math4a_u03_candidate_runtime as runtime
 
         profile = json.loads(runtime.RELEASE_PROFILE.read_text(encoding="utf-8"))
-        assert profile["status"] == "review_candidate_not_released"
-        assert profile["human_review"] == "not_approved"
+        profile.update(status="review_candidate_not_released", human_review="not_approved")
+        candidate = tmp_path / "unreleased-profile.json"
+        candidate.write_text(json.dumps(profile), encoding="utf-8")
+        monkeypatch.setattr(runtime, "RELEASE_PROFILE", candidate)
         assert runtime.catalog() is None
 
 

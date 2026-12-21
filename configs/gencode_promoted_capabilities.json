@@ -14294,6 +14294,926 @@
         }
       }
     },
+    "general_high.math4a_space_vector_operations": {
+      "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
+      "bundle_sha256": "5016e7f94e62c4a4001e1b54703d19e9afdf31a5d303a207167af69fbcd61c80",
+      "capabilities": [
+        "m4a_u03_assessment_cauchy_shifted_maximum",
+        "m4a_u03_assessment_cauchy_strict_inequality_statement",
+        "m4a_u03_assessment_cauchy_weighted_minimum",
+        "m4a_u03_assessment_combination_dot_product_and_angle",
+        "m4a_u03_assessment_common_normal_two_directions",
+        "m4a_u03_assessment_cross_product_length_from_dot_product",
+        "m4a_u03_assessment_cross_product_magnitude_statement",
+        "m4a_u03_assessment_cross_product_perpendicular_statement",
+        "m4a_u03_assessment_cross_products_and_area",
+        "m4a_u03_assessment_cube_midpoint_cosine",
+        "m4a_u03_assessment_cube_section_vectors_and_cosine",
+        "m4a_u03_assessment_cube_vertex_from_cross_product",
+        "m4a_u03_assessment_parameter_region_area",
+        "m4a_u03_assessment_perpendicular_statement",
+        "m4a_u03_assessment_point_vector_projection_and_length",
+        "m4a_u03_assessment_projection_scaling_statement",
+        "m4a_u03_assessment_triangle_area_parameter_two_roots",
+        "m4a_u03_assessment_triangle_distance_sum_and_minimum",
+        "m4a_u03_assessment_unit_point_from_plane_distance",
+        "m4a_u03_cauchy_linear_constraint_minimum",
+        "m4a_u03_cauchy_quadratic_constraint_maximum_minimum",
+        "m4a_u03_cauchy_rope_square_area",
+        "m4a_u03_cauchy_triangle_paint_cost",
+        "m4a_u03_cauchy_unweighted_linear_constraint_minimum",
+        "m4a_u03_cauchy_weighted_quadratic_constraint_extrema",
+        "m4a_u03_common_normal_vector_with_length",
+        "m4a_u03_cross_product_and_reverse_order",
+        "m4a_u03_cross_product_basis_proof",
+        "m4a_u03_cross_product_parallelogram_area",
+        "m4a_u03_cross_product_parallelogram_area_practice",
+        "m4a_u03_cross_product_triangle_area",
+        "m4a_u03_cross_product_triangle_area_practice",
+        "m4a_u03_cube_base_center_angle",
+        "m4a_u03_cube_face_diagonal_angle",
+        "m4a_u03_cube_midpoint_perpendicular_angle",
+        "m4a_u03_cuboid_diagonal_angle",
+        "m4a_u03_cuboid_square_face_vertex_with_sign",
+        "m4a_u03_dot_product_and_angle",
+        "m4a_u03_parallel_perpendicular_component_vectors",
+        "m4a_u03_parallel_perpendicular_decomposition",
+        "m4a_u03_perpendicular_point_on_axis_two_solutions",
+        "m4a_u03_perpendicular_unknown_parameters",
+        "m4a_u03_point_vectors_dot_product_and_angle",
+        "m4a_u03_projection_vector_and_length",
+        "m4a_u03_projection_vector_length_and_foot"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u03_space_vector_operations.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u03_assessment_cauchy_shifted_maximum": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cauchy_shifted_maximum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cauchy_strict_inequality_statement": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cauchy_strict_inequality_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cauchy_weighted_minimum": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cauchy_weighted_minimum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_combination_dot_product_and_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_combination_dot_product_and_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_common_normal_two_directions": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_common_normal_two_directions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cross_product_length_from_dot_product": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cross_product_length_from_dot_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cross_product_magnitude_statement": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cross_product_magnitude_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cross_product_perpendicular_statement": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cross_product_perpendicular_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cross_products_and_area": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cross_products_and_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cube_midpoint_cosine": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cube_midpoint_cosine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cube_section_vectors_and_cosine": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cube_section_vectors_and_cosine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_cube_vertex_from_cross_product": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_cube_vertex_from_cross_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_parameter_region_area": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_parameter_region_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_perpendicular_statement": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_perpendicular_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_point_vector_projection_and_length": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_point_vector_projection_and_length"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_projection_scaling_statement": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_projection_scaling_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_triangle_area_parameter_two_roots": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_triangle_area_parameter_two_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_triangle_distance_sum_and_minimum": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_triangle_distance_sum_and_minimum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_assessment_unit_point_from_plane_distance": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_assessment_unit_point_from_plane_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cauchy_linear_constraint_minimum": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cauchy_linear_constraint_minimum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cauchy_quadratic_constraint_maximum_minimum": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cauchy_quadratic_constraint_maximum_minimum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cauchy_rope_square_area": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cauchy_rope_square_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cauchy_triangle_paint_cost": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cauchy_triangle_paint_cost"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cauchy_unweighted_linear_constraint_minimum": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cauchy_unweighted_linear_constraint_minimum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cauchy_weighted_quadratic_constraint_extrema": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cauchy_weighted_quadratic_constraint_extrema"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_common_normal_vector_with_length": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_common_normal_vector_with_length"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cross_product_and_reverse_order": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cross_product_and_reverse_order"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cross_product_basis_proof": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cross_product_basis_proof"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "drawing"
+          ],
+          "supported_presentation_modes": [
+            "drawing"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cross_product_parallelogram_area": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cross_product_parallelogram_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cross_product_parallelogram_area_practice": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cross_product_parallelogram_area_practice"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cross_product_triangle_area": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cross_product_triangle_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cross_product_triangle_area_practice": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cross_product_triangle_area_practice"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cube_base_center_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cube_base_center_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cube_face_diagonal_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cube_face_diagonal_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cube_midpoint_perpendicular_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cube_midpoint_perpendicular_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cuboid_diagonal_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cuboid_diagonal_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_cuboid_square_face_vertex_with_sign": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_cuboid_square_face_vertex_with_sign"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_dot_product_and_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_dot_product_and_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_parallel_perpendicular_component_vectors": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_parallel_perpendicular_component_vectors"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_parallel_perpendicular_decomposition": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_parallel_perpendicular_decomposition"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_perpendicular_point_on_axis_two_solutions": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_perpendicular_point_on_axis_two_solutions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_perpendicular_unknown_parameters": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_perpendicular_unknown_parameters"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_point_vectors_dot_product_and_angle": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_point_vectors_dot_product_and_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_projection_vector_and_length": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_projection_vector_and_length"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u03_projection_vector_length_and_foot": {
+          "checker_keys": [
+            "math4a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u03_space_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u03_projection_vector_length_and_foot"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "3cdd91e5fa7e38bd8693488c9dc16136b7e08ffdf2af7e2462d740b8f34d709b",
+        "candidates/__init__.py": "ab6ea0d4d8af6496d072a7b43e53eb4061dcac49be8e67078c5e6d9891fcb674",
+        "candidates/checkers.py": "02f0e550413be33f2d1ddd80560684bc346b589e3a0f8d0b0d8af819c63ab3d9",
+        "candidates/figures.py": "3b3f6fe733e9389446035c76f2bf0ddca475464a05b48beae59d356f52c329f6",
+        "candidates/source_contracts.py": "a1ddb5d2a47f50540af2da3df36e1656488b902de2596e5cd2af03c602924899",
+        "domain.py": "06ebc528dafdf936b822d809ae15ef36a19e319622cf508a365b9ee96956feaf",
+        "verified_source_pins.json": "1485b6d3aaf52d05bbd75794a100202c9e05c66139963615caf2a8a86fbbbdc2"
+      },
+      "package_import": "core.domain.promoted.math4a_u03_space_vector_operations",
+      "package_name": "math4a_u03_space_vector_operations",
+      "proposal_id": "math4a_u03_space_vector_operations",
+      "proposal_revision": "fdc28b06ed85c651b4c358c66732dbfe5c10580a654bc03646f5a9822804b86d",
+      "registry_revision": "promoted-5016e7f94e62",
+      "skill_bindings": {
+        "gh_CrossProductOfSpaceVectors": {
+          "allowed_operations": [
+            "m4a_u03_cross_product_and_reverse_order",
+            "m4a_u03_cross_product_basis_proof",
+            "m4a_u03_cross_product_parallelogram_area",
+            "m4a_u03_cross_product_parallelogram_area_practice",
+            "m4a_u03_cross_product_triangle_area",
+            "m4a_u03_cross_product_triangle_area_practice",
+            "m4a_u03_common_normal_vector_with_length",
+            "m4a_u03_cuboid_square_face_vertex_with_sign",
+            "m4a_u03_assessment_cross_product_magnitude_statement",
+            "m4a_u03_assessment_cross_product_perpendicular_statement",
+            "m4a_u03_assessment_cross_products_and_area",
+            "m4a_u03_assessment_triangle_area_parameter_two_roots",
+            "m4a_u03_assessment_common_normal_two_directions",
+            "m4a_u03_assessment_cross_product_length_from_dot_product",
+            "m4a_u03_assessment_parameter_region_area",
+            "m4a_u03_assessment_cube_vertex_from_cross_product"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_InnerProductOfSpaceVectors": {
+          "allowed_operations": [
+            "m4a_u03_dot_product_and_angle",
+            "m4a_u03_point_vectors_dot_product_and_angle",
+            "m4a_u03_cuboid_diagonal_angle",
+            "m4a_u03_cube_face_diagonal_angle",
+            "m4a_u03_cube_midpoint_perpendicular_angle",
+            "m4a_u03_cube_base_center_angle",
+            "m4a_u03_perpendicular_unknown_parameters",
+            "m4a_u03_perpendicular_point_on_axis_two_solutions",
+            "m4a_u03_assessment_perpendicular_statement",
+            "m4a_u03_assessment_combination_dot_product_and_angle",
+            "m4a_u03_assessment_cube_midpoint_cosine",
+            "m4a_u03_assessment_unit_point_from_plane_distance",
+            "m4a_u03_assessment_cube_section_vectors_and_cosine"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.trigonometry_generalized_angles": {
       "approved_by": "admin",
       "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
