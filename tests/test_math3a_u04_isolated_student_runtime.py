@@ -198,7 +198,7 @@ def test_chapter_typed_native_fields_and_no_mastery(trial):
 
 
 def test_both_skill_entries(trial):
-    app,client,_=trial
+    app,client,source=trial
     for skill in (src.SKILL_PHASE,src.SKILL_EXTREMA):
         response=client.get("/get_next_question",query_string={"mode":"type_rotation","skill":skill,"gen_seed":0})
         assert response.status_code==200,response.get_data(as_text=True)[:300]
@@ -206,5 +206,17 @@ def test_both_skill_entries(trial):
         assert q["practice_stage"]=="basic"
         _safe(q)
         stored=_stored(app,client,q)
-        want="2sin(x+pi/6)" if skill==src.SKILL_PHASE else stored["correct_answer"]
+        if skill == src.SKILL_PHASE:
+            # Rotation may choose either source from the same mastery family.
+            label = next(row["source_label"] for row in source["rows"]
+                         if row["id"] == stored["textbook_example_id"])
+            key = next(key for key, pin in preview.COVERAGE["sources"].items() if pin["label"] == label)
+            want = {
+                "ex1": "2sin(x+pi/6)",
+                "pr1": {"p1": "2sin(x+pi/3)", "p2": "2sin(x+pi/4)"},
+                "ex2": "2sin(x-pi/3)",
+                "pr2": {"p1": "2sqrt(3)sin(x-pi/6)", "p2": "sqrt(2)sin(x-pi/4)"},
+            }[key]
+        else:
+            want = stored["correct_answer"]
         assert _submit(client,q,want)["correct"] is True
