@@ -325,6 +325,19 @@ def ai_check_handwriting():
                        str(payload["question_uid"]) != str(runtime.get("question_uid") or "")):
         return jsonify({"error": "stale_or_unknown_question"}), 409
 
+    from core.math3a_u09_candidate_runtime import grade as grade_u09, is_verified_question as is_u09
+
+    verified_u09 = current_user.is_authenticated and is_u09(runtime)
+    if (runtime.get("textbook_example_id") in {2101654, 2101669}
+            and runtime.get("check_mode") == "ungraded_self_study"
+            and runtime.get("skill_id") == "gh_VectorDotProduct"):
+        return jsonify({"graded": False, "completion_state": "in_progress",
+                        "message": "證明題不自動評分；可對照參考解法。"}), 400
+
+    def check_u09(recognized):
+        verdict = grade_u09(runtime, recognized)
+        return None if verdict is None else verdict["correct"]
+
     from core.math3a_u08_candidate_runtime import grade as grade_u08, is_verified_question as is_u08
 
     verified_u08 = current_user.is_authenticated and is_u08(runtime)
@@ -379,6 +392,7 @@ def ai_check_handwriting():
         return None if verdict is None else verdict["correct"]
 
     ctx = HandwritingCheckContext(
+        verified_math3a_u09_grader=check_u09 if verified_u09 else None,
         verified_math3a_u08_grader=check_u08 if verified_u08 else None,
         verified_math3a_u07_grader=check_u07 if current_user.is_authenticated and is_u07(runtime) else None,
         verified_math3a_u06_grader=check_u06 if current_user.is_authenticated and is_u06(runtime) else None,
@@ -487,7 +501,7 @@ def ai_check_handwriting():
     if (ctx.verified_math3a_u02 or ctx.verified_math3a_u03_grader is not None
             or ctx.verified_math3a_u04_grader is not None or ctx.verified_math3a_u05_grader is not None
             or ctx.verified_math3a_u06_grader is not None or ctx.verified_math3a_u07_grader is not None
-            or ctx.verified_math3a_u08_grader is not None) and response.get("completion_state") == "in_progress":
+            or ctx.verified_math3a_u08_grader is not None or ctx.verified_math3a_u09_grader is not None) and response.get("completion_state") == "in_progress":
         from core.routes.analysis import _handwriting_labeled_parts, _handwriting_missing_part_feedback
 
         fields = _handwriting_labeled_parts(response.get("normalized_answer"), runtime)

@@ -1,0 +1,51 @@
+{
+  "skill_id": "gh_AngleBetweenTwoLines",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 4,
+  "components": [
+    {
+      "component_id": "src_2101676",
+      "textbook_example_id": 2101676,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101676",
+      "domain_operation": "m3a_u09_src_2101676",
+      "presentation_mode": "multi_choice",
+      "answer_type": "choice_label_set",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101676/generate.py"
+    },
+    {
+      "component_id": "src_2101661",
+      "textbook_example_id": 2101661,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101661",
+      "domain_operation": "m3a_u09_src_2101661",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101661/generate.py"
+    },
+    {
+      "component_id": "src_2101677",
+      "textbook_example_id": 2101677,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101677",
+      "domain_operation": "m3a_u09_src_2101677",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101677/generate.py"
+    },
+    {
+      "component_id": "src_2101690",
+      "textbook_example_id": 2101690,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101690",
+      "domain_operation": "m3a_u09_src_2101690",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101690/generate.py"
+    }
+  ]
+}

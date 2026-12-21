@@ -165,6 +165,27 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if "linear" in checkers or "expression" in checkers or "ratio" in checkers:
             return ["vector_basis", "vector_pair"]
         return ["vector_pair", "vector_basis"] if component else ["vector_pair"]
+    if str(question.get("problem_type_id") or "").startswith("m3a_u09_"):
+        from core.math3a_u09_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question) or question.get("graded") is False:
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no", "proof", "manual_proof"}]
+        if not parts:
+            return []
+        kinds = " ".join(str(p.get("checker") or "") for p in parts)
+        source = question.get("textbook_example_id")
+        if source == 2101677:
+            return ["vector_inverse_degrees", "vector_pair"]
+        if "angle" in kinds or "degree" in kinds:
+            return ["vector_degrees", "vector_pair"]
+        if source == 2101690 or "sign" in kinds or "plus_minus" in kinds:
+            return ["vector_signed_radical", "vector_pair"]
+        if any(token in kinds for token in ("expression", "equation", "line")):
+            return ["vector_equation", "vector_pair"]
+        return ["vector_pair", "vector_signed_radical"]
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

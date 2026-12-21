@@ -1,0 +1,1342 @@
+{
+  "curriculum": "general",
+  "volume": "數學3A",
+  "source": {
+    "docx_sha256": "710f748c618f698799f8d819e1d7df1605e714c3aa13078b7e24620ea67d9535",
+    "pdf_sha256": "2147e5dcaa09590c1b94621f29089495989a4996b56d6161f21e9f6f407aa5e7"
+  },
+  "unit": "單元9 平面向量的運算",
+  "chapter": "單元9 平面向量的運算",
+  "snapshot_sha256": "8044a25b0acdcb8798d9e6b4a7f9969e64ea0cf434841d60759b528143759b49",
+  "skills": {
+    "gh_VectorDotProduct": {
+      "basic": {
+        "m3a_u09_src_2101662": {
+          "examples": [
+            2101662
+          ],
+          "operation": "m3a_u09_src_2101662",
+          "source_order": 1
+        },
+        "m3a_u09_src_2101649": {
+          "examples": [
+            2101649
+          ],
+          "operation": "m3a_u09_src_2101649",
+          "source_order": 2
+        },
+        "m3a_u09_src_2101663": {
+          "examples": [
+            2101663
+          ],
+          "operation": "m3a_u09_src_2101663",
+          "source_order": 3
+        },
+        "m3a_u09_src_2101651": {
+          "examples": [
+            2101651
+          ],
+          "operation": "m3a_u09_src_2101651",
+          "source_order": 6
+        },
+        "m3a_u09_src_2101665": {
+          "examples": [
+            2101665
+          ],
+          "operation": "m3a_u09_src_2101665",
+          "source_order": 7
+        },
+        "m3a_u09_src_2101653": {
+          "examples": [
+            2101653
+          ],
+          "operation": "m3a_u09_src_2101653",
+          "source_order": 10
+        },
+        "m3a_u09_src_2101667": {
+          "examples": [
+            2101667
+          ],
+          "operation": "m3a_u09_src_2101667",
+          "source_order": 11
+        }
+      },
+      "advanced": {
+        "m3a_u09_src_2101650": {
+          "examples": [
+            2101650
+          ],
+          "operation": "m3a_u09_src_2101650",
+          "source_order": 4
+        },
+        "m3a_u09_src_2101664": {
+          "examples": [
+            2101664
+          ],
+          "operation": "m3a_u09_src_2101664",
+          "source_order": 5
+        },
+        "m3a_u09_src_2101652": {
+          "examples": [
+            2101652
+          ],
+          "operation": "m3a_u09_src_2101652",
+          "source_order": 8
+        },
+        "m3a_u09_src_2101666": {
+          "examples": [
+            2101666
+          ],
+          "operation": "m3a_u09_src_2101666",
+          "source_order": 9
+        },
+        "m3a_u09_src_2101668": {
+          "examples": [
+            2101668
+          ],
+          "operation": "m3a_u09_src_2101668",
+          "source_order": 12
+        }
+      }
+    },
+    "gh_OrthogonalProjection": {
+      "basic": {
+        "m3a_u09_src_2101655": {
+          "examples": [
+            2101655
+          ],
+          "operation": "m3a_u09_src_2101655",
+          "source_order": 15
+        },
+        "m3a_u09_src_2101670": {
+          "examples": [
+            2101670
+          ],
+          "operation": "m3a_u09_src_2101670",
+          "source_order": 16
+        }
+      },
+      "advanced": {
+        "m3a_u09_src_2101656": {
+          "examples": [
+            2101656
+          ],
+          "operation": "m3a_u09_src_2101656",
+          "source_order": 17
+        },
+        "m3a_u09_src_2101671": {
+          "examples": [
+            2101671
+          ],
+          "operation": "m3a_u09_src_2101671",
+          "source_order": 18
+        },
+        "m3a_u09_src_2101657": {
+          "examples": [
+            2101657
+          ],
+          "operation": "m3a_u09_src_2101657",
+          "source_order": 19
+        },
+        "m3a_u09_src_2101672": {
+          "examples": [
+            2101672
+          ],
+          "operation": "m3a_u09_src_2101672",
+          "source_order": 20
+        }
+      }
+    },
+    "gh_CauchySchwarzInequality": {
+      "basic": {
+        "m3a_u09_src_2101658": {
+          "examples": [
+            2101658
+          ],
+          "operation": "m3a_u09_src_2101658",
+          "source_order": 21
+        },
+        "m3a_u09_src_2101673": {
+          "examples": [
+            2101673
+          ],
+          "operation": "m3a_u09_src_2101673",
+          "source_order": 22
+        },
+        "m3a_u09_src_2101659": {
+          "examples": [
+            2101659
+          ],
+          "operation": "m3a_u09_src_2101659",
+          "source_order": 23
+        },
+        "m3a_u09_src_2101674": {
+          "examples": [
+            2101674
+          ],
+          "operation": "m3a_u09_src_2101674",
+          "source_order": 24
+        }
+      },
+      "advanced": {
+        "m3a_u09_src_2101660": {
+          "examples": [
+            2101660
+          ],
+          "operation": "m3a_u09_src_2101660",
+          "source_order": 25
+        },
+        "m3a_u09_src_2101675": {
+          "examples": [
+            2101675
+          ],
+          "operation": "m3a_u09_src_2101675",
+          "source_order": 26
+        }
+      }
+    },
+    "gh_AngleBetweenTwoLines": {
+      "basic": {
+        "m3a_u09_src_2101676": {
+          "examples": [
+            2101676
+          ],
+          "operation": "m3a_u09_src_2101676",
+          "source_order": 27
+        },
+        "m3a_u09_src_2101661": {
+          "examples": [
+            2101661
+          ],
+          "operation": "m3a_u09_src_2101661",
+          "source_order": 28
+        }
+      },
+      "advanced": {
+        "m3a_u09_src_2101677": {
+          "examples": [
+            2101677
+          ],
+          "operation": "m3a_u09_src_2101677",
+          "source_order": 29
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101678,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101678",
+      "mastery_type": "m3a_u09_src_2101678",
+      "records_skill_mastery": false,
+      "source_order": 30
+    },
+    {
+      "example": 2101679,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101679",
+      "mastery_type": "m3a_u09_src_2101679",
+      "records_skill_mastery": false,
+      "source_order": 31
+    },
+    {
+      "example": 2101680,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m3a_u09_src_2101680",
+      "mastery_type": "m3a_u09_src_2101680",
+      "records_skill_mastery": false,
+      "source_order": 32
+    },
+    {
+      "example": 2101681,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m3a_u09_src_2101681",
+      "mastery_type": "m3a_u09_src_2101681",
+      "records_skill_mastery": false,
+      "source_order": 33
+    },
+    {
+      "example": 2101682,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101682",
+      "mastery_type": "m3a_u09_src_2101682",
+      "records_skill_mastery": false,
+      "source_order": 34
+    },
+    {
+      "example": 2101683,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101683",
+      "mastery_type": "m3a_u09_src_2101683",
+      "records_skill_mastery": false,
+      "source_order": 35
+    },
+    {
+      "example": 2101684,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101684",
+      "mastery_type": "m3a_u09_src_2101684",
+      "records_skill_mastery": false,
+      "source_order": 36
+    },
+    {
+      "example": 2101685,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101685",
+      "mastery_type": "m3a_u09_src_2101685",
+      "records_skill_mastery": false,
+      "source_order": 37
+    },
+    {
+      "example": 2101686,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m3a_u09_src_2101686",
+      "mastery_type": "m3a_u09_src_2101686",
+      "records_skill_mastery": false,
+      "source_order": 38
+    },
+    {
+      "example": 2101687,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m3a_u09_src_2101687",
+      "mastery_type": "m3a_u09_src_2101687",
+      "records_skill_mastery": false,
+      "source_order": 39
+    },
+    {
+      "example": 2101688,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m3a_u09_src_2101688",
+      "mastery_type": "m3a_u09_src_2101688",
+      "records_skill_mastery": false,
+      "source_order": 40
+    },
+    {
+      "example": 2101689,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m3a_u09_src_2101689",
+      "mastery_type": "m3a_u09_src_2101689",
+      "records_skill_mastery": false,
+      "source_order": 41
+    },
+    {
+      "example": 2101690,
+      "skill": "gh_AngleBetweenTwoLines",
+      "type": "m3a_u09_src_2101690",
+      "mastery_type": "m3a_u09_src_2101690",
+      "records_skill_mastery": false,
+      "source_order": 42
+    },
+    {
+      "example": 2101691,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101691",
+      "mastery_type": "m3a_u09_src_2101691",
+      "records_skill_mastery": false,
+      "source_order": 43
+    },
+    {
+      "example": 2101692,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101692",
+      "mastery_type": "m3a_u09_src_2101692",
+      "records_skill_mastery": false,
+      "source_order": 44
+    },
+    {
+      "example": 2101693,
+      "skill": "gh_VectorDotProduct",
+      "type": "m3a_u09_src_2101693",
+      "mastery_type": "m3a_u09_src_2101693",
+      "records_skill_mastery": false,
+      "source_order": 45
+    },
+    {
+      "example": 2101694,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m3a_u09_src_2101694",
+      "mastery_type": "m3a_u09_src_2101694",
+      "records_skill_mastery": false,
+      "source_order": 46
+    },
+    {
+      "example": 2101695,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m3a_u09_src_2101695",
+      "mastery_type": "m3a_u09_src_2101695",
+      "records_skill_mastery": false,
+      "source_order": 47
+    }
+  ],
+  "sources": {
+    "2101662": {
+      "source_label": "隨堂練習1",
+      "source_order": 1,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101662,
+      "source_description": "隨堂練習1 [source_type=in_class_practice | dedupe=84020e8443553dc5]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_001_001",
+      "operation": "m3a_u09_src_2101662",
+      "local_key": "2101662",
+      "builder_key": "pr1",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "465a010c58cbb62c10c34d29c46baba28155efccd05befd057feb5328d71d3b1",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "340b70f7567d75e381afcae5a949db1c3372853eb431f56076c0a3e4b5ede6a7"
+      ]
+    },
+    "2101649": {
+      "source_label": "例題1",
+      "source_order": 2,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101649,
+      "source_description": "例題1 [source_type=textbook_example | dedupe=5f42a4faceea9063]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_001_002",
+      "operation": "m3a_u09_src_2101649",
+      "local_key": "2101649",
+      "builder_key": "ex1",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "4020ff63684bfce038ec5df83386a18aca763473e7818ec1b54975712c5cafa8",
+      "solution_sha256": "6b05bd9b59db3b7603d427c21229ff26062723ea26697753f0df80d4435be58b",
+      "figure_sha256": []
+    },
+    "2101663": {
+      "source_label": "隨堂練習2",
+      "source_order": 3,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": "例題2",
+      "id": 2101663,
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題1 | dedupe=9db5ef129dbe020f]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_002_003",
+      "operation": "m3a_u09_src_2101663",
+      "local_key": "2101663",
+      "builder_key": "pr2",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "142fed9de97add5df30afe8d1ec0f267874068d5a42fc7a59129f8c340123bfe",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "663d0e9a9bb1786268cedc6457870639039593ea1f952a01d552835608c32128"
+      ]
+    },
+    "2101650": {
+      "source_label": "例題2",
+      "source_order": 4,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101650,
+      "source_description": "例題2 [source_type=textbook_example | dedupe=a8297bb8c1bf5742]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_002_004",
+      "operation": "m3a_u09_src_2101650",
+      "local_key": "2101650",
+      "builder_key": "ex2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "advanced",
+      "stem_sha256": "7b94196adb96a50cd0e67ab3b31880404d5b21edd8fcb0710d9c574f8aa69ede",
+      "solution_sha256": "e9001bf3bd5b20c06837284c6c3da8f217c90d1630ed90dda14992efeca365ad",
+      "figure_sha256": []
+    },
+    "2101664": {
+      "source_label": "隨堂練習3",
+      "source_order": 5,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": "例題3",
+      "id": 2101664,
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題2 | dedupe=27e60cf945f59073]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_003_005",
+      "operation": "m3a_u09_src_2101664",
+      "local_key": "2101664",
+      "builder_key": "pr3",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "advanced",
+      "stem_sha256": "0628f447e3c315653f68f84ec444374bafa88379ae451aee52a02c299031027f",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "8e27cdb8935453111b1f2c313ce83d78ad4b9d9f50d4d7e382ead54df11af5dd"
+      ]
+    },
+    "2101651": {
+      "source_label": "例題3",
+      "source_order": 6,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101651,
+      "source_description": "例題3 [source_type=textbook_example | dedupe=2465cbee9372d269]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_003_006",
+      "operation": "m3a_u09_src_2101651",
+      "local_key": "2101651",
+      "builder_key": "ex3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "c6f00e94c8df1356c4986b9e0d8084d57433087a2f65dbc000517edd97fd0429",
+      "solution_sha256": "391e9a0a65b116d677c56e3347c77ac16510866f0bb94626cc4480c3235420d8",
+      "figure_sha256": []
+    },
+    "2101665": {
+      "source_label": "隨堂練習4",
+      "source_order": 7,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": "例題4",
+      "id": 2101665,
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=11bfcf9fa631539d]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_004_007",
+      "operation": "m3a_u09_src_2101665",
+      "local_key": "2101665",
+      "builder_key": "pr4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "6f01bc24d2e12e57ed0331441e96536cb972623a22ecc48b59c1dac195601c09",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101652": {
+      "source_label": "例題4",
+      "source_order": 8,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101652,
+      "source_description": "例題4 [source_type=textbook_example | dedupe=59c38b33667e02c2]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_004_008",
+      "operation": "m3a_u09_src_2101652",
+      "local_key": "2101652",
+      "builder_key": "ex4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "advanced",
+      "stem_sha256": "cf425127b276a14e99987b41b6b3e7e45387d1a53c210372b3555045d53008fa",
+      "solution_sha256": "a87a6905c5e7265180a296022e974f46668c3ca6290e6d5b59860eae0c2d66ca",
+      "figure_sha256": []
+    },
+    "2101666": {
+      "source_label": "隨堂練習5",
+      "source_order": 9,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": "例題5",
+      "id": 2101666,
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=69b44c71fb48ffa3]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_005_009",
+      "operation": "m3a_u09_src_2101666",
+      "local_key": "2101666",
+      "builder_key": "pr5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "advanced",
+      "stem_sha256": "7daf391b8531d099dc53bd1603e3f0a063026fd7b19300cac6bac6550c775d4b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101653": {
+      "source_label": "例題5",
+      "source_order": 10,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101653,
+      "source_description": "例題5 [source_type=textbook_example | dedupe=860000262247f65c]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_005_010",
+      "operation": "m3a_u09_src_2101653",
+      "local_key": "2101653",
+      "builder_key": "ex5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "e3ac75a3d852d546e0237248a34017135edfdef878f0c1a94186f012ffe3aa49",
+      "solution_sha256": "3f886a5b3cb02e33ee466656cd8f55bf1d072fc7f5043466a721f5cf14a961c9",
+      "figure_sha256": []
+    },
+    "2101667": {
+      "source_label": "隨堂練習6",
+      "source_order": 11,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": "例題6",
+      "id": 2101667,
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=df105998ad264d41]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_006_011",
+      "operation": "m3a_u09_src_2101667",
+      "local_key": "2101667",
+      "builder_key": "pr6",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "basic",
+      "stem_sha256": "37c427c18a08c7766154f6f1cfc6ad746a01713bb221a1cd4250d87901eb92b3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101668": {
+      "source_label": "隨堂練習7",
+      "source_order": 12,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101668,
+      "source_description": "隨堂練習7 [source_type=in_class_practice | dedupe=d0a12411ed0302de]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_007_012",
+      "operation": "m3a_u09_src_2101668",
+      "local_key": "2101668",
+      "builder_key": "pr7",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "advanced",
+      "stem_sha256": "85f26fb670e9a51b1d78f66a02dc520dd18027ed60aee3ef33ac434430490347",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "01d78371606be5f5db1daf05d2a124009b4a4e37871730e1805b5a5a0802b004"
+      ]
+    },
+    "2101654": {
+      "source_label": "例題6",
+      "source_order": 13,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101654,
+      "source_description": "例題6 [source_type=textbook_example | dedupe=23630a6e77276b54]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_006_013",
+      "operation": "m3a_u09_src_2101654",
+      "local_key": "2101654",
+      "builder_key": "ex6",
+      "asset_count": 1,
+      "manual": true,
+      "skill": "gh_VectorDotProduct",
+      "stage": "original_only",
+      "stem_sha256": "1fca8e5c80765bd7e9bbd4d310a5e4ee8f4d43d1811a6fff4582f784a9c8bc37",
+      "solution_sha256": "f32fb06fbadddfbddd72d128341c1884dea84c3b8ae4f2e2ed3cc52285797486",
+      "figure_sha256": [
+        "1e94019f5ab8a94215033613acc475bce70e1b8402a2235276cbfaee86101759"
+      ]
+    },
+    "2101669": {
+      "source_label": "隨堂練習8",
+      "source_order": 14,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": "例題8",
+      "id": 2101669,
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題6 | dedupe=aa9c7cdbb8c015ca]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_008_014",
+      "operation": "m3a_u09_src_2101669",
+      "local_key": "2101669",
+      "builder_key": "pr8",
+      "asset_count": 0,
+      "manual": true,
+      "skill": "gh_VectorDotProduct",
+      "stage": "original_only",
+      "stem_sha256": "eb4fa7be910ec3ba770b2c892ef2682a687f37b57b375704c252df6f672f7f26",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101655": {
+      "source_label": "例題7",
+      "source_order": 15,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101655,
+      "source_description": "例題7 [source_type=textbook_example | dedupe=58e43ebd8f4c4652]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_007_015",
+      "operation": "m3a_u09_src_2101655",
+      "local_key": "2101655",
+      "builder_key": "ex7",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "basic",
+      "stem_sha256": "3af6bafb1339878a31af607537ed3c46ac729dcf3c93b2c499d8fe5e5e16c4f3",
+      "solution_sha256": "b14536809f21756b29b5e2950fd7722b3fb119f2667d5b8e35ba107ce998ceae",
+      "figure_sha256": []
+    },
+    "2101670": {
+      "source_label": "隨堂練習9",
+      "source_order": 16,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": "例題9",
+      "id": 2101670,
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題7 | dedupe=e932dfb4ef8dddde]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_009_016",
+      "operation": "m3a_u09_src_2101670",
+      "local_key": "2101670",
+      "builder_key": "pr9",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "basic",
+      "stem_sha256": "06c7058318190a2356342772aa0da04d2e05bfd8495cbf36537e2bc3905cefff",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "5d9800b3734411a301fb1d08a505693cbc7baaf30c32f1e9d16c0333b6dc1b36"
+      ]
+    },
+    "2101656": {
+      "source_label": "例題8",
+      "source_order": 17,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101656,
+      "source_description": "例題8 [source_type=textbook_example | dedupe=5376bfe09f0d4c78]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_008_017",
+      "operation": "m3a_u09_src_2101656",
+      "local_key": "2101656",
+      "builder_key": "ex8",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "advanced",
+      "stem_sha256": "8c46dad9c9aa5d9c8dacef1ae08723dd2ee4517b25dab15bdaf3181e4b3d9169",
+      "solution_sha256": "07a5094adaa6513f3771d9cacd23a1705f5914b0726c01fa5f5c692ecc1f9358",
+      "figure_sha256": []
+    },
+    "2101671": {
+      "source_label": "隨堂練習10",
+      "source_order": 18,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": "例題10",
+      "id": 2101671,
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題8 | dedupe=4f25cb22483f561e]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_010_018",
+      "operation": "m3a_u09_src_2101671",
+      "local_key": "2101671",
+      "builder_key": "pr10",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "advanced",
+      "stem_sha256": "018d243be106b2994e8a967b53ae28e437e293d6ca39f7f658cd6df1677c6821",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101657": {
+      "source_label": "例題9",
+      "source_order": 19,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101657,
+      "source_description": "例題9 [source_type=textbook_example | dedupe=5eb9a61cb58c8e8a]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_009_019",
+      "operation": "m3a_u09_src_2101657",
+      "local_key": "2101657",
+      "builder_key": "ex9",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "advanced",
+      "stem_sha256": "5466a5bd6ba3e15a67e9227200899dad61e96c6106a8047566efbb9a46b200d7",
+      "solution_sha256": "93b15ece660a583e260a645b1fcf0ba67d21a51b60e39f46091ae2d5a6cda628",
+      "figure_sha256": [
+        "0ae1069ccf424d0a2017a4acdf3fadbbe02d8503da35201de8e74009a5532c07"
+      ]
+    },
+    "2101672": {
+      "source_label": "隨堂練習11",
+      "source_order": 20,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": "例題11",
+      "id": 2101672,
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題9 | dedupe=4e3745abc52d0e91]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_011_020",
+      "operation": "m3a_u09_src_2101672",
+      "local_key": "2101672",
+      "builder_key": "pr11",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "advanced",
+      "stem_sha256": "aa268a6b3f9bdf178506f59b0e6d847347c8c35a41e269e06f2f9293e6799bb1",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "9fd385cca6d961c428c310112e2a2967602e33495eb7379b278cea33e831b922"
+      ]
+    },
+    "2101658": {
+      "source_label": "例題10",
+      "source_order": 21,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": null,
+      "id": 2101658,
+      "source_description": "例題10 [source_type=textbook_example | dedupe=ec0cbb7b54947511]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_010_021",
+      "operation": "m3a_u09_src_2101658",
+      "local_key": "2101658",
+      "builder_key": "ex10",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "basic",
+      "stem_sha256": "c8ba05648f06bb2109e036d237830982dbe7b0a950d8946410ec6557261eebe0",
+      "solution_sha256": "dbb5bed19f06ddcb3a46df2db776ea2a9bcd81abbec89a3714cea665c5e75ffb",
+      "figure_sha256": []
+    },
+    "2101673": {
+      "source_label": "隨堂練習12",
+      "source_order": 22,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": "例題12",
+      "id": 2101673,
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題10 | dedupe=66d6c47be05952e5]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_012_022",
+      "operation": "m3a_u09_src_2101673",
+      "local_key": "2101673",
+      "builder_key": "pr12",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "basic",
+      "stem_sha256": "e7141343c594b43899d32adab6488178cece46f0c890a662fdeb6727469b1b19",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101659": {
+      "source_label": "例題11",
+      "source_order": 23,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": null,
+      "id": 2101659,
+      "source_description": "例題11 [source_type=textbook_example | dedupe=252198d3befdcb12]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_011_023",
+      "operation": "m3a_u09_src_2101659",
+      "local_key": "2101659",
+      "builder_key": "ex11",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "basic",
+      "stem_sha256": "d9fcaa1f1f1d91ecca84d5518a7345358b7074b8179a31ef4dcaf8f479e0315c",
+      "solution_sha256": "7d2ce2e5821b3a67e67b282529cf276107867550ced95b0b20b1be63b1bb70b4",
+      "figure_sha256": []
+    },
+    "2101674": {
+      "source_label": "隨堂練習13",
+      "source_order": 24,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": "例題13",
+      "id": 2101674,
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題11 | dedupe=65cd67d1f4c9677a]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_013_024",
+      "operation": "m3a_u09_src_2101674",
+      "local_key": "2101674",
+      "builder_key": "pr13",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "basic",
+      "stem_sha256": "602c0bcff63e70b4956bdeb8f7a7f98e3ad66718b3b48c3d0a68477ae4f7f3a0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101660": {
+      "source_label": "例題12",
+      "source_order": 25,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": null,
+      "id": 2101660,
+      "source_description": "例題12 [source_type=textbook_example | dedupe=f5adfd9d5bf6934e]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_012_025",
+      "operation": "m3a_u09_src_2101660",
+      "local_key": "2101660",
+      "builder_key": "ex12",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "advanced",
+      "stem_sha256": "bac338ab84fdec5044f7f7d3d966684ab62f00a20630f7d369fe4cc4bbd9b9dd",
+      "solution_sha256": "f0f15fbf4f1858460c6920a713ebf049e475d929a1e20c58a36c3ac537ee10f2",
+      "figure_sha256": [
+        "c098df486400301991915050b3f6059a869c2f78e4adbbbc28985152d9d8f6e6"
+      ]
+    },
+    "2101675": {
+      "source_label": "隨堂練習14",
+      "source_order": 26,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": "例題13",
+      "id": 2101675,
+      "source_description": "隨堂練習14 [source_type=in_class_practice | linked_example=例題12 | dedupe=c7037f909dcc6529]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_014_026",
+      "operation": "m3a_u09_src_2101675",
+      "local_key": "2101675",
+      "builder_key": "pr14",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "advanced",
+      "stem_sha256": "759e4018ea6183dd6f283baa9785276a078f8a036d3df7a03ae2bcdd260e3dde",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "bb8ca8a57970482bc0a8c3f66b9450283829650d4867497b780929df1fd29ffa"
+      ]
+    },
+    "2101676": {
+      "source_label": "隨堂練習15",
+      "source_order": 27,
+      "skill_id": "gh_AngleBetweenTwoLines",
+      "linked_example": null,
+      "id": 2101676,
+      "source_description": "隨堂練習15 [source_type=in_class_practice | dedupe=a63db7c74cfad53e]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_015_027",
+      "operation": "m3a_u09_src_2101676",
+      "local_key": "2101676",
+      "builder_key": "pr15",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AngleBetweenTwoLines",
+      "stage": "basic",
+      "stem_sha256": "0b16fa333ff100d1a5e11f20b74b9eb3a2b6799081cf500db28cc3c07968b5c7",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101661": {
+      "source_label": "例題13",
+      "source_order": 28,
+      "skill_id": "gh_AngleBetweenTwoLines",
+      "linked_example": null,
+      "id": 2101661,
+      "source_description": "例題13 [source_type=textbook_example | dedupe=75a3f659f149d5c3]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_013_028",
+      "operation": "m3a_u09_src_2101661",
+      "local_key": "2101661",
+      "builder_key": "ex13",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AngleBetweenTwoLines",
+      "stage": "basic",
+      "stem_sha256": "a2f3500404e7a12876c5ed62025bbb62ac94572bf7ba14ba20f73c65f177a05d",
+      "solution_sha256": "5a24cbde47eb464314a19d53a05fc457ad1fb188e1b8af1e51ef42a508ab9553",
+      "figure_sha256": []
+    },
+    "2101677": {
+      "source_label": "隨堂練習16",
+      "source_order": 29,
+      "skill_id": "gh_AngleBetweenTwoLines",
+      "linked_example": "例題13",
+      "id": 2101677,
+      "source_description": "隨堂練習16 [source_type=in_class_practice | linked_example=例題13 | dedupe=12eb9eb0c8b49f67]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_016_029",
+      "operation": "m3a_u09_src_2101677",
+      "local_key": "2101677",
+      "builder_key": "pr16",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AngleBetweenTwoLines",
+      "stage": "advanced",
+      "stem_sha256": "68c8578e21b83f9617e501230a63ad3433481d5432028cd38fc6c9747dd4e09b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101678": {
+      "source_label": "9習題 觀念澄清1",
+      "source_order": 30,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101678,
+      "source_description": "9習題 觀念澄清1 [source_type=chapter_exercise | dedupe=d999f1342b9e2aa1]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_001_030",
+      "operation": "m3a_u09_src_2101678",
+      "local_key": "2101678",
+      "builder_key": "tf1",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "5036178e27025397a642d4ebcd21c067b3a9f8d7ae1e5851cd546016c4bee75e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101679": {
+      "source_label": "9習題 觀念澄清2",
+      "source_order": 31,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101679,
+      "source_description": "9習題 觀念澄清2 [source_type=chapter_exercise | dedupe=1a85eb3068e88441]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_002_031",
+      "operation": "m3a_u09_src_2101679",
+      "local_key": "2101679",
+      "builder_key": "tf2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "bbc052f0af2553d0ec25ab21dcfc77d404974c7ef257521b0553a7755a646af5",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101680": {
+      "source_label": "9習題 觀念澄清3",
+      "source_order": 32,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": null,
+      "id": 2101680,
+      "source_description": "9習題 觀念澄清3 [source_type=chapter_exercise | dedupe=c1c9a607430e21db]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_003_032",
+      "operation": "m3a_u09_src_2101680",
+      "local_key": "2101680",
+      "builder_key": "tf3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "assessment",
+      "stem_sha256": "18ca1897cb4ac5732fe2b412581b2bc133ce913c6f859cff4ae5679477cd34e7",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101681": {
+      "source_label": "9習題 觀念澄清4",
+      "source_order": 33,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101681,
+      "source_description": "9習題 觀念澄清4 [source_type=chapter_exercise | dedupe=b71a6fcb25ace728]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_004_033",
+      "operation": "m3a_u09_src_2101681",
+      "local_key": "2101681",
+      "builder_key": "tf4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "assessment",
+      "stem_sha256": "f0b1b3898330d56709f96e54cda4f487cddb331dccbf59d0fdd02c9cc97827de",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101682": {
+      "source_label": "9習題 基礎題1",
+      "source_order": 34,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101682,
+      "source_description": "9習題 基礎題1 [source_type=basic_exercise | dedupe=1117e652a5366ae6]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_001_034",
+      "operation": "m3a_u09_src_2101682",
+      "local_key": "2101682",
+      "builder_key": "q1",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "b0dc4ac4fc71a89faba4604ec935564cb8384461866eebcbf3d2090cc16aa6a0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "156a0ba84490afd4f942c409a7d28cfabbcb8b4137e45ea73fdbd6c1c2a663e6"
+      ]
+    },
+    "2101683": {
+      "source_label": "9習題 基礎題2",
+      "source_order": 35,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101683,
+      "source_description": "9習題 基礎題2 [source_type=basic_exercise | dedupe=f5257ef2ebd91152]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_002_035",
+      "operation": "m3a_u09_src_2101683",
+      "local_key": "2101683",
+      "builder_key": "q2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "16dd829413f79dd7593813f86dd1e486195b26f7a7a1ce28e49563122f6f2641",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101684": {
+      "source_label": "9習題 基礎題3",
+      "source_order": 36,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101684,
+      "source_description": "9習題 基礎題3 [source_type=basic_exercise | dedupe=54d06bb12737853e]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_003_036",
+      "operation": "m3a_u09_src_2101684",
+      "local_key": "2101684",
+      "builder_key": "q3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "8558abe757a8578db33bc196e38ff4620f3184e5ecf38913bc33330ad25ec547",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101685": {
+      "source_label": "9習題 基礎題4",
+      "source_order": 37,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101685,
+      "source_description": "9習題 基礎題4 [source_type=basic_exercise | dedupe=0752b9e670a7bfa5]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_004_037",
+      "operation": "m3a_u09_src_2101685",
+      "local_key": "2101685",
+      "builder_key": "q4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "b699b96dc06a8d6be72d47396a5ae693eae6ac78c08555e719df78c809eac830",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101686": {
+      "source_label": "9習題 基礎題5",
+      "source_order": 38,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101686,
+      "source_description": "9習題 基礎題5 [source_type=basic_exercise | dedupe=6ad024339c0b1830]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_005_038",
+      "operation": "m3a_u09_src_2101686",
+      "local_key": "2101686",
+      "builder_key": "q5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "assessment",
+      "stem_sha256": "b81d1c89118c7a22b4b4dc86dfb11e80daa0c6e213ff8dedbf7324865667c916",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101687": {
+      "source_label": "9習題 基礎題6",
+      "source_order": 39,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101687,
+      "source_description": "9習題 基礎題6 [source_type=basic_exercise | dedupe=d3f438efcc46b04a]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_006_039",
+      "operation": "m3a_u09_src_2101687",
+      "local_key": "2101687",
+      "builder_key": "q6",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "assessment",
+      "stem_sha256": "a792107c56faa4f101fa8c9b3b6461ce22a36dbf306670f6dc66c4f372bad162",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101688": {
+      "source_label": "9習題 基礎題7",
+      "source_order": 40,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101688,
+      "source_description": "9習題 基礎題7 [source_type=basic_exercise | dedupe=5ad3ab49c2345f19]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_007_040",
+      "operation": "m3a_u09_src_2101688",
+      "local_key": "2101688",
+      "builder_key": "q7",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "assessment",
+      "stem_sha256": "29b419a7d32777ec8ac559fa28c6fdd8bdd6cbd058086952f9819e0c258d98d3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "c8b6b81008e8009433a5626e4ab43cd71ccd40df12848f2ac418d39c9337f5a1"
+      ]
+    },
+    "2101689": {
+      "source_label": "9習題 基礎題8",
+      "source_order": 41,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": null,
+      "id": 2101689,
+      "source_description": "9習題 基礎題8 [source_type=basic_exercise | dedupe=052c66b9b184395e]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_008_041",
+      "operation": "m3a_u09_src_2101689",
+      "local_key": "2101689",
+      "builder_key": "q8",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "assessment",
+      "stem_sha256": "58b3127d797d9071b3bae2e2df609d43aec6f90cbd48b8322487a4566ea385e7",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101690": {
+      "source_label": "9習題 基礎題9",
+      "source_order": 42,
+      "skill_id": "gh_AngleBetweenTwoLines",
+      "linked_example": null,
+      "id": 2101690,
+      "source_description": "9習題 基礎題9 [source_type=basic_exercise | dedupe=ba60d9d5882bae5e]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_009_042",
+      "operation": "m3a_u09_src_2101690",
+      "local_key": "2101690",
+      "builder_key": "q9",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AngleBetweenTwoLines",
+      "stage": "assessment",
+      "stem_sha256": "6b712723c572fd022068f8362bb334080fecfcc79d8725f96ae361b33431855b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101691": {
+      "source_label": "9習題 進階題10",
+      "source_order": 43,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101691,
+      "source_description": "9習題 進階題10 [source_type=advanced_exercise | dedupe=52d811fefd9f11e2]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_010_043",
+      "operation": "m3a_u09_src_2101691",
+      "local_key": "2101691",
+      "builder_key": "q10",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "93004a52495f4ab44aa4e19dbf4cb569d62b2ba2fbbeeb75675ccce84e853417",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101692": {
+      "source_label": "9習題 進階題11",
+      "source_order": 44,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101692,
+      "source_description": "9習題 進階題11 [source_type=advanced_exercise | dedupe=3216aef4dc160f38]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_011_044",
+      "operation": "m3a_u09_src_2101692",
+      "local_key": "2101692",
+      "builder_key": "q11",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "8337cae40cd58bdc4e6a71c7fee6ed4a9d1891ec9659ffb82a97fbff10ad5c36",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101693": {
+      "source_label": "9習題 進階題12",
+      "source_order": 45,
+      "skill_id": "gh_VectorDotProduct",
+      "linked_example": null,
+      "id": 2101693,
+      "source_description": "9習題 進階題12 [source_type=advanced_exercise | dedupe=1d67a5107b4206f4]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_012_045",
+      "operation": "m3a_u09_src_2101693",
+      "local_key": "2101693",
+      "builder_key": "q12",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_VectorDotProduct",
+      "stage": "assessment",
+      "stem_sha256": "9e4f5bbf7c144a3e215a2cfa3ce660713c7ec5976f6d0ff01d2fcafebbc81576",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101694": {
+      "source_label": "9習題 進階題13",
+      "source_order": 46,
+      "skill_id": "gh_CauchySchwarzInequality",
+      "linked_example": null,
+      "id": 2101694,
+      "source_description": "9習題 進階題13 [source_type=advanced_exercise | dedupe=8b113cdfa4cc96af]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_013_046",
+      "operation": "m3a_u09_src_2101694",
+      "local_key": "2101694",
+      "builder_key": "q13",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CauchySchwarzInequality",
+      "stage": "assessment",
+      "stem_sha256": "b7692f5676bf4dc97f0a26412daf4126ce7d6edcb52f3cd4acdd72370949890d",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101695": {
+      "source_label": "9習題 進階題14",
+      "source_order": 47,
+      "skill_id": "gh_OrthogonalProjection",
+      "linked_example": null,
+      "id": 2101695,
+      "source_description": "9習題 進階題14 [source_type=advanced_exercise | dedupe=37e3c5d12823600e]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_014_047",
+      "operation": "m3a_u09_src_2101695",
+      "local_key": "2101695",
+      "builder_key": "q14",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_OrthogonalProjection",
+      "stage": "assessment",
+      "stem_sha256": "2b90d4ac1fb540b5cd55123bd26cbac1ed5f73a72d1027ca6cc05fc79ddf8cef",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    }
+  },
+  "manual": [
+    2101654,
+    2101669
+  ]
+}

@@ -175,6 +175,10 @@ def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
     from core.b4_reviewed_textbook_written import resolve_b4_written_entry
 
+    if getattr(row, "id", None) in (2101654, 2101669):
+        from core.math3a_u09_manual_originals import entry_for_original
+
+        return entry_for_original(row)
     if getattr(row, "id", None) in (2101605, 2101613, 2101617, 2101633):
         from core.math3a_u08_manual_originals import entry_for_original
 
@@ -229,6 +233,10 @@ def math2_classroom_links(skill_id: str, rows: list[Any]) -> list[dict[str, Any]
             from core.math3a_u05_manual_plotting import entry_for_plot
 
             entry = entry_for_plot(row)
+        elif getattr(row, "id", None) in (2101654, 2101669):
+            from core.math3a_u09_manual_originals import entry_for_original
+
+            entry = entry_for_original(row)
         elif getattr(row, "id", None) in (2101605, 2101613, 2101617, 2101633):
             from core.math3a_u08_manual_originals import entry_for_original
 
