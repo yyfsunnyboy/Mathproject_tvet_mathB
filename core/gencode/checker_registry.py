@@ -170,6 +170,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["math3a_u07_verified"],
         "module": "core.domain.promoted.math3a_u07_logarithmic_functions.domain",
     },
+    "math3a_u10_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "ordered_matching", "multi_part", "short_answer"],
+        "equivalence_types": ["math3a_u10_verified"],
+        "module": "core.domain.promoted.math3a_u10_linear_systems.domain",
+    },
     "math3a_u09_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_choice", "ordered_matching", "multi_part", "short_answer"],

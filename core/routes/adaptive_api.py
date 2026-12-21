@@ -325,6 +325,14 @@ def ai_check_handwriting():
                        str(payload["question_uid"]) != str(runtime.get("question_uid") or "")):
         return jsonify({"error": "stale_or_unknown_question"}), 409
 
+    from core.math3a_u10_candidate_runtime import grade as grade_u10, is_verified_question as is_u10
+
+    verified_u10 = current_user.is_authenticated and is_u10(runtime)
+
+    def check_u10(recognized):
+        verdict = grade_u10(runtime, recognized)
+        return None if verdict is None else verdict["correct"]
+
     from core.math3a_u09_candidate_runtime import grade as grade_u09, is_verified_question as is_u09
 
     verified_u09 = current_user.is_authenticated and is_u09(runtime)
@@ -392,6 +400,7 @@ def ai_check_handwriting():
         return None if verdict is None else verdict["correct"]
 
     ctx = HandwritingCheckContext(
+        verified_math3a_u10_grader=check_u10 if verified_u10 else None,
         verified_math3a_u09_grader=check_u09 if verified_u09 else None,
         verified_math3a_u08_grader=check_u08 if verified_u08 else None,
         verified_math3a_u07_grader=check_u07 if current_user.is_authenticated and is_u07(runtime) else None,
@@ -501,7 +510,7 @@ def ai_check_handwriting():
     if (ctx.verified_math3a_u02 or ctx.verified_math3a_u03_grader is not None
             or ctx.verified_math3a_u04_grader is not None or ctx.verified_math3a_u05_grader is not None
             or ctx.verified_math3a_u06_grader is not None or ctx.verified_math3a_u07_grader is not None
-            or ctx.verified_math3a_u08_grader is not None or ctx.verified_math3a_u09_grader is not None) and response.get("completion_state") == "in_progress":
+            or ctx.verified_math3a_u08_grader is not None or ctx.verified_math3a_u09_grader is not None or ctx.verified_math3a_u10_grader is not None) and response.get("completion_state") == "in_progress":
         from core.routes.analysis import _handwriting_labeled_parts, _handwriting_missing_part_feedback
 
         fields = _handwriting_labeled_parts(response.get("normalized_answer"), runtime)

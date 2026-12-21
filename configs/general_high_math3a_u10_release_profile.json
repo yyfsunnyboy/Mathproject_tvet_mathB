@@ -1,0 +1,275 @@
+{
+  "status": "review_candidate_not_released",
+  "curriculum": "general",
+  "volume": "數學3A",
+  "unit": "單元10 二元一次聯立方程式",
+  "skills": {
+    "gh_EliminationMethod": {
+      "basic": {
+        "m3a_u10_elimination_unique_solution": {
+          "examples": [
+            2101696
+          ],
+          "operation": "m3a_u10_elimination_unique_solution",
+          "source_order": 1
+        }
+      },
+      "advanced": {
+        "m3a_u10_inconsistent_and_dependent_parametric_family": {
+          "examples": [
+            2101697,
+            2101699
+          ],
+          "operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+          "source_order": 3
+        },
+        "m3a_u10_elimination_scale_both_equations": {
+          "examples": [
+            2101698
+          ],
+          "operation": "m3a_u10_elimination_scale_both_equations",
+          "source_order": 2
+        }
+      }
+    },
+    "gh_CramersRule": {
+      "basic": {
+        "m3a_u10_cramer_unique_solution": {
+          "examples": [
+            2101709
+          ],
+          "operation": "m3a_u10_cramer_unique_solution",
+          "source_order": 6
+        }
+      },
+      "advanced": {
+        "m3a_u10_helmet_count_application": {
+          "examples": [
+            2101706
+          ],
+          "operation": "m3a_u10_helmet_count_application",
+          "source_order": 7
+        },
+        "m3a_u10_rectangle_arrangement_figure": {
+          "examples": [
+            2101710
+          ],
+          "operation": "m3a_u10_rectangle_arrangement_figure",
+          "source_order": 8
+        },
+        "m3a_u10_cramer_negative_coefficient_determinant": {
+          "examples": [
+            2101705
+          ],
+          "operation": "m3a_u10_cramer_negative_coefficient_determinant",
+          "source_order": 5
+        }
+      }
+    },
+    "gh_AreaAndDeterminants": {
+      "basic": {
+        "m3a_u10_parallelogram_area_forward": {
+          "examples": [
+            2101707
+          ],
+          "operation": "m3a_u10_parallelogram_area_forward",
+          "source_order": 9
+        }
+      },
+      "advanced": {
+        "m3a_u10_parallelogram_area_unknown_coefficient": {
+          "examples": [
+            2101711
+          ],
+          "operation": "m3a_u10_parallelogram_area_unknown_coefficient",
+          "source_order": 10
+        },
+        "m3a_u10_triangle_and_linear_combination_region": {
+          "examples": [
+            2101708,
+            2101712
+          ],
+          "operation": "m3a_u10_triangle_and_linear_combination_region",
+          "source_order": 11
+        }
+      }
+    },
+    "gh_GeometricMeaningOfLinearEquations": {
+      "basic": {},
+      "advanced": {
+        "m3a_u10_parallel_excluding_coincident": {
+          "examples": [
+            2101721
+          ],
+          "operation": "m3a_u10_parallel_excluding_coincident",
+          "source_order": 13
+        },
+        "m3a_u10_parameter_no_solution_and_infinite": {
+          "examples": [
+            2101725
+          ],
+          "operation": "m3a_u10_parameter_no_solution_and_infinite",
+          "source_order": 14
+        },
+        "m3a_u10_unique_solution_parameter_range_symbolic": {
+          "examples": [
+            2101722,
+            2101726
+          ],
+          "operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+          "source_order": 15
+        }
+      }
+    },
+    "gh_PropertiesOfSecondOrderDeterminants": {
+      "basic": {
+        "m3a_u10_signed_determinant_by_properties": {
+          "examples": [
+            2101723
+          ],
+          "operation": "m3a_u10_signed_determinant_by_properties",
+          "source_order": 17
+        },
+        "m3a_u10_signed_determinant_adjacent_columns": {
+          "examples": [
+            2101727
+          ],
+          "operation": "m3a_u10_signed_determinant_adjacent_columns",
+          "source_order": 18
+        }
+      },
+      "advanced": {
+        "m3a_u10_column_transformation_determinant": {
+          "examples": [
+            2101724,
+            2101728
+          ],
+          "operation": "m3a_u10_column_transformation_determinant",
+          "source_order": 19
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101700,
+      "skill": "gh_CramersRule",
+      "type": "m3a_u10_tf_cramer_constant_sign",
+      "mastery_type": "m3a_u10_tf_cramer_constant_sign",
+      "records_skill_mastery": false,
+      "source_order": 21
+    },
+    {
+      "example": 2101701,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "type": "m3a_u10_tf_infinite_solution_classification",
+      "mastery_type": "m3a_u10_tf_infinite_solution_classification",
+      "records_skill_mastery": false,
+      "source_order": 22
+    },
+    {
+      "example": 2101713,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_tf_determinant_factor",
+      "mastery_type": "m3a_u10_tf_determinant_factor",
+      "records_skill_mastery": false,
+      "source_order": 23
+    },
+    {
+      "example": 2101714,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_tf_column_addition",
+      "mastery_type": "m3a_u10_tf_column_addition",
+      "records_skill_mastery": false,
+      "source_order": 24
+    },
+    {
+      "example": 2101715,
+      "skill": "gh_AreaAndDeterminants",
+      "type": "m3a_u10_tf_area_absolute_value",
+      "mastery_type": "m3a_u10_tf_area_absolute_value",
+      "records_skill_mastery": false,
+      "source_order": 25
+    },
+    {
+      "example": 2101702,
+      "skill": "gh_EliminationMethod",
+      "type": "m3a_u10_assessment_three_solution_types",
+      "mastery_type": "m3a_u10_assessment_three_solution_types",
+      "records_skill_mastery": false,
+      "source_order": 26
+    },
+    {
+      "example": 2101729,
+      "skill": "gh_CramersRule",
+      "type": "m3a_u10_assessment_cramer_two_systems",
+      "mastery_type": "m3a_u10_assessment_cramer_two_systems",
+      "records_skill_mastery": false,
+      "source_order": 27
+    },
+    {
+      "example": 2101716,
+      "skill": "gh_AreaAndDeterminants",
+      "type": "m3a_u10_assessment_triangle_and_region",
+      "mastery_type": "m3a_u10_assessment_triangle_and_region",
+      "records_skill_mastery": false,
+      "source_order": 28
+    },
+    {
+      "example": 2101730,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "type": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "mastery_type": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "records_skill_mastery": false,
+      "source_order": 29
+    },
+    {
+      "example": 2101703,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "type": "m3a_u10_assessment_parallel_and_coincident",
+      "mastery_type": "m3a_u10_assessment_parallel_and_coincident",
+      "records_skill_mastery": false,
+      "source_order": 30
+    },
+    {
+      "example": 2101717,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_assessment_two_signed_determinants",
+      "mastery_type": "m3a_u10_assessment_two_signed_determinants",
+      "records_skill_mastery": false,
+      "source_order": 31
+    },
+    {
+      "example": 2101718,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_assessment_transformed_determinant",
+      "mastery_type": "m3a_u10_assessment_transformed_determinant",
+      "records_skill_mastery": false,
+      "source_order": 32
+    },
+    {
+      "example": 2101719,
+      "skill": "gh_CramersRule",
+      "type": "m3a_u10_assessment_determinant_coefficient_system",
+      "mastery_type": "m3a_u10_assessment_determinant_coefficient_system",
+      "records_skill_mastery": false,
+      "source_order": 33
+    },
+    {
+      "example": 2101720,
+      "skill": "gh_AreaAndDeterminants",
+      "type": "m3a_u10_assessment_transformed_parallelogram_area",
+      "mastery_type": "m3a_u10_assessment_transformed_parallelogram_area",
+      "records_skill_mastery": false,
+      "source_order": 34
+    },
+    {
+      "example": 2101704,
+      "skill": "gh_EliminationMethod",
+      "type": "m3a_u10_assessment_donkey_mule_weights",
+      "mastery_type": "m3a_u10_assessment_donkey_mule_weights",
+      "records_skill_mastery": false,
+      "source_order": 35
+    }
+  ]
+}

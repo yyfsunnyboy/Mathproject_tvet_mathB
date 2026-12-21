@@ -1,0 +1,73 @@
+{
+  "skill_id": "gh_EliminationMethod",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 6,
+  "components": [
+    {
+      "component_id": "src_2101696",
+      "textbook_example_id": 2101696,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_elimination_unique_solution",
+      "domain_operation": "m3a_u10_elimination_unique_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101696/generate.py"
+    },
+    {
+      "component_id": "src_2101698",
+      "textbook_example_id": 2101698,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_elimination_scale_both_equations",
+      "domain_operation": "m3a_u10_elimination_scale_both_equations",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101698/generate.py"
+    },
+    {
+      "component_id": "src_2101697",
+      "textbook_example_id": 2101697,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "domain_operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101697/generate.py"
+    },
+    {
+      "component_id": "src_2101699",
+      "textbook_example_id": 2101699,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "domain_operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101699/generate.py"
+    },
+    {
+      "component_id": "src_2101702",
+      "textbook_example_id": 2101702,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_three_solution_types",
+      "domain_operation": "m3a_u10_assessment_three_solution_types",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101702/generate.py"
+    },
+    {
+      "component_id": "src_2101704",
+      "textbook_example_id": 2101704,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_donkey_mule_weights",
+      "domain_operation": "m3a_u10_assessment_donkey_mule_weights",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101704/generate.py"
+    }
+  ]
+}

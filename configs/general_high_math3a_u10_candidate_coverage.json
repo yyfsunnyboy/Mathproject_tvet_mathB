@@ -1,0 +1,670 @@
+{
+  "schema": "math3a_u10_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學3A",
+  "chapter": "單元10 二元一次聯立方程式",
+  "stage1_snapshot": {
+    "path": "instance/u10_verified_source/verified-stage1.json",
+    "sha256": "2f0db9eeacabf357d285995cddf1672d97954c93a4e60afb0e66fa8bc71b9143",
+    "row_count": 35
+  },
+  "independent_audit": {
+    "path": "instance/u10_verified_source/independent-answer-audit.md",
+    "role": "independent human-verifiable answer and scope audit",
+    "note": "觀念澄清3 的左側行列式為 4×32−26×6=−28，右側為 2×(2×16−13×3)=−14，兩邊不相等；候選依題面獨立計算，判為 ×。"
+  },
+  "source": {
+    "docx_sha256": "bcea2fe4be14acf4e488a860d015d9067b0d7142936521211fb299d3b3daf375",
+    "pdf_sha256": "cdd38b2efa37743d5ecfdbfdddbcf3e1341213a5ff7d3b7ef711d797fcb60cf0"
+  },
+  "canonical_skill_counts": {
+    "gh_EliminationMethod": 6,
+    "gh_CramersRule": 7,
+    "gh_AreaAndDeterminants": 7,
+    "gh_GeometricMeaningOfLinearEquations": 7,
+    "gh_PropertiesOfSecondOrderDeterminants": 8
+  },
+  "source_composition": {
+    "textbook_example": 10,
+    "in_class_practice": 10,
+    "chapter_end": 15,
+    "independent_true_false": 5,
+    "workbook": 10
+  },
+  "figure_count": 1,
+  "required_figures": [
+    {
+      "local_key": "pr4",
+      "file": "2101710-1.png",
+      "sha256": "97841e622df1a65ebd23456382da533c5d42dd7902d5710f3b28c0e2624160f8",
+      "arrangements": [
+        "(a)",
+        "(b)"
+      ]
+    }
+  ],
+  "grading_counts": {
+    "fully_auto_graded": 35,
+    "manual_reference": 0
+  },
+  "sources": {
+    "ex1": {
+      "label": "例題1",
+      "source_id": 2101696,
+      "source_order": 1,
+      "skill_id": "gh_EliminationMethod",
+      "stage": "basic",
+      "operation": "m3a_u10_elimination_unique_solution",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr1": {
+      "label": "隨堂練習1",
+      "source_id": 2101698,
+      "source_order": 2,
+      "skill_id": "gh_EliminationMethod",
+      "stage": "advanced",
+      "operation": "m3a_u10_elimination_scale_both_equations",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題1"
+    },
+    "ex2": {
+      "label": "例題2",
+      "source_id": 2101697,
+      "source_order": 3,
+      "skill_id": "gh_EliminationMethod",
+      "stage": "advanced",
+      "operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr2": {
+      "label": "隨堂練習2",
+      "source_id": 2101699,
+      "source_order": 4,
+      "skill_id": "gh_EliminationMethod",
+      "stage": "advanced",
+      "operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題2"
+    },
+    "ex3": {
+      "label": "例題3",
+      "source_id": 2101705,
+      "source_order": 5,
+      "skill_id": "gh_CramersRule",
+      "stage": "advanced",
+      "operation": "m3a_u10_cramer_negative_coefficient_determinant",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr3": {
+      "label": "隨堂練習3",
+      "source_id": 2101709,
+      "source_order": 6,
+      "skill_id": "gh_CramersRule",
+      "stage": "basic",
+      "operation": "m3a_u10_cramer_unique_solution",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題3"
+    },
+    "ex4": {
+      "label": "例題4",
+      "source_id": 2101706,
+      "source_order": 7,
+      "skill_id": "gh_CramersRule",
+      "stage": "advanced",
+      "operation": "m3a_u10_helmet_count_application",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr4": {
+      "label": "隨堂練習4",
+      "source_id": 2101710,
+      "source_order": 8,
+      "skill_id": "gh_CramersRule",
+      "stage": "advanced",
+      "operation": "m3a_u10_rectangle_arrangement_figure",
+      "required_figure_count": 1,
+      "source_type": "in_class_practice",
+      "linked_example": "例題4",
+      "fixed_original": true
+    },
+    "ex5": {
+      "label": "例題5",
+      "source_id": 2101707,
+      "source_order": 9,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "basic",
+      "operation": "m3a_u10_parallelogram_area_forward",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr5": {
+      "label": "隨堂練習5",
+      "source_id": 2101711,
+      "source_order": 10,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "advanced",
+      "operation": "m3a_u10_parallelogram_area_unknown_coefficient",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題5"
+    },
+    "ex6": {
+      "label": "例題6",
+      "source_id": 2101708,
+      "source_order": 11,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "advanced",
+      "operation": "m3a_u10_triangle_and_linear_combination_region",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr6": {
+      "label": "隨堂練習6",
+      "source_id": 2101712,
+      "source_order": 12,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "advanced",
+      "operation": "m3a_u10_triangle_and_linear_combination_region",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題6"
+    },
+    "ex7": {
+      "label": "例題7",
+      "source_id": 2101721,
+      "source_order": 13,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "operation": "m3a_u10_parallel_excluding_coincident",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr7": {
+      "label": "隨堂練習7",
+      "source_id": 2101725,
+      "source_order": 14,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "operation": "m3a_u10_parameter_no_solution_and_infinite",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題7"
+    },
+    "ex8": {
+      "label": "例題8",
+      "source_id": 2101722,
+      "source_order": 15,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr8": {
+      "label": "隨堂練習8",
+      "source_id": 2101726,
+      "source_order": 16,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題8"
+    },
+    "ex9": {
+      "label": "例題9",
+      "source_id": 2101723,
+      "source_order": 17,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "basic",
+      "operation": "m3a_u10_signed_determinant_by_properties",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr9": {
+      "label": "隨堂練習9",
+      "source_id": 2101727,
+      "source_order": 18,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "basic",
+      "operation": "m3a_u10_signed_determinant_adjacent_columns",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題9"
+    },
+    "ex10": {
+      "label": "例題10",
+      "source_id": 2101724,
+      "source_order": 19,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "advanced",
+      "operation": "m3a_u10_column_transformation_determinant",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr10": {
+      "label": "隨堂練習10",
+      "source_id": 2101728,
+      "source_order": 20,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "advanced",
+      "operation": "m3a_u10_column_transformation_determinant",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題10"
+    },
+    "tf1": {
+      "label": "10習題 觀念澄清1",
+      "source_id": 2101700,
+      "source_order": 21,
+      "skill_id": "gh_CramersRule",
+      "stage": "assessment",
+      "operation": "m3a_u10_tf_cramer_constant_sign",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf2": {
+      "label": "10習題 觀念澄清2",
+      "source_id": 2101701,
+      "source_order": 22,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "assessment",
+      "operation": "m3a_u10_tf_infinite_solution_classification",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf3": {
+      "label": "10習題 觀念澄清3",
+      "source_id": 2101713,
+      "source_order": 23,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_tf_determinant_factor",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf4": {
+      "label": "10習題 觀念澄清4",
+      "source_id": 2101714,
+      "source_order": 24,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_tf_column_addition",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf5": {
+      "label": "10習題 觀念澄清5",
+      "source_id": 2101715,
+      "source_order": 25,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_tf_area_absolute_value",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "q1": {
+      "label": "10習題 基礎題1",
+      "source_id": 2101702,
+      "source_order": 26,
+      "skill_id": "gh_EliminationMethod",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_three_solution_types",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q2": {
+      "label": "10習題 基礎題2",
+      "source_id": 2101729,
+      "source_order": 27,
+      "skill_id": "gh_CramersRule",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_cramer_two_systems",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q3": {
+      "label": "10習題 基礎題3",
+      "source_id": 2101716,
+      "source_order": 28,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_triangle_and_region",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q4": {
+      "label": "10習題 基礎題4",
+      "source_id": 2101730,
+      "source_order": 29,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q5": {
+      "label": "10習題 基礎題5",
+      "source_id": 2101703,
+      "source_order": 30,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_parallel_and_coincident",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q6": {
+      "label": "10習題 基礎題6",
+      "source_id": 2101717,
+      "source_order": 31,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_two_signed_determinants",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q7": {
+      "label": "10習題 基礎題7",
+      "source_id": 2101718,
+      "source_order": 32,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_transformed_determinant",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "q8": {
+      "label": "10習題 進階題8",
+      "source_id": 2101719,
+      "source_order": 33,
+      "skill_id": "gh_CramersRule",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_determinant_coefficient_system",
+      "required_figure_count": 0,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    },
+    "q9": {
+      "label": "10習題 進階題9",
+      "source_id": 2101720,
+      "source_order": 34,
+      "skill_id": "gh_AreaAndDeterminants",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_transformed_parallelogram_area",
+      "required_figure_count": 0,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    },
+    "q10": {
+      "label": "10習題 進階題10",
+      "source_id": 2101704,
+      "source_order": 35,
+      "skill_id": "gh_EliminationMethod",
+      "stage": "assessment",
+      "operation": "m3a_u10_assessment_donkey_mule_weights",
+      "required_figure_count": 0,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    }
+  },
+  "learning_grouping": {
+    "rule": "例題與對應隨堂練習依實際推理分組；直接套用列基礎，多步、反求、分類或應用列進階。",
+    "negative_determinant_and_area_are_separate": true,
+    "transformation_and_unknown_coefficient_are_separate": true
+  },
+  "skills": {
+    "gh_EliminationMethod": {
+      "basic": {
+        "elimination_unique_solution": [
+          "ex1"
+        ]
+      },
+      "advanced": {
+        "inconsistent_and_dependent_parametric_family": [
+          "ex2",
+          "pr2"
+        ],
+        "elimination_scale_both_equations": [
+          "pr1"
+        ]
+      },
+      "assessment": {
+        "three_solution_types": [
+          "q1"
+        ],
+        "donkey_mule_weights": [
+          "q10"
+        ]
+      }
+    },
+    "gh_CramersRule": {
+      "basic": {
+        "cramer_unique_solution": [
+          "pr3"
+        ]
+      },
+      "advanced": {
+        "helmet_count_application": [
+          "ex4"
+        ],
+        "rectangle_arrangement_figure": [
+          "pr4"
+        ],
+        "cramer_negative_coefficient_determinant": [
+          "ex3"
+        ]
+      },
+      "assessment": {
+        "tf_cramer_constant_sign": [
+          "tf1"
+        ],
+        "cramer_two_systems": [
+          "q2"
+        ],
+        "determinant_coefficient_system": [
+          "q8"
+        ]
+      }
+    },
+    "gh_AreaAndDeterminants": {
+      "basic": {
+        "parallelogram_area_forward": [
+          "ex5"
+        ]
+      },
+      "advanced": {
+        "parallelogram_area_unknown_coefficient": [
+          "pr5"
+        ],
+        "triangle_and_linear_combination_region": [
+          "ex6",
+          "pr6"
+        ]
+      },
+      "assessment": {
+        "tf_area_absolute_value": [
+          "tf5"
+        ],
+        "triangle_and_region": [
+          "q3"
+        ],
+        "transformed_parallelogram_area": [
+          "q9"
+        ]
+      }
+    },
+    "gh_GeometricMeaningOfLinearEquations": {
+      "basic": {},
+      "advanced": {
+        "parallel_excluding_coincident": [
+          "ex7"
+        ],
+        "parameter_no_solution_and_infinite": [
+          "pr7"
+        ],
+        "unique_solution_parameter_range_symbolic": [
+          "ex8",
+          "pr8"
+        ]
+      },
+      "assessment": {
+        "tf_infinite_solution_classification": [
+          "tf2"
+        ],
+        "symbolic_solution_exclusions": [
+          "q4"
+        ],
+        "parallel_and_coincident": [
+          "q5"
+        ]
+      }
+    },
+    "gh_PropertiesOfSecondOrderDeterminants": {
+      "basic": {
+        "signed_determinant_by_properties": [
+          "ex9"
+        ],
+        "signed_determinant_adjacent_columns": [
+          "pr9"
+        ]
+      },
+      "advanced": {
+        "column_transformation_determinant": [
+          "ex10",
+          "pr10"
+        ]
+      },
+      "assessment": {
+        "tf_determinant_factor": [
+          "tf3"
+        ],
+        "tf_column_addition": [
+          "tf4"
+        ],
+        "two_signed_determinants": [
+          "q6"
+        ],
+        "transformed_determinant": [
+          "q7"
+        ]
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "position": 1,
+      "local_key": "tf1"
+    },
+    {
+      "position": 2,
+      "local_key": "tf2"
+    },
+    {
+      "position": 3,
+      "local_key": "tf3"
+    },
+    {
+      "position": 4,
+      "local_key": "tf4"
+    },
+    {
+      "position": 5,
+      "local_key": "tf5"
+    },
+    {
+      "position": 6,
+      "local_key": "q1"
+    },
+    {
+      "position": 7,
+      "local_key": "q2"
+    },
+    {
+      "position": 8,
+      "local_key": "q3"
+    },
+    {
+      "position": 9,
+      "local_key": "q4"
+    },
+    {
+      "position": 10,
+      "local_key": "q5"
+    },
+    {
+      "position": 11,
+      "local_key": "q6"
+    },
+    {
+      "position": 12,
+      "local_key": "q7"
+    },
+    {
+      "position": 13,
+      "local_key": "q8"
+    },
+    {
+      "position": 14,
+      "local_key": "q9"
+    },
+    {
+      "position": 15,
+      "local_key": "q10"
+    }
+  ],
+  "chapter_behavior": {
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only",
+    "true_false_independent": true,
+    "dependent_subparts_grouped": true,
+    "positions": 15,
+    "heading": "第 X 題／共 15 題",
+    "separate_from_regular_assessment_mastery": true
+  },
+  "fixed_original": {
+    "generator_mode": "original_fallback",
+    "pretend_regeneration": false,
+    "reason": "隨堂練習4依賴教材原圖中的圖(a)與圖(b)，保留原題。",
+    "sources": [
+      "pr4"
+    ]
+  },
+  "connection": {
+    "production_runtime": false,
+    "student_wiring": false,
+    "registry": false,
+    "note": "Candidate only; runtime, registry, and UI are outside this candidate."
+  }
+}

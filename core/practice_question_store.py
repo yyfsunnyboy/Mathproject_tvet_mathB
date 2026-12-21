@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import threading
 import time
 import uuid
@@ -259,6 +260,38 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         "chapter_review_run_id": str(data.get("chapter_review_run_id") or "").strip(),
         "chapter_review_type_key": str(data.get("chapter_review_type_key") or "").strip(),
     }
+    if stored["problem_type_id"].startswith("m3a_u10_"):
+        from core.math3a_u10_candidate_runtime import is_verified_question
+
+        if data.get("auto_graded") is True and is_verified_question(stored):
+            stored["auto_graded"] = True
+            parameters = data.get("parameters")
+            private_rubric: dict[str, Any] = {}
+
+            def is_literal(value: Any) -> bool:
+                return type(value) in (int, str) and len(str(value)) <= 32 and bool(
+                    re.fullmatch(r"[+-]?[0-9]+(?:/[1-9][0-9]*|\.[0-9]+)?", str(value))
+                )
+
+            if isinstance(parameters, dict):
+                families = parameters.get("families")
+                if isinstance(families, dict):
+                    kept_families = {}
+                    for key in ("p2", "p3"):
+                        family = families.get(key)
+                        rows = family.get("equations") if isinstance(family, dict) else None
+                        if (isinstance(rows, (tuple, list)) and len(rows) == 2
+                                and all(isinstance(row, (tuple, list)) and len(row) == 3
+                                        and all(is_literal(value) for value in row) for row in rows)):
+                            kept_families[key] = {"equations": [list(row) for row in rows]}
+                    if kept_families:
+                        private_rubric["families"] = kept_families
+                excluded = parameters.get("excluded")
+                if (isinstance(excluded, list) and len(excluded) <= 3
+                        and all(is_literal(value) for value in excluded)):
+                    private_rubric["excluded"] = list(excluded)
+            if private_rubric:
+                stored["parameters"] = private_rubric
     # These two worked tables stay in trusted server state until a correct grade.
     if stored["skill_id"] == "gh_FactorTheorem":
         from core.math1_synthetic_feedback import math1_synthetic_solution
@@ -384,8 +417,13 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
         from core.math3a_u09_candidate_runtime import is_question as is_u09
 
         u09_protected = u09_protected or is_u09(stored)
+    u10_protected = False
+    if str(stored.get("problem_type_id") or "").startswith("m3a_u10_"):
+        from core.math3a_u10_candidate_runtime import is_question as is_u10
+
+        u10_protected = is_u10(stored)
     if (is_u02(stored) or is_u03(stored) or is_u04(stored) or is_u05(stored) or u05_manual
-            or is_u06(stored) or is_u07(stored) or u07_manual or u08_scored or u08_manual or u09_protected):
+            or is_u06(stored) or is_u07(stored) or u07_manual or u08_scored or u08_manual or u09_protected or u10_protected):
         # The signed Flask cookie is visible to its holder, not encrypted.
         session.pop("current_answer", None)
     else:

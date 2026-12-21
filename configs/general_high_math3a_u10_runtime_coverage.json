@@ -1,0 +1,986 @@
+{
+  "curriculum": "general",
+  "volume": "數學3A",
+  "source": {
+    "docx_sha256": "bcea2fe4be14acf4e488a860d015d9067b0d7142936521211fb299d3b3daf375",
+    "pdf_sha256": "cdd38b2efa37743d5ecfdbfdddbcf3e1341213a5ff7d3b7ef711d797fcb60cf0"
+  },
+  "chapter": "單元10 二元一次聯立方程式",
+  "unit": "單元10 二元一次聯立方程式",
+  "snapshot_sha256": "2f0db9eeacabf357d285995cddf1672d97954c93a4e60afb0e66fa8bc71b9143",
+  "section": "10.二元一次聯立方程式",
+  "skills": {
+    "gh_EliminationMethod": {
+      "basic": {
+        "m3a_u10_elimination_unique_solution": {
+          "examples": [
+            2101696
+          ],
+          "operation": "m3a_u10_elimination_unique_solution",
+          "source_order": 1
+        }
+      },
+      "advanced": {
+        "m3a_u10_inconsistent_and_dependent_parametric_family": {
+          "examples": [
+            2101697,
+            2101699
+          ],
+          "operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+          "source_order": 3
+        },
+        "m3a_u10_elimination_scale_both_equations": {
+          "examples": [
+            2101698
+          ],
+          "operation": "m3a_u10_elimination_scale_both_equations",
+          "source_order": 2
+        }
+      }
+    },
+    "gh_CramersRule": {
+      "basic": {
+        "m3a_u10_cramer_unique_solution": {
+          "examples": [
+            2101709
+          ],
+          "operation": "m3a_u10_cramer_unique_solution",
+          "source_order": 6
+        }
+      },
+      "advanced": {
+        "m3a_u10_helmet_count_application": {
+          "examples": [
+            2101706
+          ],
+          "operation": "m3a_u10_helmet_count_application",
+          "source_order": 7
+        },
+        "m3a_u10_rectangle_arrangement_figure": {
+          "examples": [
+            2101710
+          ],
+          "operation": "m3a_u10_rectangle_arrangement_figure",
+          "source_order": 8
+        },
+        "m3a_u10_cramer_negative_coefficient_determinant": {
+          "examples": [
+            2101705
+          ],
+          "operation": "m3a_u10_cramer_negative_coefficient_determinant",
+          "source_order": 5
+        }
+      }
+    },
+    "gh_AreaAndDeterminants": {
+      "basic": {
+        "m3a_u10_parallelogram_area_forward": {
+          "examples": [
+            2101707
+          ],
+          "operation": "m3a_u10_parallelogram_area_forward",
+          "source_order": 9
+        }
+      },
+      "advanced": {
+        "m3a_u10_parallelogram_area_unknown_coefficient": {
+          "examples": [
+            2101711
+          ],
+          "operation": "m3a_u10_parallelogram_area_unknown_coefficient",
+          "source_order": 10
+        },
+        "m3a_u10_triangle_and_linear_combination_region": {
+          "examples": [
+            2101708,
+            2101712
+          ],
+          "operation": "m3a_u10_triangle_and_linear_combination_region",
+          "source_order": 11
+        }
+      }
+    },
+    "gh_GeometricMeaningOfLinearEquations": {
+      "basic": {},
+      "advanced": {
+        "m3a_u10_parallel_excluding_coincident": {
+          "examples": [
+            2101721
+          ],
+          "operation": "m3a_u10_parallel_excluding_coincident",
+          "source_order": 13
+        },
+        "m3a_u10_parameter_no_solution_and_infinite": {
+          "examples": [
+            2101725
+          ],
+          "operation": "m3a_u10_parameter_no_solution_and_infinite",
+          "source_order": 14
+        },
+        "m3a_u10_unique_solution_parameter_range_symbolic": {
+          "examples": [
+            2101722,
+            2101726
+          ],
+          "operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+          "source_order": 15
+        }
+      }
+    },
+    "gh_PropertiesOfSecondOrderDeterminants": {
+      "basic": {
+        "m3a_u10_signed_determinant_by_properties": {
+          "examples": [
+            2101723
+          ],
+          "operation": "m3a_u10_signed_determinant_by_properties",
+          "source_order": 17
+        },
+        "m3a_u10_signed_determinant_adjacent_columns": {
+          "examples": [
+            2101727
+          ],
+          "operation": "m3a_u10_signed_determinant_adjacent_columns",
+          "source_order": 18
+        }
+      },
+      "advanced": {
+        "m3a_u10_column_transformation_determinant": {
+          "examples": [
+            2101724,
+            2101728
+          ],
+          "operation": "m3a_u10_column_transformation_determinant",
+          "source_order": 19
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101700,
+      "skill": "gh_CramersRule",
+      "type": "m3a_u10_tf_cramer_constant_sign",
+      "mastery_type": "m3a_u10_tf_cramer_constant_sign",
+      "records_skill_mastery": false,
+      "source_order": 21
+    },
+    {
+      "example": 2101701,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "type": "m3a_u10_tf_infinite_solution_classification",
+      "mastery_type": "m3a_u10_tf_infinite_solution_classification",
+      "records_skill_mastery": false,
+      "source_order": 22
+    },
+    {
+      "example": 2101713,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_tf_determinant_factor",
+      "mastery_type": "m3a_u10_tf_determinant_factor",
+      "records_skill_mastery": false,
+      "source_order": 23
+    },
+    {
+      "example": 2101714,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_tf_column_addition",
+      "mastery_type": "m3a_u10_tf_column_addition",
+      "records_skill_mastery": false,
+      "source_order": 24
+    },
+    {
+      "example": 2101715,
+      "skill": "gh_AreaAndDeterminants",
+      "type": "m3a_u10_tf_area_absolute_value",
+      "mastery_type": "m3a_u10_tf_area_absolute_value",
+      "records_skill_mastery": false,
+      "source_order": 25
+    },
+    {
+      "example": 2101702,
+      "skill": "gh_EliminationMethod",
+      "type": "m3a_u10_assessment_three_solution_types",
+      "mastery_type": "m3a_u10_assessment_three_solution_types",
+      "records_skill_mastery": false,
+      "source_order": 26
+    },
+    {
+      "example": 2101729,
+      "skill": "gh_CramersRule",
+      "type": "m3a_u10_assessment_cramer_two_systems",
+      "mastery_type": "m3a_u10_assessment_cramer_two_systems",
+      "records_skill_mastery": false,
+      "source_order": 27
+    },
+    {
+      "example": 2101716,
+      "skill": "gh_AreaAndDeterminants",
+      "type": "m3a_u10_assessment_triangle_and_region",
+      "mastery_type": "m3a_u10_assessment_triangle_and_region",
+      "records_skill_mastery": false,
+      "source_order": 28
+    },
+    {
+      "example": 2101730,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "type": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "mastery_type": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "records_skill_mastery": false,
+      "source_order": 29
+    },
+    {
+      "example": 2101703,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "type": "m3a_u10_assessment_parallel_and_coincident",
+      "mastery_type": "m3a_u10_assessment_parallel_and_coincident",
+      "records_skill_mastery": false,
+      "source_order": 30
+    },
+    {
+      "example": 2101717,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_assessment_two_signed_determinants",
+      "mastery_type": "m3a_u10_assessment_two_signed_determinants",
+      "records_skill_mastery": false,
+      "source_order": 31
+    },
+    {
+      "example": 2101718,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "type": "m3a_u10_assessment_transformed_determinant",
+      "mastery_type": "m3a_u10_assessment_transformed_determinant",
+      "records_skill_mastery": false,
+      "source_order": 32
+    },
+    {
+      "example": 2101719,
+      "skill": "gh_CramersRule",
+      "type": "m3a_u10_assessment_determinant_coefficient_system",
+      "mastery_type": "m3a_u10_assessment_determinant_coefficient_system",
+      "records_skill_mastery": false,
+      "source_order": 33
+    },
+    {
+      "example": 2101720,
+      "skill": "gh_AreaAndDeterminants",
+      "type": "m3a_u10_assessment_transformed_parallelogram_area",
+      "mastery_type": "m3a_u10_assessment_transformed_parallelogram_area",
+      "records_skill_mastery": false,
+      "source_order": 34
+    },
+    {
+      "example": 2101704,
+      "skill": "gh_EliminationMethod",
+      "type": "m3a_u10_assessment_donkey_mule_weights",
+      "mastery_type": "m3a_u10_assessment_donkey_mule_weights",
+      "records_skill_mastery": false,
+      "source_order": 35
+    }
+  ],
+  "sources": {
+    "2101696": {
+      "source_label": "例題1",
+      "source_order": 1,
+      "skill_id": "gh_EliminationMethod",
+      "linked_example": null,
+      "id": 2101696,
+      "source_description": "例題1 [source_type=textbook_example | dedupe=0c5e34a92789b504]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_001_001",
+      "operation": "m3a_u10_elimination_unique_solution",
+      "local_key": "2101696",
+      "builder_key": "ex1",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_EliminationMethod",
+      "stage": "basic",
+      "stem_sha256": "3dc7f9d4264c788c30c440e8f697da62696c819fafa204fb02eb9c9dd330e38f",
+      "solution_sha256": "f5d927253094b15887c2f50073884dec8ccd766e8e696f7f9cf6a0eb9a435029",
+      "figure_sha256": []
+    },
+    "2101698": {
+      "source_label": "隨堂練習1",
+      "source_order": 2,
+      "skill_id": "gh_EliminationMethod",
+      "linked_example": "例題1",
+      "id": 2101698,
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=38ba199edd757deb]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_001_002",
+      "operation": "m3a_u10_elimination_scale_both_equations",
+      "local_key": "2101698",
+      "builder_key": "pr1",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_EliminationMethod",
+      "stage": "advanced",
+      "stem_sha256": "a45eb22671954f6a543543e38889acab02999372e64520fe4ef4786e3e121ed4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101697": {
+      "source_label": "例題2",
+      "source_order": 3,
+      "skill_id": "gh_EliminationMethod",
+      "linked_example": null,
+      "id": 2101697,
+      "source_description": "例題2 [source_type=textbook_example | dedupe=41f62ee947447c75]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_002_003",
+      "operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "local_key": "2101697",
+      "builder_key": "ex2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_EliminationMethod",
+      "stage": "advanced",
+      "stem_sha256": "c02684e5a605bb44778820f1134662a596baa42c9500872e159f6c5884c4d418",
+      "solution_sha256": "5825a856b5092420177296b1888fc2b64a476c8556a7c77b7aca5bfae66aa8e3",
+      "figure_sha256": []
+    },
+    "2101699": {
+      "source_label": "隨堂練習2",
+      "source_order": 4,
+      "skill_id": "gh_EliminationMethod",
+      "linked_example": "例題2",
+      "id": 2101699,
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=6f0236a9d8879960]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_002_004",
+      "operation": "m3a_u10_inconsistent_and_dependent_parametric_family",
+      "local_key": "2101699",
+      "builder_key": "pr2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_EliminationMethod",
+      "stage": "advanced",
+      "stem_sha256": "9a76ccebf6f4a0fe49350dda15d4177d5650f6305ab934f2a126a90518f2cc45",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101705": {
+      "source_label": "例題3",
+      "source_order": 5,
+      "skill_id": "gh_CramersRule",
+      "linked_example": null,
+      "id": 2101705,
+      "source_description": "例題3 [source_type=textbook_example | dedupe=89747151f02a648f]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_003_005",
+      "operation": "m3a_u10_cramer_negative_coefficient_determinant",
+      "local_key": "2101705",
+      "builder_key": "ex3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "advanced",
+      "stem_sha256": "addcdb678f9691a76c17c64c284e09fdc4399abbc75924d5e1f36b082853b967",
+      "solution_sha256": "1da28df399de804970feea9a98b87ab2b41627534215097fc48e6f28d04817a0",
+      "figure_sha256": []
+    },
+    "2101709": {
+      "source_label": "隨堂練習3",
+      "source_order": 6,
+      "skill_id": "gh_CramersRule",
+      "linked_example": "例題3",
+      "id": 2101709,
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=2fba926dd6dc9378]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_003_006",
+      "operation": "m3a_u10_cramer_unique_solution",
+      "local_key": "2101709",
+      "builder_key": "pr3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "basic",
+      "stem_sha256": "60911dc1ae80130207f861c62913bc9f763ef683f47544af49d6472e626fdd1c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101706": {
+      "source_label": "例題4",
+      "source_order": 7,
+      "skill_id": "gh_CramersRule",
+      "linked_example": null,
+      "id": 2101706,
+      "source_description": "例題4 [source_type=textbook_example | dedupe=397b5c3fc9b305f7]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_004_007",
+      "operation": "m3a_u10_helmet_count_application",
+      "local_key": "2101706",
+      "builder_key": "ex4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "advanced",
+      "stem_sha256": "5ade38066f261407a58ab0f5cc6da23b393069cc85fbe385bad09e4483681bb2",
+      "solution_sha256": "7a206fa0d768f483824b2391e3efb3566a69ccd3832ae5de9b25a377c1d1ac47",
+      "figure_sha256": []
+    },
+    "2101710": {
+      "source_label": "隨堂練習4",
+      "source_order": 8,
+      "skill_id": "gh_CramersRule",
+      "linked_example": "例題4",
+      "id": 2101710,
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=c93418c7f490c88c]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_004_008",
+      "operation": "m3a_u10_rectangle_arrangement_figure",
+      "local_key": "2101710",
+      "builder_key": "pr4",
+      "asset_count": 1,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "advanced",
+      "stem_sha256": "0513f4dc8ebdcad39f713929989bd2035b461a65a9ad7f70d781bb754e1decf4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": [
+        "97841e622df1a65ebd23456382da533c5d42dd7902d5710f3b28c0e2624160f8"
+      ]
+    },
+    "2101707": {
+      "source_label": "例題5",
+      "source_order": 9,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": null,
+      "id": 2101707,
+      "source_description": "例題5 [source_type=textbook_example | dedupe=751c37f5dfae1aab]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_005_009",
+      "operation": "m3a_u10_parallelogram_area_forward",
+      "local_key": "2101707",
+      "builder_key": "ex5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "basic",
+      "stem_sha256": "ddb17285094cf30836845c67eaa6e9f0849630223a2052d0debf652a5a775b67",
+      "solution_sha256": "ee33604787dacff250001ac81eacc8f7b0b4df5d548b0de9c10d90f354160b95",
+      "figure_sha256": []
+    },
+    "2101711": {
+      "source_label": "隨堂練習5",
+      "source_order": 10,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": "例題5",
+      "id": 2101711,
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=e5aaffd2770129ef]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_005_010",
+      "operation": "m3a_u10_parallelogram_area_unknown_coefficient",
+      "local_key": "2101711",
+      "builder_key": "pr5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "advanced",
+      "stem_sha256": "6c18fe208701d8360fb38effc014fa0fe4f8566cdf6856816820c11486dd4a6c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101708": {
+      "source_label": "例題6",
+      "source_order": 11,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": null,
+      "id": 2101708,
+      "source_description": "例題6 [source_type=textbook_example | dedupe=788f54755d9bb59a]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_006_011",
+      "operation": "m3a_u10_triangle_and_linear_combination_region",
+      "local_key": "2101708",
+      "builder_key": "ex6",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "advanced",
+      "stem_sha256": "449a0b712e98fa998bb30de5af83a96dc62826382c00a8e63b56f06039408b15",
+      "solution_sha256": "e6c89e84501ef84fec33e706af6549af2dea9b2d3bdea4321cefa40cca1e2c5e",
+      "figure_sha256": []
+    },
+    "2101712": {
+      "source_label": "隨堂練習6",
+      "source_order": 12,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": "例題6",
+      "id": 2101712,
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=d150c8ea992a6417]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_006_012",
+      "operation": "m3a_u10_triangle_and_linear_combination_region",
+      "local_key": "2101712",
+      "builder_key": "pr6",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "advanced",
+      "stem_sha256": "02e9bd3435bea15f7bf510f596ce5821a2670a51b2cb97775d2d8dc79262abe8",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101721": {
+      "source_label": "例題7",
+      "source_order": 13,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": null,
+      "id": 2101721,
+      "source_description": "例題7 [source_type=textbook_example | dedupe=af1bfcd2d8ddf276]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_007_013",
+      "operation": "m3a_u10_parallel_excluding_coincident",
+      "local_key": "2101721",
+      "builder_key": "ex7",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "stem_sha256": "aded2cb5a2a278510cb5f5bde5aca429b895882fa6470e82d368ac4b78c46c1f",
+      "solution_sha256": "e43cb56201898ef0a9e80dcbf12bdcfe6e0e4772c39bc9eb0504d73803792d18",
+      "figure_sha256": []
+    },
+    "2101725": {
+      "source_label": "隨堂練習7",
+      "source_order": 14,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": "例題7",
+      "id": 2101725,
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=0a61f65c953e3912]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_007_014",
+      "operation": "m3a_u10_parameter_no_solution_and_infinite",
+      "local_key": "2101725",
+      "builder_key": "pr7",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "stem_sha256": "d9a19a490ba2e74fe078fe13e5b9a51ad15ea00c59b8b2997c6100db88adbb2e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101722": {
+      "source_label": "例題8",
+      "source_order": 15,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": null,
+      "id": 2101722,
+      "source_description": "例題8 [source_type=textbook_example | dedupe=2ca92bcb11742170]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_008_015",
+      "operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "local_key": "2101722",
+      "builder_key": "ex8",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "stem_sha256": "e45286d74acf32ed0b4fb1b3a6089840ddca3ba7f238ad8e212c6d1e59e02935",
+      "solution_sha256": "816e6bc59a60cbeccc6120cdd611b7876f74ba5715b46bcaad06f6c4e4ca123c",
+      "figure_sha256": []
+    },
+    "2101726": {
+      "source_label": "隨堂練習8",
+      "source_order": 16,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": "例題8",
+      "id": 2101726,
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=723e317d4edbe440]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_008_016",
+      "operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "local_key": "2101726",
+      "builder_key": "pr8",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "advanced",
+      "stem_sha256": "21421e74435def5b542559688dff84d8d2d9f2c3c0d93c255e922e36fb495c42",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101723": {
+      "source_label": "例題9",
+      "source_order": 17,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": null,
+      "id": 2101723,
+      "source_description": "例題9 [source_type=textbook_example | dedupe=0c5f4159f4a860e3]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_009_017",
+      "operation": "m3a_u10_signed_determinant_by_properties",
+      "local_key": "2101723",
+      "builder_key": "ex9",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "basic",
+      "stem_sha256": "7ea6d508b5c8468c7901ebee4a043429770a9b3f42b6c63a1ae1d5a155c88aee",
+      "solution_sha256": "388cdab253e5b60e0b34a99889fb25079b77007d20cdd0ea35b8e7be1b454158",
+      "figure_sha256": []
+    },
+    "2101727": {
+      "source_label": "隨堂練習9",
+      "source_order": 18,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": "例題9",
+      "id": 2101727,
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=3266cc3eb898dafc]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_009_018",
+      "operation": "m3a_u10_signed_determinant_adjacent_columns",
+      "local_key": "2101727",
+      "builder_key": "pr9",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "basic",
+      "stem_sha256": "6dfd45ab28a198d7c0212539b532cd5971e2d5714c41c9faf37ed4d12e119d67",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101724": {
+      "source_label": "例題10",
+      "source_order": 19,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": null,
+      "id": 2101724,
+      "source_description": "例題10 [source_type=textbook_example | dedupe=090d42038a25c980]",
+      "problem_type": "textbook_example",
+      "anchor_id": "general_3A_section_example_010_019",
+      "operation": "m3a_u10_column_transformation_determinant",
+      "local_key": "2101724",
+      "builder_key": "ex10",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "advanced",
+      "stem_sha256": "4c7a88b52ac10864084c1c4c399b139337c8934c2516545d4e404b4a449eeffd",
+      "solution_sha256": "6906fd6a824554e66a0b21816f8ec58fe8232cdd19f0ce493ab8218376899b08",
+      "figure_sha256": []
+    },
+    "2101728": {
+      "source_label": "隨堂練習10",
+      "source_order": 20,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": "例題10",
+      "id": 2101728,
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=3715c61602339300]",
+      "problem_type": "in_class_practice",
+      "anchor_id": "general_3A_section_in_class_practice_010_020",
+      "operation": "m3a_u10_column_transformation_determinant",
+      "local_key": "2101728",
+      "builder_key": "pr10",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "advanced",
+      "stem_sha256": "a8c7a74c1676cdf057143e90a07eaddbe5a2cbd7860ddc94ab319eff721ad2dd",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101700": {
+      "source_label": "10習題 觀念澄清1",
+      "source_order": 21,
+      "skill_id": "gh_CramersRule",
+      "linked_example": null,
+      "id": 2101700,
+      "source_description": "10習題 觀念澄清1 [source_type=chapter_exercise | dedupe=8dbf5723d9bf1d0f]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_001_021",
+      "operation": "m3a_u10_tf_cramer_constant_sign",
+      "local_key": "2101700",
+      "builder_key": "tf1",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "assessment",
+      "stem_sha256": "5323319653bbfd891b25724e422b47f629dbfecaecf571423e37e6d18d86a8c7",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101701": {
+      "source_label": "10習題 觀念澄清2",
+      "source_order": 22,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": null,
+      "id": 2101701,
+      "source_description": "10習題 觀念澄清2 [source_type=chapter_exercise | dedupe=b59c25b51001b36f]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_002_022",
+      "operation": "m3a_u10_tf_infinite_solution_classification",
+      "local_key": "2101701",
+      "builder_key": "tf2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "assessment",
+      "stem_sha256": "40c44c0e9e0b1758682f35482d78ae372081f5d4775267ee43989659f94d8539",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101713": {
+      "source_label": "10習題 觀念澄清3",
+      "source_order": 23,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": null,
+      "id": 2101713,
+      "source_description": "10習題 觀念澄清3 [source_type=chapter_exercise | dedupe=d2792e4b2daf7d9b]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_003_023",
+      "operation": "m3a_u10_tf_determinant_factor",
+      "local_key": "2101713",
+      "builder_key": "tf3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "4c3bfcdd06f76e0dbbc1f7eefe0319d09e9ee0215675fb3a7fd9596c11ba8200",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101714": {
+      "source_label": "10習題 觀念澄清4",
+      "source_order": 24,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": null,
+      "id": 2101714,
+      "source_description": "10習題 觀念澄清4 [source_type=chapter_exercise | dedupe=04dabeacf8a2ec63]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_004_024",
+      "operation": "m3a_u10_tf_column_addition",
+      "local_key": "2101714",
+      "builder_key": "tf4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "dd81e127e2104b5509a0faf42e3ec54e673b869707ff73efcf66984643e1b014",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101715": {
+      "source_label": "10習題 觀念澄清5",
+      "source_order": 25,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": null,
+      "id": 2101715,
+      "source_description": "10習題 觀念澄清5 [source_type=chapter_exercise | dedupe=38db6b8f1c3fa2a9]",
+      "problem_type": "chapter_exercise",
+      "anchor_id": "general_3A_section_exercise_005_025",
+      "operation": "m3a_u10_tf_area_absolute_value",
+      "local_key": "2101715",
+      "builder_key": "tf5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "42f7ae7918d1925b2c7f36450312724340b3a6fcfc07c99df8d12376c20c4b24",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101702": {
+      "source_label": "10習題 基礎題1",
+      "source_order": 26,
+      "skill_id": "gh_EliminationMethod",
+      "linked_example": null,
+      "id": 2101702,
+      "source_description": "10習題 基礎題1 [source_type=basic_exercise | dedupe=5c0c6905dfbdcfa4]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_001_026",
+      "operation": "m3a_u10_assessment_three_solution_types",
+      "local_key": "2101702",
+      "builder_key": "q1",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_EliminationMethod",
+      "stage": "assessment",
+      "stem_sha256": "495f5eb8f73f04b27e1da6374ed00dab004c901da970eb10e923fe8641ce4942",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101729": {
+      "source_label": "10習題 基礎題2",
+      "source_order": 27,
+      "skill_id": "gh_CramersRule",
+      "linked_example": null,
+      "id": 2101729,
+      "source_description": "10習題 基礎題2 [source_type=basic_exercise | dedupe=624547c2c988c235]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_002_027",
+      "operation": "m3a_u10_assessment_cramer_two_systems",
+      "local_key": "2101729",
+      "builder_key": "q2",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "assessment",
+      "stem_sha256": "d224479b42da4ba25a8bec85dc15257832ca8e576c81254fd70a1ba728a24248",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101716": {
+      "source_label": "10習題 基礎題3",
+      "source_order": 28,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": null,
+      "id": 2101716,
+      "source_description": "10習題 基礎題3 [source_type=basic_exercise | dedupe=d6b0ca99916e5e3a]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_003_028",
+      "operation": "m3a_u10_assessment_triangle_and_region",
+      "local_key": "2101716",
+      "builder_key": "q3",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "f08f299f19ea7bd155b0c7d7b68cf2a665e1d000a63e3f8796a72a985d9dd664",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101730": {
+      "source_label": "10習題 基礎題4",
+      "source_order": 29,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": null,
+      "id": 2101730,
+      "source_description": "10習題 基礎題4 [source_type=basic_exercise | dedupe=3c36258fb5bba782]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_004_029",
+      "operation": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "local_key": "2101730",
+      "builder_key": "q4",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "assessment",
+      "stem_sha256": "a5e44f9d5d227b4c41e84cde2c3e33bd05fd01dda381db4b9a92359c568a1f4b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101703": {
+      "source_label": "10習題 基礎題5",
+      "source_order": 30,
+      "skill_id": "gh_GeometricMeaningOfLinearEquations",
+      "linked_example": null,
+      "id": 2101703,
+      "source_description": "10習題 基礎題5 [source_type=basic_exercise | dedupe=0d4544e71ef60a8a]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_005_030",
+      "operation": "m3a_u10_assessment_parallel_and_coincident",
+      "local_key": "2101703",
+      "builder_key": "q5",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_GeometricMeaningOfLinearEquations",
+      "stage": "assessment",
+      "stem_sha256": "cd75f9142df51f6d87199a623b2490078c08f51233027f5bc2e7439d24191336",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101717": {
+      "source_label": "10習題 基礎題6",
+      "source_order": 31,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": null,
+      "id": 2101717,
+      "source_description": "10習題 基礎題6 [source_type=basic_exercise | dedupe=766f4d843e9d20dc]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_006_031",
+      "operation": "m3a_u10_assessment_two_signed_determinants",
+      "local_key": "2101717",
+      "builder_key": "q6",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "32aa5ebeed76376e1560d4fc47097f45081de3204647a5eb4fd80ed786970822",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101718": {
+      "source_label": "10習題 基礎題7",
+      "source_order": 32,
+      "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+      "linked_example": null,
+      "id": 2101718,
+      "source_description": "10習題 基礎題7 [source_type=basic_exercise | dedupe=136f01e251d8be07]",
+      "problem_type": "basic_exercise",
+      "anchor_id": "general_3A_section_exercise_007_032",
+      "operation": "m3a_u10_assessment_transformed_determinant",
+      "local_key": "2101718",
+      "builder_key": "q7",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_PropertiesOfSecondOrderDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "e776cb8f3245e217c35b48c76c2e41d30e89625b64cd07cd71dcce97d090d199",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101719": {
+      "source_label": "10習題 進階題8",
+      "source_order": 33,
+      "skill_id": "gh_CramersRule",
+      "linked_example": null,
+      "id": 2101719,
+      "source_description": "10習題 進階題8 [source_type=advanced_exercise | dedupe=2412b438b7a63349]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_008_033",
+      "operation": "m3a_u10_assessment_determinant_coefficient_system",
+      "local_key": "2101719",
+      "builder_key": "q8",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_CramersRule",
+      "stage": "assessment",
+      "stem_sha256": "604fd6ef3cf0307908094ed7c24859ce7e5d5b737e4a4e99d1dcc3ef6c455a7d",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101720": {
+      "source_label": "10習題 進階題9",
+      "source_order": 34,
+      "skill_id": "gh_AreaAndDeterminants",
+      "linked_example": null,
+      "id": 2101720,
+      "source_description": "10習題 進階題9 [source_type=advanced_exercise | dedupe=a45bce1716a8bb16]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_009_034",
+      "operation": "m3a_u10_assessment_transformed_parallelogram_area",
+      "local_key": "2101720",
+      "builder_key": "q9",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_AreaAndDeterminants",
+      "stage": "assessment",
+      "stem_sha256": "a60a9f8967c6e1751482cab846fd3a34d73f4ec5b94dc4944ce98cebec0951f6",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    },
+    "2101704": {
+      "source_label": "10習題 進階題10",
+      "source_order": 35,
+      "skill_id": "gh_EliminationMethod",
+      "linked_example": null,
+      "id": 2101704,
+      "source_description": "10習題 進階題10 [source_type=advanced_exercise | dedupe=45a2340d4e9e0b94]",
+      "problem_type": "advanced_exercise",
+      "anchor_id": "general_3A_section_advanced_exercise_010_035",
+      "operation": "m3a_u10_assessment_donkey_mule_weights",
+      "local_key": "2101704",
+      "builder_key": "q10",
+      "asset_count": 0,
+      "manual": false,
+      "skill": "gh_EliminationMethod",
+      "stage": "assessment",
+      "stem_sha256": "7d9eed7f8c0ce84088991072bc5ad61d576b3fc9fe4b28e6539c925787ba7c86",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figure_sha256": []
+    }
+  },
+  "manual": []
+}

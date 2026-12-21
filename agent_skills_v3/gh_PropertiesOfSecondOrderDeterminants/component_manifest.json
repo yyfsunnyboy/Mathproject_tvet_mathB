@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_PropertiesOfSecondOrderDeterminants",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2101723",
+      "textbook_example_id": 2101723,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_signed_determinant_by_properties",
+      "domain_operation": "m3a_u10_signed_determinant_by_properties",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101723/generate.py"
+    },
+    {
+      "component_id": "src_2101727",
+      "textbook_example_id": 2101727,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_signed_determinant_adjacent_columns",
+      "domain_operation": "m3a_u10_signed_determinant_adjacent_columns",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101727/generate.py"
+    },
+    {
+      "component_id": "src_2101724",
+      "textbook_example_id": 2101724,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_column_transformation_determinant",
+      "domain_operation": "m3a_u10_column_transformation_determinant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101724/generate.py"
+    },
+    {
+      "component_id": "src_2101728",
+      "textbook_example_id": 2101728,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_column_transformation_determinant",
+      "domain_operation": "m3a_u10_column_transformation_determinant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101728/generate.py"
+    },
+    {
+      "component_id": "src_2101713",
+      "textbook_example_id": 2101713,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_tf_determinant_factor",
+      "domain_operation": "m3a_u10_tf_determinant_factor",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101713/generate.py"
+    },
+    {
+      "component_id": "src_2101714",
+      "textbook_example_id": 2101714,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_tf_column_addition",
+      "domain_operation": "m3a_u10_tf_column_addition",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101714/generate.py"
+    },
+    {
+      "component_id": "src_2101717",
+      "textbook_example_id": 2101717,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_two_signed_determinants",
+      "domain_operation": "m3a_u10_assessment_two_signed_determinants",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101717/generate.py"
+    },
+    {
+      "component_id": "src_2101718",
+      "textbook_example_id": 2101718,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_transformed_determinant",
+      "domain_operation": "m3a_u10_assessment_transformed_determinant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101718/generate.py"
+    }
+  ]
+}

@@ -101,6 +101,7 @@ class HandwritingCheckContext:
     verified_math3a_u04_grader: Callable[[Any], bool | None] | None = None
     verified_math3a_u05_grader: Callable[[Any], bool | None] | None = None
     verified_math3a_u06_grader: Callable[[Any], bool | None] | None = None
+    verified_math3a_u10_grader: Callable[[Any], bool | None] | None = None
     verified_math3a_u09_grader: Callable[[Any], bool | None] | None = None
     verified_math3a_u08_grader: Callable[[Any], bool | None] | None = None
     verified_math3a_u07_grader: Callable[[Any], bool | None] | None = None
@@ -1078,7 +1079,7 @@ def deterministic_final_answer_check(
     expected = ctx.correct_answer if ctx.correct_answer not in (None, "") else ctx.semantic_answer
     if expected in (None, "") or not _clean_text(recognized_answer):
         return None
-    math3a_grader = (ctx.verified_math3a_u09_grader or ctx.verified_math3a_u08_grader or ctx.verified_math3a_u07_grader or ctx.verified_math3a_u06_grader
+    math3a_grader = (ctx.verified_math3a_u10_grader or ctx.verified_math3a_u09_grader or ctx.verified_math3a_u08_grader or ctx.verified_math3a_u07_grader or ctx.verified_math3a_u06_grader
                     or ctx.verified_math3a_u05_grader or ctx.verified_math3a_u04_grader
                     or ctx.verified_math3a_u03_grader)
     if math3a_grader is not None:
@@ -1346,7 +1347,7 @@ def build_handwriting_check_response(
         math3a_u01_guard or ctx.verified_math3a_u02 or ctx.verified_math3a_u03_grader is not None
         or ctx.verified_math3a_u04_grader is not None or ctx.verified_math3a_u05_grader is not None
         or ctx.verified_math3a_u06_grader is not None or ctx.verified_math3a_u07_grader is not None
-        or ctx.verified_math3a_u08_grader is not None or ctx.verified_math3a_u09_grader is not None
+        or ctx.verified_math3a_u08_grader is not None or ctx.verified_math3a_u09_grader is not None or ctx.verified_math3a_u10_grader is not None
     )
     if (
         str(ctx.skill_id).startswith("vh_數學B4_") or math3a_process_guard

@@ -186,6 +186,24 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if any(token in kinds for token in ("expression", "equation", "line")):
             return ["vector_equation", "vector_pair"]
         return ["vector_pair", "vector_signed_radical"]
+    if str(question.get("problem_type_id") or "").startswith("m3a_u10_"):
+        from core.math3a_u10_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question) or question.get("graded") is False:
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no"}]
+        if not parts:
+            return []
+        kinds = " ".join(str(p.get("checker") or "") for p in parts)
+        if any(kind in kinds for kind in ("system", "family", "param", "line")):
+            return ["linear_system", "vector_pair"]
+        if "set" in kinds or "unordered" in kinds or "excluded" in kinds:
+            return ["linear_exclusion", "vector_pair"]
+        if any(kind in kinds for kind in ("rational", "expression", "equation", "symbolic")):
+            return ["linear_param", "vector_pair"]
+        return ["vector_pair", "linear_param"]
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

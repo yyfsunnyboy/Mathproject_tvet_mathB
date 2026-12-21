@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_GeometricMeaningOfLinearEquations",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2101721",
+      "textbook_example_id": 2101721,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_parallel_excluding_coincident",
+      "domain_operation": "m3a_u10_parallel_excluding_coincident",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101721/generate.py"
+    },
+    {
+      "component_id": "src_2101725",
+      "textbook_example_id": 2101725,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_parameter_no_solution_and_infinite",
+      "domain_operation": "m3a_u10_parameter_no_solution_and_infinite",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101725/generate.py"
+    },
+    {
+      "component_id": "src_2101722",
+      "textbook_example_id": 2101722,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "domain_operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101722/generate.py"
+    },
+    {
+      "component_id": "src_2101726",
+      "textbook_example_id": 2101726,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "domain_operation": "m3a_u10_unique_solution_parameter_range_symbolic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101726/generate.py"
+    },
+    {
+      "component_id": "src_2101701",
+      "textbook_example_id": 2101701,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_tf_infinite_solution_classification",
+      "domain_operation": "m3a_u10_tf_infinite_solution_classification",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101701/generate.py"
+    },
+    {
+      "component_id": "src_2101730",
+      "textbook_example_id": 2101730,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "domain_operation": "m3a_u10_assessment_symbolic_solution_exclusions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101730/generate.py"
+    },
+    {
+      "component_id": "src_2101703",
+      "textbook_example_id": 2101703,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_parallel_and_coincident",
+      "domain_operation": "m3a_u10_assessment_parallel_and_coincident",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101703/generate.py"
+    }
+  ]
+}

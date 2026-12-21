@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_AreaAndDeterminants",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2101707",
+      "textbook_example_id": 2101707,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_parallelogram_area_forward",
+      "domain_operation": "m3a_u10_parallelogram_area_forward",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101707/generate.py"
+    },
+    {
+      "component_id": "src_2101711",
+      "textbook_example_id": 2101711,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_parallelogram_area_unknown_coefficient",
+      "domain_operation": "m3a_u10_parallelogram_area_unknown_coefficient",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101711/generate.py"
+    },
+    {
+      "component_id": "src_2101708",
+      "textbook_example_id": 2101708,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_triangle_and_linear_combination_region",
+      "domain_operation": "m3a_u10_triangle_and_linear_combination_region",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101708/generate.py"
+    },
+    {
+      "component_id": "src_2101712",
+      "textbook_example_id": 2101712,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_triangle_and_linear_combination_region",
+      "domain_operation": "m3a_u10_triangle_and_linear_combination_region",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101712/generate.py"
+    },
+    {
+      "component_id": "src_2101715",
+      "textbook_example_id": 2101715,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_tf_area_absolute_value",
+      "domain_operation": "m3a_u10_tf_area_absolute_value",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101715/generate.py"
+    },
+    {
+      "component_id": "src_2101716",
+      "textbook_example_id": 2101716,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_triangle_and_region",
+      "domain_operation": "m3a_u10_assessment_triangle_and_region",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101716/generate.py"
+    },
+    {
+      "component_id": "src_2101720",
+      "textbook_example_id": 2101720,
+      "status": "verified",
+      "problem_type_id": "m3a_u10_assessment_transformed_parallelogram_area",
+      "domain_operation": "m3a_u10_assessment_transformed_parallelogram_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101720/generate.py"
+    }
+  ]
+}
