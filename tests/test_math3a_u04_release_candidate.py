@@ -49,6 +49,13 @@ def test_frozen_package_against_existing_accepted_asset_paths(tmp_path):
                 matrix=domain.build_source(seed=seed,domain_operation=op,constraints={"source_id":sid,"skill_id":row["skill_id"]})
                 result=domain.adapt_source(matrix,domain_operation=op)
                 actual=result["correct_answer"]
+                if seed==0 and row["source_label"] in {"隨堂練習1","隨堂練習2"}:
+                    # Independent expected forms evaluated from the pinned DOCX/PDF stem, not the generator coefficients.
+                    oracle=({
+                        "隨堂練習1":{"p1":"2sin(x+pi/3)","p2":"2sin(x+pi/4)"},
+                        "隨堂練習2":{"p1":"2sqrt(3)sin(x-pi/6)","p2":"sqrt(2)sin(x-pi/4)"},
+                    })[row["source_label"]]
+                    assert domain.grade_verified(result,oracle)
                 if result["answer_contract"]["parts"][0]["checker"]=="sine_form":
                     from core.domain.promoted.math3a_u04_superposition.candidates.checkers import exact
                     from core.domain.promoted.math3a_u04_superposition.candidates.domain import coefficients

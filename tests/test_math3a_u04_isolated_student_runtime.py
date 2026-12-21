@@ -180,6 +180,8 @@ def test_chapter_typed_native_fields_and_no_mastery(trial):
             assert ref["reference_solution"] and ref["graded"] is False
             if pos in (10,14):
                 assert any(r"\(" in line for line in ref["reference_solution"])
+        if pos in (10,11,14):
+            assert mode["label"]=="教材原題｜可自動評分" and not mode["regenerate_url"]
         if pos in (10,14):
             assert q.get("image_base64") and q["visual_spec"]["placement"]=="stem_with_handwriting"
         if pos==11:

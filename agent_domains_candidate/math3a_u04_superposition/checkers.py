@@ -40,11 +40,18 @@ def _math_eq(value, expected, kind):
         # A single sine term must remain: an equivalent uncombined sum is not the asked form.
         flat=latex_to_plain(str(value)).replace("−","-").replace("\\sin","sin")
         flat=re.sub(r"\s+","",flat)
-        m=re.fullmatch(r"(?:y=)?(.*?)\*?sin\(x(?:([+-])(.+))?\)",flat)
+        m=re.fullmatch(r"(?:y=)?(.*?)\*?sin\((.+)\)",flat)
         if not m:
             return False
         amp=exact.parse_expr({"":"1","-":"-1","+":"1"}.get(m[1],m[1]))
-        angle=exact.parse_expr(m[2]+m[3]) if m[2] else 0
+        arg=exact.parse_expr(m[2].replace("x","theta"))
+        angle=arg.subs(exact.THETA,0)
+        slope=simplify((arg-angle).coeff(exact.THETA))
+        if (amp.free_symbols or amp.is_real is not True or angle.is_real is not True
+                or slope not in {-1,1} or simplify(arg-angle-slope*exact.THETA)!=0):
+            return False
+        if slope==-1:
+            amp,angle=-amp,-angle
         if amp < 0:
             amp,angle=-amp,angle+pi
         a,b=coefficients(amp,angle)

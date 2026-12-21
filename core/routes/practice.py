@@ -1479,6 +1479,7 @@ def _general_high_chapter_worksheet(unit):
             candidate["reference_solution"] = list(steps)
         return skill, candidate
 
+    fixed_math3a = False
     try:
         prepared = generate(previous)
         fixed_math3a = (isolated_u03 or isolated_u04) and prepared[1].get("generator_mode") == "original_fallback"
@@ -1501,7 +1502,8 @@ def _general_high_chapter_worksheet(unit):
     except (TypeError, ValueError, RuntimeError, LookupError):
         current_app.logger.exception("General-high worksheet variant failed delivery")
         prepared = None
-    return _render_chapter_practice_index(context, prepared, "教材原題｜可自動評分" if fixed_tiling else "課本習作變題")
+    return _render_chapter_practice_index(
+        context, prepared, "教材原題｜可自動評分" if fixed_tiling or (isolated_u04 and fixed_math3a) else "課本習作變題")
 
 
 def _render_chapter_practice_index(context, prepared, label):

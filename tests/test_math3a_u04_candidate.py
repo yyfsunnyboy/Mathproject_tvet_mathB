@@ -53,6 +53,11 @@ def test_fixed_image_requires_matching_reviewed_source_and_bytes():
 
 def test_independent_original_math():
     assert checkers.grade(src.build("ex1",0),"2sin(x+pi/6)")
+    assert checkers.grade(src.build("ex1",0),"2sin(pi/6+x)")
+    assert checkers.grade(src.build("ex1",0),r"2\sin(\frac{\pi}{6}+x)")
+    assert checkers.grade(src.build("ex1",0),"2sin(5pi/6-x)")
+    assert not checkers.grade(src.build("ex1",0),"2sin(2x+pi/6)")
+    assert not checkers.grade(src.build("ex1",0),"2sin(x^2+pi/6)")
     assert checkers.grade(src.build("ex1",0),r"2\sin\left(x+\frac{\pi}{6}\right)")
     assert checkers.grade(src.build("ex1",0),"-2sin(x-5*pi/6)")
     assert not checkers.grade(src.build("ex1",0),"sqrt(3)sin(x)+cos(x)")

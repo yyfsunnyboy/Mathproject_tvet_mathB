@@ -74,8 +74,8 @@ def _seed_index(seed, n):
 def _content(key,seed):
     if key in {"ex1","pr1","ex2","pr2","b1"}:
         initial = {
-            "ex1":[(2,pi/6)], "pr1":[(2,pi/3),(2*sqrt(2),pi/4)],
-            "ex2":[(2,-pi/3)], "pr2":[(sqrt(6),-pi/4),(sqrt(2),-pi/4)],
+            "ex1":[(2,pi/6)], "pr1":[(2,pi/3),(2,pi/4)],
+            "ex2":[(2,-pi/3)], "pr2":[(2*sqrt(3),-pi/6),(sqrt(2),-pi/4)],
             "b1":[(4,5*pi/6),(sqrt(2),-3*pi/4)],
         }[key]
         if seed:
@@ -92,7 +92,7 @@ def _content(key,seed):
             rf"({i}) \(y={_expr(a,b)}\)。" for i,(a,b) in enumerate(pairs,1))
         hints=["先找振幅：將正弦與餘弦的係數各自平方後相加，再開根號。","比較係數求相位；先用正負號決定角在哪一象限。"]
         steps=hints+[
-            rf"({i}) 比較係數後，可寫成 \(y={_tex(r)}\sin(x+({_tex(phi)}))\)。"
+            rf"({i}) 比較係數後，可寫成 \(y={_tex(r)}\sin\left(x{'+' if phi>0 else '-'}{_tex(abs(phi))}\right)\)。"
             for i,(r,phi) in enumerate(initial,1)
         ]
         return stem,_phase_parts(pairs),steps
