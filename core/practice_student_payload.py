@@ -277,6 +277,42 @@ def _u09_vector_product_fields(out: dict[str, Any], source: dict[str, Any]) -> N
         out.pop("choices_display", None)
 
 
+def _m4a_u04_determinant_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    if not str(source.get("problem_type_id") or "").startswith("m4a_u04_"):
+        return
+    from core.math4a_u04_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    figures = source.get("figure_media")
+    if isinstance(figures, list):
+        out["figure_media"] = [
+            {"url": f["url"], "alt": str(f.get("alt") or "")}
+            for f in figures if isinstance(f, dict) and isinstance(f.get("url"), str)
+            and re.fullmatch(r"data:image/png;base64,[A-Za-z0-9+/]+={0,2}", f["url"])
+        ]
+    out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
+    out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
+    out["handwriting_allowed"] = True
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") in {"true_false", "choice", "multi_choice"} and parts[0].get("choices"):
+        out["choices"] = parts[0]["choices"]
+        if parts[0].get("checker") == "multi_choice":
+            out["presentation_mode"] = "multi_choice"
+            out["answer_type"] = "multi_choice"
+            # The textbook stem lists the same options that the selectable buttons show.
+            # Keep the source text intact and hide the inline copy only in the student view.
+            for key in ("question_text", "new_question_text"):
+                if isinstance(out.get(key), str):
+                    out[key] = re.split(r"\n\s*[（(]1[）)]", out[key], maxsplit=1)[0].rstrip()
+    if len(parts) > 1:
+        for part in parts:
+            if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
+                part["input_type"] = "select"
+        out.pop("choices", None)
+        out.pop("choices_display", None)
+
+
 def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m4a_u03_"):
         return
@@ -433,6 +469,7 @@ def student_question_payload(
     _m4a_u01_space_fields(out, exact_source)
     _m4a_u02_space_fields(out, exact_source)
     _m4a_u03_space_fields(out, exact_source)
+    _m4a_u04_determinant_fields(out, exact_source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

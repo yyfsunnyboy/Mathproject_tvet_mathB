@@ -27,3 +27,7 @@ core/domain/promoted/math4a_u02_space_vector_coordinates/** text eol=lf
 
 # Math4A unit 3 release-candidate package digests cover exact package bytes.
 core/domain/promoted/math4a_u03_space_vector_operations/** text eol=lf
+
+# Math4A unit 4 release-candidate package digests cover exact package bytes.
+# The pattern includes files directly in the package root and in its subdirectories.
+core/domain/promoted/math4a_u04_third_order_determinant/** text eol=lf

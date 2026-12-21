@@ -188,6 +188,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["math4a_u03_verified"],
         "module": "core.domain.promoted.math4a_u03_space_vector_operations.domain",
     },
+    "math4a_u04_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part", "short_answer"],
+        "equivalence_types": ["math4a_u04_verified"],
+        "module": "core.domain.promoted.math4a_u04_third_order_determinant.domain",
+    },
     "math3a_u10_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_choice", "ordered_matching", "multi_part", "short_answer"],

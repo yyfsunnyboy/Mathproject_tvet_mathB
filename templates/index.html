@@ -4174,7 +4174,7 @@ span[style*="粗細"],
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
-            const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload) || isMath4AU03WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
+            const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload) || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
                 ? payload.figure_media : [];
             const bgInfo = u08Panels.length > 1 ? { kind: 'multi_image', rawImages: u08Panels.map(panel => typeof panel === 'string' ? panel : (panel.image_base64 || panel.url || panel.src)) } : layer.shouldRenderBackgroundForPayload(
                 polar ? {...payload, visual_spec: polar} : payload, window.VisualSpecRuntime
@@ -6056,7 +6056,7 @@ span[style*="粗細"],
                 skill_id: skillId,
                 question_layout: payload.question_layout || '',
                 source_kind: payload.source_kind || '',
-                ...(isVerifiedMath3AU09Payload(payload) || isVerifiedMath3AU10Payload(payload) || isVerifiedMath4AU01Payload(payload) || isVerifiedMath4AU02Payload(payload) || isVerifiedMath4AU03Payload(payload) ? {
+                ...(isVerifiedMath3AU09Payload(payload) || isVerifiedMath3AU10Payload(payload) || isVerifiedMath4AU01Payload(payload) || isVerifiedMath4AU02Payload(payload) || isVerifiedMath4AU03Payload(payload) || isVerifiedMath4AU04Payload(payload) ? {
                     figure_media: Array.isArray(payload.figure_media)
                         ? payload.figure_media.map(({url, alt}) => ({url, alt})) : [],
                 } : {}),
@@ -6732,6 +6732,28 @@ span[style*="粗細"],
                 && Array.isArray(payload.figure_media) && payload.figure_media.length > 0);
         }
 
+        function isVerifiedMath4AU04Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            return Boolean(['gh_VolumeOfParallelepiped', 'gh_ThirdOrderDeterminant'].includes(payload?.skill_id)
+                && Number.isInteger(source) && source >= 2101843 && source <= 2101877
+                && payload.component_id === 'src_' + source
+                && /^m4a_u04_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
+                && ((payload.source_kind === 'gencode_isolated_candidate'
+                        && checker === 'math4a_u04_source_contract')
+                    || (payload.source_kind === 'gencode_promoted'
+                        && ['math4a_u04_source_contract', 'math4a_u04_verified_answer_checker'].includes(checker))));
+        }
+
+        function isMath4AU04WritableGivenFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedMath4AU04Payload(payload)
+                && spec?.placement === 'stem_with_handwriting'
+                && spec?.handwriting_allowed === true
+                && spec?.option_figure !== true
+                && Array.isArray(payload.figure_media) && payload.figure_media.length > 0);
+        }
+
         function isMath4AU02WritableGivenFigure(payload) {
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
             return Boolean(isVerifiedMath4AU02Payload(payload)
@@ -6761,7 +6783,7 @@ span[style*="粗細"],
         function math3ALiteralNativeChoicePart(payload) {
             if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
                     && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload) && !isVerifiedMath3AU09Payload(payload)
-                    && !isVerifiedMath3AU10Payload(payload))
+                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU04Payload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
@@ -8427,7 +8449,7 @@ span[style*="粗細"],
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
-                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data)) {
+                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data) || isMath4AU04WritableGivenFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;

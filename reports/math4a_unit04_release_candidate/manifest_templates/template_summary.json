@@ -1,0 +1,36 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_VolumeOfParallelepiped": {
+      "preserved_component_count": 0,
+      "math4a_u04_component_count": 11,
+      "merged_component_count": 11,
+      "installed_wrapper_changed": false
+    },
+    "gh_ThirdOrderDeterminant": {
+      "preserved_component_count": 0,
+      "math4a_u04_component_count": 24,
+      "merged_component_count": 24,
+      "installed_wrapper_changed": false
+    }
+  },
+  "math4a_u04_component_count": 35,
+  "checker_registration_template": {
+    "math4a_u04_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "drawing"
+      ],
+      "equivalence_types": [
+        "math4a_u04_verified"
+      ],
+      "module": "core.domain.promoted.math4a_u04_third_order_determinant.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

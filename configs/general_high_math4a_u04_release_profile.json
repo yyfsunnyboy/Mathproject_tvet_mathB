@@ -1,0 +1,360 @@
+{
+  "status": "review_candidate_not_released",
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "volume": "數學4A",
+  "section": "4.三階行列式",
+  "unit": "單元4 三階行列式",
+  "skills": {
+    "gh_VolumeOfParallelepiped": {
+      "basic": {
+        "m4a_u04_parallelepiped_volume_from_three_vectors": {
+          "examples": [
+            2101843
+          ],
+          "operation": "m4a_u04_parallelepiped_volume_from_three_vectors",
+          "source_order": 1
+        }
+      },
+      "advanced": {
+        "m4a_u04_parallelepiped_volume_inverse_parameter_two_roots": {
+          "examples": [
+            2101844
+          ],
+          "operation": "m4a_u04_parallelepiped_volume_inverse_parameter_two_roots",
+          "source_order": 2
+        }
+      }
+    },
+    "gh_ThirdOrderDeterminant": {
+      "basic": {
+        "m4a_u04_third_order_determinant_evaluation": {
+          "examples": [
+            2101854
+          ],
+          "operation": "m4a_u04_third_order_determinant_evaluation",
+          "source_order": 3
+        },
+        "m4a_u04_determinant_proportional_columns_and_sum": {
+          "examples": [
+            2101855
+          ],
+          "operation": "m4a_u04_determinant_proportional_columns_and_sum",
+          "source_order": 5
+        },
+        "m4a_u04_determinant_cofactor_expansion": {
+          "examples": [
+            2101856
+          ],
+          "operation": "m4a_u04_determinant_cofactor_expansion",
+          "source_order": 7
+        },
+        "m4a_u04_determinant_equation_three_roots": {
+          "examples": [
+            2101857
+          ],
+          "operation": "m4a_u04_determinant_equation_three_roots",
+          "source_order": 9
+        },
+        "m4a_u04_signed_triple_product_and_volume": {
+          "examples": [
+            2101858
+          ],
+          "operation": "m4a_u04_signed_triple_product_and_volume",
+          "source_order": 11
+        },
+        "m4a_u04_volume_of_linear_combinations": {
+          "examples": [
+            2101859
+          ],
+          "operation": "m4a_u04_volume_of_linear_combinations",
+          "source_order": 13
+        },
+        "m4a_u04_coplanar_points_from_origin": {
+          "examples": [
+            2101860
+          ],
+          "operation": "m4a_u04_coplanar_points_from_origin",
+          "source_order": 15
+        },
+        "m4a_u04_figure_building_volume_choice_and_fence_area": {
+          "examples": [
+            2101861
+          ],
+          "operation": "m4a_u04_figure_building_volume_choice_and_fence_area",
+          "source_order": 17
+        }
+      },
+      "advanced": {
+        "m4a_u04_third_order_determinant_evaluation_practice": {
+          "examples": [
+            2101862
+          ],
+          "operation": "m4a_u04_third_order_determinant_evaluation_practice",
+          "source_order": 4
+        },
+        "m4a_u04_determinant_common_factor_and_opposite_rows": {
+          "examples": [
+            2101863
+          ],
+          "operation": "m4a_u04_determinant_common_factor_and_opposite_rows",
+          "source_order": 6
+        },
+        "m4a_u04_determinant_cofactor_sign_and_dependent_rows": {
+          "examples": [
+            2101864
+          ],
+          "operation": "m4a_u04_determinant_cofactor_sign_and_dependent_rows",
+          "source_order": 8
+        },
+        "m4a_u04_determinant_equation_two_roots": {
+          "examples": [
+            2101865
+          ],
+          "operation": "m4a_u04_determinant_equation_two_roots",
+          "source_order": 10
+        },
+        "m4a_u04_volume_inverse_parameter_two_roots": {
+          "examples": [
+            2101866
+          ],
+          "operation": "m4a_u04_volume_inverse_parameter_two_roots",
+          "source_order": 12
+        },
+        "m4a_u04_figure_scaled_edges_volume": {
+          "examples": [
+            2101867
+          ],
+          "operation": "m4a_u04_figure_scaled_edges_volume",
+          "source_order": 14
+        },
+        "m4a_u04_coplanar_points_parameter": {
+          "examples": [
+            2101868
+          ],
+          "operation": "m4a_u04_coplanar_points_parameter",
+          "source_order": 16
+        },
+        "m4a_u04_figure_building_base_area_and_height": {
+          "examples": [
+            2101869
+          ],
+          "operation": "m4a_u04_figure_building_base_area_and_height",
+          "source_order": 18
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101845,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_triple_product_volume_statement",
+      "mastery_type": "m4a_u04_assessment_triple_product_volume_statement",
+      "records_skill_mastery": false,
+      "source_order": 19,
+      "source_label": "4習題 觀念澄清1",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101870,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_row_factor_statement",
+      "mastery_type": "m4a_u04_assessment_row_factor_statement",
+      "records_skill_mastery": false,
+      "source_order": 20,
+      "source_label": "4習題 觀念澄清2",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101871,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_proportional_columns_statement",
+      "mastery_type": "m4a_u04_assessment_proportional_columns_statement",
+      "records_skill_mastery": false,
+      "source_order": 21,
+      "source_label": "4習題 觀念澄清3",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101872,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_cofactor_sign_statement",
+      "mastery_type": "m4a_u04_assessment_cofactor_sign_statement",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "4習題 觀念澄清4",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101846,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_determinant_absolute_volume_statement",
+      "mastery_type": "m4a_u04_assessment_determinant_absolute_volume_statement",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "4習題 觀念澄清5",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101847,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_cross_product_signed_triple_product_and_volume",
+      "mastery_type": "m4a_u04_assessment_cross_product_signed_triple_product_and_volume",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "4習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101873,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_four_determinants",
+      "mastery_type": "m4a_u04_assessment_four_determinants",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "4習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101874,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_determinant_property_multiple_choice",
+      "mastery_type": "m4a_u04_assessment_determinant_property_multiple_choice",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "4習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101875,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_determinant_equation_two_roots",
+      "mastery_type": "m4a_u04_assessment_determinant_equation_two_roots",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "4習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101848,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_vandermonde_volume",
+      "mastery_type": "m4a_u04_assessment_vandermonde_volume",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "4習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101849,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_volume_preservation_multiple_choice",
+      "mastery_type": "m4a_u04_assessment_volume_preservation_multiple_choice",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "4習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101850,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_volume_two_roots_and_coplanar_parameter",
+      "mastery_type": "m4a_u04_assessment_volume_two_roots_and_coplanar_parameter",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "4習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101851,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_volume_from_reverse_cross_product",
+      "mastery_type": "m4a_u04_assessment_volume_from_reverse_cross_product",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "4習題 進階題8",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101876,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_transformed_determinant_value",
+      "mastery_type": "m4a_u04_assessment_transformed_determinant_value",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "4習題 進階題9",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101877,
+      "skill": "gh_ThirdOrderDeterminant",
+      "type": "m4a_u04_assessment_triangle_classification_from_determinant",
+      "mastery_type": "m4a_u04_assessment_triangle_classification_from_determinant",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "4習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101852,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_cube_figure_signed_triple_product",
+      "mastery_type": "m4a_u04_assessment_cube_figure_signed_triple_product",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "4習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101853,
+      "skill": "gh_VolumeOfParallelepiped",
+      "type": "m4a_u04_assessment_determinant_maximum_with_length_constraint",
+      "mastery_type": "m4a_u04_assessment_determinant_maximum_with_length_constraint",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "4習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_VolumeOfParallelepiped": {
+      "source_count": 11,
+      "learning_problem_types": 2,
+      "basic_problem_types": 1,
+      "advanced_problem_types": 1,
+      "mastery_denominator": 2,
+      "assessment_positions": 9,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_ThirdOrderDeterminant": {
+      "source_count": 24,
+      "learning_problem_types": 16,
+      "basic_problem_types": 8,
+      "advanced_problem_types": 8,
+      "mastery_denominator": 16,
+      "assessment_positions": 8,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  }
+}
