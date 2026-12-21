@@ -131,13 +131,17 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         db.session.commit()
 
 
-def test_checker_is_registered_and_domain_registry_is_not_enabled():
+def test_checker_and_exact_reviewed_domain_are_registered():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u09_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u09_matrix_operations.domain"
     assert capability["equivalence_types"] == ["math4a_u09_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    entry = registry["domains"][DOMAIN]
+    assert entry["package_name"] == "math4a_u09_matrix_operations"
+    assert set(entry["skill_bindings"]) == set(SKILLS)
+    assert len(entry["operations"]) == 46
+    assert all(o["checker_keys"] == ["math4a_u09_verified_answer_checker"] for o in entry["operations"].values())
     assert _registry_digest() == before
     assert subprocess.run(
         ["git", "diff", "--quiet", "HEAD", "--", "configs/gencode_promoted_capabilities.json"],

@@ -15367,6 +15367,973 @@
         }
       }
     },
+    "general_high.math4a_matrix_operations": {
+      "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
+      "bundle_sha256": "381a7788685ad4eeee96c59fb01283510795bc6ef07b5291db2fb2b9af6f8926",
+      "capabilities": [
+        "m4a_u09_assessment_addition_and_linear_combination",
+        "m4a_u09_assessment_common_right_factor",
+        "m4a_u09_assessment_diagonal_left_multiplication_statement",
+        "m4a_u09_assessment_inverse_as_linear_combination",
+        "m4a_u09_assessment_left_matrix_equation",
+        "m4a_u09_assessment_matrix_equality_unknowns",
+        "m4a_u09_assessment_matrix_equation_with_identity_term",
+        "m4a_u09_assessment_matrix_from_column_actions_and_factorization",
+        "m4a_u09_assessment_matrix_from_entry_formula",
+        "m4a_u09_assessment_parameter_for_singular_matrix",
+        "m4a_u09_assessment_power_coefficients",
+        "m4a_u09_assessment_recover_common_left_factor",
+        "m4a_u09_assessment_right_matrix_equation_password",
+        "m4a_u09_assessment_rotation_inverse_statement",
+        "m4a_u09_assessment_scalar_multiplication_statement",
+        "m4a_u09_assessment_sum_of_matrix_powers",
+        "m4a_u09_assessment_three_products_with_excel_reference",
+        "m4a_u09_assessment_unknown_matrix_equation",
+        "m4a_u09_associative_and_left_distributive_laws",
+        "m4a_u09_equal_products_with_different_factors",
+        "m4a_u09_inverse_of_second_order_matrix",
+        "m4a_u09_invertible_and_singular_matrices",
+        "m4a_u09_left_matrix_equation_with_column_vector",
+        "m4a_u09_matrix_addition",
+        "m4a_u09_matrix_equality_corresponding_entries",
+        "m4a_u09_matrix_equality_simultaneous_unknowns",
+        "m4a_u09_matrix_from_entry_formula",
+        "m4a_u09_matrix_multiplication_property_selection",
+        "m4a_u09_matrix_order_and_entry_selection",
+        "m4a_u09_matrix_power_as_multiple_of_identity",
+        "m4a_u09_matrix_power_by_period",
+        "m4a_u09_matrix_subtraction_both_orders",
+        "m4a_u09_nonzero_matrices_with_zero_product",
+        "m4a_u09_parameter_for_commutative_square_expansion",
+        "m4a_u09_product_defined_in_one_order",
+        "m4a_u09_product_of_two_matrices",
+        "m4a_u09_products_in_both_orders_different_shapes",
+        "m4a_u09_products_in_both_orders_same_shape_unequal",
+        "m4a_u09_right_distributive_law",
+        "m4a_u09_scalar_factors_and_product",
+        "m4a_u09_scalar_multiple_and_linear_combination",
+        "m4a_u09_unknown_matrix_from_difference",
+        "m4a_u09_unknown_matrix_from_scaled_equation",
+        "m4a_u09_unknown_matrix_from_sum",
+        "m4a_u09_unknown_matrix_on_both_sides",
+        "m4a_u09_verify_inverse_by_products"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u09_matrix_operations.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u09_assessment_addition_and_linear_combination": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_addition_and_linear_combination"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_common_right_factor": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_common_right_factor"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_diagonal_left_multiplication_statement": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_diagonal_left_multiplication_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_inverse_as_linear_combination": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_inverse_as_linear_combination"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_left_matrix_equation": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_left_matrix_equation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_matrix_equality_unknowns": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_matrix_equality_unknowns"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_matrix_equation_with_identity_term": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_matrix_equation_with_identity_term"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_matrix_from_column_actions_and_factorization": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_matrix_from_column_actions_and_factorization"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_matrix_from_entry_formula": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_matrix_from_entry_formula"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_parameter_for_singular_matrix": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_parameter_for_singular_matrix"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_power_coefficients": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_power_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_recover_common_left_factor": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_recover_common_left_factor"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_right_matrix_equation_password": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_right_matrix_equation_password"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_rotation_inverse_statement": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_rotation_inverse_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_scalar_multiplication_statement": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_scalar_multiplication_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_sum_of_matrix_powers": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_sum_of_matrix_powers"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_three_products_with_excel_reference": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_three_products_with_excel_reference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_assessment_unknown_matrix_equation": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_assessment_unknown_matrix_equation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_associative_and_left_distributive_laws": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_associative_and_left_distributive_laws"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_equal_products_with_different_factors": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_equal_products_with_different_factors"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_inverse_of_second_order_matrix": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_inverse_of_second_order_matrix"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_invertible_and_singular_matrices": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_invertible_and_singular_matrices"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_left_matrix_equation_with_column_vector": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_left_matrix_equation_with_column_vector"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_addition": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_addition"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_equality_corresponding_entries": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_equality_corresponding_entries"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_equality_simultaneous_unknowns": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_equality_simultaneous_unknowns"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_from_entry_formula": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_from_entry_formula"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_multiplication_property_selection": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_multiplication_property_selection"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_order_and_entry_selection": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_order_and_entry_selection"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_power_as_multiple_of_identity": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_power_as_multiple_of_identity"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_power_by_period": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_power_by_period"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_matrix_subtraction_both_orders": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_matrix_subtraction_both_orders"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_nonzero_matrices_with_zero_product": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_nonzero_matrices_with_zero_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_parameter_for_commutative_square_expansion": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_parameter_for_commutative_square_expansion"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_product_defined_in_one_order": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_product_defined_in_one_order"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_product_of_two_matrices": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_product_of_two_matrices"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_products_in_both_orders_different_shapes": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_products_in_both_orders_different_shapes"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_products_in_both_orders_same_shape_unequal": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_products_in_both_orders_same_shape_unequal"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_right_distributive_law": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_right_distributive_law"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_scalar_factors_and_product": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_scalar_factors_and_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_scalar_multiple_and_linear_combination": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_scalar_multiple_and_linear_combination"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_unknown_matrix_from_difference": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_unknown_matrix_from_difference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_unknown_matrix_from_scaled_equation": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_unknown_matrix_from_scaled_equation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_unknown_matrix_from_sum": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_unknown_matrix_from_sum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_unknown_matrix_on_both_sides": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_unknown_matrix_on_both_sides"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u09_verify_inverse_by_products": {
+          "checker_keys": [
+            "math4a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u09_matrix_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u09_verify_inverse_by_products"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "0362b56b563822b0924e4bac31d74ed3737c30ea1cca0e3967b2f3178bbc88e7",
+        "candidates/__init__.py": "735527af9130b02fbbb4745328fa1ae28e8e42e3bd9fa376748bb292fd836aa0",
+        "candidates/algebra.py": "2701214b343fe02cbee92089ef0eec16ad608b553e2636a62fad7118702491d6",
+        "candidates/checkers.py": "bd1b87fbbc66d4a03006f1f0ad14acbf98b2405c8a564357ece8133d461315b7",
+        "candidates/safe_math.py": "84372f3dfbfbb30575445d1d26e17a6c6d84ff699ce17e04aec7126b81e48dc1",
+        "candidates/source_contracts.py": "2052125278bf5f6cc4647c3932144d95f60eed3bcf7db31e5f81f92ef2a20d81",
+        "domain.py": "f4103535f9d18e4cf89f079dc5dd0e98c3c4afb8e96904c4ac5fd239f98220cf",
+        "verified_source_pins.json": "23667e84b72556b00a6b81becb5a65e42b2ea3c50b818fff18487b3be4552cb1"
+      },
+      "package_import": "core.domain.promoted.math4a_u09_matrix_operations",
+      "package_name": "math4a_u09_matrix_operations",
+      "proposal_id": "math4a_u09_matrix_operations",
+      "proposal_revision": "ab0463eb097ac6c33f0dca1cbf6f9133f6b6c70a1c5f4bcaa118168fa2bda5e9",
+      "registry_revision": "promoted-381a7788685a",
+      "skill_bindings": {
+        "gh_InverseOfSecondOrderMatrix": {
+          "allowed_operations": [
+            "m4a_u09_verify_inverse_by_products",
+            "m4a_u09_inverse_of_second_order_matrix",
+            "m4a_u09_invertible_and_singular_matrices",
+            "m4a_u09_left_matrix_equation_with_column_vector",
+            "m4a_u09_assessment_rotation_inverse_statement",
+            "m4a_u09_assessment_parameter_for_singular_matrix",
+            "m4a_u09_assessment_left_matrix_equation",
+            "m4a_u09_assessment_recover_common_left_factor",
+            "m4a_u09_assessment_matrix_equation_with_identity_term",
+            "m4a_u09_assessment_inverse_as_linear_combination",
+            "m4a_u09_assessment_matrix_from_column_actions_and_factorization",
+            "m4a_u09_assessment_right_matrix_equation_password"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_MatrixAdditionSubtractionScalarMultiplication": {
+          "allowed_operations": [
+            "m4a_u09_matrix_addition",
+            "m4a_u09_matrix_subtraction_both_orders",
+            "m4a_u09_unknown_matrix_from_sum",
+            "m4a_u09_unknown_matrix_from_difference",
+            "m4a_u09_scalar_multiple_and_linear_combination",
+            "m4a_u09_unknown_matrix_from_scaled_equation",
+            "m4a_u09_unknown_matrix_on_both_sides",
+            "m4a_u09_assessment_scalar_multiplication_statement",
+            "m4a_u09_assessment_addition_and_linear_combination",
+            "m4a_u09_assessment_unknown_matrix_equation"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_MatrixMeaningAndEquality": {
+          "allowed_operations": [
+            "m4a_u09_matrix_order_and_entry_selection",
+            "m4a_u09_matrix_from_entry_formula",
+            "m4a_u09_matrix_equality_corresponding_entries",
+            "m4a_u09_matrix_equality_simultaneous_unknowns",
+            "m4a_u09_assessment_matrix_from_entry_formula",
+            "m4a_u09_assessment_matrix_equality_unknowns"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_MatrixMultiplication": {
+          "allowed_operations": [
+            "m4a_u09_product_defined_in_one_order",
+            "m4a_u09_products_in_both_orders_different_shapes",
+            "m4a_u09_products_in_both_orders_same_shape_unequal",
+            "m4a_u09_associative_and_left_distributive_laws",
+            "m4a_u09_right_distributive_law",
+            "m4a_u09_scalar_factors_and_product",
+            "m4a_u09_product_of_two_matrices",
+            "m4a_u09_equal_products_with_different_factors",
+            "m4a_u09_nonzero_matrices_with_zero_product",
+            "m4a_u09_matrix_power_as_multiple_of_identity",
+            "m4a_u09_matrix_power_by_period",
+            "m4a_u09_matrix_multiplication_property_selection",
+            "m4a_u09_parameter_for_commutative_square_expansion",
+            "m4a_u09_assessment_diagonal_left_multiplication_statement",
+            "m4a_u09_assessment_three_products_with_excel_reference",
+            "m4a_u09_assessment_common_right_factor",
+            "m4a_u09_assessment_sum_of_matrix_powers",
+            "m4a_u09_assessment_power_coefficients"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math4a_planes_in_space": {
       "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
       "bundle_sha256": "2dbab196f61f53106743c0b4e7303deba3afa7f9357677718188fcbe7327eea0",
