@@ -391,3 +391,9 @@ def test_candidate_registry_stays_disabled():
     profile = json.loads((ROOT / "configs/general_high_math4a_u07_release_profile.json").read_text(encoding="utf-8"))
     assert profile["status"] == "review_candidate_not_released"
     assert profile["human_review"] == "not_approved"
+
+
+def test_q5_generated_options_do_not_teach_fixed_answer_positions(binding):
+    answer_orders = {binding.build_local("q5", seed)["answer"]["choices"] for seed in range(1, 41)}
+    assert answer_orders >= {"1,3", "2,4"}
+    assert binding.build_local("q5", 0)["answer"]["choices"] == "2,4"

@@ -424,7 +424,7 @@ def _original(key, source):
         solution = "甲組答對率為 100%，答錯者不可能屬於甲組。丙組答對率為 0.4。答對者屬於乙組的機率為 20/39，大於 0.5。正確選項為 (2)、(3)、(4)。"
     elif key == "ex13":
         parts = [num("positive", "(1)", F(257, 5000)), num("bayes", "(2)", F(19, 514))]
-        solution = "(1) 0.05×0.99+0.95×0.002=0.0514=257/5000。(2) 陽性但未患病的機率為 19/514。"
+        solution = "(1) 0.05×0.99+0.95×0.002=0.0514=257/5000。(2) 已知篩檢呈陽性，未患病的機率為 (0.95×0.002)/0.0514=19/514。"
     elif key == "pr13":
         parts = [num("probability", "此人確實沒有染病的機率", F(9481, 9486))]
         solution = "陰性且未患病的機率為 0.95×0.998=0.9481，陰性的機率為 0.9486，所求為 9481/9486。"
@@ -775,8 +775,8 @@ def _tf_variant(key, seed):
             solution = "乘積公式需要獨立，任意兩事件不一定成立，敘述錯誤。"
     elif key == "tf3":
         if truth:
-            statement = r"若A與B為獨立事件，則 \(P\left ( { A\cap B } \right )=P\left ( { A } \right )P\left ( { B } \right )\)。"
-            solution = "獨立事件的交集機率等於機率乘積，敘述正確。"
+            statement = r"若A與B為獨立事件，且 \(P(A)>0,\ P(B)>0\)，則A與B不是互斥事件。"
+            solution = "獨立使 P(A∩B)=P(A)P(B)>0，所以可同時發生，不互斥。敘述正確。"
         else:
             statement = pick(seed, key + "false", [
                 r"若A與B為獨立事件，則 \(A\cap B=\varnothing\)。",
@@ -840,6 +840,10 @@ def _exercise_variant(key, seed):
             (rf"\(P(A|B)={frac(pb)}\)", pa == pb),
             (rf"\(P(B|A')={frac(pb)}\)", True),
         ]
+        # Rotate the displayed equations with their truth values together; the
+        # textbook's original order is retained only in the original route.
+        shift = int(seed) % len(statements)
+        statements = statements[shift:] + statements[:shift]
         answers = [str(i) for i, item in enumerate(statements, 1) if item[1]]
         text = (f"設A與B為獨立事件，且 \\(P\\left ( {{ A }} \\right )={frac(pa)},\\ P\\left ( {{ B }} \\right )={frac(pb)}\\)。選出所有正確的選項。\n"
                 + "　".join(f"({i}){item[0]}" for i, item in enumerate(statements, 1)) + "。")
@@ -977,7 +981,7 @@ HINTS["q4"] = [
 ]
 HINTS["q8"] = [
     "注意規則是每答對一題就得到該題的獎金，答錯才停止。",
-    "分別考慮至少答對第一題、至少答對前兩題，以及答對全部題目的機率。",
+    "依序算出答對前一題、前兩題，直到答對前 n 題各有多少機率；n 是這個版本最多能答的題數。",
     "把各階段可得到的獎金乘上對應機率後相加。",
 ]
 HINTS["q12"] = [
