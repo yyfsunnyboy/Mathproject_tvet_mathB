@@ -6933,8 +6933,8 @@
       }
     },
     "general_high.math3a_superposition": {
-      "approved_by": "admin (project owner explicit U04–U10 workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this U04 revision independently verified)",
-      "bundle_sha256": "c4b7c7e69e13195c2eb11693b487608f0db728aa41254c13431d8a6aba7fe5cc",
+      "approved_by": "admin (project owner standing U04-U10 procedure authorization conditioned on independent QA and minor corrections; 2026-12-21T10:06:20+08:00; scope-preserving U04 display fix)",
+      "bundle_sha256": "d0f80e903e1a49d6b0409de9a3fd3780fad14f1795265a3cb1d1316d398b5e85",
       "capabilities": [
         "m3a_u04_a10",
         "m3a_u04_a7",
@@ -7384,15 +7384,15 @@
         "candidates/checkers.py": "119b8a96ead050c5d764d9b04e99ffaf065270fbf55d3656f50a3797fccb145f",
         "candidates/domain.py": "b427cf567ae89105f7495778b40728791be5c1485489591ebf88ba71964ba4ef",
         "candidates/exact.py": "eacb8d0689c11bcb59316a76dfc3c07febc2e5ea7d397eafd6f45664460cb6a7",
-        "candidates/source_contracts.py": "0eca973382132c5d0fe7482fd14bffe0ea6f3b149714cc86b4b9dec5040f2a46",
+        "candidates/source_contracts.py": "c18cf78d2c5238a832c6cdccf96f15953d6032a7d57498582703e3ec05e482de",
         "domain.py": "b759e7d666e6d420d487b061ccf6b399fa83a66d825e964ce143e405ddd177c8",
         "verified_source_pins.json": "1e966693934d0dd9d532bc151207fe3f9964f03b134eac9af64ea22a91e43cae"
       },
       "package_import": "core.domain.promoted.math3a_u04_superposition",
       "package_name": "math3a_u04_superposition",
       "proposal_id": "math3a_u04_superposition",
-      "proposal_revision": "d2297b7505b7d17493391a4b83de0e98a4f669e5dc09999a3da6c5e046a8fe6b",
-      "registry_revision": "promoted-c4b7c7e69e13",
+      "proposal_revision": "e4bdc52f68fb692161ccacbbe0d37d4a5c37cdf4cf0f7fec5763006cfc148665",
+      "registry_revision": "promoted-d0f80e903e1a",
       "skill_bindings": {
         "gh_SineAndCosineFunctionSuperposition": {
           "allowed_operations": [
