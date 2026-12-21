@@ -14296,7 +14296,7 @@
     },
     "general_high.math4a_space_vector_operations": {
       "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
-      "bundle_sha256": "5016e7f94e62c4a4001e1b54703d19e9afdf31a5d303a207167af69fbcd61c80",
+      "bundle_sha256": "6ea2b4bffc7a6b861d80d337b1dece9507c4b5e53252ea953fd80a209e750792",
       "capabilities": [
         "m4a_u03_assessment_cauchy_shifted_maximum",
         "m4a_u03_assessment_cauchy_strict_inequality_statement",
@@ -15159,8 +15159,8 @@
         }
       },
       "package_files": {
-        "__init__.py": "3cdd91e5fa7e38bd8693488c9dc16136b7e08ffdf2af7e2462d740b8f34d709b",
-        "candidates/__init__.py": "ab6ea0d4d8af6496d072a7b43e53eb4061dcac49be8e67078c5e6d9891fcb674",
+        "__init__.py": "2ec7141316d5519f995be4447fa695d5b147246639034639e5d7b9097bb2fdb4",
+        "candidates/__init__.py": "7f6fab9b6cd28fc5b7f032a3259293ba1c7452954f7d2d78d6958e8d60745698",
         "candidates/checkers.py": "02f0e550413be33f2d1ddd80560684bc346b589e3a0f8d0b0d8af819c63ab3d9",
         "candidates/figures.py": "3b3f6fe733e9389446035c76f2bf0ddca475464a05b48beae59d356f52c329f6",
         "candidates/source_contracts.py": "a1ddb5d2a47f50540af2da3df36e1656488b902de2596e5cd2af03c602924899",
@@ -15170,8 +15170,8 @@
       "package_import": "core.domain.promoted.math4a_u03_space_vector_operations",
       "package_name": "math4a_u03_space_vector_operations",
       "proposal_id": "math4a_u03_space_vector_operations",
-      "proposal_revision": "fdc28b06ed85c651b4c358c66732dbfe5c10580a654bc03646f5a9822804b86d",
-      "registry_revision": "promoted-5016e7f94e62",
+      "proposal_revision": "fa98f2289994bddca1da915cd3dbdd071951b299a4732185d360334cacecc266",
+      "registry_revision": "promoted-6ea2b4bffc7a",
       "skill_bindings": {
         "gh_CrossProductOfSpaceVectors": {
           "allowed_operations": [

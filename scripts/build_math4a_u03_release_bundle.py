@@ -227,6 +227,11 @@ def write_bundle(output, package_source=None, *, reviewed_commit):
     if not (src / "domain.py").is_file() or not (src / "verified_source_pins.json").is_file():
         raise ValueError("Release candidate package is incomplete")
     _, operations, smoke_cases, bindings = compile_sources()
+    # Production verifies exact package bytes, not normalized content.
+    for source_file in sorted(src.rglob("*")):
+        if (source_file.is_file() and source_file.suffix in {".py", ".json"}
+                and "__pycache__" not in source_file.parts and b"\r\n" in source_file.read_bytes()):
+            raise ValueError(f"Use a canonical LF package checkout: {source_file.relative_to(src)}")
     package = output / "package"
     shutil.copytree(src, package, ignore=shutil.ignore_patterns("__pycache__"))
     files = {p.relative_to(package).as_posix(): sha256(p.read_bytes()).hexdigest()
