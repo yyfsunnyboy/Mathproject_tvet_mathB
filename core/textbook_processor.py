@@ -4398,6 +4398,10 @@ def process_textbook_file(
     auto_created_assets = []
     try:
         import_policy = dict(import_policy or {})
+        general_preview = import_policy.get("general_preview") is True
+        if general_preview and (curriculum_info.get("curriculum") != "general" or not import_policy.get("auto_stage1_review")
+                                or outline_only):
+            raise ValueError("invalid_general_preview_policy")
         execution_arch = str(import_policy.get("execution_arch", "native") or "native").strip().lower()
         if execution_arch in ("x86", "x64"):
             runtime_arch = "x64" if "64" in str(platform.architecture()[0]) else "x86"
@@ -4617,15 +4621,16 @@ def process_textbook_file(
                 current_app.logger.warning(warn)
                 if queue is not None:
                     queue.put(f"WARN: {warn}")
-            write_title_inventory_report(
-                report_path,
-                volume=volume,
-                section=section_code,
-                allow_partial_import=allow_partial_import,
-                write_aborted=write_aborted,
-                inv=inv,
-                warning=warn,
-            )
+            if not general_preview:
+                write_title_inventory_report(
+                    report_path,
+                    volume=volume,
+                    section=section_code,
+                    allow_partial_import=allow_partial_import,
+                    write_aborted=write_aborted,
+                    inv=inv,
+                    warning=warn,
+                )
             current_app.logger.info("[IMPORT INVENTORY GUARD] report_only=true")
             current_app.logger.info(f"[IMPORT INVENTORY GUARD] expected_titles_count={inv.get('expected_titles_count', 0)}")
             current_app.logger.info(f"[IMPORT INVENTORY GUARD] returned_titles_count={inv.get('returned_titles_count', 0)}")
@@ -4641,6 +4646,8 @@ def process_textbook_file(
         if import_policy.get("general_replacement") and not general_high_scan:
             raise ValueError("general_replacement_source_scan_missing")
         auto_stage1 = bool(import_policy.get("auto_stage1_review") and general_high_scan and not outline_only)
+        if general_preview and not auto_stage1:
+            raise ValueError("general_preview_requires_stage1")
         if auto_stage1:
             import tempfile
             from pathlib import Path
@@ -4777,6 +4784,13 @@ def process_textbook_file(
             db.session.flush()
             stale_removed = cleanup_stale_chapter_skill_bindings(db.session, import_policy["general_replacement"])
             queue.put(f"INFO: [GENERAL REPLACE] stale_unit_skill_bindings_removed={stale_removed}")
+        if general_preview:
+            db.session.rollback()
+            import shutil
+            shutil.rmtree(auto_stage_root, ignore_errors=True)
+            queue.put("INFO: [GENERAL PREVIEW] outcome=rolled_back_ready")
+            return {"status": "success", "dry_run": True, "message": "預覽通過，未寫入正式資料",
+                    "stage1_gate": result["stage1_gate"]}
         if auto_stage1:
             from core.textbook_stage1_auto_review import publish_staged_assets
             auto_created_assets = publish_staged_assets(review_rows, auto_stage_root, current_app.root_path)
@@ -7410,7 +7424,11 @@ def save_to_database(
             section_title=section_title,
             source_filename=os.path.basename(str(source_file_path or "")),
         )
-        abs_dir = os.path.join(current_app.root_path, rel_dir)
+        asset_root = (import_policy.get("visual_asset_root") if import_policy.get("general_preview")
+                      else current_app.root_path)
+        if not asset_root:
+            raise ValueError("general_preview_asset_root_missing")
+        abs_dir = os.path.join(asset_root, rel_dir)
         os.makedirs(abs_dir, exist_ok=True)
         current_app.logger.info(f"[QUESTION ASSET] dir={rel_dir}")
         image_assets = []
@@ -7521,7 +7539,11 @@ def save_to_database(
             source_filename=os.path.basename(str(source_file_path or "")),
         )
         rel_dir = os.path.join(rel_dir_base, "formula_assets").replace("\\", "/")
-        abs_dir = os.path.join(current_app.root_path, rel_dir)
+        asset_root = (import_policy.get("visual_asset_root") if import_policy.get("general_preview")
+                      else current_app.root_path)
+        if not asset_root:
+            raise ValueError("general_preview_asset_root_missing")
+        abs_dir = os.path.join(asset_root, rel_dir)
         os.makedirs(abs_dir, exist_ok=True)
         placeholder_tokens = re.findall(r"\[FORMULA_IMAGE_(\d+)\]", str(question_text or ""))
         raw_block = _lookup_docx_formula_block(str(question_title or ""), docx_formula_blocks)
@@ -7571,7 +7593,7 @@ def save_to_database(
                 if conversion_status != "failed":
                     conversion_status = "not_required"
             elif original_format in ("wmf", "emf") and rel_path:
-                copied_abs = copied_abs or os.path.join(current_app.root_path, rel_path)
+                copied_abs = copied_abs or os.path.join(asset_root, rel_path)
                 png_filename = os.path.splitext(filename)[0] + ".png"
                 png_abs = os.path.join(abs_dir, png_filename)
                 png_rel = os.path.join(rel_dir, png_filename).replace("\\", "/")
@@ -7938,7 +7960,11 @@ def save_to_database(
         if replacement:
             from pathlib import Path
             from core.general_textbook_replacement import replace_old_rows_in_session
-            if not Path(replacement["backup_path"]).is_file():
+            is_preview_replace = import_policy.get("general_preview") is True and replacement.get("dry_run") is True
+            if import_policy.get("general_preview") and not is_preview_replace:
+                raise ValueError("general_replacement_preview_scope_mismatch")
+            if not is_preview_replace and (replacement.get("dry_run") is True
+                    or not Path(replacement.get("backup_path") or "").is_file()):
                 raise ValueError("general_replacement_backup_missing")
             deleted = replace_old_rows_in_session(db.session, TextbookExample, replacement, curriculum_info, parsed_data)
             queue.put(f"INFO: [GENERAL REPLACE] old_rows_deleted_in_pending_transaction={deleted}")

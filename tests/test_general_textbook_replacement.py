@@ -125,7 +125,8 @@ def test_general_pair_preview_reads_unit3_without_importing():
     assert preview["docx_sha256"] == hashlib.sha256(docx.read_bytes()).hexdigest()
 
 
-def test_web_replacement_previews_then_backs_up_isolated_db(tmp_path, monkeypatch):
+@pytest.mark.parametrize("dry_flag", [None, "true", "false"])
+def test_web_replacement_previews_then_backs_up_isolated_db(tmp_path, monkeypatch, dry_flag):
     import config as cfg
     import core.routes.admin as admin
     import core.general_textbook_replacement as replacement
@@ -140,19 +141,25 @@ def test_web_replacement_previews_then_backs_up_isolated_db(tmp_path, monkeypatc
     monkeypatch.setattr(admin, "current_user", SimpleNamespace(is_admin=True, role="teacher"))
     monkeypatch.setattr(admin, "resolve_gemini_api_key", lambda: ("test-key", "test"))
     monkeypatch.setattr(admin, "url_for", lambda *_args, **_kwargs: "/test")
-    monkeypatch.setattr(admin, "enqueue_v1_textbook_upload_batch", lambda *_args, **_kwargs: "isolated-task")
+    enqueued = []
+
+    def enqueue(*_args, **kwargs):
+        enqueued.append(kwargs["import_policy"])
+        return "isolated-task"
+
+    monkeypatch.setattr(admin, "enqueue_v1_textbook_upload_batch", enqueue)
     monkeypatch.setattr(replacement, "inspect_general_pair", lambda *_args: {
         "curriculum": "general", "volume": "數學1", "chapter": "單元3 指數",
         "question_count": 2, "docx_sha256": "a" * 64, "pdf_sha256": "b" * 64,
     })
-    def upload_data(token=""):
+    def upload_data(token="", flag=dry_flag):
         return MultiDict([
             ("curriculum", "general"), ("volume", "數學1"), ("grade", "10"),
             ("publisher", "longteng"), ("import_mode", "update_existing"),
             ("general_replacement_token", token),
             ("textbook_docx[]", (io.BytesIO(b"docx"), "3.docx")),
             ("textbook_pdf[]", (io.BytesIO(b"pdf"), "3.pdf")),
-        ])
+        ] + ([] if flag is None else [("dry_run", flag)]))
     with app.app_context():
         db.create_all()
         db.session.add(SkillInfo(skill_id="gh_Test", skill_en_name="Test", skill_ch_name="Test", description="Test", gemini_prompt="Test"))
@@ -163,10 +170,20 @@ def test_web_replacement_previews_then_backs_up_isolated_db(tmp_path, monkeypatc
             response, status = admin.admin_textbook_importer_v3.__wrapped__()
         assert status == 409 and response.get_json()["replacement"]["old_count"] == 1
         token = response.get_json()["replacement_token"]
+        preview = dry_flag != "false"
+        assert response.get_json()["dry_run"] is preview
+        with app.test_request_context("/textbook_importer_v3", method="POST",
+                                      data=upload_data(token, "false" if preview else "true")):
+            wrong_mode, wrong_status = admin.admin_textbook_importer_v3.__wrapped__()
+        assert wrong_status == 409 and wrong_mode.get_json()["replacement_token"] != token
+        assert not enqueued
         with app.test_request_context("/textbook_importer_v3", method="POST", data=upload_data(token)):
             response, status = admin.admin_textbook_importer_v3.__wrapped__()
         assert status == 200 and response.get_json()["task_id"] == "isolated-task"
-        assert len(list((tmp_path / "backups").glob("general_*_pre_replace.db"))) == 1
+        assert response.get_json()["dry_run"] is preview
+        assert enqueued[-1]["general_preview"] is preview
+        assert enqueued[-1]["general_replacement"]["dry_run"] is preview
+        assert len(list((tmp_path / "backups").glob("general_*_pre_replace.db"))) == (0 if preview else 1)
         assert TextbookExample.query.count() == 1  # worker was mocked; preview never deletes
 
 
@@ -344,3 +361,23 @@ def test_all_stored_general_sources_keep_every_inventory_block():
         assert dropped == {}, (source.name, dropped)
         counts[source.name[-20:]] = len(scan["items"])
     assert 32 in counts.values() and 46 in counts.values() and 26 in counts.values()
+
+
+
+def test_general_preview_status_rolls_back_staged_counters_even_when_ready():
+    from core.general_v1_import_status import GeneralV1ImportStatus
+
+    status = GeneralV1ImportStatus("preview-check")
+    status.start([("unit03.docx", "unit03.pdf")])
+    status.observe("INFO: [GENERAL PREVIEW] mode=enabled")
+    status.begin_pair("unit03.docx", 1)
+    status.counts.update(imported_questions=43, visual_attached=10)
+    status.observe('INFO: [STAGE1 GATE] status=READY rows=43 blocked=0 needs_review=0 reasons={}')
+    status.observe("INFO: [GENERAL PREVIEW] outcome=rolled_back_ready")
+    status.finish_pair("unit03.docx", {"status": "success"})
+    status.finish()
+    state = status.snapshot()
+    assert state["result"]["stage1_ready"] is True
+    assert state["result"]["staged_rolled_back"] is True and state["result"]["dry_run"] is True
+    assert state["result"]["imported_questions"] is None and state["result"]["visual_attached"] is None
+    assert "預覽" in state["message"] and "未寫入" in state["message"]

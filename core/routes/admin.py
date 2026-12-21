@@ -1323,6 +1323,7 @@ def background_processing(file_paths, task_queue, app_context, curriculum_info, 
         return grouped
 
     import_policy = dict(kwargs.pop("import_policy", {}) or {})
+    preview_upload_dir = import_policy.pop("general_preview_upload_dir", None)
     enable_formula_postprocess = bool(import_policy.get("enable_formula_postprocess", False))
     enable_formula_auto_apply = bool(import_policy.get("enable_formula_auto_apply", False))
     formula_postprocess_mode = str(import_policy.get("formula_postprocess_mode", "convert_only") or "convert_only").strip()
@@ -1332,6 +1333,8 @@ def background_processing(file_paths, task_queue, app_context, curriculum_info, 
     general_status = getattr(task_queue, "general_status", None)
     with app_context:
         try:
+            if import_policy.get("general_preview") is True:
+                task_queue.put("INFO: [GENERAL PREVIEW] mode=enabled")
             grouped_files = _group_docx_with_optional_pdf(file_paths)
             if general_status is not None:
                 general_status.start(grouped_files)
@@ -1459,6 +1462,8 @@ def background_processing(file_paths, task_queue, app_context, curriculum_info, 
                 general_status.fail(e)
             task_queue.put(f"ERROR: 隞餃????潛??芷??隤? {str(e)}")
         finally:
+            if preview_upload_dir:
+                shutil.rmtree(preview_upload_dir, ignore_errors=True)
             task_queue.put("END_OF_STREAM")
 
 # ==========================================
@@ -1538,11 +1543,18 @@ def enqueue_v1_textbook_upload_batch(upload_files, curriculum_info, *, skip_code
                                      track_general_status=False):
     """Save a V1 upload batch and start the existing V1 background worker."""
     target_files = []
-    upload_dir = os.path.join(current_app.root_path, 'uploads')
-    if track_general_status:
-        upload_dir = os.path.join(upload_dir, uuid.uuid4().hex)
-    os.makedirs(upload_dir, exist_ok=True)
     import_policy = dict(import_policy or {})
+    preview = track_general_status and import_policy.get("general_preview") is True
+    if preview:
+        import tempfile
+
+        upload_dir = tempfile.mkdtemp(prefix="general_textbook_preview_")
+        import_policy["general_preview_upload_dir"] = upload_dir
+    else:
+        upload_dir = os.path.join(current_app.root_path, 'uploads')
+        if track_general_status:
+            upload_dir = os.path.join(upload_dir, uuid.uuid4().hex)
+        os.makedirs(upload_dir, exist_ok=True)
     original_names = dict(import_policy.get("source_original_filenames") or {})
     uploaded_pairs = []
 
@@ -1553,7 +1565,12 @@ def enqueue_v1_textbook_upload_batch(upload_files, curriculum_info, *, skip_code
         if not filename.lower().endswith(('.pdf', '.docx', '.doc')):
             continue
         path = os.path.join(upload_dir, secure_filename(filename))
-        upload.save(path)
+        try:
+            upload.save(path)
+        except Exception:
+            if preview:
+                shutil.rmtree(upload_dir, ignore_errors=True)
+            raise
         if track_general_status:
             uploaded_pairs.append((Path(path), filename))
         else:
@@ -1562,8 +1579,10 @@ def enqueue_v1_textbook_upload_batch(upload_files, curriculum_info, *, skip_code
         target_files.append(path)
 
     if not target_files:
+        if preview:
+            shutil.rmtree(upload_dir, ignore_errors=True)
         return None
-    if track_general_status:
+    if track_general_status and not preview:
         from core.textbook_uploaded_sources import retain_uploaded_pair
         try:
             by_stem = defaultdict(list)
@@ -1956,6 +1975,10 @@ def admin_textbook_importer_v3():
 
         curriculum = normalize_curriculum(request.form.get('curriculum'))
         if curriculum == 'general':
+            dry_flag = str(request.form.get('dry_run', 'true')).strip().lower()
+            if dry_flag not in {'true', 'false'}:
+                return jsonify({'ok': False, 'error': 'invalid_general_dry_run_flag'}), 400
+            general_preview = dry_flag == 'true'
             docx_files = request.files.getlist('textbook_docx[]') or request.files.getlist('textbook_docx')
             pdf_files = request.files.getlist('textbook_pdf[]') or request.files.getlist('textbook_pdf')
             docx_files = [f for f in docx_files if f and f.filename]
@@ -1998,7 +2021,7 @@ def admin_textbook_importer_v3():
                                                expected_ids=item['old_ids'], incoming_sha256=item['preview']['docx_sha256'])
                 except ValueError as exc:
                     return jsonify({'ok': False, 'error': str(exc)}), 409
-                token_data = {'preview': item['preview'], 'old_ids': item['old_ids'],
+                token_data = {'preview': item['preview'], 'old_ids': item['old_ids'], 'dry_run': general_preview,
                               'old_rows_fingerprint': scope_fingerprint(sorted(old_rows, key=lambda r: r.id))}
                 supplied = str(request.form.get('general_replacement_token') or '')
                 try:
@@ -2007,7 +2030,7 @@ def admin_textbook_importer_v3():
                     confirmed = False
                 if not confirmed:
                     return jsonify({'ok': False, 'error': 'general_replacement_confirmation_required',
-                                    'requires_confirmation': True, 'replacement': {
+                                    'requires_confirmation': True, 'dry_run': general_preview, 'replacement': {
                                         'curriculum': 'general', 'volume': item['preview']['volume'],
                                         'chapter': item['preview']['chapter'],
                                         'old_count': len(item['old_ids']),
@@ -2019,12 +2042,14 @@ def admin_textbook_importer_v3():
                 backend = db.engine.url.get_backend_name()
                 if backend != 'sqlite':
                     return jsonify({'ok': False, 'error': 'general_replacement_sqlite_required'}), 409
-                backup_path = Path(current_app.root_path) / 'backups' / f"general_{uuid.uuid4().hex}_pre_replace.db"
-                try:
-                    backup_sqlite_database(Path(db.engine.url.database), backup_path)
-                except Exception as exc:
-                    return jsonify({'ok': False, 'error': 'general_replacement_backup_failed', 'message': str(exc)}), 500
-                replacement_policy = {**token_data, 'backup_path': str(backup_path)}
+                replacement_policy = token_data
+                if not general_preview:
+                    backup_path = Path(current_app.root_path) / 'backups' / f"general_{uuid.uuid4().hex}_pre_replace.db"
+                    try:
+                        backup_sqlite_database(Path(db.engine.url.database), backup_path)
+                    except Exception as exc:
+                        return jsonify({'ok': False, 'error': 'general_replacement_backup_failed', 'message': str(exc)}), 500
+                    replacement_policy = {**token_data, 'backup_path': str(backup_path)}
             curriculum_info = {
                 'curriculum': 'general',
                 'publisher': request.form.get('publisher'),
@@ -2040,6 +2065,7 @@ def admin_textbook_importer_v3():
                     'docx_formula_source_mode': 'converted_docx_latex',
                     'formula_postprocess_mode': 'convert_only',
                     'general_replacement': replacement_policy,
+                    'general_preview': general_preview,
                     'auto_stage1_review': True,
                 },
                 track_general_status=True,
@@ -2055,6 +2081,7 @@ def admin_textbook_importer_v3():
                 'task_id': task_id,
                 'pipeline_started': True,
                 'import_path': 'v1_general',
+                'dry_run': general_preview,
                 'pipeline': GENERAL_V1_PIPELINE,
                 'stream_url': url_for('core.importer_stream', task_id=task_id),
                 'status_url': url_for('core.textbook_importer_v3_general_task_status', task_id=task_id),

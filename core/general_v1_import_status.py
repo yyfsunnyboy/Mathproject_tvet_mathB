@@ -110,6 +110,7 @@ class GeneralV1ImportStatus:
             "pdf_visual_status_counts": None,
             "stage1_gate": None,
             "staged_rolled_back": False,
+            "dry_run": False,
         }
         self.updated_at = time.time()
 
@@ -168,7 +169,10 @@ class GeneralV1ImportStatus:
             else:
                 self.state = "completed"
                 gate = self.counts["stage1_gate"]
-                if any(p["status"] == "needs_review" for p in self.pairs):
+                if self.counts["dry_run"]:
+                    status = "READY" if gate and gate["status"] == "READY" else "未通過"
+                    self.message = f"Stage 1 預覽：{status}；未寫入正式資料"
+                elif any(p["status"] == "needs_review" for p in self.pairs):
                     self.message = "自動稽核完成：待人工確認，正式資料未寫入"
                 elif gate is not None and gate["status"] != "READY":
                     self.message = "教材匯入完成，Stage 1 待人工確認"
@@ -198,6 +202,13 @@ class GeneralV1ImportStatus:
 
     def _observe_locked(self, text: str) -> None:
         c = self.counts
+        if "[GENERAL PREVIEW] mode=enabled" in text:
+            c["dry_run"] = True
+            return
+        if "[GENERAL PREVIEW] outcome=rolled_back_ready" in text:
+            c["staged_rolled_back"] = True
+            c.update(self._pair_baseline)
+            return
         auto = _RE_AUTO_REVIEW.search(text)
         if auto:
             stage, status = auto.groups()

@@ -1452,9 +1452,9 @@
                         needsReview: r.visual_needs_review
                     },
                     database: {
-                        questionsWritten: r.imported_questions,
-                        questionsExistingReused: r.existing_reused_questions,
-                        assetsWritten: r.visual_attached
+                        questionsWritten: r.dry_run ? 0 : r.imported_questions,
+                        questionsExistingReused: r.dry_run ? null : r.existing_reused_questions,
+                        assetsWritten: r.dry_run ? 0 : r.visual_attached
                     },
                     pairDetails: pairs.map(function (p) {
                         return { baseName: p.base_name, status: p.status, message: p.message };
@@ -1468,6 +1468,20 @@
                 if (data.state === 'completed') {
                     var failedPairs = (data.result && data.result.failed_pairs) || 0;
                     var ready = data.result && data.result.stage1_ready === true;
+                    if (data.result && data.result.dry_run === true) {
+                        var previewGate = data.result.stage1_gate || {};
+                        var reasons = Object.entries(previewGate.reasons || {}).map(function (item) {
+                            return item[0] + ': ' + item[1];
+                        }).join('、');
+                        banner.innerHTML = '<div class="alert ' + (ready ? 'alert-info' : 'alert-warning') +
+                            ' mb-0"><strong>Stage 1 預覽：' + (ready ? 'READY' : '未通過') +
+                            '；沒有寫入教材或圖片</strong><div class="small mt-1">範圍題數：' +
+                            escapeHtml(String(previewGate.rows || 0)) + '，阻擋：' +
+                            escapeHtml(String(previewGate.blocked || 0)) + '，待確認：' +
+                            escapeHtml(String(previewGate.needs_review || 0)) +
+                            (reasons ? '；原因：' + escapeHtml(reasons) : '') + '</div></div>';
+                        return;
+                    }
                     if (!ready) {
                         var gate = (data.result && data.result.stage1_gate) || {};
                         banner.innerHTML = '<div class="alert alert-warning mb-0"><strong>需人工確認：Stage 1 尚未封板' +
@@ -1494,7 +1508,9 @@
             function applyGeneralStatus(data) {
                 var stages = data.stages || {};
                 Object.keys(stages).forEach(function (stageId) {
-                    setProcessingStep(stageId, stages[stageId]);
+                    var stageState = data.result?.dry_run && stageId === 'db_write' && data.state === 'completed'
+                        ? 'skipped' : stages[stageId];
+                    setProcessingStep(stageId, stageState);
                 });
                 if (data.current_pair) {
                     setBatchProgress(data.current_pair, data.pair_index || 1, data.pair_total || 1);
@@ -1928,8 +1944,15 @@
                                     '新版來源題數：' + (scope.incoming_count || 0) + '\n\n' +
                                     '按「確定」＝是：先備份 DB，再以新版取代此單元舊題。\n' +
                                     '按「取消」＝否：保留舊教材，維持原有匯入行為。';
+                                var previewOnly = result.data.dry_run === true;
+                                if (previewOnly) {
+                                    message = '預覽清空重匯範圍（不刪資料・不寫入）\n' +
+                                        '冊別：' + (scope.volume || '') + '\n單元：' + (scope.chapter || '') +
+                                        '\n現有教材：' + (scope.old_count || 0) + ' 題\n新來源：' +
+                                        (scope.incoming_count || 0) + ' 題\n確定後僅驗證，完成時回復暫存變更。';
+                                }
                                 if (window.confirm(message)) submitSourceUpload(overwriteExisting, result.data.replacement_token);
-                                else submitSourceUpload(overwriteExisting, null, true);
+                                else if (!previewOnly) submitSourceUpload(overwriteExisting, null, true);
                                 return;
                             }
                             if (result.data &&
