@@ -141,6 +141,25 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
         stem_repair = stem_repair.strip()
         if not stem_repair or math_fidelity_issues(stem_repair) or private_use_symbols(stem_repair):
             return None
+    reviewed_table = spec.get("source_table_transcription")
+    if reviewed_table is not None:
+        # Retain the Word evidence, but verify the PDF-corrected table cells
+        # rather than requiring the student stem to display known-bad cells.
+        from core.docx_data_tables import array_fingerprints, expected_stem_tables
+        evidence = notes.get("source_evidence")
+        if not isinstance(reviewed_table, dict) or not isinstance(evidence, dict) or not stem_repair:
+            return None
+        tables = expected_stem_tables(evidence)
+        previous_fp = reviewed_table.get("before")
+        corrected_fp = reviewed_table.get("after")
+        if (
+            not isinstance(previous_fp, str) or not isinstance(corrected_fp, str)
+            or previous_fp == corrected_fp
+            or len(tables) != 1 or tables[0].get("fingerprint") != previous_fp
+            or array_fingerprints(stem) != [previous_fp]
+            or array_fingerprints(stem_repair) != [corrected_fp]
+        ):
+            return None
     ignored = set(spec.get("misattributed_pictures") or [])
     if ignored:
         evidence = notes.get("source_evidence") or {}
@@ -190,6 +209,11 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
     if stem_repair:
         setattr(row, "problem_text", stem_repair)
         notes.setdefault("raw_problem_backup", stem)
+        if reviewed_table is not None:
+            tables[0]["original_fingerprint"] = previous_fp
+            tables[0]["fingerprint"] = corrected_fp
+            _record(notes, kind="reviewed_exact_table_transcription", before=previous_fp,
+                    after=corrected_fp, source_hash=pdf_hash, confidence=1.0)
         _record(notes, kind="reviewed_exact_problem_text_repair", before=stem,
                 after=stem_repair, source_hash=docx_hash, confidence=1.0)
     if solution_repair:
