@@ -290,6 +290,8 @@
             plain: 'log_()', plainCaret: 4 }, ...literalKeys('x', 'y')],
         logarithm_line: [trigKey('log'), ...literalKeys('x', 'y'),
             { label: 'log\u2090(\u3000)', latex: '\\log_{#0}\\left(\\right)', plain: 'log_()', plainCaret: 4 }],
+        logarithm_interval: [trigKey('log'), symbolKey('x'), ...inequalityKeys,
+            namedKey('\u221e', '\\infty', 'inf'), namedKey('\u222a', '\\cup', '\u222a')],
         coordinates: literalKeys('x', 'y'),
         circle: KEYBOARD_SHORTCUTS.circle,
         polynomial: KEYBOARD_SHORTCUTS.polynomial,

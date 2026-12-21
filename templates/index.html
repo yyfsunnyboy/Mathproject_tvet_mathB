@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u06-logarithm-keys-18"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u07-logarithm-keys-19"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -1772,6 +1772,7 @@
 
         #question-media-container .math3a-u04-candidate-reading-figure img,
         #question-media-container .math3a-u05-candidate-reading-figure img,
+        #question-media-container .math3a-u07-candidate-reading-figure img,
         #question-media-container .math3a-u03-compact-choice-figure img {
             width: auto;
             min-width: 0;
@@ -4153,7 +4154,7 @@ span[style*="粗細"],
             const size = resolveScratchpadCssSize();
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
-                    || isMath3AU02ReadableComparisonFigure(payload) || isMath3AU05ManualPlot(payload)));
+                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
             const bgInfo = layer.shouldRenderBackgroundForPayload(
@@ -6535,8 +6536,53 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source && payload.problem_type_id === 'm3a_u06_src_' + source);
         }
 
+        function isVerifiedMath3AU07Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            const authorized = payload?.source_kind === 'gencode_isolated_candidate'
+                || (payload?.source_kind === 'gencode_promoted' && checker === 'math3a_u07_verified_answer_checker');
+            return Boolean(authorized
+                && ['gh_LogarithmicFunctionsAndTheirGraphs','gh_LogarithmicEquationsAndInequalities'].includes(payload.skill_id)
+                && source >= 2101561 && source <= 2101593 && Number.isInteger(source)
+                && payload.component_id === 'src_' + source
+                && /^m3a_u07_[a-z0-9_]+$/.test(String(payload.problem_type_id || '')));
+        }
+
+        function isVerifiedMath3AU07StemFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedMath3AU07Payload(payload)
+                && [2101563, 2101568, 2101574, 2101575, 2101578, 2101583].includes(Number(payload.textbook_example_id))
+                && spec?.kind === 'image' && spec.placement === 'stem');
+        }
+
+        function isMath3AU07WritableGivenFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedMath3AU07Payload(payload)
+                && [2101578, 2101583].includes(Number(payload.textbook_example_id))
+                && spec?.kind === 'image' && spec.placement === 'stem_with_handwriting'
+                && spec.handwriting_allowed === true);
+        }
+
+        function isMath3AU07GraphMatching(payload) {
+            return Boolean(isVerifiedMath3AU07Payload(payload) && Number(payload.textbook_example_id) === 2101574
+                && payload.answer_contract?.parts?.length === 1
+                && payload.answer_contract.parts[0].checker === 'ordered_matching');
+        }
+
+        function isMath3AU07ManualPlot(payload) {
+            return payload?.skill_id === 'gh_LogarithmicFunctionsAndTheirGraphs'
+                && [2101561, 2101562, 2101564, 2101566].includes(Number(payload.textbook_example_id))
+                && payload.graded === false && payload.fixed_textbook_practice
+                && payload.check_mode === 'ungraded_self_study';
+        }
+
+        function isScopedManualPlot(payload) {
+            return Boolean(isMath3AU05ManualPlot(payload) || isMath3AU07ManualPlot(payload));
+        }
+
         function math3ALiteralNativeChoicePart(payload) {
-            if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload))
+            if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
+                    && !isVerifiedMath3AU07Payload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
@@ -6574,6 +6620,7 @@ span[style*="粗細"],
             wrap.className = 'question-visual b4-reading-figure';
             if (isVerifiedMath3AU04FigurePayload(payload)) wrap.classList.add('math3a-u04-candidate-reading-figure');
             if (isVerifiedMath3AU05StemFigure(payload)) wrap.classList.add('math3a-u05-candidate-reading-figure');
+            if (isVerifiedMath3AU07StemFigure(payload)) wrap.classList.add('math3a-u07-candidate-reading-figure');
             const verifiedRoundingPanels = isVerifiedMath3AU03FigurePayload(payload)
                 && payload.component_id === 'src_2101456' && images.length === 1
                 && payload.skill_id === 'gh_HalfAngleFormulas'
@@ -6936,17 +6983,22 @@ span[style*="粗細"],
             }
             subquestionsContainer.style.display = 'block';
             subquestionsContainer.classList.add('multi-part-list');
-            if (isMath3AU05GraphMatching(payload)) {
+            const logGraphMatching = isMath3AU07GraphMatching(payload);
+            if (logGraphMatching || isMath3AU05GraphMatching(payload)) {
                 const group = document.createElement('div');
                 group.className = 'multi-part-group';
-                ['\\(y=2^x\\)', '\\(y=(\\frac{1}{2})^x\\)', '\\(y=3^x\\)', '\\(y=(\\frac{1}{3})^x\\)'].forEach((formula, index) => {
+                const formulas = logGraphMatching
+                    ? ['\\(y=2\\log x\\)', '\\(y=-2\\log x\\)', '\\(y=3\\log x\\)', '\\(y=-3\\log x\\)']
+                    : ['\\(y=2^x\\)', '\\(y=(\\frac{1}{2})^x\\)', '\\(y=3^x\\)', '\\(y=(\\frac{1}{3})^x\\)'];
+                formulas.forEach((formula, index) => {
                     const row = document.createElement('div');
                     row.className = 'multi-part-row';
                     const label = document.createElement('label');
                     const control = document.createElement('select');
-                    control.id = `u05-graph-match-${index}`;
+                    control.id = `${logGraphMatching ? "u07" : "u05"}-graph-match-${index}`;
                     control.className = 'multi-part-input';
-                    control.dataset.u05Match = String(index);
+                    if (logGraphMatching) control.dataset.u07Match = String(index);
+                    else control.dataset.u05Match = String(index);
                     label.htmlFor = control.id;
                     label.textContent = formula;
                     control.appendChild(new Option('\u8acb\u9078', ''));
@@ -7010,9 +7062,12 @@ span[style*="粗細"],
                 return collectTableAnswers().ordered;
             }
             if (!subquestionsContainer) return {};
-            if (isMath3AU05GraphMatching(currentQuestion)) {
-                const values = [...subquestionsContainer.querySelectorAll('select[data-u05-match]')].map(node => node.value);
-                return { matching: values.length === 4 && values.every(Boolean) ? values.join(',') : '' };
+            const logGraphMatching = isMath3AU07GraphMatching(currentQuestion);
+            if (logGraphMatching || isMath3AU05GraphMatching(currentQuestion)) {
+                const selector = logGraphMatching ? 'select[data-u07-match]' : 'select[data-u05-match]';
+                const values = [...subquestionsContainer.querySelectorAll(selector)].map(node => node.value);
+                const key = currentQuestion.answer_contract.parts[0].key;
+                return { [key]: values.length === 4 && values.every(Boolean) ? values.join(',') : '' };
             }
             const answer = {};
             subquestionsContainer.querySelectorAll('.multi-part-input[data-field-key], .table-fill-input[data-field-key]').forEach((node) => {
@@ -7302,7 +7357,7 @@ span[style*="粗細"],
             const presentationMode = String(contract.presentation_mode || cq.presentation_mode || '');
             const equivalence = String(contract.answer_equivalence || contract.equivalence_type || '');
             return (
-                isMath3AU05ManualPlot(cq)
+                isScopedManualPlot(cq)
                 || contract.checker_key === 'free_response_drawing_checker' ||
                 contract.checker === 'free_response_drawing_checker' ||
                 contract.answer_shape === 'drawing' ||
@@ -7467,7 +7522,7 @@ span[style*="粗細"],
 
         function applyAnalyzeButtonVisibility(aiCheckAvailable) {
             if (!analyzeBtn) return;
-            if (isMath3AU05ManualPlot(currentQuestion)) {
+            if (isScopedManualPlot(currentQuestion)) {
                 analyzeBtn.hidden = true;
                 analyzeBtn.setAttribute('aria-hidden', 'true');
                 analyzeBtn.style.display = 'none';
@@ -7514,7 +7569,7 @@ span[style*="粗細"],
                 submitBtn.removeAttribute("aria-disabled");
             }
 
-            if (isMath3AU05ManualPlot(cq)) {
+            if (isScopedManualPlot(cq)) {
                 answerInput.placeholder = '\u8acb\u5728\u4e0b\u65b9\u7a7a\u767d\u5ea7\u6a19\u7cfb\u4f5c\u5716';
                 answerInput.removeAttribute('title');
                 submitBtn.disabled = true;
@@ -7554,7 +7609,7 @@ span[style*="粗細"],
         }
 
         function submitDrawingAnswerFromCanvas(triggerSource) {
-            if (isProcessing || isMath3AU05ManualPlot(currentQuestion)) return;
+            if (isProcessing || isScopedManualPlot(currentQuestion)) return;
             isProcessing = true;
             if (submitBtn) submitBtn.disabled = true;
             if (analyzeBtn) analyzeBtn.disabled = true;
@@ -7925,8 +7980,8 @@ span[style*="粗細"],
             }
             const math1NumberLineReference = data.skill_id === 'gh_RationalNumbers'
                 && Number(data.textbook_example_id) === 12277;
-            const unit5ManualPlot = isMath3AU05ManualPlot(data);
-            if (selfStudy && (unit5ManualPlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference)) {
+            const directReferencePlot = isScopedManualPlot(data);
+            if (selfStudy && (directReferencePlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference)) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
@@ -7943,7 +7998,7 @@ span[style*="粗細"],
                         const result = await response.json();
                         if (!currentQuestion || currentQuestion.question_uid !== uid) return;
                         if (response.ok && result.graded === false) {
-                            showUngradedResult(result, { showU05ReferenceImage: unit5ManualPlot });
+                            showUngradedResult(result, { showPlotReferenceImage: directReferencePlot });
                         } else {
                             resultDisplay.textContent = result.message || '目前無法載入參考解法，請重試。';
                         }
@@ -7960,7 +8015,7 @@ span[style*="粗細"],
             host.insertAdjacentElement('beforebegin', tag);
         }
 
-        function showUngradedResult(data, { showU05ReferenceImage = false } = {}) {
+        function showUngradedResult(data, { showPlotReferenceImage = false } = {}) {
             resultDisplay.textContent = '';
             resultDisplay.className = 'ungraded-note';
             const message = document.createElement('div');
@@ -7983,7 +8038,7 @@ span[style*="粗細"],
                 });
                 resultDisplay.appendChild(list);
             }
-            if (showU05ReferenceImage && typeof data.reference_image === 'string'
+            if (showPlotReferenceImage && typeof data.reference_image === 'string'
                     && data.reference_image.length < 1500000
                     && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)) {
                 const image = document.createElement('img');
@@ -8161,7 +8216,8 @@ span[style*="粗細"],
                     );
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
-                        || isMath3AU04ScratchpadFigure(data) || isMath3AU05ManualPlot(data)) {
+                        || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
+                        || isMath3AU07WritableGivenFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -8184,7 +8240,7 @@ span[style*="粗細"],
                             && ghSpec?.kind === 'image' && ghSpec.placement === 'stem';
                         const unit4Stem = isVerifiedMath3AU04FigurePayload(data) && ghSpec?.placement === 'stem';
                         const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem || unit4Stem
-                            || isVerifiedMath3AU05StemFigure(data));
+                            || isVerifiedMath3AU05StemFigure(data) || isVerifiedMath3AU07StemFigure(data));
                         if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                             saveState();
                         } else {

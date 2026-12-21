@@ -128,6 +128,22 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if question.get("graded") is False or not written - {"single_choice", "multi_choice", "true_false"}:
             return []
         return ["logarithm_line"] if "line" in written else ["logarithm_unit"]
+    from core.math3a_u07_candidate_runtime import is_verified_question as is_u07
+
+    if is_u07(question):
+        contract = question.get("answer_contract") or {}
+        written = {part.get("checker") for part in contract.get("parts") or () if not part.get("choices")}
+        if question.get("graded") is False:
+            return []
+        if written & {"solution_set", "interval", "interval_set"}:
+            return ["logarithm_interval", "interval", "set_braces"]
+        if written & {"ordered_inequality", "ordering"}:
+            return ["relation", "coefficients", "logarithm_unit"]
+        if written & {"root_set", "finite_set"}:
+            return ["logarithm_unit", "set_braces", "nth_root"]
+        if written - {"single_choice", "multi_choice", "true_false", "ordered_matching"}:
+            return ["logarithm_unit"]
+        return []
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

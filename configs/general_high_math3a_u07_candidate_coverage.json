@@ -1,0 +1,184 @@
+{
+  "schema": "math3a_u07_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學3A",
+  "chapter": "單元7 對數函數",
+  "stage1_snapshot": {
+    "path": "instance/u07_verified_source/verified-stage1.json",
+    "sha256": "a6752138f64bd086b29d7bd28b6f89969415d07c8192d1008a9c486b5d901a1c",
+    "row_count": 33
+  },
+  "independent_audit": {
+    "path": "instance/u07_verified_source/independent-answer-audit.md",
+    "role": "independent human-verifiable answer and scope audit",
+    "pedagogical_categories_do_not_replace_skill_ids": true
+  },
+  "source": {
+    "docx_sha256": "e411790207f564c426435fa66891ad2027e80689cd78e55521fcac91951a2d35",
+    "pdf_sha256": "fe2c97de58c72af8ccc8804675a8ce83217f41bcee4f435ab6d2bf0995030f3e"
+  },
+  "canonical_skill_counts": {
+    "gh_LogarithmicFunctionsAndTheirGraphs": 18,
+    "gh_LogarithmicEquationsAndInequalities": 15
+  },
+  "source_composition": {
+    "textbook_example": 8,
+    "in_class_practice": 11,
+    "chapter_end": 14
+  },
+  "grading_counts": {
+    "gradable": 29,
+    "manual_drawing": 4
+  },
+  "sources": {
+    "pr1": {"label": "隨堂練習1", "source_id": 2101564, "source_order": 1, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u07_draw_common_log", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": null, "grading": "manual_reference"},
+    "ex1": {"label": "例題1", "source_id": 2101561, "source_order": 2, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u07_draw_x_axis_reflection", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "manual_reference"},
+    "pr2": {"label": "隨堂練習2", "source_id": 2101565, "source_order": 3, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "basic", "operation": "m3a_u07_reflected_point_and_membership", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題2", "pedagogical_linked_example": "例題1"},
+    "ex2": {"label": "例題2", "source_id": 2101562, "source_order": 4, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u07_draw_vertical_stretch", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "manual_reference"},
+    "pr3": {"label": "隨堂練習3", "source_id": 2101566, "source_order": 5, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u07_draw_negative_vertical_stretch", "required_figure_count": 1, "figure_file": "2101566-1.png", "figure_sha256": "9f653ba642c18d130bb0939e98355018accc08475c9c6e37809cac12aece58c9", "source_type": "in_class_practice", "linked_example": "例題3", "pedagogical_linked_example": "例題2", "grading": "manual_reference"},
+    "pr4": {"label": "隨堂練習4", "source_id": 2101567, "source_order": 6, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "basic", "operation": "m3a_u07_x_axis_reflection_function", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": null},
+    "ex3": {"label": "例題3", "source_id": 2101563, "source_order": 7, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "advanced", "operation": "m3a_u07_coefficient_graph_multiselect", "required_figure_count": 1, "figure_file": "2101563-1.png", "figure_sha256": "3de04de4ae101247cd9bc82ace67802d94e1e4b0d96cebd5a4b28d5debd18f5e", "source_type": "textbook_example", "linked_example": null, "response": "multi_choice", "fixed_original": true},
+    "pr5": {"label": "隨堂練習5", "source_id": 2101568, "source_order": 8, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "advanced", "operation": "m3a_u07_symmetric_coefficient_graph_multiselect", "required_figure_count": 1, "figure_file": "2101568-1.png", "figure_sha256": "7efcae847871ec4e6da491d693e80a8c4d1ecfe77b97cd9376336dbd0c5e4b20", "source_type": "in_class_practice", "linked_example": "例題3", "pedagogical_linked_example": "例題3", "response": "multi_choice", "fixed_original": true},
+    "pr6": {"label": "隨堂練習6", "source_id": 2101569, "source_order": 9, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "advanced", "operation": "m3a_u07_inverse_across_y_equals_x", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": null},
+    "ex4": {"label": "例題4", "source_id": 2101579, "source_order": 10, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "basic", "operation": "m3a_u07_common_log_power_and_quotient", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr7": {"label": "隨堂練習7", "source_id": 2101584, "source_order": 11, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_common_log_product_extraneous_root", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題7", "pedagogical_linked_example": "例題4"},
+    "ex5": {"label": "例題5", "source_id": 2101580, "source_order": 12, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_base_log_product_with_constant", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr8": {"label": "隨堂練習8", "source_id": 2101585, "source_order": 13, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_base_log_quotient", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題5"},
+    "ex6": {"label": "例題6", "source_id": 2101581, "source_order": 14, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "basic", "operation": "m3a_u07_compare_base3_negative_reciprocal", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr9": {"label": "隨堂練習9", "source_id": 2101586, "source_order": 15, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "basic", "operation": "m3a_u07_compare_base2_negative_reciprocal", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題6"},
+    "ex7": {"label": "例題7", "source_id": 2101582, "source_order": 16, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_inequality_linear_and_decreasing_product", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr10": {"label": "隨堂練習10", "source_id": 2101587, "source_order": 17, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_inequality_square_union_and_product", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題7"},
+    "ex8": {"label": "例題8", "source_id": 2101583, "source_order": 18, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_domino_height_two_thresholds", "required_figure_count": 1, "figure_file": "2101583-1.png", "figure_sha256": "abdfa2b4e0a9eec099ef04941c527b2c79b8e411a6e419834f3c9020d6369495", "source_type": "textbook_example", "linked_example": null},
+    "pr11": {"label": "隨堂練習11", "source_id": 2101588, "source_order": 19, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "advanced", "operation": "m3a_u07_domino_weight_unit_conversion", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題8"},
+    "tf1": {"label": "7習題 觀念澄清1", "source_id": 2101570, "source_order": 20, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_tf1", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf2": {"label": "7習題 觀念澄清2", "source_id": 2101571, "source_order": 21, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_tf2", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf3": {"label": "7習題 觀念澄清3", "source_id": 2101572, "source_order": 22, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_tf3", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf4": {"label": "7習題 觀念澄清4", "source_id": 2101573, "source_order": 23, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_tf4", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf5": {"label": "7習題 觀念澄清5", "source_id": 2101589, "source_order": 24, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "assessment", "operation": "m3a_u07_tf5", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "b1": {"label": "7習題 基礎題1", "source_id": 2101574, "source_order": 25, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_graph_ordered_matching", "required_figure_count": 1, "figure_file": "2101574-1.png", "figure_sha256": "68824a1c215017315b9daa01b28969051854315ff4410f1ed5cf67fae8ce54f1", "source_type": "basic_exercise", "linked_example": null, "response": "ordered_matching", "fixed_original": true},
+    "b2": {"label": "7習題 基礎題2", "source_id": 2101575, "source_order": 26, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_graph_multiselect_symmetric_negative", "required_figure_count": 1, "figure_file": "2101575-1.png", "figure_sha256": "09c0dccd8cdaa843662b1e8c2cfa1a0814d76de7c8be890b6c2270addc9bbf44", "source_type": "basic_exercise", "linked_example": null, "response": "multi_choice", "fixed_original": true},
+    "b3": {"label": "7習題 基礎題3", "source_id": 2101590, "source_order": 27, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "assessment", "operation": "m3a_u07_quotient_and_base_equation", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b4": {"label": "7習題 基礎題4", "source_id": 2101591, "source_order": 28, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "assessment", "operation": "m3a_u07_compare_half_coefficient_and_radical_base", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b5": {"label": "7習題 基礎題5", "source_id": 2101592, "source_order": 29, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "assessment", "operation": "m3a_u07_inequality_quadratic_union_and_closed_endpoint", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b6": {"label": "7習題 基礎題6", "source_id": 2101576, "source_order": 30, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_stellar_magnitude_ratio", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "a7": {"label": "7習題 進階題7", "source_id": 2101593, "source_order": 31, "skill_id": "gh_LogarithmicEquationsAndInequalities", "stage": "assessment", "operation": "m3a_u07_exponential_argument_substitution", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null},
+    "a8": {"label": "7習題 進階題8", "source_id": 2101577, "source_order": 32, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_absolute_log_regions", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null, "response": "multi_choice", "fixed_original": true, "figure_supplied": false},
+    "a9": {"label": "7習題 進階題9", "source_id": 2101578, "source_order": 33, "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u07_brightness_coefficient_and_ratio", "required_figure_count": 1, "figure_file": "2101578-1.png", "figure_sha256": "89043abd634e8a76265ee4e07d0789bbbb21d11e0bf60cae2e56dc8710e495a0", "source_type": "advanced_exercise", "linked_example": null, "fixed_original": true}
+  },
+  "manual_reference": {
+    "sources": ["ex1", "ex2", "pr1", "pr3"],
+    "source_ids": [2101561, 2101562, 2101564, 2101566],
+    "functions": ["-log x", "2log x", "log x", "-3log x"],
+    "answer": "",
+    "auto_graded": false,
+    "mastery_numerator": false,
+    "mastery_denominator": false,
+    "textbook_original": true,
+    "initial_canvas": "given_figure_or_blank_axes",
+    "handwriting": true,
+    "choice_of_graphs": false,
+    "solution_curve_visibility": "after_reference_action"
+  },
+  "fixed_original": {
+    "sources": ["ex1", "ex2", "pr1", "pr3", "ex3", "pr5", "b1", "b2", "a8", "a9"],
+    "generator_mode": "original_fallback",
+    "pretend_regeneration": false
+  },
+  "skills": {
+    "gh_LogarithmicFunctionsAndTheirGraphs": {
+      "basic": {
+        "reflected_point_and_membership": ["pr2"],
+        "x_axis_reflection_function": ["pr4"]
+      },
+      "advanced": {
+        "coefficient_graph_multiselect": ["ex3"],
+        "symmetric_coefficient_graph_multiselect": ["pr5"],
+        "inverse_across_y_equals_x": ["pr6"]
+      },
+      "assessment": {
+        "tf1": ["tf1"],
+        "tf2": ["tf2"],
+        "tf3": ["tf3"],
+        "tf4": ["tf4"],
+        "graph_ordered_matching": ["b1"],
+        "graph_multiselect_symmetric_negative": ["b2"],
+        "stellar_magnitude_ratio": ["b6"],
+        "absolute_log_regions": ["a8"],
+        "brightness_coefficient_and_ratio": ["a9"]
+      }
+    },
+    "gh_LogarithmicEquationsAndInequalities": {
+      "basic": {
+        "common_log_power_and_quotient": ["ex4"],
+        "compare_base3_negative_reciprocal": ["ex6"],
+        "compare_base2_negative_reciprocal": ["pr9"]
+      },
+      "advanced": {
+        "common_log_product_extraneous_root": ["pr7"],
+        "base_log_product_with_constant": ["ex5"],
+        "base_log_quotient": ["pr8"],
+        "inequality_linear_and_decreasing_product": ["ex7"],
+        "inequality_square_union_and_product": ["pr10"],
+        "domino_height_two_thresholds": ["ex8"],
+        "domino_weight_unit_conversion": ["pr11"]
+      },
+      "assessment": {
+        "tf5": ["tf5"],
+        "quotient_and_base_equation": ["b3"],
+        "compare_half_coefficient_and_radical_base": ["b4"],
+        "inequality_quadratic_union_and_closed_endpoint": ["b5"],
+        "exponential_argument_substitution": ["a7"]
+      }
+    }
+  },
+  "watch": {
+    "manual_drawings": ["ex1", "ex2", "pr1", "pr3"],
+    "pr2_coordinate_and_membership": {"point": ["10", "-1"], "membership": "是"},
+    "ex3_multiselect": ["1", "2", "4"],
+    "pr5_multiselect": ["2", "3"],
+    "ex6_order": {"order": "a<b<c", "negative_term": "c", "base_less_than_one": "1/3"},
+    "pr9_order": {"order": "b<c<a", "negative_term": "c", "base_less_than_one": "1/2"},
+    "ex8_two_parts": ["5", "24"],
+    "pr11_unit_conversion": "20",
+    "b1_ordered_matching": ["g", "h", "f", "k"],
+    "b2_multiselect": ["1", "2", "4"],
+    "b3_answers": ["4", "9/2"],
+    "b5_sets": ["(-inf,-3) union (1,inf)", "(3,5]"],
+    "b6_ratio": "10",
+    "a7": {"equation": "log(10^x+100)=x/2+1+log 2", "substitution": "t=10^(x/2)", "answer": "2", "rhs_is_not": "x^2"},
+    "a8": {"relation": "y=log|x|", "answer": ["1", "3", "4"], "figure_supplied": false},
+    "a9": {"a": "1/log_2 10", "ratio": "10"}
+  },
+  "worksheet": [
+    {"position": 1, "local_key": "tf1", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_tf1"},
+    {"position": 2, "local_key": "tf2", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_tf2"},
+    {"position": 3, "local_key": "tf3", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_tf3"},
+    {"position": 4, "local_key": "tf4", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_tf4"},
+    {"position": 5, "local_key": "tf5", "skill_id": "gh_LogarithmicEquationsAndInequalities", "operation": "m3a_u07_tf5"},
+    {"position": 6, "local_key": "b1", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_graph_ordered_matching"},
+    {"position": 7, "local_key": "b2", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_graph_multiselect_symmetric_negative"},
+    {"position": 8, "local_key": "b3", "skill_id": "gh_LogarithmicEquationsAndInequalities", "operation": "m3a_u07_quotient_and_base_equation"},
+    {"position": 9, "local_key": "b4", "skill_id": "gh_LogarithmicEquationsAndInequalities", "operation": "m3a_u07_compare_half_coefficient_and_radical_base"},
+    {"position": 10, "local_key": "b5", "skill_id": "gh_LogarithmicEquationsAndInequalities", "operation": "m3a_u07_inequality_quadratic_union_and_closed_endpoint"},
+    {"position": 11, "local_key": "b6", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_stellar_magnitude_ratio"},
+    {"position": 12, "local_key": "a7", "skill_id": "gh_LogarithmicEquationsAndInequalities", "operation": "m3a_u07_exponential_argument_substitution"},
+    {"position": 13, "local_key": "a8", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_absolute_log_regions"},
+    {"position": 14, "local_key": "a9", "skill_id": "gh_LogarithmicFunctionsAndTheirGraphs", "operation": "m3a_u07_brightness_coefficient_and_ratio"}
+  ],
+  "chapter_behavior": {
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only",
+    "true_false_independent": true,
+    "dependent_subparts_grouped": true,
+    "positions": 14
+  },
+  "connection": {
+    "production_runtime": false,
+    "student_wiring": false,
+    "note": "Candidate only; runtime connection and publication are left for independent QA."
+  }
+}

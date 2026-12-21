@@ -185,6 +185,44 @@ def _u06_logarithm_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     out.pop("choices_display", None)
 
 
+def _u07_logarithmic_graph_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    """Keep logged sources in their reviewed native answer modes."""
+    from core.math3a_u07_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    sid = source.get("textbook_example_id")
+    stem_figures = {2101563, 2101568, 2101574, 2101575}
+    writable_figures = {2101578, 2101583}
+    if sid in stem_figures | writable_figures and (out.get("image_base64") or out.get("image_assets")):
+        # Placement only; the source-bound package supplies and verifies bytes.
+        # An ordinary choice graph remains visible next to its inputs, while
+        # the two given application figures allow marking on the scratchpad.
+        writable = sid in writable_figures
+        out["visual_spec"] = dict(out.get("visual_spec") or {}, kind="image",
+                                  placement="stem_with_handwriting" if writable else "stem",
+                                  handwriting_allowed=writable)
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") in {"true_false", "single_choice", "multi_choice"} and parts[0].get("choices"):
+        out["choices"] = parts[0]["choices"]
+        if sid in {2101563, 2101568, 2101575}:
+            # The fixed textbook version includes the same choices inline;
+            # their formulas already appear on the tappable choice buttons.
+            for key in ("question_text", "new_question_text"):
+                if isinstance(out.get(key), str):
+                    out[key] = re.split(r"\n\s*[（(]1[）)]", out[key], maxsplit=1)[0].rstrip()
+    if len(parts) > 1:
+        # A mixed problem still has each written field; only the eligible
+        # choice subfield gets a native dropdown.
+        for part in parts:
+            if sid == 2101565 and part.get("checker") == "yes_no" and not part.get("choices"):
+                part["choices"] = [{"label": label, "text": label} for label in ("\u662f", "\u5426")]
+            if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no"}:
+                part["input_type"] = "select"
+        out.pop("choices", None)
+        out.pop("choices_display", None)
+
+
 def student_question_payload(
     payload: dict[str, Any], *, keyboard_source: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -221,6 +259,7 @@ def student_question_payload(
                     out[key] = re.split(r"\n\s*[（(]1[）)]", out[key], maxsplit=1)[0].rstrip()
 
     _u06_logarithm_fields(out, source)
+    _u07_logarithmic_graph_fields(out, source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):
