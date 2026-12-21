@@ -578,7 +578,7 @@ def math4a_u03_request_scope() -> bool | None:
         "volume": request.args.get("nav_volume") or request.args.get("volume") or "",
         "chapter": request.args.get("nav_chapter") or request.args.get("chapter") or "",
     }
-    if not values["volume"] and request.referrer:
+    if not values["volume"] and not values["chapter"] and request.referrer:
         query = parse_qs(urlparse(request.referrer).query)
         values = {
             "volume": (query.get("nav_volume") or query.get("volume") or [""])[0],

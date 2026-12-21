@@ -31,6 +31,10 @@ CHECKER = "math4a_u03_verified_answer_checker"
 DOMAIN = "general_high.math4a_space_vector_operations"
 PINS_PATH = ROOT / "core/domain/promoted" / PACKAGE / "verified_source_pins.json"
 PROFILE_PATH = ROOT / "configs/general_high_math4a_u03_release_profile.json"
+# Only these Skills are unique to Math4A unit 3 and become its global default bindings.
+# gh_OrthogonalProjection and gh_CauchySchwarzInequality keep the Math3A unit 9 default.
+GLOBAL_DEFAULT_SKILLS = frozenset({"gh_InnerProductOfSpaceVectors", "gh_CrossProductOfSpaceVectors"})
+SHARED_SKILLS = frozenset({"gh_OrthogonalProjection", "gh_CauchySchwarzInequality"})
 
 
 def _encode(data):
@@ -89,11 +93,18 @@ def compile_sources():
             spec["supported_presentation_modes"].append(kind)
         for seed in (0, 7):
             smoke_cases[operation].append({"seed": seed, "constraints": {"source_id": pin["id"], "skill_id": skill}})
-        binding = bindings.setdefault(skill, {"default_curriculum_profile": "general_high", "allowed_operations": []})
-        if operation not in binding["allowed_operations"]:
-            binding["allowed_operations"].append(operation)
-    if set(by_skill) != set(profile["skills"]) or len(bindings) != 4:
+        if skill in GLOBAL_DEFAULT_SKILLS:
+            binding = bindings.setdefault(skill, {"default_curriculum_profile": "general_high", "allowed_operations": []})
+            if operation not in binding["allowed_operations"]:
+                binding["allowed_operations"].append(operation)
+    if set(by_skill) != set(profile["skills"]) or set(by_skill) != GLOBAL_DEFAULT_SKILLS | SHARED_SKILLS:
         raise ValueError("Math4A unit 3 skill coverage changed")
+    if set(bindings) != GLOBAL_DEFAULT_SKILLS:
+        raise ValueError("Math4A unit 3 global default bindings changed")
+    if len(operations) != 45 or set(operations) != {pin["operation"] for pin in sources.values()}:
+        raise ValueError("Math4A unit 3 requires all 45 operations in the standard package")
+    if sum(len(cases) for cases in smoke_cases.values()) != 90:
+        raise ValueError("Math4A unit 3 requires 90 smoke cases")
     if sum(len(items) for items in by_skill.values()) != 45:
         raise ValueError("Math4A unit 3 requires all 45 source components")
     return by_skill, operations, smoke_cases, bindings

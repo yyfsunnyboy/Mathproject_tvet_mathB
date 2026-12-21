@@ -3846,15 +3846,29 @@ def _math4a_u03_component_request(skill_id, requested_component_id, problem_type
     from core.general_high_practice_policy import math4a_u03_request_scope
     from core.math3a_u09_candidate_runtime import SKILLS as U09_SKILLS
 
+    scope = math4a_u03_request_scope()
     if skill_id not in U09_SKILLS:
         return True
-    if requested_component_id and requested_component_id.startswith("src_"):
-        return requested_component_id.removeprefix("src_") in PINS["sources"]
-    if problem_type and str(problem_type).startswith("m4a_u03_"):
-        return True
-    if problem_type and str(problem_type).startswith("m3a_u09_"):
-        return False
-    return math4a_u03_request_scope() is True
+    component = str(requested_component_id or "")
+    operation = str(problem_type or "")
+    pin = PINS["sources"].get(component.removeprefix("src_")) if component.startswith("src_") else None
+    unit3_component = pin is not None and component == f"src_{pin['id']}"
+    unit3_operation = operation.startswith("m4a_u03_")
+    # A request that names another volume or chapter keeps the Math3A unit 9 default,
+    # unless it explicitly asks for a unit 3 component or operation. Those requests
+    # go to the unit 3 generator, which rejects the conflicting unit.
+    if scope is False:
+        return unit3_component or unit3_operation
+    if operation.startswith("m3a_u09_"):
+        return scope is True
+    if component.startswith("src_"):
+        if unit3_component:
+            # A unit 3 component requested under the wrong Skill or operation is sent to
+            # the unit 3 generator, which rejects the ownership mismatch.
+            return True
+        # An unknown source inside the unit 3 navigation is rejected by unit 3.
+        return scope is True
+    return scope is True
 
 
 def _generated_skill_assessment_response(skill_id, generated):
@@ -3967,8 +3981,11 @@ def next_question():
     if skill_id == "gh_CrossProductOfSpaceVectors" and (
         requested_component_id == "src_2101832" or requested_original == 2101832
     ):
+        from core.general_high_practice_policy import math4a_u03_request_scope
         from core.math4a_u03_candidate_runtime import catalog as m4a_u03_catalog, self_study_question as m4a_u03_self_study
 
+        if math4a_u03_request_scope() is False:
+            return _question_delivery_failure_response(skill_id, 0)
         if m4a_u03_catalog():
             visible = _generated_skill_assessment_response(skill_id, m4a_u03_self_study(0))
             if visible is not None:

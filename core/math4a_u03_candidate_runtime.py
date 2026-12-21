@@ -16,6 +16,9 @@ DOMAIN = "general_high.math4a_space_vector_operations"
 SELF_STUDY_ID = 2101832
 PROMOTED_CHECKER = "math4a_u03_verified_answer_checker"
 SOURCE_CHECKER = "math4a_u03_source_contract"
+GLOBAL_DEFAULT_SKILLS = frozenset({"gh_InnerProductOfSpaceVectors", "gh_CrossProductOfSpaceVectors"})
+SHARED_SKILLS = frozenset({"gh_OrthogonalProjection", "gh_CauchySchwarzInequality"})
+SHARED_DEFAULT_DOMAIN = "general_high.math3a_vector_operations"
 
 
 def enabled():
@@ -39,15 +42,74 @@ def enabled():
     )
 
 
+def _released_package_matches(entry, operations):
+    """Check that the promoted store entry and installed package bind all unit 3 operations."""
+    import importlib
+
+    from core.registry.domain_operation_registry import get_domain_spec, get_operation_spec
+
+    spec = get_domain_spec(DOMAIN)
+    if spec is None or set(spec.allowed_operations) != operations or set(entry.get("operations") or {}) != operations:
+        return False
+    package_import = str(entry.get("package_import") or "")
+    if entry.get("package_name") != "math4a_u03_space_vector_operations" or not package_import:
+        return False
+    if spec.domain_module != f"{package_import}.domain" or entry.get("domain_module") != spec.domain_module:
+        return False
+    for operation in operations:
+        registered = get_operation_spec(DOMAIN, operation)
+        stored = entry["operations"][operation]
+        if registered is None or registered.handler != "build_source":
+            return False
+        if registered.payload_adapter != f"{package_import}.domain.adapt_source":
+            return False
+        if list(stored.get("checker_keys") or []) != [PROMOTED_CHECKER]:
+            return False
+    if set((entry.get("skill_bindings") or {})) != GLOBAL_DEFAULT_SKILLS:
+        return False
+    try:
+        directory = Path(importlib.import_module(package_import).__file__).resolve().parent
+    except (ImportError, AttributeError, TypeError):
+        return False
+    recorded = entry.get("package_files") or {}
+    actual = {
+        path.relative_to(directory).as_posix(): sha256(path.read_bytes()).hexdigest()
+        for path in directory.rglob("*")
+        if path.is_file() and "__pycache__" not in path.parts
+    }
+    if not recorded or actual != recorded:
+        return False
+    installed_pins = directory / "verified_source_pins.json"
+    return installed_pins.is_file() and installed_pins.read_bytes() == (
+        ROOT / "core/domain/promoted/math4a_u03_space_vector_operations/verified_source_pins.json"
+    ).read_bytes()
+
+
 def _released_runtime():
     from core.registry.domain_operation_registry import get_domain_spec
+    from core.registry.promoted_capability_store import load_store
     from core.registry.taxonomy_registry import get_confirmed_skill_binding
 
-    if get_domain_spec(DOMAIN) is None or any(
-            (get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key") != DOMAIN for skill in SKILLS):
+    if SKILLS != GLOBAL_DEFAULT_SKILLS | SHARED_SKILLS or get_domain_spec(DOMAIN) is None:
+        return None
+    if any((get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key") != DOMAIN
+           for skill in GLOBAL_DEFAULT_SKILLS):
+        return None
+    if any((get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key") != SHARED_DEFAULT_DOMAIN
+           for skill in SHARED_SKILLS):
         return None
     from core.domain.promoted.math4a_u03_space_vector_operations.domain import PINS, _load_figures, _resolve_source
-    from models import TextbookExample
+    from models import SkillCurriculum, TextbookExample
+
+    entry = (load_store().get("domains") or {}).get(DOMAIN)
+    operations = {pin["operation"] for pin in PINS["sources"].values()}
+    if not isinstance(entry, dict) or len(operations) != 45 or not _released_package_matches(entry, operations):
+        return None
+    cards = SkillCurriculum.query.filter_by(
+        curriculum=PINS["curriculum"], volume=PINS["volume"], chapter=PINS["chapter"], section=PINS["section"],
+    ).all()
+    if len(cards) != 4 or {card.skill_id for card in cards} != SKILLS:
+        return None
 
     profile = json.loads(RELEASE_PROFILE.read_text(encoding="utf8"))
     if (profile.get("status") != "released" or set(profile["skills"]) != SKILLS or len(profile["worksheet"]) != 19
@@ -216,6 +278,10 @@ def generate(skill, component, seed, *, operation=None):
     if not loaded or not isinstance(component, str) or not component.startswith("src_"):
         raise ValueError("Math4A unit 3 source-bound runtime unavailable")
     binding, profile, by_id = loaded
+    from core.general_high_practice_policy import math4a_u03_request_scope
+
+    if math4a_u03_request_scope() is False:
+        raise ValueError("Math4A unit 3 request belongs to another curriculum unit")
     try:
         sid = int(component.removeprefix("src_"))
     except ValueError as exc:

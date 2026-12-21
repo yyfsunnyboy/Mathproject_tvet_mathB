@@ -165,15 +165,17 @@ def test_unapproved_bundle_preflight_stays_blocked_and_compiles_recipe(tmp_path)
     before = _registry_digest()
     result = write_bundle(tmp_path / "bundle", reviewed_commit="05e98369")
     assert result["passed"] is False
-    assert {"human_review_not_approved", "approved_revision_mismatch"} <= set(result["blockers"])
-    assert "skill_binding_conflict_promoted:gh_OrthogonalProjection:general_high.math3a_vector_operations" in result["blockers"]
-    assert "skill_binding_conflict_promoted:gh_CauchySchwarzInequality:general_high.math3a_vector_operations" in result["blockers"]
+    assert result["blockers"] == ["human_review_not_approved", "approved_revision_mismatch"]
     bundle = json.loads((tmp_path / "bundle" / "promotion_bundle.json").read_text(encoding="utf-8"))
     assert bundle["review"] == {
         "status": "not_approved", "approved_by": "", "approved_revision": "", "reviewed_candidate_commit": "05e98369",
     }
     assert bundle["domain_key"] == DOMAIN
-    assert len(bundle["skill_bindings"]) == 4
+    assert set(bundle["skill_bindings"]) == {"gh_InnerProductOfSpaceVectors", "gh_CrossProductOfSpaceVectors"}
+    assert len(bundle["operations"]) == 45
+    assert set(bundle["smoke_cases"]) == set(bundle["operations"])
+    assert all(operation["checker_keys"] == ["math4a_u03_verified_answer_checker"] for operation in bundle["operations"].values())
+    assert all(operation["payload_adapter"] == "domain.adapt_source" for operation in bundle["operations"].values())
     assert sum(len(cases) for cases in bundle["smoke_cases"].values()) == 90
     assert write_wrappers(tmp_path / "facades") == 45
     by_skill, operations, smokes, bindings = compile_sources()
@@ -185,7 +187,12 @@ def test_unapproved_bundle_preflight_stays_blocked_and_compiles_recipe(tmp_path)
     }
     assert len(operations) == 45
     assert sum(map(len, smokes.values())) == 90
-    assert set(bindings) == set(by_skill)
+    assert set(bindings) == {"gh_InnerProductOfSpaceVectors", "gh_CrossProductOfSpaceVectors"}
+    operation_skills = {
+        case["constraints"]["skill_id"]
+        for cases in smokes.values() for case in cases
+    }
+    assert operation_skills == set(by_skill)
     assert _registry_digest() == before
 
 

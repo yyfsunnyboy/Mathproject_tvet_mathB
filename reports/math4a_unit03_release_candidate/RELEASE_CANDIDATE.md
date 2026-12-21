@@ -29,7 +29,9 @@
 
 - 13 個例題列為基礎，13 個隨堂練習中的 12 個可評分題列為進階。
 - 隨堂練習10（2101832）要求證明 \(\vec{i}\times\vec{j}=\vec{k}\) 與 \(\vec{j}\times\vec{i}=-\vec{k}\)。保留原題、解答參考與手寫作答，不自動評分，不列入掌握分母。外積 Skill 頁面提供自學參考連結。
-- 章末評量不列入 Skill 掌握分母，也不計卷分。
+- 四個 Skill 的掌握分母合計 8 + 4 + 6 + 7 = 25，對應 13 個例題與 12 個可評分隨堂練習。
+- Skill 頁面內的評量段落可以記錄該 Skill 的掌握。章末頁面的 19 題不記錄 Skill 掌握，也不計卷分。這 19 題仍可自動評分，上表的「章末評量題位」列出各 Skill 的題數。
+- 45 個來源 = 13 個例題 + 12 個可評分隨堂練習 + 1 個不評分證明題 + 19 個章末題。
 
 題型分開處理：
 
@@ -131,8 +133,11 @@ Lean SOP §0.2.1 所列的原題 Fallback 缺圖檢查，以及 Generator 執行
 3. 在 checkout 之外的新目錄建立未核准 bundle，並執行標準 preflight：
 
    ```powershell
-   python scripts/build_math4a_u03_release_bundle.py --bundle "$env:TEMP\math4a-u03-release-bundle-final" --reviewed-commit 05e98369
+   python scripts/build_math4a_u03_release_bundle.py --bundle "$env:TEMP\math4a-u03-release-bundle-shared-binding" --reviewed-commit a7057caa
    ```
+
+   Bundle 的 `skill_bindings` 只宣告單元03 獨有的 `gh_InnerProductOfSpaceVectors` 與 `gh_CrossProductOfSpaceVectors`。`gh_OrthogonalProjection` 與 `gh_CauchySchwarzInequality` 的全域預設仍是數學3A 單元9 的 `general_high.math3a_vector_operations`。
+   45 個 operation 全部列入 bundle 的 `operations`、payload adapter、checker 與 `smoke_cases`，共 90 個 smoke case。四個 Skill 的 45 個來源 component 都保留在 wrapper 與 manifest 樣板中。
 
 4. 產生 manifest 樣板：
 
@@ -157,25 +162,49 @@ Manifest 樣板：
 
 樣板狀態為 `manifest_template_not_installed`。合併樣板保留數學3A 已安裝的 component。已安裝的 wrapper 與 manifest 沒有修改。
 
-未核准 bundle 的 preflight 結果為未通過，阻擋項目：
+未核准 bundle 的 preflight 結果為未通過，阻擋項目只剩兩項人工審核：
 
 - `human_review_not_approved`
 - `approved_revision_mismatch`
-- `skill_binding_conflict_promoted:gh_OrthogonalProjection:general_high.math3a_vector_operations`
-- `skill_binding_conflict_promoted:gh_CauchySchwarzInequality:general_high.math3a_vector_operations`
 
-Bundle SHA-256：`aa6b83859d3d7e2d10722879dc103585ceae3156dc963cf6d42a51315aea855b`。
+Bundle SHA-256：`573dc9fe173a7dac7afc34dc43a4de4f44fde6f8f49b63fe6b6b17f38fe10fa5`。
 
-`gh_OrthogonalProjection` 與 `gh_CauchySchwarzInequality` 已綁定數學3A 的 `general_high.math3a_vector_operations`。目前的 promotion preflight 不允許同一 Skill 綁定第二個已發布 domain。這個衝突保留為發布前的阻擋，沒有繞過，也沒有修改數學3A 的綁定。日後發布時需要決定共用 Skill 的綁定方式。
+共用 Skill 的修正接在 `a7057caa` 之後：
 
-隔離候選執行時，共用 Skill 只有在導覽參數指出數學4A 單元3，或指定的 component 屬於單元3 時，才使用單元3 的題目。其他情況保留數學3A 單元9。
+- 先前的 bundle 把四個 Skill 都宣告為全域預設綁定，因此 preflight 對兩個共用 Skill 回報 `skill_binding_conflict_promoted`。現在 bundle 只宣告兩個獨有 Skill。共同 promotion 的審核與綁定衝突規則沒有修改，也沒有新增虛擬 Skill。
+- `dispatch_registered_operation(domain_key, operation, seed=..., constraints=...)` 依明確指定的 domain 與 operation 取得 handler、validator 與 payload adapter，不檢查 Skill 的全域綁定。單元03 的發布 runtime 以 `dispatch_registered_operation(DOMAIN, operation, constraints={"source_id": sid, "skill_id": skill})` 出題。來源 ID、Skill 與 operation 必須符合釘選的來源歸屬，來源內容與圖檔雜湊必須符合釘選值。
+- `_released_runtime` 要求兩個獨有 Skill 的全域綁定是單元03 domain，兩個共用 Skill 的全域綁定仍是 `general_high.math3a_vector_operations`。
+- 發布 runtime 另核對：promoted store 中單元03 的 45 個 operation、每個 operation 的 handler、adapter 與 checker、store 記錄的 package 檔案雜湊與實際套件一致、domain spec 的 45 個 operation、單元03 目錄的四張 Skill Card，以及 45 個來源列。
+- 共用 Skill 在以下入口使用單元03：導覽參數指出數學4A「單元3 空間向量的運算」、指定的 component 是單元03 已核對的來源，以及單元03 章末入口。
+- 通用頁、書籤或只選 Skill 而沒有冊章脈絡時，共用 Skill 維持數學3A 單元9。
+- 請求指出其他冊或章，卻指定單元03 的 component 或 operation 時，拒絕出題。錯 Skill、錯來源 ID、錯 operation 也拒絕出題。
+- 目前請求本身帶有章名時，不再改用 referrer 的冊章。
+- 已安裝的共用 Skill wrapper 與 manifest 沒有修改。manifest 樣板保留數學3A 的 component。
 
-`configs/gencode_promoted_capabilities.json` 沒有修改，單元03 domain 沒有登錄。發布設定維持 `review_candidate_not_released`，正式發布 runtime 保持關閉。bundle 的審核狀態為 `not_approved`，沒有填入核准人。
+### 正式形狀 sandbox promotion
+
+測試：`tests/test_math4a_u03_sandbox_promotion.py`。
+
+- 未核准 bundle 的 preflight 只有上述兩項人工審核阻擋。
+- 測試用的核准只寫入 `tmp_path` 的暫時 bundle，核准人為 `sandbox-test-only`。暫時 bundle 不提交。
+- Promotion 寫入暫時 store 與暫時 package 目錄，使用標準 `promote_reviewed_workspace`。
+- Promotion 後驗證實際執行 45 個 operation、90 個 smoke case。
+- 暫時 store 中兩個獨有 Skill 綁定單元03；兩個共用 Skill 仍綁定數學3A 單元9。
+- 其他 registry domain 的內容與 promotion 前相同。正式 `configs/gencode_promoted_capabilities.json` 的位元組不變，其中沒有單元03 domain。
+- 發布 runtime 經 dispatcher 產生全部 45 個來源。學生入口載入全部 45 個來源，章末依教材順序載入 19 題。
+- 數學3A 單元9 兩個共用 Skill 的 component 入口，以及不帶脈絡的 Skill 預設入口（`mode=type_rotation`），都回傳數學3A 單元9 的題目。
+- 移除一張單元03 Skill Card 後，發布 runtime 關閉。
+- 錯冊、錯 Skill、錯來源 ID、錯 operation 與錯冊的證明題入口都被拒絕。
+- 測試結束後還原程序內的 registry 狀態。已提交的發布設定維持 `review_candidate_not_released` 與 `not_approved`。
+
+`configs/gencode_promoted_capabilities.json` 沒有修改，單元03 domain 沒有登錄。發布設定維持 `review_candidate_not_released`，正式發布 runtime 保持關閉。已提交 bundle 的審核狀態為 `not_approved`，沒有填入核准人。
 
 ## 隔離測試
 
 - 單元03 候選、發布候選與學生入口：29 passed。
 - 上述單元03 測試，加上數學4A 單元02、數學3A 單元09，以及單元03 Stage 1 審核測試：151 passed。
+- 共用 Skill 修正後，單元03 候選、學生入口、發布候選、sandbox promotion、數學4A 單元02 學生入口與數學3A 單元09 發布候選：43 passed。其中 sandbox promotion 為 5 passed。
+- 修改的 Python 檔以 Python 3.11 文法解析通過。本機沒有 Python 3.11 執行環境。
 - 45 個來源乘以 seed 0–39，共 1800 次生成。44 個可判分來源檢查正解、錯答、缺答與多欄漏答。
 - 正式套件在隔離 SQLite 綁定 45/45 個匯入來源與 13 張圖。
 - seed 0 的 44 個可判分答案與獨立審核答案一致。
@@ -191,7 +220,6 @@ Bundle SHA-256：`aa6b83859d3d7e2d10722879dc103585ceae3156dc963cf6d42a51315aea85
 - 沒有在瀏覽器實際操作學生頁面。
 - 手寫辨識使用的外部 AI 服務沒有實際呼叫。
 - 獨立 QA、人工核准、registry activation、Promotion、發布與服務重啟都沒有執行。
-- 共用 Skill 的綁定衝突需要發布前決定。
 - 沒有合併或 push。
 
 ## 結案六項
@@ -199,7 +227,7 @@ Bundle SHA-256：`aa6b83859d3d7e2d10722879dc103585ceae3156dc963cf6d42a51315aea85
 1. 教材 Stage 1：使用者回報正式 Stage 1 已備份並替換 17→45，0 blockers、0 pending、13 張正確附圖。本候選使用的快照雜湊與指定值一致。
 2. 原題完整性與 Fallback：45 個來源的 seed 0 都包含教材原文。13 個附圖來源與證明題固定使用原題。§0.2.1 的缺圖檢查與執行失敗退回原題仍是 IMPLEMENTATION_GAP。
 3. Gencode V3 已核准的覆蓋範圍：沒有已核准的單元03 Gencode V3。候選包含 31 個可變題來源、13 個固定可判分附圖原題與 1 個不評分證明題。
-4. 未通過題型及原因：隨堂練習10 是證明題，保留為不評分的自學參考。未核准 bundle 受人工審核與共用 Skill 綁定衝突阻擋。
+4. 未通過題型及原因：隨堂練習10 是證明題，保留為不評分的自學參考。未核准 bundle 只受兩項人工審核阻擋。
 5. 教師人工審核：`not_approved`，等待獨立驗收。
 6. 正式發布及學生端狀態：未發布。manifest 與 wrapper 沒有寫入正式位置，沒有執行 verify-live，也沒有重啟正式服務。
 
