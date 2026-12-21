@@ -256,22 +256,54 @@
         "9習題 進階題7": "gh_CorrelationCoefficient"
       },
       "secondary_skills": {
-        "例題2": ["gh_ScatterPlot"],
-        "隨堂練習2": ["gh_ScatterPlot"],
-        "例題3": ["gh_ScatterPlot"],
-        "隨堂練習3": ["gh_ScatterPlot"],
-        "隨堂練習4": ["gh_ScatterPlot"],
-        "隨堂練習5": ["gh_CorrelationCoefficient"],
-        "例題6": ["gh_ScatterPlot"],
-        "例題7": ["gh_CorrelationCoefficient"],
-        "9習題 觀念澄清1": ["gh_ScatterPlot"],
-        "9習題 觀念澄清2": ["gh_CorrelationCoefficient"],
-        "9習題 觀念澄清3": ["gh_CorrelationCoefficient"],
-        "9習題 基礎題1": ["gh_ScatterPlot"],
-        "9習題 基礎題2": ["gh_ScatterPlot"],
-        "9習題 基礎題3": ["gh_ScatterPlot"],
-        "9習題 基礎題5": ["gh_CorrelationCoefficient"],
-        "9習題 進階題6": ["gh_CorrelationCoefficient"]
+        "例題2": [
+          "gh_ScatterPlot"
+        ],
+        "隨堂練習2": [
+          "gh_ScatterPlot"
+        ],
+        "例題3": [
+          "gh_ScatterPlot"
+        ],
+        "隨堂練習3": [
+          "gh_ScatterPlot"
+        ],
+        "隨堂練習4": [
+          "gh_ScatterPlot"
+        ],
+        "隨堂練習5": [
+          "gh_CorrelationCoefficient"
+        ],
+        "例題6": [
+          "gh_ScatterPlot"
+        ],
+        "例題7": [
+          "gh_CorrelationCoefficient"
+        ],
+        "9習題 觀念澄清1": [
+          "gh_ScatterPlot"
+        ],
+        "9習題 觀念澄清2": [
+          "gh_CorrelationCoefficient"
+        ],
+        "9習題 觀念澄清3": [
+          "gh_CorrelationCoefficient"
+        ],
+        "9習題 基礎題1": [
+          "gh_ScatterPlot"
+        ],
+        "9習題 基礎題2": [
+          "gh_ScatterPlot"
+        ],
+        "9習題 基礎題3": [
+          "gh_ScatterPlot"
+        ],
+        "9習題 基礎題5": [
+          "gh_CorrelationCoefficient"
+        ],
+        "9習題 進階題6": [
+          "gh_CorrelationCoefficient"
+        ]
       },
       "linked_examples": {
         "隨堂練習1": "例題1",
@@ -596,6 +628,82 @@
         "隨堂練習8": "例題8",
         "隨堂練習9": "例題9",
         "隨堂練習10": "例題10"
+      }
+    },
+    {
+      "id": "general_數學3A_單元9_平面向量的運算_v1",
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元9 平面向量的運算",
+      "confirmed_by": "independent_math3a_u09_exact_docx_pdf_source_review_2026_12_21",
+      "titles": {
+        "隨堂練習1": "gh_VectorDotProduct",
+        "例題1": "gh_VectorDotProduct",
+        "隨堂練習2": "gh_VectorDotProduct",
+        "例題2": "gh_VectorDotProduct",
+        "隨堂練習3": "gh_VectorDotProduct",
+        "例題3": "gh_VectorDotProduct",
+        "隨堂練習4": "gh_VectorDotProduct",
+        "例題4": "gh_VectorDotProduct",
+        "隨堂練習5": "gh_VectorDotProduct",
+        "例題5": "gh_VectorDotProduct",
+        "隨堂練習6": "gh_VectorDotProduct",
+        "隨堂練習7": "gh_VectorDotProduct",
+        "例題6": "gh_VectorDotProduct",
+        "隨堂練習8": "gh_VectorDotProduct",
+        "例題7": "gh_OrthogonalProjection",
+        "隨堂練習9": "gh_OrthogonalProjection",
+        "例題8": "gh_OrthogonalProjection",
+        "隨堂練習10": "gh_OrthogonalProjection",
+        "例題9": "gh_OrthogonalProjection",
+        "隨堂練習11": "gh_OrthogonalProjection",
+        "例題10": "gh_CauchySchwarzInequality",
+        "隨堂練習12": "gh_CauchySchwarzInequality",
+        "例題11": "gh_CauchySchwarzInequality",
+        "隨堂練習13": "gh_CauchySchwarzInequality",
+        "例題12": "gh_CauchySchwarzInequality",
+        "隨堂練習14": "gh_CauchySchwarzInequality",
+        "隨堂練習15": "gh_AngleBetweenTwoLines",
+        "例題13": "gh_AngleBetweenTwoLines",
+        "隨堂練習16": "gh_AngleBetweenTwoLines",
+        "9習題 觀念澄清1": "gh_VectorDotProduct",
+        "9習題 觀念澄清2": "gh_VectorDotProduct",
+        "9習題 觀念澄清3": "gh_CauchySchwarzInequality",
+        "9習題 觀念澄清4": "gh_OrthogonalProjection",
+        "9習題 基礎題1": "gh_VectorDotProduct",
+        "9習題 基礎題2": "gh_VectorDotProduct",
+        "9習題 基礎題3": "gh_VectorDotProduct",
+        "9習題 基礎題4": "gh_VectorDotProduct",
+        "9習題 基礎題5": "gh_OrthogonalProjection",
+        "9習題 基礎題6": "gh_OrthogonalProjection",
+        "9習題 基礎題7": "gh_OrthogonalProjection",
+        "9習題 基礎題8": "gh_CauchySchwarzInequality",
+        "9習題 基礎題9": "gh_AngleBetweenTwoLines",
+        "9習題 進階題10": "gh_VectorDotProduct",
+        "9習題 進階題11": "gh_VectorDotProduct",
+        "9習題 進階題12": "gh_VectorDotProduct",
+        "9習題 進階題13": "gh_CauchySchwarzInequality",
+        "9習題 進階題14": "gh_OrthogonalProjection"
+      },
+      "standalone_practices": [
+        "隨堂練習1",
+        "隨堂練習7",
+        "隨堂練習15"
+      ],
+      "linked_examples": {
+        "隨堂練習2": "例題1",
+        "隨堂練習3": "例題2",
+        "隨堂練習4": "例題3",
+        "隨堂練習5": "例題4",
+        "隨堂練習6": "例題5",
+        "隨堂練習8": "例題6",
+        "隨堂練習9": "例題7",
+        "隨堂練習10": "例題8",
+        "隨堂練習11": "例題9",
+        "隨堂練習12": "例題10",
+        "隨堂練習13": "例題11",
+        "隨堂練習14": "例題12",
+        "隨堂練習16": "例題13"
       }
     }
   ]

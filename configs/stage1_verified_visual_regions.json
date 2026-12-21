@@ -155,6 +155,231 @@
       }
     },
     {
+      "pdf_sha256": "2147e5dcaa09590c1b94621f29089495989a4996b56d6161f21e9f6f407aa5e7",
+      "docx_sha256": "710f748c618f698799f8d819e1d7df1605e714c3aa13078b7e24620ea67d9535",
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元9 平面向量的運算",
+      "verified_by": "independent_math3a_u09_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "regions": {
+        "隨堂練習1": [
+          {
+            "page": 2,
+            "bbox": [
+              430,
+              149,
+              517,
+              248
+            ],
+            "why": "Square A–B–C–D with both diagonals and the AB edge; not the work/force diagram below."
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 3,
+            "bbox": [
+              421,
+              254,
+              515,
+              336
+            ],
+            "why": "Two arrows with labeled 120 degree angle between them, giving the angle absent from the text; excludes example 1 solution above."
+          }
+        ],
+        "隨堂練習3": [
+          {
+            "page": 4,
+            "bbox": [
+              406,
+              101,
+              513,
+              163
+            ],
+            "why": "Four parallelagram vertices, side lengths 1 and 2, 60 degree angle; excludes unrelated Figure 5 below."
+          }
+        ],
+        "隨堂練習7": [
+          {
+            "page": 10,
+            "bbox": [
+              408,
+              98,
+              510,
+              205
+            ],
+            "why": "Complete regular pentagon including A–E labels; not the semicircle below."
+          }
+        ],
+        "例題6": [
+          {
+            "page": 10,
+            "bbox": [
+              408,
+              316,
+              510,
+              381
+            ],
+            "why": "Semicircle with diameter A–B and point P, stem original; excludes lower proof diagram with the added center and reference arrows."
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 12,
+            "bbox": [
+              411,
+              319,
+              514,
+              394
+            ],
+            "why": "Projection diagram with points O/A/B/C and the drop line; excludes example 7 worked projection above."
+          }
+        ],
+        "例題9": [
+          {
+            "page": 14,
+            "bbox": [
+              388,
+              124,
+              511,
+              232
+            ],
+            "why": "Question illustration of the parents and child only; excludes force-vector diagrams worked below."
+          }
+        ],
+        "隨堂練習11": [
+          {
+            "page": 15,
+            "bbox": [
+              381,
+              116,
+              520,
+              257
+            ],
+            "why": "Wooden board with A/B/C/O and three weighted ropes; excludes Cauchy theory and decorative portrait below."
+          }
+        ],
+        "例題12": [
+          {
+            "page": 19,
+            "bbox": [
+              399,
+              132,
+              513,
+              202
+            ],
+            "why": "Ditch cross-section x and two triangles y, with total width marking; excludes worked Cauchy solution."
+          }
+        ],
+        "隨堂練習14": [
+          {
+            "page": 20,
+            "bbox": [
+              378,
+              116,
+              515,
+              201
+            ],
+            "why": "Semicircular grounds with labeled A/B/C, x/y paths, and AB length 2; excludes line-normal theory below."
+          }
+        ],
+        "9習題 基礎題1": [
+          {
+            "page": 25,
+            "bbox": [
+              428,
+              380,
+              527,
+              474
+            ],
+            "why": "Regular hexagon complete with A–F labels; no T/F marks or question text."
+          }
+        ],
+        "9習題 基礎題7": [
+          {
+            "page": 26,
+            "bbox": [
+              435,
+              612,
+              530,
+              725
+            ],
+            "why": "Pulley A/B, center junction O, ropes and suspended masses 3, 4 and 5; belongs only to exercise 7."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "4020ff63684bfce038ec5df83386a18aca763473e7818ec1b54975712c5cafa8",
+          "why": "The example gives the included angle and both magnitudes in text. The adjacent vector diagram with angle is for in-class practice 2; no provided figure belongs to example 1.",
+          "misattributed_pictures": [
+            "23c4e742457c549cadf95fd5a28f00c726d96ca6f22290e9affe3e0e0e76cf54"
+          ]
+        },
+        "隨堂練習6": {
+          "page": 9,
+          "stem_sha256": "37c427c18a08c7766154f6f1cfc6ad746a01713bb221a1cd4250d87901eb92b3",
+          "why": "Both coordinate vectors and the orthogonality condition are in the text. The neighboring geometry picture is not part of this question.",
+          "misattributed_pictures": [
+            "c22730361e9170aa77db73c3a68ba5a0ccbf8dd1d598c2bcc216fde940166fb4"
+          ]
+        },
+        "例題7": {
+          "page": 12,
+          "stem_sha256": "3af6bafb1339878a31af607537ed3c46ac729dcf3c93b2c499d8fe5e5e16c4f3",
+          "why": "Both coordinate vectors and two requested projection quantities are in the stem. The only nearby vector plot under this example is a worked proof illustration, not an input figure.",
+          "misattributed_pictures": [
+            "0c3f51b19ea0f6004d5509915dae65bcc90c9df359d3ea2007c4e351f2abd226"
+          ]
+        },
+        "9習題 基礎題6": {
+          "page": 26,
+          "stem_sha256": "a792107c56faa4f101fa8c9b3b6461ce22a36dbf306670f6dc66c4f372bad162",
+          "why": "The decomposition is wholly specified by coordinates and parallel/perpendicular relations. The attached pulley picture is the next problem’s provided figure, not part of exercise 6.",
+          "misattributed_pictures": [
+            "a1e5a6eac489eaa7f0911bbd40111dd2da410752f711ce2741d0ca8f3466cff8"
+          ]
+        },
+        "隨堂練習14": {
+          "page": 20,
+          "stem_sha256": "759e4018ea6183dd6f283baa9785276a078f8a036d3df7a03ae2bcdd260e3dde",
+          "why": "Semicircular grounds with labeled A/B/C, x/y paths, and AB length 2; excludes line-normal theory below. The exact stem has been checked against the original PDF."
+        },
+        "隨堂練習2": {
+          "page": 3,
+          "stem_sha256": "142fed9de97add5df30afe8d1ec0f267874068d5a42fc7a59129f8c340123bfe",
+          "why": "Two arrows with labeled 120 degree angle between them, giving the angle absent from the text; excludes example 1 solution above. The exact stem has been checked against the original PDF."
+        },
+        "隨堂練習9": {
+          "page": 12,
+          "stem_sha256": "06c7058318190a2356342772aa0da04d2e05bfd8495cbf36537e2bc3905cefff",
+          "why": "Projection diagram with points O/A/B/C and the drop line; excludes example 7 worked projection above. The exact stem has been checked against the original PDF."
+        },
+        "隨堂練習11": {
+          "page": 15,
+          "stem_sha256": "aa268a6b3f9bdf178506f59b0e6d847347c8c35a41e269e06f2f9293e6799bb1",
+          "why": "Wooden board with A/B/C/O and three weighted ropes; excludes Cauchy theory and decorative portrait below. The exact stem has been checked against the original PDF."
+        },
+        "9習題 基礎題1": {
+          "page": 25,
+          "stem_sha256": "b0dc4ac4fc71a89faba4604ec935564cb8384461866eebcbf3d2090cc16aa6a0",
+          "why": "Regular hexagon complete with A–F labels; no T/F marks or question text. The exact stem has been checked against the original PDF."
+        },
+        "9習題 基礎題7": {
+          "page": 26,
+          "stem_sha256": "29b419a7d32777ec8ac559fa28c6fdd8bdd6cbd058086952f9819e0c258d98d3",
+          "why": "Pulley A/B, center junction O, ropes and suspended masses 3, 4 and 5; belongs only to exercise 7. The exact stem has been checked against the original PDF."
+        },
+        "隨堂練習8": {
+          "page": 10,
+          "stem_sha256": "aa18941fba04c43661658c993cae8cc7f23a23a02332e909421a0d23092273e0",
+          "why": "Exact self-contained proof prompt in the source ends in a Pythagorean theorem caption. Keep all mathematics and caption; append only terminal punctuation after caption.",
+          "problem_text_repair": "在△ABC中，已知 \\(\\angle C=90{}^\\circ\\)，證明：\\({\\overline{ AB }} ^ { 2 } = {\\overline{ AC }} ^ { 2 } + {\\overline{ BC }} ^ { 2 }\\)。\t【畢氏定理】。"
+        }
+      }
+    },
+    {
       "pdf_sha256": "bf39d447345e163ab4bab942337cd96ca9460eaf477f89953d284b7ed35025cb",
       "curriculum": "general",
       "volume": "數學2",
