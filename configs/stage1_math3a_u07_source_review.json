@@ -103,7 +103,8 @@
     "隨堂練習5": {
       "page": 9,
       "why": "Actual symmetric a/c graph with P; not the neighboring Ex3 graph on p8.",
-      "stem_sha256": "163120b42bd781c08b3cac2d56e6319ffdf51c180ecb4feecf801c83aaf7b91a"
+      "stem_sha256": "163120b42bd781c08b3cac2d56e6319ffdf51c180ecb4feecf801c83aaf7b91a",
+      "reviewed_linked_example": "例題3"
     },
     "7習題 基礎題1": {
       "page": 17,
@@ -128,7 +129,8 @@
     "隨堂練習3": {
       "page": 6,
       "why": "Given y=-logx on working grid; target curve y=-3logx is not present.",
-      "stem_sha256": "8c571baf8de3007ae80eb90efebd621a6c845fb72aeabe0918432baf2e0400a4"
+      "stem_sha256": "8c571baf8de3007ae80eb90efebd621a6c845fb72aeabe0918432baf2e0400a4",
+      "reviewed_linked_example": "例題2"
     },
     "隨堂練習1": {
       "page": 3,
@@ -161,6 +163,42 @@
       "misattributed_pictures": [
         "df5b33734c9dbce8b18a660d92b0e3f298382499cd642666e047b030d03ae733"
       ]
+    },
+    "隨堂練習2": {
+      "page": 4,
+      "why": "Reflect given point across x axis and check membership, following the reflection example.",
+      "stem_sha256": "f1c1b8a8f18483acb3164fe6d737f6b88c355387a5efca4684e656deda5d4932",
+      "reviewed_linked_example": "例題1"
+    },
+    "隨堂練習4": {
+      "page": 7,
+      "why": "Independent symbolic x-axis reflection of the supplied function.",
+      "stem_sha256": "bdd50b580ff9dcd358505d26f2770151c78b6370769e3eb08952ae7aae1e59b0",
+      "reviewed_linked_example": null
+    },
+    "隨堂練習6": {
+      "page": 10,
+      "why": "Independent inverse-function question under reflection across y=x.",
+      "stem_sha256": "a0aa5124a794847c04929ebc07f3986f5cd7a7ede6bc06ec581a9cbd8634287d",
+      "reviewed_linked_example": null
+    },
+    "隨堂練習7": {
+      "page": 11,
+      "why": "Common-log equation following the common-log examples.",
+      "stem_sha256": "d359fcaa0673da19a5cd2bfb7d8012a65d6426f56d2a76fd9e66015f953dfb3f",
+      "reviewed_linked_example": "例題4"
+    },
+    "隨堂練習8": {
+      "page": 12,
+      "why": "Base-2 equation following equations with a specific base.",
+      "stem_sha256": "ed80aaa004294031f9dff5a5e8d7835b002387f6e05e9c0945142e7ee24034a9",
+      "reviewed_linked_example": "例題5"
+    },
+    "隨堂練習9": {
+      "page": 13,
+      "why": "Ordered magnitude comparison immediately following the comparison example.",
+      "stem_sha256": "409e6557b14dfeafc98bb5be4b60ca09b2309063b549a40dde8222245740c9c3",
+      "reviewed_linked_example": "例題6"
     }
   },
   "answer_workspaces": {
