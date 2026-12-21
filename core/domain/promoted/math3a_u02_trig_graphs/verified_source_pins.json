@@ -1,0 +1,357 @@
+{
+  "curriculum": "general",
+  "volume": "數學3A",
+  "chapter": "單元2 三角函數的圖形",
+  "sources": {
+    "2101390": {
+      "source_label": "隨堂練習1 [source_type=in_class_practice | dedupe=9bf6e66125bd30bd]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 1,
+      "stem_sha256": "6aaebb3617971608164c44ab64b7016055f06035138abf984afd6684d323077e",
+      "figure_sha256": []
+    },
+    "2101380": {
+      "source_label": "例題1 [source_type=textbook_example | dedupe=59feb8eb3b2ba98e]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 2,
+      "stem_sha256": "cb3bd6c6fc30da9fdee62dc6357137f843063baf1e62c20241e9bba5cbf9d9ec",
+      "figure_sha256": []
+    },
+    "2101391": {
+      "source_label": "隨堂練習2 [source_type=in_class_practice | linked_example=例題1 | dedupe=4f1bb1ece9bfd6b8]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題1",
+      "source_order": 3,
+      "stem_sha256": "5f88d77f1d7707ab90bd8ca42d9a5587538c939fe23de1237d99bba55f0fdf56",
+      "figure_sha256": [
+        "09a715bbf040e7f9ac9ae6925789f62dfb3c657a171680ac5e56c0553b872ef1"
+      ]
+    },
+    "2101381": {
+      "source_label": "例題2 [source_type=textbook_example | dedupe=5b82e299e1ad0e51]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 4,
+      "stem_sha256": "30420856c6605258c83c91551b7fc38de0f1a7d0db3120a374534f421e624bec",
+      "figure_sha256": []
+    },
+    "2101392": {
+      "source_label": "隨堂練習3 [source_type=in_class_practice | linked_example=例題2 | dedupe=9f0be044c68bf30a]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題2",
+      "source_order": 5,
+      "stem_sha256": "0c66916f6a30852f91ea59bed90b54f03c171f6545c9ad8b8174dc5f4a32a5e8",
+      "figure_sha256": []
+    },
+    "2101382": {
+      "source_label": "例題3 [source_type=textbook_example | dedupe=f22cd5422dfaafd3]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 6,
+      "stem_sha256": "1d26fa38d7256a1fbe88318779bc972f4741611164ad8cf69bf4cd3761940a04",
+      "figure_sha256": [
+        "22614367bf50a9f7f62d1efe3f190cedf78a34ccd14ce4e972ec6c691ceda394"
+      ]
+    },
+    "2101393": {
+      "source_label": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=117545131497f454]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題3",
+      "source_order": 7,
+      "stem_sha256": "e9414b2e0c9a11aa850d0b240cdc3f3c9daaff0530fc10698942ccb569c700e1",
+      "figure_sha256": [
+        "ad301709f24209531e8beb9bc20c6c1caa9fe51eb8419145f137e92d2bd62f46"
+      ]
+    },
+    "2101383": {
+      "source_label": "例題4 [source_type=textbook_example | dedupe=3539a487f581c17c]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 8,
+      "stem_sha256": "2d0cff9f56dfba40be1fa62b632e4d298d566ad25d877f56dcae4386dfb2def0",
+      "figure_sha256": []
+    },
+    "2101394": {
+      "source_label": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=62c5d2dd08cbae87]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題4",
+      "source_order": 9,
+      "stem_sha256": "461b6145488ce94448044540ed6205f96e031cd28df6d88d5e558f923da42258",
+      "figure_sha256": [
+        "35da675f44c8599753f5855e3a35fc4aa5efa7fe18896815a8a25ee771240188"
+      ]
+    },
+    "2101384": {
+      "source_label": "例題5 [source_type=textbook_example | dedupe=71ddad6e2885c90a]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 10,
+      "stem_sha256": "867aa00b72f81c146888c717dbdbac6ce6c7c50e77f75ed9b3a74ce5c8cb3b1a",
+      "figure_sha256": []
+    },
+    "2101395": {
+      "source_label": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=2accdee187dbebe4]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題5",
+      "source_order": 11,
+      "stem_sha256": "074ca483f3639547892693d1e1f849c1294a20fe14af5927023d56b7a8756376",
+      "figure_sha256": []
+    },
+    "2101385": {
+      "source_label": "例題6 [source_type=textbook_example | dedupe=beb6cca8567532b4]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 12,
+      "stem_sha256": "d5b33d75d3003dc3ac574db0ad770ad4cb7098def61e3f9889c0647ec3d5dea4",
+      "figure_sha256": [
+        "b1be15224bd541489043fec3334bf1f462069e4f27a1279d936c5ef2005a18dc"
+      ]
+    },
+    "2101396": {
+      "source_label": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=31c99c1391f1002d]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題6",
+      "source_order": 13,
+      "stem_sha256": "2d1c88aadfb179299974825d6f35179b68a263c11b459838abfc1e3628de2b79",
+      "figure_sha256": [
+        "fea48fde439db938430b25548847d3469f322fd8c38576efd44fa915a0f40cb9"
+      ]
+    },
+    "2101386": {
+      "source_label": "例題7 [source_type=textbook_example | dedupe=fb73a8f94ad9a606]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 14,
+      "stem_sha256": "ac4acc8f455ee46f70b296fd0008f4aed60f36dbc76a0c3e9882589536d08098",
+      "figure_sha256": []
+    },
+    "2101397": {
+      "source_label": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=d037cb591ac9a3e9]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題7",
+      "source_order": 15,
+      "stem_sha256": "9a63e9948b0f3ea338493f56d5925c6c93247a7309cf20e91be0b36da0a7f6e8",
+      "figure_sha256": [
+        "1c2fa986024d3d8723f22f93d46606643c2377bbf62624f1dc7c33412561f06d"
+      ]
+    },
+    "2101387": {
+      "source_label": "例題8 [source_type=textbook_example | dedupe=b32549fc94274f45]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 16,
+      "stem_sha256": "29c9a405d8ae25a3dd2d95696cdabe5baadfdf61bd274c5759a73f97a0f1eb13",
+      "figure_sha256": [
+        "4e56d9fc8bb38502278bfc1ff81e156069ce9edf3e100b1a62b63cbb6af67c70"
+      ]
+    },
+    "2101398": {
+      "source_label": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=9b978d65be7bb283]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題8",
+      "source_order": 17,
+      "stem_sha256": "83c79939149cf49490cb852d55c59903fe6bc913c1909450c67b7717277c9331",
+      "figure_sha256": [
+        "8cc43cdd642b4aed6a0f2a5a44957eb58a7bde219713c0337593302897f5c0ba"
+      ]
+    },
+    "2101399": {
+      "source_label": "隨堂練習10 [source_type=in_class_practice | dedupe=88c2fe577a030cc2]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 18,
+      "stem_sha256": "1298587ff8fd70c9ee8e0ac5b3a62f545bb0793017de6a4a1387787e87d88023",
+      "figure_sha256": [
+        "fa160947be676bd9d2f2750705cbd50dc3536af292a6b65537cc7e40ed5a1db8"
+      ]
+    },
+    "2101388": {
+      "source_label": "例題9 [source_type=textbook_example | dedupe=330c9bdf78adee50]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 19,
+      "stem_sha256": "800d652df2b951ed5e37c9452d87e626283a748ccfd5bdb7a975178d53578945",
+      "figure_sha256": []
+    },
+    "2101400": {
+      "source_label": "隨堂練習11 [source_type=in_class_practice | linked_example=例題9 | dedupe=a137f1b4a3f1d393]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題9",
+      "source_order": 20,
+      "stem_sha256": "315e5b7c8b9054cea487db04a0cd4da4e6f21361719ff209cf85d19b706cc49e",
+      "figure_sha256": []
+    },
+    "2101389": {
+      "source_label": "例題10 [source_type=textbook_example | dedupe=84feb975e18af505]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 21,
+      "stem_sha256": "de90e86b349f7c2107162491da85c9d633863ea82e608166fe7293338469d33c",
+      "figure_sha256": []
+    },
+    "2101401": {
+      "source_label": "隨堂練習12 [source_type=in_class_practice | linked_example=例題10 | dedupe=025b0f96ead7a860]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": "例題10",
+      "source_order": 22,
+      "stem_sha256": "1da39296176cfdb70a9380aa451975512cad5b174668515673de68a77d8ae006",
+      "figure_sha256": [
+        "848b3e81772518a20fa39f03ccf954a6a625dd17bcb7b026a8cfcc2d3cb0c6f8"
+      ]
+    },
+    "2101402": {
+      "source_label": "隨堂練習13 [source_type=in_class_practice | dedupe=d28202895387161b]",
+      "skill": "gh_TangentFunctionGraph",
+      "linked_example": null,
+      "source_order": 23,
+      "stem_sha256": "842ca0a2e1707e60578610f55fd8f0c4abd1dc11778932773174a5920dda4dda",
+      "figure_sha256": []
+    },
+    "2101403": {
+      "source_label": "2習題 觀念澄清1 [source_type=chapter_exercise | dedupe=d21116fac8df54f2]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 24,
+      "stem_sha256": "5a9bc09c659e335abac1ebcde5229e09e6f0b5404ce6eccdfe0173fa2c81bf76",
+      "figure_sha256": []
+    },
+    "2101404": {
+      "source_label": "2習題 觀念澄清2 [source_type=chapter_exercise | dedupe=85f272a086e6f4ab]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 25,
+      "stem_sha256": "3a47b08b9bcda9bd73fbb49ee9e86b389355aee758f9c6229334957bba7e6f05",
+      "figure_sha256": []
+    },
+    "2101405": {
+      "source_label": "2習題 觀念澄清3 [source_type=chapter_exercise | dedupe=72c9585dbc5a4ccd]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 26,
+      "stem_sha256": "30c73e6bbf956aff8ca426b20e6e24dd7bf24517371ba03de79ff767f2cd1764",
+      "figure_sha256": []
+    },
+    "2101406": {
+      "source_label": "2習題 觀念澄清4 [source_type=chapter_exercise | dedupe=bf5eeebb021bfa6c]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 27,
+      "stem_sha256": "f4c6fe34368adac1c5cb603977a1197f0d8411e6c49bbcd6ce7ba4f3b77f6e22",
+      "figure_sha256": []
+    },
+    "2101418": {
+      "source_label": "2習題 觀念澄清5 [source_type=chapter_exercise | needs_review=true | dedupe=dad8e9f82e82b047]",
+      "skill": "gh_TangentFunctionGraph",
+      "linked_example": null,
+      "source_order": 28,
+      "stem_sha256": "86fb417d21527956dc9f2ff556e538a0d796898651023f07aa376a24fffc8869",
+      "figure_sha256": []
+    },
+    "2101407": {
+      "source_label": "2習題 基礎題1 [source_type=basic_exercise | dedupe=f2ac0db18b3b3c5d]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 29,
+      "stem_sha256": "48e18601d63a167083f40c9a6a484092bbf7bc0735ffc9bf1fd43ecef3585c7c",
+      "figure_sha256": [
+        "0108b0441fb10d146d7c3b856e34367f7ee903ed962373b4461d25fac8ada7ab"
+      ]
+    },
+    "2101408": {
+      "source_label": "2習題 基礎題2 [source_type=basic_exercise | dedupe=191963cdef4ecd6c]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 30,
+      "stem_sha256": "702db22c17b52842e1e26e009b92ea1c1ef838f13b5575e952cab01df75e6c24",
+      "figure_sha256": []
+    },
+    "2101409": {
+      "source_label": "2習題 基礎題3 [source_type=basic_exercise | dedupe=267278f747808025]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 31,
+      "stem_sha256": "1f3920de3d22bc12186339f37489c913d93cf3f94d1a8e6e7bcdbd1eb9511d34",
+      "figure_sha256": []
+    },
+    "2101410": {
+      "source_label": "2習題 基礎題4 [source_type=basic_exercise | dedupe=3bca13d92b3bea6b]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 32,
+      "stem_sha256": "935e62d37ba886205a48917fda2b0d85668b6f3e3a01abd1a38f51ee5285e8ea",
+      "figure_sha256": []
+    },
+    "2101411": {
+      "source_label": "2習題 基礎題5 [source_type=basic_exercise | dedupe=c62bbe8cd2b8ca58]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 33,
+      "stem_sha256": "521739d28d10b1347ad8606aae03bbe37b6b5b99b8b9b0c9009caf92f7d39025",
+      "figure_sha256": []
+    },
+    "2101412": {
+      "source_label": "2習題 基礎題6 [source_type=basic_exercise | dedupe=095eadc8280d19fe]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 34,
+      "stem_sha256": "15fc23371b8be32958bfbbbe86a4935e4cb27ab4e99394cae4d4e5aa3960c570",
+      "figure_sha256": []
+    },
+    "2101413": {
+      "source_label": "2習題 基礎題7 [source_type=basic_exercise | dedupe=e7e83ec1df53478b]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 35,
+      "stem_sha256": "ebebcebac5415bd79d51298300564184196e0e9c9500c6d20bb338cb44e83f9f",
+      "figure_sha256": []
+    },
+    "2101414": {
+      "source_label": "2習題 基礎題8 [source_type=basic_exercise | dedupe=c3a4470219157010]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 36,
+      "stem_sha256": "9b14170d7b7a951e7688503e3b9f96ed126e7c37585e1e21b4b81f36dd89b18f",
+      "figure_sha256": [
+        "96a9f379c8890ac03b06e8e7920bfcdcd0a681538623e4115f525399fea1eb74"
+      ]
+    },
+    "2101415": {
+      "source_label": "2習題 進階題9 [source_type=advanced_exercise | dedupe=4782b5b8f657c11e]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 37,
+      "stem_sha256": "1d26fa38d7256a1fbe88318779bc972f4741611164ad8cf69bf4cd3761940a04",
+      "figure_sha256": [
+        "e37ed83d980bcec2feb12c20a4935dcd2cd2dabf14e0cdb2307940e2ea636f66"
+      ]
+    },
+    "2101416": {
+      "source_label": "2習題 進階題10 [source_type=advanced_exercise | dedupe=e01fd4660ea12d50]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 38,
+      "stem_sha256": "6682e01bdfb4827fea1aa0f95231de936582e1a5677fbd410feff44c48488570",
+      "figure_sha256": []
+    },
+    "2101419": {
+      "source_label": "2習題 進階題11 [source_type=advanced_exercise | needs_review=true | dedupe=31399db530d60320]",
+      "skill": "gh_TangentFunctionGraph",
+      "linked_example": null,
+      "source_order": 39,
+      "stem_sha256": "90b1aab925b838b79354dcfb7cd686d7bede5855c0e166f0385f07f228fd05de",
+      "figure_sha256": []
+    },
+    "2101417": {
+      "source_label": "2習題 進階題12 [source_type=advanced_exercise | dedupe=a5a5972bcad29907]",
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "linked_example": null,
+      "source_order": 40,
+      "stem_sha256": "82aa90af2931108693d8effb3efb2d3c7a839fd24b930800ca1e9fc31b99d6a0",
+      "figure_sha256": [
+        "02a20701fae9fb40b893d49b71c7dbad9b8c205913016e7ae572dd0b0b0435ce"
+      ]
+    }
+  }
+}

@@ -134,6 +134,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["interval_equivalence", "interval_set", "inequality_solution_equivalence"],
         "module": "core.checkers.inequality_solution_checker",
     },
+    "math3a_u02_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["short_answer", "single_choice", "multi_choice", "multi_part"],
+        "equivalence_types": ["math3a_u02_verified"],
+        "module": "core.domain.promoted.math3a_u02_trig_graphs.domain",
+    },
     "ordered_inequality_checker": {
         "runtime_available": True,
         "answer_types": ["expression", "short_answer"],

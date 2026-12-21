@@ -1,8 +1,5 @@
-"""Math3A U02 candidate bridge. Available only in an explicit Flask test app.
-
-This is not a Promotion, a generated Skill registration, or a public preview.
-The verified local Stage 1 snapshot is deliberately not a deployment artifact.
-"""
+"""Staged U02 routing, with a live-pinned reviewed release and an isolated fixture path."""
+import json
 from hashlib import sha256
 from pathlib import Path
 from tempfile import gettempdir
@@ -31,11 +28,49 @@ def enabled():
                 and db_path.is_relative_to(Path(gettempdir()).resolve()))
 
 
+def _release_requested():
+    return has_app_context() and (not current_app.testing or current_app.config.get("MATH3A_U02_RELEASE_SMOKE") is True)
+
+
+def _released_profile():
+    from core.registry.domain_operation_registry import get_domain_spec
+    from core.registry.taxonomy_registry import get_confirmed_skill_binding
+    from models import TextbookExample
+    domain = "general_high.math3a_trig_graphs"
+    if get_domain_spec(domain) is None or any(
+            (get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key") != domain for skill in SKILLS):
+        return None
+    from core.domain.promoted.math3a_u02_trig_graphs.domain import PINS
+    profile_path = SNAPSHOT.parents[2] / "configs/general_high_math3a_u02_release_profile.json"
+    profile = json.loads(profile_path.read_text(encoding="utf8"))
+    if (profile["status"] != "released" or set(profile["skills"]) != SKILLS
+            or len(profile["worksheet"]) != 17 or (profile["curriculum"], profile["volume"], profile["unit"])
+            != (PINS["curriculum"], PINS["volume"], PINS["chapter"])):
+        return None
+    rows = TextbookExample.query.filter_by(source_curriculum=PINS["curriculum"],
+        source_volume=PINS["volume"], source_chapter=PINS["chapter"]).all()
+    if len(rows) != 40 or {str(row.id) for row in rows} != set(PINS["sources"]):
+        return None
+    for row in rows:
+        pin = PINS["sources"][str(row.id)]
+        if (row.skill_id != pin["skill"] or row.source_description != pin["source_label"]
+                or sha256(row.problem_text.encode("utf-8")).hexdigest() != pin["stem_sha256"]):
+            return None
+    profile["reviewed_math3a_u02_release"] = True
+    # The same staged frontend contract/layout applies to the reviewed release.
+    profile["isolated_math3a_u02_candidate"] = True
+    return profile
+
+
 def catalog():
-    if not enabled():
+    if not _release_requested() and not enabled():
         return None
     if not hasattr(g, "math3a_u02_candidate"):
-        g.math3a_u02_candidate = _verified_profile()
+        try:
+            g.math3a_u02_candidate = _released_profile() if _release_requested() else _verified_profile()
+        except (OSError, ImportError, TypeError, LookupError, ValueError):
+            current_app.logger.exception("Math3A U02 provenance check failed")
+            g.math3a_u02_candidate = None
     return g.math3a_u02_candidate
 
 
@@ -88,8 +123,20 @@ def generate(skill, component, seed, *, operation=None):
     profile = catalog() if skill in SKILLS else None
     if profile is None or not isinstance(component, str) or not component.startswith("src_"):
         raise ValueError("Math3A U02 candidate unavailable")
-    from agent_domains_candidate import gh_math3a_u02_review_dispatch as dispatch
     source_id = int(component.removeprefix("src_"))
+    if profile.get("reviewed_math3a_u02_release"):
+        from core.domain.promoted.math3a_u02_trig_graphs.domain import PINS, planned_type
+        from core.gencode.registered_operation_dispatch import dispatch_registered_operation
+        planned = planned_type(source_id)
+        if (component != f"src_{source_id}" or PINS["sources"][str(source_id)]["skill"] != skill
+                or (operation is not None and planned != operation)):
+            raise ValueError("Math3A U02 released operation provenance mismatch")
+        _, q = dispatch_registered_operation(
+            "general_high.math3a_trig_graphs", planned, seed=seed,
+            constraints={"source_id": source_id, "skill_id": skill})
+        q.update(source_kind="gencode_promoted", reuse_textbook_image=False)
+        return q
+    from agent_domains_candidate import gh_math3a_u02_review_dispatch as dispatch
     row = dispatch.graphs.ROWS[source_id]
     if component != f"src_{source_id}" or row["skill_id"] != skill:
         raise ValueError("Math3A U02 candidate ownership mismatch")
@@ -114,6 +161,15 @@ def is_question(question):
 
 
 def grade(question, submitted):
+    profile = catalog()
+    if profile and profile.get("reviewed_math3a_u02_release"):
+        from core.domain.promoted.math3a_u02_trig_graphs.domain import grade_verified
+        try:
+            okay = grade_verified(question, submitted)
+        except (OSError, KeyError, ValueError, TypeError):
+            current_app.logger.exception("Math3A U02 released grading provenance check failed")
+            return None
+        return {"correct": okay, "status": "correct" if okay else "incorrect"}
     from agent_domains_candidate import gh_math3a_u02_review_dispatch as dispatch
     from agent_domains_candidate.math3a_u02_trig_graphs.checkers import grade as check
 

@@ -1,0 +1,40 @@
+{
+  "skill_id": "gh_TangentFunctionGraph",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 3,
+  "components": [
+    {
+      "component_id": "src_2101402",
+      "textbook_example_id": 2101402,
+      "status": "verified",
+      "problem_type_id": "m3a_u02_tan_cos_intersection_count",
+      "domain_operation": "m3a_u02_tan_cos_intersection_count",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101402/generate.py"
+    },
+    {
+      "component_id": "src_2101418",
+      "textbook_example_id": 2101418,
+      "status": "verified",
+      "problem_type_id": "m3a_u02_worksheet_05_task",
+      "domain_operation": "m3a_u02_worksheet_05_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101418/generate.py"
+    },
+    {
+      "component_id": "src_2101419",
+      "textbook_example_id": 2101419,
+      "status": "verified",
+      "problem_type_id": "m3a_u02_worksheet_16_task",
+      "domain_operation": "m3a_u02_worksheet_16_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101419/generate.py"
+    }
+  ]
+}

@@ -187,16 +187,16 @@ def test_compiled_draft_reads_database_and_digest_checked_assets(trial, tmp_path
     assert report["fixture_checks"] == 160 and report["wrapper_components"] == 40
     assert report["preflight"]["passed"] is False
     assert set(item.split(":")[0] for item in report["preflight"]["blockers"]) == {
-        "human_review_not_approved", "approved_revision_mismatch", "checker_not_registered",
+        "human_review_not_approved", "approved_revision_mismatch",
     }
-    media_root = tmp_path / "static/question_assets"
+    media_root = tmp_path / "uploads/question_assets"
     media_root.mkdir(parents=True)
     with app.app_context():
         for row in source["rows"]:
             assets = []
             for asset in row["images"]:
                 shutil.copyfile(SNAPSHOT.parent / asset["file"], media_root / asset["file"])
-                assets.append({"path": "static/question_assets/" + asset["file"], "sha256": asset["sha256"]})
+                assets.append({"path": "uploads/question_assets/" + asset["file"], "sha256": asset["sha256"]})
             db.session.get(TextbookExample, row["id"]).notes = json.dumps({"image_assets": assets})
         db.session.commit()
 
@@ -239,7 +239,7 @@ def test_compiled_draft_reads_database_and_digest_checked_assets(trial, tmp_path
             p = media_root / "2101387-1.png"
             assert sha256(p.read_bytes()).hexdigest() == domain.PINS["sources"]["2101387"]["figure_sha256"][0]
             p.write_bytes(p.read_bytes() + b"changed")
-            with pytest.raises(ValueError, match="figure integrity check failed"):
+            with pytest.raises(ValueError, match="exact reviewed figure missing"):
                 domain.build_source(seed=0, domain_operation=dispatch.planned_type(2101387),
                                     constraints={"source_id": 2101387})
     finally:
@@ -247,3 +247,39 @@ def test_compiled_draft_reads_database_and_digest_checked_assets(trial, tmp_path
         for module in tuple(sys.modules):
             if module == name or module.startswith(name + "."):
                 del sys.modules[module]
+
+
+
+def test_promoted_release_student_entry_without_review_fixture_path(trial, monkeypatch):
+    from core import math3a_u02_candidate_runtime as runtime
+    from core.general_high_practice_policy import general_high_stage_routes
+    from models import TextbookExample, db
+
+    app, client, source = trial
+    app.config["MATH3A_U02_RELEASE_SMOKE"] = True
+    app.config["MATH3A_U02_ISOLATED_CANDIDATE"] = False
+    monkeypatch.setattr(runtime, "_verified_profile", lambda: pytest.fail("review fixture used for release"))
+    query = {k: source[k] for k in ("volume", "chapter")}
+    response = client.get("/chapter-self-practice", query_string=dict(query, item=12))
+    assert response.status_code == 200, response.get_data(as_text=True)[:500]
+    html = response.get_data(as_text=True)
+    q = json.loads(re.search(r"const CHAPTER_QUESTION = (.*?);\s*\n", html)[1])
+    mode = json.loads(re.search(r"const CHAPTER_ASSESSMENT = (.*?);\s*\n", html)[1])
+    assert (q["textbook_example_id"], mode["total"]) == (2101413, 17)
+    assert "angle" in q["keyboard_groups"]
+    _safe(q)
+    assert not _submit(client, q, "[0,0]")["correct"]
+    expected = _stored(app, client, q)["correct_answer"]
+    assert _submit(client, q, expected)["correct"]
+    with app.test_request_context():
+        routes = general_high_stage_routes("gh_SineAndCosineFunctionGraphs")
+        assert len(routes) == 34
+    response = client.get("/get_next_question", query_string={"mode": "type_rotation",
+        "skill": "gh_SineAndCosineFunctionGraphs", "gen_seed": 33})
+    assert response.status_code == 200, response.get_data(as_text=True)[:500]
+    assert response.get_json()["practice_stage"] == "basic"
+    with app.app_context():
+        db.session.get(TextbookExample, 2101413).problem_text += "\n"
+        db.session.commit()
+    with app.test_request_context():
+        assert runtime.catalog() is None

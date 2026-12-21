@@ -52,14 +52,15 @@ def _resolve_source(sid):
 
 def _figure_loader(row):
     from core.question_image_assets import (
-        extract_raw_image_assets_from_notes, parse_notes_dict, production_question_asset_relpath,
+        extract_raw_image_assets_from_notes, normalize_question_asset_relpath, parse_notes_dict,
+        production_question_asset_relpath,
     )
     from core.textbook_pdf_visual_acceptance import student_asset_is_accepted
 
     assets = [asset for asset in extract_raw_image_assets_from_notes(row.notes)
               if student_asset_is_accepted(asset, notes=parse_notes_dict(row.notes))]
     root = Path(current_app.root_path).resolve()
-    approved = (root / 'static/question_assets').resolve()
+    approved = tuple((root / name).resolve() for name in ('static/question_assets', 'uploads/question_assets'))
 
     def load(sid, index, digest):
         if sid != row.id:
@@ -67,13 +68,23 @@ def _figure_loader(row):
         matches = [asset for asset in assets if asset.get('sha256') == digest]
         if len(matches) != 1:
             raise ValueError('Math3A U02 expected one reviewed figure')
-        rel = production_question_asset_relpath(matches[0].get('display_path') or matches[0].get('path'))
-        if not rel:
-            raise ValueError('Math3A U02 figure path missing')
-        path = (root / rel).resolve()
-        if not path.is_relative_to(approved):
-            raise ValueError('Math3A U02 figure outside approved storage')
-        return path.read_bytes()
+        asset = matches[0]
+        for saved in (asset.get('display_path'), asset.get('path')):
+            for rel in dict.fromkeys((production_question_asset_relpath(saved), normalize_question_asset_relpath(saved))):
+                if not rel:
+                    continue
+                path = (root / rel).resolve()
+                if not any(path.is_relative_to(base) for base in approved):
+                    continue
+                try:
+                    if path.stat().st_size > 16 * 1024 * 1024:
+                        continue
+                    raw = path.read_bytes()
+                except OSError:
+                    continue
+                if sha256(raw).hexdigest() == digest:
+                    return raw
+        raise ValueError('Math3A U02 exact reviewed figure missing')
 
     return load
 

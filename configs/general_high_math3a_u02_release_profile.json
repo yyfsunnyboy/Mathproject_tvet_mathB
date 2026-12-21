@@ -1,0 +1,250 @@
+{
+  "curriculum": "general",
+  "volume": "數學3A",
+  "unit": "單元2 三角函數的圖形",
+  "status": "released",
+  "skills": {
+    "gh_SineAndCosineFunctionGraphs": {
+      "domain": "general_high.math3a_trig_graphs",
+      "reviewed_math3a_u02": true,
+      "basic": {
+        "m3a_u02_sine_basic_properties": {
+          "operation": "m3a_u02_sine_basic_properties",
+          "examples": [
+            2101390
+          ]
+        },
+        "m3a_u02_translate_draw_period_amp": {
+          "operation": "m3a_u02_translate_draw_period_amp",
+          "examples": [
+            2101380,
+            2101391
+          ]
+        },
+        "m3a_u02_translation_equivalence_select": {
+          "operation": "m3a_u02_translation_equivalence_select",
+          "examples": [
+            2101381,
+            2101392
+          ]
+        },
+        "m3a_u02_stretch_draw_period_amp": {
+          "operation": "m3a_u02_stretch_draw_period_amp",
+          "examples": [
+            2101383,
+            2101394
+          ]
+        },
+        "m3a_u02_forward_period_amp": {
+          "operation": "m3a_u02_forward_period_amp",
+          "examples": [
+            2101384
+          ]
+        },
+        "m3a_u02_cosine_draw_period_amp": {
+          "operation": "m3a_u02_cosine_draw_period_amp",
+          "examples": [
+            2101399
+          ]
+        },
+        "m3a_u02_compare_sine_values": {
+          "operation": "m3a_u02_compare_sine_values",
+          "examples": [
+            2101388
+          ]
+        },
+        "m3a_u02_compare_cosine_values": {
+          "operation": "m3a_u02_compare_cosine_values",
+          "examples": [
+            2101400
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u02_reverse_right_phase_from_graph": {
+          "operation": "m3a_u02_reverse_right_phase_from_graph",
+          "examples": [
+            2101382
+          ]
+        },
+        "m3a_u02_reverse_left_phase_from_graph": {
+          "operation": "m3a_u02_reverse_left_phase_from_graph",
+          "examples": [
+            2101393
+          ]
+        },
+        "m3a_u02_reverse_frequency_from_period": {
+          "operation": "m3a_u02_reverse_frequency_from_period",
+          "examples": [
+            2101395
+          ]
+        },
+        "m3a_u02_reverse_amp_and_frequency_from_graph": {
+          "operation": "m3a_u02_reverse_amp_and_frequency_from_graph",
+          "examples": [
+            2101385
+          ]
+        },
+        "m3a_u02_reverse_frequency_only_from_graph": {
+          "operation": "m3a_u02_reverse_frequency_only_from_graph",
+          "examples": [
+            2101396
+          ]
+        },
+        "m3a_u02_stretch_and_both_shifts_draw": {
+          "operation": "m3a_u02_stretch_and_both_shifts_draw",
+          "examples": [
+            2101386
+          ]
+        },
+        "m3a_u02_stretch_and_vertical_shift_draw": {
+          "operation": "m3a_u02_stretch_and_vertical_shift_draw",
+          "examples": [
+            2101397
+          ]
+        },
+        "m3a_u02_read_graph_fit_model": {
+          "operation": "m3a_u02_read_graph_fit_model",
+          "examples": [
+            2101387
+          ]
+        },
+        "m3a_u02_physical_rotation_model": {
+          "operation": "m3a_u02_physical_rotation_model",
+          "examples": [
+            2101398
+          ]
+        },
+        "m3a_u02_equation_candidate_and_count": {
+          "operation": "m3a_u02_equation_candidate_and_count",
+          "examples": [
+            2101389
+          ]
+        },
+        "m3a_u02_count_graph_intersections": {
+          "operation": "m3a_u02_count_graph_intersections",
+          "examples": [
+            2101401
+          ]
+        }
+      }
+    },
+    "gh_TangentFunctionGraph": {
+      "domain": "general_high.math3a_trig_graphs",
+      "reviewed_math3a_u02": true,
+      "basic": {},
+      "advanced": {
+        "m3a_u02_tan_cos_intersection_count": {
+          "operation": "m3a_u02_tan_cos_intersection_count",
+          "examples": [
+            2101402
+          ]
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101403,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_01_task",
+      "mastery_type": "math3a_u02_worksheet_01_slot"
+    },
+    {
+      "example": 2101404,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_02_task",
+      "mastery_type": "math3a_u02_worksheet_02_slot"
+    },
+    {
+      "example": 2101405,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_03_task",
+      "mastery_type": "math3a_u02_worksheet_03_slot"
+    },
+    {
+      "example": 2101406,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_04_task",
+      "mastery_type": "math3a_u02_worksheet_04_slot"
+    },
+    {
+      "example": 2101418,
+      "skill": "gh_TangentFunctionGraph",
+      "type": "m3a_u02_worksheet_05_task",
+      "mastery_type": "math3a_u02_worksheet_05_slot"
+    },
+    {
+      "example": 2101407,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_06_task",
+      "mastery_type": "math3a_u02_worksheet_06_slot"
+    },
+    {
+      "example": 2101408,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_07_task",
+      "mastery_type": "math3a_u02_worksheet_07_slot"
+    },
+    {
+      "example": 2101409,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_08_task",
+      "mastery_type": "math3a_u02_worksheet_08_slot"
+    },
+    {
+      "example": 2101410,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_09_task",
+      "mastery_type": "math3a_u02_worksheet_09_slot"
+    },
+    {
+      "example": 2101411,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_10_task",
+      "mastery_type": "math3a_u02_worksheet_10_slot"
+    },
+    {
+      "example": 2101412,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_11_task",
+      "mastery_type": "math3a_u02_worksheet_11_slot"
+    },
+    {
+      "example": 2101413,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_12_task",
+      "mastery_type": "math3a_u02_worksheet_12_slot"
+    },
+    {
+      "example": 2101414,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_13_task",
+      "mastery_type": "math3a_u02_worksheet_13_slot"
+    },
+    {
+      "example": 2101415,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_14_task",
+      "mastery_type": "math3a_u02_worksheet_14_slot"
+    },
+    {
+      "example": 2101416,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_15_task",
+      "mastery_type": "math3a_u02_worksheet_15_slot"
+    },
+    {
+      "example": 2101419,
+      "skill": "gh_TangentFunctionGraph",
+      "type": "m3a_u02_worksheet_16_task",
+      "mastery_type": "math3a_u02_worksheet_16_slot"
+    },
+    {
+      "example": 2101417,
+      "skill": "gh_SineAndCosineFunctionGraphs",
+      "type": "m3a_u02_worksheet_17_task",
+      "mastery_type": "math3a_u02_worksheet_17_slot"
+    }
+  ]
+}

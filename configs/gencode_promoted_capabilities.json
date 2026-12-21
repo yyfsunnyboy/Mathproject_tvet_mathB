@@ -6185,6 +6185,786 @@
         }
       }
     },
+    "general_high.math3a_trig_graphs": {
+      "approved_by": "admin (project owner explicit approval; 2026-12-21T08:04:59+08:00)",
+      "bundle_sha256": "deb14a62aef0bba7b78e130feb5c322fb0c2a7d3935611fb9080068b7278b804",
+      "capabilities": [
+        "m3a_u02_compare_cosine_values",
+        "m3a_u02_compare_sine_values",
+        "m3a_u02_cosine_draw_period_amp",
+        "m3a_u02_count_graph_intersections",
+        "m3a_u02_equation_candidate_and_count",
+        "m3a_u02_forward_period_amp",
+        "m3a_u02_physical_rotation_model",
+        "m3a_u02_read_graph_fit_model",
+        "m3a_u02_reverse_amp_and_frequency_from_graph",
+        "m3a_u02_reverse_frequency_from_period",
+        "m3a_u02_reverse_frequency_only_from_graph",
+        "m3a_u02_reverse_left_phase_from_graph",
+        "m3a_u02_reverse_right_phase_from_graph",
+        "m3a_u02_sine_basic_properties",
+        "m3a_u02_stretch_and_both_shifts_draw",
+        "m3a_u02_stretch_and_vertical_shift_draw",
+        "m3a_u02_stretch_draw_period_amp",
+        "m3a_u02_tan_cos_intersection_count",
+        "m3a_u02_translate_draw_period_amp",
+        "m3a_u02_translation_equivalence_select",
+        "m3a_u02_worksheet_01_task",
+        "m3a_u02_worksheet_02_task",
+        "m3a_u02_worksheet_03_task",
+        "m3a_u02_worksheet_04_task",
+        "m3a_u02_worksheet_05_task",
+        "m3a_u02_worksheet_06_task",
+        "m3a_u02_worksheet_07_task",
+        "m3a_u02_worksheet_08_task",
+        "m3a_u02_worksheet_09_task",
+        "m3a_u02_worksheet_10_task",
+        "m3a_u02_worksheet_11_task",
+        "m3a_u02_worksheet_12_task",
+        "m3a_u02_worksheet_13_task",
+        "m3a_u02_worksheet_14_task",
+        "m3a_u02_worksheet_15_task",
+        "m3a_u02_worksheet_16_task",
+        "m3a_u02_worksheet_17_task"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u02_trig_graphs.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u02_compare_cosine_values": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_compare_cosine_values"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_compare_sine_values": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_compare_sine_values"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_cosine_draw_period_amp": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_cosine_draw_period_amp"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_count_graph_intersections": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_count_graph_intersections"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_equation_candidate_and_count": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_equation_candidate_and_count"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_forward_period_amp": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_forward_period_amp"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_physical_rotation_model": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_physical_rotation_model"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_read_graph_fit_model": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_read_graph_fit_model"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_reverse_amp_and_frequency_from_graph": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_reverse_amp_and_frequency_from_graph"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_reverse_frequency_from_period": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_reverse_frequency_from_period"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_reverse_frequency_only_from_graph": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_reverse_frequency_only_from_graph"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_reverse_left_phase_from_graph": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_reverse_left_phase_from_graph"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_reverse_right_phase_from_graph": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_reverse_right_phase_from_graph"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_sine_basic_properties": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_sine_basic_properties"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_stretch_and_both_shifts_draw": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_stretch_and_both_shifts_draw"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_stretch_and_vertical_shift_draw": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_stretch_and_vertical_shift_draw"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_stretch_draw_period_amp": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_stretch_draw_period_amp"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_tan_cos_intersection_count": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_tan_cos_intersection_count"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_translate_draw_period_amp": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_translate_draw_period_amp"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_translation_equivalence_select": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_translation_equivalence_select"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_01_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_01_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_02_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_02_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_03_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_03_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_04_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_04_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_05_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_05_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_06_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_06_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_07_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_07_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_08_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_08_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_09_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_09_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_10_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_10_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_11_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_11_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_12_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_12_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_13_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_13_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_14_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_14_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_15_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_15_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_16_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_16_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u02_worksheet_17_task": {
+          "checker_keys": [
+            "math3a_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u02_trig_graphs.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u02_worksheet_17_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/gh_math3a_u02_review_dispatch.py": "8cb6a9931e04488d9ad0e7e6f818f72445352916bfa2068c00dcb46a95117fef",
+        "candidates/math3a_u02_trig_graphs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/math3a_u02_trig_graphs/checkers.py": "dc26459698a28a754ad495efff2cb2754dc04eee24f727a3a223a5b687fac08e",
+        "candidates/math3a_u02_trig_graphs/domain.py": "bc20ad5451ca2a612a6f101aa9b3fc489d04c1d875ec69938e16a288a1f1e97e",
+        "candidates/math3a_u02_trig_graphs/figures.py": "1e03981a7c97776d03f1443ee03aa3e2e4c8adcc120d1080c4f2c958b838fe1b",
+        "candidates/math3a_u02_trig_graphs/source_contracts.py": "e1e7352e1dfe741e2b882bec91a9e2922447ea0100a7b9c299626528726b35e4",
+        "configs/general_high_math3a_u02_pilot_coverage.json": "444a8763e2a37b14e5bced477f6e3004204aa974c5460daa24d46ee5319d3838",
+        "domain.py": "a758b662e24ce26eeb81e757c0f2dfedb972c35820518eea4ac4d908b6bdfc75",
+        "verified_source_pins.json": "baee3c331abd0f482b96a805cbd1d5982953cb4fea3d6910d3981ad6ff9705e9"
+      },
+      "package_import": "core.domain.promoted.math3a_u02_trig_graphs",
+      "package_name": "math3a_u02_trig_graphs",
+      "proposal_id": "math3a_u02_trig_graphs",
+      "proposal_revision": "72cb173cca3378f97f996f15c88739dd9e18dd258a6a4776ab1b4869ca2bb07f",
+      "registry_revision": "promoted-deb14a62aef0",
+      "skill_bindings": {
+        "gh_SineAndCosineFunctionGraphs": {
+          "allowed_operations": [
+            "m3a_u02_sine_basic_properties",
+            "m3a_u02_translate_draw_period_amp",
+            "m3a_u02_translation_equivalence_select",
+            "m3a_u02_reverse_right_phase_from_graph",
+            "m3a_u02_reverse_left_phase_from_graph",
+            "m3a_u02_stretch_draw_period_amp",
+            "m3a_u02_forward_period_amp",
+            "m3a_u02_reverse_frequency_from_period",
+            "m3a_u02_reverse_amp_and_frequency_from_graph",
+            "m3a_u02_reverse_frequency_only_from_graph",
+            "m3a_u02_stretch_and_both_shifts_draw",
+            "m3a_u02_stretch_and_vertical_shift_draw",
+            "m3a_u02_read_graph_fit_model",
+            "m3a_u02_physical_rotation_model",
+            "m3a_u02_cosine_draw_period_amp",
+            "m3a_u02_compare_sine_values",
+            "m3a_u02_compare_cosine_values",
+            "m3a_u02_equation_candidate_and_count",
+            "m3a_u02_count_graph_intersections",
+            "m3a_u02_worksheet_01_task",
+            "m3a_u02_worksheet_02_task",
+            "m3a_u02_worksheet_03_task",
+            "m3a_u02_worksheet_04_task",
+            "m3a_u02_worksheet_06_task",
+            "m3a_u02_worksheet_07_task",
+            "m3a_u02_worksheet_08_task",
+            "m3a_u02_worksheet_09_task",
+            "m3a_u02_worksheet_10_task",
+            "m3a_u02_worksheet_11_task",
+            "m3a_u02_worksheet_12_task",
+            "m3a_u02_worksheet_13_task",
+            "m3a_u02_worksheet_14_task",
+            "m3a_u02_worksheet_15_task",
+            "m3a_u02_worksheet_17_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_TangentFunctionGraph": {
+          "allowed_operations": [
+            "m3a_u02_tan_cos_intersection_count",
+            "m3a_u02_worksheet_05_task",
+            "m3a_u02_worksheet_16_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.trigonometry_generalized_angles": {
       "approved_by": "admin",
       "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
