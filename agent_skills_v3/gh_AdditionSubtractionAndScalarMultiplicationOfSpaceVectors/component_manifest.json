@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2101776",
+      "textbook_example_id": 2101776,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_three_vector_linear_operation_and_length",
+      "domain_operation": "m4a_u02_three_vector_linear_operation_and_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101776/generate.py"
+    },
+    {
+      "component_id": "src_2101778",
+      "textbook_example_id": 2101778,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_two_vector_linear_operation_and_length",
+      "domain_operation": "m4a_u02_two_vector_linear_operation_and_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101778/generate.py"
+    },
+    {
+      "component_id": "src_2101777",
+      "textbook_example_id": 2101777,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_three_point_collinearity",
+      "domain_operation": "m4a_u02_three_point_collinearity",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101777/generate.py"
+    },
+    {
+      "component_id": "src_2101779",
+      "textbook_example_id": 2101779,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_collinear_unknown_components",
+      "domain_operation": "m4a_u02_collinear_unknown_components",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101779/generate.py"
+    },
+    {
+      "component_id": "src_2101780",
+      "textbook_example_id": 2101780,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_parallel_vector_statement",
+      "domain_operation": "m4a_u02_assessment_parallel_vector_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101780/generate.py"
+    },
+    {
+      "component_id": "src_2101781",
+      "textbook_example_id": 2101781,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_vector_combination_length",
+      "domain_operation": "m4a_u02_assessment_vector_combination_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101781/generate.py"
+    },
+    {
+      "component_id": "src_2101790",
+      "textbook_example_id": 2101790,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_collinear_point_on_coordinate_plane",
+      "domain_operation": "m4a_u02_assessment_collinear_point_on_coordinate_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101790/generate.py"
+    },
+    {
+      "component_id": "src_2101782",
+      "textbook_example_id": 2101782,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_opposite_vector_with_length",
+      "domain_operation": "m4a_u02_assessment_opposite_vector_with_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101782/generate.py"
+    }
+  ]
+}

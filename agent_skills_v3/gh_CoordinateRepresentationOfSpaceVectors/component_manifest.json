@@ -1,0 +1,62 @@
+{
+  "skill_id": "gh_CoordinateRepresentationOfSpaceVectors",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 5,
+  "components": [
+    {
+      "component_id": "src_2101774",
+      "textbook_example_id": 2101774,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_position_vectors_from_cuboid",
+      "domain_operation": "m4a_u02_position_vectors_from_cuboid",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101774/generate.py"
+    },
+    {
+      "component_id": "src_2101773",
+      "textbook_example_id": 2101773,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_parallelogram_vector_fourth_vertex",
+      "domain_operation": "m4a_u02_parallelogram_vector_fourth_vertex",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101773/generate.py"
+    },
+    {
+      "component_id": "src_2101775",
+      "textbook_example_id": 2101775,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_vector_length_and_endpoint",
+      "domain_operation": "m4a_u02_vector_length_and_endpoint",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101775/generate.py"
+    },
+    {
+      "component_id": "src_2101768",
+      "textbook_example_id": 2101768,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_vector_coordinate_statement",
+      "domain_operation": "m4a_u02_assessment_vector_coordinate_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101768/generate.py"
+    },
+    {
+      "component_id": "src_2101772",
+      "textbook_example_id": 2101772,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_vector_from_given_length",
+      "domain_operation": "m4a_u02_assessment_vector_from_given_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101772/generate.py"
+    }
+  ]
+}

@@ -186,6 +186,18 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if any(token in kinds for token in ("expression", "equation", "line")):
             return ["vector_equation", "vector_pair"]
         return ["vector_pair", "vector_signed_radical"]
+    if str(question.get("problem_type_id") or "").startswith("m4a_u02_"):
+        from core.math4a_u02_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question) or question.get("graded") is False:
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no"}]
+        if not parts:
+            return []
+        # Parentheses, comma, minus sign and fraction slash are on the first screen.
+        return ["vector_pair"]
     if str(question.get("problem_type_id") or "").startswith("m4a_u01_"):
         from core.math4a_u01_candidate_runtime import is_verified_question
 

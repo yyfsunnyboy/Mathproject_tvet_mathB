@@ -3696,6 +3696,11 @@ span[style*="粗細"],
                     <a id="math4a-u01-self-study-link" href="{{ math4a_u01_self_study_url }}">隨堂練習7：三視圖徒手作圖（自學，不自動評分）</a>
                 </p>
                 {% endif %}
+                {% if math4a_u02_self_study_url %}
+                <p class="math4a-u02-self-study">
+                    <a id="math4a-u02-self-study-link" href="{{ math4a_u02_self_study_url }}">例題9：線性組合區域作圖（自學參考，不自動評分）</a>
+                </p>
+                {% endif %}
                 {% if b1_stages %}
                 <section id="b1-stage-panel" class="b1-stage-toolbar" aria-label="練習分段"
                          data-review="{{ b1_review_stage }}" data-stages='{{ b1_stages | tojson | forceescape }}'>
@@ -4164,7 +4169,7 @@ span[style*="粗細"],
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
-            const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
+            const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
                 ? payload.figure_media : [];
             const bgInfo = u08Panels.length > 1 ? { kind: 'multi_image', rawImages: u08Panels.map(panel => typeof panel === 'string' ? panel : (panel.image_base64 || panel.url || panel.src)) } : layer.shouldRenderBackgroundForPayload(
                 polar ? {...payload, visual_spec: polar} : payload, window.VisualSpecRuntime
@@ -6046,7 +6051,7 @@ span[style*="粗細"],
                 skill_id: skillId,
                 question_layout: payload.question_layout || '',
                 source_kind: payload.source_kind || '',
-                ...(isVerifiedMath3AU09Payload(payload) || isVerifiedMath3AU10Payload(payload) || isVerifiedMath4AU01Payload(payload) ? {
+                ...(isVerifiedMath3AU09Payload(payload) || isVerifiedMath3AU10Payload(payload) || isVerifiedMath4AU01Payload(payload) || isVerifiedMath4AU02Payload(payload) ? {
                     figure_media: Array.isArray(payload.figure_media)
                         ? payload.figure_media.map(({url, alt}) => ({url, alt})) : [],
                 } : {}),
@@ -6683,6 +6688,29 @@ span[style*="粗細"],
                         && checker === 'math4a_u01_source_contract')
                     || (payload.source_kind === 'gencode_promoted'
                         && ['math4a_u01_source_contract', 'math4a_u01_verified_answer_checker'].includes(checker))));
+        }
+
+        function isVerifiedMath4AU02Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            return Boolean(['gh_SpatialCoordinateSystem', 'gh_CoordinateRepresentationOfSpaceVectors',
+                'gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors',
+                'gh_LinearCombinationAndDivisionFormulaOfSpaceVectors'].includes(payload?.skill_id)
+                && Number.isInteger(source) && source >= 2101758 && source <= 2101797
+                && payload.component_id === 'src_' + source
+                && /^m4a_u02_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
+                && ((payload.source_kind === 'gencode_isolated_candidate'
+                        && checker === 'math4a_u02_source_contract')
+                    || (payload.source_kind === 'gencode_promoted'
+                        && ['math4a_u02_source_contract', 'math4a_u02_verified_answer_checker'].includes(checker))));
+        }
+
+        function isMath4AU02WritableGivenFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedMath4AU02Payload(payload)
+                && spec?.placement === 'stem_with_handwriting'
+                && spec?.handwriting_allowed === true
+                && Array.isArray(payload.figure_media) && payload.figure_media.length > 0);
         }
 
         function isMath4AU01WritableGivenFigure(payload) {
@@ -8371,7 +8399,7 @@ span[style*="粗細"],
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
-                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data)) {
+                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;

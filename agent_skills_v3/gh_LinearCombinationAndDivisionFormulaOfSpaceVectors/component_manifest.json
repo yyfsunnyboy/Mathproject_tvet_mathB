@@ -1,0 +1,161 @@
+{
+  "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 14,
+  "components": [
+    {
+      "component_id": "src_2101783",
+      "textbook_example_id": 2101783,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_plane_combination_with_unknown_coordinate",
+      "domain_operation": "m4a_u02_plane_combination_with_unknown_coordinate",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101783/generate.py"
+    },
+    {
+      "component_id": "src_2101786",
+      "textbook_example_id": 2101786,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_plane_combination_coefficients",
+      "domain_operation": "m4a_u02_plane_combination_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101786/generate.py"
+    },
+    {
+      "component_id": "src_2101784",
+      "textbook_example_id": 2101784,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_linear_combination_region_drawing",
+      "domain_operation": "m4a_u02_linear_combination_region_drawing",
+      "presentation_mode": "drawing",
+      "answer_type": "drawing",
+      "source_kind": "example",
+      "generate_py": "components/src_2101784/generate.py"
+    },
+    {
+      "component_id": "src_2101787",
+      "textbook_example_id": 2101787,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_linear_combination_area_ratio",
+      "domain_operation": "m4a_u02_linear_combination_area_ratio",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101787/generate.py"
+    },
+    {
+      "component_id": "src_2101785",
+      "textbook_example_id": 2101785,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_extension_by_distance_multiple",
+      "domain_operation": "m4a_u02_extension_by_distance_multiple",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101785/generate.py"
+    },
+    {
+      "component_id": "src_2101788",
+      "textbook_example_id": 2101788,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_midpoint_and_triangle_centroid",
+      "domain_operation": "m4a_u02_midpoint_and_triangle_centroid",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101788/generate.py"
+    },
+    {
+      "component_id": "src_2101789",
+      "textbook_example_id": 2101789,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_parameter_figure_statement",
+      "domain_operation": "m4a_u02_assessment_parameter_figure_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101789/generate.py"
+    },
+    {
+      "component_id": "src_2101791",
+      "textbook_example_id": 2101791,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_parameter_region_area",
+      "domain_operation": "m4a_u02_assessment_parameter_region_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101791/generate.py"
+    },
+    {
+      "component_id": "src_2101792",
+      "textbook_example_id": 2101792,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_internal_external_division",
+      "domain_operation": "m4a_u02_assessment_internal_external_division",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101792/generate.py"
+    },
+    {
+      "component_id": "src_2101793",
+      "textbook_example_id": 2101793,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_triangle_centroid",
+      "domain_operation": "m4a_u02_assessment_triangle_centroid",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101793/generate.py"
+    },
+    {
+      "component_id": "src_2101794",
+      "textbook_example_id": 2101794,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_cuboid_diagonal_division",
+      "domain_operation": "m4a_u02_assessment_cuboid_diagonal_division",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101794/generate.py"
+    },
+    {
+      "component_id": "src_2101795",
+      "textbook_example_id": 2101795,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_angle_bisector_combination",
+      "domain_operation": "m4a_u02_assessment_angle_bisector_combination",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101795/generate.py"
+    },
+    {
+      "component_id": "src_2101796",
+      "textbook_example_id": 2101796,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_cuboid_face_center_combination",
+      "domain_operation": "m4a_u02_assessment_cuboid_face_center_combination",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101796/generate.py"
+    },
+    {
+      "component_id": "src_2101797",
+      "textbook_example_id": 2101797,
+      "status": "verified",
+      "problem_type_id": "m4a_u02_assessment_ray_intersection_with_xy_plane",
+      "domain_operation": "m4a_u02_assessment_ray_intersection_with_xy_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101797/generate.py"
+    }
+  ]
+}

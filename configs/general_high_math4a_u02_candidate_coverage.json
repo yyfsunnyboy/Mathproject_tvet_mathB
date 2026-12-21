@@ -1,0 +1,1177 @@
+{
+  "schema": "math4a_u02_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學4A",
+  "chapter": "單元2 空間向量的坐標表示法",
+  "section": "2.空間向量的坐標表示法",
+  "stage1_snapshot": {
+    "path": "instance/u02_verified_source/verified-stage1.json",
+    "sha256": "ca050d8452444e36c37e8f19ba41e0875c9f33e6fdf8e7c87274658fe14fdb60",
+    "row_count": 40,
+    "figure_count": 10
+  },
+  "source": {
+    "docx_sha256": "48dd23c246aa2d506400dd65648da30d02b14a4e3805ac0521150b7d9018eeb9",
+    "pdf_sha256": "b6fbea8302fe3a8e8469bff32f0d4ae79a8ef5d1a16269e37094c7a361bc5c67"
+  },
+  "source_composition": {
+    "textbook_example": 10,
+    "in_class_practice": 11,
+    "chapter_end": 19,
+    "independent_true_false": 5,
+    "basic_exercises": 9,
+    "advanced_exercises": 5
+  },
+  "skills": {
+    "gh_SpatialCoordinateSystem": {
+      "basic": {
+        "m4a_u02_cuboid_vertex_coordinates": {
+          "examples": [
+            2101758,
+            2101762
+          ],
+          "operation": "m4a_u02_cuboid_vertex_coordinates",
+          "source_order": 1
+        },
+        "m4a_u02_cube_distance_and_vertex": {
+          "examples": [
+            2101759
+          ],
+          "operation": "m4a_u02_cube_distance_and_vertex",
+          "source_order": 3
+        },
+        "m4a_u02_equidistant_point_on_axis": {
+          "examples": [
+            2101760
+          ],
+          "operation": "m4a_u02_equidistant_point_on_axis",
+          "source_order": 5
+        },
+        "m4a_u02_triangle_median_length": {
+          "examples": [
+            2101761
+          ],
+          "operation": "m4a_u02_triangle_median_length",
+          "source_order": 7
+        }
+      },
+      "advanced": {
+        "m4a_u02_triangle_sides_and_classification": {
+          "examples": [
+            2101763
+          ],
+          "operation": "m4a_u02_triangle_sides_and_classification",
+          "source_order": 4
+        },
+        "m4a_u02_equilateral_triangle_coordinates": {
+          "examples": [
+            2101764
+          ],
+          "operation": "m4a_u02_equilateral_triangle_coordinates",
+          "source_order": 6
+        },
+        "m4a_u02_parallelogram_diagonal_midpoint": {
+          "examples": [
+            2101765
+          ],
+          "operation": "m4a_u02_parallelogram_diagonal_midpoint",
+          "source_order": 8
+        }
+      }
+    },
+    "gh_CoordinateRepresentationOfSpaceVectors": {
+      "basic": {
+        "m4a_u02_parallelogram_vector_fourth_vertex": {
+          "examples": [
+            2101773
+          ],
+          "operation": "m4a_u02_parallelogram_vector_fourth_vertex",
+          "source_order": 10
+        },
+        "m4a_u02_vector_length_and_endpoint": {
+          "examples": [
+            2101775
+          ],
+          "operation": "m4a_u02_vector_length_and_endpoint",
+          "source_order": 11
+        }
+      },
+      "advanced": {
+        "m4a_u02_position_vectors_from_cuboid": {
+          "examples": [
+            2101774
+          ],
+          "operation": "m4a_u02_position_vectors_from_cuboid",
+          "source_order": 9
+        }
+      }
+    },
+    "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors": {
+      "basic": {
+        "m4a_u02_two_vector_linear_operation_and_length": {
+          "examples": [
+            2101778
+          ],
+          "operation": "m4a_u02_two_vector_linear_operation_and_length",
+          "source_order": 13
+        }
+      },
+      "advanced": {
+        "m4a_u02_three_vector_linear_operation_and_length": {
+          "examples": [
+            2101776
+          ],
+          "operation": "m4a_u02_three_vector_linear_operation_and_length",
+          "source_order": 12
+        },
+        "m4a_u02_three_point_collinearity": {
+          "examples": [
+            2101777
+          ],
+          "operation": "m4a_u02_three_point_collinearity",
+          "source_order": 14
+        },
+        "m4a_u02_collinear_unknown_components": {
+          "examples": [
+            2101779
+          ],
+          "operation": "m4a_u02_collinear_unknown_components",
+          "source_order": 15
+        }
+      }
+    },
+    "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors": {
+      "basic": {
+        "m4a_u02_plane_combination_coefficients": {
+          "examples": [
+            2101786
+          ],
+          "operation": "m4a_u02_plane_combination_coefficients",
+          "source_order": 17
+        },
+        "m4a_u02_extension_by_distance_multiple": {
+          "examples": [
+            2101785
+          ],
+          "operation": "m4a_u02_extension_by_distance_multiple",
+          "source_order": 20
+        },
+        "m4a_u02_midpoint_and_triangle_centroid": {
+          "examples": [
+            2101788
+          ],
+          "operation": "m4a_u02_midpoint_and_triangle_centroid",
+          "source_order": 21
+        }
+      },
+      "advanced": {
+        "m4a_u02_plane_combination_with_unknown_coordinate": {
+          "examples": [
+            2101783
+          ],
+          "operation": "m4a_u02_plane_combination_with_unknown_coordinate",
+          "source_order": 16
+        },
+        "m4a_u02_linear_combination_area_ratio": {
+          "examples": [
+            2101787
+          ],
+          "operation": "m4a_u02_linear_combination_area_ratio",
+          "source_order": 19
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "source_id": 2101758,
+      "label": "例題1",
+      "source_order": 1,
+      "anchor_id": "general_4A_section_example_001_001",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "textbook_example",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=fd3f9210694ea8b8]",
+      "linked_example": null,
+      "operation": "m4a_u02_cuboid_vertex_coordinates",
+      "stage": "basic",
+      "stem_sha256": "b9c575419363202792ea22d3e66e3c3971b2518758bfb02112c11e481cd11620",
+      "solution_sha256": "52760fbdc73f245b74fb33f5c0a949d5236bd8261abc554296fee162b4243abf",
+      "figures": [
+        {
+          "file": "2101758-1.png",
+          "sha256": "2ff0fcd4fee12f1a98734241e2b5c3c494094eb260e2fe5d9bf2f534777eb022",
+          "source_page": 3,
+          "bbox": [
+            403.0,
+            430.0,
+            520.0,
+            558.0
+          ]
+        }
+      ]
+    },
+    "pr1": {
+      "source_id": 2101762,
+      "label": "隨堂練習1",
+      "source_order": 2,
+      "anchor_id": "general_4A_section_in_class_practice_001_002",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=757245af7785e8f0]",
+      "linked_example": "例題1",
+      "operation": "m4a_u02_cuboid_vertex_coordinates",
+      "stage": "basic",
+      "stem_sha256": "4742c878294dafcb1dd42bd1aaa986a65853f08e098afb4b82ca431a046b9715",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101762-1.png",
+          "sha256": "e9d05c0d9d0a9d7bdd452bf9da19b0dd3dd2d6c2e560144377888006b4f0781d",
+          "source_page": 4,
+          "bbox": [
+            348.0,
+            107.0,
+            518.0,
+            251.0
+          ]
+        }
+      ]
+    },
+    "ex2": {
+      "source_id": 2101759,
+      "label": "例題2",
+      "source_order": 3,
+      "anchor_id": "general_4A_section_example_002_003",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "textbook_example",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=9e54529b20be959d]",
+      "linked_example": null,
+      "operation": "m4a_u02_cube_distance_and_vertex",
+      "stage": "basic",
+      "stem_sha256": "e48d6002a739f6d88cd524e935b0f69b2f25916a26e26fb3b08cad0725f75f7b",
+      "solution_sha256": "5f8def190f0fc4d942be12422dc8928af969f1cb106d23cf926683808acf4a6f",
+      "figures": [
+        {
+          "file": "2101759-1.png",
+          "sha256": "6f5c5243ab3ad28943c4e26e82f45f5d0965e8ec79ffd2a88bbc4dc1cb1c295d",
+          "source_page": 5,
+          "bbox": [
+            398.0,
+            246.0,
+            515.0,
+            370.0
+          ]
+        }
+      ]
+    },
+    "pr2": {
+      "source_id": 2101763,
+      "label": "隨堂練習2",
+      "source_order": 4,
+      "anchor_id": "general_4A_section_in_class_practice_002_004",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=e231898f15e1a9d9]",
+      "linked_example": "例題2",
+      "operation": "m4a_u02_triangle_sides_and_classification",
+      "stage": "advanced",
+      "stem_sha256": "32026888a8ce16c975ab363fa5c9eeed6602f7a0be64948e316a11c77b9513ef",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "ex3": {
+      "source_id": 2101760,
+      "label": "例題3",
+      "source_order": 5,
+      "anchor_id": "general_4A_section_example_003_005",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "textbook_example",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=85e6d4249c0cd615]",
+      "linked_example": null,
+      "operation": "m4a_u02_equidistant_point_on_axis",
+      "stage": "basic",
+      "stem_sha256": "09d30d605d3b8b29346676d3c281c1abd837c72ee786f79a1623e4a229b9e87d",
+      "solution_sha256": "1f51ae98802f7991107f7266607eb28976e9318bb09f2bb6e2a3725efd962b7a",
+      "figures": []
+    },
+    "pr3": {
+      "source_id": 2101764,
+      "label": "隨堂練習3",
+      "source_order": 6,
+      "anchor_id": "general_4A_section_in_class_practice_003_006",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=c1871f689a089386]",
+      "linked_example": "例題3",
+      "operation": "m4a_u02_equilateral_triangle_coordinates",
+      "stage": "advanced",
+      "stem_sha256": "374a69251e8f0351dd32b930552605ed9e0a4c0a45eb20adeb4d78821eb7f327",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "ex4": {
+      "source_id": 2101761,
+      "label": "例題4",
+      "source_order": 7,
+      "anchor_id": "general_4A_section_example_004_007",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "textbook_example",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=23d42a2d15b6afe6]",
+      "linked_example": null,
+      "operation": "m4a_u02_triangle_median_length",
+      "stage": "basic",
+      "stem_sha256": "8eec7ee9e2fe55ea99a3d24e9462c2c69dc01405b45030df16854ccc6f86b27d",
+      "solution_sha256": "39565b97be391f25a5e8828ea6577467b6a36e43b8d4aa51bdce125eb43b5eac",
+      "figures": []
+    },
+    "pr4": {
+      "source_id": 2101765,
+      "label": "隨堂練習4",
+      "source_order": 8,
+      "anchor_id": "general_4A_section_in_class_practice_004_008",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=a67284907c5316d7]",
+      "linked_example": "例題4",
+      "operation": "m4a_u02_parallelogram_diagonal_midpoint",
+      "stage": "advanced",
+      "stem_sha256": "dff754303abf43d106bbe77eeddcafdbabcaefa36d98d8a9c998f7cb4e508d63",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "pr5": {
+      "source_id": 2101774,
+      "label": "隨堂練習5",
+      "source_order": 9,
+      "anchor_id": "general_4A_section_in_class_practice_005_009",
+      "skill_id": "gh_CoordinateRepresentationOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=e0819b83fe6d52cd]",
+      "linked_example": "例題5",
+      "operation": "m4a_u02_position_vectors_from_cuboid",
+      "stage": "advanced",
+      "stem_sha256": "2cb5e91797b7d5868d8f2d1fe454b925af1c8d1574887e909b8050905ac1115e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101774-1.png",
+          "sha256": "e5c7164e8e1e0277a28e2844009fd168329e6ea1bd31bc04a637b07ff7d4df65",
+          "source_page": 9,
+          "bbox": [
+            382.0,
+            106.0,
+            516.0,
+            214.0
+          ]
+        }
+      ]
+    },
+    "ex5": {
+      "source_id": 2101773,
+      "label": "例題5",
+      "source_order": 10,
+      "anchor_id": "general_4A_section_example_005_010",
+      "skill_id": "gh_CoordinateRepresentationOfSpaceVectors",
+      "source_type": "textbook_example",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=79280ea326d86a14]",
+      "linked_example": null,
+      "operation": "m4a_u02_parallelogram_vector_fourth_vertex",
+      "stage": "basic",
+      "stem_sha256": "b6fcbc2b1da4b0247449db7f9a21e8e972cf4d2f7bf84db082aefa0564868c4a",
+      "solution_sha256": "e39e987850991cfa3edec14ae2f8017dfdebb9e1db8fe055729439a77b68a673",
+      "figures": []
+    },
+    "pr6": {
+      "source_id": 2101775,
+      "label": "隨堂練習6",
+      "source_order": 11,
+      "anchor_id": "general_4A_section_in_class_practice_006_011",
+      "skill_id": "gh_CoordinateRepresentationOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=30533b915eb006f9]",
+      "linked_example": "例題5",
+      "operation": "m4a_u02_vector_length_and_endpoint",
+      "stage": "basic",
+      "stem_sha256": "9a1d991f7a3d9dbde7abe06dd7ef84eadc84eef5988adf7a999a9c8a3912bc12",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "ex6": {
+      "source_id": 2101776,
+      "label": "例題6",
+      "source_order": 12,
+      "anchor_id": "general_4A_section_example_006_012",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "textbook_example",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=0e0e504910fcdfde]",
+      "linked_example": null,
+      "operation": "m4a_u02_three_vector_linear_operation_and_length",
+      "stage": "advanced",
+      "stem_sha256": "ff8350e8f4d90e4a32376c8afcabf453f11fa3ca22fb27974c532a1f27a6e5e2",
+      "solution_sha256": "1045c8e68f887ad1dc7173c10528ec86d4eb2511ac03545e763fcac133f32bce",
+      "figures": []
+    },
+    "pr7": {
+      "source_id": 2101778,
+      "label": "隨堂練習7",
+      "source_order": 13,
+      "anchor_id": "general_4A_section_in_class_practice_007_013",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=0b7a87d546c06755]",
+      "linked_example": "例題7",
+      "operation": "m4a_u02_two_vector_linear_operation_and_length",
+      "stage": "basic",
+      "stem_sha256": "fe8979afffefe34aa482968a39de665f917568b1db7f014cff926c04e66d1993",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "ex7": {
+      "source_id": 2101777,
+      "label": "例題7",
+      "source_order": 14,
+      "anchor_id": "general_4A_section_example_007_014",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "textbook_example",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=70303b5746ddd782]",
+      "linked_example": null,
+      "operation": "m4a_u02_three_point_collinearity",
+      "stage": "advanced",
+      "stem_sha256": "538468e0762a8a02ee553d0151a086f6f7bf92ae3e037b18be195531c0358570",
+      "solution_sha256": "b6e4214163c7b44a887ea14926d15c4ebfb46b28640721e61911d0efe30c2c0f",
+      "figures": []
+    },
+    "pr8": {
+      "source_id": 2101779,
+      "label": "隨堂練習8",
+      "source_order": 15,
+      "anchor_id": "general_4A_section_in_class_practice_008_015",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=d965af6484c1ac7e]",
+      "linked_example": "例題7",
+      "operation": "m4a_u02_collinear_unknown_components",
+      "stage": "advanced",
+      "stem_sha256": "286b3cc00648ad9020bbb7bacf76f957d3080eaf376d378ee8ea5a824f4266dd",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "ex8": {
+      "source_id": 2101783,
+      "label": "例題8",
+      "source_order": 16,
+      "anchor_id": "general_4A_section_example_008_016",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "textbook_example",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=70ad48960021cad6]",
+      "linked_example": null,
+      "operation": "m4a_u02_plane_combination_with_unknown_coordinate",
+      "stage": "advanced",
+      "stem_sha256": "2efb8c4458ca3e96978bfb2f82c129e4dfa0fd5de75804477f8655b0b67c76d3",
+      "solution_sha256": "6eae0b053e323c1fcedf4959d21530a6e7b140470021cf2aa5bd39238f1d555b",
+      "figures": []
+    },
+    "pr9": {
+      "source_id": 2101786,
+      "label": "隨堂練習9",
+      "source_order": 17,
+      "anchor_id": "general_4A_section_in_class_practice_009_017",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=147887fbfe590348]",
+      "linked_example": "例題9",
+      "operation": "m4a_u02_plane_combination_coefficients",
+      "stage": "basic",
+      "stem_sha256": "a0083fab2eb1fbe0a580cdb6e9b81d7b4e64033ea0428d3affc398009dca3d23",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "ex9": {
+      "source_id": 2101784,
+      "label": "例題9",
+      "source_order": 18,
+      "anchor_id": "general_4A_section_example_009_018",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "textbook_example",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=300d519b8f249a91]",
+      "linked_example": null,
+      "operation": "m4a_u02_linear_combination_region_drawing",
+      "stage": "self_study",
+      "stem_sha256": "f7352a6060b8b7b8aa9ccdf358db31c00c26dbd0ccc55ecfa5654aad2340818d",
+      "solution_sha256": "9f93cc7f19b6a39e93d8507d9bcd15b439b862cbcee63ed692084edfc8091849",
+      "figures": []
+    },
+    "pr10": {
+      "source_id": 2101787,
+      "label": "隨堂練習10",
+      "source_order": 19,
+      "anchor_id": "general_4A_section_in_class_practice_010_019",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=76fab6e95854f227]",
+      "linked_example": "例題10",
+      "operation": "m4a_u02_linear_combination_area_ratio",
+      "stage": "advanced",
+      "stem_sha256": "27878a0a4113dcf067b0f7e6a8168b8cc885751ff9b243e2b1ac8736555e41fc",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101787-1.png",
+          "sha256": "c5f8c925f266efe060e849d76d3de80832dc69cf9b1eff50aad75099eb41f94c",
+          "source_page": 15,
+          "bbox": [
+            436.0,
+            630.0,
+            518.0,
+            709.0
+          ]
+        }
+      ]
+    },
+    "ex10": {
+      "source_id": 2101785,
+      "label": "例題10",
+      "source_order": 20,
+      "anchor_id": "general_4A_section_example_010_020",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "textbook_example",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=fb4caee56d242b08]",
+      "linked_example": null,
+      "operation": "m4a_u02_extension_by_distance_multiple",
+      "stage": "basic",
+      "stem_sha256": "2475386d9f1530fa852142ddbeedafd6d4d1528a5aa4fe8663263384fb104c5e",
+      "solution_sha256": "db50f9ce1bb45438b55beaa8b79e83dca34696f88c670826290cb63bcbc368e2",
+      "figures": [
+        {
+          "file": "2101785-1.png",
+          "sha256": "c18e46c1bd11229f16812ed9710907a777ff6dede062ba4fb8144a6a255eb2ce",
+          "source_page": 17,
+          "bbox": [
+            377.0,
+            108.0,
+            514.0,
+            200.0
+          ]
+        }
+      ]
+    },
+    "pr11": {
+      "source_id": 2101788,
+      "label": "隨堂練習11",
+      "source_order": 21,
+      "anchor_id": "general_4A_section_in_class_practice_011_021",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | dedupe=f2a713a5cd4ba99e]",
+      "linked_example": "例題10",
+      "operation": "m4a_u02_midpoint_and_triangle_centroid",
+      "stage": "basic",
+      "stem_sha256": "498cbfab7e5fb2c75505a676eadd4a0c81f1747d7818e2b955cc86edb1a71ebf",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101788-1.png",
+          "sha256": "abbbf595b475a5e98167798c2d5af31824cc612ab189fe7f973d6b210452d0f5",
+          "source_page": 17,
+          "bbox": [
+            374.0,
+            510.0,
+            523.0,
+            627.0
+          ]
+        }
+      ]
+    },
+    "tf1": {
+      "source_id": 2101766,
+      "label": "2習題 觀念澄清1",
+      "source_order": 22,
+      "anchor_id": "general_4A_section_exercise_001_022",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "chapter_exercise",
+      "source_description": "2習題 觀念澄清1 [source_type=chapter_exercise | dedupe=d33d72a1cc2f975b]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_projection_on_z_axis",
+      "stage": "assessment",
+      "stem_sha256": "c9724d42b69db118d7a1f725a689135f6cfe449ce8d93a226e53430600e4074e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "tf2": {
+      "source_id": 2101767,
+      "label": "2習題 觀念澄清2",
+      "source_order": 23,
+      "anchor_id": "general_4A_section_exercise_002_023",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "chapter_exercise",
+      "source_description": "2習題 觀念澄清2 [source_type=chapter_exercise | dedupe=d00f5b5d22d57aa7]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_projection_on_yz_plane",
+      "stage": "assessment",
+      "stem_sha256": "57cb9adfb5202af3bee91aac5fee7bae9216c134334123b61788bdebb0194fcb",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "tf3": {
+      "source_id": 2101768,
+      "label": "2習題 觀念澄清3",
+      "source_order": 24,
+      "anchor_id": "general_4A_section_exercise_003_024",
+      "skill_id": "gh_CoordinateRepresentationOfSpaceVectors",
+      "source_type": "chapter_exercise",
+      "source_description": "2習題 觀念澄清3 [source_type=chapter_exercise | dedupe=e60c193ccdb2fc9c]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_vector_coordinate_statement",
+      "stage": "assessment",
+      "stem_sha256": "898845a0e789e54902187a60c25e17c17873bf5f42f8f495820c7cb444a269b7",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "tf4": {
+      "source_id": 2101780,
+      "label": "2習題 觀念澄清4",
+      "source_order": 25,
+      "anchor_id": "general_4A_section_exercise_004_025",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "chapter_exercise",
+      "source_description": "2習題 觀念澄清4 [source_type=chapter_exercise | dedupe=2c31c2828e3a540c]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_parallel_vector_statement",
+      "stage": "assessment",
+      "stem_sha256": "f6feef1c1944aab71568866a99bf239a12ce9f1871760412778d46d7c2e4886c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "tf5": {
+      "source_id": 2101789,
+      "label": "2習題 觀念澄清5",
+      "source_order": 26,
+      "anchor_id": "general_4A_section_exercise_005_026",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "chapter_exercise",
+      "source_description": "2習題 觀念澄清5 [source_type=chapter_exercise | dedupe=11f7d887d17740b4]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_parameter_figure_statement",
+      "stage": "assessment",
+      "stem_sha256": "94c27595e4f505b5b53ae87b0c28210f154274a04b606b5091f9b4f3bbdd934d",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q1": {
+      "source_id": 2101769,
+      "label": "2習題 基礎題1",
+      "source_order": 27,
+      "anchor_id": "general_4A_section_exercise_001_027",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題1 [source_type=basic_exercise | dedupe=69b628d65fc71851]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_cuboid_vertices_from_edges",
+      "stage": "assessment",
+      "stem_sha256": "f334e9d3f29af89308cec336aa3c752f44b1b7eadaadc114972acf7af33c3c4b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101769-1.png",
+          "sha256": "a9fd99f91fc850b335f19781d15bc8975bc8941ca3958de24f585e66cfcdf395",
+          "source_page": 18,
+          "bbox": [
+            414.0,
+            390.0,
+            534.0,
+            491.0
+          ]
+        }
+      ]
+    },
+    "q2": {
+      "source_id": 2101770,
+      "label": "2習題 基礎題2",
+      "source_order": 28,
+      "anchor_id": "general_4A_section_exercise_002_028",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題2 [source_type=basic_exercise | dedupe=a6781b35af5ff80c]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_distance_to_axis_projection",
+      "stage": "assessment",
+      "stem_sha256": "1e90f7c6492a01eb71e3994df062f1ed80a75d03ae9d6bd64cb3907b25c407c9",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q3": {
+      "source_id": 2101771,
+      "label": "2習題 基礎題3",
+      "source_order": 29,
+      "anchor_id": "general_4A_section_exercise_003_029",
+      "skill_id": "gh_SpatialCoordinateSystem",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題3 [source_type=basic_exercise | dedupe=740fa92746a14881]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_axis_point_distance_multiple",
+      "stage": "assessment",
+      "stem_sha256": "4e7ca280b255989d830229b2c4208e0167f64796a8eca9d180e9a4c1dedb86f4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q4": {
+      "source_id": 2101772,
+      "label": "2習題 基礎題4",
+      "source_order": 30,
+      "anchor_id": "general_4A_section_exercise_004_030",
+      "skill_id": "gh_CoordinateRepresentationOfSpaceVectors",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題4 [source_type=basic_exercise | dedupe=db35dd45a6f6d22f]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_vector_from_given_length",
+      "stage": "assessment",
+      "stem_sha256": "8cc239f5bc243b783bf37df6ea336d7c8b2ade485b1b0bc1f14b30e0bd798671",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q5": {
+      "source_id": 2101781,
+      "label": "2習題 基礎題5",
+      "source_order": 31,
+      "anchor_id": "general_4A_section_exercise_005_031",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題5 [source_type=basic_exercise | dedupe=dd843647245c0ad0]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_vector_combination_length",
+      "stage": "assessment",
+      "stem_sha256": "0e0d2e918326069e511338838b4e0680361c60a66ecf3896b6bbfa1248465875",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q6": {
+      "source_id": 2101790,
+      "label": "2習題 基礎題6",
+      "source_order": 32,
+      "anchor_id": "general_4A_section_exercise_006_032",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題6 [source_type=basic_exercise | dedupe=a4d9bfe08d5b379e]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_collinear_point_on_coordinate_plane",
+      "stage": "assessment",
+      "stem_sha256": "6b72a7148e8a38fa9388171948f146d3726f269b5dbec6676b30a24151e65be6",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q7": {
+      "source_id": 2101791,
+      "label": "2習題 基礎題7",
+      "source_order": 33,
+      "anchor_id": "general_4A_section_exercise_007_033",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題7 [source_type=basic_exercise | dedupe=955189e31c733267]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_parameter_region_area",
+      "stage": "assessment",
+      "stem_sha256": "4d7cf99cce01e254f18c13a6edfa30ef76739b502783b61fe32081d24872d8fc",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q8": {
+      "source_id": 2101792,
+      "label": "2習題 基礎題8",
+      "source_order": 34,
+      "anchor_id": "general_4A_section_exercise_008_034",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題8 [source_type=basic_exercise | dedupe=12b50c4fa4225455]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_internal_external_division",
+      "stage": "assessment",
+      "stem_sha256": "0259f94b9aa01e3e660aa53893fd2bfa4c9ea47e453cb154a7d95fdebae0abbf",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q9": {
+      "source_id": 2101793,
+      "label": "2習題 基礎題9",
+      "source_order": 35,
+      "anchor_id": "general_4A_section_exercise_009_035",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "basic_exercise",
+      "source_description": "2習題 基礎題9 [source_type=basic_exercise | dedupe=786f0fbb4b7310e2]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_triangle_centroid",
+      "stage": "assessment",
+      "stem_sha256": "178fa3b4d5d1227cf3c84dc7aa151d3a45edddb2de8e032f9ab1570eeaaf7d72",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q10": {
+      "source_id": 2101782,
+      "label": "2習題 進階題10",
+      "source_order": 36,
+      "anchor_id": "general_4A_section_advanced_exercise_010_036",
+      "skill_id": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "source_type": "advanced_exercise",
+      "source_description": "2習題 進階題10 [source_type=advanced_exercise | dedupe=5a0c27d4a7759055]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_opposite_vector_with_length",
+      "stage": "assessment",
+      "stem_sha256": "ab2d85c40dd1680a00b0a3ca0a07cb40f88a7de06fe7841bc3ceace2164ed372",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q11": {
+      "source_id": 2101794,
+      "label": "2習題 進階題11",
+      "source_order": 37,
+      "anchor_id": "general_4A_section_advanced_exercise_011_037",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "advanced_exercise",
+      "source_description": "2習題 進階題11 [source_type=advanced_exercise | dedupe=7ece7877d78e109b]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_cuboid_diagonal_division",
+      "stage": "assessment",
+      "stem_sha256": "b2d0aafd9a7253412c3d865e4d1f78df78512b92532de37198de030f2076ed71",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101794-1.png",
+          "sha256": "889a7f25c56f51f84fd41ec916bab64d686ff69325dfbf32e09d2047774623cd",
+          "source_page": 20,
+          "bbox": [
+            420.0,
+            248.0,
+            533.0,
+            373.0
+          ]
+        }
+      ]
+    },
+    "q12": {
+      "source_id": 2101795,
+      "label": "2習題 進階題12",
+      "source_order": 38,
+      "anchor_id": "general_4A_section_advanced_exercise_012_038",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "advanced_exercise",
+      "source_description": "2習題 進階題12 [source_type=advanced_exercise | dedupe=c1e467a4cda977c6]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_angle_bisector_combination",
+      "stage": "assessment",
+      "stem_sha256": "d3e59e41e5ce58afc23ffb762864ed60a00008e95f7d16c59bc76df17792ac23",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    },
+    "q13": {
+      "source_id": 2101796,
+      "label": "2習題 進階題13",
+      "source_order": 39,
+      "anchor_id": "general_4A_section_advanced_exercise_013_039",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "advanced_exercise",
+      "source_description": "2習題 進階題13 [source_type=advanced_exercise | dedupe=e7a711128d20d4d9]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_cuboid_face_center_combination",
+      "stage": "assessment",
+      "stem_sha256": "5fc1a0b37659658336e70cf4ab48d71cdeb953f8c9ce2925146ad6f3d974f786",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101796-1.png",
+          "sha256": "62410f89ab810ae6d5c3d2a0bfabdab5b6bb4cf43cd1ab507d03ef146d2b3194",
+          "source_page": 20,
+          "bbox": [
+            425.0,
+            487.0,
+            533.0,
+            610.0
+          ]
+        }
+      ]
+    },
+    "q14": {
+      "source_id": 2101797,
+      "label": "2習題 進階題14",
+      "source_order": 40,
+      "anchor_id": "general_4A_section_advanced_exercise_014_040",
+      "skill_id": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "source_type": "advanced_exercise",
+      "source_description": "2習題 進階題14 [source_type=advanced_exercise | dedupe=1c65687d44f3c769]",
+      "linked_example": null,
+      "operation": "m4a_u02_assessment_ray_intersection_with_xy_plane",
+      "stage": "assessment",
+      "stem_sha256": "70cd6b9e92f42ffcaafc932031af602b237bd2f0d1c5ffd5fc61f10e4f1babec",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": []
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101766,
+      "skill": "gh_SpatialCoordinateSystem",
+      "type": "m4a_u02_assessment_projection_on_z_axis",
+      "mastery_type": "m4a_u02_assessment_projection_on_z_axis",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "2習題 觀念澄清1",
+      "category": "independent_true_false"
+    },
+    {
+      "example": 2101767,
+      "skill": "gh_SpatialCoordinateSystem",
+      "type": "m4a_u02_assessment_projection_on_yz_plane",
+      "mastery_type": "m4a_u02_assessment_projection_on_yz_plane",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "2習題 觀念澄清2",
+      "category": "independent_true_false"
+    },
+    {
+      "example": 2101768,
+      "skill": "gh_CoordinateRepresentationOfSpaceVectors",
+      "type": "m4a_u02_assessment_vector_coordinate_statement",
+      "mastery_type": "m4a_u02_assessment_vector_coordinate_statement",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "2習題 觀念澄清3",
+      "category": "independent_true_false"
+    },
+    {
+      "example": 2101780,
+      "skill": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "type": "m4a_u02_assessment_parallel_vector_statement",
+      "mastery_type": "m4a_u02_assessment_parallel_vector_statement",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "2習題 觀念澄清4",
+      "category": "independent_true_false"
+    },
+    {
+      "example": 2101789,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_parameter_figure_statement",
+      "mastery_type": "m4a_u02_assessment_parameter_figure_statement",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "2習題 觀念澄清5",
+      "category": "independent_true_false"
+    },
+    {
+      "example": 2101769,
+      "skill": "gh_SpatialCoordinateSystem",
+      "type": "m4a_u02_assessment_cuboid_vertices_from_edges",
+      "mastery_type": "m4a_u02_assessment_cuboid_vertices_from_edges",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "2習題 基礎題1",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101770,
+      "skill": "gh_SpatialCoordinateSystem",
+      "type": "m4a_u02_assessment_distance_to_axis_projection",
+      "mastery_type": "m4a_u02_assessment_distance_to_axis_projection",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "2習題 基礎題2",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101771,
+      "skill": "gh_SpatialCoordinateSystem",
+      "type": "m4a_u02_assessment_axis_point_distance_multiple",
+      "mastery_type": "m4a_u02_assessment_axis_point_distance_multiple",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "2習題 基礎題3",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101772,
+      "skill": "gh_CoordinateRepresentationOfSpaceVectors",
+      "type": "m4a_u02_assessment_vector_from_given_length",
+      "mastery_type": "m4a_u02_assessment_vector_from_given_length",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "2習題 基礎題4",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101781,
+      "skill": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "type": "m4a_u02_assessment_vector_combination_length",
+      "mastery_type": "m4a_u02_assessment_vector_combination_length",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "2習題 基礎題5",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101790,
+      "skill": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "type": "m4a_u02_assessment_collinear_point_on_coordinate_plane",
+      "mastery_type": "m4a_u02_assessment_collinear_point_on_coordinate_plane",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "2習題 基礎題6",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101791,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_parameter_region_area",
+      "mastery_type": "m4a_u02_assessment_parameter_region_area",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "2習題 基礎題7",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101792,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_internal_external_division",
+      "mastery_type": "m4a_u02_assessment_internal_external_division",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "2習題 基礎題8",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101793,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_triangle_centroid",
+      "mastery_type": "m4a_u02_assessment_triangle_centroid",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "2習題 基礎題9",
+      "category": "basic_exercise"
+    },
+    {
+      "example": 2101782,
+      "skill": "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors",
+      "type": "m4a_u02_assessment_opposite_vector_with_length",
+      "mastery_type": "m4a_u02_assessment_opposite_vector_with_length",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "2習題 進階題10",
+      "category": "advanced_exercise"
+    },
+    {
+      "example": 2101794,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_cuboid_diagonal_division",
+      "mastery_type": "m4a_u02_assessment_cuboid_diagonal_division",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "2習題 進階題11",
+      "category": "advanced_exercise"
+    },
+    {
+      "example": 2101795,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_angle_bisector_combination",
+      "mastery_type": "m4a_u02_assessment_angle_bisector_combination",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "2習題 進階題12",
+      "category": "advanced_exercise"
+    },
+    {
+      "example": 2101796,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_cuboid_face_center_combination",
+      "mastery_type": "m4a_u02_assessment_cuboid_face_center_combination",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "2習題 進階題13",
+      "category": "advanced_exercise"
+    },
+    {
+      "example": 2101797,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_assessment_ray_intersection_with_xy_plane",
+      "mastery_type": "m4a_u02_assessment_ray_intersection_with_xy_plane",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "2習題 進階題14",
+      "category": "advanced_exercise"
+    }
+  ],
+  "self_study": [
+    {
+      "example": 2101784,
+      "skill": "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors",
+      "type": "m4a_u02_linear_combination_region_drawing",
+      "source_order": 18,
+      "records_skill_mastery": false,
+      "graded": false,
+      "fixed_original": true,
+      "reason": "徒手作圖題：三個參數範圍的區域須由學生作圖，保留經核對的教材原題作為作圖參考，不自動評分，也不宣稱可重出。"
+    }
+  ],
+  "denominators": {
+    "gh_SpatialCoordinateSystem": {
+      "source_count": 13,
+      "learning_problem_types": 7,
+      "basic_problem_types": 4,
+      "advanced_problem_types": 3,
+      "mastery_denominator": 7,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_CoordinateRepresentationOfSpaceVectors": {
+      "source_count": 5,
+      "learning_problem_types": 3,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 1,
+      "mastery_denominator": 3,
+      "assessment_positions": 2,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_AdditionSubtractionAndScalarMultiplicationOfSpaceVectors": {
+      "source_count": 8,
+      "learning_problem_types": 4,
+      "basic_problem_types": 1,
+      "advanced_problem_types": 3,
+      "mastery_denominator": 4,
+      "assessment_positions": 4,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_LinearCombinationAndDivisionFormulaOfSpaceVectors": {
+      "source_count": 14,
+      "learning_problem_types": 5,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 5,
+      "assessment_positions": 8,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": [
+        2101784
+      ]
+    }
+  },
+  "variant_pool": {
+    "assessment_uses_same_variant_pool": true,
+    "scaffolding": [
+      "basic",
+      "advanced"
+    ],
+    "chapter_regeneration": "current_item_only",
+    "chapter_changes_mastery": false,
+    "chapter_total_score": false
+  },
+  "fixed_originals": {
+    "ex9": "徒手作圖題：三個參數範圍的區域須由學生作圖，保留經核對的教材原題作為作圖參考，不自動評分，也不宣稱可重出。"
+  },
+  "boundary_notes": {
+    "zero_vector": "零向量的長度為0，沒有方向。進階題10要求與給定向量方向相反，因此變題只使用非零向量；隨堂練習10與例題9的條件明定兩個不平行的非零向量，線性組合的區域才有正面積。零向量與任何向量的分量成比例，判斷平行時不把零向量當成有方向的平行向量。",
+    "collinear": "例題7、隨堂練習8、基礎題6以兩向量是否為倍數判斷三點共線。例題7的變題同時包含共線與不共線；隨堂練習8若已知兩點重合，直線不唯一，變題排除重合。基礎題6若直線與xz平面平行且不相交，交點不存在，變題要求直線在y方向的分量不為0。",
+    "nonexistent": "基礎題3與基礎題4在距離平方小於已知分量平方和時沒有實數解；變題只產生兩個相異實數解，並以邊界檢查確認距離條件可達成。進階題14若光束與xy平面平行，交點不存在；變題要求光束方向的z分量不為0，且交點位於由A朝B的射線上。例題8與隨堂練習9要求兩個基底向量不平行，否則係數不唯一或不存在。"
+  }
+}

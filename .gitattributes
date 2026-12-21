@@ -21,3 +21,6 @@ core/domain/promoted/math3a_u10_linear_systems/** text eol=lf
 
 # Math4A unit 1 release-candidate package digests cover exact package bytes.
 core/domain/promoted/math4a_u01_space_concepts/** text eol=lf
+
+# Math4A unit 2 release-candidate package digests cover exact package bytes.
+core/domain/promoted/math4a_u02_space_vector_coordinates/** text eol=lf
