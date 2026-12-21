@@ -1,0 +1,62 @@
+{
+  "skill_id": "gh_LineToLineRelationships",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 5,
+  "components": [
+    {
+      "component_id": "src_2101731",
+      "textbook_example_id": 2101731,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_skew_lines_among_choices",
+      "domain_operation": "m4a_u01_skew_lines_among_choices",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101731/generate.py"
+    },
+    {
+      "component_id": "src_2101732",
+      "textbook_example_id": 2101732,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_skew_lines_among_choices",
+      "domain_operation": "m4a_u01_skew_lines_among_choices",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101732/generate.py"
+    },
+    {
+      "component_id": "src_2101733",
+      "textbook_example_id": 2101733,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_tf_parallel_to_same_line",
+      "domain_operation": "m4a_u01_tf_parallel_to_same_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101733/generate.py"
+    },
+    {
+      "component_id": "src_2101734",
+      "textbook_example_id": 2101734,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_tf_skew_definition",
+      "domain_operation": "m4a_u01_tf_skew_definition",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101734/generate.py"
+    },
+    {
+      "component_id": "src_2101736",
+      "textbook_example_id": 2101736,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_cube_edges_skew_to_diagonal",
+      "domain_operation": "m4a_u01_assessment_cube_edges_skew_to_diagonal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101736/generate.py"
+    }
+  ]
+}

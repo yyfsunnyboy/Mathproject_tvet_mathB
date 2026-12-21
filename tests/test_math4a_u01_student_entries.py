@@ -156,6 +156,13 @@ def test_s7_self_study_entry_keeps_two_figures_and_does_not_grade(student):
     result = client.post("/check_answer", json={**_ids(question), "answer": "[drawing]"})
     assert result.status_code == 200
     assert result.get_json()["graded"] is False
+    page = client.get("/practice/gh_ThreePerpendicularsTheorem")
+    assert page.status_code == 200
+    html = page.get_data(as_text=True)
+    assert 'id="math4a-u01-self-study-link"' in html
+    assert "component_id=src_2101750" in html
+    linked = client.get("/practice/gh_ThreePerpendicularsTheorem", query_string={"component_id": "src_2101750"})
+    assert linked.status_code == 200
 
 
 def test_skill_grading_correct_wrong_equivalent_missing(student):

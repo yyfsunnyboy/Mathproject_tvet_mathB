@@ -3341,7 +3341,16 @@ def practice(skill_id):
 
     original_row = next((row for row in textbook_rows if row.id == selected_math2_original), None)
     practice_crumbs = skill_breadcrumbs(skill_id, skill_ch_name, original_row)
+    math4a_u01_self_study_url = None
+    if skill_id == "gh_ThreePerpendicularsTheorem":
+        from core.math4a_u01_candidate_runtime import catalog as math4a_u01_catalog
+
+        if math4a_u01_catalog():
+            math4a_u01_self_study_url = url_for(
+                "practice.practice", skill_id=skill_id, component_id="src_2101750"
+            )
     return render_template('index.html',
+                           math4a_u01_self_study_url=math4a_u01_self_study_url,
                            practice_crumbs=practice_crumbs,
                            b1_stages=stages,
                            b1_active_stage=active_stage,

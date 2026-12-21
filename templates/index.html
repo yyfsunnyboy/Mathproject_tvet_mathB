@@ -3691,6 +3691,11 @@ span[style*="粗細"],
                 {% if math2_original_links %}
                     {% include '_math2_classroom_original_links.html' %}
                 {% endif %}
+                {% if math4a_u01_self_study_url %}
+                <p class="math4a-u01-self-study">
+                    <a id="math4a-u01-self-study-link" href="{{ math4a_u01_self_study_url }}">隨堂練習7：三視圖徒手作圖（自學，不自動評分）</a>
+                </p>
+                {% endif %}
                 {% if b1_stages %}
                 <section id="b1-stage-panel" class="b1-stage-toolbar" aria-label="練習分段"
                          data-review="{{ b1_review_stage }}" data-stages='{{ b1_stages | tojson | forceescape }}'>
@@ -6674,9 +6679,10 @@ span[style*="粗細"],
                 && Number.isInteger(source) && source >= 2101731 && source <= 2101757
                 && payload.component_id === 'src_' + source
                 && /^m4a_u01_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
-                && (payload.source_kind === 'gencode_isolated_candidate'
-                    || payload.source_kind === 'gencode_promoted')
-                && checker === 'math4a_u01_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate'
+                        && checker === 'math4a_u01_source_contract')
+                    || (payload.source_kind === 'gencode_promoted'
+                        && ['math4a_u01_source_contract', 'math4a_u01_verified_answer_checker'].includes(checker))));
         }
 
         function isMath4AU01WritableGivenFigure(payload) {

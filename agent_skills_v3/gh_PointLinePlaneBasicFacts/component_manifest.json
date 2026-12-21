@@ -1,0 +1,18 @@
+{
+  "skill_id": "gh_PointLinePlaneBasicFacts",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 1,
+  "components": [
+    {
+      "component_id": "src_2101735",
+      "textbook_example_id": 2101735,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_tf_parallel_lines_determine_plane",
+      "domain_operation": "m4a_u01_tf_parallel_lines_determine_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101735/generate.py"
+    }
+  ]
+}

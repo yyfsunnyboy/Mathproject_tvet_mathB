@@ -1,0 +1,128 @@
+{
+  "skill_id": "gh_LineToPlaneRelationships",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 11,
+  "components": [
+    {
+      "component_id": "src_2101737",
+      "textbook_example_id": 2101737,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_line_perpendicular_plane_distance",
+      "domain_operation": "m4a_u01_line_perpendicular_plane_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101737/generate.py"
+    },
+    {
+      "component_id": "src_2101739",
+      "textbook_example_id": 2101739,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_line_perpendicular_plane_distance",
+      "domain_operation": "m4a_u01_line_perpendicular_plane_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101739/generate.py"
+    },
+    {
+      "component_id": "src_2101738",
+      "textbook_example_id": 2101738,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_regular_tetrahedron_height",
+      "domain_operation": "m4a_u01_regular_tetrahedron_height",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101738/generate.py"
+    },
+    {
+      "component_id": "src_2101740",
+      "textbook_example_id": 2101740,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_square_pyramid_height",
+      "domain_operation": "m4a_u01_square_pyramid_height",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101740/generate.py"
+    },
+    {
+      "component_id": "src_2101741",
+      "textbook_example_id": 2101741,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_tf_perpendicular_to_same_plane",
+      "domain_operation": "m4a_u01_tf_perpendicular_to_same_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101741/generate.py"
+    },
+    {
+      "component_id": "src_2101742",
+      "textbook_example_id": 2101742,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_tf_unique_parallel_line",
+      "domain_operation": "m4a_u01_tf_unique_parallel_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101742/generate.py"
+    },
+    {
+      "component_id": "src_2101751",
+      "textbook_example_id": 2101751,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_cuboid_face_diagonal",
+      "domain_operation": "m4a_u01_assessment_cuboid_face_diagonal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101751/generate.py"
+    },
+    {
+      "component_id": "src_2101745",
+      "textbook_example_id": 2101745,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_tetrahedron_height_equal_lateral",
+      "domain_operation": "m4a_u01_assessment_tetrahedron_height_equal_lateral",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101745/generate.py"
+    },
+    {
+      "component_id": "src_2101754",
+      "textbook_example_id": 2101754,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_square_face_area",
+      "domain_operation": "m4a_u01_assessment_square_face_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101754/generate.py"
+    },
+    {
+      "component_id": "src_2101755",
+      "textbook_example_id": 2101755,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_cube_midpoint_distance",
+      "domain_operation": "m4a_u01_assessment_cube_midpoint_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101755/generate.py"
+    },
+    {
+      "component_id": "src_2101757",
+      "textbook_example_id": 2101757,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_spatial_pythagorean_triangle_area",
+      "domain_operation": "m4a_u01_assessment_spatial_pythagorean_triangle_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101757/generate.py"
+    }
+  ]
+}

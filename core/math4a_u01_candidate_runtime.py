@@ -1,4 +1,4 @@
-"""Isolated Math4A unit 1 candidate runtime. It is not a released profile."""
+"""Math4A unit 1 isolated candidate, or source-bound runtime after authorized release."""
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -9,8 +9,13 @@ from flask import current_app, g, has_app_context
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE_PATH = ROOT / "configs/general_high_math4a_u01_candidate_coverage.json"
 COVERAGE = json.loads(COVERAGE_PATH.read_text(encoding="utf-8"))
+RELEASE_PROFILE = ROOT / "configs/general_high_math4a_u01_release_profile.json"
 SKILLS = frozenset(COVERAGE["skills"])
 SNAPSHOT = ROOT / COVERAGE["stage1_snapshot"]["path"]
+DOMAIN = "general_high.math4a_space_concepts"
+SELF_STUDY_ID = 2101750
+PROMOTED_CHECKER = "math4a_u01_verified_answer_checker"
+SOURCE_CHECKER = "math4a_u01_source_contract"
 
 
 def enabled():
@@ -34,12 +39,71 @@ def enabled():
     )
 
 
+def _released_runtime():
+    from core.registry.domain_operation_registry import get_domain_spec
+    from core.registry.taxonomy_registry import get_confirmed_skill_binding
+
+    if get_domain_spec(DOMAIN) is None or any(
+            (get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key") != DOMAIN for skill in SKILLS):
+        return None
+    from core.domain.promoted.math4a_u01_space_concepts.domain import PINS, _load_figures, _resolve_source
+    from models import TextbookExample
+
+    profile = json.loads(RELEASE_PROFILE.read_text(encoding="utf8"))
+    if (profile.get("status") != "released" or set(profile["skills"]) != SKILLS or len(profile["worksheet"]) != 14
+            or (profile["curriculum"], profile["volume"], profile["unit"]) != (
+                PINS["curriculum"], PINS["volume"], PINS["chapter"])):
+        return None
+    pins = PINS["sources"]
+    if len(pins) != 27 or sum(len(pin["figure_sha256"]) for pin in pins.values()) != 23:
+        return None
+    planned = []
+    for skill, stages in profile["skills"].items():
+        for stage in ("basic", "advanced"):
+            planned.extend((sid, skill, spec["operation"]) for spec in stages[stage].values() for sid in spec["examples"])
+    for index, slot in enumerate(profile["worksheet"], start=14):
+        if (slot["records_skill_mastery"] is not False or slot["source_order"] != index
+                or pins[str(slot["example"])]["source_order"] != index):
+            return None
+        planned.append((slot["example"], slot["skill"], slot["type"]))
+    study = profile.get("self_study") or []
+    if [item.get("example") for item in study] != [SELF_STUDY_ID] or study[0].get("records_skill_mastery") is not False:
+        return None
+    planned.append((SELF_STUDY_ID, study[0]["skill"], study[0]["type"]))
+    if (len(planned) != 27 or {str(sid) for sid, _, _ in planned} != set(pins)
+            or any(pins[str(sid)]["skill"] != skill or pins[str(sid)]["operation"] != op for sid, skill, op in planned)
+            or any(str(sid) == str(SELF_STUDY_ID) for sid, _, _ in planned[:-1])):
+        return None
+    rows = TextbookExample.query.filter_by(
+        source_curriculum=PINS["curriculum"], source_volume=PINS["volume"], source_chapter=PINS["chapter"]
+    ).all()
+    if len(rows) != 27 or {str(row.id) for row in rows} != set(pins):
+        return None
+    for row in rows:
+        _source, pin, _anchor, assets = _resolve_source(row.id)
+        _load_figures(pin, assets)
+    profile["isolated_math4a_u01_candidate"] = True
+    profile["reviewed_math4a_u01_release"] = True
+    return None, profile, {int(sid): pin["builder_key"] for sid, pin in pins.items()}
+
+
 def _verified_runtime():
-    if not enabled():
+    if not has_app_context():
+        return None
+    isolated = enabled()
+    release = (not current_app.testing and not current_app.config.get("MATH4A_U01_ISOLATED_CANDIDATE")) or (
+        isolated and current_app.config.get("MATH4A_U01_RELEASE_SMOKE") is True)
+    if not isolated and not release:
         return None
     if "math4a_u01_runtime" in g:
         return g.math4a_u01_runtime
     g.math4a_u01_runtime = None
+    if release:
+        try:
+            g.math4a_u01_runtime = _released_runtime()
+        except (OSError, ValueError, TypeError, LookupError, KeyError):
+            current_app.logger.exception("Math4A unit 1 release provenance check failed")
+        return g.math4a_u01_runtime
     from agent_domains_candidate.math4a_u01_space_concepts.binding import ReviewedBinding
     from core.question_image_assets import parse_notes_dict
     from models import TextbookExample
@@ -107,19 +171,51 @@ def staged(skill):
     return routes, operations
 
 
+def _source_plan(profile, key, sid):
+    if profile.get("reviewed_math4a_u01_release"):
+        from core.domain.promoted.math4a_u01_space_concepts.domain import PINS
+
+        pin = PINS["sources"].get(str(sid))
+        if not pin:
+            return None
+        return {"skill_id": pin["skill"], "operation": pin["operation"]}
+    return COVERAGE["sources"].get(key)
+
+
+def _released_question(sid, skill, operation, seed):
+    from core.gencode.registered_operation_dispatch import dispatch_registered_operation
+
+    _, result = dispatch_registered_operation(
+        DOMAIN, operation, seed=seed, constraints={"source_id": sid, "skill_id": skill}
+    )
+    result["publication_status"] = "released"
+    result["runtime_enabled"] = True
+    return result
+
+
 def self_study_question(seed=0):
     """S7 remains available as an ungraded original, outside mastery denominators."""
     loaded = _verified_runtime()
     if not loaded:
-        raise ValueError("Math4A unit 1 isolated candidate unavailable")
-    return loaded[0].build_local("pr7", seed)
+        raise ValueError("Math4A unit 1 source-bound runtime unavailable")
+    binding, profile, _by_id = loaded
+    if profile.get("reviewed_math4a_u01_release"):
+        from core.domain.promoted.math4a_u01_space_concepts.domain import PINS
+
+        pin = PINS["sources"][str(SELF_STUDY_ID)]
+        question = _released_question(SELF_STUDY_ID, pin["skill"], pin["operation"], seed)
+    else:
+        question = binding.build_local("pr7", seed)
+    question["practice_stage"] = "self_study"
+    question["records_skill_mastery"] = False
+    return question
 
 
 def generate(skill, component, seed, *, operation=None):
     loaded = _verified_runtime() if skill in SKILLS else None
     if not loaded or not isinstance(component, str) or not component.startswith("src_"):
-        raise ValueError("Math4A unit 1 isolated candidate unavailable")
-    binding, _profile, by_id = loaded
+        raise ValueError("Math4A unit 1 source-bound runtime unavailable")
+    binding, profile, by_id = loaded
     try:
         sid = int(component.removeprefix("src_"))
     except ValueError as exc:
@@ -127,10 +223,13 @@ def generate(skill, component, seed, *, operation=None):
     key = by_id.get(sid)
     if not key or component != f"src_{sid}":
         raise ValueError("Math4A unit 1 source outside pinned scope")
-    pin = COVERAGE["sources"][key]
-    if skill != pin["skill_id"] or (operation is not None and operation != pin["operation"]):
+    pin = _source_plan(profile, key, sid)
+    if not pin or skill != pin["skill_id"] or (operation is not None and operation != pin["operation"]):
         raise ValueError("Math4A unit 1 operation ownership mismatch")
-    question = binding.build_local(key, 0 if seed is None else seed)
+    if profile.get("reviewed_math4a_u01_release"):
+        question = _released_question(sid, skill, pin["operation"], 0 if seed is None else seed)
+    else:
+        question = binding.build_local(key, 0 if seed is None else seed)
     if key == "pr7":
         question["practice_stage"] = "self_study"
         question["records_skill_mastery"] = False
@@ -155,28 +254,43 @@ def is_verified_question(question):
     key = loaded[2].get(sid)
     if not key:
         return False
-    pin = COVERAGE["sources"][key]
-    return (
-        question.get("component_id") == f"src_{sid}"
+    pin = _source_plan(loaded[1], key, sid)
+    checker = (question.get("answer_contract") or {}).get("checker_key")
+    expected_checker = PROMOTED_CHECKER if loaded[1].get("reviewed_math4a_u01_release") else SOURCE_CHECKER
+    return bool(
+        pin
+        and question.get("component_id") == f"src_{sid}"
         and question.get("skill_id") == pin["skill_id"]
         and question.get("problem_type_id") == pin["operation"]
-        and (question.get("answer_contract") or {}).get("checker_key") == "math4a_u01_source_contract"
+        and checker == expected_checker
     )
 
 
 def grade(question, submitted):
     if not is_verified_question(question):
         return None
-    from agent_domains_candidate.math4a_u01_space_concepts.checkers import grade_details
+    loaded = _verified_runtime()
+    if loaded[1].get("reviewed_math4a_u01_release"):
+        from core.domain.promoted.math4a_u01_space_concepts.domain import grade_verified_details
 
-    if question.get("graded") is False:
+        try:
+            verdict, parts = grade_verified_details(question, submitted)
+        except (OSError, TypeError, LookupError, ValueError):
+            return None
+    else:
+        from agent_domains_candidate.math4a_u01_space_concepts.checkers import grade_details
+
+        if question.get("graded") is False:
+            verdict, parts = None, []
+        else:
+            verdict, parts = grade_details(question, submitted)
+    if question.get("graded") is False or question.get("textbook_example_id") == SELF_STUDY_ID:
         return {
             "correct": None,
             "graded": False,
             "per_part_results": [],
             "result": "本題為徒手作圖，保留自學，不自動評分。",
         }
-    verdict, parts = grade_details(question, submitted)
     missing = any(part.get("reason") == "missing_part" for part in parts)
     if verdict:
         message = "答對了！"

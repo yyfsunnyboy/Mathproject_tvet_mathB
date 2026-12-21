@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_ThreePerpendicularsTheorem",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2101746",
+      "textbook_example_id": 2101746,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_three_perpendiculars_forward",
+      "domain_operation": "m4a_u01_three_perpendiculars_forward",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101746/generate.py"
+    },
+    {
+      "component_id": "src_2101748",
+      "textbook_example_id": 2101748,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_three_perpendiculars_reverse_height",
+      "domain_operation": "m4a_u01_three_perpendiculars_reverse_height",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101748/generate.py"
+    },
+    {
+      "component_id": "src_2101747",
+      "textbook_example_id": 2101747,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_three_perpendiculars_nearest_wall",
+      "domain_operation": "m4a_u01_three_perpendiculars_nearest_wall",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101747/generate.py"
+    },
+    {
+      "component_id": "src_2101749",
+      "textbook_example_id": 2101749,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_three_perpendiculars_nearest_semicircle",
+      "domain_operation": "m4a_u01_three_perpendiculars_nearest_semicircle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101749/generate.py"
+    },
+    {
+      "component_id": "src_2101750",
+      "textbook_example_id": 2101750,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_three_view_drawing_reference",
+      "domain_operation": "m4a_u01_three_view_drawing_reference",
+      "presentation_mode": "drawing",
+      "answer_type": "drawing",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101750/generate.py"
+    },
+    {
+      "component_id": "src_2101753",
+      "textbook_example_id": 2101753,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_three_perpendiculars_along_line",
+      "domain_operation": "m4a_u01_assessment_three_perpendiculars_along_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101753/generate.py"
+    },
+    {
+      "component_id": "src_2101756",
+      "textbook_example_id": 2101756,
+      "status": "verified",
+      "problem_type_id": "m4a_u01_assessment_shortest_distance_to_line",
+      "domain_operation": "m4a_u01_assessment_shortest_distance_to_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101756/generate.py"
+    }
+  ]
+}
