@@ -2,6 +2,125 @@
   "version": 1,
   "sources": [
     {
+      "pdf_sha256": "a781ae53290971e5afaea5cf884c459cad862e278e1b44e4778eeb5c3cd886af",
+      "docx_sha256": "176595e40541d7344b7ea8f077e5106c356cec54fc373ae1e83cb72ad61981e4",
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元5 指數函數",
+      "verified_by": "independent_math3a_u05_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "regions": {
+        "例題3": [
+          {
+            "page": 9,
+            "bbox": [
+              406,
+              160,
+              512,
+              267
+            ],
+            "why": "Top example stem plot, all three labeled exponential curves and both axes; the middle worked graph annotated A(1,a)/B(1,b) is excluded."
+          }
+        ],
+        "隨堂練習4": [
+          {
+            "page": 9,
+            "bbox": [
+              401,
+              506,
+              512,
+              611
+            ],
+            "why": "Lower in-class stem plot, including P, the reciprocal-base branches, and x/y axes; excludes the example stem and its worked solution above."
+          }
+        ],
+        "5習題 基礎題1": [
+          {
+            "page": 19,
+            "bbox": [
+              423,
+              445,
+              527,
+              548
+            ],
+            "why": "All four unlabeled-as-answers f/g/h/k curves, their labels and x/y axes; excludes the left matching list and decorative shapes."
+          }
+        ],
+        "5習題 基礎題2": [
+          {
+            "page": 20,
+            "bbox": [
+              428,
+              152,
+              529,
+              253
+            ],
+            "why": "Three original curves with labels, P, O and x/y axes; no adjacent option text or layout artwork."
+          }
+        ]
+      },
+      "answer_workspaces": {
+        "隨堂練習1": [
+          {
+            "page": 5,
+            "bbox": [
+              351,
+              151,
+              510,
+              353
+            ],
+            "docx_picture_sha256": "c5b80dc1aadbae3021ce7b9866a0d8d4e1e797d2aa83da4590586603d6a08a7b",
+            "why": "Blank square lattice with only axes, intended for the student to draw y=3^x; no worked curves."
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 6,
+            "bbox": [
+              355,
+              481,
+              515,
+              684
+            ],
+            "docx_picture_sha256": "c5b80dc1aadbae3021ce7b9866a0d8d4e1e797d2aa83da4590586603d6a08a7b",
+            "why": "Lower blank lattice, intended for the student to draw y=(1/3)^x; top plot for y=(1/2)^x is an example solution and excluded."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題3": {
+          "page": 9,
+          "stem_sha256": "7251ad3374d0f1fc1a5c547f26d4291a910deaab99d72a49ac3cb6790f560bf8",
+          "why": "Top example stem plot, all three labeled exponential curves and both axes; the middle worked graph annotated A(1,a)/B(1,b) is excluded. The exact stem has been checked against this Word/PDF pair."
+        },
+        "隨堂練習4": {
+          "page": 9,
+          "stem_sha256": "502a1698c31dde7e8ca08114671d55544b647d4c4a3eb868be6321e206bb52fe",
+          "why": "Lower in-class stem plot, including P, the reciprocal-base branches, and x/y axes; excludes the example stem and its worked solution above. The exact stem has been checked against this Word/PDF pair."
+        },
+        "5習題 基礎題1": {
+          "page": 19,
+          "stem_sha256": "a782433d35a05eb1771b9eb185cf36df657c0a0f550f31025cfc7bc41b37be8a",
+          "why": "All four unlabeled-as-answers f/g/h/k curves, their labels and x/y axes; excludes the left matching list and decorative shapes. The exact stem has been checked against this Word/PDF pair."
+        },
+        "5習題 基礎題2": {
+          "page": 20,
+          "stem_sha256": "0084b61c1b1186320c221ad839a18d4127d9ac92dba7551d8eb39ac802bdbf11",
+          "why": "Three original curves with labels, P, O and x/y axes; no adjacent option text or layout artwork. The exact stem has been checked against this Word/PDF pair."
+        },
+        "隨堂練習1": {
+          "page": 5,
+          "stem_sha256": "1741be1ba9627d91eae32e18160f8312f574bb96c1bafdfa8aba416418013687",
+          "why": "Blank square lattice with only axes, intended for the student to draw y=3^x; no worked curves. The exact stem has been checked against this Word/PDF pair."
+        },
+        "隨堂練習2": {
+          "page": 6,
+          "stem_sha256": "e9b3766f8b81a1b4df222bee08974798d516bdc430296af1972991bdee602eb4",
+          "why": "Lower blank lattice, intended for the student to draw y=(1/3)^x; top plot for y=(1/2)^x is an example solution and excluded. The exact stem has been checked against this Word/PDF pair."
+        }
+      }
+    },
+    {
       "pdf_sha256": "fe5ce0b620d368f2a87ca12494fbebb23722abaabd18eca8e5dba4d8a187a36c",
       "curriculum": "general",
       "volume": "數學2",
