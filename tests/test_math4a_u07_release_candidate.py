@@ -156,16 +156,17 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         _build(2101963)
 
 
-def test_checker_is_registered_and_domain_stays_disabled():
+def test_checker_is_registered_and_released_domain_remains_scoped():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u07_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u07_conditional_probability.domain"
     assert capability["equivalence_types"] == ["math4a_u07_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert len(registry["domains"][DOMAIN]["operations"]) == 45
     bound = {
         skill
-        for entry in registry["domains"].values()
+        for name, entry in registry["domains"].items()
+        if name != DOMAIN
         for skill in (entry.get("skill_bindings") or {})
     }
     assert set(SKILLS).isdisjoint(bound)

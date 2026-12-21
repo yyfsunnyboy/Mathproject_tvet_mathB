@@ -379,18 +379,20 @@ def test_python_syntax_promoted_copy_and_lf_bytes():
     assert len(pins["sources"]) == 45 and pins["figure_count"] == 3
 
 
-def test_candidate_registry_stays_disabled():
+def test_released_registry_remains_scoped():
     registry = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
-    assert "general_high.math4a_conditional_probability" not in registry["domains"]
+    domain = "general_high.math4a_conditional_probability"
+    assert set(registry["domains"][domain]["skill_bindings"]) == set(SKILLS)
     bound = {
         skill
-        for entry in registry["domains"].values()
+        for name, entry in registry["domains"].items()
+        if name != domain
         for skill in (entry.get("skill_bindings") or {})
     }
     assert SKILLS.keys().isdisjoint(bound)
     profile = json.loads((ROOT / "configs/general_high_math4a_u07_release_profile.json").read_text(encoding="utf-8"))
-    assert profile["status"] == "review_candidate_not_released"
-    assert profile["human_review"] == "not_approved"
+    assert profile["status"] == "released"
+    assert profile["human_review"] == "human_approved"
 
 
 def test_q5_generated_options_do_not_teach_fixed_answer_positions(binding):
