@@ -149,10 +149,11 @@ def test_checker_and_released_scope_are_registered():
     assert capability["module"] == "core.domain.promoted.math4a_u06_lines_in_space.domain"
     assert capability["equivalence_types"] == ["math4a_u06_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert len(registry["domains"][DOMAIN]["operations"]) == 46
     bound = {
         skill
-        for entry in registry["domains"].values()
+        for name, entry in registry["domains"].items()
+        if name != DOMAIN
         for skill in (entry.get("skill_bindings") or {})
     }
     assert {"gh_LineEquations", "gh_RelationshipBetweenLinesAndPlanes", "gh_RelationshipBetweenLines", "gh_DistancesRelatedToLines"}.isdisjoint(bound)

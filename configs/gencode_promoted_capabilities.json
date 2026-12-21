@@ -12917,6 +12917,973 @@
         }
       }
     },
+    "general_high.math4a_lines_in_space": {
+      "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
+      "bundle_sha256": "d6bf155ae5435031ed12020e28d00c314173bea3667e674bf3589c47709ebb73",
+      "capabilities": [
+        "m4a_u06_assessment_coincident_lines_statement",
+        "m4a_u06_assessment_coincident_proportional_coefficients",
+        "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+        "m4a_u06_assessment_figure_fan_plane_and_radius",
+        "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances",
+        "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+        "m4a_u06_assessment_line_contained_in_plane_coefficients",
+        "m4a_u06_assessment_line_on_plane_closest_point_direction",
+        "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+        "m4a_u06_assessment_linear_equation_in_space_statement",
+        "m4a_u06_assessment_origin_to_two_plane_line_distance",
+        "m4a_u06_assessment_parallel_plane_and_skew_distance",
+        "m4a_u06_assessment_parametric_direction_statement",
+        "m4a_u06_assessment_parametric_proportional_and_point",
+        "m4a_u06_assessment_plane_and_three_lines",
+        "m4a_u06_assessment_plane_through_point_and_line",
+        "m4a_u06_assessment_point_on_proportional_line_statement",
+        "m4a_u06_assessment_ray_meets_wall",
+        "m4a_u06_assessment_two_plane_parametric_coefficients",
+        "m4a_u06_coincident_line_coefficients",
+        "m4a_u06_common_perpendicular_and_skew_distance",
+        "m4a_u06_distance_between_parallel_lines",
+        "m4a_u06_distance_between_parallel_lines_practice",
+        "m4a_u06_distance_between_skew_lines",
+        "m4a_u06_distance_from_point_to_line",
+        "m4a_u06_figure_penrose_camera_position",
+        "m4a_u06_figure_penrose_triangle_lengths_and_point",
+        "m4a_u06_intersecting_and_skew_lines",
+        "m4a_u06_intersection_of_two_lines",
+        "m4a_u06_line_plane_intersection_cases",
+        "m4a_u06_line_plane_intersection_point",
+        "m4a_u06_parallel_and_coincident_lines",
+        "m4a_u06_parametric_from_point_and_direction_membership",
+        "m4a_u06_parametric_through_two_points",
+        "m4a_u06_plane_determined_by_intersecting_lines",
+        "m4a_u06_plane_determined_by_parallel_lines",
+        "m4a_u06_point_on_parametric_line_unknown_coordinates",
+        "m4a_u06_projection_and_distance_from_point_to_line",
+        "m4a_u06_projection_of_point_on_plane",
+        "m4a_u06_proportional_through_two_points",
+        "m4a_u06_proportional_to_parametric",
+        "m4a_u06_recover_parametric_coefficients",
+        "m4a_u06_recover_proportional_coefficients",
+        "m4a_u06_reflection_of_point_over_plane",
+        "m4a_u06_two_plane_form_and_parametric",
+        "m4a_u06_two_plane_form_and_parametric_coefficients"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u06_lines_in_space.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u06_assessment_coincident_lines_statement": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_coincident_lines_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_coincident_proportional_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_coincident_proportional_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_figure_cube_volume_from_parallel_edges": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_figure_cube_volume_from_parallel_edges"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_figure_fan_plane_and_radius": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_figure_fan_plane_and_radius"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_intersecting_lines_parameter_and_point": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_intersecting_lines_parameter_and_point"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_line_contained_in_plane_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_line_contained_in_plane_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_line_on_plane_closest_point_direction": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_line_on_plane_closest_point_direction"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_line_perpendicular_to_plane_statement": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_line_perpendicular_to_plane_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_linear_equation_in_space_statement": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_linear_equation_in_space_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_origin_to_two_plane_line_distance": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_origin_to_two_plane_line_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_parallel_plane_and_skew_distance": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_parallel_plane_and_skew_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_parametric_direction_statement": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_parametric_direction_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_parametric_proportional_and_point": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_parametric_proportional_and_point"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_plane_and_three_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_plane_and_three_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_plane_through_point_and_line": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_plane_through_point_and_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_point_on_proportional_line_statement": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_point_on_proportional_line_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_ray_meets_wall": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_ray_meets_wall"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_assessment_two_plane_parametric_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_assessment_two_plane_parametric_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_coincident_line_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_coincident_line_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_common_perpendicular_and_skew_distance": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_common_perpendicular_and_skew_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_distance_between_parallel_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_distance_between_parallel_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_distance_between_parallel_lines_practice": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_distance_between_parallel_lines_practice"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_distance_between_skew_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_distance_between_skew_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_distance_from_point_to_line": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_distance_from_point_to_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_figure_penrose_camera_position": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_figure_penrose_camera_position"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_figure_penrose_triangle_lengths_and_point": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_figure_penrose_triangle_lengths_and_point"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_intersecting_and_skew_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_intersecting_and_skew_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_intersection_of_two_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_intersection_of_two_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_line_plane_intersection_cases": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_line_plane_intersection_cases"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_line_plane_intersection_point": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_line_plane_intersection_point"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_parallel_and_coincident_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_parallel_and_coincident_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_parametric_from_point_and_direction_membership": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_parametric_from_point_and_direction_membership"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_parametric_through_two_points": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_parametric_through_two_points"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_plane_determined_by_intersecting_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_plane_determined_by_intersecting_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_plane_determined_by_parallel_lines": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_plane_determined_by_parallel_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_point_on_parametric_line_unknown_coordinates": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_point_on_parametric_line_unknown_coordinates"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_projection_and_distance_from_point_to_line": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_projection_and_distance_from_point_to_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_projection_of_point_on_plane": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_projection_of_point_on_plane"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_proportional_through_two_points": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_proportional_through_two_points"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_proportional_to_parametric": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_proportional_to_parametric"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_recover_parametric_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_recover_parametric_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_recover_proportional_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_recover_proportional_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_reflection_of_point_over_plane": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_reflection_of_point_over_plane"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_two_plane_form_and_parametric": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_two_plane_form_and_parametric"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u06_two_plane_form_and_parametric_coefficients": {
+          "checker_keys": [
+            "math4a_u06_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u06_lines_in_space.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u06_two_plane_form_and_parametric_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "50c00fa1e780c553863a814475ebe272d2a3c95b2801aa3e670cdfc2d4c129e9",
+        "candidates/__init__.py": "31e3aff824fed6de129d54ded91d0c9849ca0482ae02cc959e9ebfcac8a4e2a9",
+        "candidates/checkers.py": "a64624dcb3285ea09a879eb8a93e4cae67ea8a1047bbc55723505d268fb99f8c",
+        "candidates/figures.py": "5124499936039acca3ba67bde6dcd77c75e649253cb9946d0017ceb8ca069dd8",
+        "candidates/line_checkers.py": "2dca84f05dbe6373d873a634e47b64e5bddabd5cbf11e45563616a0cc059f4bc",
+        "candidates/source_contracts.py": "ac0e52ae6d999034eaa68f5d174bc4c36f9cb37716dba9683c686e276a9af2a6",
+        "domain.py": "74a163038c1726218c43f41792c09fb0fee3aa415fbe65a0a604bc63fa13d127",
+        "verified_source_pins.json": "ef2d0959a4db4de93f84d547ed172b718d014ccab96a47c0797db31546a282d1"
+      },
+      "package_import": "core.domain.promoted.math4a_u06_lines_in_space",
+      "package_name": "math4a_u06_lines_in_space",
+      "proposal_id": "math4a_u06_lines_in_space",
+      "proposal_revision": "37c7dcf73a7b5ae3e77f7651c0670f4f566322961d498501725b04657df3bd77",
+      "registry_revision": "promoted-d6bf155ae543",
+      "skill_bindings": {
+        "gh_DistancesRelatedToLines": {
+          "allowed_operations": [
+            "m4a_u06_projection_and_distance_from_point_to_line",
+            "m4a_u06_distance_from_point_to_line",
+            "m4a_u06_distance_between_parallel_lines",
+            "m4a_u06_distance_between_parallel_lines_practice",
+            "m4a_u06_common_perpendicular_and_skew_distance",
+            "m4a_u06_distance_between_skew_lines",
+            "m4a_u06_assessment_origin_to_two_plane_line_distance",
+            "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+            "m4a_u06_assessment_parallel_plane_and_skew_distance",
+            "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_LineEquations": {
+          "allowed_operations": [
+            "m4a_u06_parametric_from_point_and_direction_membership",
+            "m4a_u06_point_on_parametric_line_unknown_coordinates",
+            "m4a_u06_parametric_through_two_points",
+            "m4a_u06_recover_parametric_coefficients",
+            "m4a_u06_proportional_through_two_points",
+            "m4a_u06_recover_proportional_coefficients",
+            "m4a_u06_proportional_to_parametric",
+            "m4a_u06_two_plane_form_and_parametric",
+            "m4a_u06_two_plane_form_and_parametric_coefficients",
+            "m4a_u06_figure_penrose_triangle_lengths_and_point",
+            "m4a_u06_figure_penrose_camera_position",
+            "m4a_u06_assessment_linear_equation_in_space_statement",
+            "m4a_u06_assessment_parametric_direction_statement",
+            "m4a_u06_assessment_point_on_proportional_line_statement",
+            "m4a_u06_assessment_parametric_proportional_and_point",
+            "m4a_u06_assessment_two_plane_parametric_coefficients"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_RelationshipBetweenLines": {
+          "allowed_operations": [
+            "m4a_u06_parallel_and_coincident_lines",
+            "m4a_u06_coincident_line_coefficients",
+            "m4a_u06_intersecting_and_skew_lines",
+            "m4a_u06_intersection_of_two_lines",
+            "m4a_u06_plane_determined_by_parallel_lines",
+            "m4a_u06_plane_determined_by_intersecting_lines",
+            "m4a_u06_assessment_coincident_lines_statement",
+            "m4a_u06_assessment_coincident_proportional_coefficients",
+            "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+            "m4a_u06_assessment_plane_through_point_and_line",
+            "m4a_u06_assessment_line_on_plane_closest_point_direction"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_RelationshipBetweenLinesAndPlanes": {
+          "allowed_operations": [
+            "m4a_u06_line_plane_intersection_cases",
+            "m4a_u06_line_plane_intersection_point",
+            "m4a_u06_projection_of_point_on_plane",
+            "m4a_u06_reflection_of_point_over_plane",
+            "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+            "m4a_u06_assessment_plane_and_three_lines",
+            "m4a_u06_assessment_ray_meets_wall",
+            "m4a_u06_assessment_line_contained_in_plane_coefficients",
+            "m4a_u06_assessment_figure_fan_plane_and_radius"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math4a_planes_in_space": {
       "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
       "bundle_sha256": "2dbab196f61f53106743c0b4e7303deba3afa7f9357677718188fcbe7327eea0",

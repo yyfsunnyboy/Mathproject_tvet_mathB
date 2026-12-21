@@ -350,8 +350,9 @@ def test_four_skills_have_no_other_promoted_global_default():
     registry = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
     bound = {
         skill
-        for entry in registry["domains"].values()
+        for name, entry in registry["domains"].items()
+        if name != "general_high.math4a_lines_in_space"
         for skill in (entry.get("skill_bindings") or {})
     }
     assert SKILLS.keys().isdisjoint(bound)
-    assert "general_high.math4a_lines_in_space" not in registry["domains"]
+    assert set(registry["domains"]["general_high.math4a_lines_in_space"]["skill_bindings"]) == set(SKILLS)
