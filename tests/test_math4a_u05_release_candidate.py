@@ -147,19 +147,19 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         _build(2101894)
 
 
-def test_checker_is_registered_and_domain_stays_unreleased():
+def test_checker_and_released_scope_are_registered():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u05_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u05_planes_in_space.domain"
     assert capability["equivalence_types"] == ["math4a_u05_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert len(registry["domains"][DOMAIN]["operations"]) == 31
     bound = {
         skill
         for entry in registry["domains"].values()
         for skill in (entry.get("skill_bindings") or {})
     }
-    assert {"gh_PlaneEquation", "gh_AngleBetweenTwoPlanes", "gh_PointToPlaneDistance"}.isdisjoint(bound)
+    assert {"gh_PlaneEquation", "gh_AngleBetweenTwoPlanes", "gh_PointToPlaneDistance"} <= bound
     assert _registry_digest() == before
 
 

@@ -318,9 +318,9 @@ def test_coverage_denominators_and_assessment_positions():
         )
         assert len({slot["mastery_type"] for slot in worksheet}) == 14
         assert all(slot["records_skill_mastery"] is False for slot in worksheet)
-        assert document["human_review"] == "not_approved"
+        assert document["human_review"] == ("human_approved" if document is PROFILE else "not_approved")
     assert COVERAGE["status"] == "candidate_unpublished"
-    assert PROFILE["status"] == "review_candidate_not_released"
+    assert PROFILE["status"] == "released"
     assert COVERAGE["runtime_enabled"] is False
     operations = [pin["operation"] for pin in COVERAGE["sources"].values()]
     assert len(set(operations)) == 31
@@ -404,11 +404,13 @@ def test_three_skills_have_no_other_promoted_global_default():
     registry = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
     bound = {
         skill
-        for entry in registry.get("domains", {}).values()
+        for name, entry in registry.get("domains", {}).items()
+        if name != "general_high.math4a_planes_in_space"
         for skill in (entry.get("skill_bindings") or {})
     }
     skills = {"gh_PlaneEquation", "gh_AngleBetweenTwoPlanes", "gh_PointToPlaneDistance"}
     assert skills.isdisjoint(bound)
+    assert set(registry["domains"]["general_high.math4a_planes_in_space"]["skill_bindings"]) == skills
     mapping = json.loads((ROOT / "configs/general_high_source_skill_map.json").read_text(encoding="utf-8"))
     text = json.dumps(mapping, ensure_ascii=False)
     assert all(skill in text for skill in skills)
