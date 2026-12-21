@@ -116,8 +116,8 @@ def test_pins_contain_hashes_without_question_text_or_machine_paths():
     assert "C:/" not in text and "C:\\" not in text and "instance/" not in text
     assert all(pin["database_answer_empty"] for pin in pins["sources"].values())
     profile = json.loads((ROOT / "configs/general_high_math4a_u01_release_profile.json").read_text(encoding="utf-8"))
-    assert profile["status"] == "review_candidate_not_released"
-    assert profile["human_review"] == "not_approved"
+    assert profile["status"] == "released"
+    assert profile["human_review"] == "human_approved"
     assert len(profile["worksheet"]) == 14
     assert profile["self_study"][0]["example"] == 2101750
     assert profile["self_study"][0]["graded"] is False
@@ -214,7 +214,7 @@ def test_verifier_rejects_changed_identity_scope_and_figure(imported):
 def test_unapproved_bundle_preflight_stays_blocked_and_registry_is_unchanged(tmp_path):
     before = _registry_digest()
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert "general_high.math4a_space_concepts" not in registry["domains"]
+    assert "general_high.math4a_space_concepts" in registry["domains"]
     assert "general_high.math3a_linear_systems" in registry["domains"]
     result = write_bundle(tmp_path / "bundle", reviewed_commit="0ec8684c1730a0eb6ccb9edb774708e2127078bc")
     assert result["passed"] is False
@@ -229,12 +229,17 @@ def test_unapproved_bundle_preflight_stays_blocked_and_registry_is_unchanged(tmp
     assert _registry_digest() == before
 
 
-def test_release_runtime_stays_closed_before_authorized_activation(imported):
+def test_release_runtime_stays_closed_before_authorized_activation(imported, tmp_path, monkeypatch):
     app, _rows = imported
     with app.app_context():
-        from core.math4a_u01_candidate_runtime import catalog
+        from core import math4a_u01_candidate_runtime as runtime
 
-        assert catalog() is None
+        profile = json.loads(runtime.RELEASE_PROFILE.read_text(encoding="utf-8"))
+        profile["status"] = "review_candidate_not_released"
+        candidate = tmp_path / "unreleased.json"
+        candidate.write_text(json.dumps(profile), encoding="utf-8")
+        monkeypatch.setattr(runtime, "RELEASE_PROFILE", candidate)
+        assert runtime.catalog() is None
 
 
 def test_frontend_accepts_promoted_checker_with_exact_source_identity():

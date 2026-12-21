@@ -1,6 +1,6 @@
 {
-  "status": "review_candidate_not_released",
-  "human_review": "not_approved",
+  "status": "released",
+  "human_review": "human_approved",
   "curriculum": "general",
   "volume": "數學4A",
   "unit": "單元1 空間概念",

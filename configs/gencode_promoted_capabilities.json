@@ -12917,6 +12917,557 @@
         }
       }
     },
+    "general_high.math4a_space_concepts": {
+      "approved_by": "admin (owner authorized 4A units 01–10 without additional approvals on 2026-12-21T18:57:18+08:00; revision independently validated before activation)",
+      "bundle_sha256": "27f708449fa9b76a1d6299aaea0069bafefc5d9a7457671664f94f9fbf9b398e",
+      "capabilities": [
+        "m4a_u01_assessment_cube_edges_skew_to_diagonal",
+        "m4a_u01_assessment_cube_midpoint_distance",
+        "m4a_u01_assessment_cuboid_face_diagonal",
+        "m4a_u01_assessment_dihedral_angle_choice_and_measure",
+        "m4a_u01_assessment_shortest_distance_to_line",
+        "m4a_u01_assessment_spatial_pythagorean_triangle_area",
+        "m4a_u01_assessment_square_face_area",
+        "m4a_u01_assessment_tetrahedron_height_equal_lateral",
+        "m4a_u01_assessment_three_perpendiculars_along_line",
+        "m4a_u01_dihedral_angle_by_cosine",
+        "m4a_u01_identify_dihedral_angle",
+        "m4a_u01_line_perpendicular_plane_distance",
+        "m4a_u01_regular_tetrahedron_height",
+        "m4a_u01_skew_lines_among_choices",
+        "m4a_u01_square_pyramid_height",
+        "m4a_u01_tf_parallel_lines_determine_plane",
+        "m4a_u01_tf_parallel_to_same_line",
+        "m4a_u01_tf_perpendicular_to_same_plane",
+        "m4a_u01_tf_skew_definition",
+        "m4a_u01_tf_unique_parallel_line",
+        "m4a_u01_three_perpendiculars_forward",
+        "m4a_u01_three_perpendiculars_nearest_semicircle",
+        "m4a_u01_three_perpendiculars_nearest_wall",
+        "m4a_u01_three_perpendiculars_reverse_height",
+        "m4a_u01_three_view_drawing_reference"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u01_space_concepts.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u01_assessment_cube_edges_skew_to_diagonal": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_cube_edges_skew_to_diagonal"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_cube_midpoint_distance": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_cube_midpoint_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_cuboid_face_diagonal": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_cuboid_face_diagonal"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_dihedral_angle_choice_and_measure": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_dihedral_angle_choice_and_measure"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_shortest_distance_to_line": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_shortest_distance_to_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_spatial_pythagorean_triangle_area": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_spatial_pythagorean_triangle_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_square_face_area": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_square_face_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_tetrahedron_height_equal_lateral": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_tetrahedron_height_equal_lateral"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_assessment_three_perpendiculars_along_line": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_assessment_three_perpendiculars_along_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_dihedral_angle_by_cosine": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_dihedral_angle_by_cosine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_identify_dihedral_angle": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_identify_dihedral_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_line_perpendicular_plane_distance": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_line_perpendicular_plane_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_regular_tetrahedron_height": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_regular_tetrahedron_height"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_skew_lines_among_choices": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_skew_lines_among_choices"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_square_pyramid_height": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_square_pyramid_height"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_tf_parallel_lines_determine_plane": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_tf_parallel_lines_determine_plane"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_tf_parallel_to_same_line": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_tf_parallel_to_same_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_tf_perpendicular_to_same_plane": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_tf_perpendicular_to_same_plane"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_tf_skew_definition": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_tf_skew_definition"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_tf_unique_parallel_line": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_tf_unique_parallel_line"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_three_perpendiculars_forward": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_three_perpendiculars_forward"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_three_perpendiculars_nearest_semicircle": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_three_perpendiculars_nearest_semicircle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_three_perpendiculars_nearest_wall": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_three_perpendiculars_nearest_wall"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_three_perpendiculars_reverse_height": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_three_perpendiculars_reverse_height"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u01_three_view_drawing_reference": {
+          "checker_keys": [
+            "math4a_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u01_space_concepts.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u01_three_view_drawing_reference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "drawing"
+          ],
+          "supported_presentation_modes": [
+            "drawing"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "0a0a34301aaf5d191ea3d7795472564389a71c427e74c91ba48b5c64a3eae442",
+        "candidates/__init__.py": "22acb54c84ad9e901b3ca8f6a8b5a25e3edd3ba80c536eb62f06f62743909435",
+        "candidates/checkers.py": "20bc8dc3de50315ccd25d031711cd97bea848f8357de2733ac612c90b059a01a",
+        "candidates/figures.py": "c5a959ff6c64192531f9ad9839ffe7dcc68f80bb720f779bbf6eed13d8b0cc63",
+        "candidates/source_contracts.py": "4e8cc6391cf036f28068c55bcefe2c6cf1a4c0815408c250231ec2ce372bdd4b",
+        "domain.py": "bdbad9b0866b352691df1b88f11a9e747df3ae6d60c627365a1beab1db095023",
+        "verified_source_pins.json": "3dda2d40e2c376728d633bd2748cf27ea2e629d5e7dcdaae530844570f839ec2"
+      },
+      "package_import": "core.domain.promoted.math4a_u01_space_concepts",
+      "package_name": "math4a_u01_space_concepts",
+      "proposal_id": "math4a_u01_space_concepts",
+      "proposal_revision": "ae1904b10af20e0113e4914f6e598c9ca0cfbd21c405e345e84fda42d03e9bbe",
+      "registry_revision": "promoted-27f708449fa9",
+      "skill_bindings": {
+        "gh_LineToLineRelationships": {
+          "allowed_operations": [
+            "m4a_u01_skew_lines_among_choices",
+            "m4a_u01_tf_parallel_to_same_line",
+            "m4a_u01_tf_skew_definition",
+            "m4a_u01_assessment_cube_edges_skew_to_diagonal"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_LineToPlaneRelationships": {
+          "allowed_operations": [
+            "m4a_u01_line_perpendicular_plane_distance",
+            "m4a_u01_regular_tetrahedron_height",
+            "m4a_u01_square_pyramid_height",
+            "m4a_u01_tf_perpendicular_to_same_plane",
+            "m4a_u01_tf_unique_parallel_line",
+            "m4a_u01_assessment_cuboid_face_diagonal",
+            "m4a_u01_assessment_tetrahedron_height_equal_lateral",
+            "m4a_u01_assessment_square_face_area",
+            "m4a_u01_assessment_cube_midpoint_distance",
+            "m4a_u01_assessment_spatial_pythagorean_triangle_area"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PlaneToPlaneRelationships": {
+          "allowed_operations": [
+            "m4a_u01_dihedral_angle_by_cosine",
+            "m4a_u01_identify_dihedral_angle",
+            "m4a_u01_assessment_dihedral_angle_choice_and_measure"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PointLinePlaneBasicFacts": {
+          "allowed_operations": [
+            "m4a_u01_tf_parallel_lines_determine_plane"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_ThreePerpendicularsTheorem": {
+          "allowed_operations": [
+            "m4a_u01_three_perpendiculars_forward",
+            "m4a_u01_three_perpendiculars_reverse_height",
+            "m4a_u01_three_perpendiculars_nearest_wall",
+            "m4a_u01_three_perpendiculars_nearest_semicircle",
+            "m4a_u01_three_view_drawing_reference",
+            "m4a_u01_assessment_three_perpendiculars_along_line",
+            "m4a_u01_assessment_shortest_distance_to_line"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.trigonometry_generalized_angles": {
       "approved_by": "admin",
       "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
