@@ -982,6 +982,23 @@ def apply_general_high_source_skill_map(
         entry = find_general_high_source_skill_map("general", volume, chapter, maps)
         if entry is None:
             continue
+        exact_source = entry.get("exact_source")
+        if exact_source:
+            summary["requires_exact_source"] = True
+            # A reviewed map must not reinterpret a different printing or a
+            # partial, non-transactional import of this chapter.
+            if not defer_commit:
+                summary["error"] = "source_skill_map_requires_staged_transaction"
+                break
+            if str(curriculum_info.get("publisher") or "").strip().lower() != exact_source["publisher"]:
+                summary["error"] = "source_skill_map_publisher_mismatch"
+                break
+            labels = [item.get("canonical_title") for item in (scan.get("items") or [])]
+            expected_count = exact_source["count"]
+            if len(entry["titles"]) != expected_count or len(labels) != expected_count or set(labels) != set(entry["titles"]):
+                summary["error"] = "source_skill_map_scan_inventory_mismatch"
+                break
+
         allowed = {
             sid: re.sub(r"^\s*[甲乙丙丁戊己庚辛壬癸]\s*[\.．、]\s*", "", str(para or "")).strip()
             for sid, para in db.session.query(SkillCurriculum.skill_id, SkillCurriculum.paragraph).filter(
@@ -1011,6 +1028,23 @@ def apply_general_high_source_skill_map(
             TextbookExample.source_volume == volume,
             TextbookExample.source_chapter == chapter,
         ).all()
+        if exact_source:
+            from core.textbook_pdf_visual import parse_notes_dict
+
+            row_labels = [_GH_ROW_TITLE_SUFFIX_RE.sub("", str(row.source_description or "")).strip() for row in rows]
+            if len(row_labels) != expected_count or set(row_labels) != set(entry["titles"]):
+                summary["error"] = "source_skill_map_row_inventory_mismatch"
+                break
+            for row in rows:
+                provenance = parse_notes_dict(row.notes).get("source_provenance") or {}
+                if (
+                    (provenance.get("primary") or {}).get("sha256") != exact_source["docx_sha256"]
+                    or (provenance.get("optional_enrich_pdf") or {}).get("sha256") != exact_source["pdf_sha256"]
+                ):
+                    summary["error"] = "source_skill_map_source_pair_mismatch"
+                    break
+            if summary.get("error"):
+                break
         seen = set()
         summary["linked"] = []
         for row in rows:
@@ -4706,7 +4740,9 @@ def process_textbook_file(
                 queue=queue,
                 defer_commit=bool(import_policy.get("general_replacement") or auto_stage1),
             )
-            if import_policy.get("general_replacement") and result["source_skill_map"].get("error"):
+            if result["source_skill_map"].get("error") and (
+                import_policy.get("general_replacement") or result["source_skill_map"].get("requires_exact_source")
+            ):
                 raise ValueError(result["source_skill_map"]["error"])
             if optional_enrich_pdf_path and str(optional_enrich_pdf_path).lower().endswith(".pdf"):
                 result["pdf_visual"] = enrich_general_high_pdf_visuals(
