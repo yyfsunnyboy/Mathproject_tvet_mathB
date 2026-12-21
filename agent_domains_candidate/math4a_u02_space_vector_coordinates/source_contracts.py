@@ -700,7 +700,7 @@ def _variant(key, seed):
             ((2, 0, -1), (6, 0, -3), "○"),
             ((1, 2, 1), (2, 1, 2), "×"),
             ((0, 1, 2), (1, 0, 2), "×"),
-            ((1, 1, 1), (0, 0, 0), "×"),
+            ((1, 1, 1), (1, 1, 2), "×"),
         ])
         text = (
             "下列敘述對的打「○」，錯的打「×」。\n"
@@ -819,13 +819,15 @@ def _variant(key, seed):
             ((3, 1, 2), (1, 1, -2), "xz"),
             ((1, 4, -1), (2, -2, 3), "xz"),
             ((2, 1, 3), (1, 2, 1), "xy"),
-            ((0, 2, 2), (3, 1, -1), "yz"),
+            ((1, 2, 2), (3, 1, -1), "yz"),
         ])
         b = add(a, direction)
         index = {"yz": 0, "xz": 1, "xy": 2}[plane]
         assert direction[index] != 0
         t = Fraction(-a[index], direction[index])
         c = add(a, scale(t, direction))
+        if c in (a, b):
+            raise ValueError("Expected three distinct collinear points")
         text = (
             f"已知 {tex_point(a, 'A')}，{tex_point(b, 'B')} 與C點三點共線，且C點在{plane}平面上，求C點的坐標。"
         )
