@@ -31,11 +31,20 @@ def _tex(v):
     return latex(simplify(v))
 
 
-def _expr(a,b,c=0):
-    from sympy import Symbol
-    x=Symbol("x")
-    # Unexpanded display uses a single symbolic x and native functions.
-    return _tex(a*sin(x)+b*cos(x)+c)
+def _expr(a, b, c=0):
+    """Keep source sine/cosine terms separate; students perform the phase rewrite."""
+    terms = []
+    for value, factor in ((a, r"\sin x"), (b, r"\cos x"), (c, "")):
+        value = simplify(value)
+        if value == 0:
+            continue
+        negative = value < 0
+        magnitude = -value if negative else value
+        coeff = "" if factor and magnitude == 1 else latex(magnitude)
+        terms.append((negative, f"{coeff}{factor}"))
+    return "".join(("-" if negative else "") + text if i == 0 else
+                   (" - " if negative else " + ") + text
+                   for i, (negative, text) in enumerate(terms)) or "0"
 
 
 def _part(key,label,answer,checker="exact_scalar",choices=None):
