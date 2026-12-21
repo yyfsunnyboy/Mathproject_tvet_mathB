@@ -101,6 +101,12 @@ def _released_runtime():
     from core.domain.promoted.math4a_u03_space_vector_operations.domain import PINS, _load_figures, _resolve_source
     from models import SkillCurriculum, TextbookExample
 
+    profile = json.loads(RELEASE_PROFILE.read_text(encoding="utf8"))
+    if (profile.get("status") != "released" or set(profile["skills"]) != SKILLS or len(profile["worksheet"]) != 19
+            or (profile["curriculum"], profile["volume"], profile["unit"]) != (
+                PINS["curriculum"], PINS["volume"], PINS["chapter"])):
+        return None
+
     entry = (load_store().get("domains") or {}).get(DOMAIN)
     operations = {pin["operation"] for pin in PINS["sources"].values()}
     if not isinstance(entry, dict) or len(operations) != 45 or not _released_package_matches(entry, operations):
@@ -111,11 +117,6 @@ def _released_runtime():
     if len(cards) != 4 or {card.skill_id for card in cards} != SKILLS:
         return None
 
-    profile = json.loads(RELEASE_PROFILE.read_text(encoding="utf8"))
-    if (profile.get("status") != "released" or set(profile["skills"]) != SKILLS or len(profile["worksheet"]) != 19
-            or (profile["curriculum"], profile["volume"], profile["unit"]) != (
-                PINS["curriculum"], PINS["volume"], PINS["chapter"])):
-        return None
     pins = PINS["sources"]
     if len(pins) != 45 or sum(len(pin["figure_sha256"]) for pin in pins.values()) != 13:
         return None
