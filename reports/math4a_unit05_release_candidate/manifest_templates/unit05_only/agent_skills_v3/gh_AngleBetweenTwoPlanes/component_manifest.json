@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_AngleBetweenTwoPlanes",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2101893",
+      "textbook_example_id": 2101893,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_angle_between_two_planes",
+      "domain_operation": "m4a_u05_angle_between_two_planes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101893/generate.py"
+    },
+    {
+      "component_id": "src_2101895",
+      "textbook_example_id": 2101895,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_angle_between_two_planes_practice",
+      "domain_operation": "m4a_u05_angle_between_two_planes_practice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101895/generate.py"
+    },
+    {
+      "component_id": "src_2101894",
+      "textbook_example_id": 2101894,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_figure_solar_panel_plane_and_angle",
+      "domain_operation": "m4a_u05_figure_solar_panel_plane_and_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101894/generate.py"
+    },
+    {
+      "component_id": "src_2101896",
+      "textbook_example_id": 2101896,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_solar_panel_sine_and_rounded_angles",
+      "domain_operation": "m4a_u05_solar_panel_sine_and_rounded_angles",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101896/generate.py"
+    },
+    {
+      "component_id": "src_2101897",
+      "textbook_example_id": 2101897,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_perpendicular_planes_statement",
+      "domain_operation": "m4a_u05_assessment_perpendicular_planes_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101897/generate.py"
+    },
+    {
+      "component_id": "src_2101898",
+      "textbook_example_id": 2101898,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_sine_of_angle_between_planes",
+      "domain_operation": "m4a_u05_assessment_sine_of_angle_between_planes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101898/generate.py"
+    },
+    {
+      "component_id": "src_2101900",
+      "textbook_example_id": 2101900,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_figure_laptop_plane_and_angle",
+      "domain_operation": "m4a_u05_assessment_figure_laptop_plane_and_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101900/generate.py"
+    }
+  ]
+}

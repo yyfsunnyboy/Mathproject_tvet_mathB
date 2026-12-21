@@ -1,0 +1,42 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_PlaneEquation": {
+      "preserved_component_count": 0,
+      "math4a_u05_component_count": 14,
+      "merged_component_count": 14,
+      "installed_wrapper_changed": false
+    },
+    "gh_AngleBetweenTwoPlanes": {
+      "preserved_component_count": 0,
+      "math4a_u05_component_count": 7,
+      "merged_component_count": 7,
+      "installed_wrapper_changed": false
+    },
+    "gh_PointToPlaneDistance": {
+      "preserved_component_count": 0,
+      "math4a_u05_component_count": 10,
+      "merged_component_count": 10,
+      "installed_wrapper_changed": false
+    }
+  },
+  "math4a_u05_component_count": 31,
+  "checker_registration_template": {
+    "math4a_u05_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "table_fill"
+      ],
+      "equivalence_types": [
+        "math4a_u05_verified"
+      ],
+      "module": "core.domain.promoted.math4a_u05_planes_in_space.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

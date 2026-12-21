@@ -186,6 +186,26 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if any(token in kinds for token in ("expression", "equation", "line")):
             return ["vector_equation", "vector_pair"]
         return ["vector_pair", "vector_signed_radical"]
+    if str(question.get("problem_type_id") or "").startswith("m4a_u05_"):
+        from core.math4a_u05_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question):
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no", "choice", "classification"}]
+        if not parts:
+            return []
+        kinds = {str(part.get("checker") or "") for part in parts}
+        groups = ["plane_equation"]
+        if any(part.get("angle") for part in parts):
+            groups.append("vector_degrees")
+        if "normal_vector" in kinds or any(part.get("checker") == "number" for part in parts):
+            groups.append("vector_pair")
+        groups.append("vector_signed_radical")
+        if any("sin" in str(part.get("label") or "") for part in parts):
+            groups.append("trig")
+        return groups
     if str(question.get("problem_type_id") or "").startswith("m4a_u04_"):
         from core.math4a_u04_candidate_runtime import is_verified_question
 

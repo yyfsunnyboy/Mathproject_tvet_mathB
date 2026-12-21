@@ -1,0 +1,1035 @@
+{
+  "schema": "math4a_u05_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學4A",
+  "chapter": "單元5 空間中的平面",
+  "section": "5.空間中的平面",
+  "stage1_snapshot": {
+    "path": "instance/u05_verified_source/verified-stage1.json",
+    "sha256": "92a4bd0461e2f100851a1407742829423e072aeabfdedf3c5216c6e3118d7551",
+    "row_count": 31,
+    "figure_count": 4,
+    "distinct_figure_hashes": 4
+  },
+  "source": {
+    "docx_sha256": "6978442f933450f2985bbb8ddebe0f461abf0b0fe3ddd760515fa38eae2af035",
+    "pdf_sha256": "495caba42751a5fa9e3c4bdb5cd541bd3a41f7c604bb878ebecd6ef3ae6f275a"
+  },
+  "source_composition": {
+    "textbook_example": 8,
+    "in_class_practice": 9,
+    "chapter_end": 14,
+    "independent_true_false": 4,
+    "basic_exercises": 6,
+    "advanced_exercises": 4
+  },
+  "skills": {
+    "gh_PlaneEquation": {
+      "basic": {
+        "m4a_u05_plane_from_point_and_normal": {
+          "examples": [
+            2101878
+          ],
+          "operation": "m4a_u05_plane_from_point_and_normal",
+          "source_order": 1
+        },
+        "m4a_u05_parallel_plane_through_point": {
+          "examples": [
+            2101879
+          ],
+          "operation": "m4a_u05_parallel_plane_through_point",
+          "source_order": 3
+        },
+        "m4a_u05_plane_through_three_points": {
+          "examples": [
+            2101880
+          ],
+          "operation": "m4a_u05_plane_through_three_points",
+          "source_order": 5
+        },
+        "m4a_u05_plane_from_axis_intercepts": {
+          "examples": [
+            2101881
+          ],
+          "operation": "m4a_u05_plane_from_axis_intercepts",
+          "source_order": 7
+        }
+      },
+      "advanced": {
+        "m4a_u05_plane_from_perpendicular_foot": {
+          "examples": [
+            2101882
+          ],
+          "operation": "m4a_u05_plane_from_perpendicular_foot",
+          "source_order": 2
+        },
+        "m4a_u05_parallel_plane_through_point_practice": {
+          "examples": [
+            2101883
+          ],
+          "operation": "m4a_u05_parallel_plane_through_point_practice",
+          "source_order": 4
+        },
+        "m4a_u05_plane_through_three_points_practice": {
+          "examples": [
+            2101884
+          ],
+          "operation": "m4a_u05_plane_through_three_points_practice",
+          "source_order": 6
+        },
+        "m4a_u05_point_on_intercept_plane_parameter": {
+          "examples": [
+            2101885
+          ],
+          "operation": "m4a_u05_point_on_intercept_plane_parameter",
+          "source_order": 8
+        },
+        "m4a_u05_coordinate_plane_table": {
+          "examples": [
+            2101886
+          ],
+          "operation": "m4a_u05_coordinate_plane_table",
+          "source_order": 9
+        }
+      }
+    },
+    "gh_AngleBetweenTwoPlanes": {
+      "basic": {
+        "m4a_u05_angle_between_two_planes": {
+          "examples": [
+            2101893
+          ],
+          "operation": "m4a_u05_angle_between_two_planes",
+          "source_order": 10
+        },
+        "m4a_u05_figure_solar_panel_plane_and_angle": {
+          "examples": [
+            2101894
+          ],
+          "operation": "m4a_u05_figure_solar_panel_plane_and_angle",
+          "source_order": 12
+        }
+      },
+      "advanced": {
+        "m4a_u05_angle_between_two_planes_practice": {
+          "examples": [
+            2101895
+          ],
+          "operation": "m4a_u05_angle_between_two_planes_practice",
+          "source_order": 11
+        },
+        "m4a_u05_solar_panel_sine_and_rounded_angles": {
+          "examples": [
+            2101896
+          ],
+          "operation": "m4a_u05_solar_panel_sine_and_rounded_angles",
+          "source_order": 13
+        }
+      }
+    },
+    "gh_PointToPlaneDistance": {
+      "basic": {
+        "m4a_u05_point_to_plane_distance": {
+          "examples": [
+            2101901
+          ],
+          "operation": "m4a_u05_point_to_plane_distance",
+          "source_order": 14
+        },
+        "m4a_u05_distance_between_parallel_planes": {
+          "examples": [
+            2101902
+          ],
+          "operation": "m4a_u05_distance_between_parallel_planes",
+          "source_order": 16
+        }
+      },
+      "advanced": {
+        "m4a_u05_point_to_plane_inverse_constant_two_solutions": {
+          "examples": [
+            2101903
+          ],
+          "operation": "m4a_u05_point_to_plane_inverse_constant_two_solutions",
+          "source_order": 15
+        },
+        "m4a_u05_parallel_planes_inverse_constant_two_solutions": {
+          "examples": [
+            2101904
+          ],
+          "operation": "m4a_u05_parallel_planes_inverse_constant_two_solutions",
+          "source_order": 17
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "source_id": 2101878,
+      "label": "例題1",
+      "source_order": 1,
+      "anchor_id": "general_4A_section_example_001_001",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "textbook_example",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=0c5bc49acaf8e1ab]",
+      "linked_example": null,
+      "operation": "m4a_u05_plane_from_point_and_normal",
+      "stage": "basic",
+      "stem_sha256": "8b781dd1a91f92485eb6ef51f4e38807a61e1e91edcc79a8cc80c4f0d0498c62",
+      "solution_sha256": "47b205592357643f11d7df184e802e470d36d6a9fbc5c5f63095955396aa9513",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "pr1": {
+      "source_id": 2101882,
+      "label": "隨堂練習1",
+      "source_order": 2,
+      "anchor_id": "general_4A_section_in_class_practice_001_002",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=f2410eea4fadbc27]",
+      "linked_example": "例題1",
+      "operation": "m4a_u05_plane_from_perpendicular_foot",
+      "stage": "advanced",
+      "stem_sha256": "be288b348cba0656a982a14a2e9de1851d21a2c24314d7a55ffbca986432efb1",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "ex2": {
+      "source_id": 2101879,
+      "label": "例題2",
+      "source_order": 3,
+      "anchor_id": "general_4A_section_example_002_003",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "textbook_example",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=4722f98703fe1fe2]",
+      "linked_example": null,
+      "operation": "m4a_u05_parallel_plane_through_point",
+      "stage": "basic",
+      "stem_sha256": "5509b2fbf05d3d462ead95ee9e415d9c5cb70ff3c444a9eee4d7dfebde7c074d",
+      "solution_sha256": "3caf2093bf484054b4cf87379fb3f26ba75289da0e5d884a52f74d01ba939fe7",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "pr2": {
+      "source_id": 2101883,
+      "label": "隨堂練習2",
+      "source_order": 4,
+      "anchor_id": "general_4A_section_in_class_practice_002_004",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=0dfd4dc4fc809e3c]",
+      "linked_example": "例題2",
+      "operation": "m4a_u05_parallel_plane_through_point_practice",
+      "stage": "advanced",
+      "stem_sha256": "b6e20e137707e58979b512320feae8a084ba849ba889dff2a43b11706dcc9287",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "ex3": {
+      "source_id": 2101880,
+      "label": "例題3",
+      "source_order": 5,
+      "anchor_id": "general_4A_section_example_003_005",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "textbook_example",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=ea9713e70568eb2b]",
+      "linked_example": null,
+      "operation": "m4a_u05_plane_through_three_points",
+      "stage": "basic",
+      "stem_sha256": "3a5a8589a7125510339fefb76611db61b28464cec537eaa37cfb3e346cf93b74",
+      "solution_sha256": "fea4282786be18b8b3ff0c56c23764bde6d84aa890206e7be7065d995d393232",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "pr3": {
+      "source_id": 2101884,
+      "label": "隨堂練習3",
+      "source_order": 6,
+      "anchor_id": "general_4A_section_in_class_practice_003_006",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=7f82536e8eea50e8]",
+      "linked_example": "例題3",
+      "operation": "m4a_u05_plane_through_three_points_practice",
+      "stage": "advanced",
+      "stem_sha256": "45d6253c60ea713d45cdc443660af3277ae90d3f576cde57148a90ff13e28852",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "ex4": {
+      "source_id": 2101881,
+      "label": "例題4",
+      "source_order": 7,
+      "anchor_id": "general_4A_section_example_004_007",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "textbook_example",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=844316508deff3fb]",
+      "linked_example": null,
+      "operation": "m4a_u05_plane_from_axis_intercepts",
+      "stage": "basic",
+      "stem_sha256": "1caa52d44dd9df3c2eaf79dbfbc34b590622d01032b49ecbaec9e7454dc3a686",
+      "solution_sha256": "4d9b7b96b2dddc0564273745509563198c68829c55bb97fbb60a5c94e74a638f",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "pr4": {
+      "source_id": 2101885,
+      "label": "隨堂練習4",
+      "source_order": 8,
+      "anchor_id": "general_4A_section_in_class_practice_004_008",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=2a239084b89969eb]",
+      "linked_example": "例題4",
+      "operation": "m4a_u05_point_on_intercept_plane_parameter",
+      "stage": "advanced",
+      "stem_sha256": "176afffaf8031700c83aeedf6b2ba1a76fba290bce61fad5fe1092ad96ab7077",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "pr5": {
+      "source_id": 2101886,
+      "label": "隨堂練習5",
+      "source_order": 9,
+      "anchor_id": "general_4A_section_in_class_practice_005_009",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | dedupe=9cb7df3bef980e70]",
+      "linked_example": null,
+      "operation": "m4a_u05_coordinate_plane_table",
+      "stage": "advanced",
+      "stem_sha256": "c442da8e1a84f19d30017e65ddeb61171d7e71c5ee5044ebe76c8d6b83a1be01",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "ex5": {
+      "source_id": 2101893,
+      "label": "例題5",
+      "source_order": 10,
+      "anchor_id": "general_4A_section_example_005_010",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "textbook_example",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=9d8234a99927fe36]",
+      "linked_example": null,
+      "operation": "m4a_u05_angle_between_two_planes",
+      "stage": "basic",
+      "stem_sha256": "fe0357ac2921b299e9bf0b60978cb5d0f66d941b0e689738d3c532fe51cc1c3a",
+      "solution_sha256": "09f0482b6acf90deeef70f14c7a8dfa0fbb3a6acbf8043960740e51ef5ac4bc6",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "pr6": {
+      "source_id": 2101895,
+      "label": "隨堂練習6",
+      "source_order": 11,
+      "anchor_id": "general_4A_section_in_class_practice_006_011",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=eba6d0f7e3d4d0d7]",
+      "linked_example": "例題6",
+      "operation": "m4a_u05_angle_between_two_planes_practice",
+      "stage": "advanced",
+      "stem_sha256": "b146e6dd312931da7978c5caec8506db1d2b77bd5b4ed47fcde0ab32b17aab78",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "ex6": {
+      "source_id": 2101894,
+      "label": "例題6",
+      "source_order": 12,
+      "anchor_id": "general_4A_section_example_006_012",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "textbook_example",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=8310d73454beff37]",
+      "linked_example": null,
+      "operation": "m4a_u05_figure_solar_panel_plane_and_angle",
+      "stage": "basic",
+      "stem_sha256": "95ade4f899f20b310f6864b6d91e066bd99a3e482062abbe01dcce67fc47d8e2",
+      "solution_sha256": "2507ef6c10f28f4d299e88efe5cdb49a4e15e7987e39efb267165ae9d3179def",
+      "figures": [
+        {
+          "file": "2101894-1.png",
+          "sha256": "07c747a6277dbdb94616529d021bbc0bcacf4d06ee5d4c5d762cfc8790e5216d",
+          "source_page": 9,
+          "bbox": [
+            398.0,
+            131.0,
+            513.0,
+            226.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "pr7": {
+      "source_id": 2101896,
+      "label": "隨堂練習7",
+      "source_order": 13,
+      "anchor_id": "general_4A_section_in_class_practice_007_013",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=cea490818e3901e3]",
+      "linked_example": "例題6",
+      "operation": "m4a_u05_solar_panel_sine_and_rounded_angles",
+      "stage": "advanced",
+      "stem_sha256": "a41dca8418501dcc29fbd7b0e7481868c62ec69897760de4d327d943ebe8c5e6",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "ex7": {
+      "source_id": 2101901,
+      "label": "例題7",
+      "source_order": 14,
+      "anchor_id": "general_4A_section_example_007_014",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "textbook_example",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=889aedddaca06fae]",
+      "linked_example": null,
+      "operation": "m4a_u05_point_to_plane_distance",
+      "stage": "basic",
+      "stem_sha256": "f5e35f0c969b2c4a7fd9c751d4167b6fad6cc25f32448280f768ae4adc3d085c",
+      "solution_sha256": "8fd80c6b3d9c44eeb8e7e2109f803c25b967d55a63e720161a07ed520d6b3d34",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_plane_distance"
+    },
+    "pr8": {
+      "source_id": 2101903,
+      "label": "隨堂練習8",
+      "source_order": 15,
+      "anchor_id": "general_4A_section_in_class_practice_008_015",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=fc14f5857a655c83]",
+      "linked_example": "例題8",
+      "operation": "m4a_u05_point_to_plane_inverse_constant_two_solutions",
+      "stage": "advanced",
+      "stem_sha256": "01a29c4291968ee85d23dea98b3fd82415a1970a57d911300b43066342ede821",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_plane_distance"
+    },
+    "ex8": {
+      "source_id": 2101902,
+      "label": "例題8",
+      "source_order": 16,
+      "anchor_id": "general_4A_section_example_008_016",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "textbook_example",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=ed14013e42d66f08]",
+      "linked_example": null,
+      "operation": "m4a_u05_distance_between_parallel_planes",
+      "stage": "basic",
+      "stem_sha256": "e354fb440ecee0a6eeb2577ae716d517d0732fda4181cae703b975e7be2423c4",
+      "solution_sha256": "0f29c44d0fc306fcfa5531441bc74f92d43a0b4ae6bda4fe6c81887016d50aef",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "distance_between_parallel_planes"
+    },
+    "pr9": {
+      "source_id": 2101904,
+      "label": "隨堂練習9",
+      "source_order": 17,
+      "anchor_id": "general_4A_section_in_class_practice_009_017",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=156feea7af797db5]",
+      "linked_example": "例題8",
+      "operation": "m4a_u05_parallel_planes_inverse_constant_two_solutions",
+      "stage": "advanced",
+      "stem_sha256": "bae133c131c8b2a56de196588451cb6effc7e620b99febb5484adcf5b07269d4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "distance_between_parallel_planes"
+    },
+    "tf1": {
+      "source_id": 2101887,
+      "label": "5習題 觀念澄清1",
+      "source_order": 18,
+      "anchor_id": "general_4A_section_exercise_001_018",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "chapter_exercise",
+      "source_description": "5習題 觀念澄清1 [source_type=chapter_exercise | dedupe=67680e4604c703cd]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_normal_vector_statement",
+      "stage": "assessment",
+      "stem_sha256": "58d25da33fe12c12891826937aa8c8431d98b9fd19c9016b7ac628a147df0d0a",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "tf2": {
+      "source_id": 2101897,
+      "label": "5習題 觀念澄清2",
+      "source_order": 19,
+      "anchor_id": "general_4A_section_exercise_002_019",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "chapter_exercise",
+      "source_description": "5習題 觀念澄清2 [source_type=chapter_exercise | dedupe=b309038bc8cf957b]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_perpendicular_planes_statement",
+      "stage": "assessment",
+      "stem_sha256": "0592bb5e91545efcb8bff453ae8270cafdcca10be8b35457e60fa420ba63f6d3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "tf3": {
+      "source_id": 2101905,
+      "label": "5習題 觀念澄清3",
+      "source_order": 20,
+      "anchor_id": "general_4A_section_exercise_003_020",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "chapter_exercise",
+      "source_description": "5習題 觀念澄清3 [source_type=chapter_exercise | dedupe=a5ea4a6e04bcb1fe]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_point_to_plane_formula_statement",
+      "stage": "assessment",
+      "stem_sha256": "392278f3fcd9f749d42a888595f3aad5fb73d8687b1ee5b89892d6f1834a3f8d",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_plane_distance"
+    },
+    "tf4": {
+      "source_id": 2101906,
+      "label": "5習題 觀念澄清4",
+      "source_order": 21,
+      "anchor_id": "general_4A_section_exercise_004_021",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "chapter_exercise",
+      "source_description": "5習題 觀念澄清4 [source_type=chapter_exercise | dedupe=4182690597ba65a0]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_parallel_planes_distance_statement",
+      "stage": "assessment",
+      "stem_sha256": "05d51fffbca30f8417242c1c9c82ba79ca8fdcb962f84c86788d7d8cf054357a",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "distance_between_parallel_planes"
+    },
+    "q1": {
+      "source_id": 2101888,
+      "label": "5習題 基礎題1",
+      "source_order": 22,
+      "anchor_id": "general_4A_section_exercise_001_022",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "basic_exercise",
+      "source_description": "5習題 基礎題1 [source_type=basic_exercise | dedupe=619492eabd7fc3dc]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_perpendicular_bisector_plane",
+      "stage": "assessment",
+      "stem_sha256": "1191410f6834e7eb17dc8d2089ed00274e992512bb17d24d4740f2712846f817",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "q2": {
+      "source_id": 2101889,
+      "label": "5習題 基礎題2",
+      "source_order": 23,
+      "anchor_id": "general_4A_section_exercise_002_023",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "basic_exercise",
+      "source_description": "5習題 基礎題2 [source_type=basic_exercise | dedupe=657e73c644d68ceb]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_figure_parallel_faces_parameters",
+      "stage": "assessment",
+      "stem_sha256": "fa0b60d60d8cf13adf26ffcc132e05435aa0c0ee3e5653d3b99c696b277974c2",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101889-1.png",
+          "sha256": "71d6090af1a5029ec0c2147d54b253a3cfc0c4c2bb8a7225793812a78c8d056f",
+          "source_page": 13,
+          "bbox": [
+            401.0,
+            540.0,
+            531.0,
+            650.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "q3": {
+      "source_id": 2101890,
+      "label": "5習題 基礎題3",
+      "source_order": 24,
+      "anchor_id": "general_4A_section_exercise_003_024",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "basic_exercise",
+      "source_description": "5習題 基礎題3 [source_type=basic_exercise | dedupe=f11896f0cd547457]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_plane_through_three_points",
+      "stage": "assessment",
+      "stem_sha256": "a73813f2745bbcaa26e00725a4ed69fed4f76c5c7722f68d7a56da14aafd9bcb",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "q4": {
+      "source_id": 2101898,
+      "label": "5習題 基礎題4",
+      "source_order": 25,
+      "anchor_id": "general_4A_section_exercise_004_025",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "basic_exercise",
+      "source_description": "5習題 基礎題4 [source_type=basic_exercise | dedupe=46dbc488db0c9aff]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_sine_of_angle_between_planes",
+      "stage": "assessment",
+      "stem_sha256": "75bc794ad878ee7ce9fbe7bb522046ebd18608d2fbfd460b919e3b3450461db6",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "q5": {
+      "source_id": 2101899,
+      "label": "5習題 基礎題5",
+      "source_order": 26,
+      "anchor_id": "general_4A_section_exercise_005_026",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "basic_exercise",
+      "source_description": "5習題 基礎題5 [source_type=basic_exercise | dedupe=11d72aecb17d46bd]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_intercept_plane_and_origin_distance",
+      "stage": "assessment",
+      "stem_sha256": "d2b8e4aad0e10beee2a8080757377a0f9351ad2752d64d512deb8c4e5578136d",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_plane_distance"
+    },
+    "q6": {
+      "source_id": 2101907,
+      "label": "5習題 基礎題6",
+      "source_order": 27,
+      "anchor_id": "general_4A_section_exercise_006_027",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "basic_exercise",
+      "source_description": "5習題 基礎題6 [source_type=basic_exercise | dedupe=76e6f0d5c8279b26]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_parallel_plane_distance_and_midplane",
+      "stage": "assessment",
+      "stem_sha256": "1ae4f5d1d513216657a89070e6f278a774e81263403412e4e4af77c9548c4cd4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "distance_between_parallel_planes"
+    },
+    "q7": {
+      "source_id": 2101908,
+      "label": "5習題 進階題7",
+      "source_order": 28,
+      "anchor_id": "general_4A_section_advanced_exercise_007_028",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "advanced_exercise",
+      "source_description": "5習題 進階題7 [source_type=advanced_exercise | dedupe=d79752319afdbbe9]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_maximum_distance_from_circle",
+      "stage": "assessment",
+      "stem_sha256": "1326f8cebcc98f01fa2f777fe03b05390ea59c8939eab0baa96a55fec3c20a6b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_plane_distance"
+    },
+    "q8": {
+      "source_id": 2101900,
+      "label": "5習題 進階題8",
+      "source_order": 29,
+      "anchor_id": "general_4A_section_advanced_exercise_008_029",
+      "skill_id": "gh_AngleBetweenTwoPlanes",
+      "source_type": "advanced_exercise",
+      "source_description": "5習題 進階題8 [source_type=advanced_exercise | dedupe=9c074e891aee9fde]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_figure_laptop_plane_and_angle",
+      "stage": "assessment",
+      "stem_sha256": "8a120c909138db09b51ed6df254cefc0c098ca07f8a6a8719a4d601c16cc71c1",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101900-1.png",
+          "sha256": "3a92066322ad08cd9b3f392523c2a374465048a28ff86a755117a8df9cbedb52",
+          "source_page": 15,
+          "bbox": [
+            405.0,
+            525.0,
+            531.0,
+            618.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "angle_between_two_planes"
+    },
+    "q9": {
+      "source_id": 2101891,
+      "label": "5習題 進階題9",
+      "source_order": 30,
+      "anchor_id": "general_4A_section_advanced_exercise_009_030",
+      "skill_id": "gh_PlaneEquation",
+      "source_type": "advanced_exercise",
+      "source_description": "5習題 進階題9 [source_type=advanced_exercise | dedupe=908311ecf8df9156]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_plane_perpendicular_to_two_planes",
+      "stage": "assessment",
+      "stem_sha256": "f980bdf34a6db7143386aca3b3b112b7a444846340c21f5f52ebf312d27a90a0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "plane_equation"
+    },
+    "q10": {
+      "source_id": 2101892,
+      "label": "5習題 進階題10",
+      "source_order": 31,
+      "anchor_id": "general_4A_section_advanced_exercise_010_031",
+      "skill_id": "gh_PointToPlaneDistance",
+      "source_type": "advanced_exercise",
+      "source_description": "5習題 進階題10 [source_type=advanced_exercise | dedupe=45936cc7a127ea1e]",
+      "linked_example": null,
+      "operation": "m4a_u05_assessment_figure_cuboid_distances",
+      "stage": "assessment",
+      "stem_sha256": "cb65354217f18e2bf448621a388150816cb4344bada9cb348e39c1dc65bc2310",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101892-1.png",
+          "sha256": "e0b4259cbd30276d9a49b9afd43e919935d385fb6966ba07f9810b14c799065b",
+          "source_page": 16,
+          "bbox": [
+            411.0,
+            405.0,
+            530.0,
+            529.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "point_to_plane_distance"
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101887,
+      "skill": "gh_PlaneEquation",
+      "type": "m4a_u05_assessment_normal_vector_statement",
+      "mastery_type": "m4a_u05_assessment_normal_vector_statement",
+      "records_skill_mastery": false,
+      "source_order": 18,
+      "source_label": "5習題 觀念澄清1",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101897,
+      "skill": "gh_AngleBetweenTwoPlanes",
+      "type": "m4a_u05_assessment_perpendicular_planes_statement",
+      "mastery_type": "m4a_u05_assessment_perpendicular_planes_statement",
+      "records_skill_mastery": false,
+      "source_order": 19,
+      "source_label": "5習題 觀念澄清2",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101905,
+      "skill": "gh_PointToPlaneDistance",
+      "type": "m4a_u05_assessment_point_to_plane_formula_statement",
+      "mastery_type": "m4a_u05_assessment_point_to_plane_formula_statement",
+      "records_skill_mastery": false,
+      "source_order": 20,
+      "source_label": "5習題 觀念澄清3",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101906,
+      "skill": "gh_PointToPlaneDistance",
+      "type": "m4a_u05_assessment_parallel_planes_distance_statement",
+      "mastery_type": "m4a_u05_assessment_parallel_planes_distance_statement",
+      "records_skill_mastery": false,
+      "source_order": 21,
+      "source_label": "5習題 觀念澄清4",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101888,
+      "skill": "gh_PlaneEquation",
+      "type": "m4a_u05_assessment_perpendicular_bisector_plane",
+      "mastery_type": "m4a_u05_assessment_perpendicular_bisector_plane",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "5習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101889,
+      "skill": "gh_PlaneEquation",
+      "type": "m4a_u05_assessment_figure_parallel_faces_parameters",
+      "mastery_type": "m4a_u05_assessment_figure_parallel_faces_parameters",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "5習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101890,
+      "skill": "gh_PlaneEquation",
+      "type": "m4a_u05_assessment_plane_through_three_points",
+      "mastery_type": "m4a_u05_assessment_plane_through_three_points",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "5習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101898,
+      "skill": "gh_AngleBetweenTwoPlanes",
+      "type": "m4a_u05_assessment_sine_of_angle_between_planes",
+      "mastery_type": "m4a_u05_assessment_sine_of_angle_between_planes",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "5習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101899,
+      "skill": "gh_PointToPlaneDistance",
+      "type": "m4a_u05_assessment_intercept_plane_and_origin_distance",
+      "mastery_type": "m4a_u05_assessment_intercept_plane_and_origin_distance",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "5習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101907,
+      "skill": "gh_PointToPlaneDistance",
+      "type": "m4a_u05_assessment_parallel_plane_distance_and_midplane",
+      "mastery_type": "m4a_u05_assessment_parallel_plane_distance_and_midplane",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "5習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101908,
+      "skill": "gh_PointToPlaneDistance",
+      "type": "m4a_u05_assessment_maximum_distance_from_circle",
+      "mastery_type": "m4a_u05_assessment_maximum_distance_from_circle",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "5習題 進階題7",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101900,
+      "skill": "gh_AngleBetweenTwoPlanes",
+      "type": "m4a_u05_assessment_figure_laptop_plane_and_angle",
+      "mastery_type": "m4a_u05_assessment_figure_laptop_plane_and_angle",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "5習題 進階題8",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101891,
+      "skill": "gh_PlaneEquation",
+      "type": "m4a_u05_assessment_plane_perpendicular_to_two_planes",
+      "mastery_type": "m4a_u05_assessment_plane_perpendicular_to_two_planes",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "5習題 進階題9",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101892,
+      "skill": "gh_PointToPlaneDistance",
+      "type": "m4a_u05_assessment_figure_cuboid_distances",
+      "mastery_type": "m4a_u05_assessment_figure_cuboid_distances",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "5習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_PlaneEquation": {
+      "source_count": 14,
+      "learning_problem_types": 9,
+      "basic_problem_types": 4,
+      "advanced_problem_types": 5,
+      "mastery_denominator": 9,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_AngleBetweenTwoPlanes": {
+      "source_count": 7,
+      "learning_problem_types": 4,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 4,
+      "assessment_positions": 3,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_PointToPlaneDistance": {
+      "source_count": 10,
+      "learning_problem_types": 4,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 4,
+      "assessment_positions": 6,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  },
+  "fixed_originals": {
+    "pr5": "隨堂練習5的原生表格是題目本體。保留表頭與已完成的 xy 欄，yz 與 xz 的四個空格供學生填寫。",
+    "ex6": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "q2": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "q8": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "q10": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。"
+  },
+  "boundary_notes": {
+    "plane_equation": "平面方程式可乘上任一非零常數，各項順序可以改變，也可以寫成點法式或截距式。",
+    "angles": "教材所稱兩平面的夾角包含一對相補的角，兩個角不分順序。兩平面垂直時只寫單一的 90°。",
+    "two_solutions": "反求平面常數時有兩個相異解，兩個解不分順序；只寫一個解或重複填寫同一個解都不完整。",
+    "distance_concepts": "點到平面的距離與兩平行平面的距離是不同的教材概念。兩者都留在既有的 gh_PointToPlaneDistance，並以 concept 區分。",
+    "figures": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "practice7": "隨堂練習7重述地面是 xy 平面、太陽光與太陽能板垂直，以及 E 是板面。題目使用自己的點 C 與 D，不包含例題6的答案，可獨立作答。",
+    "table": "隨堂練習5的原生表格是題目本體。保留表頭與已完成的 xy 欄，yz 與 xz 的四個空格供學生填寫。"
+  },
+  "global_default_check": {
+    "gh_PlaneEquation": "no existing promoted global default; source map binds this Skill only in Math4A unit 5",
+    "gh_AngleBetweenTwoPlanes": "no existing promoted global default; source map binds this Skill only in Math4A unit 5",
+    "gh_PointToPlaneDistance": "no existing promoted global default; source map binds this Skill only in Math4A unit 5"
+  },
+  "distance_concepts": {
+    "point_to_plane_distance": [
+      "ex7",
+      "pr8",
+      "tf3",
+      "q5",
+      "q7",
+      "q10"
+    ],
+    "distance_between_parallel_planes": [
+      "ex8",
+      "pr9",
+      "tf4",
+      "q6"
+    ],
+    "new_skill_created": false
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "skill_id": "gh_PlaneEquation",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 14,
+  "components": [
+    {
+      "component_id": "src_2101878",
+      "textbook_example_id": 2101878,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_plane_from_point_and_normal",
+      "domain_operation": "m4a_u05_plane_from_point_and_normal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101878/generate.py"
+    },
+    {
+      "component_id": "src_2101882",
+      "textbook_example_id": 2101882,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_plane_from_perpendicular_foot",
+      "domain_operation": "m4a_u05_plane_from_perpendicular_foot",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101882/generate.py"
+    },
+    {
+      "component_id": "src_2101879",
+      "textbook_example_id": 2101879,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_parallel_plane_through_point",
+      "domain_operation": "m4a_u05_parallel_plane_through_point",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101879/generate.py"
+    },
+    {
+      "component_id": "src_2101883",
+      "textbook_example_id": 2101883,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_parallel_plane_through_point_practice",
+      "domain_operation": "m4a_u05_parallel_plane_through_point_practice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101883/generate.py"
+    },
+    {
+      "component_id": "src_2101880",
+      "textbook_example_id": 2101880,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_plane_through_three_points",
+      "domain_operation": "m4a_u05_plane_through_three_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101880/generate.py"
+    },
+    {
+      "component_id": "src_2101884",
+      "textbook_example_id": 2101884,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_plane_through_three_points_practice",
+      "domain_operation": "m4a_u05_plane_through_three_points_practice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101884/generate.py"
+    },
+    {
+      "component_id": "src_2101881",
+      "textbook_example_id": 2101881,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_plane_from_axis_intercepts",
+      "domain_operation": "m4a_u05_plane_from_axis_intercepts",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101881/generate.py"
+    },
+    {
+      "component_id": "src_2101885",
+      "textbook_example_id": 2101885,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_point_on_intercept_plane_parameter",
+      "domain_operation": "m4a_u05_point_on_intercept_plane_parameter",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101885/generate.py"
+    },
+    {
+      "component_id": "src_2101886",
+      "textbook_example_id": 2101886,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_coordinate_plane_table",
+      "domain_operation": "m4a_u05_coordinate_plane_table",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101886/generate.py"
+    },
+    {
+      "component_id": "src_2101887",
+      "textbook_example_id": 2101887,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_normal_vector_statement",
+      "domain_operation": "m4a_u05_assessment_normal_vector_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101887/generate.py"
+    },
+    {
+      "component_id": "src_2101888",
+      "textbook_example_id": 2101888,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_perpendicular_bisector_plane",
+      "domain_operation": "m4a_u05_assessment_perpendicular_bisector_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101888/generate.py"
+    },
+    {
+      "component_id": "src_2101889",
+      "textbook_example_id": 2101889,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_figure_parallel_faces_parameters",
+      "domain_operation": "m4a_u05_assessment_figure_parallel_faces_parameters",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101889/generate.py"
+    },
+    {
+      "component_id": "src_2101890",
+      "textbook_example_id": 2101890,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_plane_through_three_points",
+      "domain_operation": "m4a_u05_assessment_plane_through_three_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101890/generate.py"
+    },
+    {
+      "component_id": "src_2101891",
+      "textbook_example_id": 2101891,
+      "status": "verified",
+      "problem_type_id": "m4a_u05_assessment_plane_perpendicular_to_two_planes",
+      "domain_operation": "m4a_u05_assessment_plane_perpendicular_to_two_planes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101891/generate.py"
+    }
+  ]
+}

@@ -300,6 +300,7 @@
         vector_signed_radical: [namedKey('\u00b1', '\\pm', '\u00b1'),
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }, ...literalKeys('/', '-', '(', ')', ',')],
         vector_equation: [...literalKeys('x', 'y', '=', '+', '-'), powerKey('x', 2), powerKey('y', 2)],
+        plane_equation: [...literalKeys('x', 'y', 'z', '=', '+', '-', '(', ')', '/', 'k', 'c', 'd'), { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }],
         linear_system: literalKeys('x', 'y', 't', 's', '=', '-', '/', '+', ','),
         linear_param: literalKeys('k', 'x', 'y', '+', '-', '/', '(', ')'),
         linear_exclusion: [namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'),
