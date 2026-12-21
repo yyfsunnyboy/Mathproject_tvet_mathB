@@ -143,19 +143,19 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         _build(2101867)
 
 
-def test_checker_is_registered_and_candidate_does_not_change_promoted_registry():
+def test_checker_and_released_scope_are_registered():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u04_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u04_third_order_determinant.domain"
     assert capability["equivalence_types"] == ["math4a_u04_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert len(registry["domains"][DOMAIN]["operations"]) == 35
     bound = {
         skill
         for entry in registry["domains"].values()
         for skill in (entry.get("skill_bindings") or {})
     }
-    assert not bound & {"gh_VolumeOfParallelepiped", "gh_ThirdOrderDeterminant"}
+    assert {"gh_VolumeOfParallelepiped", "gh_ThirdOrderDeterminant"} <= bound
     assert _registry_digest() == before
 
 

@@ -352,9 +352,9 @@ def test_coverage_denominators_and_assessment_positions():
         )
         assert len({slot["mastery_type"] for slot in worksheet}) == 17
         assert all(slot["records_skill_mastery"] is False for slot in worksheet)
-        assert document["human_review"] == "not_approved"
+        assert document["human_review"] == ("human_approved" if document is PROFILE else "not_approved")
     assert COVERAGE["status"] == "candidate_unpublished"
-    assert PROFILE["status"] == "review_candidate_not_released"
+    assert PROFILE["status"] == "released"
     operations = [pin["operation"] for pin in COVERAGE["sources"].values()]
     assert len(set(operations)) == 35
     assert len({COVERAGE["sources"][key]["operation"] for key in src.ORDER[:18]}) == 18

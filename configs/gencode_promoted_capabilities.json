@@ -15214,6 +15214,742 @@
         }
       }
     },
+    "general_high.math4a_third_order_determinant": {
+      "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
+      "bundle_sha256": "81adb70084690700e0b15d1451458204d2e6a5374beeaf11374bc1d205f8a1a5",
+      "capabilities": [
+        "m4a_u04_assessment_cofactor_sign_statement",
+        "m4a_u04_assessment_cross_product_signed_triple_product_and_volume",
+        "m4a_u04_assessment_cube_figure_signed_triple_product",
+        "m4a_u04_assessment_determinant_absolute_volume_statement",
+        "m4a_u04_assessment_determinant_equation_two_roots",
+        "m4a_u04_assessment_determinant_maximum_with_length_constraint",
+        "m4a_u04_assessment_determinant_property_multiple_choice",
+        "m4a_u04_assessment_four_determinants",
+        "m4a_u04_assessment_proportional_columns_statement",
+        "m4a_u04_assessment_row_factor_statement",
+        "m4a_u04_assessment_transformed_determinant_value",
+        "m4a_u04_assessment_triangle_classification_from_determinant",
+        "m4a_u04_assessment_triple_product_volume_statement",
+        "m4a_u04_assessment_vandermonde_volume",
+        "m4a_u04_assessment_volume_from_reverse_cross_product",
+        "m4a_u04_assessment_volume_preservation_multiple_choice",
+        "m4a_u04_assessment_volume_two_roots_and_coplanar_parameter",
+        "m4a_u04_coplanar_points_from_origin",
+        "m4a_u04_coplanar_points_parameter",
+        "m4a_u04_determinant_cofactor_expansion",
+        "m4a_u04_determinant_cofactor_sign_and_dependent_rows",
+        "m4a_u04_determinant_common_factor_and_opposite_rows",
+        "m4a_u04_determinant_equation_three_roots",
+        "m4a_u04_determinant_equation_two_roots",
+        "m4a_u04_determinant_proportional_columns_and_sum",
+        "m4a_u04_figure_building_base_area_and_height",
+        "m4a_u04_figure_building_volume_choice_and_fence_area",
+        "m4a_u04_figure_scaled_edges_volume",
+        "m4a_u04_parallelepiped_volume_from_three_vectors",
+        "m4a_u04_parallelepiped_volume_inverse_parameter_two_roots",
+        "m4a_u04_signed_triple_product_and_volume",
+        "m4a_u04_third_order_determinant_evaluation",
+        "m4a_u04_third_order_determinant_evaluation_practice",
+        "m4a_u04_volume_inverse_parameter_two_roots",
+        "m4a_u04_volume_of_linear_combinations"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u04_third_order_determinant.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u04_assessment_cofactor_sign_statement": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_cofactor_sign_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_cross_product_signed_triple_product_and_volume": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_cross_product_signed_triple_product_and_volume"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_cube_figure_signed_triple_product": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_cube_figure_signed_triple_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_determinant_absolute_volume_statement": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_determinant_absolute_volume_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_determinant_equation_two_roots": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_determinant_equation_two_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_determinant_maximum_with_length_constraint": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_determinant_maximum_with_length_constraint"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_determinant_property_multiple_choice": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_determinant_property_multiple_choice"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_four_determinants": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_four_determinants"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_proportional_columns_statement": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_proportional_columns_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_row_factor_statement": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_row_factor_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_transformed_determinant_value": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_transformed_determinant_value"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_triangle_classification_from_determinant": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_triangle_classification_from_determinant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_triple_product_volume_statement": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_triple_product_volume_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_vandermonde_volume": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_vandermonde_volume"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_volume_from_reverse_cross_product": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_volume_from_reverse_cross_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_volume_preservation_multiple_choice": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_volume_preservation_multiple_choice"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_assessment_volume_two_roots_and_coplanar_parameter": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_assessment_volume_two_roots_and_coplanar_parameter"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_coplanar_points_from_origin": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_coplanar_points_from_origin"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_coplanar_points_parameter": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_coplanar_points_parameter"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_determinant_cofactor_expansion": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_determinant_cofactor_expansion"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_determinant_cofactor_sign_and_dependent_rows": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_determinant_cofactor_sign_and_dependent_rows"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_determinant_common_factor_and_opposite_rows": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_determinant_common_factor_and_opposite_rows"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_determinant_equation_three_roots": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_determinant_equation_three_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_determinant_equation_two_roots": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_determinant_equation_two_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_determinant_proportional_columns_and_sum": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_determinant_proportional_columns_and_sum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_figure_building_base_area_and_height": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_figure_building_base_area_and_height"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_figure_building_volume_choice_and_fence_area": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_figure_building_volume_choice_and_fence_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_figure_scaled_edges_volume": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_figure_scaled_edges_volume"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_parallelepiped_volume_from_three_vectors": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_parallelepiped_volume_from_three_vectors"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_parallelepiped_volume_inverse_parameter_two_roots": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_parallelepiped_volume_inverse_parameter_two_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_signed_triple_product_and_volume": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_signed_triple_product_and_volume"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_third_order_determinant_evaluation": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_third_order_determinant_evaluation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_third_order_determinant_evaluation_practice": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_third_order_determinant_evaluation_practice"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_volume_inverse_parameter_two_roots": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_volume_inverse_parameter_two_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u04_volume_of_linear_combinations": {
+          "checker_keys": [
+            "math4a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u04_third_order_determinant.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u04_volume_of_linear_combinations"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "4cb0a67a73333992488f064b46b08a0179292caf9a30f64211f4f6c94bca6950",
+        "candidates/__init__.py": "7aa74f361f391f15d7bb69cf3e4489c558098161756e128453a31aab1854558d",
+        "candidates/checkers.py": "da9bc9b2602e1aa7a9ad9ec7221c242b16d1a1cec21bb2e4ed019fe43fd02517",
+        "candidates/figures.py": "5124499936039acca3ba67bde6dcd77c75e649253cb9946d0017ceb8ca069dd8",
+        "candidates/source_contracts.py": "559a947ca441953a5fa80a214a4cae28a3c3e37fde2b9e07d870e649f5942f94",
+        "domain.py": "01dee8240077f597dd0fe3d149f9940db6609ecc92bdef5bf71100ded1814ec2",
+        "verified_source_pins.json": "750c039f3562c07d533027310402bcc27715e3a1c574bb25d83cba29928372a8"
+      },
+      "package_import": "core.domain.promoted.math4a_u04_third_order_determinant",
+      "package_name": "math4a_u04_third_order_determinant",
+      "proposal_id": "math4a_u04_third_order_determinant",
+      "proposal_revision": "4dbaf279e87613548b1728c8d827be2402fd2f3f9a81b283c8a2c1fed1fdf9fb",
+      "registry_revision": "promoted-81adb7008469",
+      "skill_bindings": {
+        "gh_ThirdOrderDeterminant": {
+          "allowed_operations": [
+            "m4a_u04_third_order_determinant_evaluation",
+            "m4a_u04_third_order_determinant_evaluation_practice",
+            "m4a_u04_determinant_proportional_columns_and_sum",
+            "m4a_u04_determinant_common_factor_and_opposite_rows",
+            "m4a_u04_determinant_cofactor_expansion",
+            "m4a_u04_determinant_cofactor_sign_and_dependent_rows",
+            "m4a_u04_determinant_equation_three_roots",
+            "m4a_u04_determinant_equation_two_roots",
+            "m4a_u04_signed_triple_product_and_volume",
+            "m4a_u04_volume_inverse_parameter_two_roots",
+            "m4a_u04_volume_of_linear_combinations",
+            "m4a_u04_figure_scaled_edges_volume",
+            "m4a_u04_coplanar_points_from_origin",
+            "m4a_u04_coplanar_points_parameter",
+            "m4a_u04_figure_building_volume_choice_and_fence_area",
+            "m4a_u04_figure_building_base_area_and_height",
+            "m4a_u04_assessment_row_factor_statement",
+            "m4a_u04_assessment_proportional_columns_statement",
+            "m4a_u04_assessment_cofactor_sign_statement",
+            "m4a_u04_assessment_four_determinants",
+            "m4a_u04_assessment_determinant_property_multiple_choice",
+            "m4a_u04_assessment_determinant_equation_two_roots",
+            "m4a_u04_assessment_transformed_determinant_value",
+            "m4a_u04_assessment_triangle_classification_from_determinant"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_VolumeOfParallelepiped": {
+          "allowed_operations": [
+            "m4a_u04_parallelepiped_volume_from_three_vectors",
+            "m4a_u04_parallelepiped_volume_inverse_parameter_two_roots",
+            "m4a_u04_assessment_triple_product_volume_statement",
+            "m4a_u04_assessment_determinant_absolute_volume_statement",
+            "m4a_u04_assessment_cross_product_signed_triple_product_and_volume",
+            "m4a_u04_assessment_vandermonde_volume",
+            "m4a_u04_assessment_volume_preservation_multiple_choice",
+            "m4a_u04_assessment_volume_two_roots_and_coplanar_parameter",
+            "m4a_u04_assessment_volume_from_reverse_cross_product",
+            "m4a_u04_assessment_cube_figure_signed_triple_product",
+            "m4a_u04_assessment_determinant_maximum_with_length_constraint"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.trigonometry_generalized_angles": {
       "approved_by": "admin",
       "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
