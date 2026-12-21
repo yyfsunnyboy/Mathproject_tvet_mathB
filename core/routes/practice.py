@@ -1442,7 +1442,16 @@ def _general_high_chapter_worksheet(unit):
             return skill, generate_assessment(slot, seed)
         if isolated_u03:
             from core.math3a_u03_candidate_runtime import generate as generate_u03
-            return skill, generate_u03(skill, component, seed, operation=slot["type"])
+            candidate = generate_u03(skill, component, seed, operation=slot["type"])
+            if (pos == 9 and skill == "gh_TangentSumAndDifferenceFormulas"
+                    and candidate.get("component_id") == "src_2101441"
+                    and candidate.get("problem_type_id") == "m3a_u03_worksheet_09_task"):
+                # The textbook's singular request omits how to enter both
+                # supplementary angles expected by this worksheet checker.
+                candidate["question_text"] += (
+                    "\n請填兩直線相交所形成的銳角與鈍角，以度數作答。兩個角用逗號隔開，順序不限。"
+                )
+            return skill, candidate
         if isolated_u02:
             from core.math3a_u02_candidate_runtime import generate as generate_u02
             return skill, generate_u02(skill, component, seed, operation=slot["type"])
@@ -1548,6 +1557,46 @@ def _render_chapter_practice_index(context, prepared, label):
     return response
 
 
+def _math3a_u03_chapter_reference_answer(question, fallback):
+    """Render trusted solution values, not the checker container representation."""
+    contract = question["answer_contract"]
+    answer = question.get("correct_answer")
+
+    def math_span(value):
+        text = str(value).strip()
+        if text.startswith(r"\(") and text.endswith(r"\)"):
+            return text
+        return rf"\({text}\)"
+
+    def value_text(value, checker, kind):
+        if kind == "multi_choice":
+            return "\u3001".join(f"({label})" for label in value)
+        if checker == "choice_label_checker":
+            return f"({value})"
+        if checker == "angle_set_checker":
+            values = value if isinstance(value, (list, tuple)) else (value,)
+            return "\u3001".join(
+                v if v.endswith("\u00b0") else v + "\u00b0"
+                for item in values if (v := str(item).strip())
+            )
+        return math_span(value)
+
+    kind = contract.get("answer_type")
+    if kind == "single_choice":
+        return fallback
+    if kind != "multi_part":
+        return value_text(answer, contract.get("source_checker") or contract.get("checker"), kind)
+    if not isinstance(answer, dict):
+        return fallback
+    parts = []
+    for part in contract.get("parts") or ():
+        label = part.get("display_label") or part.get("label")
+        key = part.get("key")
+        if label and key in answer:
+            parts.append(f"{label} {value_text(answer[key], part.get('checker'), part.get('answer_type'))}")
+    return "\uff1b".join(parts) if parts else fallback
+
+
 def _grade_chapter_practice(current, student_answer, reference_only):
     """Provide per-question feedback without any practice, mastery or mistake records."""
     from core.gencode.answer_grading import grade_answer_for_current_question
@@ -1569,7 +1618,11 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             display = str(answer)
     if reference_only:
         from core.general_high_practice_policy import is_late_math2_candidate_component
-        if (is_late_math2_candidate_component(current["skill_id"], current.get("component_id"))
+        from core.math3a_u03_candidate_runtime import is_verified_question as is_verified_u03
+
+        if is_verified_u03(current):
+            display = _math3a_u03_chapter_reference_answer(current, display)
+        elif (is_late_math2_candidate_component(current["skill_id"], current.get("component_id"))
                 and current.get("answer_type") != "single_choice" and current.get("display_answer")):
             display = current["display_answer"]
         return jsonify(graded=False, correct=None, result="參考解法",

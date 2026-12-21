@@ -301,6 +301,39 @@ def test_released_registry_dispatch_exact_sources_figures_and_student_flow(trial
         q, mode = _chapter(client, source, pos)
         assert q["source_kind"] == "gencode_promoted"
         stored = _stored(app, client, q)
+        hint = "銳角與鈍角"
+        if pos == 9:
+            assert q["component_id"] == "src_2101441"
+            assert q["problem_type_id"] == "m3a_u03_worksheet_09_task"
+            assert hint in q["question_text"] == q["new_question_text"]
+            assert "逗號隔開，順序不限" in q["question_text"]
+            angles = stored["correct_answer"]
+            assert len(angles) == 2
+            assert not _submit(client, q, str(angles[0]))["correct"]
+            assert not _submit(client, q, str(angles[1]))["correct"]
+            assert _submit(client, q, ", ".join(map(str, angles)))["correct"]
+            assert _submit(client, q, ", ".join(map(str, reversed(angles))))["correct"]
+        elif pos in (8, 10):
+            assert hint not in q["question_text"]
+        if pos in (9, 13, 15, 18):
+            keys = ("skill_id", "question_uid", "question_text_hash", "problem_type_id")
+            reference = client.post("/check_answer", json={**{key: q[key] for key in keys}, "reference_only": True})
+            assert reference.status_code == 200
+            result = reference.get_json()
+            assert not result["graded"] and result["correct"] is None
+            display = result["reference_solution"][-1]
+            assert not any(fragment in display for fragment in ("p1", "p2", "p3", "[", "'")), display
+            if pos == 9:
+                assert display.count("\u00b0") == 2
+            elif pos == 13:
+                assert display.count(r"\(") == display.count(r"\)") == 3
+                assert all(f"({n})" in display for n in (1, 2, 3))
+            elif pos == 15:
+                assert all(f"({label})" in display for label in stored["correct_answer"])
+                assert display.count("\u3001") == len(stored["correct_answer"]) - 1
+            else:
+                assert r"\(\tan 2\theta\)" in display
+                assert display.count("\u00b0") == 1
         assert _submit(client, q, stored["correct_answer"])["correct"], pos
     with app.app_context():
         assert PracticeAttempt.query.count() == 0
