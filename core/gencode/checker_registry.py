@@ -146,6 +146,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["math3a_u03_verified"],
         "module": "core.domain.promoted.math3a_u03_angle_formulas.domain",
     },
+    "math3a_u04_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part"],
+        "equivalence_types": ["math3a_u04_verified"],
+        "module": "core.domain.promoted.math3a_u04_superposition.domain",
+    },
     "ordered_inequality_checker": {
         "runtime_available": True,
         "answer_types": ["expression", "short_answer"],

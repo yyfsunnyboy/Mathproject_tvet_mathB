@@ -339,7 +339,14 @@ def ai_check_handwriting():
         verdict = grade_u03(runtime, recognized)
         return None if verdict is None else verdict["correct"]
 
+    from core.math3a_u04_candidate_runtime import grade as grade_u04, is_verified_question as is_u04
+
+    def check_u04(recognized):
+        verdict = grade_u04(runtime, recognized)
+        return None if verdict is None else verdict["correct"]
+
     ctx = HandwritingCheckContext(
+        verified_math3a_u04_grader=check_u04 if current_user.is_authenticated and is_u04(runtime) else None,
         verified_math3a_u03_grader=check_u03 if current_user.is_authenticated and is_u03(runtime) else None,
         verified_math3a_u02=bool(current_user.is_authenticated and is_verified_released_question(runtime)),
         question_uid=str(runtime.get("question_uid") or ""),
@@ -440,7 +447,8 @@ def ai_check_handwriting():
         ctx=ctx,
         ai_result=ai_result,
     )
-    if (ctx.verified_math3a_u02 or ctx.verified_math3a_u03_grader is not None) and response.get("completion_state") == "in_progress":
+    if (ctx.verified_math3a_u02 or ctx.verified_math3a_u03_grader is not None
+            or ctx.verified_math3a_u04_grader is not None) and response.get("completion_state") == "in_progress":
         from core.routes.analysis import _handwriting_labeled_parts, _handwriting_missing_part_feedback
 
         fields = _handwriting_labeled_parts(response.get("normalized_answer"), runtime)

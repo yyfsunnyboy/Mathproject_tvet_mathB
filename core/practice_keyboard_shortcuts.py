@@ -89,6 +89,16 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if "angle_set_checker" in checkers:
             return ["angle", "set_braces", "nth_root"]
         return ["angle", "nth_root"]
+    from core.math3a_u04_candidate_runtime import is_verified_question as is_u04
+
+    if is_u04(question):
+        contract = question.get("answer_contract") or {}
+        if _response_modes(question, contract) & _NO_KEYBOARD:
+            return []
+        checkers = {part.get("checker") for part in contract.get("parts") or ()}
+        if checkers & {"sine_form", "trig_linear"}:
+            return ["superposition"]
+        return ["radian_entry"] if checkers & {"exact_radian", "exact_radian_set"} else []
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

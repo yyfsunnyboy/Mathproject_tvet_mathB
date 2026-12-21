@@ -1,0 +1,182 @@
+{
+  "schema": "math3a_u04_release_profile.v1",
+  "status": "review_candidate_not_released",
+  "curriculum": "general",
+  "volume": "數學3A",
+  "unit": "單元4 正餘弦的疊合",
+  "skills": {
+    "gh_SineAndCosineFunctionSuperposition": {
+      "domain": "general_high.math3a_superposition",
+      "basic": {
+        "m3a_u04_positive_phase": {
+          "operation": "m3a_u04_positive_phase",
+          "examples": [
+            2101463,
+            2101466
+          ]
+        },
+        "m3a_u04_negative_phase": {
+          "operation": "m3a_u04_negative_phase",
+          "examples": [
+            2101464,
+            2101467
+          ]
+        }
+      },
+      "advanced": {}
+    },
+    "gh_UsingSuperpositionToFindExtrema": {
+      "domain": "general_high.math3a_superposition",
+      "basic": {
+        "m3a_u04_global_extrema": {
+          "operation": "m3a_u04_global_extrema",
+          "examples": [
+            2101465,
+            2101468
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u04_expand_before_extrema": {
+          "operation": "m3a_u04_expand_before_extrema",
+          "examples": [
+            2101479,
+            2101483
+          ]
+        },
+        "m3a_u04_interval_extrema_and_positions": {
+          "operation": "m3a_u04_interval_extrema_and_positions",
+          "examples": [
+            2101480
+          ]
+        },
+        "m3a_u04_interval_extrema_values_only": {
+          "operation": "m3a_u04_interval_extrema_values_only",
+          "examples": [
+            2101484
+          ]
+        },
+        "m3a_u04_equation_radian_roots": {
+          "operation": "m3a_u04_equation_radian_roots",
+          "examples": [
+            2101481,
+            2101485
+          ]
+        },
+        "m3a_u04_model_then_optimize": {
+          "operation": "m3a_u04_model_then_optimize",
+          "examples": [
+            2101482
+          ]
+        },
+        "m3a_u04_model_then_invert": {
+          "operation": "m3a_u04_model_then_invert",
+          "examples": [
+            2101486
+          ]
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101469,
+      "skill": "gh_SineAndCosineFunctionSuperposition",
+      "type": "m3a_u04_tf1",
+      "mastery_type": "m3a_u04_worksheet_01_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101470,
+      "skill": "gh_SineAndCosineFunctionSuperposition",
+      "type": "m3a_u04_tf2",
+      "mastery_type": "m3a_u04_worksheet_02_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101471,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_tf3",
+      "mastery_type": "m3a_u04_worksheet_03_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101472,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_tf4",
+      "mastery_type": "m3a_u04_worksheet_04_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101473,
+      "skill": "gh_SineAndCosineFunctionSuperposition",
+      "type": "m3a_u04_b1",
+      "mastery_type": "m3a_u04_worksheet_05_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101474,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_b2",
+      "mastery_type": "m3a_u04_worksheet_06_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101475,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_b3",
+      "mastery_type": "m3a_u04_worksheet_07_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101487,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_b4",
+      "mastery_type": "m3a_u04_worksheet_08_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101488,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_b5",
+      "mastery_type": "m3a_u04_worksheet_09_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101489,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_b6",
+      "mastery_type": "m3a_u04_worksheet_10_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101490,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_a7",
+      "mastery_type": "m3a_u04_worksheet_11_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101476,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_a8",
+      "mastery_type": "m3a_u04_worksheet_12_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101477,
+      "skill": "gh_UsingSuperpositionToFindExtrema",
+      "type": "m3a_u04_a9",
+      "mastery_type": "m3a_u04_worksheet_13_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101478,
+      "skill": "gh_SineAndCosineFunctionSuperposition",
+      "type": "m3a_u04_a10",
+      "mastery_type": "m3a_u04_worksheet_14_slot",
+      "records_skill_mastery": false
+    }
+  ],
+  "shows_total_score": false
+}

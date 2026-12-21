@@ -279,6 +279,8 @@
         angle: [namedKey('θ', '\\theta', 'theta'), namedKey('π', '\\pi', 'pi'),
             namedKey('°', '^{\\circ}', '°'), namedKey('rad', '\\mathrm{rad}', 'rad')],
         trig: KEYBOARD_SHORTCUTS.trig.slice(0, 3),
+        superposition: [symbolKey('x'), ...KEYBOARD_SHORTCUTS.trig.slice(0, 2), KEYBOARD_SHORTCUTS.trig[4]],
+        radian_entry: [KEYBOARD_SHORTCUTS.trig[4]],
         inverse_trig: ['arcsin', 'arccos', 'arctan'].map(trigKey),
         log: ['log', 'ln'].map(trigKey).concat(symbolKey('e')),
         coordinates: literalKeys('x', 'y'),

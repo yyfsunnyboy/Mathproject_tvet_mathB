@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_SineAndCosineFunctionSuperposition",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2101463",
+      "textbook_example_id": 2101463,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_positive_phase",
+      "domain_operation": "m3a_u04_positive_phase",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101463/generate.py"
+    },
+    {
+      "component_id": "src_2101466",
+      "textbook_example_id": 2101466,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_positive_phase",
+      "domain_operation": "m3a_u04_positive_phase",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101466/generate.py"
+    },
+    {
+      "component_id": "src_2101464",
+      "textbook_example_id": 2101464,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_negative_phase",
+      "domain_operation": "m3a_u04_negative_phase",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101464/generate.py"
+    },
+    {
+      "component_id": "src_2101467",
+      "textbook_example_id": 2101467,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_negative_phase",
+      "domain_operation": "m3a_u04_negative_phase",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101467/generate.py"
+    },
+    {
+      "component_id": "src_2101469",
+      "textbook_example_id": 2101469,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_tf1",
+      "domain_operation": "m3a_u04_tf1",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101469/generate.py"
+    },
+    {
+      "component_id": "src_2101470",
+      "textbook_example_id": 2101470,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_tf2",
+      "domain_operation": "m3a_u04_tf2",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101470/generate.py"
+    },
+    {
+      "component_id": "src_2101473",
+      "textbook_example_id": 2101473,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_b1",
+      "domain_operation": "m3a_u04_b1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101473/generate.py"
+    },
+    {
+      "component_id": "src_2101478",
+      "textbook_example_id": 2101478,
+      "status": "verified",
+      "problem_type_id": "m3a_u04_a10",
+      "domain_operation": "m3a_u04_a10",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101478/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "schema": "math3a_u04_candidate_coverage.v1",
+  "status": "pending_reviewed_stage1_snapshot",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學3A",
+  "chapter": "單元4 正餘弦的疊合",
+  "source": {
+    "docx_sha256": "ac091fa61a0587cd699b5ee8ae6cbe5d42fa59a3f01198ebcd4cf40f03454b45",
+    "pdf_sha256": "7ef61253177a1006076713b34d73911d11a59e769cc266f41549860bddb548e7"
+  },
+  "sources": {
+    "ex1": {
+      "label": "例題1",
+      "source_order": 1,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "basic",
+      "operation": "m3a_u04_positive_phase",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr1": {
+      "label": "隨堂練習1",
+      "source_order": 2,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "basic",
+      "operation": "m3a_u04_positive_phase",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題1"
+    },
+    "ex2": {
+      "label": "例題2",
+      "source_order": 3,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "basic",
+      "operation": "m3a_u04_negative_phase",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr2": {
+      "label": "隨堂練習2",
+      "source_order": 4,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "basic",
+      "operation": "m3a_u04_negative_phase",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題2"
+    },
+    "ex3": {
+      "label": "例題3",
+      "source_order": 5,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "basic",
+      "operation": "m3a_u04_global_extrema",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr3": {
+      "label": "隨堂練習3",
+      "source_order": 6,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "basic",
+      "operation": "m3a_u04_global_extrema",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題3"
+    },
+    "ex4": {
+      "label": "例題4",
+      "source_order": 7,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_expand_before_extrema",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr4": {
+      "label": "隨堂練習4",
+      "source_order": 8,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_expand_before_extrema",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題4"
+    },
+    "ex5": {
+      "label": "例題5",
+      "source_order": 9,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_interval_extrema_and_positions",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr5": {
+      "label": "隨堂練習5",
+      "source_order": 10,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_interval_extrema_values_only",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題5"
+    },
+    "ex6": {
+      "label": "例題6",
+      "source_order": 11,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_equation_radian_roots",
+      "required_figure_count": 0,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr6": {
+      "label": "隨堂練習6",
+      "source_order": 12,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_equation_radian_roots",
+      "required_figure_count": 0,
+      "source_type": "in_class_practice",
+      "linked_example": "例題6"
+    },
+    "ex7": {
+      "label": "例題7",
+      "source_order": 13,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_model_then_optimize",
+      "required_figure_count": 1,
+      "source_type": "textbook_example",
+      "linked_example": null
+    },
+    "pr7": {
+      "label": "隨堂練習7",
+      "source_order": 14,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "advanced",
+      "operation": "m3a_u04_model_then_invert",
+      "required_figure_count": 1,
+      "source_type": "in_class_practice",
+      "linked_example": "例題7"
+    },
+    "tf1": {
+      "label": "4習題 觀念澄清1",
+      "source_order": 15,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "assessment",
+      "operation": "m3a_u04_tf1",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf2": {
+      "label": "4習題 觀念澄清2",
+      "source_order": 16,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "assessment",
+      "operation": "m3a_u04_tf2",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf3": {
+      "label": "4習題 觀念澄清3",
+      "source_order": 17,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_tf3",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "tf4": {
+      "label": "4習題 觀念澄清4",
+      "source_order": 18,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_tf4",
+      "required_figure_count": 0,
+      "source_type": "chapter_exercise",
+      "linked_example": null
+    },
+    "b1": {
+      "label": "4習題 基礎題1",
+      "source_order": 19,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "assessment",
+      "operation": "m3a_u04_b1",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "b2": {
+      "label": "4習題 基礎題2",
+      "source_order": 20,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_b2",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "b3": {
+      "label": "4習題 基礎題3",
+      "source_order": 21,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_b3",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "b4": {
+      "label": "4習題 基礎題4",
+      "source_order": 22,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_b4",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "b5": {
+      "label": "4習題 基礎題5",
+      "source_order": 23,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_b5",
+      "required_figure_count": 0,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "b6": {
+      "label": "4習題 基礎題6",
+      "source_order": 24,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_b6",
+      "required_figure_count": 1,
+      "source_type": "basic_exercise",
+      "linked_example": null
+    },
+    "a7": {
+      "label": "4習題 進階題7",
+      "source_order": 25,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_a7",
+      "required_figure_count": 1,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    },
+    "a8": {
+      "label": "4習題 進階題8",
+      "source_order": 26,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_a8",
+      "required_figure_count": 0,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    },
+    "a9": {
+      "label": "4習題 進階題9",
+      "source_order": 27,
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "stage": "assessment",
+      "operation": "m3a_u04_a9",
+      "required_figure_count": 0,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    },
+    "a10": {
+      "label": "4習題 進階題10",
+      "source_order": 28,
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "stage": "assessment",
+      "operation": "m3a_u04_a10",
+      "required_figure_count": 1,
+      "source_type": "advanced_exercise",
+      "linked_example": null
+    }
+  },
+  "skills": {
+    "gh_SineAndCosineFunctionSuperposition": {
+      "basic": {
+        "positive_phase": [
+          "ex1",
+          "pr1"
+        ],
+        "negative_phase": [
+          "ex2",
+          "pr2"
+        ]
+      },
+      "advanced": {},
+      "assessment": {
+        "tf1": [
+          "tf1"
+        ],
+        "tf2": [
+          "tf2"
+        ],
+        "b1": [
+          "b1"
+        ],
+        "a10": [
+          "a10"
+        ]
+      }
+    },
+    "gh_UsingSuperpositionToFindExtrema": {
+      "basic": {
+        "global_extrema": [
+          "ex3",
+          "pr3"
+        ]
+      },
+      "advanced": {
+        "expand_before_extrema": [
+          "ex4",
+          "pr4"
+        ],
+        "interval_extrema_and_positions": [
+          "ex5"
+        ],
+        "interval_extrema_values_only": [
+          "pr5"
+        ],
+        "equation_radian_roots": [
+          "ex6",
+          "pr6"
+        ],
+        "model_then_optimize": [
+          "ex7"
+        ],
+        "model_then_invert": [
+          "pr7"
+        ]
+      },
+      "assessment": {
+        "tf3": [
+          "tf3"
+        ],
+        "tf4": [
+          "tf4"
+        ],
+        "b2": [
+          "b2"
+        ],
+        "b3": [
+          "b3"
+        ],
+        "b4": [
+          "b4"
+        ],
+        "b5": [
+          "b5"
+        ],
+        "b6": [
+          "b6"
+        ],
+        "a7": [
+          "a7"
+        ],
+        "a8": [
+          "a8"
+        ],
+        "a9": [
+          "a9"
+        ]
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "position": 1,
+      "local_key": "tf1",
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "operation": "m3a_u04_tf1"
+    },
+    {
+      "position": 2,
+      "local_key": "tf2",
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "operation": "m3a_u04_tf2"
+    },
+    {
+      "position": 3,
+      "local_key": "tf3",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_tf3"
+    },
+    {
+      "position": 4,
+      "local_key": "tf4",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_tf4"
+    },
+    {
+      "position": 5,
+      "local_key": "b1",
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "operation": "m3a_u04_b1"
+    },
+    {
+      "position": 6,
+      "local_key": "b2",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_b2"
+    },
+    {
+      "position": 7,
+      "local_key": "b3",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_b3"
+    },
+    {
+      "position": 8,
+      "local_key": "b4",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_b4"
+    },
+    {
+      "position": 9,
+      "local_key": "b5",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_b5"
+    },
+    {
+      "position": 10,
+      "local_key": "b6",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_b6"
+    },
+    {
+      "position": 11,
+      "local_key": "a7",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_a7"
+    },
+    {
+      "position": 12,
+      "local_key": "a8",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_a8"
+    },
+    {
+      "position": 13,
+      "local_key": "a9",
+      "skill_id": "gh_UsingSuperpositionToFindExtrema",
+      "operation": "m3a_u04_a9"
+    },
+    {
+      "position": 14,
+      "local_key": "a10",
+      "skill_id": "gh_SineAndCosineFunctionSuperposition",
+      "operation": "m3a_u04_a10"
+    }
+  ],
+  "chapter_behavior": {
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only"
+  }
+}
