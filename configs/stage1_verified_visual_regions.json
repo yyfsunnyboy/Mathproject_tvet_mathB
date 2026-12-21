@@ -6307,6 +6307,135 @@
           }
         }
       }
+    },
+    {
+      "pdf_sha256": "1278dd259fc913dab621090b1384f602c3e7488cbd0ee5f080f51f7945c63f83",
+      "docx_sha256": "6f83feb92700f8bc4e04f1f583c7e18a5c70b9ea9f640bf8413a72d0aa61da48",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元7 條件機率與貝氏定理",
+      "section": "7.條件機率與貝氏定理",
+      "publisher": "longteng",
+      "verified_by": "Independent Math4A U07 Word/PDF source audit",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "隨堂練習4": [
+          {
+            "page": 7,
+            "bbox": [
+              388,
+              487,
+              512,
+              584
+            ],
+            "why": "戳戳樂盒情境圖，與上方例題4含答案的樹狀圖無關。"
+          }
+        ],
+        "例題8": [
+          {
+            "page": 13,
+            "bbox": [
+              395,
+              281,
+              517,
+              385
+            ],
+            "why": "射擊題情境圖，只保留題面且不用後頁補充解答。"
+          }
+        ],
+        "7習題 進階題12": [
+          {
+            "page": 28,
+            "bbox": [
+              417,
+              150,
+              532,
+              260
+            ],
+            "why": "紅白球袋題面圖，不含其他題目。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "隨堂練習4": {
+          "page": 7,
+          "stem_sha256": "bcf4cc6cc8c25672e9e1b8f3b2c2f93b63318ce33969b5a8a5d8d7525d8ddef3",
+          "why": "戳戳樂盒情境圖，與上方例題4含答案的樹狀圖無關。"
+        },
+        "例題8": {
+          "page": 13,
+          "stem_sha256": "bde79772b6ed603c1b10cbd02c9c73d90345bad0fe92a22f13df42432421b15b",
+          "why": "射擊題情境圖，只保留題面且不用後頁補充解答。"
+        },
+        "7習題 進階題12": {
+          "page": 28,
+          "stem_sha256": "dfb0fdfc9f1f83f7901e582dd7e27eb879e4ba1992da3cb1fd074ed0bdfd725f",
+          "why": "紅白球袋題面圖，不含其他題目。"
+        },
+        "例題4": {
+          "page": 6,
+          "stem_sha256": "19238f487768928bd47a9173c743e07831cb70f67d6f57d70786ecf9987fec1b",
+          "why": "p6–7 題目只給八首歌與播放條件；p7 樹狀圖屬解答或下方鄰題，不能放進題面。",
+          "misattributed_pictures": [
+            "75f0840144a4cdc2cfd3805ff1703616c92178b61266ac822da1206d66d7b2ad"
+          ],
+          "misattributed_pdf_assets": [
+            "bef6a766203c5f81c6ae642f461b54a91db92b5489f9b0ebdaef902741882534"
+          ]
+        },
+        "隨堂練習7": {
+          "page": 14,
+          "stem_sha256": "01754b98f995feb3d641d790f76f89a07d22388ab8cebe13f3ee799701c59664",
+          "why": "p14 題面只有獨立事件及兩個機率；頁面樹狀圖屬相鄰例題解答。",
+          "misattributed_pictures": [
+            "1553f92e69d643fc0da79e4158c34481912a33872b035e35a323dcddf1107449"
+          ]
+        },
+        "7習題 進階題11": {
+          "page": 27,
+          "stem_sha256": "037f2a6fcaf6db57ef08a9ff08080defb825741a738f3b7ceb6b5f50cc8a8e77",
+          "why": "p27 題面僅有獨立事件、1/7 與 5/14，沒有附圖。",
+          "misattributed_pictures": [
+            "f0d6988aefcea1c1ac80bb96480e5ba6f2109c3afdfef1c829dd5bae39fdf00c"
+          ]
+        },
+        "例題5": {
+          "page": 8,
+          "stem_sha256": "c84f6de8e65ba346016ad62608f8e24b9e5f1d656ce65dc9fe6a04d6b2416afc",
+          "why": "檢查 p8 原生 2×2 表不變，只重寫 Word 特殊符號為可讀題號，保留單選及第二小題。",
+          "problem_text_repair": "某影音平台分析資料庫中的 \\(100\\) 位用戶，他們對甲、乙兩部影片的喜好人數統計如下表。\n\\(\\begin{array}{|c|c|c|}\\hline \\text{（單位：人）} & \\text{喜歡影片甲的人數} & \\text{不喜歡影片甲的人數} \\\\ \\hline \\text{喜歡影片乙的人數} & 76 & 6 \\\\ \\hline \\text{不喜歡影片乙的人數} & 8 & 10 \\\\ \\hline \\end{array}\\)\n試回答下列問題。\n(1) 選出用戶中喜歡影片甲的人數。（單選）\n① 76　② 82　③ 84　④ 86\n(2) 今任選一位用戶，已知此用戶喜歡影片甲，求他也喜歡影片乙的機率。"
+        },
+        "隨堂練習5": {
+          "page": 9,
+          "stem_sha256": "a40737966a3607bf731b05f64c25a8559372218d520df83375385b38506e9ebd",
+          "why": "p9 承例題5；重列 p8 原表，讓題目獨立，不預填條件機率。",
+          "problem_text_repair": "某影音平台調查 100 位用戶對甲、乙兩部影片的喜好，統計如下表。\n\\(\\begin{array}{|c|c|c|}\\hline \\text{（單位：人）} & \\text{喜歡影片甲的人數} & \\text{不喜歡影片甲的人數} \\\\ \\hline \\text{喜歡影片乙的人數} & 76 & 6 \\\\ \\hline \\text{不喜歡影片乙的人數} & 8 & 10 \\\\ \\hline \\end{array}\\)\n今任選一位用戶，已知此用戶不喜歡影片甲，求他也不喜歡影片乙的機率。",
+          "reviewed_linked_example": "例題5",
+          "stem_repair_resolves_dependency": true
+        },
+        "隨堂練習13": {
+          "page": 21,
+          "stem_sha256": "23a65b073a5d7a2398c1036189ed1a487f073b3bb75d75d409e8bcbe49418210",
+          "why": "p21 依例題13補齊三個已知機率，保留原問未染病的陰性後驗機率。",
+          "problem_text_repair": "某地區有 5％ 的人罹患某傳染病。患病者篩檢呈陽性的機率為 99％，未患病者被誤檢呈陽性的機率為 0.2％。已知某人檢驗結果呈陰性，求此人確實沒有染病的機率。",
+          "reviewed_linked_example": "例題13",
+          "stem_repair_resolves_dependency": true
+        },
+        "7習題 進階題13": {
+          "page": 28,
+          "stem_sha256": "eab02c0ab53a52db2c3dc5e327090107a31216f85267139f99793211b011aa90",
+          "why": "依 p28 完整題面補回 Word 被截斷的 70％、20％、第二類完全無效及條件問句。",
+          "problem_text_repair": "某疾病分為兩種類型：第一類型的患者占 80％，使用藥物治療的成功率為 70％；第二類型的患者占 20％，使用藥物治療完全無效。今有一患此疾病的病人使用此藥物治療無效，求該病人患第一類型的機率。"
+        },
+        "7習題 進階題14": {
+          "page": 28,
+          "stem_sha256": "5b67a566976017bd732b5b8a1877bb0e43ad3422461f7213b14a61a676ce289c",
+          "why": "依 p28 補回第三線 20％、三線瑕疵率及 25/43 後驗條件。",
+          "problem_text_repair": "某飲料公司有甲、乙、丙三條生產線，其產量分別占總產量的 50％、30％、20％，且知此三條生產線的產品中分別有 \\(x\\)％、4％ 與 3％ 的瑕疵品。今任選一罐飲料，且在該罐飲料是瑕疵品的條件下，發現該飲料來自甲廠的機率為 \\(\\frac{25}{43}\\)，求 \\(x\\) 的值。"
+        }
+      }
     }
   ]
 }
