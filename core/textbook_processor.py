@@ -1194,9 +1194,28 @@ def enrich_general_high_pdf_visuals(
             targets.append(row)
 
         from core.textbook_stage1_auto_review import apply_verified_answer_workspaces, verified_visual_regions
+        source_hashes = {
+            (((parse_notes_dict(row.notes).get("source_provenance") or {}).get("primary") or {}).get("sha256"))
+            for row in targets
+        }
         reviewed_regions = verified_visual_regions(
-            pdf, curriculum="general", volume=volume, chapter=chapter_title
+            pdf, curriculum="general", volume=volume, chapter=chapter_title,
+            docx_sha256=next(iter(source_hashes)) if len(source_hashes) == 1 else None,
         )
+        if reviewed_regions and reviewed_regions.get("require_exact_visual_stem"):
+            from hashlib import sha256
+            stem_pins = reviewed_regions.get("verified_stems") or {}
+            eligible = set()
+            for row in targets:
+                label = _GH_ROW_TITLE_SUFFIX_RE.sub("", str(row.source_description or "")).strip()
+                actual = sha256(str(row.problem_text or "").encode("utf-8")).hexdigest()
+                if actual == (stem_pins.get(label) or {}).get("stem_sha256"):
+                    eligible.add(label)
+            reviewed_regions = {**reviewed_regions, **{
+                key: {label: value for label, value in (reviewed_regions.get(key) or {}).items()
+                      if label in eligible}
+                for key in ("regions", "answer_workspaces")
+            }}
         workspaces = {
             normalize_question_label(str(label)): specs
             for label, specs in ((reviewed_regions or {}).get("answer_workspaces") or {}).items()

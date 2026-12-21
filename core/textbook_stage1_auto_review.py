@@ -22,13 +22,24 @@ MAX_HEAL_PASSES = 1
 MAX_AI_ITEMS = 12
 
 
-def verified_visual_regions(pdf_path: str | Path, *, curriculum: str, volume: str, chapter: str) -> dict | None:
+def verified_visual_regions(pdf_path: str | Path, *, curriculum: str, volume: str, chapter: str,
+                            docx_sha256: str | None = None) -> dict | None:
     """Reuse a reviewed page/region only for the exact PDF hash and unit scope."""
     path = Path(pdf_path)
     catalog = Path(__file__).resolve().parents[1] / "configs/stage1_verified_visual_regions.json"
     if not path.is_file() or not catalog.is_file():
         return None
     fingerprint = _sha(path)
+    if (curriculum, volume, chapter) == ("general", "數學3A", "單元7 對數函數"):
+        scoped = catalog.with_name("stage1_math3a_u07_source_review.json")
+        if scoped.is_file():
+            entry = json.loads(scoped.read_text(encoding="utf-8"))
+            if (fingerprint, docx_sha256, curriculum, volume, chapter) == (
+                entry.get("pdf_sha256"), entry.get("docx_sha256"), entry.get("curriculum"),
+                entry.get("volume"), entry.get("chapter"),
+            ):
+                return entry
+        return None
     for entry in json.loads(catalog.read_text(encoding="utf-8")).get("sources", []):
         if (entry.get("pdf_sha256"), entry.get("curriculum"), entry.get("volume"), entry.get("chapter")) == (
             fingerprint, curriculum, volume, chapter
@@ -119,6 +130,13 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
         return None
     if not spec.get("why") or not review.get("verified_by") or not review.get("verified_on"):
         return None
+    if "reviewed_linked_example" in spec:
+        linked_example = spec["reviewed_linked_example"]
+        if review.get("pdf_sha256") != pdf_hash or not (
+            linked_example is None or isinstance(linked_example, str)
+            and re.fullmatch(r"例題[1-9][0-9]*", linked_example)
+        ):
+            return None
     target_skill = spec.get("skill_id")
     if target_skill and (target_skill not in (allowed_skills or {}) or not spec.get("classification_reason")):
         return None
@@ -220,6 +238,12 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
         setattr(row, "detailed_solution", replacement)
         _record(notes, kind="reviewed_exact_solution_repair", before=current_solution,
                 after=replacement, source_hash=docx_hash, confidence=1.0)
+    if "reviewed_linked_example" in spec:
+        from core.textbook_processor import _apply_confirmed_linked_example
+        report = {"linked": []}
+        _apply_confirmed_linked_example(
+            row, notes, _row_label(row), spec["reviewed_linked_example"], review, report
+        )
     notes["manual_stem_review"] = {
         "source_pdf_sha256": pdf_hash, "source_docx_sha256": docx_hash,
         "page": page, "reviewed_stem_sha256": stem_hash,
@@ -495,7 +519,7 @@ def review_and_heal_rows(
         scope = tuple(str(getattr(row, field, "") or "") for field in ("source_curriculum", "source_volume", "source_chapter"))
         if scope not in reviewed_sources:
             reviewed_sources[scope] = verified_visual_regions(
-                pdf, curriculum=scope[0], volume=scope[1], chapter=scope[2]
+                pdf, curriculum=scope[0], volume=scope[1], chapter=scope[2], docx_sha256=docx_hash
             )
     issues: list[dict] = []
     changes: list[dict] = []

@@ -1,0 +1,181 @@
+{
+  "id": "math3a_u07_both_source_hashes",
+  "curriculum": "general",
+  "volume": "數學3A",
+  "chapter": "單元7 對數函數",
+  "docx_sha256": "e411790207f564c426435fa66891ad2027e80689cd78e55521fcac91951a2d35",
+  "pdf_sha256": "fe2c97de58c72af8ccc8804675a8ce83217f41bcee4f435ab6d2bf0995030f3e",
+  "verified_by": "source_fidelity_audit",
+  "verified_on": "2026-12-21",
+  "require_exact_visual_stem": true,
+  "regions": {
+    "例題3": [
+      {
+        "page": 8,
+        "bbox": [
+          399,
+          436,
+          528,
+          552
+        ],
+        "why": "Stem-only a/b/c curves; exclude solved x=10 intersection plot below."
+      }
+    ],
+    "隨堂練習5": [
+      {
+        "page": 9,
+        "bbox": [
+          382,
+          112,
+          512,
+          225
+        ],
+        "why": "Actual symmetric a/c graph with P; not the neighboring Ex3 graph on p8."
+      }
+    ],
+    "7習題 基礎題1": [
+      {
+        "page": 17,
+        "bbox": [
+          416,
+          420,
+          526,
+          529
+        ],
+        "why": "All four labelled curves f,g,h,k for matching."
+      }
+    ],
+    "7習題 基礎題2": [
+      {
+        "page": 18,
+        "bbox": [
+          381,
+          137,
+          534,
+          249
+        ],
+        "why": "Graph 3logx, alogx, blogx with P and both axes."
+      }
+    ],
+    "7習題 進階題9": [
+      {
+        "page": 20,
+        "bbox": [
+          422,
+          425,
+          537,
+          542
+        ],
+        "why": "Sensitivity graph, y=alog2x and point (10,1); axes included."
+      }
+    ],
+    "例題8": [
+      {
+        "page": 15,
+        "bbox": [
+          344,
+          391,
+          513,
+          468
+        ],
+        "why": "Stem domino illustration only; never attach the worked solution table."
+      }
+    ],
+    "隨堂練習3": [
+      {
+        "page": 6,
+        "bbox": [
+          210,
+          572,
+          413,
+          728
+        ],
+        "why": "Given y=-logx on working grid; target curve y=-3logx is not present."
+      }
+    ]
+  },
+  "verified_stems": {
+    "例題3": {
+      "page": 8,
+      "why": "Stem-only a/b/c curves; exclude solved x=10 intersection plot below.",
+      "stem_sha256": "f5b7fb2e17a4aab27928152cc02aeb9c54ccc4b51d1963d38174a1cafaddff3e"
+    },
+    "隨堂練習5": {
+      "page": 9,
+      "why": "Actual symmetric a/c graph with P; not the neighboring Ex3 graph on p8.",
+      "stem_sha256": "163120b42bd781c08b3cac2d56e6319ffdf51c180ecb4feecf801c83aaf7b91a"
+    },
+    "7習題 基礎題1": {
+      "page": 17,
+      "why": "All four labelled curves f,g,h,k for matching.",
+      "stem_sha256": "73d0fc06f3f5c33f80c4d86f3afcb62f9456be289728e212d7cadd117883a203"
+    },
+    "7習題 基礎題2": {
+      "page": 18,
+      "why": "Graph 3logx, alogx, blogx with P and both axes.",
+      "stem_sha256": "1b4984a2036017de4ed3481f896a03d1c34ff9f4d584223732da6076cab1e9ec"
+    },
+    "7習題 進階題9": {
+      "page": 20,
+      "why": "Sensitivity graph, y=alog2x and point (10,1); axes included.",
+      "stem_sha256": "94881350147ccf5eb15fd4665dc742962aabe9ea572f5b7325ea428e1551698e"
+    },
+    "例題8": {
+      "page": 15,
+      "why": "Stem domino illustration only; never attach the worked solution table.",
+      "stem_sha256": "56eb26b5ed61e364e68ca21cd9aa9adfbbb9322408488f991637a5c94ccd28a6"
+    },
+    "隨堂練習3": {
+      "page": 6,
+      "why": "Given y=-logx on working grid; target curve y=-3logx is not present.",
+      "stem_sha256": "8c571baf8de3007ae80eb90efebd621a6c845fb72aeabe0918432baf2e0400a4"
+    },
+    "隨堂練習1": {
+      "page": 3,
+      "why": "Word and PDF ask to draw the common logarithm on the blank workspace.",
+      "stem_sha256": "31aeca80ee58068bab94d793fa0e411cb473219d5e6245a80601e47805551263",
+      "reviewed_linked_example": null
+    },
+    "隨堂練習10": {
+      "page": 15,
+      "why": "Two inequalities verified: common log of x squared and sum of base-3 logarithms.",
+      "stem_sha256": "ab619af8efe2eeb73ab90370f17efd6a70098a5c459486d9d9d81afe23083e45",
+      "reviewed_linked_example": "例題7"
+    },
+    "隨堂練習11": {
+      "page": 16,
+      "why": "Word and PDF give initial 0.3 grams, factor 2, first exceeding 100 kilograms.",
+      "stem_sha256": "5583198d388658b424ee89ba9d4eec02f2cffa82ca94b2a8beca6f2b17eeb0c1",
+      "reviewed_linked_example": "例題8"
+    },
+    "7習題 進階題7": {
+      "page": 19,
+      "why": "PDF superscript shows 10^x; RHS is a stacked x/2 fraction, not x squared.",
+      "stem_sha256": "9ffc51c1a8ccb66014374be68ea177a0c3ce02494259cdd4b7e4bde2708143f6",
+      "problem_text_repair": "解方程式 \\(\\log(10^{x}+100)=\\frac{x}{2}+1+\\log 2\\)。"
+    },
+    "7習題 進階題8": {
+      "page": 20,
+      "why": "No supplied graph on p20: the student reasons about the equation. Word picture and PDF page decoration are not mathematical givens.",
+      "stem_sha256": "466b95dbaadec21127f3208160e02cbffbb65cdf9aba219c1c1a91e809d1ae7f",
+      "misattributed_pictures": [
+        "df5b33734c9dbce8b18a660d92b0e3f298382499cd642666e047b030d03ae733"
+      ]
+    }
+  },
+  "answer_workspaces": {
+    "隨堂練習1": [
+      {
+        "page": 3,
+        "bbox": [
+          205,
+          130,
+          515,
+          272
+        ],
+        "docx_picture_sha256": "e44e416d5ced46fe6c63d842ae279e25c98bf7dec7fccd8890565f886b24a8d0",
+        "why": "Blank axes and grid for drawing log x; no curve or numerical givens."
+      }
+    ]
+  }
+}
