@@ -153,21 +153,25 @@ def test_package_rejects_unregistered_sources_changed_identity_and_figures(impor
         assert domain.grade_verified(_build(2102099), {"ratio": "3:1"}) is True
 
 
-def test_checker_is_registered_without_enabling_the_domain():
+def test_checker_and_exact_reviewed_domain_are_registered():
     before = _registry_digest()
     capability = CHECKER_CAPABILITIES["math4a_u10_verified_answer_checker"]
     assert capability["module"] == "core.domain.promoted.math4a_u10_matrix_applications.domain"
     assert capability["equivalence_types"] == ["math4a_u10_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in (registry.get("domains") or {})
+    entry = registry["domains"][DOMAIN]
+    assert entry["package_name"] == "math4a_u10_matrix_applications"
+    assert set(entry["skill_bindings"]) == set(SKILLS)
+    assert len(entry["operations"]) == 35
+    assert all(o["checker_keys"] == ["math4a_u10_verified_answer_checker"] for o in entry["operations"].values())
     assert _registry_digest() == before
     assert subprocess.run(
         ["git", "diff", "--quiet", "HEAD", "--", "configs/gencode_promoted_capabilities.json"],
         cwd=ROOT,
     ).returncode == 0
     profile = json.loads((ROOT / "configs/general_high_math4a_u10_release_profile.json").read_text(encoding="utf-8"))
-    assert profile["status"] == "review_candidate_not_released"
-    assert profile["human_review"] == "not_approved"
+    assert profile["status"] == "released"
+    assert profile["human_review"] == "human_approved"
 
 
 def test_unapproved_bundle_preflight_stays_blocked_and_compiles_recipe(tmp_path):
@@ -253,7 +257,11 @@ def test_release_runtime_stays_closed_with_unreleased_profile(tmp_path, monkeypa
         from core import math4a_u10_candidate_runtime as runtime
 
         profile = json.loads(runtime.RELEASE_PROFILE.read_text(encoding="utf-8"))
-        assert profile["status"] == "review_candidate_not_released"
+        profile["status"] = "review_candidate_not_released"
+        profile["human_review"] = "not_approved"
+        closed = tmp_path / "unreleased_profile.json"
+        closed.write_text(json.dumps(profile), encoding="utf-8")
+        monkeypatch.setattr(runtime, "RELEASE_PROFILE", closed)
         assert runtime.catalog() is None
         assert runtime._released_runtime() is None
 

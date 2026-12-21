@@ -15367,6 +15367,752 @@
         }
       }
     },
+    "general_high.math4a_matrix_applications": {
+      "approved_by": "admin (owner authorized Math4A U01-U10 on 2026-12-21; scoped review coordinated by Dot)",
+      "bundle_sha256": "6f4dafea99abea72e062c7d2731495d91f4301ffc6e5b50c6a7d261a7d8cbe1c",
+      "capabilities": [
+        "m4a_u10_assessment_area_preserved_statement",
+        "m4a_u10_assessment_equilateral_vertex_first_quadrant",
+        "m4a_u10_assessment_four_transformations_of_point",
+        "m4a_u10_assessment_matrix_from_two_independent_mappings",
+        "m4a_u10_assessment_parameter_for_transformed_line_slope",
+        "m4a_u10_assessment_point_forward_and_inverse",
+        "m4a_u10_assessment_reflection_matrix_statement",
+        "m4a_u10_assessment_rotated_circle_equation",
+        "m4a_u10_assessment_rotation_matrix_statement",
+        "m4a_u10_assessment_stationary_bare_land",
+        "m4a_u10_assessment_taxi_transition_matrix_and_probabilities",
+        "m4a_u10_assessment_transformed_triangle_area",
+        "m4a_u10_assessment_transition_matrix_statement",
+        "m4a_u10_assessment_unsigned_angle_of_scaled_rotation",
+        "m4a_u10_assessment_water_pouring_transition",
+        "m4a_u10_employee_transition_matrix_and_two_periods",
+        "m4a_u10_equilateral_third_vertex_two_solutions",
+        "m4a_u10_horizontal_shear_area",
+        "m4a_u10_initial_choice_transition_matrix_and_limit",
+        "m4a_u10_isosceles_right_triangle_first_quadrant",
+        "m4a_u10_matrix_from_two_independent_mappings",
+        "m4a_u10_point_forward_and_inverse",
+        "m4a_u10_population_one_and_two_steps",
+        "m4a_u10_rectangle_vertices_first_quadrant",
+        "m4a_u10_reflection_over_line_through_origin",
+        "m4a_u10_reflection_over_negative_diagonal",
+        "m4a_u10_regular_octagon_vertices",
+        "m4a_u10_scaling_drawing_and_area_ratio",
+        "m4a_u10_scaling_square_vertices_and_area",
+        "m4a_u10_stationary_driving_proportion",
+        "m4a_u10_transformed_parallelogram_area",
+        "m4a_u10_transformed_triangle_area",
+        "m4a_u10_transition_matrix_and_two_periods",
+        "m4a_u10_vector_forward_image",
+        "m4a_u10_vector_inverse_preimage"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u10_matrix_applications.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u10_assessment_area_preserved_statement": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_area_preserved_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_equilateral_vertex_first_quadrant": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_equilateral_vertex_first_quadrant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_four_transformations_of_point": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_four_transformations_of_point"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_matrix_from_two_independent_mappings": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_matrix_from_two_independent_mappings"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_parameter_for_transformed_line_slope": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_parameter_for_transformed_line_slope"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_point_forward_and_inverse": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_point_forward_and_inverse"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_reflection_matrix_statement": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_reflection_matrix_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_rotated_circle_equation": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_rotated_circle_equation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_rotation_matrix_statement": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_rotation_matrix_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_stationary_bare_land": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_stationary_bare_land"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_taxi_transition_matrix_and_probabilities": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_taxi_transition_matrix_and_probabilities"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_transformed_triangle_area": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_transformed_triangle_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_transition_matrix_statement": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_transition_matrix_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_unsigned_angle_of_scaled_rotation": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_unsigned_angle_of_scaled_rotation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_assessment_water_pouring_transition": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_assessment_water_pouring_transition"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_employee_transition_matrix_and_two_periods": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_employee_transition_matrix_and_two_periods"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_equilateral_third_vertex_two_solutions": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_equilateral_third_vertex_two_solutions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_horizontal_shear_area": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_horizontal_shear_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_initial_choice_transition_matrix_and_limit": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_initial_choice_transition_matrix_and_limit"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_isosceles_right_triangle_first_quadrant": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_isosceles_right_triangle_first_quadrant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_matrix_from_two_independent_mappings": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_matrix_from_two_independent_mappings"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_point_forward_and_inverse": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_point_forward_and_inverse"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_population_one_and_two_steps": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_population_one_and_two_steps"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_rectangle_vertices_first_quadrant": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_rectangle_vertices_first_quadrant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_reflection_over_line_through_origin": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_reflection_over_line_through_origin"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_reflection_over_negative_diagonal": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_reflection_over_negative_diagonal"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_regular_octagon_vertices": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_regular_octagon_vertices"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_scaling_drawing_and_area_ratio": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_scaling_drawing_and_area_ratio"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_scaling_square_vertices_and_area": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_scaling_square_vertices_and_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_stationary_driving_proportion": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_stationary_driving_proportion"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_transformed_parallelogram_area": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_transformed_parallelogram_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_transformed_triangle_area": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_transformed_triangle_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_transition_matrix_and_two_periods": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_transition_matrix_and_two_periods"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_vector_forward_image": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_vector_forward_image"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u10_vector_inverse_preimage": {
+          "checker_keys": [
+            "math4a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u10_matrix_applications.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u10_vector_inverse_preimage"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "4004f41e9ef4a60c8fdeeaee9d968293341d171520cdb68d43930e21d6a12ee3",
+        "candidates/__init__.py": "735527af9130b02fbbb4745328fa1ae28e8e42e3bd9fa376748bb292fd836aa0",
+        "candidates/algebra.py": "a31d2264697b01c804f43ce93980f2c68654f86c6aead66c04423d5f958f3d81",
+        "candidates/checkers.py": "fc98d908eaef022c8b1211e87937b599d925fa5401e59ae489ddc9ca4dd9fa6b",
+        "candidates/source_contracts.py": "a49d41d14347f62aba623d5eb9a4e294d13de39832a6c728a8bc34ba9adf16cb",
+        "domain.py": "a572b45dd42585da602fd0cfc56494e1f5957e3dcdee16e781c5482495cdaf4c",
+        "verified_source_pins.json": "f09c22db48abd73d7ba6f60066cde986d358df85d90a0e033e6de40fff11d128"
+      },
+      "package_import": "core.domain.promoted.math4a_u10_matrix_applications",
+      "package_name": "math4a_u10_matrix_applications",
+      "proposal_id": "math4a_u10_matrix_applications",
+      "proposal_revision": "830aa74d684d584de82bd010bc48d18f134014524e361404857fbf9b900bcd5e",
+      "registry_revision": "promoted-6f4dafea99ab",
+      "skill_bindings": {
+        "gh_AreaRatioOfLinearTransformations": {
+          "allowed_operations": [
+            "m4a_u10_transformed_triangle_area",
+            "m4a_u10_transformed_parallelogram_area",
+            "m4a_u10_assessment_area_preserved_statement",
+            "m4a_u10_assessment_transformed_triangle_area"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_ImportantLinearTransformations": {
+          "allowed_operations": [
+            "m4a_u10_scaling_square_vertices_and_area",
+            "m4a_u10_scaling_drawing_and_area_ratio",
+            "m4a_u10_equilateral_third_vertex_two_solutions",
+            "m4a_u10_regular_octagon_vertices",
+            "m4a_u10_isosceles_right_triangle_first_quadrant",
+            "m4a_u10_rectangle_vertices_first_quadrant",
+            "m4a_u10_reflection_over_line_through_origin",
+            "m4a_u10_reflection_over_negative_diagonal",
+            "m4a_u10_horizontal_shear_area",
+            "m4a_u10_assessment_rotation_matrix_statement",
+            "m4a_u10_assessment_reflection_matrix_statement",
+            "m4a_u10_assessment_four_transformations_of_point",
+            "m4a_u10_assessment_unsigned_angle_of_scaled_rotation",
+            "m4a_u10_assessment_parameter_for_transformed_line_slope",
+            "m4a_u10_assessment_rotated_circle_equation",
+            "m4a_u10_assessment_equilateral_vertex_first_quadrant"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_LinearTransformationsOnAPlane": {
+          "allowed_operations": [
+            "m4a_u10_point_forward_and_inverse",
+            "m4a_u10_matrix_from_two_independent_mappings",
+            "m4a_u10_vector_forward_image",
+            "m4a_u10_vector_inverse_preimage",
+            "m4a_u10_assessment_point_forward_and_inverse",
+            "m4a_u10_assessment_matrix_from_two_independent_mappings"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_TransitionMatrices": {
+          "allowed_operations": [
+            "m4a_u10_population_one_and_two_steps",
+            "m4a_u10_transition_matrix_and_two_periods",
+            "m4a_u10_employee_transition_matrix_and_two_periods",
+            "m4a_u10_initial_choice_transition_matrix_and_limit",
+            "m4a_u10_stationary_driving_proportion",
+            "m4a_u10_assessment_transition_matrix_statement",
+            "m4a_u10_assessment_taxi_transition_matrix_and_probabilities",
+            "m4a_u10_assessment_stationary_bare_land",
+            "m4a_u10_assessment_water_pouring_transition"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math4a_matrix_operations": {
       "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
       "bundle_sha256": "381a7788685ad4eeee96c59fb01283510795bc6ef07b5291db2fb2b9af6f8926",
