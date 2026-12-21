@@ -526,7 +526,7 @@
         if (Array.isArray(payload.image_assets)) {
             payload.image_assets.forEach(addObject);
         }
-        if (Array.isArray(payload.figure_media) && (/^m4a_u0[12]_/.test(String(payload.problem_type_id || '')) || /^m4a_u03_/.test(String(payload.problem_type_id || '')) || /^m4a_u04_/.test(String(payload.problem_type_id || '')) || /^m4a_u05_/.test(String(payload.problem_type_id || '')))) {
+        if (Array.isArray(payload.figure_media) && (/^m4a_u0[12]_/.test(String(payload.problem_type_id || '')) || /^m4a_u03_/.test(String(payload.problem_type_id || '')) || /^m4a_u04_/.test(String(payload.problem_type_id || '')) || /^m4a_u05_/.test(String(payload.problem_type_id || '')) || /^m4a_u06_/.test(String(payload.problem_type_id || '')))) {
             payload.figure_media.forEach(addObject);
         }
         if (payload.visual_aids) {

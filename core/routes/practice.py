@@ -1446,7 +1446,8 @@ def _general_high_chapter_worksheet(unit):
     isolated_m4a_u03 = unit.get("isolated_math4a_u03_candidate") is True
     isolated_m4a_u04 = unit.get("isolated_math4a_u04_candidate") is True
     isolated_m4a_u05 = unit.get("isolated_math4a_u05_candidate") is True
-    module = None if (isolated_u02 or isolated_u03 or isolated_u04 or isolated_u05 or isolated_u06 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05) else import_module(f"skills.{generator_skill}")
+    isolated_m4a_u06 = unit.get("isolated_math4a_u06_candidate") is True
+    module = None if (isolated_u02 or isolated_u03 or isolated_u04 or isolated_u05 or isolated_u06 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05 or isolated_m4a_u06) else import_module(f"skills.{generator_skill}")
 
     def generate(revision):
         token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
@@ -1469,6 +1470,9 @@ def _general_high_chapter_worksheet(unit):
         if isolated_m4a_u05:
             from core.math4a_u05_candidate_runtime import generate as generate_m4a_u05
             return skill, generate_m4a_u05(skill, component, seed, operation=slot["type"])
+        if isolated_m4a_u06:
+            from core.math4a_u06_candidate_runtime import generate as generate_m4a_u06
+            return skill, generate_m4a_u06(skill, component, seed, operation=slot["type"])
         if isolated_u10:
             from core.math3a_u10_candidate_runtime import generate as generate_u10
             return skill, generate_u10(skill, component, seed, operation=slot["type"])
@@ -1528,7 +1532,7 @@ def _general_high_chapter_worksheet(unit):
     fixed_math3a = False
     try:
         prepared = generate(previous)
-        fixed_math3a = (isolated_u03 or isolated_u04 or isolated_u05 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05) and prepared[1].get("generator_mode") == "original_fallback"
+        fixed_math3a = (isolated_u03 or isolated_u04 or isolated_u05 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05 or isolated_m4a_u06) and prepared[1].get("generator_mode") == "original_fallback"
         if request.method == "POST":
             if request.form.get("action") != "regenerate" or fixed_math3a or (
                 isolated_u02 and prepared[1].get("graded") is False
@@ -1549,7 +1553,7 @@ def _general_high_chapter_worksheet(unit):
         current_app.logger.exception("General-high worksheet variant failed delivery")
         prepared = None
     return _render_chapter_practice_index(
-        context, prepared, "教材原題｜可自動評分" if fixed_tiling or ((isolated_u04 or isolated_u05 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05) and fixed_math3a) else "課本習作變題")
+        context, prepared, "教材原題｜可自動評分" if fixed_tiling or ((isolated_u04 or isolated_u05 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05 or isolated_m4a_u06) and fixed_math3a) else "課本習作變題")
 
 
 def _render_chapter_practice_index(context, prepared, label):
@@ -1701,10 +1705,11 @@ def _grade_chapter_practice(current, student_answer, reference_only):
 
         from core.math4a_u04_candidate_runtime import is_verified_question as is_verified_m4a_u04
         from core.math4a_u05_candidate_runtime import is_verified_question as is_verified_m4a_u05
+        from core.math4a_u06_candidate_runtime import is_verified_question as is_verified_m4a_u06
 
-        if (is_verified_m4a_u04(current) or is_verified_m4a_u05(current)) and current.get("display_answer"):
+        if (is_verified_m4a_u04(current) or is_verified_m4a_u05(current) or is_verified_m4a_u06(current)) and current.get("display_answer"):
             display = str(current["display_answer"])
-        if is_verified_m4a_u03(current) or is_verified_m4a_u04(current) or is_verified_m4a_u05(current):
+        if is_verified_m4a_u03(current) or is_verified_m4a_u04(current) or is_verified_m4a_u05(current) or is_verified_m4a_u06(current):
             steps = list(solution)
             if not steps and current.get("reference_solution"):
                 reference = current["reference_solution"]
@@ -1762,6 +1767,7 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         from core.math4a_u04_candidate_runtime import grade as grade_m4a_u04, is_question as is_m4a_u04
 
         from core.math4a_u05_candidate_runtime import grade as grade_m4a_u05, is_question as is_m4a_u05
+        from core.math4a_u06_candidate_runtime import grade as grade_m4a_u06, is_question as is_m4a_u06
 
         if is_m4a_u01(current):
             verdict = grade_m4a_u01(current, student_answer)
@@ -1789,6 +1795,10 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             verdict = grade_m4a_u05(current, student_answer)
             if verdict is None:
                 return jsonify(correct=False, graded=False, error_code="MATH4A_U05_CANDIDATE_NOT_AVAILABLE"), 409
+        elif is_m4a_u06(current):
+            verdict = grade_m4a_u06(current, student_answer)
+            if verdict is None:
+                return jsonify(correct=False, graded=False, error_code="MATH4A_U06_CANDIDATE_NOT_AVAILABLE"), 409
         elif is_u10(current):
             verdict = grade_u10(current, student_answer)
             if verdict is None:
@@ -1838,7 +1848,7 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             for row in verdict.get("per_part_results") or []
         ]
         message=(_math3a_u10_part_feedback(verdict) if is_u10(current)
-                 else verdict.get("result") if (is_m4a_u01(current) or is_m4a_u02(current) or is_m4a_u03(current) or is_m4a_u04(current) or is_m4a_u05(current)) and verdict.get("result")
+                 else verdict.get("result") if (is_m4a_u01(current) or is_m4a_u02(current) or is_m4a_u03(current) or is_m4a_u04(current) or is_m4a_u05(current) or is_m4a_u06(current)) and verdict.get("result")
                  else "答對了！" if okay else "還不對，可以再試一次。")
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=per_part, result=message)
@@ -3975,6 +3985,22 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["fixed_original"] = True
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
+    from core.math4a_u06_candidate_runtime import is_verified_question as is_verified_m4a_u06
+
+    if is_verified_m4a_u06(generated):
+        data["source_kind"] = generated["source_kind"]
+        if generated.get("figure_media"):
+            data["figure_media"] = generated["figure_media"]
+        data["tutor_hints"] = list(generated.get("tutor_hints") or [])[:3]
+        data["handwriting_hints"] = list(generated.get("handwriting_hints") or [])[:3]
+        data["handwriting_allowed"] = True
+        for field in ("table_data", "visual_spec", "generator_mode", "part_hints"):
+            if field in generated:
+                data[field] = generated[field]
+        if generated.get("fixed_original"):
+            data["fixed_original"] = True
+            data["variation_available"] = False
+            data["original_retention_reason"] = generated.get("original_retention_reason", "")
     from core.math3a_u09_candidate_runtime import is_verified_question as is_verified_u09
 
     if is_verified_u09(generated):
@@ -4268,6 +4294,8 @@ def next_question():
     from core.general_high_practice_policy import math4a_u04_request_scope
     from core.math4a_u05_candidate_runtime import SKILLS as M4A_U05_SKILLS, catalog as m4a_u05_catalog, generate as generate_m4a_u05
     from core.general_high_practice_policy import math4a_u05_request_scope
+    from core.math4a_u06_candidate_runtime import SKILLS as M4A_U06_SKILLS, catalog as m4a_u06_catalog, generate as generate_m4a_u06
+    from core.general_high_practice_policy import math4a_u06_request_scope
     from core.math3a_u09_candidate_runtime import SKILLS as U09_SKILLS, catalog as u09_catalog, generate as generate_u09
     from core.math3a_u08_candidate_runtime import SKILLS as U08_SKILLS, catalog as u08_catalog, generate as generate_u08
 
@@ -4284,6 +4312,7 @@ def next_question():
         else generate_m4a_u03 if skill_id in M4A_U03_SKILLS and m4a_u03_catalog() and _math4a_u03_component_request(skill_id, requested_component_id, problem_type)
         else generate_m4a_u04 if skill_id in M4A_U04_SKILLS and m4a_u04_catalog() and math4a_u04_request_scope() is not False
         else generate_m4a_u05 if skill_id in M4A_U05_SKILLS and m4a_u05_catalog() and math4a_u05_request_scope() is not False
+        else generate_m4a_u06 if skill_id in M4A_U06_SKILLS and m4a_u06_catalog() and math4a_u06_request_scope() is not False
         else generate_u09 if skill_id in U09_SKILLS and u09_catalog()
         else generate_u08 if skill_id in U08_SKILLS and u08_catalog()
         else None
@@ -5542,6 +5571,7 @@ def check_answer():
     from core.math4a_u04_candidate_runtime import grade as grade_m4a_u04, is_question as is_m4a_u04
 
     from core.math4a_u05_candidate_runtime import grade as grade_m4a_u05, is_question as is_m4a_u05
+    from core.math4a_u06_candidate_runtime import grade as grade_m4a_u06, is_question as is_m4a_u06
 
     if is_m4a_u01(current):
         verdict = grade_m4a_u01(current, raw_choice_submission)
@@ -5577,6 +5607,12 @@ def check_answer():
         verdict = grade_m4a_u05(current, raw_choice_submission)
         if verdict is None:
             return jsonify(correct=False, graded=False, error_code="MATH4A_U05_CANDIDATE_NOT_AVAILABLE"), 409
+        return _emit_check_result(question_uid, skill_id, verdict, attempt_context=attempt_ctx,
+                                  reveal_incorrect_answer=False)
+    if is_m4a_u06(current):
+        verdict = grade_m4a_u06(current, raw_choice_submission)
+        if verdict is None:
+            return jsonify(correct=False, graded=False, error_code="MATH4A_U06_CANDIDATE_NOT_AVAILABLE"), 409
         return _emit_check_result(question_uid, skill_id, verdict, attempt_context=attempt_ctx,
                                   reveal_incorrect_answer=False)
 

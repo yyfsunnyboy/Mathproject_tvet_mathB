@@ -206,6 +206,24 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if any("sin" in str(part.get("label") or "") for part in parts):
             groups.append("trig")
         return groups
+    if str(question.get("problem_type_id") or "").startswith("m4a_u06_"):
+        from core.math4a_u06_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question):
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no", "choice", "classification"}]
+        if not parts:
+            return []
+        kinds = {str(part.get("checker") or "") for part in parts}
+        groups = ["plane_equation"]
+        if kinds & {"parametric_line", "proportional_line", "two_plane_line"}:
+            groups.append("linear_system")
+        if "vector" in kinds or "point_pair" in kinds or any(part.get("checker") == "number" for part in parts):
+            groups.append("vector_pair")
+        groups.append("vector_signed_radical")
+        return groups
     if str(question.get("problem_type_id") or "").startswith("m4a_u04_"):
         from core.math4a_u04_candidate_runtime import is_verified_question
 

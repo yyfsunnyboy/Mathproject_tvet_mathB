@@ -1,0 +1,187 @@
+{
+  "skill_id": "gh_LineEquations",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 16,
+  "preserved_component_count": 0,
+  "math4a_u06_component_count": 16,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2101909",
+      "textbook_example_id": 2101909,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_parametric_from_point_and_direction_membership",
+      "domain_operation": "m4a_u06_parametric_from_point_and_direction_membership",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101909/generate.py"
+    },
+    {
+      "component_id": "src_2101913",
+      "textbook_example_id": 2101913,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_point_on_parametric_line_unknown_coordinates",
+      "domain_operation": "m4a_u06_point_on_parametric_line_unknown_coordinates",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101913/generate.py"
+    },
+    {
+      "component_id": "src_2101910",
+      "textbook_example_id": 2101910,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_parametric_through_two_points",
+      "domain_operation": "m4a_u06_parametric_through_two_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101910/generate.py"
+    },
+    {
+      "component_id": "src_2101914",
+      "textbook_example_id": 2101914,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_recover_parametric_coefficients",
+      "domain_operation": "m4a_u06_recover_parametric_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101914/generate.py"
+    },
+    {
+      "component_id": "src_2101911",
+      "textbook_example_id": 2101911,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_proportional_through_two_points",
+      "domain_operation": "m4a_u06_proportional_through_two_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101911/generate.py"
+    },
+    {
+      "component_id": "src_2101915",
+      "textbook_example_id": 2101915,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_recover_proportional_coefficients",
+      "domain_operation": "m4a_u06_recover_proportional_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101915/generate.py"
+    },
+    {
+      "component_id": "src_2101916",
+      "textbook_example_id": 2101916,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_proportional_to_parametric",
+      "domain_operation": "m4a_u06_proportional_to_parametric",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101916/generate.py"
+    },
+    {
+      "component_id": "src_2101912",
+      "textbook_example_id": 2101912,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_two_plane_form_and_parametric",
+      "domain_operation": "m4a_u06_two_plane_form_and_parametric",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101912/generate.py"
+    },
+    {
+      "component_id": "src_2101917",
+      "textbook_example_id": 2101917,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_two_plane_form_and_parametric_coefficients",
+      "domain_operation": "m4a_u06_two_plane_form_and_parametric_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101917/generate.py"
+    },
+    {
+      "component_id": "src_2101944",
+      "textbook_example_id": 2101944,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_figure_penrose_triangle_lengths_and_point",
+      "domain_operation": "m4a_u06_figure_penrose_triangle_lengths_and_point",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101944/generate.py"
+    },
+    {
+      "component_id": "src_2101948",
+      "textbook_example_id": 2101948,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_figure_penrose_camera_position",
+      "domain_operation": "m4a_u06_figure_penrose_camera_position",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101948/generate.py"
+    },
+    {
+      "component_id": "src_2101918",
+      "textbook_example_id": 2101918,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_linear_equation_in_space_statement",
+      "domain_operation": "m4a_u06_assessment_linear_equation_in_space_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101918/generate.py"
+    },
+    {
+      "component_id": "src_2101919",
+      "textbook_example_id": 2101919,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_parametric_direction_statement",
+      "domain_operation": "m4a_u06_assessment_parametric_direction_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101919/generate.py"
+    },
+    {
+      "component_id": "src_2101920",
+      "textbook_example_id": 2101920,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_point_on_proportional_line_statement",
+      "domain_operation": "m4a_u06_assessment_point_on_proportional_line_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101920/generate.py"
+    },
+    {
+      "component_id": "src_2101921",
+      "textbook_example_id": 2101921,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_parametric_proportional_and_point",
+      "domain_operation": "m4a_u06_assessment_parametric_proportional_and_point",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101921/generate.py"
+    },
+    {
+      "component_id": "src_2101922",
+      "textbook_example_id": 2101922,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_two_plane_parametric_coefficients",
+      "domain_operation": "m4a_u06_assessment_two_plane_parametric_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101922/generate.py"
+    }
+  ]
+}

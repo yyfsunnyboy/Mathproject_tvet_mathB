@@ -1,0 +1,106 @@
+{
+  "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 9,
+  "components": [
+    {
+      "component_id": "src_2101923",
+      "textbook_example_id": 2101923,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_line_plane_intersection_cases",
+      "domain_operation": "m4a_u06_line_plane_intersection_cases",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101923/generate.py"
+    },
+    {
+      "component_id": "src_2101925",
+      "textbook_example_id": 2101925,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_line_plane_intersection_point",
+      "domain_operation": "m4a_u06_line_plane_intersection_point",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101925/generate.py"
+    },
+    {
+      "component_id": "src_2101924",
+      "textbook_example_id": 2101924,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_projection_of_point_on_plane",
+      "domain_operation": "m4a_u06_projection_of_point_on_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101924/generate.py"
+    },
+    {
+      "component_id": "src_2101926",
+      "textbook_example_id": 2101926,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_reflection_of_point_over_plane",
+      "domain_operation": "m4a_u06_reflection_of_point_over_plane",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101926/generate.py"
+    },
+    {
+      "component_id": "src_2101927",
+      "textbook_example_id": 2101927,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+      "domain_operation": "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101927/generate.py"
+    },
+    {
+      "component_id": "src_2101928",
+      "textbook_example_id": 2101928,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_plane_and_three_lines",
+      "domain_operation": "m4a_u06_assessment_plane_and_three_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101928/generate.py"
+    },
+    {
+      "component_id": "src_2101929",
+      "textbook_example_id": 2101929,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_ray_meets_wall",
+      "domain_operation": "m4a_u06_assessment_ray_meets_wall",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101929/generate.py"
+    },
+    {
+      "component_id": "src_2101930",
+      "textbook_example_id": 2101930,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_line_contained_in_plane_coefficients",
+      "domain_operation": "m4a_u06_assessment_line_contained_in_plane_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101930/generate.py"
+    },
+    {
+      "component_id": "src_2101931",
+      "textbook_example_id": 2101931,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_figure_fan_plane_and_radius",
+      "domain_operation": "m4a_u06_assessment_figure_fan_plane_and_radius",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101931/generate.py"
+    }
+  ]
+}

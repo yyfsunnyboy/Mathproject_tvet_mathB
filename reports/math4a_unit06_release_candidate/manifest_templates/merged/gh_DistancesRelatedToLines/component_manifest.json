@@ -1,0 +1,121 @@
+{
+  "skill_id": "gh_DistancesRelatedToLines",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 10,
+  "preserved_component_count": 0,
+  "math4a_u06_component_count": 10,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2101941",
+      "textbook_example_id": 2101941,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_projection_and_distance_from_point_to_line",
+      "domain_operation": "m4a_u06_projection_and_distance_from_point_to_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101941/generate.py"
+    },
+    {
+      "component_id": "src_2101945",
+      "textbook_example_id": 2101945,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_distance_from_point_to_line",
+      "domain_operation": "m4a_u06_distance_from_point_to_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101945/generate.py"
+    },
+    {
+      "component_id": "src_2101942",
+      "textbook_example_id": 2101942,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_distance_between_parallel_lines",
+      "domain_operation": "m4a_u06_distance_between_parallel_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101942/generate.py"
+    },
+    {
+      "component_id": "src_2101946",
+      "textbook_example_id": 2101946,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_distance_between_parallel_lines_practice",
+      "domain_operation": "m4a_u06_distance_between_parallel_lines_practice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101946/generate.py"
+    },
+    {
+      "component_id": "src_2101943",
+      "textbook_example_id": 2101943,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_common_perpendicular_and_skew_distance",
+      "domain_operation": "m4a_u06_common_perpendicular_and_skew_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101943/generate.py"
+    },
+    {
+      "component_id": "src_2101947",
+      "textbook_example_id": 2101947,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_distance_between_skew_lines",
+      "domain_operation": "m4a_u06_distance_between_skew_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101947/generate.py"
+    },
+    {
+      "component_id": "src_2101950",
+      "textbook_example_id": 2101950,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_origin_to_two_plane_line_distance",
+      "domain_operation": "m4a_u06_assessment_origin_to_two_plane_line_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101950/generate.py"
+    },
+    {
+      "component_id": "src_2101951",
+      "textbook_example_id": 2101951,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+      "domain_operation": "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101951/generate.py"
+    },
+    {
+      "component_id": "src_2101953",
+      "textbook_example_id": 2101953,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_parallel_plane_and_skew_distance",
+      "domain_operation": "m4a_u06_assessment_parallel_plane_and_skew_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101953/generate.py"
+    },
+    {
+      "component_id": "src_2101954",
+      "textbook_example_id": 2101954,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances",
+      "domain_operation": "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101954/generate.py"
+    }
+  ]
+}

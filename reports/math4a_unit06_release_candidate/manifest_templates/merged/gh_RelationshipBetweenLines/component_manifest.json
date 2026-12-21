@@ -1,0 +1,132 @@
+{
+  "skill_id": "gh_RelationshipBetweenLines",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 11,
+  "preserved_component_count": 0,
+  "math4a_u06_component_count": 11,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2101932",
+      "textbook_example_id": 2101932,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_parallel_and_coincident_lines",
+      "domain_operation": "m4a_u06_parallel_and_coincident_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101932/generate.py"
+    },
+    {
+      "component_id": "src_2101935",
+      "textbook_example_id": 2101935,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_coincident_line_coefficients",
+      "domain_operation": "m4a_u06_coincident_line_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101935/generate.py"
+    },
+    {
+      "component_id": "src_2101933",
+      "textbook_example_id": 2101933,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_intersecting_and_skew_lines",
+      "domain_operation": "m4a_u06_intersecting_and_skew_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101933/generate.py"
+    },
+    {
+      "component_id": "src_2101936",
+      "textbook_example_id": 2101936,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_intersection_of_two_lines",
+      "domain_operation": "m4a_u06_intersection_of_two_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101936/generate.py"
+    },
+    {
+      "component_id": "src_2101934",
+      "textbook_example_id": 2101934,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_plane_determined_by_parallel_lines",
+      "domain_operation": "m4a_u06_plane_determined_by_parallel_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101934/generate.py"
+    },
+    {
+      "component_id": "src_2101937",
+      "textbook_example_id": 2101937,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_plane_determined_by_intersecting_lines",
+      "domain_operation": "m4a_u06_plane_determined_by_intersecting_lines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101937/generate.py"
+    },
+    {
+      "component_id": "src_2101938",
+      "textbook_example_id": 2101938,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_coincident_lines_statement",
+      "domain_operation": "m4a_u06_assessment_coincident_lines_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101938/generate.py"
+    },
+    {
+      "component_id": "src_2101939",
+      "textbook_example_id": 2101939,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_coincident_proportional_coefficients",
+      "domain_operation": "m4a_u06_assessment_coincident_proportional_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101939/generate.py"
+    },
+    {
+      "component_id": "src_2101940",
+      "textbook_example_id": 2101940,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+      "domain_operation": "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101940/generate.py"
+    },
+    {
+      "component_id": "src_2101949",
+      "textbook_example_id": 2101949,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_plane_through_point_and_line",
+      "domain_operation": "m4a_u06_assessment_plane_through_point_and_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101949/generate.py"
+    },
+    {
+      "component_id": "src_2101952",
+      "textbook_example_id": 2101952,
+      "status": "verified",
+      "problem_type_id": "m4a_u06_assessment_line_on_plane_closest_point_direction",
+      "domain_operation": "m4a_u06_assessment_line_on_plane_closest_point_direction",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101952/generate.py"
+    }
+  ]
+}

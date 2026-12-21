@@ -389,6 +389,12 @@ def general_high_chapter_preview(volume: str, chapter: str):
     if candidate:
         return candidate
 
+    from core.math4a_u06_candidate_runtime import catalog as math4a_u06_catalog
+
+    candidate = math4a_u06_catalog() if (volume, chapter) == ("數學4A", "單元6 空間中的直線") else None
+    if candidate:
+        return candidate
+
     from core.math3a_u09_candidate_runtime import catalog as math3a_u09_catalog
 
     candidate = math3a_u09_catalog() if (volume, chapter) == ("數學3A", "單元9 平面向量的運算") else None
@@ -471,6 +477,11 @@ def checked_general_high_worksheet(unit):
         from core.math4a_u05_candidate_runtime import catalog
         if catalog() is not unit:
             raise ValueError("Unverified isolated Math4A U05 workbook")
+        return tuple(unit["worksheet"])
+    if unit.get("isolated_math4a_u06_candidate"):
+        from core.math4a_u06_candidate_runtime import catalog
+        if catalog() is not unit:
+            raise ValueError("Unverified isolated Math4A U06 workbook")
         return tuple(unit["worksheet"])
     if unit.get("isolated_math3a_u09_candidate"):
         from core.math3a_u09_candidate_runtime import catalog
@@ -657,6 +668,29 @@ def math4a_u05_request_scope() -> bool | None:
     return values["volume"] == "數學4A" and values["chapter"] == "單元5 空間中的平面"
 
 
+def math4a_u06_request_scope() -> bool | None:
+    """Return True for Math4A unit 6, False for another identified unit, and None if unidentified."""
+    from urllib.parse import parse_qs, urlparse
+
+    from flask import has_request_context, request
+
+    if not has_request_context():
+        return None
+    values = {
+        "volume": request.args.get("nav_volume") or request.args.get("volume") or "",
+        "chapter": request.args.get("nav_chapter") or request.args.get("chapter") or "",
+    }
+    if not values["volume"] and not values["chapter"] and request.referrer:
+        query = parse_qs(urlparse(request.referrer).query)
+        values = {
+            "volume": (query.get("nav_volume") or query.get("volume") or [""])[0],
+            "chapter": (query.get("nav_chapter") or query.get("chapter") or [""])[0],
+        }
+    if not values["volume"] and not values["chapter"]:
+        return None
+    return values["volume"] == "數學4A" and values["chapter"] == "單元6 空間中的直線"
+
+
 def _math3a_u09_owns_shared_skill(skill_id: str) -> bool:
     """Keep Math3A unit 9 stage routes for skills that unit also uses.
 
@@ -705,6 +739,10 @@ def general_high_preview_enabled(skill_id: str) -> bool:
     from core.math4a_u05_candidate_runtime import staged as staged_m4a_u05
 
     if staged_m4a_u05(skill_id)[0] and math4a_u05_request_scope() is not False:
+        return True
+    from core.math4a_u06_candidate_runtime import staged as staged_m4a_u06
+
+    if staged_m4a_u06(skill_id)[0] and math4a_u06_request_scope() is not False:
         return True
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
@@ -912,6 +950,10 @@ def general_high_stage_routes(skill_id: str):
 
     if math4a_u05_request_scope() is not False and (trial_routes := staged_m4a_u05(skill_id)[0]):
         return trial_routes
+    from core.math4a_u06_candidate_runtime import staged as staged_m4a_u06
+
+    if math4a_u06_request_scope() is not False and (trial_routes := staged_m4a_u06(skill_id)[0]):
+        return trial_routes
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
     if trial_routes := staged_u09(skill_id)[0]:
@@ -989,6 +1031,10 @@ def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
     from core.math4a_u05_candidate_runtime import staged as staged_m4a_u05
 
     if math4a_u05_request_scope() is not False and (operations := staged_m4a_u05(skill_id)[1]):
+        return operations.get(mastery_type, mastery_type)
+    from core.math4a_u06_candidate_runtime import staged as staged_m4a_u06
+
+    if math4a_u06_request_scope() is not False and (operations := staged_m4a_u06(skill_id)[1]):
         return operations.get(mastery_type, mastery_type)
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 

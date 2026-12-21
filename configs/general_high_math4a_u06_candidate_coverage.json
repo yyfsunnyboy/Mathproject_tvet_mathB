@@ -1,0 +1,1505 @@
+{
+  "schema": "math4a_u06_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學4A",
+  "chapter": "單元6 空間中的直線",
+  "section": "6.空間中的直線",
+  "stage1_snapshot": {
+    "path": "instance/u06_verified_source/verified-stage1.json",
+    "sha256": "a18d607e4f61f47d891a90f87900e02bd42bb8a4a9e1f27cd492ce69fc9b3498",
+    "row_count": 46,
+    "figure_count": 5,
+    "distinct_figure_hashes": 5
+  },
+  "source": {
+    "docx_sha256": "65b14a5e9a24c646bf1af187333447e87fc6970ff65a82c127876319f01506a1",
+    "pdf_sha256": "1feffa76e92f4dc02cc9820238ecb5aa2e69bd1bcf16f29babf186f4d85ea2a7"
+  },
+  "source_composition": {
+    "textbook_example": 13,
+    "in_class_practice": 14,
+    "chapter_end": 19,
+    "independent_true_false": 5,
+    "basic_exercises": 9,
+    "advanced_exercises": 5
+  },
+  "skills": {
+    "gh_LineEquations": {
+      "basic": {
+        "m4a_u06_parametric_from_point_and_direction_membership": {
+          "examples": [
+            2101909
+          ],
+          "operation": "m4a_u06_parametric_from_point_and_direction_membership",
+          "source_order": 1
+        },
+        "m4a_u06_parametric_through_two_points": {
+          "examples": [
+            2101910
+          ],
+          "operation": "m4a_u06_parametric_through_two_points",
+          "source_order": 3
+        },
+        "m4a_u06_proportional_through_two_points": {
+          "examples": [
+            2101911
+          ],
+          "operation": "m4a_u06_proportional_through_two_points",
+          "source_order": 5
+        },
+        "m4a_u06_two_plane_form_and_parametric": {
+          "examples": [
+            2101912
+          ],
+          "operation": "m4a_u06_two_plane_form_and_parametric",
+          "source_order": 8
+        },
+        "m4a_u06_figure_penrose_triangle_lengths_and_point": {
+          "examples": [
+            2101944
+          ],
+          "operation": "m4a_u06_figure_penrose_triangle_lengths_and_point",
+          "source_order": 26
+        }
+      },
+      "advanced": {
+        "m4a_u06_point_on_parametric_line_unknown_coordinates": {
+          "examples": [
+            2101913
+          ],
+          "operation": "m4a_u06_point_on_parametric_line_unknown_coordinates",
+          "source_order": 2
+        },
+        "m4a_u06_recover_parametric_coefficients": {
+          "examples": [
+            2101914
+          ],
+          "operation": "m4a_u06_recover_parametric_coefficients",
+          "source_order": 4
+        },
+        "m4a_u06_recover_proportional_coefficients": {
+          "examples": [
+            2101915
+          ],
+          "operation": "m4a_u06_recover_proportional_coefficients",
+          "source_order": 6
+        },
+        "m4a_u06_proportional_to_parametric": {
+          "examples": [
+            2101916
+          ],
+          "operation": "m4a_u06_proportional_to_parametric",
+          "source_order": 7
+        },
+        "m4a_u06_two_plane_form_and_parametric_coefficients": {
+          "examples": [
+            2101917
+          ],
+          "operation": "m4a_u06_two_plane_form_and_parametric_coefficients",
+          "source_order": 9
+        },
+        "m4a_u06_figure_penrose_camera_position": {
+          "examples": [
+            2101948
+          ],
+          "operation": "m4a_u06_figure_penrose_camera_position",
+          "source_order": 27
+        }
+      }
+    },
+    "gh_RelationshipBetweenLinesAndPlanes": {
+      "basic": {
+        "m4a_u06_line_plane_intersection_cases": {
+          "examples": [
+            2101923
+          ],
+          "operation": "m4a_u06_line_plane_intersection_cases",
+          "source_order": 10
+        },
+        "m4a_u06_projection_of_point_on_plane": {
+          "examples": [
+            2101924
+          ],
+          "operation": "m4a_u06_projection_of_point_on_plane",
+          "source_order": 12
+        }
+      },
+      "advanced": {
+        "m4a_u06_line_plane_intersection_point": {
+          "examples": [
+            2101925
+          ],
+          "operation": "m4a_u06_line_plane_intersection_point",
+          "source_order": 11
+        },
+        "m4a_u06_reflection_of_point_over_plane": {
+          "examples": [
+            2101926
+          ],
+          "operation": "m4a_u06_reflection_of_point_over_plane",
+          "source_order": 13
+        }
+      }
+    },
+    "gh_RelationshipBetweenLines": {
+      "basic": {
+        "m4a_u06_parallel_and_coincident_lines": {
+          "examples": [
+            2101932
+          ],
+          "operation": "m4a_u06_parallel_and_coincident_lines",
+          "source_order": 14
+        },
+        "m4a_u06_intersecting_and_skew_lines": {
+          "examples": [
+            2101933
+          ],
+          "operation": "m4a_u06_intersecting_and_skew_lines",
+          "source_order": 16
+        },
+        "m4a_u06_plane_determined_by_parallel_lines": {
+          "examples": [
+            2101934
+          ],
+          "operation": "m4a_u06_plane_determined_by_parallel_lines",
+          "source_order": 18
+        }
+      },
+      "advanced": {
+        "m4a_u06_coincident_line_coefficients": {
+          "examples": [
+            2101935
+          ],
+          "operation": "m4a_u06_coincident_line_coefficients",
+          "source_order": 15
+        },
+        "m4a_u06_intersection_of_two_lines": {
+          "examples": [
+            2101936
+          ],
+          "operation": "m4a_u06_intersection_of_two_lines",
+          "source_order": 17
+        },
+        "m4a_u06_plane_determined_by_intersecting_lines": {
+          "examples": [
+            2101937
+          ],
+          "operation": "m4a_u06_plane_determined_by_intersecting_lines",
+          "source_order": 19
+        }
+      }
+    },
+    "gh_DistancesRelatedToLines": {
+      "basic": {
+        "m4a_u06_projection_and_distance_from_point_to_line": {
+          "examples": [
+            2101941
+          ],
+          "operation": "m4a_u06_projection_and_distance_from_point_to_line",
+          "source_order": 20
+        },
+        "m4a_u06_distance_between_parallel_lines": {
+          "examples": [
+            2101942
+          ],
+          "operation": "m4a_u06_distance_between_parallel_lines",
+          "source_order": 22
+        },
+        "m4a_u06_common_perpendicular_and_skew_distance": {
+          "examples": [
+            2101943
+          ],
+          "operation": "m4a_u06_common_perpendicular_and_skew_distance",
+          "source_order": 24
+        }
+      },
+      "advanced": {
+        "m4a_u06_distance_from_point_to_line": {
+          "examples": [
+            2101945
+          ],
+          "operation": "m4a_u06_distance_from_point_to_line",
+          "source_order": 21
+        },
+        "m4a_u06_distance_between_parallel_lines_practice": {
+          "examples": [
+            2101946
+          ],
+          "operation": "m4a_u06_distance_between_parallel_lines_practice",
+          "source_order": 23
+        },
+        "m4a_u06_distance_between_skew_lines": {
+          "examples": [
+            2101947
+          ],
+          "operation": "m4a_u06_distance_between_skew_lines",
+          "source_order": 25
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "source_id": 2101909,
+      "label": "例題1",
+      "source_order": 1,
+      "anchor_id": "general_4A_section_example_001_001",
+      "skill_id": "gh_LineEquations",
+      "source_type": "textbook_example",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=445f802cb8776ae8]",
+      "linked_example": null,
+      "operation": "m4a_u06_parametric_from_point_and_direction_membership",
+      "stage": "basic",
+      "stem_sha256": "9f647f5e6f3386bb308347b3208012dbf576a94854f9ffa48ac369fe5b0a6f8e",
+      "solution_sha256": "a2868a9aaadc27d7b5f81477bdd53e5bb6f28aafbe6d7448450378d16ee95598",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "pr1": {
+      "source_id": 2101913,
+      "label": "隨堂練習1",
+      "source_order": 2,
+      "anchor_id": "general_4A_section_in_class_practice_001_002",
+      "skill_id": "gh_LineEquations",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=170f6706942fc3b1]",
+      "linked_example": "例題1",
+      "operation": "m4a_u06_point_on_parametric_line_unknown_coordinates",
+      "stage": "advanced",
+      "stem_sha256": "181a2233a1d63dda7ca8884dd195af858a7a7624467c966dd263b14bf4aa5f29",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "ex2": {
+      "source_id": 2101910,
+      "label": "例題2",
+      "source_order": 3,
+      "anchor_id": "general_4A_section_example_002_003",
+      "skill_id": "gh_LineEquations",
+      "source_type": "textbook_example",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=304f287ba7449b9f]",
+      "linked_example": null,
+      "operation": "m4a_u06_parametric_through_two_points",
+      "stage": "basic",
+      "stem_sha256": "a21c0e362c863a0902cf1917832a147eba2cba06a993d3c77de301ac4ed7aeea",
+      "solution_sha256": "55c4864b4f3e92830c8bf003f2fb62828e1e774a754d59f9ee3dba67f2eba8d1",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "pr2": {
+      "source_id": 2101914,
+      "label": "隨堂練習2",
+      "source_order": 4,
+      "anchor_id": "general_4A_section_in_class_practice_002_004",
+      "skill_id": "gh_LineEquations",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=380090e7120224c0]",
+      "linked_example": "例題2",
+      "operation": "m4a_u06_recover_parametric_coefficients",
+      "stage": "advanced",
+      "stem_sha256": "ab3949e2a32547316bec90b60cd4164dcb4e17d4778cf219840ca1b4f4b8b022",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "ex3": {
+      "source_id": 2101911,
+      "label": "例題3",
+      "source_order": 5,
+      "anchor_id": "general_4A_section_example_003_005",
+      "skill_id": "gh_LineEquations",
+      "source_type": "textbook_example",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=532052fcd1c018b5]",
+      "linked_example": null,
+      "operation": "m4a_u06_proportional_through_two_points",
+      "stage": "basic",
+      "stem_sha256": "1f85ffa2a9c53b1b73402301b68b7371b1ee70c066620df90c907b7ff3d84412",
+      "solution_sha256": "8805517c48f78325d46f4a1e8c7a82def217156aa960df0303c4a81921bb125f",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "pr3": {
+      "source_id": 2101915,
+      "label": "隨堂練習3",
+      "source_order": 6,
+      "anchor_id": "general_4A_section_in_class_practice_003_006",
+      "skill_id": "gh_LineEquations",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=334231bc4f69f1c1]",
+      "linked_example": "例題3",
+      "operation": "m4a_u06_recover_proportional_coefficients",
+      "stage": "advanced",
+      "stem_sha256": "760d446bb9e99869d38fc73c40055b8c36a7b5f759627f9a42f8b87358fe89aa",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "pr4": {
+      "source_id": 2101916,
+      "label": "隨堂練習4",
+      "source_order": 7,
+      "anchor_id": "general_4A_section_in_class_practice_004_007",
+      "skill_id": "gh_LineEquations",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | dedupe=5403a57724e4904b]",
+      "linked_example": null,
+      "operation": "m4a_u06_proportional_to_parametric",
+      "stage": "advanced",
+      "stem_sha256": "c5a690d02b52f07e82dd4fd63fd57a9c1de5e1800f43470ee9d0ff5a5fc34024",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "ex4": {
+      "source_id": 2101912,
+      "label": "例題4",
+      "source_order": 8,
+      "anchor_id": "general_4A_section_example_004_008",
+      "skill_id": "gh_LineEquations",
+      "source_type": "textbook_example",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=90e294bb3836636a]",
+      "linked_example": null,
+      "operation": "m4a_u06_two_plane_form_and_parametric",
+      "stage": "basic",
+      "stem_sha256": "dfcf322ac6cbf058be23fe0596b453cf7af6bb5bf090f4de9607c615839cfd33",
+      "solution_sha256": "2da6977c778a85138711946472b98e9f736b07d6fc8bd6dd6e3ac260f64ebeb8",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "pr5": {
+      "source_id": 2101917,
+      "label": "隨堂練習5",
+      "source_order": 9,
+      "anchor_id": "general_4A_section_in_class_practice_005_009",
+      "skill_id": "gh_LineEquations",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=39c55d7255b385cd]",
+      "linked_example": "例題4",
+      "operation": "m4a_u06_two_plane_form_and_parametric_coefficients",
+      "stage": "advanced",
+      "stem_sha256": "9b95f9ba034e367be335d6f2b1239cfc004ba4c1fd904bd49b6a880a9aa19760",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "ex5": {
+      "source_id": 2101923,
+      "label": "例題5",
+      "source_order": 10,
+      "anchor_id": "general_4A_section_example_005_010",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "textbook_example",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=4719aa95c8bc7e90]",
+      "linked_example": null,
+      "operation": "m4a_u06_line_plane_intersection_cases",
+      "stage": "basic",
+      "stem_sha256": "cc70072e05abf56259e6ea4cd5598abd9beb01bbb7955f68a9fc9bc45fa7f848",
+      "solution_sha256": "94929c1ada6b0a9efce93c841d614e426399e71138df2ef097a1d74ba0d461aa",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_plane_relation"
+    },
+    "pr6": {
+      "source_id": 2101925,
+      "label": "隨堂練習6",
+      "source_order": 11,
+      "anchor_id": "general_4A_section_in_class_practice_006_011",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=6f60a06b2431a5ae]",
+      "linked_example": "例題6",
+      "operation": "m4a_u06_line_plane_intersection_point",
+      "stage": "advanced",
+      "stem_sha256": "25f748799c1e0cc50c3ce43d5630cc9db4ce9738e049f906115f661426f84dc0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_plane_relation"
+    },
+    "ex6": {
+      "source_id": 2101924,
+      "label": "例題6",
+      "source_order": 12,
+      "anchor_id": "general_4A_section_example_006_012",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "textbook_example",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=797175289a316b57]",
+      "linked_example": null,
+      "operation": "m4a_u06_projection_of_point_on_plane",
+      "stage": "basic",
+      "stem_sha256": "888ca48f8881d5e3dbb67833046c5262d117657ef88eb8a9504eefdc05bdecf3",
+      "solution_sha256": "58d352c73ddc4b2394a5c3f7a447ebd08386f9f990fb5435d9177c7707767e7c",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "projection_on_plane"
+    },
+    "pr7": {
+      "source_id": 2101926,
+      "label": "隨堂練習7",
+      "source_order": 13,
+      "anchor_id": "general_4A_section_in_class_practice_007_013",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=7de2175cb00e833e]",
+      "linked_example": "例題6",
+      "operation": "m4a_u06_reflection_of_point_over_plane",
+      "stage": "advanced",
+      "stem_sha256": "4d07b40373d5f87d6f43b4bd18c704c3b344e9c963f18edf1f353261168a85e9",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "reflection_over_plane"
+    },
+    "ex7": {
+      "source_id": 2101932,
+      "label": "例題7",
+      "source_order": 14,
+      "anchor_id": "general_4A_section_example_007_014",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "textbook_example",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=df803bdb727509ee]",
+      "linked_example": null,
+      "operation": "m4a_u06_parallel_and_coincident_lines",
+      "stage": "basic",
+      "stem_sha256": "db59f4531bc3b4b1ab6996151e3714307161a63af700943fb99666dfd5298d39",
+      "solution_sha256": "172b69b6ebc2e316432464b2ff0e791278d2058eb04d6b2557de1e3e19425c1d",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "pr8": {
+      "source_id": 2101935,
+      "label": "隨堂練習8",
+      "source_order": 15,
+      "anchor_id": "general_4A_section_in_class_practice_008_015",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=2df4f73378feee3a]",
+      "linked_example": "例題8",
+      "operation": "m4a_u06_coincident_line_coefficients",
+      "stage": "advanced",
+      "stem_sha256": "0cb7bf999a6e6ce0c1337543e55a5a2f1c4c030226ee59f95316c9517c42e5ad",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "ex8": {
+      "source_id": 2101933,
+      "label": "例題8",
+      "source_order": 16,
+      "anchor_id": "general_4A_section_example_008_016",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "textbook_example",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=13ffd459704cc321]",
+      "linked_example": null,
+      "operation": "m4a_u06_intersecting_and_skew_lines",
+      "stage": "basic",
+      "stem_sha256": "292938793d4dbcbd5c69fdddff2fc0e36c523c67fc4c76f26e51ff60e7195666",
+      "solution_sha256": "c5ef42ef70d1d8bd260cea019f025953ae917eed74e9bad5398fe184b1ec38c8",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "pr9": {
+      "source_id": 2101936,
+      "label": "隨堂練習9",
+      "source_order": 17,
+      "anchor_id": "general_4A_section_in_class_practice_009_017",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=deb59a8bb1cafb7c]",
+      "linked_example": "例題9",
+      "operation": "m4a_u06_intersection_of_two_lines",
+      "stage": "advanced",
+      "stem_sha256": "c9368fe07f2c5f29a66b192a15cb14c8ba6d227ea7d44e4edf5d2fb816b81832",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "ex9": {
+      "source_id": 2101934,
+      "label": "例題9",
+      "source_order": 18,
+      "anchor_id": "general_4A_section_example_009_018",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "textbook_example",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=49b39a8528cf4636]",
+      "linked_example": null,
+      "operation": "m4a_u06_plane_determined_by_parallel_lines",
+      "stage": "basic",
+      "stem_sha256": "2e65b7061cb4140e642f7030750a956ac8a4af7174ab6cf9c123a6649c085e3b",
+      "solution_sha256": "91f040b52da526bc4b19c24db8ece9d4c625167fa045c74521ae4b7a62d0dc8c",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "pr10": {
+      "source_id": 2101937,
+      "label": "隨堂練習10",
+      "source_order": 19,
+      "anchor_id": "general_4A_section_in_class_practice_010_019",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=0c4e369dbd2feb94]",
+      "linked_example": "例題9",
+      "operation": "m4a_u06_plane_determined_by_intersecting_lines",
+      "stage": "advanced",
+      "stem_sha256": "081d8d716a35a88ad23ef9ce6007bf8678f49d7ed2d34e9b66a699c0000ffa83",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "ex10": {
+      "source_id": 2101941,
+      "label": "例題10",
+      "source_order": 20,
+      "anchor_id": "general_4A_section_example_010_020",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "textbook_example",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=f51ad9fd2dd03871]",
+      "linked_example": null,
+      "operation": "m4a_u06_projection_and_distance_from_point_to_line",
+      "stage": "basic",
+      "stem_sha256": "764e330d4f14691365f7e7d858faa99843097653cf9b4c438603e4d7736eadd1",
+      "solution_sha256": "87f0bce1927416572701f4546ec987034fbf150e9072016d5bffaeea5f1bdd37",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_line_distance"
+    },
+    "pr11": {
+      "source_id": 2101945,
+      "label": "隨堂練習11",
+      "source_order": 21,
+      "anchor_id": "general_4A_section_in_class_practice_011_021",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | dedupe=816d3739ae1a229d]",
+      "linked_example": "例題11",
+      "operation": "m4a_u06_distance_from_point_to_line",
+      "stage": "advanced",
+      "stem_sha256": "a5c01ae45b1634f47417c8fcfa25357e0926dfa22bd8cb97c836b2f3dc1d0735",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_line_distance"
+    },
+    "ex11": {
+      "source_id": 2101942,
+      "label": "例題11",
+      "source_order": 22,
+      "anchor_id": "general_4A_section_example_011_022",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "textbook_example",
+      "source_description": "例題11 [source_type=textbook_example | dedupe=100e6fba71b937b8]",
+      "linked_example": null,
+      "operation": "m4a_u06_distance_between_parallel_lines",
+      "stage": "basic",
+      "stem_sha256": "d9a5cafc72e91df1985a4eaf83c841fe475079db57e791a040f5711626245b31",
+      "solution_sha256": "2c9e20c117dca5e4da9e6fa927b025ab2c4fab1376cda448127d01ec7ffd44a4",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "parallel_line_distance"
+    },
+    "pr12": {
+      "source_id": 2101946,
+      "label": "隨堂練習12",
+      "source_order": 23,
+      "anchor_id": "general_4A_section_in_class_practice_012_023",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題11 | dedupe=3d4170439e727da7]",
+      "linked_example": "例題12",
+      "operation": "m4a_u06_distance_between_parallel_lines_practice",
+      "stage": "advanced",
+      "stem_sha256": "5b52c1ba5c812331d487149121b7316b78a584eba1a50c09591491c6a95f5880",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "parallel_line_distance"
+    },
+    "ex12": {
+      "source_id": 2101943,
+      "label": "例題12",
+      "source_order": 24,
+      "anchor_id": "general_4A_section_example_012_024",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "textbook_example",
+      "source_description": "例題12 [source_type=textbook_example | dedupe=0fe57a5d14720652]",
+      "linked_example": null,
+      "operation": "m4a_u06_common_perpendicular_and_skew_distance",
+      "stage": "basic",
+      "stem_sha256": "9092bbfb40e01caf4cdfc6c328874a51bc4137ad142684f7ad608dbc7e0e6271",
+      "solution_sha256": "7e3ee6f6d370a137584a36b7ae92878cd6f80a931b1c3ef92ba615d42abe37ab",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "skew_line_distance"
+    },
+    "pr13": {
+      "source_id": 2101947,
+      "label": "隨堂練習13",
+      "source_order": 25,
+      "anchor_id": "general_4A_section_in_class_practice_013_025",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題12 | dedupe=72aafbfbd6cb426a]",
+      "linked_example": "例題13",
+      "operation": "m4a_u06_distance_between_skew_lines",
+      "stage": "advanced",
+      "stem_sha256": "29d4310a5e52ed9a68096abd96cf377ba911418ac9f24adc7b6a25bac449c54c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "skew_line_distance"
+    },
+    "ex13": {
+      "source_id": 2101944,
+      "label": "例題13",
+      "source_order": 26,
+      "anchor_id": "general_4A_section_example_013_026",
+      "skill_id": "gh_LineEquations",
+      "source_type": "textbook_example",
+      "source_description": "例題13 [source_type=textbook_example | dedupe=9e230f138e9f0099]",
+      "linked_example": null,
+      "operation": "m4a_u06_figure_penrose_triangle_lengths_and_point",
+      "stage": "basic",
+      "stem_sha256": "27338e2aefe79fbb78e35fc07baa07b98a30d85cb6c7db257836df967e9b1aa2",
+      "solution_sha256": "6de3efae9a7fa39c9555ce4eb68c86ae5a0b760e08b7b2c84c9ea07245fbd99c",
+      "figures": [
+        {
+          "file": "2101944-1.png",
+          "sha256": "7ad2c5324b3530f25eb20cb05bd816af787ccda73b0408559f08b703de09cba9",
+          "source_page": 20,
+          "bbox": [
+            193.0,
+            345.0,
+            426.0,
+            432.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "pr14": {
+      "source_id": 2101948,
+      "label": "隨堂練習14",
+      "source_order": 27,
+      "anchor_id": "general_4A_section_in_class_practice_014_027",
+      "skill_id": "gh_LineEquations",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習14 [source_type=in_class_practice | linked_example=例題13 | dedupe=099dd11b560cf813]",
+      "linked_example": "例題13",
+      "operation": "m4a_u06_figure_penrose_camera_position",
+      "stage": "advanced",
+      "stem_sha256": "69cdc327152f3171a0a2b7c5608489cb3db50d94f4b3abd16389a8348990b18b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101948-1.png",
+          "sha256": "e36a3b124e265e1c3f63672f67f9110a43ef71a2c6affa068868e0dab3b8ac5f",
+          "source_page": 20,
+          "bbox": [
+            350.0,
+            344.0,
+            426.0,
+            432.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "tf1": {
+      "source_id": 2101918,
+      "label": "6習題 觀念澄清1",
+      "source_order": 28,
+      "anchor_id": "general_4A_section_exercise_001_028",
+      "skill_id": "gh_LineEquations",
+      "source_type": "chapter_exercise",
+      "source_description": "6習題 觀念澄清1 [source_type=chapter_exercise | dedupe=cccfa0353c0b7a2c]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_linear_equation_in_space_statement",
+      "stage": "assessment",
+      "stem_sha256": "0fd5e1430d25cf90d0496a17a83e4d78819c584de6c8f634d571203b1b4dad1f",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "tf2": {
+      "source_id": 2101919,
+      "label": "6習題 觀念澄清2",
+      "source_order": 29,
+      "anchor_id": "general_4A_section_exercise_002_029",
+      "skill_id": "gh_LineEquations",
+      "source_type": "chapter_exercise",
+      "source_description": "6習題 觀念澄清2 [source_type=chapter_exercise | dedupe=d785acabf85d8207]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_parametric_direction_statement",
+      "stage": "assessment",
+      "stem_sha256": "c3ec07a1fb95713ae70f025c9fb1a6e414c9c50ae1643ae0c9c1950c7dfa793e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "tf3": {
+      "source_id": 2101920,
+      "label": "6習題 觀念澄清3",
+      "source_order": 30,
+      "anchor_id": "general_4A_section_exercise_003_030",
+      "skill_id": "gh_LineEquations",
+      "source_type": "chapter_exercise",
+      "source_description": "6習題 觀念澄清3 [source_type=chapter_exercise | dedupe=b8d2cea143901b02]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_point_on_proportional_line_statement",
+      "stage": "assessment",
+      "stem_sha256": "80264203d6c11757a00320ad4e8b59da83be7abf90a032ddf19b5db77b1a030f",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "tf4": {
+      "source_id": 2101927,
+      "label": "6習題 觀念澄清4",
+      "source_order": 31,
+      "anchor_id": "general_4A_section_exercise_004_031",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "chapter_exercise",
+      "source_description": "6習題 觀念澄清4 [source_type=chapter_exercise | dedupe=d516a79b71103326]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+      "stage": "assessment",
+      "stem_sha256": "354f22866fe6a2ce78bc6c6ae24fdf0ebb02701e5287e881439e8ca082ec65bd",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_plane_relation"
+    },
+    "tf5": {
+      "source_id": 2101938,
+      "label": "6習題 觀念澄清5",
+      "source_order": 32,
+      "anchor_id": "general_4A_section_exercise_005_032",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "chapter_exercise",
+      "source_description": "6習題 觀念澄清5 [source_type=chapter_exercise | dedupe=130ad13aff94f422]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_coincident_lines_statement",
+      "stage": "assessment",
+      "stem_sha256": "ce5f31ec61d3c6cb1556674701366d57002ad719e88b11caa3d2aab4c514a763",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "q1": {
+      "source_id": 2101921,
+      "label": "6習題 基礎題1",
+      "source_order": 33,
+      "anchor_id": "general_4A_section_exercise_001_033",
+      "skill_id": "gh_LineEquations",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題1 [source_type=basic_exercise | dedupe=dae83fba595806be]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_parametric_proportional_and_point",
+      "stage": "assessment",
+      "stem_sha256": "78c4e7c9390c47690dbe9288218e54b464dea2449adec46d66c6a5aaf94a9b0e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "q2": {
+      "source_id": 2101922,
+      "label": "6習題 基礎題2",
+      "source_order": 34,
+      "anchor_id": "general_4A_section_exercise_002_034",
+      "skill_id": "gh_LineEquations",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題2 [source_type=basic_exercise | dedupe=b631e36d2fe7bf0e]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_two_plane_parametric_coefficients",
+      "stage": "assessment",
+      "stem_sha256": "9d9bb2fd8600d79d15a6d4ffab5510dd6172fb792608631c4ef3cfd13cd96792",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_equation"
+    },
+    "q3": {
+      "source_id": 2101928,
+      "label": "6習題 基礎題3",
+      "source_order": 35,
+      "anchor_id": "general_4A_section_exercise_003_035",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題3 [source_type=basic_exercise | dedupe=7e4d8fb187d20c76]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_plane_and_three_lines",
+      "stage": "assessment",
+      "stem_sha256": "b15b5c79f3a59dd745bfd67e56df2bc0e9d9933389b5225e7656560288c2ff26",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_plane_relation"
+    },
+    "q4": {
+      "source_id": 2101939,
+      "label": "6習題 基礎題4",
+      "source_order": 36,
+      "anchor_id": "general_4A_section_exercise_004_036",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題4 [source_type=basic_exercise | dedupe=bf644e3f7c4ee0c0]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_coincident_proportional_coefficients",
+      "stage": "assessment",
+      "stem_sha256": "2b904290f58f3ed39b05fc98dbf95fafcfdc10418ebee8cf2c4830a3cc6d0bf7",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "q5": {
+      "source_id": 2101940,
+      "label": "6習題 基礎題5",
+      "source_order": 37,
+      "anchor_id": "general_4A_section_exercise_005_037",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題5 [source_type=basic_exercise | dedupe=5284c887a6e1f2df]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+      "stage": "assessment",
+      "stem_sha256": "76077332838a0bd2414ebf2c5da9d87f435fedd230e5f56488f2564bd4fe9614",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "q6": {
+      "source_id": 2101949,
+      "label": "6習題 基礎題6",
+      "source_order": 38,
+      "anchor_id": "general_4A_section_exercise_006_038",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題6 [source_type=basic_exercise | dedupe=fd16824dcb7810e1]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_plane_through_point_and_line",
+      "stage": "assessment",
+      "stem_sha256": "90e7568403e48203eff1895efc8aac84b3194cdc8730d44c8016fa16e8d1c132",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "q7": {
+      "source_id": 2101950,
+      "label": "6習題 基礎題7",
+      "source_order": 39,
+      "anchor_id": "general_4A_section_exercise_007_039",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題7 [source_type=basic_exercise | dedupe=7acf3c5b64298070]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_origin_to_two_plane_line_distance",
+      "stage": "assessment",
+      "stem_sha256": "0ad57968a915b47de4afa1146a530512877b638fe65677677d05891b8f8be96d",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "point_to_line_distance"
+    },
+    "q8": {
+      "source_id": 2101951,
+      "label": "6習題 基礎題8",
+      "source_order": 40,
+      "anchor_id": "general_4A_section_exercise_008_040",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題8 [source_type=basic_exercise | dedupe=56eb3811acf535f0]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+      "stage": "assessment",
+      "stem_sha256": "2b0c09b51d5af984bac1184b74e3c987ebba7c44d69cf068f9d72b0375213b6e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101951-1.png",
+          "sha256": "18c26679fa6e99d4483d3e61d2f6081ba1ce87f9604d83cd8a9ffa4526394652",
+          "source_page": 24,
+          "bbox": [
+            443.0,
+            571.0,
+            531.0,
+            663.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "parallel_line_distance"
+    },
+    "q9": {
+      "source_id": 2101929,
+      "label": "6習題 基礎題9",
+      "source_order": 41,
+      "anchor_id": "general_4A_section_exercise_009_041",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "basic_exercise",
+      "source_description": "6習題 基礎題9 [source_type=basic_exercise | dedupe=9a1418bbdf7ad09c]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_ray_meets_wall",
+      "stage": "assessment",
+      "stem_sha256": "22873dd40b837f00eb50aab7de4012bc8ed49c49b4a8c49db25f5a487aa314f1",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "ray_plane_intersection"
+    },
+    "q10": {
+      "source_id": 2101952,
+      "label": "6習題 進階題10",
+      "source_order": 42,
+      "anchor_id": "general_4A_section_advanced_exercise_010_042",
+      "skill_id": "gh_RelationshipBetweenLines",
+      "source_type": "advanced_exercise",
+      "source_description": "6習題 進階題10 [source_type=advanced_exercise | dedupe=a447a7cdc626883d]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_line_on_plane_closest_point_direction",
+      "stage": "assessment",
+      "stem_sha256": "047476fea908934761ab02d6bfdc48940512efa97010a96afc9053a063860a5f",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_line_relation"
+    },
+    "q11": {
+      "source_id": 2101953,
+      "label": "6習題 進階題11",
+      "source_order": 43,
+      "anchor_id": "general_4A_section_advanced_exercise_011_043",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "advanced_exercise",
+      "source_description": "6習題 進階題11 [source_type=advanced_exercise | dedupe=d6b0bd2759261825]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_parallel_plane_and_skew_distance",
+      "stage": "assessment",
+      "stem_sha256": "39bd2d604292d10b9d0fda2adbed27c73b6edddcb06645b2b8cf2766d995ea66",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "skew_line_distance"
+    },
+    "q12": {
+      "source_id": 2101930,
+      "label": "6習題 進階題12",
+      "source_order": 44,
+      "anchor_id": "general_4A_section_advanced_exercise_012_044",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "advanced_exercise",
+      "source_description": "6習題 進階題12 [source_type=advanced_exercise | dedupe=e5da445fbb7200d8]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_line_contained_in_plane_coefficients",
+      "stage": "assessment",
+      "stem_sha256": "72c4b331b8a005e79a63b252c24513c0a94c898d682a46ce1bb4446dfc053bb4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "line_plane_relation"
+    },
+    "q13": {
+      "source_id": 2101931,
+      "label": "6習題 進階題13",
+      "source_order": 45,
+      "anchor_id": "general_4A_section_advanced_exercise_013_045",
+      "skill_id": "gh_RelationshipBetweenLinesAndPlanes",
+      "source_type": "advanced_exercise",
+      "source_description": "6習題 進階題13 [source_type=advanced_exercise | dedupe=ed42d302d1480d57]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_figure_fan_plane_and_radius",
+      "stage": "assessment",
+      "stem_sha256": "d8a701a3513fc4af3644bd53ba83847818eb3d9a3f222254bae9e1eacf4e66c6",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101931-1.png",
+          "sha256": "4f9a8de697aa16e3c0192364bc7779a2924785f2b81ed050dd74d674f689af03",
+          "source_page": 26,
+          "bbox": [
+            406.0,
+            168.0,
+            525.0,
+            249.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "line_plane_relation"
+    },
+    "q14": {
+      "source_id": 2101954,
+      "label": "6習題 進階題14",
+      "source_order": 46,
+      "anchor_id": "general_4A_section_advanced_exercise_014_046",
+      "skill_id": "gh_DistancesRelatedToLines",
+      "source_type": "advanced_exercise",
+      "source_description": "6習題 進階題14 [source_type=advanced_exercise | dedupe=ae65c7e2ade9375a]",
+      "linked_example": null,
+      "operation": "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances",
+      "stage": "assessment",
+      "stem_sha256": "c2be87ffe9527f7e58f0386f7361192e066a75cad0b2882b87ef51dbd89cb05b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101954-1.png",
+          "sha256": "2a57aeefdcf55e0aed9f3a4bfe38dc8c1c560134e6c31a7e9e34c2ed59b20b62",
+          "source_page": 26,
+          "bbox": [
+            416.0,
+            399.0,
+            531.0,
+            516.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "parallel_and_skew_line_distance"
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101918,
+      "skill": "gh_LineEquations",
+      "type": "m4a_u06_assessment_linear_equation_in_space_statement",
+      "mastery_type": "m4a_u06_assessment_linear_equation_in_space_statement",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "6習題 觀念澄清1",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101919,
+      "skill": "gh_LineEquations",
+      "type": "m4a_u06_assessment_parametric_direction_statement",
+      "mastery_type": "m4a_u06_assessment_parametric_direction_statement",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "6習題 觀念澄清2",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101920,
+      "skill": "gh_LineEquations",
+      "type": "m4a_u06_assessment_point_on_proportional_line_statement",
+      "mastery_type": "m4a_u06_assessment_point_on_proportional_line_statement",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "6習題 觀念澄清3",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101927,
+      "skill": "gh_RelationshipBetweenLinesAndPlanes",
+      "type": "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+      "mastery_type": "m4a_u06_assessment_line_perpendicular_to_plane_statement",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "6習題 觀念澄清4",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101938,
+      "skill": "gh_RelationshipBetweenLines",
+      "type": "m4a_u06_assessment_coincident_lines_statement",
+      "mastery_type": "m4a_u06_assessment_coincident_lines_statement",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "6習題 觀念澄清5",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101921,
+      "skill": "gh_LineEquations",
+      "type": "m4a_u06_assessment_parametric_proportional_and_point",
+      "mastery_type": "m4a_u06_assessment_parametric_proportional_and_point",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "6習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101922,
+      "skill": "gh_LineEquations",
+      "type": "m4a_u06_assessment_two_plane_parametric_coefficients",
+      "mastery_type": "m4a_u06_assessment_two_plane_parametric_coefficients",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "6習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101928,
+      "skill": "gh_RelationshipBetweenLinesAndPlanes",
+      "type": "m4a_u06_assessment_plane_and_three_lines",
+      "mastery_type": "m4a_u06_assessment_plane_and_three_lines",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "6習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101939,
+      "skill": "gh_RelationshipBetweenLines",
+      "type": "m4a_u06_assessment_coincident_proportional_coefficients",
+      "mastery_type": "m4a_u06_assessment_coincident_proportional_coefficients",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "6習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101940,
+      "skill": "gh_RelationshipBetweenLines",
+      "type": "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+      "mastery_type": "m4a_u06_assessment_intersecting_lines_parameter_and_point",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "6習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101949,
+      "skill": "gh_RelationshipBetweenLines",
+      "type": "m4a_u06_assessment_plane_through_point_and_line",
+      "mastery_type": "m4a_u06_assessment_plane_through_point_and_line",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "6習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101950,
+      "skill": "gh_DistancesRelatedToLines",
+      "type": "m4a_u06_assessment_origin_to_two_plane_line_distance",
+      "mastery_type": "m4a_u06_assessment_origin_to_two_plane_line_distance",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "6習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101951,
+      "skill": "gh_DistancesRelatedToLines",
+      "type": "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+      "mastery_type": "m4a_u06_assessment_figure_cube_volume_from_parallel_edges",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "6習題 基礎題8",
+      "category": "basic_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101929,
+      "skill": "gh_RelationshipBetweenLinesAndPlanes",
+      "type": "m4a_u06_assessment_ray_meets_wall",
+      "mastery_type": "m4a_u06_assessment_ray_meets_wall",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "6習題 基礎題9",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101952,
+      "skill": "gh_RelationshipBetweenLines",
+      "type": "m4a_u06_assessment_line_on_plane_closest_point_direction",
+      "mastery_type": "m4a_u06_assessment_line_on_plane_closest_point_direction",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "6習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101953,
+      "skill": "gh_DistancesRelatedToLines",
+      "type": "m4a_u06_assessment_parallel_plane_and_skew_distance",
+      "mastery_type": "m4a_u06_assessment_parallel_plane_and_skew_distance",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "6習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101930,
+      "skill": "gh_RelationshipBetweenLinesAndPlanes",
+      "type": "m4a_u06_assessment_line_contained_in_plane_coefficients",
+      "mastery_type": "m4a_u06_assessment_line_contained_in_plane_coefficients",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "6習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101931,
+      "skill": "gh_RelationshipBetweenLinesAndPlanes",
+      "type": "m4a_u06_assessment_figure_fan_plane_and_radius",
+      "mastery_type": "m4a_u06_assessment_figure_fan_plane_and_radius",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "6習題 進階題13",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101954,
+      "skill": "gh_DistancesRelatedToLines",
+      "type": "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances",
+      "mastery_type": "m4a_u06_assessment_figure_faucet_parallel_and_skew_distances",
+      "records_skill_mastery": false,
+      "source_order": 46,
+      "source_label": "6習題 進階題14",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_LineEquations": {
+      "source_count": 16,
+      "learning_problem_types": 11,
+      "basic_problem_types": 5,
+      "advanced_problem_types": 6,
+      "mastery_denominator": 11,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_RelationshipBetweenLinesAndPlanes": {
+      "source_count": 9,
+      "learning_problem_types": 4,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 4,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_RelationshipBetweenLines": {
+      "source_count": 11,
+      "learning_problem_types": 6,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 3,
+      "mastery_denominator": 6,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_DistancesRelatedToLines": {
+      "source_count": 10,
+      "learning_problem_types": 6,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 3,
+      "mastery_denominator": 6,
+      "assessment_positions": 4,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  },
+  "fixed_originals": {
+    "q8": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "q13": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "ex13": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "pr14": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "q14": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。"
+  },
+  "boundary_notes": {
+    "parametric": "參數式可重新參數化：方向向量可乘上任一非零常數，基點可以是直線上的任一點。坐標依 x、y、z 的順序。",
+    "proportional": "比例式中方向分量為 0 時，該坐標固定，必須寫成該坐標等於定值，不能寫成分母為 0 的分式。",
+    "two_planes": "同一交線的兩面式可以交換兩個方程式的順序，也可以改寫成等價的方程式。",
+    "plane_equation": "平面方程式可乘上任一非零常數。",
+    "relations": "直線與平面的包含、平行、恰交於一點、垂直要分開判斷；兩直線的重合、平行、交於一點、歪斜要分開判斷。",
+    "distances": "點到直線的距離、兩平行線的距離與兩歪斜線的距離是不同概念，各自評分。",
+    "projection": "點在平面上的投影與點對於平面的對稱點分開處理。",
+    "ray": "基礎題9的雷射光束是射線，交點對應的參數不能是負數。",
+    "figures": "題面原圖的標號與位置依圖判定。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到不同條件，也不把固定原題當成隨機變題。原圖放在可手寫的題幹層。",
+    "practice14": "隨堂練習14已補上已知條件 P=(-4,-2,19)、Q=(10,12,5)，可獨立作答，並保留圖(c)。",
+    "assessment": "章末依教材順序列出 19 個題位，不計總分，也不計入技能掌握。重出只更換目前這一題。"
+  },
+  "global_default_check": {
+    "gh_LineEquations": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 6; runtime is limited to this volume and chapter",
+    "gh_RelationshipBetweenLinesAndPlanes": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 6; runtime is limited to this volume and chapter",
+    "gh_RelationshipBetweenLines": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 6; runtime is limited to this volume and chapter",
+    "gh_DistancesRelatedToLines": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 6; runtime is limited to this volume and chapter"
+  },
+  "distance_concepts": {
+    "point_to_line_distance": [
+      "ex10",
+      "pr11",
+      "q7"
+    ],
+    "parallel_line_distance": [
+      "ex11",
+      "pr12",
+      "q8"
+    ],
+    "skew_line_distance": [
+      "ex12",
+      "pr13",
+      "q11"
+    ],
+    "parallel_and_skew_line_distance": [
+      "q14"
+    ],
+    "projection_on_plane": [
+      "ex6"
+    ],
+    "reflection_over_plane": [
+      "pr7"
+    ]
+  },
+  "reviewed_linked_examples": {
+    "隨堂練習1": "例題1",
+    "隨堂練習2": "例題2",
+    "隨堂練習3": "例題3",
+    "隨堂練習5": "例題4",
+    "隨堂練習6": "例題5",
+    "隨堂練習7": "例題6",
+    "隨堂練習8": "例題7",
+    "隨堂練習9": "例題8",
+    "隨堂練習10": "例題9",
+    "隨堂練習11": "例題10",
+    "隨堂練習12": "例題11",
+    "隨堂練習13": "例題12",
+    "隨堂練習14": "例題13"
+  },
+  "standalone_practices": [
+    "隨堂練習4"
+  ]
+}
