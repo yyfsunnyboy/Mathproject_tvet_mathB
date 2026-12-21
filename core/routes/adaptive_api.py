@@ -353,6 +353,18 @@ def ai_check_handwriting():
         def grade_u10(question, recognized):
             return grade_m4a_u02(question, recognized)
 
+    from core.math4a_u03_candidate_runtime import grade as grade_m4a_u03, is_verified_question as is_m4a_u03
+
+    verified_m4a_u03 = current_user.is_authenticated and is_m4a_u03(runtime)
+    if verified_m4a_u03 and runtime.get("graded") is False:
+        return jsonify({"graded": False, "completion_state": "in_progress",
+                        "message": "本題為證明題，保留原題與解答參考，請在手寫區作答，不自動評分。"}), 400
+    if verified_m4a_u03:
+        verified_u10 = True
+
+        def grade_u10(question, recognized):
+            return grade_m4a_u03(question, recognized)
+
     def check_u10(recognized):
         verdict = grade_u10(runtime, recognized)
         return None if verdict is None else verdict["correct"]

@@ -1,0 +1,187 @@
+{
+  "skill_id": "gh_CrossProductOfSpaceVectors",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 16,
+  "preserved_component_count": 0,
+  "math4a_u03_component_count": 16,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2101828",
+      "textbook_example_id": 2101828,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cross_product_and_reverse_order",
+      "domain_operation": "m4a_u03_cross_product_and_reverse_order",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101828/generate.py"
+    },
+    {
+      "component_id": "src_2101832",
+      "textbook_example_id": 2101832,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cross_product_basis_proof",
+      "domain_operation": "m4a_u03_cross_product_basis_proof",
+      "presentation_mode": "drawing",
+      "answer_type": "drawing",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101832/generate.py"
+    },
+    {
+      "component_id": "src_2101829",
+      "textbook_example_id": 2101829,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cross_product_parallelogram_area",
+      "domain_operation": "m4a_u03_cross_product_parallelogram_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101829/generate.py"
+    },
+    {
+      "component_id": "src_2101833",
+      "textbook_example_id": 2101833,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cross_product_parallelogram_area_practice",
+      "domain_operation": "m4a_u03_cross_product_parallelogram_area_practice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101833/generate.py"
+    },
+    {
+      "component_id": "src_2101830",
+      "textbook_example_id": 2101830,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cross_product_triangle_area",
+      "domain_operation": "m4a_u03_cross_product_triangle_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101830/generate.py"
+    },
+    {
+      "component_id": "src_2101834",
+      "textbook_example_id": 2101834,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cross_product_triangle_area_practice",
+      "domain_operation": "m4a_u03_cross_product_triangle_area_practice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101834/generate.py"
+    },
+    {
+      "component_id": "src_2101831",
+      "textbook_example_id": 2101831,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_common_normal_vector_with_length",
+      "domain_operation": "m4a_u03_common_normal_vector_with_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101831/generate.py"
+    },
+    {
+      "component_id": "src_2101835",
+      "textbook_example_id": 2101835,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cuboid_square_face_vertex_with_sign",
+      "domain_operation": "m4a_u03_cuboid_square_face_vertex_with_sign",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101835/generate.py"
+    },
+    {
+      "component_id": "src_2101836",
+      "textbook_example_id": 2101836,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cross_product_magnitude_statement",
+      "domain_operation": "m4a_u03_assessment_cross_product_magnitude_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101836/generate.py"
+    },
+    {
+      "component_id": "src_2101837",
+      "textbook_example_id": 2101837,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cross_product_perpendicular_statement",
+      "domain_operation": "m4a_u03_assessment_cross_product_perpendicular_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101837/generate.py"
+    },
+    {
+      "component_id": "src_2101838",
+      "textbook_example_id": 2101838,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cross_products_and_area",
+      "domain_operation": "m4a_u03_assessment_cross_products_and_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101838/generate.py"
+    },
+    {
+      "component_id": "src_2101839",
+      "textbook_example_id": 2101839,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_triangle_area_parameter_two_roots",
+      "domain_operation": "m4a_u03_assessment_triangle_area_parameter_two_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101839/generate.py"
+    },
+    {
+      "component_id": "src_2101840",
+      "textbook_example_id": 2101840,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_common_normal_two_directions",
+      "domain_operation": "m4a_u03_assessment_common_normal_two_directions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101840/generate.py"
+    },
+    {
+      "component_id": "src_2101811",
+      "textbook_example_id": 2101811,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cross_product_length_from_dot_product",
+      "domain_operation": "m4a_u03_assessment_cross_product_length_from_dot_product",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101811/generate.py"
+    },
+    {
+      "component_id": "src_2101841",
+      "textbook_example_id": 2101841,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_parameter_region_area",
+      "domain_operation": "m4a_u03_assessment_parameter_region_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101841/generate.py"
+    },
+    {
+      "component_id": "src_2101842",
+      "textbook_example_id": 2101842,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cube_vertex_from_cross_product",
+      "domain_operation": "m4a_u03_assessment_cube_vertex_from_cross_product",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101842/generate.py"
+    }
+  ]
+}

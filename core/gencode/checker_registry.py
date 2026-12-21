@@ -182,6 +182,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["math4a_u02_verified"],
         "module": "core.domain.promoted.math4a_u02_space_vector_coordinates.domain",
     },
+    "math4a_u03_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part", "short_answer", "drawing"],
+        "equivalence_types": ["math4a_u03_verified"],
+        "module": "core.domain.promoted.math4a_u03_space_vector_operations.domain",
+    },
     "math3a_u10_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_choice", "ordered_matching", "multi_part", "short_answer"],

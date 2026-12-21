@@ -1,0 +1,476 @@
+{
+  "status": "review_candidate_not_released",
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "volume": "數學4A",
+  "section": "3.空間向量的運算",
+  "unit": "單元3 空間向量的運算",
+  "skills": {
+    "gh_InnerProductOfSpaceVectors": {
+      "basic": {
+        "m4a_u03_dot_product_and_angle": {
+          "examples": [
+            2101798
+          ],
+          "operation": "m4a_u03_dot_product_and_angle",
+          "source_order": 1
+        },
+        "m4a_u03_cuboid_diagonal_angle": {
+          "examples": [
+            2101799
+          ],
+          "operation": "m4a_u03_cuboid_diagonal_angle",
+          "source_order": 3
+        },
+        "m4a_u03_cube_midpoint_perpendicular_angle": {
+          "examples": [
+            2101800
+          ],
+          "operation": "m4a_u03_cube_midpoint_perpendicular_angle",
+          "source_order": 5
+        },
+        "m4a_u03_perpendicular_unknown_parameters": {
+          "examples": [
+            2101801
+          ],
+          "operation": "m4a_u03_perpendicular_unknown_parameters",
+          "source_order": 7
+        }
+      },
+      "advanced": {
+        "m4a_u03_point_vectors_dot_product_and_angle": {
+          "examples": [
+            2101802
+          ],
+          "operation": "m4a_u03_point_vectors_dot_product_and_angle",
+          "source_order": 2
+        },
+        "m4a_u03_cube_face_diagonal_angle": {
+          "examples": [
+            2101803
+          ],
+          "operation": "m4a_u03_cube_face_diagonal_angle",
+          "source_order": 4
+        },
+        "m4a_u03_cube_base_center_angle": {
+          "examples": [
+            2101804
+          ],
+          "operation": "m4a_u03_cube_base_center_angle",
+          "source_order": 6
+        },
+        "m4a_u03_perpendicular_point_on_axis_two_solutions": {
+          "examples": [
+            2101805
+          ],
+          "operation": "m4a_u03_perpendicular_point_on_axis_two_solutions",
+          "source_order": 8
+        }
+      }
+    },
+    "gh_OrthogonalProjection": {
+      "basic": {
+        "m4a_u03_projection_vector_and_length": {
+          "examples": [
+            2101812
+          ],
+          "operation": "m4a_u03_projection_vector_and_length",
+          "source_order": 9
+        },
+        "m4a_u03_parallel_perpendicular_decomposition": {
+          "examples": [
+            2101813
+          ],
+          "operation": "m4a_u03_parallel_perpendicular_decomposition",
+          "source_order": 11
+        }
+      },
+      "advanced": {
+        "m4a_u03_projection_vector_length_and_foot": {
+          "examples": [
+            2101814
+          ],
+          "operation": "m4a_u03_projection_vector_length_and_foot",
+          "source_order": 10
+        },
+        "m4a_u03_parallel_perpendicular_component_vectors": {
+          "examples": [
+            2101815
+          ],
+          "operation": "m4a_u03_parallel_perpendicular_component_vectors",
+          "source_order": 12
+        }
+      }
+    },
+    "gh_CauchySchwarzInequality": {
+      "basic": {
+        "m4a_u03_cauchy_linear_constraint_minimum": {
+          "examples": [
+            2101818
+          ],
+          "operation": "m4a_u03_cauchy_linear_constraint_minimum",
+          "source_order": 13
+        },
+        "m4a_u03_cauchy_quadratic_constraint_maximum_minimum": {
+          "examples": [
+            2101819
+          ],
+          "operation": "m4a_u03_cauchy_quadratic_constraint_maximum_minimum",
+          "source_order": 15
+        },
+        "m4a_u03_cauchy_triangle_paint_cost": {
+          "examples": [
+            2101820
+          ],
+          "operation": "m4a_u03_cauchy_triangle_paint_cost",
+          "source_order": 17
+        }
+      },
+      "advanced": {
+        "m4a_u03_cauchy_unweighted_linear_constraint_minimum": {
+          "examples": [
+            2101821
+          ],
+          "operation": "m4a_u03_cauchy_unweighted_linear_constraint_minimum",
+          "source_order": 14
+        },
+        "m4a_u03_cauchy_weighted_quadratic_constraint_extrema": {
+          "examples": [
+            2101822
+          ],
+          "operation": "m4a_u03_cauchy_weighted_quadratic_constraint_extrema",
+          "source_order": 16
+        },
+        "m4a_u03_cauchy_rope_square_area": {
+          "examples": [
+            2101823
+          ],
+          "operation": "m4a_u03_cauchy_rope_square_area",
+          "source_order": 18
+        }
+      }
+    },
+    "gh_CrossProductOfSpaceVectors": {
+      "basic": {
+        "m4a_u03_cross_product_and_reverse_order": {
+          "examples": [
+            2101828
+          ],
+          "operation": "m4a_u03_cross_product_and_reverse_order",
+          "source_order": 19
+        },
+        "m4a_u03_cross_product_parallelogram_area": {
+          "examples": [
+            2101829
+          ],
+          "operation": "m4a_u03_cross_product_parallelogram_area",
+          "source_order": 21
+        },
+        "m4a_u03_cross_product_triangle_area": {
+          "examples": [
+            2101830
+          ],
+          "operation": "m4a_u03_cross_product_triangle_area",
+          "source_order": 23
+        },
+        "m4a_u03_common_normal_vector_with_length": {
+          "examples": [
+            2101831
+          ],
+          "operation": "m4a_u03_common_normal_vector_with_length",
+          "source_order": 25
+        }
+      },
+      "advanced": {
+        "m4a_u03_cross_product_parallelogram_area_practice": {
+          "examples": [
+            2101833
+          ],
+          "operation": "m4a_u03_cross_product_parallelogram_area_practice",
+          "source_order": 22
+        },
+        "m4a_u03_cross_product_triangle_area_practice": {
+          "examples": [
+            2101834
+          ],
+          "operation": "m4a_u03_cross_product_triangle_area_practice",
+          "source_order": 24
+        },
+        "m4a_u03_cuboid_square_face_vertex_with_sign": {
+          "examples": [
+            2101835
+          ],
+          "operation": "m4a_u03_cuboid_square_face_vertex_with_sign",
+          "source_order": 26
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101806,
+      "skill": "gh_InnerProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_perpendicular_statement",
+      "mastery_type": "m4a_u03_assessment_perpendicular_statement",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "3習題 觀念澄清1",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101816,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m4a_u03_assessment_projection_scaling_statement",
+      "mastery_type": "m4a_u03_assessment_projection_scaling_statement",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "3習題 觀念澄清2",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101836,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cross_product_magnitude_statement",
+      "mastery_type": "m4a_u03_assessment_cross_product_magnitude_statement",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "3習題 觀念澄清3",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101824,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m4a_u03_assessment_cauchy_strict_inequality_statement",
+      "mastery_type": "m4a_u03_assessment_cauchy_strict_inequality_statement",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "3習題 觀念澄清4",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101837,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cross_product_perpendicular_statement",
+      "mastery_type": "m4a_u03_assessment_cross_product_perpendicular_statement",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "3習題 觀念澄清5",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101807,
+      "skill": "gh_InnerProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_combination_dot_product_and_angle",
+      "mastery_type": "m4a_u03_assessment_combination_dot_product_and_angle",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "3習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101808,
+      "skill": "gh_InnerProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cube_midpoint_cosine",
+      "mastery_type": "m4a_u03_assessment_cube_midpoint_cosine",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "3習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101809,
+      "skill": "gh_InnerProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_unit_point_from_plane_distance",
+      "mastery_type": "m4a_u03_assessment_unit_point_from_plane_distance",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "3習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101817,
+      "skill": "gh_OrthogonalProjection",
+      "type": "m4a_u03_assessment_point_vector_projection_and_length",
+      "mastery_type": "m4a_u03_assessment_point_vector_projection_and_length",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "3習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101825,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m4a_u03_assessment_cauchy_weighted_minimum",
+      "mastery_type": "m4a_u03_assessment_cauchy_weighted_minimum",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "3習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101826,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m4a_u03_assessment_cauchy_shifted_maximum",
+      "mastery_type": "m4a_u03_assessment_cauchy_shifted_maximum",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "3習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101838,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cross_products_and_area",
+      "mastery_type": "m4a_u03_assessment_cross_products_and_area",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "3習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101839,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_triangle_area_parameter_two_roots",
+      "mastery_type": "m4a_u03_assessment_triangle_area_parameter_two_roots",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "3習題 基礎題8",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101840,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_common_normal_two_directions",
+      "mastery_type": "m4a_u03_assessment_common_normal_two_directions",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "3習題 基礎題9",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101810,
+      "skill": "gh_InnerProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cube_section_vectors_and_cosine",
+      "mastery_type": "m4a_u03_assessment_cube_section_vectors_and_cosine",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "3習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101811,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cross_product_length_from_dot_product",
+      "mastery_type": "m4a_u03_assessment_cross_product_length_from_dot_product",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "3習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101841,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_parameter_region_area",
+      "mastery_type": "m4a_u03_assessment_parameter_region_area",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "3習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101842,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_assessment_cube_vertex_from_cross_product",
+      "mastery_type": "m4a_u03_assessment_cube_vertex_from_cross_product",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "3習題 進階題13",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101827,
+      "skill": "gh_CauchySchwarzInequality",
+      "type": "m4a_u03_assessment_triangle_distance_sum_and_minimum",
+      "mastery_type": "m4a_u03_assessment_triangle_distance_sum_and_minimum",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "3習題 進階題14",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    }
+  ],
+  "self_study": [
+    {
+      "example": 2101832,
+      "skill": "gh_CrossProductOfSpaceVectors",
+      "type": "m4a_u03_cross_product_basis_proof",
+      "source_order": 20,
+      "records_skill_mastery": false,
+      "graded": false,
+      "fixed_original": true,
+      "reason": "隨堂練習10要求證明兩個外積等式，保留教材原題、解答參考與手寫作答，不自動評分，不列入掌握分母，也不宣稱可重出。"
+    }
+  ],
+  "denominators": {
+    "gh_InnerProductOfSpaceVectors": {
+      "source_count": 13,
+      "learning_problem_types": 8,
+      "basic_problem_types": 4,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 8,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_OrthogonalProjection": {
+      "source_count": 6,
+      "learning_problem_types": 4,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 4,
+      "assessment_positions": 2,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_CauchySchwarzInequality": {
+      "source_count": 10,
+      "learning_problem_types": 6,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 3,
+      "mastery_denominator": 6,
+      "assessment_positions": 4,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_CrossProductOfSpaceVectors": {
+      "source_count": 16,
+      "learning_problem_types": 7,
+      "basic_problem_types": 4,
+      "advanced_problem_types": 3,
+      "mastery_denominator": 7,
+      "assessment_positions": 8,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": [
+        2101832
+      ]
+    }
+  }
+}

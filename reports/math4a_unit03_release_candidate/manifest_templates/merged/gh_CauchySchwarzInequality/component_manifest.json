@@ -1,0 +1,220 @@
+{
+  "skill_id": "gh_CauchySchwarzInequality",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 19,
+  "preserved_component_count": 9,
+  "math4a_u03_component_count": 10,
+  "preserved_source": "agent_skills_v3/gh_CauchySchwarzInequality/component_manifest.json",
+  "components": [
+    {
+      "component_id": "src_2101658",
+      "textbook_example_id": 2101658,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101658",
+      "domain_operation": "m3a_u09_src_2101658",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101658/generate.py"
+    },
+    {
+      "component_id": "src_2101673",
+      "textbook_example_id": 2101673,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101673",
+      "domain_operation": "m3a_u09_src_2101673",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101673/generate.py"
+    },
+    {
+      "component_id": "src_2101659",
+      "textbook_example_id": 2101659,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101659",
+      "domain_operation": "m3a_u09_src_2101659",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101659/generate.py"
+    },
+    {
+      "component_id": "src_2101674",
+      "textbook_example_id": 2101674,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101674",
+      "domain_operation": "m3a_u09_src_2101674",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101674/generate.py"
+    },
+    {
+      "component_id": "src_2101660",
+      "textbook_example_id": 2101660,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101660",
+      "domain_operation": "m3a_u09_src_2101660",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101660/generate.py"
+    },
+    {
+      "component_id": "src_2101675",
+      "textbook_example_id": 2101675,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101675",
+      "domain_operation": "m3a_u09_src_2101675",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101675/generate.py"
+    },
+    {
+      "component_id": "src_2101680",
+      "textbook_example_id": 2101680,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101680",
+      "domain_operation": "m3a_u09_src_2101680",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101680/generate.py"
+    },
+    {
+      "component_id": "src_2101689",
+      "textbook_example_id": 2101689,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101689",
+      "domain_operation": "m3a_u09_src_2101689",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101689/generate.py"
+    },
+    {
+      "component_id": "src_2101694",
+      "textbook_example_id": 2101694,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101694",
+      "domain_operation": "m3a_u09_src_2101694",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101694/generate.py"
+    },
+    {
+      "component_id": "src_2101818",
+      "textbook_example_id": 2101818,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cauchy_linear_constraint_minimum",
+      "domain_operation": "m4a_u03_cauchy_linear_constraint_minimum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101818/generate.py"
+    },
+    {
+      "component_id": "src_2101821",
+      "textbook_example_id": 2101821,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cauchy_unweighted_linear_constraint_minimum",
+      "domain_operation": "m4a_u03_cauchy_unweighted_linear_constraint_minimum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101821/generate.py"
+    },
+    {
+      "component_id": "src_2101819",
+      "textbook_example_id": 2101819,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cauchy_quadratic_constraint_maximum_minimum",
+      "domain_operation": "m4a_u03_cauchy_quadratic_constraint_maximum_minimum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101819/generate.py"
+    },
+    {
+      "component_id": "src_2101822",
+      "textbook_example_id": 2101822,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cauchy_weighted_quadratic_constraint_extrema",
+      "domain_operation": "m4a_u03_cauchy_weighted_quadratic_constraint_extrema",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101822/generate.py"
+    },
+    {
+      "component_id": "src_2101820",
+      "textbook_example_id": 2101820,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cauchy_triangle_paint_cost",
+      "domain_operation": "m4a_u03_cauchy_triangle_paint_cost",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101820/generate.py"
+    },
+    {
+      "component_id": "src_2101823",
+      "textbook_example_id": 2101823,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cauchy_rope_square_area",
+      "domain_operation": "m4a_u03_cauchy_rope_square_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101823/generate.py"
+    },
+    {
+      "component_id": "src_2101824",
+      "textbook_example_id": 2101824,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cauchy_strict_inequality_statement",
+      "domain_operation": "m4a_u03_assessment_cauchy_strict_inequality_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101824/generate.py"
+    },
+    {
+      "component_id": "src_2101825",
+      "textbook_example_id": 2101825,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cauchy_weighted_minimum",
+      "domain_operation": "m4a_u03_assessment_cauchy_weighted_minimum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101825/generate.py"
+    },
+    {
+      "component_id": "src_2101826",
+      "textbook_example_id": 2101826,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cauchy_shifted_maximum",
+      "domain_operation": "m4a_u03_assessment_cauchy_shifted_maximum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101826/generate.py"
+    },
+    {
+      "component_id": "src_2101827",
+      "textbook_example_id": 2101827,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_triangle_distance_sum_and_minimum",
+      "domain_operation": "m4a_u03_assessment_triangle_distance_sum_and_minimum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101827/generate.py"
+    }
+  ]
+}

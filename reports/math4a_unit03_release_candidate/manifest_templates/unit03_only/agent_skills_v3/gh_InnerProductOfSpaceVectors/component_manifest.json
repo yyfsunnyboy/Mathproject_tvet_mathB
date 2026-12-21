@@ -1,0 +1,150 @@
+{
+  "skill_id": "gh_InnerProductOfSpaceVectors",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 13,
+  "components": [
+    {
+      "component_id": "src_2101798",
+      "textbook_example_id": 2101798,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_dot_product_and_angle",
+      "domain_operation": "m4a_u03_dot_product_and_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101798/generate.py"
+    },
+    {
+      "component_id": "src_2101802",
+      "textbook_example_id": 2101802,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_point_vectors_dot_product_and_angle",
+      "domain_operation": "m4a_u03_point_vectors_dot_product_and_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101802/generate.py"
+    },
+    {
+      "component_id": "src_2101799",
+      "textbook_example_id": 2101799,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cuboid_diagonal_angle",
+      "domain_operation": "m4a_u03_cuboid_diagonal_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101799/generate.py"
+    },
+    {
+      "component_id": "src_2101803",
+      "textbook_example_id": 2101803,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cube_face_diagonal_angle",
+      "domain_operation": "m4a_u03_cube_face_diagonal_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101803/generate.py"
+    },
+    {
+      "component_id": "src_2101800",
+      "textbook_example_id": 2101800,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cube_midpoint_perpendicular_angle",
+      "domain_operation": "m4a_u03_cube_midpoint_perpendicular_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101800/generate.py"
+    },
+    {
+      "component_id": "src_2101804",
+      "textbook_example_id": 2101804,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_cube_base_center_angle",
+      "domain_operation": "m4a_u03_cube_base_center_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101804/generate.py"
+    },
+    {
+      "component_id": "src_2101801",
+      "textbook_example_id": 2101801,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_perpendicular_unknown_parameters",
+      "domain_operation": "m4a_u03_perpendicular_unknown_parameters",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101801/generate.py"
+    },
+    {
+      "component_id": "src_2101805",
+      "textbook_example_id": 2101805,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_perpendicular_point_on_axis_two_solutions",
+      "domain_operation": "m4a_u03_perpendicular_point_on_axis_two_solutions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101805/generate.py"
+    },
+    {
+      "component_id": "src_2101806",
+      "textbook_example_id": 2101806,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_perpendicular_statement",
+      "domain_operation": "m4a_u03_assessment_perpendicular_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101806/generate.py"
+    },
+    {
+      "component_id": "src_2101807",
+      "textbook_example_id": 2101807,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_combination_dot_product_and_angle",
+      "domain_operation": "m4a_u03_assessment_combination_dot_product_and_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101807/generate.py"
+    },
+    {
+      "component_id": "src_2101808",
+      "textbook_example_id": 2101808,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cube_midpoint_cosine",
+      "domain_operation": "m4a_u03_assessment_cube_midpoint_cosine",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101808/generate.py"
+    },
+    {
+      "component_id": "src_2101809",
+      "textbook_example_id": 2101809,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_unit_point_from_plane_distance",
+      "domain_operation": "m4a_u03_assessment_unit_point_from_plane_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101809/generate.py"
+    },
+    {
+      "component_id": "src_2101810",
+      "textbook_example_id": 2101810,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_cube_section_vectors_and_cosine",
+      "domain_operation": "m4a_u03_assessment_cube_section_vectors_and_cosine",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101810/generate.py"
+    }
+  ]
+}

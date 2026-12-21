@@ -1,0 +1,198 @@
+{
+  "skill_id": "gh_OrthogonalProjection",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 17,
+  "preserved_component_count": 11,
+  "math4a_u03_component_count": 6,
+  "preserved_source": "agent_skills_v3/gh_OrthogonalProjection/component_manifest.json",
+  "components": [
+    {
+      "component_id": "src_2101655",
+      "textbook_example_id": 2101655,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101655",
+      "domain_operation": "m3a_u09_src_2101655",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101655/generate.py"
+    },
+    {
+      "component_id": "src_2101670",
+      "textbook_example_id": 2101670,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101670",
+      "domain_operation": "m3a_u09_src_2101670",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101670/generate.py"
+    },
+    {
+      "component_id": "src_2101656",
+      "textbook_example_id": 2101656,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101656",
+      "domain_operation": "m3a_u09_src_2101656",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101656/generate.py"
+    },
+    {
+      "component_id": "src_2101671",
+      "textbook_example_id": 2101671,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101671",
+      "domain_operation": "m3a_u09_src_2101671",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101671/generate.py"
+    },
+    {
+      "component_id": "src_2101657",
+      "textbook_example_id": 2101657,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101657",
+      "domain_operation": "m3a_u09_src_2101657",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101657/generate.py"
+    },
+    {
+      "component_id": "src_2101672",
+      "textbook_example_id": 2101672,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101672",
+      "domain_operation": "m3a_u09_src_2101672",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101672/generate.py"
+    },
+    {
+      "component_id": "src_2101681",
+      "textbook_example_id": 2101681,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101681",
+      "domain_operation": "m3a_u09_src_2101681",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101681/generate.py"
+    },
+    {
+      "component_id": "src_2101686",
+      "textbook_example_id": 2101686,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101686",
+      "domain_operation": "m3a_u09_src_2101686",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101686/generate.py"
+    },
+    {
+      "component_id": "src_2101687",
+      "textbook_example_id": 2101687,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101687",
+      "domain_operation": "m3a_u09_src_2101687",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101687/generate.py"
+    },
+    {
+      "component_id": "src_2101688",
+      "textbook_example_id": 2101688,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101688",
+      "domain_operation": "m3a_u09_src_2101688",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101688/generate.py"
+    },
+    {
+      "component_id": "src_2101695",
+      "textbook_example_id": 2101695,
+      "status": "verified",
+      "problem_type_id": "m3a_u09_src_2101695",
+      "domain_operation": "m3a_u09_src_2101695",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101695/generate.py"
+    },
+    {
+      "component_id": "src_2101812",
+      "textbook_example_id": 2101812,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_projection_vector_and_length",
+      "domain_operation": "m4a_u03_projection_vector_and_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101812/generate.py"
+    },
+    {
+      "component_id": "src_2101814",
+      "textbook_example_id": 2101814,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_projection_vector_length_and_foot",
+      "domain_operation": "m4a_u03_projection_vector_length_and_foot",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101814/generate.py"
+    },
+    {
+      "component_id": "src_2101813",
+      "textbook_example_id": 2101813,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_parallel_perpendicular_decomposition",
+      "domain_operation": "m4a_u03_parallel_perpendicular_decomposition",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101813/generate.py"
+    },
+    {
+      "component_id": "src_2101815",
+      "textbook_example_id": 2101815,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_parallel_perpendicular_component_vectors",
+      "domain_operation": "m4a_u03_parallel_perpendicular_component_vectors",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101815/generate.py"
+    },
+    {
+      "component_id": "src_2101816",
+      "textbook_example_id": 2101816,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_projection_scaling_statement",
+      "domain_operation": "m4a_u03_assessment_projection_scaling_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101816/generate.py"
+    },
+    {
+      "component_id": "src_2101817",
+      "textbook_example_id": 2101817,
+      "status": "verified",
+      "problem_type_id": "m4a_u03_assessment_point_vector_projection_and_length",
+      "domain_operation": "m4a_u03_assessment_point_vector_projection_and_length",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101817/generate.py"
+    }
+  ]
+}

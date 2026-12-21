@@ -24,3 +24,6 @@ core/domain/promoted/math4a_u01_space_concepts/** text eol=lf
 
 # Math4A unit 2 release-candidate package digests cover exact package bytes.
 core/domain/promoted/math4a_u02_space_vector_coordinates/** text eol=lf
+
+# Math4A unit 3 release-candidate package digests cover exact package bytes.
+core/domain/promoted/math4a_u03_space_vector_operations/** text eol=lf

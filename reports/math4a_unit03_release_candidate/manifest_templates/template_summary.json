@@ -1,0 +1,48 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_InnerProductOfSpaceVectors": {
+      "preserved_component_count": 0,
+      "math4a_u03_component_count": 13,
+      "merged_component_count": 13,
+      "installed_wrapper_changed": false
+    },
+    "gh_OrthogonalProjection": {
+      "preserved_component_count": 11,
+      "math4a_u03_component_count": 6,
+      "merged_component_count": 17,
+      "installed_wrapper_changed": false
+    },
+    "gh_CauchySchwarzInequality": {
+      "preserved_component_count": 9,
+      "math4a_u03_component_count": 10,
+      "merged_component_count": 19,
+      "installed_wrapper_changed": false
+    },
+    "gh_CrossProductOfSpaceVectors": {
+      "preserved_component_count": 0,
+      "math4a_u03_component_count": 16,
+      "merged_component_count": 16,
+      "installed_wrapper_changed": false
+    }
+  },
+  "math4a_u03_component_count": 45,
+  "checker_registration_template": {
+    "math4a_u03_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "drawing"
+      ],
+      "equivalence_types": [
+        "math4a_u03_verified"
+      ],
+      "module": "core.domain.promoted.math4a_u03_space_vector_operations.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

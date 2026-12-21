@@ -371,6 +371,12 @@ def general_high_chapter_preview(volume: str, chapter: str):
     if candidate:
         return candidate
 
+    from core.math4a_u03_candidate_runtime import catalog as math4a_u03_catalog
+
+    candidate = math4a_u03_catalog() if (volume, chapter) == ("數學4A", "單元3 空間向量的運算") else None
+    if candidate:
+        return candidate
+
     from core.math3a_u09_candidate_runtime import catalog as math3a_u09_catalog
 
     candidate = math3a_u09_catalog() if (volume, chapter) == ("數學3A", "單元9 平面向量的運算") else None
@@ -438,6 +444,11 @@ def checked_general_high_worksheet(unit):
         from core.math4a_u02_candidate_runtime import catalog
         if catalog() is not unit:
             raise ValueError("Unverified isolated Math4A U02 workbook")
+        return tuple(unit["worksheet"])
+    if unit.get("isolated_math4a_u03_candidate"):
+        from core.math4a_u03_candidate_runtime import catalog
+        if catalog() is not unit:
+            raise ValueError("Unverified isolated Math4A U03 workbook")
         return tuple(unit["worksheet"])
     if unit.get("isolated_math3a_u09_candidate"):
         from core.math3a_u09_candidate_runtime import catalog
@@ -550,6 +561,48 @@ def _checked_math2_preview_slots(unit, rows):
     return tuple(slots)
 
 
+
+def math4a_u03_request_scope() -> bool | None:
+    """Read the curriculum navigation attached to a practice request.
+
+    Returns True for Math4A unit 3, False for another identified unit, and None
+    when the request does not identify its unit.
+    """
+    from urllib.parse import parse_qs, urlparse
+
+    from flask import has_request_context, request
+
+    if not has_request_context():
+        return None
+    values = {
+        "volume": request.args.get("nav_volume") or request.args.get("volume") or "",
+        "chapter": request.args.get("nav_chapter") or request.args.get("chapter") or "",
+    }
+    if not values["volume"] and request.referrer:
+        query = parse_qs(urlparse(request.referrer).query)
+        values = {
+            "volume": (query.get("nav_volume") or query.get("volume") or [""])[0],
+            "chapter": (query.get("nav_chapter") or query.get("chapter") or [""])[0],
+        }
+    if not values["volume"] and not values["chapter"]:
+        return None
+    return values["volume"] == "數學4A" and values["chapter"] == "單元3 空間向量的運算"
+
+
+def _math3a_u09_owns_shared_skill(skill_id: str) -> bool:
+    """Keep Math3A unit 9 stage routes for skills that unit also uses.
+
+    Math4A unit 3 shares gh_OrthogonalProjection and gh_CauchySchwarzInequality
+    with Math3A unit 9. Unit 3 takes those stages only when the request's
+    curriculum navigation identifies Math4A unit 3.
+    """
+    from core.math3a_u09_candidate_runtime import staged as staged_u09
+
+    if not staged_u09(skill_id)[0]:
+        return False
+    return math4a_u03_request_scope() is not True
+
+
 def general_high_preview_enabled(skill_id: str) -> bool:
     from core.guest_demo import is_guest_demo
 
@@ -572,6 +625,10 @@ def general_high_preview_enabled(skill_id: str) -> bool:
     from core.math4a_u02_candidate_runtime import staged as staged_m4a_u02
 
     if staged_m4a_u02(skill_id)[0]:
+        return True
+    from core.math4a_u03_candidate_runtime import staged as staged_m4a_u03
+
+    if staged_m4a_u03(skill_id)[0] and not _math3a_u09_owns_shared_skill(skill_id):
         return True
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
@@ -767,6 +824,10 @@ def general_high_stage_routes(skill_id: str):
 
     if trial_routes := staged_m4a_u02(skill_id)[0]:
         return trial_routes
+    from core.math4a_u03_candidate_runtime import staged as staged_m4a_u03
+
+    if not _math3a_u09_owns_shared_skill(skill_id) and (trial_routes := staged_m4a_u03(skill_id)[0]):
+        return trial_routes
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
     if trial_routes := staged_u09(skill_id)[0]:
@@ -832,6 +893,10 @@ def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
     from core.math4a_u02_candidate_runtime import staged as staged_m4a_u02
 
     if operations := staged_m4a_u02(skill_id)[1]:
+        return operations.get(mastery_type, mastery_type)
+    from core.math4a_u03_candidate_runtime import staged as staged_m4a_u03
+
+    if not _math3a_u09_owns_shared_skill(skill_id) and (operations := staged_m4a_u03(skill_id)[1]):
         return operations.get(mastery_type, mastery_type)
     from core.math3a_u09_candidate_runtime import staged as staged_u09
 
