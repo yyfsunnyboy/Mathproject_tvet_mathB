@@ -1847,6 +1847,363 @@
           "problem_text_repair": "聲音的強度是用每平方公尺多少瓦特（W/\\(m ^ { 2 }\\)）來衡量，測得聲音的強度w瓦特與其音量d分貝之間的關係式為 \\(d=10\\log\\frac { w } { 10^{-12} }\\)。令 \\(w=10 ^ { x }\\)、\\(d=y\\)，求出y對x的關係式（表示成 \\(y=ax+b\\)）。"
         }
       }
+    },
+    {
+      "pdf_sha256": "b5f37e45a701613fedca9a76818c7b0b160f2915888c6e009a3e81ebdbb26f91",
+      "docx_sha256": "e5fc3732b1c58294df3f2eef4240a8d8d7f502141150218d6f656fac35d20142",
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元8 平面向量",
+      "verified_by": "math3a_u08_source_qa",
+      "verified_on": "2026-12-21",
+      "regions": {
+        "例題1": [
+          {
+            "page": 4,
+            "bbox": [
+              422,
+              283,
+              514,
+              375
+            ],
+            "why": "Triangle ABC and three midpoints only"
+          }
+        ],
+        "隨堂練習1": [
+          {
+            "page": 4,
+            "bbox": [
+              426,
+              568,
+              511,
+              666
+            ],
+            "why": "Question square ABCD, no work solution"
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 5,
+            "bbox": [
+              411,
+              532,
+              520,
+              622
+            ],
+            "why": "Given OA and OB ray diagram with 120 degrees"
+          }
+        ],
+        "隨堂練習4": [
+          {
+            "page": 8,
+            "bbox": [
+              232,
+              139,
+              363,
+              198
+            ],
+            "why": "Unsolved lattice with A and the given arrows; not a blank workspace"
+          }
+        ],
+        "隨堂練習6": [
+          {
+            "page": 11,
+            "bbox": [
+              380,
+              351,
+              493,
+              438
+            ],
+            "why": "Midpoint D on triangle BC; question illustration"
+          }
+        ],
+        "隨堂練習7": [
+          {
+            "page": 12,
+            "bbox": [
+              390,
+              419,
+              518,
+              473
+            ],
+            "why": "Segment AB with P Q R, no teacher answers"
+          }
+        ],
+        "例題6": [
+          {
+            "page": 14,
+            "bbox": [
+              357,
+              388,
+              511,
+              492
+            ],
+            "why": "Question diamond mesh with O P Q and basis arrows; excludes annotated solution below"
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 14,
+            "bbox": [
+              358,
+              389,
+              512,
+              491
+            ],
+            "why": "Explicit continuation of example 6; same unmarked original problem mesh, not the worked answer"
+          }
+        ],
+        "例題9": [
+          {
+            "page": 19,
+            "bbox": [
+              419,
+              117,
+              526,
+              213
+            ],
+            "why": "Given E and F on ABCD. Excludes red worked arrows below"
+          }
+        ],
+        "隨堂練習12": [
+          {
+            "page": 19,
+            "bbox": [
+              409,
+              608,
+              518,
+              711
+            ],
+            "why": "Given E on ABCD; separate question drawing"
+          }
+        ],
+        "隨堂練習14": [
+          {
+            "page": 21,
+            "bbox": [
+              126,
+              625,
+              284,
+              733
+            ],
+            "why": "Panel 1 working grid with basis/reference parallelogram only; no shaded answer"
+          },
+          {
+            "page": 21,
+            "bbox": [
+              311,
+              625,
+              458,
+              733
+            ],
+            "why": "Panel 2 working grid with basis/reference parallelogram only; no shaded answer"
+          }
+        ],
+        "例題12": [
+          {
+            "page": 23,
+            "bbox": [
+              408,
+              126,
+              505,
+              204
+            ],
+            "why": "Given triangle and internal split. Excludes solution"
+          }
+        ],
+        "隨堂練習15": [
+          {
+            "page": 23,
+            "bbox": [
+              405,
+              574,
+              511,
+              653
+            ],
+            "why": "Question triangle trisectors, not the next example"
+          }
+        ],
+        "例題13": [
+          {
+            "page": 24,
+            "bbox": [
+              416,
+              132,
+              514,
+              211
+            ],
+            "why": "External split given figure, excludes derivation"
+          }
+        ],
+        "隨堂練習16": [
+          {
+            "page": 24,
+            "bbox": [
+              422,
+              520,
+              521,
+              597
+            ],
+            "why": "External split exercise own figure"
+          }
+        ],
+        "8習題 基礎題4": [
+          {
+            "page": 30,
+            "bbox": [
+              420,
+              143,
+              531,
+              268
+            ],
+            "why": "Complete six-point triangular lattice with all labels, not decorative callout"
+          }
+        ],
+        "8習題 基礎題6": [
+          {
+            "page": 30,
+            "bbox": [
+              390,
+              411,
+              530,
+              496
+            ],
+            "why": "Triangle with D and E, all labels"
+          }
+        ],
+        "8習題 基礎題8": [
+          {
+            "page": 30,
+            "bbox": [
+              424,
+              617,
+              522,
+              705
+            ],
+            "why": "Required shaded region of the given lattice, not a worked solution"
+          }
+        ],
+        "8習題 基礎題9": [
+          {
+            "page": 31,
+            "bbox": [
+              426,
+              135,
+              531,
+              211
+            ],
+            "why": "Triangle OAB and cut AD/DC including labels"
+          }
+        ],
+        "8習題 進階題12": [
+          {
+            "page": 31,
+            "bbox": [
+              421,
+              547,
+              528,
+              646
+            ],
+            "why": "Regular hexagon and given arrows"
+          }
+        ],
+        "8習題 進階題13": [
+          {
+            "page": 32,
+            "bbox": [
+              426,
+              160,
+              528,
+              245
+            ],
+            "why": "Only the given trapezoid, not neighboring decorations"
+          }
+        ],
+        "8習題 進階題15": [
+          {
+            "page": 32,
+            "bbox": [
+              411,
+              467,
+              511,
+              545
+            ],
+            "why": "Triangle and inner intersection; excludes surrounding prose"
+          }
+        ]
+      },
+      "verified_stems": {
+        "隨堂練習16": {
+          "page": 24,
+          "stem_sha256": "08fa4053dd928b9a8ba883519d644fff378962626df87e551820fddeea04f995",
+          "why": "Exact source stem verified against the matching Word and PDF exercise."
+        },
+        "隨堂練習17": {
+          "page": 26,
+          "stem_sha256": "084606b0ec783fcf1c7eb8b7592d73e60cd671c8eda98c3e84f61e2901007fe0",
+          "why": "Exact source stem verified against the matching Word and PDF exercise."
+        },
+        "隨堂練習18": {
+          "page": 27,
+          "stem_sha256": "d6fdc8bc8eae185c008beda8b3ccd4ee1a75d9b00463567641e8de60c90c5935",
+          "why": "Exact source stem verified against the matching Word and PDF exercise."
+        },
+        "隨堂練習19": {
+          "page": 28,
+          "stem_sha256": "724fb05343761144855a91ca86831ab1d870bd9ec487d45662d161309baadf42",
+          "why": "No question figure on the printed page; the pictured object belongs to neighboring content.",
+          "misattributed_pictures": [
+            "9de03fc8496b261bf51b272792156acae31b4d66926ae101ad22b8cc236bd65b"
+          ],
+          "misattributed_pdf_assets": [
+            "04e26737aa7b8508816891d4add1b2d7dd89a2192e6f5208603c108599136241"
+          ]
+        },
+        "8習題 基礎題3": {
+          "page": 29,
+          "stem_sha256": "06627b9448cb9fbd39294b1a415d490f6afdb6cc6a7d9e2bbd3cd0c66bd7fcc2",
+          "why": "No question figure on the printed page; the pictured object belongs to neighboring content.",
+          "misattributed_pictures": [
+            "85420a9348cd20390b919ef6972bf2469928dbd250b36216d72ea34cb0d5ce43"
+          ]
+        },
+        "8習題 基礎題5": {
+          "page": 30,
+          "stem_sha256": "6e4fa830294d473ee7def8789f8d6cf78028a524ca4c091ec2efd61b36a2c38a",
+          "why": "No question figure on the printed page; the pictured object belongs to neighboring content.",
+          "misattributed_pictures": [
+            "075c1e0e6ee02fffd258f0a63d0c2394becec54bdb1846c6fbd6f37f82067b98"
+          ]
+        },
+        "8習題 基礎題7": {
+          "page": 30,
+          "stem_sha256": "167e355427b4762b313e64da2134d514f09b21d0710f9a6595a157daadd1bf8b",
+          "why": "No question figure on the printed page; the pictured object belongs to neighboring content.",
+          "misattributed_pictures": [
+            "93956edd018d4580b432ff9e17357527b94a49feea054d913ae5553d920b90f1"
+          ]
+        },
+        "8習題 進階題14": {
+          "page": 32,
+          "stem_sha256": "c475abf3b26e75a19bcc7eb5ed8675de26aab591b464c5f3ee62f851186ec2e2",
+          "why": "No question figure on the printed page; the pictured object belongs to neighboring content.",
+          "misattributed_pictures": [
+            "f7fb8beeb3f668d0757183671e59eb48c6de686a16f4aa817eec05999247849e"
+          ]
+        },
+        "隨堂練習14": {
+          "page": 21,
+          "stem_sha256": "2ffcfb5768865519a89be81a4b7d1d0aea4bfbc7d33001d5d0ecededecc5ac20",
+          "why": "The original explicitly inherits the preceding example 11; supply exactly its coordinate givens and definition.",
+          "problem_text_repair": "設 \\(O(0,0), A(3,0), B(1,2)\\)，令 \\(\\overrightarrow{OP}=x\\overrightarrow{OA}+y\\overrightarrow{OB}\\)。依下列範圍標出所有 \\(P\\) 點所形成的區域，並求其面積：\n(1)\\(-1\\le x\\le 1,\\ 0\\le y\\le 1\\)。 (2)\\(-1\\le x\\le 1,\\ -1\\le y\\le 1\\)。"
+        },
+        "隨堂練習9": {
+          "page": 15,
+          "stem_sha256": "cbecea95f31d4d8dec0e72ab30cc5995265add9a68ade2001ae3bb753825102a",
+          "why": "Page 15 explicitly continues example 6, whose exact student-facing lattice on page 14 and basis definitions supply the required givens.",
+          "problem_text_repair": "如圖，菱形網由兩組等距離的平行線構成。格線上的五個交點標為 \\(O,A,B,P,Q\\)，令 \\(\\vec a=\\overrightarrow{OA}\\)、\\(\\vec b=\\overrightarrow{OB}\\)。試用 \\(\\vec a\\) 與 \\(\\vec b\\) 表示向量 \\(\\overrightarrow{PQ}\\)。"
+        }
+      }
     }
   ]
 }
