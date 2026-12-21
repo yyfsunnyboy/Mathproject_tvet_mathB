@@ -202,3 +202,31 @@ def test_u06_e10_skill_retry_never_sends_answer_and_explicit_chapter_reference_w
         with app.app_context():
             db.session.remove()
             db.engine.dispose()
+
+
+def test_u06_e10_first_hint_names_the_formula_without_answer(monkeypatch):
+    from core.routes.analysis import _math3a_u06_line_starter
+    from core import math3a_u06_candidate_runtime as runtime
+
+    question = {
+        "skill_id": "gh_CommonLogarithmsAndApplications",
+        "textbook_example_id": 2101553,
+        "component_id": "src_2101553",
+        "problem_type_id": "m3a_u06_src_2101553",
+        "answer_contract": {
+            "checker_key": "math3a_u06_verified_answer_checker",
+            "parts": [{"key": "line", "checker": "line"}, {"key": "choice", "checker": "single_choice"}],
+        },
+    }
+    monkeypatch.setattr(runtime, "is_verified_question", lambda current: current is question)
+    intent = "\u7b2c\u4e00\u6b65\u600e\u9ebc\u958b\u59cb\uff1f"
+    out = _math3a_u06_line_starter(question, intent, teaching_round=1, student_work="")
+    assert "y=mx+b" in out["reply"]
+    assert not any(token in out["reply"] for token in ("1/2", "0.5", "\u2464", "10"))
+    assert len(out["follow_up_prompts"]) == 3
+    assert _math3a_u06_line_starter(question, intent, teaching_round=2, student_work="") is None
+    assert _math3a_u06_line_starter(question, intent, teaching_round=1, student_work="y=x") is None
+    assert _math3a_u06_line_starter(question, "(2) " + intent, teaching_round=1, student_work="") is None
+    assert _math3a_u06_line_starter(question, "\u7d66\u6211\u5b8c\u6574\u89e3\u6cd5",
+                                   teaching_round=1, student_work="") is None
+    assert _math3a_u06_line_starter(dict(question), intent, teaching_round=1, student_work="") is None

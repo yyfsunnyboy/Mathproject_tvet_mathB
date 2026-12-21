@@ -203,6 +203,14 @@ def _tex(value) -> str:
     return domain.tex_fraction(value)
 
 
+def _common_log_operand(value) -> str:
+    """Keep the entire rational value inside the logarithm on the student page."""
+    value = domain.frac(value)
+    if value.denominator == 1:
+        return f"log{value.numerator}"
+    return rf"\log\left({_tex(value)}\right)"
+
+
 def _log_answer(argument, base) -> str:
     return domain.log_text(argument, base)
 
@@ -359,22 +367,22 @@ def _common_logs(key, variant, pick):
         if key == "pr3":
             stem = (
                 "求下列各式的值：\n"
-                rf"(1)\(log{_ft(first / 2)}+log2\)。" + "\n"
-                rf"(2)\(log1-log{_ft(1 / second)}\)。"
+                rf"(1)\({_common_log_operand(first / 2)}+log2\)。" + "\n"
+                rf"(2)\(log1-{_common_log_operand(1 / second)}\)。"
             )
         elif key == "b3":
             stem = (
                 "求下列各式的值：\n"
-                rf"(1)\(log{_ft(first / 5)}+log5\)。" + "\n"
-                rf"(2)\(log{_ft(second * 4)}-log\sqrt[] {{ 16 }}\)。"
+                rf"(1)\({_common_log_operand(first / 5)}+log5\)。" + "\n"
+                rf"(2)\({_common_log_operand(second * 4)}-log\sqrt[] {{ 16 }}\)。"
             )
             # second product: log(4 second) - log 4 = log second
             answers = (_common_log_value(first), _common_log_value(second))
         else:
             stem = (
                 "求下列各式的值：\n"
-                rf"(1)\(log{_ft(first / 4)}+log4\)。" + "\n"
-                rf"(2)\(log{_ft(second / 2)}-log\frac {{ 1 }} {{ 2 }}\)。"
+                rf"(1)\({_common_log_operand(first / 4)}+log4\)。" + "\n"
+                rf"(2)\({_common_log_operand(second / 2)}-log\frac {{ 1 }} {{ 2 }}\)。"
             )
         solution = ["利用積的對數等於對數相加、商的對數等於對數相減，合併後再依定義求值。"]
     parts = [_num("p1", "(1)", answers[0]), _num("p2", "(2)", answers[1])]
@@ -405,14 +413,14 @@ def _combinations(key, variant, pick):
     elif key == "pr4":
         result = pick([Fraction(100), Fraction(1, 10), Fraction(1000)])
         answer = _common_log_value(result)
-        stem = rf"求 \(2log\frac {{ {_ft(result)} }} {{ 2 }}+log4-log{_ft(result)}\) 的值。"
+        stem = rf"求 \(2log\frac {{ {_ft(result)} }} {{ 2 }}+log4-{_common_log_operand(result)}\) 的值。"
         # 2 log(result/2) + log 4 - log result = log(result^2 / 4 * 4 / result) = log result
-        solution = [rf"把係數移到真數的指數，再合併成一個對數，得到 \(\log {_ft(result)}\)。"]
+        solution = [rf"把係數移到真數的指數，再合併成一個對數，得到 \({_common_log_operand(result)}\)。"]
     elif key == "b4":
         result = pick([Fraction(10), Fraction(100), Fraction(1, 10)])
         answer = _common_log_value(result)
         stem = rf"求 \(log\frac {{ {_ft(result)} }} {{ 3 }}+\frac {{ 1 }} {{ 2 }}log9-\frac {{ 2 }} {{ 3 }}log\sqrt[] {{ 1 }}\) 的值。"
-        solution = [rf"合併後得到 \(\log {_ft(result)}\)。"]
+        solution = [rf"合併後得到 \({_common_log_operand(result)}\)。"]
     else:
         exponent = pick([Fraction(3, 2), Fraction(7, 2), Fraction(-1, 2)])
         answer = _ft(exponent)

@@ -74,3 +74,20 @@ def test_exact_independent_textbook_oracle_and_variants():
             assert not grade_local(question, "not an answer")[0], (sid, seed)
             distinct.add(question["question_text"])
         assert len(distinct) >= 2, sid
+
+
+def test_fractional_log_operands_are_grouped_in_u06_variants():
+    import re
+    from core.domain.promoted.math3a_u06_logarithms.candidates import source_contracts as source
+
+    # Original printed vertical fraction is already unambiguous, keep exact stem at seed zero.
+    original = source.build("b3", 0)["question_text"]
+    assert r"\frac { 2 } { 3 }" in original
+    variants = {source.build("b3", seed)["question_text"] for seed in range(1, 16)}
+    wanted = r"\log\left(\frac{2}{5}\right)"
+    assert any(wanted in stem for stem in variants)
+    for key in source.ORDER:
+        for seed in range(40):
+            q = source.build(key, seed)
+            for text in [q["question_text"], *q["reference_solution"]]:
+                assert not re.search(r"(?:\\)?log\s*\d+\s*/\s*\d+", text), (key, seed, text)

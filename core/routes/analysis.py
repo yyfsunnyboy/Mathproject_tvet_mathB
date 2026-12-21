@@ -2058,6 +2058,39 @@ def _math3a_u04_phase_starter(question, user_question, *, teaching_round, studen
     }
 
 
+def _math3a_u06_line_starter(question, user_question, *, teaching_round, student_work,
+                             recognition_incomplete=False, has_diagnosis=False):
+    """Supply only the first step on the exact verified U06 E10 source."""
+    if teaching_round != 1 or student_work or recognition_incomplete or has_diagnosis:
+        return None
+    contract = question.get("answer_contract") or {}
+    if (question.get("skill_id") != "gh_CommonLogarithmsAndApplications"
+            or question.get("textbook_example_id") != 2101553
+            or question.get("component_id") != "src_2101553"
+            or question.get("problem_type_id") != "m3a_u06_src_2101553"
+            or contract.get("checker_key") != "math3a_u06_verified_answer_checker"
+            or [(part.get("key"), part.get("checker")) for part in contract.get("parts", ())]
+            != [("line", "line"), ("choice", "single_choice")]):
+        return None
+    intent = re.split(r"\u4e0d\u8981|\u5148\u4e0d\u7528|\u4e0d\u7528\u7d66", user_question, maxsplit=1)[0]
+    if (_asks_where_wrong(intent) or classify_tutor_intent(intent) == "full_solution"
+            or re.search(r"\u7b2c\s*[2\u4e8c]\s*(?:\u5c0f)?\u984c|[（(]\s*2\s*[）)]", intent)
+            or not re.search(r"\u7b2c\u4e00\u6b65|\u600e\u9ebc\u958b\u59cb|\u5982\u4f55\u958b\u59cb|\u4e00\u500b\u63d0\u793a|\u7d66(?:\u6211)?(?:\u4e00\u500b)?\u63d0\u793a", intent)):
+        return None
+    from core.math3a_u06_candidate_runtime import is_verified_question
+
+    if not is_verified_question(question):
+        return None
+    return {
+        "reply": "\u5148\u5f9e\u984c\u76ee\u627e\u659c\u7387\u548c y \u8ef8\u622a\u8ddd\uff0c\u628a\u5b83\u5011\u653e\u9032 \\(y=mx+b\\)\uff1b\u9019\u4e00\u6b65\u5148\u4e0d\u7528\u8655\u7406\u5c0d\u6578\u3002",
+        "follow_up_prompts": [
+            "\u659c\u7387\u8981\u770b\u984c\u76ee\u7684\u54ea\u88e1\uff1f",
+            "\u600e\u9ebc\u5f9e\u9ede\u627e\u5230 y \u8ef8\u622a\u8ddd\uff1f",
+            "\u5beb\u5b8c\u76f4\u7dda\u5f8c\uff0c\u600e\u9ebc\u8f49\u56de s \u548c t\uff1f",
+        ],
+    }
+
+
 def _tutor_exposes_part(text, answers, *, student_work="", require_marker=True):
     return any(
         find_answer_disclosure(
@@ -2618,6 +2651,12 @@ def chat_ai():
         recognition_incomplete=recognition_incomplete,
         has_diagnosis=bool(data.get("handwriting_analysis") or authoritative_correct is not None),
     )
+    if result is None:
+        result = _math3a_u06_line_starter(
+            trusted_question, user_question, teaching_round=teaching_round, student_work=student_answer,
+            recognition_incomplete=recognition_incomplete,
+            has_diagnosis=bool(data.get("handwriting_analysis") or authoritative_correct is not None),
+        )
     if result is None:
         result = get_chat_response(
             full_prompt, user_question=user_question, question_context=full_question_context,
