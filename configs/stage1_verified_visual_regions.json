@@ -3399,6 +3399,596 @@
           "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
         }
       }
+    },
+    {
+      "pdf_sha256": "70e15ab5a7681d696eda2586cb34b1a556720e8d94640594b6b4763432720c3f",
+      "docx_sha256": "5e1cb66b2bdaa3ee65408cb23c32a87f05c11875902db81e6dff55ffa5d97ad3",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元3 空間向量的運算",
+      "section": "3.空間向量的運算",
+      "verified_by": "independent_math4a_u03_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題2": [
+          {
+            "page": 4,
+            "bbox": [
+              405,
+              129,
+              518,
+              225
+            ],
+            "why": "Question figure of example 2: cuboid with diagonals AG and CE meeting at P. The solution figure with coordinate axes is below and excluded."
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 4,
+            "bbox": [
+              414,
+              510,
+              511,
+              620
+            ],
+            "why": "Question figure of practice 2: cube with A, B and C; BC is the diagonal of the right face."
+          }
+        ],
+        "例題3": [
+          {
+            "page": 5,
+            "bbox": [
+              402,
+              131,
+              514,
+              228
+            ],
+            "why": "Question figure of example 3: cube with midpoints P and Q and base center M. The solution figure with coordinates is excluded."
+          }
+        ],
+        "隨堂練習3": [
+          {
+            "page": 5,
+            "bbox": [
+              396,
+              498,
+              513,
+              608
+            ],
+            "why": "Question figure of practice 3: cube with A, B and base center M."
+          }
+        ],
+        "隨堂練習5": [
+          {
+            "page": 7,
+            "bbox": [
+              417,
+              566,
+              520,
+              659
+            ],
+            "why": "Question figure of practice 5: B projects perpendicularly onto AC at D. The stem's closing period to the left is removed.",
+            "erase_boxes": [
+              [
+                416.5,
+                619,
+                429.5,
+                632.8
+              ]
+            ]
+          }
+        ],
+        "例題6": [
+          {
+            "page": 8,
+            "bbox": [
+              430,
+              147,
+              516,
+              235
+            ],
+            "why": "Sketch printed beside the stem of example 6, showing vectors a and b. The solution figure with c and d is excluded."
+          }
+        ],
+        "例題9": [
+          {
+            "page": 12,
+            "bbox": [
+              404,
+              136,
+              518,
+              247
+            ],
+            "why": "Question figure of example 9: isosceles right triangle ABC with the three smaller triangles of legs x, y and z. The solution figure with auxiliary labels Q, R, S and T is excluded. The solution continues on page 13 and stays with example 9."
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 13,
+            "bbox": [
+              356,
+              304,
+              514,
+              371
+            ],
+            "why": "Illustration beside practice 9: a rope of length 12 cut into three pieces that form three squares. The square sizes are illustrative and are not given lengths."
+          }
+        ],
+        "隨堂練習13": [
+          {
+            "page": 18,
+            "bbox": [
+              397,
+              402,
+              513,
+              516
+            ],
+            "why": "Question figure of practice 13: cuboid with square ABFE and vertices A, B, C, D, E, F, G and H. The solution figure of example 13 is above and excluded."
+          }
+        ],
+        "3習題 基礎題2": [
+          {
+            "page": 20,
+            "bbox": [
+              414,
+              548,
+              532,
+              660
+            ],
+            "why": "Question figure of basic exercise 2: cube with A, B and midpoint M. The full-page background on page 20 is excluded."
+          }
+        ],
+        "3習題 進階題10": [
+          {
+            "page": 22,
+            "bbox": [
+              405,
+              169,
+              529,
+              277
+            ],
+            "why": "Question figure of advanced exercise 10: cube of side 6 on the coordinate axes, cut by a plane into quadrilateral ABCD, with E and F. The full-page background on page 22 is excluded."
+          }
+        ],
+        "3習題 進階題13": [
+          {
+            "page": 22,
+            "bbox": [
+              409,
+              480,
+              538,
+              613
+            ],
+            "why": "Question figure of advanced exercise 13: cube with O, A, B and C. The full-page background on page 22 is excluded."
+          }
+        ],
+        "3習題 進階題14": [
+          {
+            "page": 22,
+            "bbox": [
+              409,
+              625,
+              531,
+              729
+            ],
+            "why": "Question figure of advanced exercise 14: right triangle ABC with sides 3, 4 and 5 and distances x, y and z from interior point P to the sides. The full-page background on page 22 is excluded."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "30fa43edbeeccf40a1830da5bd410849b8058b6fb8b857608c67da2ad0e4cf45",
+          "why": "PDF page 3: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "76ffd0e4d05aae3225971ba6dd75ff400b79a5613d0d44ba8ff96f7277ed0fc4",
+          "why": "PDF page 4: Question figure of example 2: cuboid with diagonals AG and CE meeting at P. The solution figure with coordinate axes is below and excluded."
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "a07f4e6580d4bd54b068f4a59e9572ee68c0e6532241de1bed54a630f4b5f4e9",
+          "why": "PDF page 5: Question figure of example 3: cube with midpoints P and Q and base center M. The solution figure with coordinates is excluded."
+        },
+        "例題4": {
+          "page": 6,
+          "stem_sha256": "6b71bc8c19a6b0d9c470d44a3220902de93ef04be6d4e33e0ceb9eab1af86d12",
+          "why": "PDF page 6: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習1": {
+          "page": 3,
+          "stem_sha256": "5ea72c949339e024bbd6536c7642eef8568e16b552608449ac3fc990dc72a840",
+          "why": "PDF page 3: practice 1 gives only the coordinates of A, B and C and has no figure. The Word picture associated with it is the cuboid of example 2.",
+          "misattributed_pictures": [
+            "9e6b342860c7661a2a5574c92c5107e9eb7805b5f2fe52d1c4e0ec1f86c696f2"
+          ]
+        },
+        "隨堂練習2": {
+          "page": 4,
+          "stem_sha256": "414dbf676a9d694f8bdbbf44f65db4290ee5632ebf1444dc30804349c7cf40bf",
+          "why": "PDF page 4: Question figure of practice 2: cube with A, B and C; BC is the diagonal of the right face.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "cos∠ABC = 2/√6，∠ABC ≈ 35°",
+            "reason": "In the figure BC is the diagonal of the right face of the cube."
+          }
+        },
+        "隨堂練習3": {
+          "page": 5,
+          "stem_sha256": "ef06a4d5491ddefdb8270b818cc5447f07f0e2a8fa1ac4cf163a63c32a877cd6",
+          "why": "PDF page 5: Question figure of practice 3: cube with A, B and base center M.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "∠ABM = 30°",
+            "reason": "Checked from the cube figure with base center M."
+          }
+        },
+        "隨堂練習4": {
+          "page": 6,
+          "stem_sha256": "f9c783a043cede9ee7cbd11cd12515645364b3d044981fa95cfd7e835c3f832a",
+          "why": "PDF page 6: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "C = (2, 0, 0) 或 (5, 0, 0)",
+            "reason": "Both points on the x-axis satisfy ∠ACB = 90°.",
+            "answer_cardinality": "two_solutions"
+          }
+        },
+        "3習題 觀念澄清1": {
+          "page": 20,
+          "stem_sha256": "facf032779153366b7ab46d2d6b0205f5a67e76a65d471946c38c66ebaa74d87",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "reason": "The dot product is -1 - 2 + 3 = 0."
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "3習題 觀念澄清3": {
+          "page": 20,
+          "stem_sha256": "b9b5ed0a268eb8f7a2353d15bec8d0ff0132325bfd6ed8074a208451d4ce60a0",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "reason": "|a × b| = 2 × 3 × sin 60° = 3√3."
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "3習題 基礎題1": {
+          "page": 20,
+          "stem_sha256": "61f2d309a07ccc6c05344f2301ce6f06bf737c00bdc94972d5ff63f3c37ee55d",
+          "why": "PDF page 20: basic exercise 1 gives only vectors a and b and has no figure. The Word picture associated with it is the cube of basic exercise 2.",
+          "misattributed_pictures": [
+            "1152f5c31e67144d1b7aa4a5013df9b2492274e6d8c1350a1a539bb40ad6bcd5"
+          ],
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) (2, -1, 1)；(2) 3；(3) 60°",
+            "reason": "Checked by direct computation."
+          }
+        },
+        "3習題 基礎題2": {
+          "page": 20,
+          "stem_sha256": "622cfd9629cae37a21ec09a321c4334f6d01eeca3ddd20d94d0068431f8ae2f6",
+          "why": "PDF page 20: Question figure of basic exercise 2: cube with A, B and midpoint M. The full-page background on page 20 is excluded.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "cos∠ABM = 3/√15",
+            "reason": "Checked from the cube figure with midpoint M."
+          }
+        },
+        "3習題 基礎題3": {
+          "page": 20,
+          "stem_sha256": "177b3fb43e8838487c711c6d592a438adef1e2ac5ff0fb6506f31de83338c206",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "P = (2/7, 3/7, 6/7)",
+            "reason": "P lies in the first octant."
+          }
+        },
+        "3習題 進階題10": {
+          "page": 22,
+          "stem_sha256": "6e748b614a2983221d593eaab357732c32f291dbcacc40d1b4ffe6d698299f68",
+          "why": "PDF page 22: Question figure of advanced exercise 10: cube of side 6 on the coordinate axes, cut by a plane into quadrilateral ABCD, with E and F. The full-page background on page 22 is excluded.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) AB = (0, 6, 1)，AD = (-6, 0, 1)；(2) cos∠DAB = 1/37",
+            "reason": "Checked from the cube figure on the coordinate axes."
+          }
+        },
+        "3習題 進階題11": {
+          "page": 22,
+          "stem_sha256": "136621e99cb9d2e55c0fcb848393c65ad0c84fbd82852dfefa2002eb6be661e0",
+          "why": "PDF page 22: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "|a × b| = 12",
+            "reason": "Uses |a × b|² + (a · b)² = |a|²|b|²."
+          }
+        },
+        "例題5": {
+          "page": 7,
+          "stem_sha256": "801dd1c654b5628376b1b93207b933e191c6a007a2b68c6c7a3fec08a16f48d3",
+          "why": "PDF page 7: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題6": {
+          "page": 8,
+          "stem_sha256": "a191a58ef85f577fbf20c86c5cd676a9dd380b7bb63dd59c19ef7c32eaaf408a",
+          "why": "PDF page 8: Sketch printed beside the stem of example 6, showing vectors a and b. The solution figure with c and d is excluded."
+        },
+        "隨堂練習5": {
+          "page": 7,
+          "stem_sha256": "5e41711d4d98209433a731c3c768ff44442f519fb85ae39fabf1202ac07c5c53",
+          "why": "PDF page 7: Question figure of practice 5: B projects perpendicularly onto AC at D. The stem's closing period to the left is removed.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "AD = (2/3, 4/3, -4/3)，|AD| = 2，D = (5/3, 7/3, -1/3)",
+            "reason": "Projection of AB onto AC."
+          }
+        },
+        "隨堂練習6": {
+          "page": 8,
+          "stem_sha256": "9d99d79ea670a7ff703e97e9af1ad7f0fd0cf6e1117997e3067b778327ee5faa",
+          "why": "PDF page 8: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "3習題 觀念澄清2": {
+          "page": 20,
+          "stem_sha256": "c787f9a1ebc71246a80351094b0aabd41967a669225c5cbafbf1ccad4bb4e089",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "reason": "The projection of a on 2b equals the projection of a on b."
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "3習題 基礎題4": {
+          "page": 21,
+          "stem_sha256": "796c67091ad2213052a08b4065222d8f43a3181f831b345f46a4cc0eaaedc820",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "正射影 (4, 2, -2)，正射影的長 2√6",
+            "reason": "Projection of AB onto AC."
+          }
+        },
+        "例題7": {
+          "page": 10,
+          "stem_sha256": "b5d8d382fb9da64d93c5da32629bdafa5fa4b0004477330eebae0ed6ef77c212",
+          "why": "PDF page 10: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題8": {
+          "page": 11,
+          "stem_sha256": "3bf8b22db9e0cb6e5c17543835536c5c9588e0ce53d0fe384aaca076e6fa30ad",
+          "why": "PDF page 11: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題9": {
+          "page": 12,
+          "stem_sha256": "a64418b938e0b33d283f483771069ceedffc9fb5126fda5532672617458ddd4b",
+          "why": "PDF page 12: Question figure of example 9: isosceles right triangle ABC with the three smaller triangles of legs x, y and z. The solution figure with auxiliary labels Q, R, S and T is excluded. The solution continues on page 13 and stays with example 9.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 6，選④；(2) 最低費用 1200 元，x=4, y=1, z=1",
+            "reason": "Choice labels ① to ④ are EQ overlay fields and remain as printed. The solution continues onto PDF page 13 and belongs to example 9."
+          }
+        },
+        "隨堂練習7": {
+          "page": 10,
+          "stem_sha256": "7425811150509f7cf8ccbeb7ed367a5192747b1754debdddaadfbbdf4a9e69b2",
+          "why": "PDF page 10: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習8": {
+          "page": 11,
+          "stem_sha256": "a8db0549dabc2ba72fd632efd1a8a887b12980e9a87c53b453fb1b2f0537d122",
+          "why": "PDF page 11: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習9": {
+          "page": 13,
+          "stem_sha256": "cf54ec0adcf3d31ed41cd5ef341571e9f885fdf147955e60642d98074a43f1d8",
+          "why": "PDF page 13: Illustration beside practice 9: a rope of length 12 cut into three pieces that form three squares. The square sizes are illustrative and are not given lengths.",
+          "response_contract": {
+            "mode": "explanation_and_calculation",
+            "auto_grade": true,
+            "reviewed_answer": "三段各長 4，三個正方形面積總和的最小值為 3",
+            "reason": "The pictured square sizes are illustrative; each piece is one quarter of its side."
+          }
+        },
+        "3習題 觀念澄清4": {
+          "page": 20,
+          "stem_sha256": "824a46d9d47b233ab9cda241470d993c53f853fb7b9da4d04da6bca8d5d5f4f8",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "reason": "The left side is (3² + 5² + 7²)((√3)² + (√5)² + (√7)²) = 83 × 15 = 1245, and equality does not hold."
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "3習題 基礎題5": {
+          "page": 21,
+          "stem_sha256": "8af3548093d0a4f76ad1d0c519edc4f1910b71d03755629c2435f24e46d05b67",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "最小值 27，此時 (x, y, z) = (1, -3, 3)",
+            "reason": "Cauchy-Schwarz inequality."
+          }
+        },
+        "3習題 基礎題6": {
+          "page": 21,
+          "stem_sha256": "db65c38fe44fa4dfcfe3d10a89e09e6eeedb9603b1876fb3507e1ee726a50b4b",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "最大值 56，此時 (x, y, z) = (4, -4, 6)",
+            "reason": "Cauchy-Schwarz inequality after translating by (2, -1, 0)."
+          }
+        },
+        "3習題 進階題14": {
+          "page": 22,
+          "stem_sha256": "3dd52adcdb38b1fed6660914ea6a60b93a637d644acabe68d06b7b7cb32fd85e",
+          "why": "PDF page 22: Question figure of advanced exercise 14: right triangle ABC with sides 3, 4 and 5 and distances x, y and z from interior point P to the sides. The full-page background on page 22 is excluded.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 3x + 4y + 5z = 12；(2) x² + y² + z² 的最小值 72/25",
+            "reason": "The sum of the three triangle areas is the area 6 of triangle ABC."
+          }
+        },
+        "例題10": {
+          "page": 14,
+          "stem_sha256": "4db95c6d115d28a250548d875e2d87156a35100c50d1cd56f241dd4816605455",
+          "why": "PDF page 14: the stem of example 10 has no figure. The attached crop reproduces the question text and its label. The Word stem picture is the coordinate-axis illustration beside the proof in practice 10.",
+          "misattributed_pictures": [
+            "12b9a360ae692165a49719c2d995da751a09d1151d96f96cfbf8366707ba9e4f"
+          ],
+          "misattributed_pdf_assets": [
+            "8b6f6f97f8b7955de00a0813c626baf057c75e7125b2ae99bf43f6b395fa294a"
+          ]
+        },
+        "例題11": {
+          "page": 16,
+          "stem_sha256": "07423616daaad028278b337f820c1d7121ecc4c4a89b453b8f2f4c2566d2e862",
+          "why": "PDF page 16: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題12": {
+          "page": 17,
+          "stem_sha256": "3cbacc408c790582370529663d7215ca58cf067e2a86101fb13534ea09c211c5",
+          "why": "PDF page 17: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題13": {
+          "page": 18,
+          "stem_sha256": "8b3e831e0b85b576c58e604e30eef399117927f906987fb9a3f0904847be95f1",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習10": {
+          "page": 14,
+          "stem_sha256": "402482d0bf117255327cd722981a3c6df27c2576f4b2682793115ef4189aa529",
+          "why": "PDF page 14: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "proof_reference",
+            "auto_grade": false,
+            "answer_input_type": "handwriting",
+            "reason": "The question asks the student to prove i × j = k and j × i = -k. It is kept as the textbook proof item and is not treated as an ordinary automatically graded item."
+          }
+        },
+        "隨堂練習11": {
+          "page": 17,
+          "stem_sha256": "c98661ca93d20ff1d1f1099d13a0e233756bac7e465b4446dfadef394e0547b2",
+          "why": "PDF page 17: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習12": {
+          "page": 17,
+          "stem_sha256": "aa1397c7b205173d2471482817eebdb993c744b8ba1b148e7463a301126c8793",
+          "why": "PDF page 17: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習13": {
+          "page": 18,
+          "stem_sha256": "d035a611885fc6c5fc389e0046cbbabe6eae41218e566295bcddd86892c3214f",
+          "why": "PDF page 18: Question figure of practice 13: cuboid with square ABFE and vertices A, B, C, D, E, F, G and H. The solution figure of example 13 is above and excluded.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "E = (-√2, -√2, √2)",
+            "reason": "The condition z > 0 selects this direction of the cross product."
+          }
+        },
+        "3習題 觀念澄清5": {
+          "page": 20,
+          "stem_sha256": "cba09b365d8edf3def1596df41f0422f86ebfa66cce3dc12054ae6f71ed24bf4",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "reason": "a × b is perpendicular to both a and b, hence to a + b."
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "3習題 基礎題7": {
+          "page": 21,
+          "stem_sha256": "55b3d844b6d9a5f0e76136e7ee3f68583322561ebabc2bb5749f0db59e3ade79",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) a × b = (1, 2, -2)，b × a = (-1, -2, 2)；(2) 面積 3",
+            "reason": "Cross products reverse sign when the order is reversed."
+          }
+        },
+        "3習題 基礎題8": {
+          "page": 21,
+          "stem_sha256": "5da85652dc3bc1780073ae2bb9f22ee373348edab51b4473ad4d06c61f5a2b7d",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "k = -2 或 k = 0",
+            "reason": "Both values give triangle area 9.",
+            "answer_cardinality": "two_solutions"
+          }
+        },
+        "3習題 基礎題9": {
+          "page": 21,
+          "stem_sha256": "4c53d820a2e175bd5b42a3df604058ce2ded453a65e34cf9d26733d868b90b7c",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "n = (-2, 3, 6) 或 n = (2, -3, -6)",
+            "reason": "The question asks for both solutions.",
+            "answer_cardinality": "two_solutions"
+          }
+        },
+        "3習題 進階題12": {
+          "page": 22,
+          "stem_sha256": "f5de13c7ed1243876d52587b09ad18e70c091ea9e754550724188aeab0f3c559",
+          "why": "PDF page 22: advanced exercise 12 gives vectors OA and OB and parameter ranges and has no figure. The Word picture associated with it is the cube of advanced exercise 13. The page background is not a question figure.",
+          "misattributed_pictures": [
+            "21ffccf7c3dd65239b45f4d6573832e8386df0c7232b533d243b03866664fcd3"
+          ],
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "15√17",
+            "reason": "The parameter widths are 1 and 3, and |OA × OB| = 5√17."
+          }
+        },
+        "3習題 進階題13": {
+          "page": 22,
+          "stem_sha256": "719d383e9c477b72560ebe91ad69572e747c2f78646489be5568fcb46cee78e0",
+          "why": "PDF page 22: Question figure of advanced exercise 13: cube with O, A, B and C. The full-page background on page 22 is excluded.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "C = (-2, -1, 2)",
+            "reason": "The condition z > 0 selects this vertex."
+          }
+        }
+      }
     }
   ]
 }
