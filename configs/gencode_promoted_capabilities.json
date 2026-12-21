@@ -11300,6 +11300,952 @@
         }
       }
     },
+    "general_high.math3a_vector_operations": {
+      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; independent math and package verified; final native QA before formal deployment)",
+      "bundle_sha256": "4a5fe5303c750ae85e8b4502fa3ff981df8962605190c3135f19ca8be35475e8",
+      "capabilities": [
+        "m3a_u09_src_2101649",
+        "m3a_u09_src_2101650",
+        "m3a_u09_src_2101651",
+        "m3a_u09_src_2101652",
+        "m3a_u09_src_2101653",
+        "m3a_u09_src_2101655",
+        "m3a_u09_src_2101656",
+        "m3a_u09_src_2101657",
+        "m3a_u09_src_2101658",
+        "m3a_u09_src_2101659",
+        "m3a_u09_src_2101660",
+        "m3a_u09_src_2101661",
+        "m3a_u09_src_2101662",
+        "m3a_u09_src_2101663",
+        "m3a_u09_src_2101664",
+        "m3a_u09_src_2101665",
+        "m3a_u09_src_2101666",
+        "m3a_u09_src_2101667",
+        "m3a_u09_src_2101668",
+        "m3a_u09_src_2101670",
+        "m3a_u09_src_2101671",
+        "m3a_u09_src_2101672",
+        "m3a_u09_src_2101673",
+        "m3a_u09_src_2101674",
+        "m3a_u09_src_2101675",
+        "m3a_u09_src_2101676",
+        "m3a_u09_src_2101677",
+        "m3a_u09_src_2101678",
+        "m3a_u09_src_2101679",
+        "m3a_u09_src_2101680",
+        "m3a_u09_src_2101681",
+        "m3a_u09_src_2101682",
+        "m3a_u09_src_2101683",
+        "m3a_u09_src_2101684",
+        "m3a_u09_src_2101685",
+        "m3a_u09_src_2101686",
+        "m3a_u09_src_2101687",
+        "m3a_u09_src_2101688",
+        "m3a_u09_src_2101689",
+        "m3a_u09_src_2101690",
+        "m3a_u09_src_2101691",
+        "m3a_u09_src_2101692",
+        "m3a_u09_src_2101693",
+        "m3a_u09_src_2101694",
+        "m3a_u09_src_2101695"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u09_vector_operations.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u09_src_2101649": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101649"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101650": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101650"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101651": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101651"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101652": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101652"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101653": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101653"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101655": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101655"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101656": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101656"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101657": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101657"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101658": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101658"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101659": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101659"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101660": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101660"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101661": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101661"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101662": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101662"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101663": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101663"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101664": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101664"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101665": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101665"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101666": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101666"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101667": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101667"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101668": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101668"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101670": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101670"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101671": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101671"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101672": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101672"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101673": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101673"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101674": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101674"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101675": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101675"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101676": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101676"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101677": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101677"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101678": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101678"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101679": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101679"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101680": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101680"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101681": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101681"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101682": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101682"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101683": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101683"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101684": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101684"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101685": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101685"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101686": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101686"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101687": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101687"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101688": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101688"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101689": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101689"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101690": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101690"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101691": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101691"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101692": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101692"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101693": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101693"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101694": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101694"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u09_src_2101695": {
+          "checker_keys": [
+            "math3a_u09_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u09_vector_operations.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u09_src_2101695"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "ae4e649bbd81eb883882fd569b75e2d0028da2cededa226168c5a0f1efb6bba3",
+        "candidates/__init__.py": "cb9dd23d0e1751541d0babb1bb68872073d305caf911405f54340666f93cb7a2",
+        "candidates/checkers.py": "04f002c407fa64ed445821ad14ff335fa77dd9134cfa723544982ac82aa50e4a",
+        "candidates/domain.py": "cdd45b7f7a03b5ab9b9eedbbaef0ded668e03cd6dc4a5f8e586a39eb76f435c9",
+        "candidates/source_contracts.py": "9528dc28ec81a1223452890556507c76c08f37135a99b0c0d16d0d3a7da20905",
+        "domain.py": "0547eefa78e8c96e90d7660a696d198019320cd44ca0af7d2ddde6b3cd677736",
+        "verified_source_pins.json": "ab4117405cec4f1787837bfea220416de164dfd6f5a0cedcef552a621728225f"
+      },
+      "package_import": "core.domain.promoted.math3a_u09_vector_operations",
+      "package_name": "math3a_u09_vector_operations",
+      "proposal_id": "math3a_u09_vector_operations",
+      "proposal_revision": "8d540ad8d7e4475050ac01cd6ea6a935c8297338a47df53640531602b6196219",
+      "registry_revision": "promoted-4a5fe5303c75",
+      "skill_bindings": {
+        "gh_AngleBetweenTwoLines": {
+          "allowed_operations": [
+            "m3a_u09_src_2101676",
+            "m3a_u09_src_2101661",
+            "m3a_u09_src_2101677",
+            "m3a_u09_src_2101690"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_CauchySchwarzInequality": {
+          "allowed_operations": [
+            "m3a_u09_src_2101658",
+            "m3a_u09_src_2101673",
+            "m3a_u09_src_2101659",
+            "m3a_u09_src_2101674",
+            "m3a_u09_src_2101660",
+            "m3a_u09_src_2101675",
+            "m3a_u09_src_2101680",
+            "m3a_u09_src_2101689",
+            "m3a_u09_src_2101694"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_OrthogonalProjection": {
+          "allowed_operations": [
+            "m3a_u09_src_2101655",
+            "m3a_u09_src_2101670",
+            "m3a_u09_src_2101656",
+            "m3a_u09_src_2101671",
+            "m3a_u09_src_2101657",
+            "m3a_u09_src_2101672",
+            "m3a_u09_src_2101681",
+            "m3a_u09_src_2101686",
+            "m3a_u09_src_2101687",
+            "m3a_u09_src_2101688",
+            "m3a_u09_src_2101695"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_VectorDotProduct": {
+          "allowed_operations": [
+            "m3a_u09_src_2101662",
+            "m3a_u09_src_2101649",
+            "m3a_u09_src_2101663",
+            "m3a_u09_src_2101650",
+            "m3a_u09_src_2101664",
+            "m3a_u09_src_2101651",
+            "m3a_u09_src_2101665",
+            "m3a_u09_src_2101652",
+            "m3a_u09_src_2101666",
+            "m3a_u09_src_2101653",
+            "m3a_u09_src_2101667",
+            "m3a_u09_src_2101668",
+            "m3a_u09_src_2101678",
+            "m3a_u09_src_2101679",
+            "m3a_u09_src_2101682",
+            "m3a_u09_src_2101683",
+            "m3a_u09_src_2101684",
+            "m3a_u09_src_2101685",
+            "m3a_u09_src_2101691",
+            "m3a_u09_src_2101692",
+            "m3a_u09_src_2101693"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.trigonometry_generalized_angles": {
       "approved_by": "admin",
       "bundle_sha256": "496d6b581c3b3abdca118baab802aa6e736549d4832527a10d2b22a138e695ac",
