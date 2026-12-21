@@ -3989,6 +3989,721 @@
           }
         }
       }
+    },
+    {
+      "pdf_sha256": "71620adbe9e8fd80eba23db6b5cbdde3eff7d3fb174a92b3f63a4245a3b7a915",
+      "docx_sha256": "e64002d3b998d1fe3a2b60cd48d277eeac8695334181e0bac3381e350855ea33",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元4 三階行列式",
+      "section": "4.三階行列式",
+      "verified_by": "independent_math4a_u04_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "隨堂練習7": [
+          {
+            "page": 14,
+            "bbox": [
+              393,
+              104,
+              514,
+              191
+            ],
+            "why": "Parallelepiped of practice 7 with O, A, B, C, D, E and F; excludes figure 7 in the lower half of the page."
+          }
+        ],
+        "例題9": [
+          {
+            "page": 16,
+            "bbox": [
+              366,
+              131,
+              525,
+              302
+            ],
+            "why": "Building enclosure of example 9 with the four labeled vertices O, A, B and C; excludes the stem text to the left and the worked solution below."
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 16,
+            "bbox": [
+              366,
+              131,
+              525,
+              302
+            ],
+            "why": "The example 9 building enclosure with O, A, B and C, reused by practice 9. The Madrid photograph on page 17 is excluded."
+          }
+        ],
+        "4習題 進階題11": [
+          {
+            "page": 22,
+            "bbox": [
+              421,
+              310,
+              529,
+              423
+            ],
+            "why": "Cube of side 2 for advanced exercise 11, including the red dashed segment from C to E and all vertex labels; excludes the page background."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 2,
+          "stem_sha256": "279b5e94aac311bc3ce36985553a82b1287e4f56700cbb091644fe5fd72aea16",
+          "why": "PDF page 2: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3",
+            "reason": "The signed scalar triple product is -3, and the volume is its absolute value 3.",
+            "concept": "nonnegative_volume",
+            "signed_value": "-3"
+          }
+        },
+        "隨堂練習1": {
+          "page": 3,
+          "stem_sha256": "a39c36728355ba1a2a1f620bc4090a92c86b7129c3212520b80406b1e07133b3",
+          "why": "PDF page 3: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "k = -4 或 k = 0",
+            "reason": "The signed determinant is -3k - 6; its absolute value is 6 for both roots.",
+            "concept": "nonnegative_volume",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false
+          }
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "6e3b3d8c1b6163579e303003da02c37d2a6f4dacde49a89bd7b9cc535031edc8",
+          "why": "PDF page 4: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "-48"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "24"
+              }
+            ],
+            "reviewed_answer": "(1) -48；(2) 24",
+            "reason": "Expansion of the two determinants.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "隨堂練習2": {
+          "page": 4,
+          "stem_sha256": "3f384d00c4ff355de98fa901a70a903f79e7ca2e8893eaaa9bf425b46e310ea4",
+          "why": "PDF page 4: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "-3"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "46"
+              }
+            ],
+            "reviewed_answer": "(1) -3；(2) 46",
+            "reason": "Expansion of the two determinants.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "例題3": {
+          "page": 7,
+          "stem_sha256": "7a79b787b3db20459c9bdddc4ac933292ce193fb1061514a8851a25ffa853197",
+          "why": "PDF page 7: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "0"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "1"
+              }
+            ],
+            "reviewed_answer": "(1) 0；(2) 1",
+            "reason": "Determinant properties.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "隨堂練習3": {
+          "page": 7,
+          "stem_sha256": "537ad49031b3e097a780dab2621a3886dab8475e235958917c06cc18239b1529",
+          "why": "PDF page 7: part (2) adds two separate determinants.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "2100"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "0"
+              }
+            ],
+            "reviewed_answer": "(1) 2100；(2) 0",
+            "reason": "Part (2) is the sum of two separate 3 by 3 determinants.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "例題4": {
+          "page": 9,
+          "stem_sha256": "8e2c8328e8ca93e8c141cbeaf219c0157234824e3f2a27a6fb9025a177845cbb",
+          "why": "PDF page 9: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "69"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "-190"
+              }
+            ],
+            "reviewed_answer": "(1) 69；(2) -190",
+            "reason": "Cofactor expansion.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "隨堂練習4": {
+          "page": 10,
+          "stem_sha256": "c37a0df076081372b5f5e55313bc1b02e2a9ab5320cffac94d3da87413eb49f9",
+          "why": "PDF page 10: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "k = -4"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "4"
+              }
+            ],
+            "reviewed_answer": "(1) k = -4；(2) 4",
+            "reason": "Cofactor expansion along the second row has sign -1.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "例題5": {
+          "page": 10,
+          "stem_sha256": "3cdeda86c35982d21e25963dc4b0992587b651154c68d964eed8c04d1e412245",
+          "why": "PDF page 10: the first row contains x and x^3.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x = -5, 2, 3",
+            "reason": "The entry is the cube x^3, and the determinant factors as (2-x)(3-x)(5+x).",
+            "concept": "determinant_evaluation",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false
+          }
+        },
+        "隨堂練習5": {
+          "page": 11,
+          "stem_sha256": "e40e7696c380a518fe3defaf829a87788725da19709f76386cf24db5c822af36",
+          "why": "PDF page 11: the first column contains x and x^2.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x = -3 或 x = 5",
+            "reason": "The entry is x^2.",
+            "concept": "determinant_evaluation",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false
+          }
+        },
+        "例題6": {
+          "page": 12,
+          "stem_sha256": "b44ffd7428ac64cbfb2148e6f6f302178a6c94532b94c445519dad271c9e2814",
+          "why": "PDF page 12: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "14",
+            "reason": "The determinant is -14 and the volume is 14.",
+            "concept": "nonnegative_volume",
+            "signed_value": "-14"
+          }
+        },
+        "隨堂練習6": {
+          "page": 12,
+          "stem_sha256": "65f7fa27263659d5138846f14c65bf15e1032b899a5bb4214863972dcdf934d7",
+          "why": "PDF page 12: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "k = 0 或 k = 2",
+            "reason": "The volume is the absolute value of the determinant.",
+            "concept": "nonnegative_volume",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false
+          }
+        },
+        "例題7": {
+          "page": 13,
+          "stem_sha256": "92e906f51033c87f8187874f41ad6646205a3bf69cadccc9b05c0859031059ba",
+          "why": "PDF page 13: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "8",
+            "reason": "The new determinant is twice the original determinant, whose absolute value is 4.",
+            "concept": "nonnegative_volume"
+          }
+        },
+        "隨堂練習7": {
+          "page": 14,
+          "stem_sha256": "ef9d266d3b074b19c540be359aa5c8305c9860381ebf4fd81ef3cf19fcaef08c",
+          "why": "PDF page 14: Question figure of practice 7: parallelepiped with O, A, B, C, D, E and F. Figure 7 in the lower half of page 14 explains coplanar vectors and is excluded. The volume 24 is stated in this practice.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "6",
+            "reason": "24 × 1/2 × 2/3 × 3/4 = 6. The given volume 24 belongs to this practice.",
+            "concept": "nonnegative_volume"
+          }
+        },
+        "例題8": {
+          "page": 15,
+          "stem_sha256": "694a19b571ca76a5cded398835dc4f58524fc3d0f96fbea99226fec466f94561",
+          "why": "PDF page 15: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "a = -2",
+            "reason": "Coplanar points give determinant zero: a + 2 = 0.",
+            "concept": "coplanar_zero_determinant"
+          }
+        },
+        "隨堂練習8": {
+          "page": 15,
+          "stem_sha256": "cf5f38530ffbeb13e856dc7b6237f98815f830fde6ae2b1e360e121a2d2fdcd9",
+          "why": "PDF page 15: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "a = -1",
+            "reason": "Coplanar points give determinant zero.",
+            "concept": "coplanar_zero_determinant"
+          }
+        },
+        "例題9": {
+          "page": 16,
+          "stem_sha256": "75981ca4b9c8d353e0146097e4a9376c754f7e4ef44e8e3c029e2e3813ab0a82",
+          "why": "PDF page 16: Question figure of example 9: building enclosure with vertices O, A, B and C. The baseline crop covered the whole question box, including the stem and the choices; the reviewed crop keeps only the figure. The solution below is excluded.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "single_choice",
+                "auto_grade": true,
+                "reviewed_answer": "選③，體積 60",
+                "choices": {
+                  "①": "20",
+                  "②": "40",
+                  "③": "60",
+                  "④": "80"
+                }
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "36+20√2，四捨五入到整數位為 64"
+              }
+            ],
+            "reviewed_answer": "(1) 選③，體積 60；(2) 36+20√2，四捨五入到整數位為 64",
+            "reason": "Choice labels are Word EQ overlay fields and remain as printed. The fence consists of the two pairs of faces containing OA.",
+            "concept": "nonnegative_volume"
+          }
+        },
+        "隨堂練習9": {
+          "page": 17,
+          "stem_sha256": "9cf6ff91c03f3a25dffe4783b8e96fecace50b2d2f9dfd6c3fe87b1d2c376083",
+          "why": "PDF page 17: practice 9 begins with 承例題9. Restate the example 9 setup and coordinates, and state that the base is determined by OB and OC, so the item can be answered independently. Attach the example 9 question figure from PDF page 16. The Madrid photograph in the extension box on page 17 is associated with this practice in Word and is not a question figure. The example 9 answers 60 and 64 are not included.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "10√17",
+                "concept": "nonnegative_volume"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "6/√17",
+                "concept": "nonnegative_volume"
+              }
+            ],
+            "reviewed_answer": "(1) 10√17；(2) 6/√17",
+            "reason": "The base is the parallelogram spanned by OB and OC: |OB × OC| = 10√17. The height is the building volume divided by this base area, which equals 6/√17.",
+            "concept": "nonnegative_volume"
+          },
+          "problem_text_repair": "某人設計一平行六面體造型的建築物來遮蔽電箱，如圖所示。現在將施工區設定成一個坐標空間，其中 \\(O,\\ A,\\ B,\\ C\\) 四頂點的坐標如下：\n\\(O\\left ( { 0,\\ 0,\\ 0 } \\right ),\\ A\\left ( { -1,\\ 2,\\ 2 } \\right ),\\ B\\left ( { 2,\\ 2,\\ 8 } \\right ),\\\\)\n\\(C\\left ( { 5,\\ 0,\\ 0 } \\right )\\)。\n此建築物的兩組側面都以 \\(\\overrightarrow{OA}\\) 為共有邊，底面由 \\(\\overrightarrow{OB}\\) 與 \\(\\overrightarrow{OC}\\) 決定。\n(1)求此建築物的底面積。\n(2)求此建築物的高。",
+          "reviewed_linked_example": "例題9",
+          "stem_repair_resolves_dependency": true
+        },
+        "4習題 觀念澄清1": {
+          "page": 18,
+          "stem_sha256": "2460e117364f9dbdb17e6b0d48b419b67663e2987d396562b7670e068cfddb0f",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "reason": "The volume is the absolute value of (a × b) · c.",
+            "concept": "nonnegative_volume",
+            "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "4習題 觀念澄清2": {
+          "page": 18,
+          "stem_sha256": "0fff7ef3ba54d10767088e2586acfc24aeb00fe97c47164ef82068d76167b6f2",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "reason": "Multiplying all nine entries by 2 multiplies the determinant by 2^3 = 8.",
+            "concept": "determinant_evaluation",
+            "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "4習題 觀念澄清3": {
+          "page": 18,
+          "stem_sha256": "30a4660405e4af70f6d747ba20234a84b50397a6065e209777fe8e6356ed5c7b",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "reason": "The first two columns are proportional.",
+            "concept": "determinant_evaluation",
+            "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "4習題 觀念澄清4": {
+          "page": 18,
+          "stem_sha256": "a265d8b9e1558d31b5816abc01e91966ea53d591ed3bccf2bd320cdfd82c7878",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "reason": "Expansion along the first column gives -5 times the minor, which equals 10.",
+            "concept": "determinant_evaluation",
+            "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "4習題 觀念澄清5": {
+          "page": 18,
+          "stem_sha256": "88ae0587f2abac3341c1e2e02fac80fc7da97f47f69904c30f0c6187813797c4",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "true_false",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "reason": "The volume is the absolute value of the determinant.",
+            "concept": "nonnegative_volume",
+            "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "4習題 基礎題1": {
+          "page": 18,
+          "stem_sha256": "94f957d4c5a140fe660656cb5ac512244fdee0a5876e988135d467583af74ca0",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(-4, -9, 10)",
+                "concept": "signed_scalar_triple_product"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "-14",
+                "concept": "signed_scalar_triple_product"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "14",
+                "concept": "nonnegative_volume"
+              }
+            ],
+            "reviewed_answer": "(1) (-4, -9, 10)；(2) -14；(3) 14",
+            "reason": "Part (2) is the signed scalar triple product -14; part (3) is the nonnegative volume 14."
+          }
+        },
+        "4習題 基礎題2": {
+          "page": 19,
+          "stem_sha256": "c7bc54a31bd96a513ac7c38a7f8cec68fecd6f048c7f82f1de9feb387e714f1f",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "9"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "0"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "-180"
+              },
+              {
+                "part": 4,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "60"
+              }
+            ],
+            "reviewed_answer": "(1) 9；(2) 0；(3) -180；(4) 60",
+            "reason": "Expansion of the four determinants.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "4習題 基礎題3": {
+          "page": 19,
+          "stem_sha256": "714ca18a296e6ac7022bd11a5fa149ba28c24b294d8bc2d0fbd6c00571365db9",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multiple_choice",
+            "selection": "multiple",
+            "auto_grade": true,
+            "reviewed_answer": "(1)、(2)、(4)、(5)",
+            "choices": [
+              "(1)",
+              "(2)",
+              "(3)",
+              "(4)",
+              "(5)"
+            ],
+            "reason": "Option (3) multiplies the determinant by 4. All correct options are required.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "4習題 基礎題4": {
+          "page": 20,
+          "stem_sha256": "350af68d4a080ae7dc0bd68a442f81c3cad3e3adc015c5749ceadb8be9e8d47d",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x = -1 或 x = 1",
+            "reason": "The determinant is 1 - x^2.",
+            "concept": "determinant_evaluation",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false
+          }
+        },
+        "4習題 基礎題5": {
+          "page": 20,
+          "stem_sha256": "b9a2965b3a6e80b47d3e1e5d255b6c2670e40fb268b0130e3e3ab667ac6179d4",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "2",
+            "reason": "The Vandermonde determinant has value 2.",
+            "concept": "nonnegative_volume"
+          }
+        },
+        "4習題 基礎題6": {
+          "page": 20,
+          "stem_sha256": "cb8cbb48ed2562334fb6f5b7f947390b9bb4fdf4388af7faa69d96c89e469291",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multiple_choice",
+            "selection": "multiple",
+            "auto_grade": true,
+            "reviewed_answer": "(1)、(3)、(4)",
+            "choices": [
+              "(1)",
+              "(2)",
+              "(3)",
+              "(4)"
+            ],
+            "reason": "Option (2) gives volume 8V. All correct options are required.",
+            "concept": "nonnegative_volume"
+          }
+        },
+        "4習題 基礎題7": {
+          "page": 21,
+          "stem_sha256": "85c9dd4e03c9b35477c2ed48bc8b228e49bfcd8b393f948f9d3912e8fcf2f04d",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "a = -5 或 a = 1",
+                "concept": "nonnegative_volume",
+                "answer_cardinality": "unordered_solution_set",
+                "order_matters": false
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "a = -2",
+                "concept": "coplanar_zero_determinant"
+              }
+            ],
+            "reviewed_answer": "(1) a = -5 或 a = 1；(2) a = -2",
+            "reason": "The signed determinant is -a - 2. Part (1) uses its absolute value 3 and has two roots; part (2) sets it to zero."
+          }
+        },
+        "4習題 進階題8": {
+          "page": 21,
+          "stem_sha256": "a77d13a3e6503c6614e2a2481119a63479e9044516c184c43f56833ac1885783",
+          "why": "PDF page 21: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "4",
+            "reason": "b · (c × a) = -4, and the volume is 4.",
+            "concept": "nonnegative_volume",
+            "signed_value": "-4"
+          }
+        },
+        "4習題 進階題9": {
+          "page": 21,
+          "stem_sha256": "b6965fde6a32fca73467bba7769d03f874939941e958bf1b14bd1e4c65fa72b3",
+          "why": "PDF page 21: both determinants and all entries match the printed question. Automatic PDF text matching did not locate this formula-only stem.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "45",
+            "reason": "Column operations give 1 × 3 × 5 × 3 = 45.",
+            "concept": "determinant_evaluation"
+          }
+        },
+        "4習題 進階題10": {
+          "page": 22,
+          "stem_sha256": "1386085dadb9ce3ee3798140fbdb8607e481387ddfbb8a3b0fbf473b01a1b37b",
+          "why": "PDF page 22: advanced exercise 10 contains the determinant with all three rows in its stem and has no figure. The Word picture associated with it is the cube of advanced exercise 11. The decoration at the right edge of the page is not a question figure.",
+          "response_contract": {
+            "mode": "classification",
+            "auto_grade": true,
+            "reviewed_answer": "至少有兩邊相等的三角形（含正三角形）",
+            "reason": "The determinant equals (a-b)(a-c)(b-c), so it is zero exactly when at least two side lengths are equal. All three determinant rows are present in the stem.",
+            "concept": "determinant_evaluation"
+          },
+          "misattributed_pictures": [
+            "4dcaeecd0c95ae841d01472c51193e64bec3bf572b985628b3a607fa83164a57"
+          ]
+        },
+        "4習題 進階題11": {
+          "page": 22,
+          "stem_sha256": "6d24b5d58cd5508385909e042bcf460262259e0a40b5261e1c0bb14aede56d06",
+          "why": "PDF page 22: Question figure of advanced exercise 11: cube of side 2 with the red dashed segment from C to E. The full-page background is excluded.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "+8",
+            "reason": "AB × AD points upward with length 4, and CE has upward component +2, so the signed value is +8.",
+            "concept": "signed_scalar_triple_product",
+            "signed_value": "+8"
+          }
+        },
+        "4習題 進階題12": {
+          "page": 22,
+          "stem_sha256": "f48caa89ddc9c2be8afe4b7884904999c19f273e57fbb3ab62ce1d9be95c1820",
+          "why": "PDF page 22: the condition is printed as |c| = √6.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "24，於 c = (-1, 2, -1) 達到",
+            "reason": "The printed condition is |c| = √6. a × b = (-4, 8, -4) has length 4√6, so the maximum is 4√6 × √6 = 24.",
+            "concept": "signed_scalar_triple_product",
+            "signed_value": "directed determinant maximum"
+          }
+        }
+      }
     }
   ]
 }
