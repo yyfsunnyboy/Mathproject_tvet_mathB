@@ -1043,6 +1043,78 @@
         "隨堂練習8": "例題8",
         "隨堂練習9": "例題9"
       }
+    },
+    {
+      "id": "general_math4a_u05_planes_in_space_exact_20261221",
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元5 空間中的平面",
+      "section": "5.空間中的平面",
+      "confirmed_by": "independent_math4a_u05_exact_docx_pdf_source_review_2026_12_21",
+      "exact_source": {
+        "publisher": "longteng",
+        "count": 31,
+        "docx_sha256": "6978442f933450f2985bbb8ddebe0f461abf0b0fe3ddd760515fa38eae2af035",
+        "pdf_sha256": "495caba42751a5fa9e3c4bdb5cd541bd3a41f7c604bb878ebecd6ef3ae6f275a"
+      },
+      "titles": {
+        "例題1": "gh_PlaneEquation",
+        "例題2": "gh_PlaneEquation",
+        "例題3": "gh_PlaneEquation",
+        "例題4": "gh_PlaneEquation",
+        "隨堂練習1": "gh_PlaneEquation",
+        "隨堂練習2": "gh_PlaneEquation",
+        "隨堂練習3": "gh_PlaneEquation",
+        "隨堂練習4": "gh_PlaneEquation",
+        "隨堂練習5": "gh_PlaneEquation",
+        "5習題 觀念澄清1": "gh_PlaneEquation",
+        "5習題 觀念澄清2": "gh_AngleBetweenTwoPlanes",
+        "5習題 基礎題1": "gh_PlaneEquation",
+        "5習題 基礎題2": "gh_PlaneEquation",
+        "5習題 基礎題3": "gh_PlaneEquation",
+        "例題5": "gh_AngleBetweenTwoPlanes",
+        "例題6": "gh_AngleBetweenTwoPlanes",
+        "隨堂練習6": "gh_AngleBetweenTwoPlanes",
+        "隨堂練習7": "gh_AngleBetweenTwoPlanes",
+        "5習題 基礎題4": "gh_AngleBetweenTwoPlanes",
+        "5習題 進階題9": "gh_PlaneEquation",
+        "例題7": "gh_PointToPlaneDistance",
+        "例題8": "gh_PointToPlaneDistance",
+        "隨堂練習8": "gh_PointToPlaneDistance",
+        "隨堂練習9": "gh_PointToPlaneDistance",
+        "5習題 觀念澄清3": "gh_PointToPlaneDistance",
+        "5習題 觀念澄清4": "gh_PointToPlaneDistance",
+        "5習題 基礎題5": "gh_PointToPlaneDistance",
+        "5習題 基礎題6": "gh_PointToPlaneDistance",
+        "5習題 進階題7": "gh_PointToPlaneDistance",
+        "5習題 進階題8": "gh_AngleBetweenTwoPlanes",
+        "5習題 進階題10": "gh_PointToPlaneDistance"
+      },
+      "secondary_skills": {
+        "例題6": [
+          "gh_PlaneEquation"
+        ],
+        "5習題 基礎題5": [
+          "gh_PlaneEquation"
+        ],
+        "5習題 進階題8": [
+          "gh_PlaneEquation"
+        ]
+      },
+      "standalone_practices": [
+        "隨堂練習5"
+      ],
+      "linked_examples": {
+        "隨堂練習1": "例題1",
+        "隨堂練習2": "例題2",
+        "隨堂練習3": "例題3",
+        "隨堂練習4": "例題4",
+        "隨堂練習6": "例題5",
+        "隨堂練習7": "例題6",
+        "隨堂練習8": "例題7",
+        "隨堂練習9": "例題8"
+      },
+      "taxonomy_note": "The preview reuses three formal Skills: gh_PlaneEquation, gh_AngleBetweenTwoPlanes and gh_PointToPlaneDistance. Point-to-plane distance and distance between parallel planes are distinct textbook concepts, but this chapter has only the merged formal Skill gh_PointToPlaneDistance for both. They remain on that existing Skill and are distinguished by response_contract.concept. No new Skill ID is created."
     }
   ]
 }

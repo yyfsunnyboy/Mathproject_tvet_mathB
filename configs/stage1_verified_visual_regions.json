@@ -4704,6 +4704,663 @@
           }
         }
       }
+    },
+    {
+      "pdf_sha256": "495caba42751a5fa9e3c4bdb5cd541bd3a41f7c604bb878ebecd6ef3ae6f275a",
+      "docx_sha256": "6978442f933450f2985bbb8ddebe0f461abf0b0fe3ddd760515fa38eae2af035",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "publisher": "longteng",
+      "volume": "數學4A",
+      "chapter": "單元5 空間中的平面",
+      "section": "5.空間中的平面",
+      "verified_by": "independent_math4a_u05_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題6": [
+          {
+            "page": 9,
+            "bbox": [
+              398,
+              131,
+              513,
+              226
+            ],
+            "why": "Solar panel of example 6 with sunlight from A to B and the panel label E; excludes the stem text and the diagram in the worked solution."
+          }
+        ],
+        "5習題 基礎題2": [
+          {
+            "page": 13,
+            "bbox": [
+              401,
+              540,
+              531,
+              650
+            ],
+            "why": "Parallelepiped of basic exercise 2 with vertex A and the labels E1: 2x - y + cz = d and E2: 4x - 2y + 2z = 3."
+          }
+        ],
+        "5習題 進階題8": [
+          {
+            "page": 15,
+            "bbox": [
+              405,
+              525,
+              531,
+              618
+            ],
+            "why": "Laptop of advanced exercise 8 with the labels P, A and B."
+          }
+        ],
+        "5習題 進階題10": [
+          {
+            "page": 16,
+            "bbox": [
+              411,
+              405,
+              530,
+              529
+            ],
+            "why": "Cuboid of advanced exercise 10 with square base ABCD and the labels H and D."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 2,
+          "stem_sha256": "8b781dd1a91f92485eb6ef51f4e38807a61e1e91edcc79a8cc80c4f0d0498c62",
+          "why": "PDF page 2: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3x - 2y + z = 2",
+            "concept": "plane_equation",
+            "reason": "Point-normal form 3(x-1) - 2(y-2) + (z-3) = 0.",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "normal_vector_and_point"
+          }
+        },
+        "例題2": {
+          "page": 3,
+          "stem_sha256": "5509b2fbf05d3d462ead95ee9e415d9c5cb70ff3c444a9eee4d7dfebde7c074d",
+          "why": "PDF page 3: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x + 2y - 3z = -7",
+            "concept": "plane_equation",
+            "reason": "Parallel to x + 2y - 3z = 4 and through (2, -3, 1).",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "parallel_plane_through_point"
+          }
+        },
+        "例題3": {
+          "page": 4,
+          "stem_sha256": "3a5a8589a7125510339fefb76611db61b28464cec537eaa37cfb3e346cf93b74",
+          "why": "PDF page 4: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3x - y - z = 2",
+            "concept": "plane_equation",
+            "reason": "AB × AC = (3, -1, -1), through (1, -1, 2).",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "three_points"
+          }
+        },
+        "例題4": {
+          "page": 5,
+          "stem_sha256": "1caa52d44dd9df3c2eaf79dbfbc34b590622d01032b49ecbaec9e7454dc3a686",
+          "why": "PDF page 5: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "15x + 10y + 6z = 30",
+            "concept": "plane_equation",
+            "reason": "Intercept form x/2 + y/3 + z/5 = 1.",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "axis_intercepts"
+          }
+        },
+        "隨堂練習1": {
+          "page": 2,
+          "stem_sha256": "be288b348cba0656a982a14a2e9de1851d21a2c24314d7a55ffbca986432efb1",
+          "why": "PDF page 2: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x + 3y + 2z = -3",
+            "concept": "plane_equation",
+            "reason": "The normal is parallel to AB = (-1, -3, -2), and the plane passes through the foot B(1, 0, -2).",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "normal_from_perpendicular_foot"
+          }
+        },
+        "隨堂練習2": {
+          "page": 4,
+          "stem_sha256": "b6e20e137707e58979b512320feae8a084ba849ba889dff2a43b11706dcc9287",
+          "why": "PDF page 4: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3x + z = 7",
+            "concept": "plane_equation",
+            "reason": "Parallel to 3x + z = 2 and through (2, 1, 1).",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "parallel_plane_through_point"
+          }
+        },
+        "隨堂練習3": {
+          "page": 4,
+          "stem_sha256": "45d6253c60ea713d45cdc443660af3277ae90d3f576cde57148a90ff13e28852",
+          "why": "PDF page 4: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "2x - y + 2z = 0",
+            "concept": "plane_equation",
+            "reason": "OA × OB = (2, -1, 2), through the origin.",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "three_points"
+          }
+        },
+        "隨堂練習4": {
+          "page": 6,
+          "stem_sha256": "176afffaf8031700c83aeedf6b2ba1a76fba290bce61fad5fe1092ad96ab7077",
+          "why": "PDF page 6: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "k = 7",
+            "concept": "plane_equation",
+            "reason": "x/3 - y/4 + z/6 = 1 contains (1, 2, k).",
+            "problem_type": "axis_intercepts"
+          }
+        },
+        "隨堂練習5": {
+          "page": 6,
+          "stem_sha256": "d3d1da90f39d22bcdf35d71eeb511f3c3710c3c04084f6e1df75dfe683ee347c",
+          "why": "PDF page 6: the native table is the question. It keeps the header row, the completed xy column with normal (0, 0, 1) and equation z = 0, and blank yz and xz cells for the normal and equation. The imported table lost the completed xy cells. Figure 6 on the same page illustrates the xy-plane in the explanatory text and is not a question figure.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "yz 平面：法向量為 (1, 0, 0) 的任一非零倍，方程式 x = 0；xz 平面：法向量為 (0, 1, 0) 的任一非零倍，方程式 y = 0",
+            "concept": "plane_equation",
+            "reason": "The yz-plane is perpendicular to the x-axis and the xz-plane is perpendicular to the y-axis; both pass through the origin. The completed xy column is given.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "yz 平面的法向量：(1, 0, 0) 的任一非零倍",
+                "concept": "plane_equation",
+                "field": "yz_normal"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "xz 平面的法向量：(0, 1, 0) 的任一非零倍",
+                "concept": "plane_equation",
+                "field": "xz_normal"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "yz 平面的方程式：x = 0",
+                "concept": "plane_equation",
+                "field": "yz_equation",
+                "equivalent_forms": "any nonzero scalar multiple"
+              },
+              {
+                "part": 4,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "xz 平面的方程式：y = 0",
+                "concept": "plane_equation",
+                "field": "xz_equation",
+                "equivalent_forms": "any nonzero scalar multiple"
+              }
+            ]
+          },
+          "problem_text_repair": "完成下表。\n\\(\\begin{array}{|c|c|c|c|}\\hline \\text{平面} & \\text{xy平面} & \\text{yz平面} & \\text{xz平面} \\\\ \\hline \\text{法向量} & \\left ( { 0,\\ 0,\\ 1 } \\right ) & & \\\\ \\hline \\text{平面方程式} & z=0 & & \\\\ \\hline \\end{array}\\)",
+          "source_table_transcription": {
+            "before": "43f2d185546a592fb381",
+            "after": "42b8714db38a90265e4b"
+          },
+          "reviewed_linked_example": null
+        },
+        "5習題 觀念澄清1": {
+          "page": 13,
+          "stem_sha256": "58d25da33fe12c12891826937aa8c8431d98b9fd19c9016b7ac628a147df0d0a",
+          "why": "PDF page 13: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "concept": "plane_equation",
+            "reason": "x + y/2 + z/3 = 1 is equivalent to 6x + 3y + 2z = 6.",
+            "response": "true_false"
+          }
+        },
+        "5習題 觀念澄清2": {
+          "page": 13,
+          "stem_sha256": "0592bb5e91545efcb8bff453ae8270cafdcca10be8b35457e60fa420ba63f6d3",
+          "why": "PDF page 13: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "concept": "angle_between_two_planes",
+            "reason": "x = 0 and y = 0 have perpendicular normals (1, 0, 0) and (0, 1, 0).",
+            "response": "true_false",
+            "perpendicular_single_angle": true
+          }
+        },
+        "5習題 基礎題1": {
+          "page": 13,
+          "stem_sha256": "1191410f6834e7eb17dc8d2089ed00274e992512bb17d24d4740f2712846f817",
+          "why": "PDF page 13: basic exercise 1 gives two points and asks for the plane through the midpoint of AB perpendicular to AB, and has no figure. The Word picture associated with it is the parallelepiped of basic exercise 2.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x + 2y - 2z = 3",
+            "concept": "plane_equation",
+            "reason": "The midpoint is (3, 1, 1) and AB = (2, 4, -4) is normal to E.",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "perpendicular_bisector_plane"
+          },
+          "misattributed_pictures": [
+            "90b0baa56b648fc86ed93a21aa6c5801464cb6d2f65941d3f4bde4b88e837481"
+          ]
+        },
+        "5習題 基礎題2": {
+          "page": 13,
+          "stem_sha256": "fa0b60d60d8cf13adf26ffcc132e05435aa0c0ee3e5653d3b99c696b277974c2",
+          "why": "PDF page 13: the parallelepiped includes vertex A and both face labels E1: 2x - y + cz = d and E2: 4x - 2y + 2z = 3, at [401, 540, 531, 650].",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) c = 1；(2) d = -4",
+            "concept": "plane_equation",
+            "reason": "The opposite faces are parallel, so (2, -1, c) is parallel to (4, -2, 2). In the figure A lies on E1: 2(-2) - 1 + 1 = -4.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "c = 1",
+                "concept": "plane_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "d = -4",
+                "concept": "plane_equation"
+              }
+            ]
+          }
+        },
+        "5習題 基礎題3": {
+          "page": 14,
+          "stem_sha256": "a73813f2745bbcaa26e00725a4ed69fed4f76c5c7722f68d7a56da14aafd9bcb",
+          "why": "PDF page 14: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "2x + y + 2z = 7",
+            "concept": "plane_equation",
+            "reason": "AB × AC = (2, 1, 2), through (1, -1, 3).",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "three_points"
+          }
+        },
+        "例題5": {
+          "page": 8,
+          "stem_sha256": "fe0357ac2921b299e9bf0b60978cb5d0f66d941b0e689738d3c532fe51cc1c3a",
+          "why": "PDF page 8: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "120° 與 60°",
+            "concept": "angle_between_two_planes",
+            "reason": "cos θ = -1/2, so the normal angle is 120° and its supplement is 60°.",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false,
+            "includes_supplementary_pair": true
+          }
+        },
+        "例題6": {
+          "page": 9,
+          "stem_sha256": "95ade4f899f20b310f6864b6d91e066bd99a3e482062abbe01dcce67fc47d8e2",
+          "why": "PDF page 9: the question figure is the solar panel with sunlight from A to B and the panel label E, at [398, 131, 513, 226]. The diagram inside the worked solution below is not the question figure.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 3x + 4y + 5z = 17；(2) 45° 與 135°",
+            "concept": "angle_between_two_planes",
+            "reason": "BA = (3, 4, 5) is normal to E and B lies on E. The angle with the xy-plane has cos θ = 1/√2.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "3x + 4y + 5z = 17",
+                "concept": "plane_equation",
+                "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "45° 與 135°",
+                "concept": "angle_between_two_planes",
+                "answer_cardinality": "unordered_solution_set",
+                "order_matters": false,
+                "includes_supplementary_pair": true
+              }
+            ]
+          }
+        },
+        "隨堂練習6": {
+          "page": 8,
+          "stem_sha256": "b146e6dd312931da7978c5caec8506db1d2b77bd5b4ed47fcde0ab32b17aab78",
+          "why": "PDF page 8: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "90°",
+            "concept": "angle_between_two_planes",
+            "reason": "The normals (1, 1, -2) and (1, 3, 2) have dot product 0.",
+            "perpendicular_single_angle": true
+          }
+        },
+        "隨堂練習7": {
+          "page": 9,
+          "stem_sha256": "f4924790e43ec525dfb4494004c080a79c31503a8db5584eda37659ab7665ef5",
+          "why": "PDF page 9: practice 7 begins with 承例題6. Restate the example 6 premises that the ground is the xy-plane, sunlight is perpendicular to the solar panel, and E is the plane of the panel. This practice uses its own points C and D. Points A and B and the example 6 answers are not included. No figure from example 6 is required.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "sin θ = √6/3；θ 為 55° 與 125°",
+            "concept": "angle_between_two_planes",
+            "reason": "DC = (1, 1, 1) is normal to E. cos θ = 1/√3, sin θ = √6/3, and θ ≈ 54.74° rounds to 55°, with supplement 125°.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "√6/3",
+                "concept": "angle_between_two_planes"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "55° 與 125°",
+                "concept": "angle_between_two_planes",
+                "answer_cardinality": "unordered_solution_set",
+                "order_matters": false,
+                "includes_supplementary_pair": true,
+                "rounding": "nearest integer degree"
+              }
+            ]
+          },
+          "problem_text_repair": "為了提高太陽能板的接收效率，板面盡量保持和太陽光垂直。現在設定坐標空間，將地面視為xy平面，並設太陽能板所在的平面為E。\n經過一段時間，發現經過點 \\(C\\left ( { 2,\\ -1,\\ 3 } \\right )\\) 的太陽光射到太陽能板上的點 \\(D\\left ( { 1,\\ -2,\\ 2 } \\right )\\)，且此時平面E與地面的夾角為 \\(\\theta\\)，求 \\(sin\\theta\\) 的值及 \\(\\theta\\) 的度數。（度數四捨五入到整數位）",
+          "reviewed_linked_example": "例題6",
+          "stem_repair_resolves_dependency": true
+        },
+        "5習題 基礎題4": {
+          "page": 14,
+          "stem_sha256": "75bc794ad878ee7ce9fbe7bb522046ebd18608d2fbfd460b919e3b3450461db6",
+          "why": "PDF page 14: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "1/√10",
+            "concept": "angle_between_two_planes",
+            "reason": "cos θ = 9 / (√18 √5) = 3/√10, hence sin θ = 1/√10."
+          }
+        },
+        "5習題 進階題9": {
+          "page": 16,
+          "stem_sha256": "f980bdf34a6db7143386aca3b3b112b7a444846340c21f5f52ebf312d27a90a0",
+          "why": "PDF page 16: advanced exercise 9 gives a point and two planes and has no figure. The Word picture associated with it is the cuboid of advanced exercise 10. The decoration at the corner of the page is not a question figure.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "x - y + z = 0",
+            "concept": "plane_equation",
+            "reason": "The normal is parallel to (2, 1, -1) × (1, 2, 1) = (3, -3, 3), and the plane passes through (2, 1, -1).",
+            "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form",
+            "problem_type": "perpendicular_to_two_planes"
+          },
+          "misattributed_pictures": [
+            "9ddfb00936c21320ad7cd54ccc68da1f541cfcf54ae61a41cc311220b030e1d4"
+          ]
+        },
+        "例題7": {
+          "page": 11,
+          "stem_sha256": "f5e35f0c969b2c4a7fd9c751d4167b6fad6cc25f32448280f768ae4adc3d085c",
+          "why": "PDF page 11: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "2",
+            "concept": "point_to_plane_distance",
+            "reason": "|2 + 6 - 18 - 4| / 7 = 2.",
+            "problem_type": "direct_distance"
+          }
+        },
+        "例題8": {
+          "page": 12,
+          "stem_sha256": "e354fb440ecee0a6eeb2577ae716d517d0732fda4181cae703b975e7be2423c4",
+          "why": "PDF page 12: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "13/6",
+            "concept": "distance_between_parallel_planes",
+            "reason": "Rewrite E1 as 4x - 4y - 2z = -2; |-2 - 11| / 6 = 13/6.",
+            "problem_type": "direct_distance"
+          }
+        },
+        "隨堂練習8": {
+          "page": 11,
+          "stem_sha256": "01a29c4291968ee85d23dea98b3fd82415a1970a57d911300b43066342ede821",
+          "why": "PDF page 11: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "d = -1 或 d = 11",
+            "concept": "point_to_plane_distance",
+            "reason": "|3 - 2 + 4 - d| / 3 = 2.",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false,
+            "problem_type": "inverse_distance"
+          }
+        },
+        "隨堂練習9": {
+          "page": 12,
+          "stem_sha256": "bae133c131c8b2a56de196588451cb6effc7e620b99febb5484adcf5b07269d4",
+          "why": "PDF page 12: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "d = -9 或 d = 11",
+            "concept": "distance_between_parallel_planes",
+            "reason": "|1 - d| / 5 = 2.",
+            "answer_cardinality": "unordered_solution_set",
+            "order_matters": false,
+            "problem_type": "inverse_distance"
+          }
+        },
+        "5習題 觀念澄清3": {
+          "page": 13,
+          "stem_sha256": "392278f3fcd9f749d42a888595f3aad5fb73d8687b1ee5b89892d6f1834a3f8d",
+          "why": "PDF page 13: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "concept": "point_to_plane_distance",
+            "reason": "The displayed expression is the point-to-plane distance formula for the given point and plane.",
+            "response": "true_false"
+          }
+        },
+        "5習題 觀念澄清4": {
+          "page": 13,
+          "stem_sha256": "05d51fffbca30f8417242c1c9c82ba79ca8fdcb962f84c86788d7d8cf054357a",
+          "why": "PDF page 13: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "concept": "distance_between_parallel_planes",
+            "reason": "The distance is |1 - 5| / √3 = 4/√3, which is not 4.",
+            "response": "true_false"
+          }
+        },
+        "5習題 基礎題5": {
+          "page": 14,
+          "stem_sha256": "d2b8e4aad0e10beee2a8080757377a0f9351ad2752d64d512deb8c4e5578136d",
+          "why": "PDF page 14: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) x - 2y + 2z = 2；(2) OH = 2/3",
+            "concept": "point_to_plane_distance",
+            "reason": "Plane ABC is x/2 - y + z = 1. OH is the distance from O to this plane, 2/3.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "x - 2y + 2z = 2",
+                "concept": "plane_equation",
+                "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "2/3",
+                "concept": "point_to_plane_distance"
+              }
+            ]
+          }
+        },
+        "5習題 基礎題6": {
+          "page": 15,
+          "stem_sha256": "1ae4f5d1d513216657a89070e6f278a774e81263403412e4e4af77c9548c4cd4",
+          "why": "PDF page 15: stem, formulas, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 11/6；(2) 2x - 3y + 6z = 3",
+            "concept": "distance_between_parallel_planes",
+            "reason": "Rewrite the first plane as 4x + 2y + 4z = -6. The plane midway between 2x - 3y + 6z = -4 and 2x - 3y + 6z = 10 has constant 3.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "11/6",
+                "concept": "distance_between_parallel_planes"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "2x - 3y + 6z = 3",
+                "concept": "distance_between_parallel_planes",
+                "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form"
+              }
+            ]
+          }
+        },
+        "5習題 進階題7": {
+          "page": 15,
+          "stem_sha256": "1326f8cebcc98f01fa2f777fe03b05390ea59c8939eab0baa96a55fec3c20a6b",
+          "why": "PDF page 15: advanced exercise 7 describes the unit circle in the xy-plane in its stem and has no figure. The Word picture associated with it is the laptop of advanced exercise 8.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "2√2，於 P = (-3/5, 4/5, 0) 達到",
+            "concept": "point_to_plane_distance",
+            "reason": "On x² + y² = 1, 3x - 4y has minimum -5, so |3x - 4y - 15| reaches 20 and the distance is 20/√50 = 2√2.",
+            "problem_type": "maximum_distance"
+          },
+          "misattributed_pictures": [
+            "7d27d5e6a26f502d6271ed4dcd3df810acb6f4df5dbc2478d0b88293eca20ea6"
+          ]
+        },
+        "5習題 進階題8": {
+          "page": 15,
+          "stem_sha256": "8a120c909138db09b51ed6df254cefc0c098ca07f8a6a8719a4d601c16cc71c1",
+          "why": "PDF page 15: the laptop figure includes the labels P, A and B, at [405, 525, 531, 618].",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 3x - 4y - 5z = 2；(2) 45° 與 135°",
+            "concept": "angle_between_two_planes",
+            "reason": "AB × AP = (9, -12, -15). The normal makes cos θ = -1/√2 with the xy-plane normal.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "3x - 4y - 5z = 2",
+                "concept": "plane_equation",
+                "equivalent_forms": "any nonzero scalar multiple of the equation, including point-normal form"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "45° 與 135°",
+                "concept": "angle_between_two_planes",
+                "answer_cardinality": "unordered_solution_set",
+                "order_matters": false,
+                "includes_supplementary_pair": true
+              }
+            ]
+          }
+        },
+        "5習題 進階題10": {
+          "page": 16,
+          "stem_sha256": "cb65354217f18e2bf448621a388150816cb4344bada9cb348e39c1dc65bc2310",
+          "why": "PDF page 16: the cuboid has square base ABCD and labels H and D, at [411, 405, 530, 529].",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) HD = 6；(2) AD = 3√2",
+            "concept": "point_to_plane_distance",
+            "reason": "HD is the distance from H to x - 2y - 2z = 5, equal to 18/3 = 6. AH = √54, and triangle ADH is right-angled at D, so AD = √(54 - 36) = 3√2.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "6",
+                "concept": "point_to_plane_distance"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "3√2",
+                "concept": "point_to_plane_distance",
+                "secondary_concept": "right_triangle_in_space"
+              }
+            ]
+          }
+        }
+      }
     }
   ]
 }
