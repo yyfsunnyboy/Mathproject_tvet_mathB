@@ -1,0 +1,22 @@
+{
+  "skill_id": "gh_ReviewOfProbability",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 1,
+  "preserved_component_count": 0,
+  "math4a_u07_component_count": 1,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2101999",
+      "textbook_example_id": 2101999,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+      "domain_operation": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101999/generate.py"
+    }
+  ]
+}

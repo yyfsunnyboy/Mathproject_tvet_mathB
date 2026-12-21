@@ -39,3 +39,7 @@ core/domain/promoted/math4a_u05_planes_in_space/** text eol=lf
 # Math4A unit 6 release-candidate package digests cover exact package bytes.
 # The pattern includes files directly in the package root and in its subdirectories.
 core/domain/promoted/math4a_u06_lines_in_space/** text eol=lf
+
+# Math4A unit 7 release-candidate package digests cover exact package bytes.
+# The pattern includes files directly in the package root and in its subdirectories.
+core/domain/promoted/math4a_u07_conditional_probability/** text eol=lf

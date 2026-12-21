@@ -1,0 +1,227 @@
+{
+  "skill_id": "gh_IndependentEvents",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 20,
+  "components": [
+    {
+      "component_id": "src_2101971",
+      "textbook_example_id": 2101971,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_independence_test_for_dice_events",
+      "domain_operation": "m4a_u07_independence_test_for_dice_events",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101971/generate.py"
+    },
+    {
+      "component_id": "src_2101977",
+      "textbook_example_id": 2101977,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_independence_test_for_coin_events",
+      "domain_operation": "m4a_u07_independence_test_for_coin_events",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101977/generate.py"
+    },
+    {
+      "component_id": "src_2101972",
+      "textbook_example_id": 2101972,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_independent_events_both_and_union",
+      "domain_operation": "m4a_u07_independent_events_both_and_union",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101972/generate.py"
+    },
+    {
+      "component_id": "src_2101978",
+      "textbook_example_id": 2101978,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_independent_event_probability_from_union",
+      "domain_operation": "m4a_u07_independent_event_probability_from_union",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101978/generate.py"
+    },
+    {
+      "component_id": "src_2101973",
+      "textbook_example_id": 2101973,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_figure_independent_misses_and_union",
+      "domain_operation": "m4a_u07_figure_independent_misses_and_union",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101973/generate.py"
+    },
+    {
+      "component_id": "src_2101979",
+      "textbook_example_id": 2101979,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_independent_events_both_and_exactly_one",
+      "domain_operation": "m4a_u07_independent_events_both_and_exactly_one",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101979/generate.py"
+    },
+    {
+      "component_id": "src_2101974",
+      "textbook_example_id": 2101974,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_match_win_given_previous_losses",
+      "domain_operation": "m4a_u07_match_win_given_previous_losses",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101974/generate.py"
+    },
+    {
+      "component_id": "src_2101980",
+      "textbook_example_id": 2101980,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_match_win_from_start",
+      "domain_operation": "m4a_u07_match_win_from_start",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101980/generate.py"
+    },
+    {
+      "component_id": "src_2101975",
+      "textbook_example_id": 2101975,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_interrupted_match_prize_share",
+      "domain_operation": "m4a_u07_interrupted_match_prize_share",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101975/generate.py"
+    },
+    {
+      "component_id": "src_2101981",
+      "textbook_example_id": 2101981,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_interrupted_even_match_prize_share",
+      "domain_operation": "m4a_u07_interrupted_even_match_prize_share",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101981/generate.py"
+    },
+    {
+      "component_id": "src_2101976",
+      "textbook_example_id": 2101976,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_at_least_one_success_formula_and_threshold",
+      "domain_operation": "m4a_u07_at_least_one_success_formula_and_threshold",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101976/generate.py"
+    },
+    {
+      "component_id": "src_2101982",
+      "textbook_example_id": 2101982,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_consecutive_success_threshold",
+      "domain_operation": "m4a_u07_consecutive_success_threshold",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101982/generate.py"
+    },
+    {
+      "component_id": "src_2101983",
+      "textbook_example_id": 2101983,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "domain_operation": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101983/generate.py"
+    },
+    {
+      "component_id": "src_2101984",
+      "textbook_example_id": 2101984,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_independent_events_multiple_choice",
+      "domain_operation": "m4a_u07_assessment_independent_events_multiple_choice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101984/generate.py"
+    },
+    {
+      "component_id": "src_2101985",
+      "textbook_example_id": 2101985,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_independent_events_three_probabilities",
+      "domain_operation": "m4a_u07_assessment_independent_events_three_probabilities",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101985/generate.py"
+    },
+    {
+      "component_id": "src_2101986",
+      "textbook_example_id": 2101986,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_match_win_given_previous_wins",
+      "domain_operation": "m4a_u07_assessment_match_win_given_previous_wins",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101986/generate.py"
+    },
+    {
+      "component_id": "src_2101987",
+      "textbook_example_id": 2101987,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "domain_operation": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101987/generate.py"
+    },
+    {
+      "component_id": "src_2101988",
+      "textbook_example_id": 2101988,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "domain_operation": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101988/generate.py"
+    },
+    {
+      "component_id": "src_2101989",
+      "textbook_example_id": 2101989,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_independent_probability_from_neither",
+      "domain_operation": "m4a_u07_assessment_independent_probability_from_neither",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101989/generate.py"
+    },
+    {
+      "component_id": "src_2101990",
+      "textbook_example_id": 2101990,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "domain_operation": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101990/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "skill_id": "gh_ReviewOfProbability",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 1,
+  "components": [
+    {
+      "component_id": "src_2101999",
+      "textbook_example_id": 2101999,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+      "domain_operation": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101999/generate.py"
+    }
+  ]
+}

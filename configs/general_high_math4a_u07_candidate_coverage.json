@@ -1,0 +1,1424 @@
+{
+  "schema": "math4a_u07_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學4A",
+  "chapter": "單元7 條件機率與貝氏定理",
+  "section": "7.條件機率與貝氏定理",
+  "stage1_snapshot": {
+    "path": "instance/u07_verified_source/verified-stage1.json",
+    "sha256": "d5d2e301e636db979ec3ca105faa6bd6ab0a8b10b2f87b03a50117d757f1a452",
+    "row_count": 45,
+    "figure_count": 3,
+    "distinct_figure_hashes": 3
+  },
+  "source": {
+    "docx_sha256": "6f83feb92700f8bc4e04f1f583c7e18a5c70b9ea9f640bf8413a72d0aa61da48",
+    "pdf_sha256": "1278dd259fc913dab621090b1384f602c3e7488cbd0ee5f080f51f7945c63f83"
+  },
+  "source_composition": {
+    "textbook_example": 13,
+    "in_class_practice": 14,
+    "chapter_end": 18,
+    "independent_true_false": 4,
+    "basic_exercises": 9,
+    "advanced_exercises": 5
+  },
+  "skills": {
+    "gh_ConditionalProbability": {
+      "basic": {
+        "m4a_u07_conditional_probability_from_dice_events": {
+          "examples": [
+            2101955
+          ],
+          "operation": "m4a_u07_conditional_probability_from_dice_events",
+          "source_order": 1
+        },
+        "m4a_u07_conditional_probability_from_card_suit": {
+          "examples": [
+            2101960
+          ],
+          "operation": "m4a_u07_conditional_probability_from_card_suit",
+          "source_order": 2
+        },
+        "m4a_u07_two_conditional_probabilities_from_counts": {
+          "examples": [
+            2101956
+          ],
+          "operation": "m4a_u07_two_conditional_probabilities_from_counts",
+          "source_order": 3
+        },
+        "m4a_u07_two_conditional_probabilities_from_order_counts": {
+          "examples": [
+            2101961
+          ],
+          "operation": "m4a_u07_two_conditional_probabilities_from_order_counts",
+          "source_order": 4
+        },
+        "m4a_u07_contingency_table_count_and_conditional_probability": {
+          "examples": [
+            2101959
+          ],
+          "operation": "m4a_u07_contingency_table_count_and_conditional_probability",
+          "source_order": 9
+        },
+        "m4a_u07_contingency_table_negative_conditional_probability": {
+          "examples": [
+            2101964
+          ],
+          "operation": "m4a_u07_contingency_table_negative_conditional_probability",
+          "source_order": 10
+        }
+      },
+      "advanced": {
+        "m4a_u07_conditional_probability_with_complement_percentages": {
+          "examples": [
+            2101957
+          ],
+          "operation": "m4a_u07_conditional_probability_with_complement_percentages",
+          "source_order": 5
+        },
+        "m4a_u07_conditional_probability_with_complement_fractions": {
+          "examples": [
+            2101962
+          ],
+          "operation": "m4a_u07_conditional_probability_with_complement_fractions",
+          "source_order": 6
+        },
+        "m4a_u07_sequential_draws_without_replacement": {
+          "examples": [
+            2101958
+          ],
+          "operation": "m4a_u07_sequential_draws_without_replacement",
+          "source_order": 7
+        },
+        "m4a_u07_figure_sequential_prize_draws": {
+          "examples": [
+            2101963
+          ],
+          "operation": "m4a_u07_figure_sequential_prize_draws",
+          "source_order": 8
+        }
+      }
+    },
+    "gh_IndependentEvents": {
+      "basic": {
+        "m4a_u07_independence_test_for_dice_events": {
+          "examples": [
+            2101971
+          ],
+          "operation": "m4a_u07_independence_test_for_dice_events",
+          "source_order": 11
+        },
+        "m4a_u07_independence_test_for_coin_events": {
+          "examples": [
+            2101977
+          ],
+          "operation": "m4a_u07_independence_test_for_coin_events",
+          "source_order": 12
+        },
+        "m4a_u07_independent_events_both_and_union": {
+          "examples": [
+            2101972
+          ],
+          "operation": "m4a_u07_independent_events_both_and_union",
+          "source_order": 13
+        },
+        "m4a_u07_independent_event_probability_from_union": {
+          "examples": [
+            2101978
+          ],
+          "operation": "m4a_u07_independent_event_probability_from_union",
+          "source_order": 14
+        },
+        "m4a_u07_figure_independent_misses_and_union": {
+          "examples": [
+            2101973
+          ],
+          "operation": "m4a_u07_figure_independent_misses_and_union",
+          "source_order": 15
+        },
+        "m4a_u07_independent_events_both_and_exactly_one": {
+          "examples": [
+            2101979
+          ],
+          "operation": "m4a_u07_independent_events_both_and_exactly_one",
+          "source_order": 16
+        }
+      },
+      "advanced": {
+        "m4a_u07_match_win_given_previous_losses": {
+          "examples": [
+            2101974
+          ],
+          "operation": "m4a_u07_match_win_given_previous_losses",
+          "source_order": 17
+        },
+        "m4a_u07_match_win_from_start": {
+          "examples": [
+            2101980
+          ],
+          "operation": "m4a_u07_match_win_from_start",
+          "source_order": 18
+        },
+        "m4a_u07_interrupted_match_prize_share": {
+          "examples": [
+            2101975
+          ],
+          "operation": "m4a_u07_interrupted_match_prize_share",
+          "source_order": 19
+        },
+        "m4a_u07_interrupted_even_match_prize_share": {
+          "examples": [
+            2101981
+          ],
+          "operation": "m4a_u07_interrupted_even_match_prize_share",
+          "source_order": 20
+        },
+        "m4a_u07_at_least_one_success_formula_and_threshold": {
+          "examples": [
+            2101976
+          ],
+          "operation": "m4a_u07_at_least_one_success_formula_and_threshold",
+          "source_order": 21
+        },
+        "m4a_u07_consecutive_success_threshold": {
+          "examples": [
+            2101982
+          ],
+          "operation": "m4a_u07_consecutive_success_threshold",
+          "source_order": 22
+        }
+      }
+    },
+    "gh_BayesTheorem": {
+      "basic": {
+        "m4a_u07_total_probability_and_bayes_machines": {
+          "examples": [
+            2101991
+          ],
+          "operation": "m4a_u07_total_probability_and_bayes_machines",
+          "source_order": 23
+        },
+        "m4a_u07_bayes_group_multiple_choice": {
+          "examples": [
+            2101993
+          ],
+          "operation": "m4a_u07_bayes_group_multiple_choice",
+          "source_order": 24
+        }
+      },
+      "advanced": {
+        "m4a_u07_screening_positive_probability_and_bayes": {
+          "examples": [
+            2101992
+          ],
+          "operation": "m4a_u07_screening_positive_probability_and_bayes",
+          "source_order": 25
+        },
+        "m4a_u07_screening_negative_bayes": {
+          "examples": [
+            2101994
+          ],
+          "operation": "m4a_u07_screening_negative_bayes",
+          "source_order": 26
+        }
+      }
+    },
+    "gh_ReviewOfProbability": {
+      "basic": {
+        "m4a_u07_objective_and_subjective_probability_multiple_choice": {
+          "examples": [
+            2101999
+          ],
+          "operation": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+          "source_order": 27
+        }
+      },
+      "advanced": {}
+    }
+  },
+  "sources": {
+    "ex1": {
+      "source_id": 2101955,
+      "label": "例題1",
+      "source_order": 1,
+      "anchor_id": "general_4A_section_example_001_001",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "textbook_example",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=aa543d030489d4b0]",
+      "linked_example": null,
+      "operation": "m4a_u07_conditional_probability_from_dice_events",
+      "stage": "basic",
+      "stem_sha256": "ab58a55bc51a0c44a89919c61f73e950b88e8eb3c5c7aeea29493f23a58685de",
+      "solution_sha256": "cbdbfb318e0407aaa9037c90b579a6f2f1c4669e363d1b5099bd77d993c6bfe3",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "pr1": {
+      "source_id": 2101960,
+      "label": "隨堂練習1",
+      "source_order": 2,
+      "anchor_id": "general_4A_section_in_class_practice_001_002",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=d3910d9a8869bc62]",
+      "linked_example": "例題1",
+      "operation": "m4a_u07_conditional_probability_from_card_suit",
+      "stage": "basic",
+      "stem_sha256": "24c69aa35d4f7ffa9ae341d0f30712dc8d2d509385b524be79052484340452ab",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "ex2": {
+      "source_id": 2101956,
+      "label": "例題2",
+      "source_order": 3,
+      "anchor_id": "general_4A_section_example_002_003",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "textbook_example",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=9b17612a26cc77ac]",
+      "linked_example": null,
+      "operation": "m4a_u07_two_conditional_probabilities_from_counts",
+      "stage": "basic",
+      "stem_sha256": "1daf17872b2a1fe61c28da992e828e16835ce9c22cc7487775b19fe5e198b497",
+      "solution_sha256": "beeea675b93b8cc8a45d226c632df59cb97ec7dcc5a8ae6701cb28fba32c4949",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "pr2": {
+      "source_id": 2101961,
+      "label": "隨堂練習2",
+      "source_order": 4,
+      "anchor_id": "general_4A_section_in_class_practice_002_004",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=56794139d79200a5]",
+      "linked_example": "例題2",
+      "operation": "m4a_u07_two_conditional_probabilities_from_order_counts",
+      "stage": "basic",
+      "stem_sha256": "b04a72b62e920ab7858595de62ab0d5bbfaa2f51cf41174655d4c7dd2a6270c9",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "ex3": {
+      "source_id": 2101957,
+      "label": "例題3",
+      "source_order": 5,
+      "anchor_id": "general_4A_section_example_003_005",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "textbook_example",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=bf7c1d7be093ee3b]",
+      "linked_example": null,
+      "operation": "m4a_u07_conditional_probability_with_complement_percentages",
+      "stage": "advanced",
+      "stem_sha256": "74e94b229c5c91343e1a88dc76f77dd93252bdd4d6b9437dce5c397fd2f70a25",
+      "solution_sha256": "ddb79cf3e9d2dc5368f5247232f6526620c24c74859ad628d1754f2ea33d1f21",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "pr3": {
+      "source_id": 2101962,
+      "label": "隨堂練習3",
+      "source_order": 6,
+      "anchor_id": "general_4A_section_in_class_practice_003_006",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=ec6a36f0b71794ce]",
+      "linked_example": "例題3",
+      "operation": "m4a_u07_conditional_probability_with_complement_fractions",
+      "stage": "advanced",
+      "stem_sha256": "8f9c55d41d0635b97ce5e68957189d239424251db3a74145fdd73d7743b1278c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "ex4": {
+      "source_id": 2101958,
+      "label": "例題4",
+      "source_order": 7,
+      "anchor_id": "general_4A_section_example_004_007",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "textbook_example",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=217c02a64a88d9a9]",
+      "linked_example": null,
+      "operation": "m4a_u07_sequential_draws_without_replacement",
+      "stage": "advanced",
+      "stem_sha256": "19238f487768928bd47a9173c743e07831cb70f67d6f57d70786ecf9987fec1b",
+      "solution_sha256": "aaf2dd9507dad17fa20a21588bf8d18a8d8257fbf9a5fdc241c3704041ffbaf0",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "without_replacement_and_second_draw"
+    },
+    "pr4": {
+      "source_id": 2101963,
+      "label": "隨堂練習4",
+      "source_order": 8,
+      "anchor_id": "general_4A_section_in_class_practice_004_008",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=b54b8a1e2bd3598c]",
+      "linked_example": "例題4",
+      "operation": "m4a_u07_figure_sequential_prize_draws",
+      "stage": "advanced",
+      "stem_sha256": "bcf4cc6cc8c25672e9e1b8f3b2c2f93b63318ce33969b5a8a5d8d7525d8ddef3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101963-1.png",
+          "sha256": "1eace61ba0c8cace8eb9bb89d0f6227b70fd1eb8a48f3b6518b7a113a61f9ca8",
+          "source_page": 7,
+          "bbox": [
+            388.0,
+            487.0,
+            512.0,
+            584.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "ex5": {
+      "source_id": 2101959,
+      "label": "例題5",
+      "source_order": 9,
+      "anchor_id": "general_4A_section_example_005_009",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "textbook_example",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=73e29bcc81855c93]",
+      "linked_example": null,
+      "operation": "m4a_u07_contingency_table_count_and_conditional_probability",
+      "stage": "basic",
+      "stem_sha256": "01b98f861e56417731b59e8bc3e31b0c8d5630243cdbb0a98150c8e871a0f977",
+      "solution_sha256": "37f7c4f196b38f3e492005692a37ad92b4115b8845b53959b3b7febb1c6d3b0b",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "pr5": {
+      "source_id": 2101964,
+      "label": "隨堂練習5",
+      "source_order": 10,
+      "anchor_id": "general_4A_section_in_class_practice_005_010",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=595ab912d26b8888]",
+      "linked_example": "例題5",
+      "operation": "m4a_u07_contingency_table_negative_conditional_probability",
+      "stage": "basic",
+      "stem_sha256": "e2598907de99897cbd12a55901a7b4e9ab7567d339d00a63574620f96e1d66d0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "ex6": {
+      "source_id": 2101971,
+      "label": "例題6",
+      "source_order": 11,
+      "anchor_id": "general_4A_section_example_006_011",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "textbook_example",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=2742fbb2a1b97fa3]",
+      "linked_example": null,
+      "operation": "m4a_u07_independence_test_for_dice_events",
+      "stage": "basic",
+      "stem_sha256": "5f57efd89a84298daccda1c8ca34cfb6b123ae4643f16c0b4b0b07b8febf11fa",
+      "solution_sha256": "9aff8b5422e00324d1373bc9c6cd9426e895939d7782ad240a75fd8a775b0a60",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "pr6": {
+      "source_id": 2101977,
+      "label": "隨堂練習6",
+      "source_order": 12,
+      "anchor_id": "general_4A_section_in_class_practice_006_012",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=ff6a706672238e99]",
+      "linked_example": "例題6",
+      "operation": "m4a_u07_independence_test_for_coin_events",
+      "stage": "basic",
+      "stem_sha256": "3397253dca8b33f141e1bf6422ca8542d7fb40fd110bfed8b1fb1d5b0c979e90",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "ex7": {
+      "source_id": 2101972,
+      "label": "例題7",
+      "source_order": 13,
+      "anchor_id": "general_4A_section_example_007_013",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "textbook_example",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=158f8edb82f6beac]",
+      "linked_example": null,
+      "operation": "m4a_u07_independent_events_both_and_union",
+      "stage": "basic",
+      "stem_sha256": "fea0cd6c6566f8ebb55ae3960e7ff347ab8f6adfd037cf887d6e2be5d28b48fb",
+      "solution_sha256": "c11c02a26a88b9634bfd0d58129babd61a5e6a337c8764472f9be30ce3e532c6",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "pr7": {
+      "source_id": 2101978,
+      "label": "隨堂練習7",
+      "source_order": 14,
+      "anchor_id": "general_4A_section_in_class_practice_007_014",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=27b0aca9186b2d35]",
+      "linked_example": "例題7",
+      "operation": "m4a_u07_independent_event_probability_from_union",
+      "stage": "basic",
+      "stem_sha256": "01754b98f995feb3d641d790f76f89a07d22388ab8cebe13f3ee799701c59664",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "ex8": {
+      "source_id": 2101973,
+      "label": "例題8",
+      "source_order": 15,
+      "anchor_id": "general_4A_section_example_008_015",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "textbook_example",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=3c2037c3fe73f21a]",
+      "linked_example": null,
+      "operation": "m4a_u07_figure_independent_misses_and_union",
+      "stage": "basic",
+      "stem_sha256": "bde79772b6ed603c1b10cbd02c9c73d90345bad0fe92a22f13df42432421b15b",
+      "solution_sha256": "7c0b9beb71d39d207ae9ac9c46d420e837753fd5e977e2d024e5448e88b9f5c9",
+      "figures": [
+        {
+          "file": "2101973-1.png",
+          "sha256": "1c65e42b922971940914556d4600b12a0fa1774744d8016be29ff43248d84e8b",
+          "source_page": 13,
+          "bbox": [
+            395.0,
+            281.0,
+            517.0,
+            385.0
+          ]
+        }
+      ],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "pr8": {
+      "source_id": 2101979,
+      "label": "隨堂練習8",
+      "source_order": 16,
+      "anchor_id": "general_4A_section_in_class_practice_008_016",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=46a4fbe435633298]",
+      "linked_example": "例題8",
+      "operation": "m4a_u07_independent_events_both_and_exactly_one",
+      "stage": "basic",
+      "stem_sha256": "022311d4f05fab69ec0816deb6b592ed218d2c9c05a33b4eddd1c73cdbf671d8",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "ex9": {
+      "source_id": 2101974,
+      "label": "例題9",
+      "source_order": 17,
+      "anchor_id": "general_4A_section_example_009_017",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "textbook_example",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=b949c2ff238d17ca]",
+      "linked_example": null,
+      "operation": "m4a_u07_match_win_given_previous_losses",
+      "stage": "advanced",
+      "stem_sha256": "0273f98518f8490ec0ff2e7de0d8cf497603aff8ca16688a9044c89c62224b53",
+      "solution_sha256": "15edf8708bba75544db820dfff70a0c11b043cbe39ace38aaf374f32ae7d961e",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "match_given_previous_score"
+    },
+    "pr9": {
+      "source_id": 2101980,
+      "label": "隨堂練習9",
+      "source_order": 18,
+      "anchor_id": "general_4A_section_in_class_practice_009_018",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=76c1af51e7511398]",
+      "linked_example": "例題9",
+      "operation": "m4a_u07_match_win_from_start",
+      "stage": "advanced",
+      "stem_sha256": "c770b293ae22ea319516235ba069ed067e54950f3781b6f300d8b16a742bdce3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "match_from_start"
+    },
+    "ex10": {
+      "source_id": 2101975,
+      "label": "例題10",
+      "source_order": 19,
+      "anchor_id": "general_4A_section_example_010_019",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "textbook_example",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=f443c8222eb4ff66]",
+      "linked_example": null,
+      "operation": "m4a_u07_interrupted_match_prize_share",
+      "stage": "advanced",
+      "stem_sha256": "ae610f369d861ef72f7ea21a4ac34d7000a84545430f7c2cdae61fa4cfe77ad1",
+      "solution_sha256": "4f93a1b8f7b0bed86d63476211d684dc6eb6d0b4aa0876492f828aa279dcf0b8",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "interrupted_prize_division"
+    },
+    "pr10": {
+      "source_id": 2101981,
+      "label": "隨堂練習10",
+      "source_order": 20,
+      "anchor_id": "general_4A_section_in_class_practice_010_020",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=16f9d790adcaf3b4]",
+      "linked_example": "例題10",
+      "operation": "m4a_u07_interrupted_even_match_prize_share",
+      "stage": "advanced",
+      "stem_sha256": "73a6ad3aaef7782b639b342296551b5d24e85c185c05bb52d1235de9a17c2596",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "interrupted_prize_division"
+    },
+    "ex11": {
+      "source_id": 2101976,
+      "label": "例題11",
+      "source_order": 21,
+      "anchor_id": "general_4A_section_example_011_021",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "textbook_example",
+      "source_description": "例題11 [source_type=textbook_example | dedupe=9e80fa18d70d3000]",
+      "linked_example": null,
+      "operation": "m4a_u07_at_least_one_success_formula_and_threshold",
+      "stage": "advanced",
+      "stem_sha256": "887d7e33d8b15256232cf535776e5deaae4fd420608a0964cf1b9e534d711611",
+      "solution_sha256": "5ef019f8847c9f6459aeacc59e32dc5fbd68c1785034112674e521f4e62864f4",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "at_least_one_threshold"
+    },
+    "pr11": {
+      "source_id": 2101982,
+      "label": "隨堂練習11",
+      "source_order": 22,
+      "anchor_id": "general_4A_section_in_class_practice_011_022",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題11 | dedupe=96b5d15be738abde]",
+      "linked_example": "例題11",
+      "operation": "m4a_u07_consecutive_success_threshold",
+      "stage": "advanced",
+      "stem_sha256": "a003728f0fc189e2ad8219728114daaace78667b5cc0a8e73dc11810a81410c0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "consecutive_all_success_threshold"
+    },
+    "ex12": {
+      "source_id": 2101991,
+      "label": "例題12",
+      "source_order": 23,
+      "anchor_id": "general_4A_section_example_012_023",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "textbook_example",
+      "source_description": "例題12 [source_type=textbook_example | dedupe=d8f0e91e0bba0482]",
+      "linked_example": null,
+      "operation": "m4a_u07_total_probability_and_bayes_machines",
+      "stage": "basic",
+      "stem_sha256": "a0b69f5b5a2fdc857fd49385b387d7ebfef1f1fafde4d7546247d43daf277ba5",
+      "solution_sha256": "f2a887edaa2d37d41a026dee8c3e1ae918e040cc875f4a328cc46f8f67df0407",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "pr12": {
+      "source_id": 2101993,
+      "label": "隨堂練習12",
+      "source_order": 24,
+      "anchor_id": "general_4A_section_in_class_practice_012_024",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題12 | dedupe=6617b43b38e511e4]",
+      "linked_example": "例題12",
+      "operation": "m4a_u07_bayes_group_multiple_choice",
+      "stage": "basic",
+      "stem_sha256": "3565de4f06da93620c8fbd8636c8edb5bad79d3b0fc861b44a6ea709b9ef8c10",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "ex13": {
+      "source_id": 2101992,
+      "label": "例題13",
+      "source_order": 25,
+      "anchor_id": "general_4A_section_example_013_025",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "textbook_example",
+      "source_description": "例題13 [source_type=textbook_example | dedupe=4a44bb02dd8656dd]",
+      "linked_example": null,
+      "operation": "m4a_u07_screening_positive_probability_and_bayes",
+      "stage": "advanced",
+      "stem_sha256": "477b5d780e00f5f6de42b66f1a5fdc110a8807f25c18c6792d47efb5513c420d",
+      "solution_sha256": "d24b00b0d6c6dd08502309f6246866c8c605f650c4c4d62daf6dc2e817595a1c",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "pr13": {
+      "source_id": 2101994,
+      "label": "隨堂練習13",
+      "source_order": 26,
+      "anchor_id": "general_4A_section_in_class_practice_013_026",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題13 | dedupe=48510a5dc931b6c4]",
+      "linked_example": "例題13",
+      "operation": "m4a_u07_screening_negative_bayes",
+      "stage": "advanced",
+      "stem_sha256": "8cfc1f2df4931ec10c398853518d4db5ca70f73fc426072870c088a9bff1f6cf",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "pr14": {
+      "source_id": 2101999,
+      "label": "隨堂練習14",
+      "source_order": 27,
+      "anchor_id": "general_4A_section_in_class_practice_014_027",
+      "skill_id": "gh_ReviewOfProbability",
+      "source_type": "in_class_practice",
+      "source_description": "隨堂練習14 [source_type=in_class_practice | needs_review=true | dedupe=38a9184e35d0fc7d]",
+      "linked_example": null,
+      "operation": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+      "stage": "basic",
+      "stem_sha256": "fe168f9015972427b126c985cd99d4acbafdcf7f11b6f6ae177020ff6f44c9ee",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "objective_subjective_probability"
+    },
+    "tf1": {
+      "source_id": 2101965,
+      "label": "7習題 觀念澄清1",
+      "source_order": 28,
+      "anchor_id": "general_4A_section_exercise_001_028",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "chapter_exercise",
+      "source_description": "7習題 觀念澄清1 [source_type=chapter_exercise | dedupe=66763d45a62314d8]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "stage": "assessment",
+      "stem_sha256": "8b58fce42f136167c043d13a19740b7c9dc12a9031b639d618e91a5e53261414",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "tf2": {
+      "source_id": 2101966,
+      "label": "7習題 觀念澄清2",
+      "source_order": 29,
+      "anchor_id": "general_4A_section_exercise_002_029",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "chapter_exercise",
+      "source_description": "7習題 觀念澄清2 [source_type=chapter_exercise | dedupe=411089718ce2aceb]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_intersection_product_statement",
+      "stage": "assessment",
+      "stem_sha256": "afb20f0b48cbef81c3608d911abb259de8eea941cadcb12ef3a92743c67570da",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "tf3": {
+      "source_id": 2101983,
+      "label": "7習題 觀念澄清3",
+      "source_order": 30,
+      "anchor_id": "general_4A_section_exercise_003_030",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "chapter_exercise",
+      "source_description": "7習題 觀念澄清3 [source_type=chapter_exercise | dedupe=6369217c0193738c]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "stage": "assessment",
+      "stem_sha256": "591d52757ca0a6de7c9b8688389f2651568030ef10f468a2a4ecabcc48a33d7c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "tf4": {
+      "source_id": 2101995,
+      "label": "7習題 觀念澄清4",
+      "source_order": 31,
+      "anchor_id": "general_4A_section_exercise_004_031",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "chapter_exercise",
+      "source_description": "7習題 觀念澄清4 [source_type=chapter_exercise | dedupe=eb0785a03122a508]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_partition_probability_statement",
+      "stage": "assessment",
+      "stem_sha256": "dfc5227673b40e0f17a74d1e4e0293bd427ef647d8db1d4482fb13e2b6527132",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "q1": {
+      "source_id": 2101967,
+      "label": "7習題 基礎題1",
+      "source_order": 32,
+      "anchor_id": "general_4A_section_exercise_001_032",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題1 [source_type=basic_exercise | dedupe=de6d0577e9ead5c0]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_conditional_probability_two_dice",
+      "stage": "assessment",
+      "stem_sha256": "3194e156abcbf69979928571e3939fd114645d23435f3064ffba28f2493e6c10",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "q2": {
+      "source_id": 2101968,
+      "label": "7習題 基礎題2",
+      "source_order": 33,
+      "anchor_id": "general_4A_section_exercise_002_033",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題2 [source_type=basic_exercise | dedupe=b47012a26a689654]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "stage": "assessment",
+      "stem_sha256": "97ac119238d1d9cc19d97223dc74bc3d410c65a20211e1c1e8a7cd64f2d8ae60",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "q3": {
+      "source_id": 2101969,
+      "label": "7習題 基礎題3",
+      "source_order": 34,
+      "anchor_id": "general_4A_section_exercise_003_034",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題3 [source_type=basic_exercise | dedupe=2675f257b5328481]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "stage": "assessment",
+      "stem_sha256": "a6f03857d040d0a3ea50bb9c8225374dfb870f40b8b24f775291ee7761787151",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_ConditionalProbability"
+    },
+    "q4": {
+      "source_id": 2101970,
+      "label": "7習題 基礎題4",
+      "source_order": 35,
+      "anchor_id": "general_4A_section_exercise_004_035",
+      "skill_id": "gh_ConditionalProbability",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題4 [source_type=basic_exercise | dedupe=20bcd917b2312071]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_bag_transfer_probability",
+      "stage": "assessment",
+      "stem_sha256": "20a0eb816a262a57972403af1d7c0946b1c4bcf7b3130d86b775d5b8b6301a8c",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "bag_transfer"
+    },
+    "q5": {
+      "source_id": 2101984,
+      "label": "7習題 基礎題5",
+      "source_order": 36,
+      "anchor_id": "general_4A_section_exercise_005_036",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題5 [source_type=basic_exercise | dedupe=6ba1b1fc3a76ae36]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_independent_events_multiple_choice",
+      "stage": "assessment",
+      "stem_sha256": "d773029584e9c8adda67bc210e266d402b958377291b3bfa8e24ed6a9f37c506",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "q6": {
+      "source_id": 2101985,
+      "label": "7習題 基礎題6",
+      "source_order": 37,
+      "anchor_id": "general_4A_section_exercise_006_037",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題6 [source_type=basic_exercise | dedupe=7c8e8bf23a90d0c2]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_independent_events_three_probabilities",
+      "stage": "assessment",
+      "stem_sha256": "18982cfa7a8f0f7836fe1d7d23a19386497531dbb2878d96a47969880c3101fa",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "q7": {
+      "source_id": 2101986,
+      "label": "7習題 基礎題7",
+      "source_order": 38,
+      "anchor_id": "general_4A_section_exercise_007_038",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題7 [source_type=basic_exercise | dedupe=d8e14699b9f3afbd]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_match_win_given_previous_wins",
+      "stage": "assessment",
+      "stem_sha256": "8cda6ff4c079075c30f59ebcca4e65b6d5cb615b62caf804ee9ede1c120525d1",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "match_given_previous_score"
+    },
+    "q8": {
+      "source_id": 2101987,
+      "label": "7習題 基礎題8",
+      "source_order": 39,
+      "anchor_id": "general_4A_section_exercise_008_039",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題8 [source_type=basic_exercise | dedupe=92bdcd0aa379eec0]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "stage": "assessment",
+      "stem_sha256": "782d6981b8f11bb7d6311b2dc466237c91872e0667a1ae1a2388b436ba17411e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "expected_prize_each_correct_answer"
+    },
+    "q9": {
+      "source_id": 2101996,
+      "label": "7習題 基礎題9",
+      "source_order": 40,
+      "anchor_id": "general_4A_section_exercise_009_040",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "basic_exercise",
+      "source_description": "7習題 基礎題9 [source_type=basic_exercise | dedupe=d10d7002f4aa20dd]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_bayes_supplier_probability",
+      "stage": "assessment",
+      "stem_sha256": "c420b6dc21a6965516e944c2170ffeecf5dab09d646d50840a70c0d85829b4ac",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "q10": {
+      "source_id": 2101988,
+      "label": "7習題 進階題10",
+      "source_order": 41,
+      "anchor_id": "general_4A_section_advanced_exercise_010_041",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "advanced_exercise",
+      "source_description": "7習題 進階題10 [source_type=advanced_exercise | dedupe=490cb5df219b21ba]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "stage": "assessment",
+      "stem_sha256": "285c9230e142c7ce3a0484d3b2aefa1e311e39b8e262e0f4bdd4360ecfb38314",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "mutually_exclusive_versus_independent"
+    },
+    "q11": {
+      "source_id": 2101989,
+      "label": "7習題 進階題11",
+      "source_order": 42,
+      "anchor_id": "general_4A_section_advanced_exercise_011_042",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "advanced_exercise",
+      "source_description": "7習題 進階題11 [source_type=advanced_exercise | dedupe=1f16e2092dbb47b2]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_independent_probability_from_neither",
+      "stage": "assessment",
+      "stem_sha256": "037f2a6fcaf6db57ef08a9ff08080defb825741a738f3b7ceb6b5f50cc8a8e77",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_IndependentEvents"
+    },
+    "q12": {
+      "source_id": 2101990,
+      "label": "7習題 進階題12",
+      "source_order": 43,
+      "anchor_id": "general_4A_section_advanced_exercise_012_043",
+      "skill_id": "gh_IndependentEvents",
+      "source_type": "advanced_exercise",
+      "source_description": "7習題 進階題12 [source_type=advanced_exercise | dedupe=04d7c4aa607a3245]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "stage": "assessment",
+      "stem_sha256": "dfb0fdfc9f1f83f7901e582dd7e27eb879e4ba1992da3cb1fd074ed0bdfd725f",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [
+        {
+          "file": "2101990-1.png",
+          "sha256": "6e64f73f9732a29e26edd7d7ff8d2d608124f9220384dbd0448f3033824f7d98",
+          "source_page": 28,
+          "bbox": [
+            417.0,
+            150.0,
+            532.0,
+            260.0
+          ]
+        }
+      ],
+      "fixed_original": true,
+      "variation_available": false,
+      "graded": true,
+      "concept": "with_and_without_replacement"
+    },
+    "q13": {
+      "source_id": 2101997,
+      "label": "7習題 進階題13",
+      "source_order": 44,
+      "anchor_id": "general_4A_section_advanced_exercise_013_044",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "advanced_exercise",
+      "source_description": "7習題 進階題13 [source_type=advanced_exercise | dedupe=70e67742217b2044]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_bayes_disease_type",
+      "stage": "assessment",
+      "stem_sha256": "42f3abb32235f251305122121f4f1d0fef9f034178241daad2ce50bdfa74a2c4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "gh_BayesTheorem"
+    },
+    "q14": {
+      "source_id": 2101998,
+      "label": "7習題 進階題14",
+      "source_order": 45,
+      "anchor_id": "general_4A_section_advanced_exercise_014_045",
+      "skill_id": "gh_BayesTheorem",
+      "source_type": "advanced_exercise",
+      "source_description": "7習題 進階題14 [source_type=advanced_exercise | dedupe=87df895f3dc87b92]",
+      "linked_example": null,
+      "operation": "m4a_u07_assessment_inverse_bayes_percentage",
+      "stage": "assessment",
+      "stem_sha256": "a3d38bae8ea480aa51d2c8573c88573b966df72afc7b63aef048c3c17dcf6877",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "fixed_original": false,
+      "variation_available": true,
+      "graded": true,
+      "concept": "inverse_percentage"
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101965,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "mastery_type": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "7習題 觀念澄清1",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101966,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_intersection_product_statement",
+      "mastery_type": "m4a_u07_assessment_intersection_product_statement",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "7習題 觀念澄清2",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101983,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "mastery_type": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "7習題 觀念澄清3",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101995,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_partition_probability_statement",
+      "mastery_type": "m4a_u07_assessment_partition_probability_statement",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "7習題 觀念澄清4",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101967,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_conditional_probability_two_dice",
+      "mastery_type": "m4a_u07_assessment_conditional_probability_two_dice",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "7習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101968,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "mastery_type": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "7習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101969,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "mastery_type": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "7習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101970,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_bag_transfer_probability",
+      "mastery_type": "m4a_u07_assessment_bag_transfer_probability",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "7習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101984,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independent_events_multiple_choice",
+      "mastery_type": "m4a_u07_assessment_independent_events_multiple_choice",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "7習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101985,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independent_events_three_probabilities",
+      "mastery_type": "m4a_u07_assessment_independent_events_three_probabilities",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "7習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101986,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_match_win_given_previous_wins",
+      "mastery_type": "m4a_u07_assessment_match_win_given_previous_wins",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "7習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101987,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "mastery_type": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "7習題 基礎題8",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101996,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_bayes_supplier_probability",
+      "mastery_type": "m4a_u07_assessment_bayes_supplier_probability",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "7習題 基礎題9",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101988,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "mastery_type": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "7習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101989,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independent_probability_from_neither",
+      "mastery_type": "m4a_u07_assessment_independent_probability_from_neither",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "7習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101990,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "mastery_type": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "7習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101997,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_bayes_disease_type",
+      "mastery_type": "m4a_u07_assessment_bayes_disease_type",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "7習題 進階題13",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101998,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_inverse_bayes_percentage",
+      "mastery_type": "m4a_u07_assessment_inverse_bayes_percentage",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "7習題 進階題14",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_ConditionalProbability": {
+      "source_count": 16,
+      "learning_problem_types": 10,
+      "basic_problem_types": 6,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 10,
+      "assessment_positions": 6,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_IndependentEvents": {
+      "source_count": 20,
+      "learning_problem_types": 12,
+      "basic_problem_types": 6,
+      "advanced_problem_types": 6,
+      "mastery_denominator": 12,
+      "assessment_positions": 8,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_BayesTheorem": {
+      "source_count": 8,
+      "learning_problem_types": 4,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 4,
+      "assessment_positions": 4,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_ReviewOfProbability": {
+      "source_count": 1,
+      "learning_problem_types": 1,
+      "basic_problem_types": 1,
+      "advanced_problem_types": 0,
+      "mastery_denominator": 1,
+      "assessment_positions": 0,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  },
+  "fixed_originals": {
+    "pr4": "題面原圖呈現的格數或球數與題幹數量一致。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到數量不同的變題。原圖放在可手寫的題幹層，不使用解答圖。",
+    "q12": "題面原圖呈現的格數或球數與題幹數量一致。保留經核對的教材原題與原圖，可依審核答案評分，不把原圖套用到數量不同的變題。原圖放在可手寫的題幹層，不使用解答圖。",
+    "pr14": "隨堂練習14 是客觀與主觀機率的概念判斷，選項文字的真假依敘述語意決定。為避免變題改變判斷語意，保留可評分的教材原題。"
+  },
+  "boundary_notes": {
+    "types": "每道來源保留自己的題型。例題4 的第二小題是第二首的總機率，與第一小題的不放回連乘分開。競賽題分成已知前面比數、開賽前獲勝與依機率分配獎金。例題11 問至少一次，隨堂練習11 問連續全中。",
+    "figures": "隨堂練習4、例題8、進階題12 使用給定的教材原圖，放在可手寫的題幹層。解答中的樹狀圖與文氏圖不作為題圖。隨堂練習4 的原圖有 12 格，進階題12 的原圖有紅球 2 顆、白球 4 顆，這兩題保留原題。",
+    "tables": "例題5 與隨堂練習12 保留題面原生表格。隨堂練習5 重放例題5 的同一張表。",
+    "practice13": "隨堂練習13 的題面列出盛行率 5%、患病者陽性率 99%、未患病者偽陽性率 0.2%，可獨立作答。",
+    "multi_choice": "隨堂練習12、隨堂練習14 與基礎題5 是多選。正確選項的次序可以調換，重複選項不接受。",
+    "q4": "基礎題4 依題目的轉袋步驟計算：先從甲袋取一球放入乙袋，再從乙袋取一球放回甲袋。原題答案為 1/3。",
+    "q8": "基礎題8 每答對一題都得到獎金。原題期望值為 5880，不是只有三題全對才給獎。",
+    "q10": "進階題10 的互斥與獨立分成兩個欄位。原題答案為 3/10 與 3/5。",
+    "q12": "進階題12 原題放回的答案為 4/27，不放回的答案為 3/5。",
+    "q14": "進階題14 求 x 的值，原題 x=5。欄位表示 x％ 中的 x，所以 0.05 不正確。",
+    "ex11": "例題11 分成 (1) 一般項 1-(4/5)^n 與 (2) 最小正整數 n=21。",
+    "assessment": "章末依教材順序列出 18 個題位：觀念澄清1–4，再接基礎題1–9 與進階題10–14。章末題不計總分，也不計入技能掌握。重出只更換目前這一題。",
+    "review": "隨堂練習14 是客觀與主觀機率的概念判斷，選項文字的真假依敘述語意決定。為避免變題改變判斷語意，保留可評分的教材原題。"
+  },
+  "global_default_check": {
+    "gh_ConditionalProbability": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 7; runtime is limited to this volume and chapter",
+    "gh_IndependentEvents": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 7; runtime is limited to this volume and chapter",
+    "gh_BayesTheorem": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 7; runtime is limited to this volume and chapter",
+    "gh_ReviewOfProbability": "no existing promoted global default in this checkout; source map binds this Skill only in Math4A unit 7; runtime is limited to this volume and chapter"
+  },
+  "reviewed_linked_examples": {
+    "隨堂練習1": "例題1",
+    "隨堂練習2": "例題2",
+    "隨堂練習3": "例題3",
+    "隨堂練習4": "例題4",
+    "隨堂練習5": "例題5",
+    "隨堂練習6": "例題6",
+    "隨堂練習7": "例題7",
+    "隨堂練習8": "例題8",
+    "隨堂練習9": "例題9",
+    "隨堂練習10": "例題10",
+    "隨堂練習11": "例題11",
+    "隨堂練習12": "例題12",
+    "隨堂練習13": "例題13"
+  },
+  "standalone_practices": [
+    "隨堂練習14"
+  ]
+}

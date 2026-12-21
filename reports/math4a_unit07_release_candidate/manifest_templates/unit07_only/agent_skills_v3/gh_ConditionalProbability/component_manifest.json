@@ -1,0 +1,183 @@
+{
+  "skill_id": "gh_ConditionalProbability",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 16,
+  "components": [
+    {
+      "component_id": "src_2101955",
+      "textbook_example_id": 2101955,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_conditional_probability_from_dice_events",
+      "domain_operation": "m4a_u07_conditional_probability_from_dice_events",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101955/generate.py"
+    },
+    {
+      "component_id": "src_2101960",
+      "textbook_example_id": 2101960,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_conditional_probability_from_card_suit",
+      "domain_operation": "m4a_u07_conditional_probability_from_card_suit",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101960/generate.py"
+    },
+    {
+      "component_id": "src_2101956",
+      "textbook_example_id": 2101956,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_two_conditional_probabilities_from_counts",
+      "domain_operation": "m4a_u07_two_conditional_probabilities_from_counts",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101956/generate.py"
+    },
+    {
+      "component_id": "src_2101961",
+      "textbook_example_id": 2101961,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_two_conditional_probabilities_from_order_counts",
+      "domain_operation": "m4a_u07_two_conditional_probabilities_from_order_counts",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101961/generate.py"
+    },
+    {
+      "component_id": "src_2101957",
+      "textbook_example_id": 2101957,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_conditional_probability_with_complement_percentages",
+      "domain_operation": "m4a_u07_conditional_probability_with_complement_percentages",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101957/generate.py"
+    },
+    {
+      "component_id": "src_2101962",
+      "textbook_example_id": 2101962,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_conditional_probability_with_complement_fractions",
+      "domain_operation": "m4a_u07_conditional_probability_with_complement_fractions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101962/generate.py"
+    },
+    {
+      "component_id": "src_2101958",
+      "textbook_example_id": 2101958,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_sequential_draws_without_replacement",
+      "domain_operation": "m4a_u07_sequential_draws_without_replacement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101958/generate.py"
+    },
+    {
+      "component_id": "src_2101963",
+      "textbook_example_id": 2101963,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_figure_sequential_prize_draws",
+      "domain_operation": "m4a_u07_figure_sequential_prize_draws",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101963/generate.py"
+    },
+    {
+      "component_id": "src_2101959",
+      "textbook_example_id": 2101959,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_contingency_table_count_and_conditional_probability",
+      "domain_operation": "m4a_u07_contingency_table_count_and_conditional_probability",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101959/generate.py"
+    },
+    {
+      "component_id": "src_2101964",
+      "textbook_example_id": 2101964,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_contingency_table_negative_conditional_probability",
+      "domain_operation": "m4a_u07_contingency_table_negative_conditional_probability",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101964/generate.py"
+    },
+    {
+      "component_id": "src_2101965",
+      "textbook_example_id": 2101965,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "domain_operation": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101965/generate.py"
+    },
+    {
+      "component_id": "src_2101966",
+      "textbook_example_id": 2101966,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_intersection_product_statement",
+      "domain_operation": "m4a_u07_assessment_intersection_product_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101966/generate.py"
+    },
+    {
+      "component_id": "src_2101967",
+      "textbook_example_id": 2101967,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_conditional_probability_two_dice",
+      "domain_operation": "m4a_u07_assessment_conditional_probability_two_dice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101967/generate.py"
+    },
+    {
+      "component_id": "src_2101968",
+      "textbook_example_id": 2101968,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "domain_operation": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101968/generate.py"
+    },
+    {
+      "component_id": "src_2101969",
+      "textbook_example_id": 2101969,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "domain_operation": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101969/generate.py"
+    },
+    {
+      "component_id": "src_2101970",
+      "textbook_example_id": 2101970,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_bag_transfer_probability",
+      "domain_operation": "m4a_u07_assessment_bag_transfer_probability",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101970/generate.py"
+    }
+  ]
+}

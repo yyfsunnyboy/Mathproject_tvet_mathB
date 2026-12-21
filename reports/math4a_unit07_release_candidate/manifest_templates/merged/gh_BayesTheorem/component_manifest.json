@@ -1,0 +1,99 @@
+{
+  "skill_id": "gh_BayesTheorem",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 8,
+  "preserved_component_count": 0,
+  "math4a_u07_component_count": 8,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2101991",
+      "textbook_example_id": 2101991,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_total_probability_and_bayes_machines",
+      "domain_operation": "m4a_u07_total_probability_and_bayes_machines",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101991/generate.py"
+    },
+    {
+      "component_id": "src_2101993",
+      "textbook_example_id": 2101993,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_bayes_group_multiple_choice",
+      "domain_operation": "m4a_u07_bayes_group_multiple_choice",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101993/generate.py"
+    },
+    {
+      "component_id": "src_2101992",
+      "textbook_example_id": 2101992,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_screening_positive_probability_and_bayes",
+      "domain_operation": "m4a_u07_screening_positive_probability_and_bayes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101992/generate.py"
+    },
+    {
+      "component_id": "src_2101994",
+      "textbook_example_id": 2101994,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_screening_negative_bayes",
+      "domain_operation": "m4a_u07_screening_negative_bayes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101994/generate.py"
+    },
+    {
+      "component_id": "src_2101995",
+      "textbook_example_id": 2101995,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_partition_probability_statement",
+      "domain_operation": "m4a_u07_assessment_partition_probability_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101995/generate.py"
+    },
+    {
+      "component_id": "src_2101996",
+      "textbook_example_id": 2101996,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_bayes_supplier_probability",
+      "domain_operation": "m4a_u07_assessment_bayes_supplier_probability",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101996/generate.py"
+    },
+    {
+      "component_id": "src_2101997",
+      "textbook_example_id": 2101997,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_bayes_disease_type",
+      "domain_operation": "m4a_u07_assessment_bayes_disease_type",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101997/generate.py"
+    },
+    {
+      "component_id": "src_2101998",
+      "textbook_example_id": 2101998,
+      "status": "verified",
+      "problem_type_id": "m4a_u07_assessment_inverse_bayes_percentage",
+      "domain_operation": "m4a_u07_assessment_inverse_bayes_percentage",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101998/generate.py"
+    }
+  ]
+}

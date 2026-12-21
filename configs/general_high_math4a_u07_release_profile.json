@@ -1,0 +1,465 @@
+{
+  "status": "review_candidate_not_released",
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "volume": "數學4A",
+  "section": "7.條件機率與貝氏定理",
+  "unit": "單元7 條件機率與貝氏定理",
+  "skills": {
+    "gh_ConditionalProbability": {
+      "basic": {
+        "m4a_u07_conditional_probability_from_dice_events": {
+          "examples": [
+            2101955
+          ],
+          "operation": "m4a_u07_conditional_probability_from_dice_events",
+          "source_order": 1
+        },
+        "m4a_u07_conditional_probability_from_card_suit": {
+          "examples": [
+            2101960
+          ],
+          "operation": "m4a_u07_conditional_probability_from_card_suit",
+          "source_order": 2
+        },
+        "m4a_u07_two_conditional_probabilities_from_counts": {
+          "examples": [
+            2101956
+          ],
+          "operation": "m4a_u07_two_conditional_probabilities_from_counts",
+          "source_order": 3
+        },
+        "m4a_u07_two_conditional_probabilities_from_order_counts": {
+          "examples": [
+            2101961
+          ],
+          "operation": "m4a_u07_two_conditional_probabilities_from_order_counts",
+          "source_order": 4
+        },
+        "m4a_u07_contingency_table_count_and_conditional_probability": {
+          "examples": [
+            2101959
+          ],
+          "operation": "m4a_u07_contingency_table_count_and_conditional_probability",
+          "source_order": 9
+        },
+        "m4a_u07_contingency_table_negative_conditional_probability": {
+          "examples": [
+            2101964
+          ],
+          "operation": "m4a_u07_contingency_table_negative_conditional_probability",
+          "source_order": 10
+        }
+      },
+      "advanced": {
+        "m4a_u07_conditional_probability_with_complement_percentages": {
+          "examples": [
+            2101957
+          ],
+          "operation": "m4a_u07_conditional_probability_with_complement_percentages",
+          "source_order": 5
+        },
+        "m4a_u07_conditional_probability_with_complement_fractions": {
+          "examples": [
+            2101962
+          ],
+          "operation": "m4a_u07_conditional_probability_with_complement_fractions",
+          "source_order": 6
+        },
+        "m4a_u07_sequential_draws_without_replacement": {
+          "examples": [
+            2101958
+          ],
+          "operation": "m4a_u07_sequential_draws_without_replacement",
+          "source_order": 7
+        },
+        "m4a_u07_figure_sequential_prize_draws": {
+          "examples": [
+            2101963
+          ],
+          "operation": "m4a_u07_figure_sequential_prize_draws",
+          "source_order": 8
+        }
+      }
+    },
+    "gh_IndependentEvents": {
+      "basic": {
+        "m4a_u07_independence_test_for_dice_events": {
+          "examples": [
+            2101971
+          ],
+          "operation": "m4a_u07_independence_test_for_dice_events",
+          "source_order": 11
+        },
+        "m4a_u07_independence_test_for_coin_events": {
+          "examples": [
+            2101977
+          ],
+          "operation": "m4a_u07_independence_test_for_coin_events",
+          "source_order": 12
+        },
+        "m4a_u07_independent_events_both_and_union": {
+          "examples": [
+            2101972
+          ],
+          "operation": "m4a_u07_independent_events_both_and_union",
+          "source_order": 13
+        },
+        "m4a_u07_independent_event_probability_from_union": {
+          "examples": [
+            2101978
+          ],
+          "operation": "m4a_u07_independent_event_probability_from_union",
+          "source_order": 14
+        },
+        "m4a_u07_figure_independent_misses_and_union": {
+          "examples": [
+            2101973
+          ],
+          "operation": "m4a_u07_figure_independent_misses_and_union",
+          "source_order": 15
+        },
+        "m4a_u07_independent_events_both_and_exactly_one": {
+          "examples": [
+            2101979
+          ],
+          "operation": "m4a_u07_independent_events_both_and_exactly_one",
+          "source_order": 16
+        }
+      },
+      "advanced": {
+        "m4a_u07_match_win_given_previous_losses": {
+          "examples": [
+            2101974
+          ],
+          "operation": "m4a_u07_match_win_given_previous_losses",
+          "source_order": 17
+        },
+        "m4a_u07_match_win_from_start": {
+          "examples": [
+            2101980
+          ],
+          "operation": "m4a_u07_match_win_from_start",
+          "source_order": 18
+        },
+        "m4a_u07_interrupted_match_prize_share": {
+          "examples": [
+            2101975
+          ],
+          "operation": "m4a_u07_interrupted_match_prize_share",
+          "source_order": 19
+        },
+        "m4a_u07_interrupted_even_match_prize_share": {
+          "examples": [
+            2101981
+          ],
+          "operation": "m4a_u07_interrupted_even_match_prize_share",
+          "source_order": 20
+        },
+        "m4a_u07_at_least_one_success_formula_and_threshold": {
+          "examples": [
+            2101976
+          ],
+          "operation": "m4a_u07_at_least_one_success_formula_and_threshold",
+          "source_order": 21
+        },
+        "m4a_u07_consecutive_success_threshold": {
+          "examples": [
+            2101982
+          ],
+          "operation": "m4a_u07_consecutive_success_threshold",
+          "source_order": 22
+        }
+      }
+    },
+    "gh_BayesTheorem": {
+      "basic": {
+        "m4a_u07_total_probability_and_bayes_machines": {
+          "examples": [
+            2101991
+          ],
+          "operation": "m4a_u07_total_probability_and_bayes_machines",
+          "source_order": 23
+        },
+        "m4a_u07_bayes_group_multiple_choice": {
+          "examples": [
+            2101993
+          ],
+          "operation": "m4a_u07_bayes_group_multiple_choice",
+          "source_order": 24
+        }
+      },
+      "advanced": {
+        "m4a_u07_screening_positive_probability_and_bayes": {
+          "examples": [
+            2101992
+          ],
+          "operation": "m4a_u07_screening_positive_probability_and_bayes",
+          "source_order": 25
+        },
+        "m4a_u07_screening_negative_bayes": {
+          "examples": [
+            2101994
+          ],
+          "operation": "m4a_u07_screening_negative_bayes",
+          "source_order": 26
+        }
+      }
+    },
+    "gh_ReviewOfProbability": {
+      "basic": {
+        "m4a_u07_objective_and_subjective_probability_multiple_choice": {
+          "examples": [
+            2101999
+          ],
+          "operation": "m4a_u07_objective_and_subjective_probability_multiple_choice",
+          "source_order": 27
+        }
+      },
+      "advanced": {}
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101965,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "mastery_type": "m4a_u07_assessment_conditional_probability_symmetry_statement",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "7習題 觀念澄清1",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101966,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_intersection_product_statement",
+      "mastery_type": "m4a_u07_assessment_intersection_product_statement",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "7習題 觀念澄清2",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101983,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "mastery_type": "m4a_u07_assessment_independence_and_exclusion_statement",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "7習題 觀念澄清3",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101995,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_partition_probability_statement",
+      "mastery_type": "m4a_u07_assessment_partition_probability_statement",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "7習題 觀念澄清4",
+      "category": "independent_true_false",
+      "fixed_original": false
+    },
+    {
+      "example": 2101967,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_conditional_probability_two_dice",
+      "mastery_type": "m4a_u07_assessment_conditional_probability_two_dice",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "7習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101968,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "mastery_type": "m4a_u07_assessment_two_conditional_probabilities_from_fractions",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "7習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101969,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "mastery_type": "m4a_u07_assessment_conditional_probabilities_with_complements",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "7習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101970,
+      "skill": "gh_ConditionalProbability",
+      "type": "m4a_u07_assessment_bag_transfer_probability",
+      "mastery_type": "m4a_u07_assessment_bag_transfer_probability",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "7習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101984,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independent_events_multiple_choice",
+      "mastery_type": "m4a_u07_assessment_independent_events_multiple_choice",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "7習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101985,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independent_events_three_probabilities",
+      "mastery_type": "m4a_u07_assessment_independent_events_three_probabilities",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "7習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101986,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_match_win_given_previous_wins",
+      "mastery_type": "m4a_u07_assessment_match_win_given_previous_wins",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "7習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101987,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "mastery_type": "m4a_u07_assessment_expected_prize_per_correct_answer",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "7習題 基礎題8",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101996,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_bayes_supplier_probability",
+      "mastery_type": "m4a_u07_assessment_bayes_supplier_probability",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "7習題 基礎題9",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101988,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "mastery_type": "m4a_u07_assessment_mutually_exclusive_and_independent_cases",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "7習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101989,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_independent_probability_from_neither",
+      "mastery_type": "m4a_u07_assessment_independent_probability_from_neither",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "7習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101990,
+      "skill": "gh_IndependentEvents",
+      "type": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "mastery_type": "m4a_u07_assessment_figure_drawing_with_and_without_replacement",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "7習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2101997,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_bayes_disease_type",
+      "mastery_type": "m4a_u07_assessment_bayes_disease_type",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "7習題 進階題13",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2101998,
+      "skill": "gh_BayesTheorem",
+      "type": "m4a_u07_assessment_inverse_bayes_percentage",
+      "mastery_type": "m4a_u07_assessment_inverse_bayes_percentage",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "7習題 進階題14",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_ConditionalProbability": {
+      "source_count": 16,
+      "learning_problem_types": 10,
+      "basic_problem_types": 6,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 10,
+      "assessment_positions": 6,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_IndependentEvents": {
+      "source_count": 20,
+      "learning_problem_types": 12,
+      "basic_problem_types": 6,
+      "advanced_problem_types": 6,
+      "mastery_denominator": 12,
+      "assessment_positions": 8,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_BayesTheorem": {
+      "source_count": 8,
+      "learning_problem_types": 4,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 4,
+      "assessment_positions": 4,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_ReviewOfProbability": {
+      "source_count": 1,
+      "learning_problem_types": 1,
+      "basic_problem_types": 1,
+      "advanced_problem_types": 0,
+      "mastery_denominator": 1,
+      "assessment_positions": 0,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  }
+}
