@@ -694,7 +694,9 @@ _U04_FIRST_HINT_REQUEST = (
 
 
 def _install_u04_phase(owner, uid, *, shaped=False):
+    from core.domain.promoted.math3a_u04_superposition.domain import CHECKER
     from core.domain.promoted.math3a_u04_superposition.candidates import source_contracts
+    from core.practice_question_store import slim_payload_for_store
 
     q = source_contracts.build("b1", 3)
     q.update(
@@ -708,6 +710,9 @@ def _install_u04_phase(owner, uid, *, shaped=False):
         r"(1) \(y=3\cos\left(x+\frac{\pi}{3}\right)\)." if shaped else
         r"(1) \(y=-2\sqrt{3}\sin x+2\cos x\)."
     ) + "\n" + r"(2) \(y=-\sin x-\cos x\)."
+    q["answer_contract"]["checker_key"] = CHECKER
+    q = slim_payload_for_store(q, skill_id=q["skill_id"], question_uid=uid)
+    assert "source_kind" not in q and "tutor_hints" not in q
     _STORE[f"sid:{owner}"] = {uid: q}
     return q
 

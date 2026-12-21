@@ -1956,8 +1956,7 @@ def _math3a_u04_phase_starter(question, user_question, *, teaching_round, studen
     """Ground a verified U04 phase first hint in the *displayed* expression."""
     if teaching_round != 1 or student_work or recognition_incomplete or has_diagnosis:
         return None
-    if (question.get("source_kind") != "gencode_promoted"
-            or question.get("skill_id") != "gh_SineAndCosineFunctionSuperposition"
+    if (question.get("skill_id") != "gh_SineAndCosineFunctionSuperposition"
             or question.get("problem_type_id") not in {
                 "m3a_u04_positive_phase", "m3a_u04_negative_phase", "m3a_u04_b1",
             }):
@@ -1976,8 +1975,12 @@ def _math3a_u04_phase_starter(question, user_question, *, teaching_round, studen
     if not is_verified_question(question):
         return None
     contract = question.get("answer_contract") or {}
+    from core.domain.promoted.math3a_u04_superposition.domain import CHECKER
+
+    # The trusted store keeps the verified answer contract, not public source
+    # labels or optional generator-provided hint copy.
     parts = contract.get("parts") or []
-    if not parts or any(part.get("checker") != "sine_form" for part in parts):
+    if contract.get("checker_key") != CHECKER or not parts or any(part.get("checker") != "sine_form" for part in parts):
         return None
     equations = re.findall(r"\\\(\s*y\s*=\s*(.*?)\\\)", question.get("question_text") or "", re.S)
     if len(equations) != len(parts):
@@ -1998,12 +2001,9 @@ def _math3a_u04_phase_starter(question, user_question, *, teaching_round, studen
             "\u4f60\u5148\u627e\u51fa\u4fc2\u6578\uff0c\u4e0d\u7528\u6025\u8457\u7b97\u503c\u3002"
         )
     elif sorted(trig) == ["cos", "sin"]:
-        hints = question.get("tutor_hints")
-        if not isinstance(hints, list) or not hints or hints[0] != _MATH3A_U04_COEFFICIENT_HINT:
-            return None
         reply = (
             "\u5148\u628a\u6b63\u5f26\u9805\u548c\u9918\u5f26\u9805\u524d\u9762\u7684\u4fc2\u6578\u5206\u958b\u5708\u8d77\u4f86\u3002"
-            + hints[0] +
+            + _MATH3A_U04_COEFFICIENT_HINT +
             "\u4f60\u53ef\u4ee5\u5148\u628a\u5e73\u65b9\u548c\u5beb\u51fa\u4f86\uff0c\u4e0d\u7528\u7b97\u51fa\u7d50\u679c\u3002"
         )
     else:
