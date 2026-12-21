@@ -353,6 +353,23 @@ def complete_display(parts, answer, extra_text=None):
     return "；".join(pieces)
 
 
+def _signed_terms(*terms):
+    """TeX for known integral coefficients, without redundant 0 or 1 terms."""
+    pieces = []
+    for coefficient, symbol in terms:
+        if not coefficient:
+            continue
+        sign = "-" if coefficient < 0 else ("+" if pieces else "")
+        magnitude = abs(coefficient)
+        factor = "" if magnitude == 1 and symbol else ft(magnitude)
+        pieces.append(sign + factor + symbol)
+    return "".join(pieces) or "0"
+
+
+def _line_terms(x, y, constant=0):
+    return _signed_terms((x, "x"), (y, "y"), (constant, ""))
+
+
 def _content(key, seed):
     original = seed == 0
     extra = {}
@@ -456,23 +473,16 @@ def _content(key, seed):
         value, length = domain.combination_dot_and_length(la, lb, deg, p, q, r, s, lp, lq)
         if original:
             stem = ORIGINAL[key]
-        elif key == "ex4":
-            stem = (
-                rf"已知 \(\left | {{ \vec{{a}} }} \right |={la},\ \left | {{ \vec{{b}} }} \right |={lb}\)，且 \(\vec{{a}}\) 與 \(\vec{{b}}\) 的夾角為{deg}°，求下列各值："
-                rf"\n(1)\(\left ( {{ {p}\vec{{a}}+{q}\vec{{b}} }} \right )\ \centerdot \ \left ( {{ {r}\vec{{a}}{s}\vec{{b}} }} \right )\)。 "
-                rf"(2)\(\left | {{ {lp}\vec{{a}}{lq}\vec{{b}} }} \right |\)。"
-            )
         else:
+            a, b = r"\vec{a}", r"\vec{b}"
+            left = _signed_terms((p, a), (q, b))
+            right = _signed_terms((r, a), (s, b))
+            norm = _signed_terms((lp, a), (lq, b))
             stem = (
                 rf"已知 \(\left | {{ \vec{{a}} }} \right |={la},\ \left | {{ \vec{{b}} }} \right |={lb}\)，且 \(\vec{{a}}\) 與 \(\vec{{b}}\) 的夾角為{deg}°，求下列各值："
-                rf"\n(1)\(\left ( {{ {p}\vec{{a}}+{q}\vec{{b}} }} \right )\ \centerdot \ \left ( {{ {r}\vec{{a}}{s:+d}\vec{{b}} }} \right )\)。 "
-                rf"(2)\(\left | {{ {lp}\vec{{a}}+{lq}\vec{{b}} }} \right |\)。"
-            )
-        if not original and key == "ex4":
-            stem = (
-                rf"已知 \(\left | {{ \vec{{a}} }} \right |={la},\ \left | {{ \vec{{b}} }} \right |={lb}\)，且 \(\vec{{a}}\) 與 \(\vec{{b}}\) 的夾角為{deg}°，求下列各值："
-                rf"\n(1)\(\left ( {{ {p}\vec{{a}}+{q}\vec{{b}} }} \right )\ \centerdot \ \left ( {{ {r}\vec{{a}}{s:+d}\vec{{b}} }} \right )\)。 "
-                rf"(2)\(\left | {{ {lp}\vec{{a}}{lq:+d}\vec{{b}} }} \right |\)。"
+                "\n"
+                rf"(1)\(\left ( {{ {left} }} \right )\ \centerdot \ \left ( {{ {right} }} \right )\)。 "
+                rf"(2)\(\left | {{ {norm} }} \right |\)。"
             )
         spec = [num("dot", "(1) 內積", value), num("length", "(2) 長度", length)]
         return stem, spec, ["下一步：把內積展開成各向量自身的內積與兩向量的內積；求長度時先算平方，最後再開平方。"], [
@@ -524,7 +534,7 @@ def _content(key, seed):
             raise ValueError("perpendicular parameter must have a unique solution")
         k = -Fraction(ay * constant, coefficient)
         stem = ORIGINAL[key] if original else (
-            rf"已知 \(\vec{{a}}=\left ( {{ k,\ {ay} }} \right )\) 與 \(\vec{{b}}=\left ( {{ {bx},\ {ck}k{constant:+d} }} \right )\) 垂直，求實數k的值。"
+            rf"已知 \(\vec{{a}}=\left ( {{ k,\ {ay} }} \right )\) 與 \(\vec{{b}}=\left ( {{ {bx},\ {_signed_terms((ck, 'k'), (constant, ''))} }} \right )\) 垂直，求實數k的值。"
         )
         return stem, [num("k", "k", k)], ["下一步：把兩個向量垂直寫成對應分量乘積之和等於零，再解出參數。"], [
             rf"由內積為零整理得 \(k={ft(k)}\)。"
@@ -648,7 +658,7 @@ def _content(key, seed):
         x = Fraction(target) / (cx + cy * slope)
         y = slope * x
         stem = ORIGINAL[key] if original else (
-            rf"已知實數 \(x,\ y\) 滿足 \({cx}x{cy:+d}y={target}\)，求 \({wx}x ^ {{ 2 }} +{wy}y ^ {{ 2 }}\) 的最小值，及此時 \(x,\ y\) 的值。"
+            rf"已知實數 \(x,\ y\) 滿足 \({_line_terms(cx, cy)}={target}\)，求 \({_signed_terms((wx, 'x^{2}'), (wy, 'y^{2}'))}\) 的最小值，及此時 \(x,\ y\) 的值。"
         )
         spec = [num("minimum", "最小值", minimum), num("x", "此時 x", x), num("y", "此時 y", y)]
         return stem, spec, ["下一步：把目標式的兩項分別看成平方，配上能使線性限制出現的另一組係數，再用柯西不等式。"], [
@@ -667,9 +677,9 @@ def _content(key, seed):
         if original:
             stem = ORIGINAL[key]
         elif key == "q8":
-            stem = rf"已知 \(x,\ y\) 為實數，且 \(x ^ {{ 2 }} +y ^ {{ 2 }}={radius_sq}\)，求 \({cx}x{cy:+d}y{constant:+d}\) 的最大值與最小值。"
+            stem = rf"已知 \(x,\ y\) 為實數，且 \(x ^ {{ 2 }} +y ^ {{ 2 }}={radius_sq}\)，求 \({_line_terms(cx, cy, constant)}\) 的最大值與最小值。"
         else:
-            stem = rf"已知實數 \(x,\ y\) 滿足 \(x ^ {{ 2 }} +y ^ {{ 2 }}={radius_sq}\)，求 \({cx}x{cy:+d}y\) 的最大值與最小值，及此時 \(x,\ y\) 的值。"
+            stem = rf"已知實數 \(x,\ y\) 滿足 \(x ^ {{ 2 }} +y ^ {{ 2 }}={radius_sq}\)，求 \({_line_terms(cx, cy)}\) 的最大值與最小值，及此時 \(x,\ y\) 的值。"
         spec = [num("maximum", "最大值", maximum), num("minimum", "最小值", minimum)]
         if with_points:
             spec += [coord("max_point", "最大值時的 (x, y)", max_point), coord("min_point", "最小值時的 (x, y)", min_point)]
@@ -716,7 +726,7 @@ def _content(key, seed):
                 rf"({index})\(\overrightarrow{{n_{{{index}}}}}=\left ( {{ {candidate[0]},\ {candidate[1]} }} \right )\)"
                 for index, candidate in enumerate(candidates, 1)
             )
-            stem = rf"設直線 \(L\, :\, {normal[0]}x{normal[1]:+d}y+4=0\)。下列哪些向量可為L的法向量？\n" + options
+            stem = rf"設直線 \(L\, :\, {_line_terms(*normal, 4)}=0\)。下列哪些向量可為L的法向量？" + "\n" + options
         return stem, [multi("choice", "可為法向量的選項", chosen)], [
             "下一步：由直線方程式的 x、y 係數讀出一個法向量，再檢查各選項是否為它的非零倍數，反向也可以。"
         ], [rf"與係數向量平行的非零向量都可為法向量，選項為 {'、'.join(chosen)}。"], {}
@@ -728,7 +738,7 @@ def _content(key, seed):
             if key == "ex13":
                 table = [((3, 1), (2, -1)), ((1, 1), (1, 0)), ((1, 0), (0, 1)), ((2, 1), (-1, 2))]
                 n1, n2 = _pick(table, seed)
-                stem = rf"求兩直線 \(L_{{1}}\, :\, {n1[0]}x{n1[1]:+d}y-3=0\) 與 \(L_{{2}}\, :\, {n2[0]}x{n2[1]:+d}y+1=0\) 的夾角。"
+                stem = rf"求兩直線 \(L_{{1}}\, :\, {_line_terms(*n1, -3)}=0\) 與 \(L_{{2}}\, :\, {_line_terms(*n2, 1)}=0\) 的夾角。"
             else:
                 pr16_table = [
                     (r"\sqrt{3}x+y-1=0", r"x+\sqrt{3}y+2=0", ("60°", "120°"),
@@ -738,7 +748,7 @@ def _content(key, seed):
                 ]
                 first, second, variant_angles, normals, cosine = _pick(pr16_table, seed)
                 stem = (
-                    rf"求兩直線 \(L_{{1}} \,\:\ \,\:{first}\) 與 \(L_{{2}} \,\:\ \,\:{second}\) 的夾角。"
+                    rf"求兩直線 \(L_{{1}}\, :\, {first}\) 與 \(L_{{2}}\, :\, {second}\) 的夾角。"
                 )
         if key == "ex13":
             if original:
@@ -908,8 +918,8 @@ def _content(key, seed):
         n1, n2 = _P(*n1), _P(*n2)
         values = domain.line_angle_cosines(n1, n2)
         stem = ORIGINAL[key] if original else (
-            rf"設 \(\theta\) 為兩直線 \(L_{{1}}\, :\, {ft(n1[0])}x{ft(n1[1]) if n1[1] < 0 else '+' + ft(n1[1])}y+2=0\) 與 "
-            rf"\(L_{{2}}\, :\, {ft(n2[0])}x{ft(n2[1]) if n2[1] < 0 else '+' + ft(n2[1])}y+3=0\) 的一個夾角，求 \(cos\theta\) 的值（兩解）。"
+            rf"設 \(\theta\) 為兩直線 \(L_{{1}}\, :\, {_line_terms(*n1, 2)}=0\) 與 "
+            rf"\(L_{{2}}\, :\, {_line_terms(*n2, 3)}=0\) 的一個夾角，求 \(\cos\theta\) 的值（兩解）。"
         )
         return stem, [number_set("cosines", "cos θ 的兩解", values)], [
             "下一步：用法向量的內積除以兩法向量的長度；兩直線的兩個夾角互補，其餘弦互為相反數，兩個值都要寫出。"

@@ -118,3 +118,24 @@ def test_every_true_false_variant_against_visible_stem_not_rubric(source_binding
         assert grade_local(q,"○" if truth else "×")[0]
         assert not grade_local(q,"×" if truth else "○")[0]
     assert seen=={False,True}
+
+
+def test_variant_stems_keep_textbook_math_not_generator_notation(source_binding):
+    for pin in COVERAGE["sources"].values():
+        if pin["manual"]:
+            continue
+        sid=pin["local_key"]
+        original=source_binding.row(int(sid))["problem_text"]
+        assert source_binding.build_local(sid,0)["question_text"]==original
+        for seed in range(1, 40):
+            q=source_binding.build_local(sid,seed)
+            if q.get("fixed_original"):
+                assert q["question_text"]==original
+                continue
+            assert r"\n" not in q["question_text"], (sid,seed)
+            assert not re.search(r"[+-]\s*[+-]",q["question_text"]), (sid,seed)
+            assert not re.search(r"(?<![0-9A-Za-z])0[xyk]",q["question_text"]), (sid,seed)
+    q3=source_binding.build_local("2101684",3)["question_text"]
+    assert "\n(1)" in q3 and r"2\vec{a}-\vec{b}" in q3
+    assert r"x+2=0" in source_binding.build_local("2101690",3)["question_text"]
+    assert r"求 \(y+3\)" in source_binding.build_local("2101689",3)["question_text"]
