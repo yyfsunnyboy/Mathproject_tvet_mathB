@@ -1433,6 +1433,73 @@
         "隨堂練習19": "例題17"
       },
       "taxonomy_note": "Place 54 true source positions under the four taught operations. The chapter has 18 questions; Excel replication within Q5 is reference practice, not an extra slot. The separate data table section has explanations only."
+    },
+    {
+      "id": "general_math4a_u10_matrix_applications_exact_20261222",
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元10 矩陣的應用",
+      "section": "10.矩陣的應用",
+      "confirmed_by": "independent_u10_exact_word_pdf_source_audit",
+      "exact_source": {
+        "publisher": "longteng",
+        "count": 37,
+        "docx_sha256": "d5980bd12d212956a9523561762e6377f4d8b5f03377bdd12c2fbfbc64611a8b",
+        "pdf_sha256": "db17f1e5c4e37c254faca3f73679bee92ff983a513b5ada83490782d8c1ff9b5"
+      },
+      "titles": {
+        "例題1": "gh_LinearTransformationsOnAPlane",
+        "隨堂練習1": "gh_LinearTransformationsOnAPlane",
+        "例題2": "gh_LinearTransformationsOnAPlane",
+        "隨堂練習2": "gh_LinearTransformationsOnAPlane",
+        "例題3": "gh_LinearTransformationsOnAPlane",
+        "隨堂練習3": "gh_LinearTransformationsOnAPlane",
+        "例題4": "gh_ImportantLinearTransformations",
+        "隨堂練習4": "gh_ImportantLinearTransformations",
+        "例題5": "gh_ImportantLinearTransformations",
+        "隨堂練習5": "gh_ImportantLinearTransformations",
+        "例題6": "gh_ImportantLinearTransformations",
+        "隨堂練習6": "gh_ImportantLinearTransformations",
+        "例題7": "gh_ImportantLinearTransformations",
+        "隨堂練習7": "gh_ImportantLinearTransformations",
+        "例題8": "gh_ImportantLinearTransformations",
+        "例題9": "gh_AreaRatioOfLinearTransformations",
+        "隨堂練習8": "gh_AreaRatioOfLinearTransformations",
+        "例題10": "gh_TransitionMatrices",
+        "例題11": "gh_TransitionMatrices",
+        "隨堂練習9": "gh_TransitionMatrices",
+        "例題12": "gh_TransitionMatrices",
+        "隨堂練習10": "gh_TransitionMatrices",
+        "10習題 觀念澄清1": "gh_ImportantLinearTransformations",
+        "10習題 觀念澄清2": "gh_ImportantLinearTransformations",
+        "10習題 觀念澄清3": "gh_AreaRatioOfLinearTransformations",
+        "10習題 觀念澄清4": "gh_TransitionMatrices",
+        "10習題 基礎題1": "gh_LinearTransformationsOnAPlane",
+        "10習題 基礎題2": "gh_LinearTransformationsOnAPlane",
+        "10習題 基礎題3": "gh_ImportantLinearTransformations",
+        "10習題 基礎題4": "gh_ImportantLinearTransformations",
+        "10習題 基礎題5": "gh_AreaRatioOfLinearTransformations",
+        "10習題 基礎題6": "gh_TransitionMatrices",
+        "10習題 基礎題7": "gh_TransitionMatrices",
+        "10習題 進階題8": "gh_ImportantLinearTransformations",
+        "10習題 進階題9": "gh_ImportantLinearTransformations",
+        "10習題 進階題10": "gh_ImportantLinearTransformations",
+        "10習題 進階題11": "gh_TransitionMatrices"
+      },
+      "standalone_practices": [],
+      "linked_examples": {
+        "隨堂練習1": "例題1",
+        "隨堂練習2": "例題2",
+        "隨堂練習3": "例題3",
+        "隨堂練習4": "例題4",
+        "隨堂練習5": "例題5",
+        "隨堂練習6": "例題6",
+        "隨堂練習7": "例題7",
+        "隨堂練習8": "例題9",
+        "隨堂練習9": "例題11",
+        "隨堂練習10": "例題12"
+      },
+      "taxonomy_note": "技能歸屬為平面線性變換8、重要線性變換16、面積比4、轉移矩陣9。觀念澄清各回真正技能；不動跨冊的綜合習題關聯。章末四是非、十一習題，保持各小題。"
     }
   ]
 }

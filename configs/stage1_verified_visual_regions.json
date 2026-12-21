@@ -6673,6 +6673,165 @@
           "problem_text_repair": "(1) 已知二階方陣A滿足\n\\(A\\left[ \\begin{array}{c} 7 \\\\ 3 \\end{array} \\right]=\\left[ \\begin{array}{c} 2 \\\\ 1 \\end{array} \\right]\\) 且 \\(A\\left[ \\begin{array}{c} 9 \\\\ 4 \\end{array} \\right]=\\left[ \\begin{array}{c} 1 \\\\ 5 \\end{array} \\right]\\)，求 \\(A\\)。\n(2) 承第一小題，已知 \\(A=\\left[\\begin{array}{cc}2&1\\\\1&5\\end{array}\\right]\\left[\\begin{array}{cc}a&c\\\\b&d\\end{array}\\right]\\)，求 \\(a,b,c,d\\) 的值。"
         }
       }
+    },
+    {
+      "pdf_sha256": "db17f1e5c4e37c254faca3f73679bee92ff983a513b5ada83490782d8c1ff9b5",
+      "docx_sha256": "d5980bd12d212956a9523561762e6377f4d8b5f03377bdd12c2fbfbc64611a8b",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元10 矩陣的應用",
+      "section": "10.矩陣的應用",
+      "publisher": "longteng",
+      "verified_by": "Independent Math4A U10 Word/PDF source audit",
+      "verified_on": "2026-12-22",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "隨堂練習4": [
+          {
+            "page": 9,
+            "bbox": [
+              408,
+              582,
+              518,
+              682
+            ],
+            "why": "只保留原三角形 OPQ 與空白格線；不附 O′P′Q′ 解答圖。"
+          }
+        ],
+        "隨堂練習5": [
+          {
+            "page": 11,
+            "bbox": [
+              411,
+              620,
+              518,
+              729
+            ],
+            "why": "正八邊形有 A(4,2)、O、B、C，不是上一題解答圖。"
+          }
+        ],
+        "隨堂練習6": [
+          {
+            "page": 13,
+            "bbox": [
+              398,
+              104,
+              510,
+              260
+            ],
+            "why": "矩形給定形狀、四點標記與座標軸；不包含解說或所求坐標。"
+          }
+        ],
+        "10習題 進階題10": [
+          {
+            "page": 30,
+            "bbox": [
+              420,
+              345,
+              529,
+              455
+            ],
+            "why": "正三角形與中心 O；保留 P、Q、R 和象限，沒有解答。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "隨堂練習4": {
+          "page": 9,
+          "stem_sha256": "60189e779db13c6ae2eaa1a4cf89d77829f99fc3e5aff1f9be194b1fceb7dc05",
+          "why": "只保留原三角形 OPQ 與空白格線；不附 O′P′Q′ 解答圖。",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reason": "只自動評分第 (2) 小題。",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "drawing",
+                "auto_grade": false
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "3:1"
+              }
+            ]
+          }
+        },
+        "隨堂練習5": {
+          "page": 11,
+          "stem_sha256": "ff56c8646af319c3113bef066430eb3d2a56e5f0c7ba91d6cdb5c5c5d79e03f7",
+          "why": "正八邊形有 A(4,2)、O、B、C，不是上一題解答圖。"
+        },
+        "隨堂練習6": {
+          "page": 13,
+          "stem_sha256": "a378a33aec3540a63b1d7c3cc74aafa75b7082653a085166ca92c78fdc8848de",
+          "why": "矩形給定形狀、四點標記與座標軸；不包含解說或所求坐標。"
+        },
+        "10習題 進階題10": {
+          "page": 30,
+          "stem_sha256": "597787bf1d01ca1c728afa95834eb658b8c26f6591a57b9d43c9dee9fcd88907",
+          "why": "正三角形與中心 O；保留 P、Q、R 和象限，沒有解答。"
+        },
+        "例題5": {
+          "page": 11,
+          "stem_sha256": "c2b218c80312a51e49f2f95cd0d2f8e2d906d2dc28df3802fd1f19b1c2467554",
+          "why": "例題5 題面只給 O、P 兩點；前一張含答案的圖是解法，誤歸此題的另一張圖屬隨堂5。",
+          "misattributed_pictures": [
+            "3ca5585744300d1e1ac72eab9a96c601fb76f1c28186f11de821c8ddd9069c0c"
+          ]
+        },
+        "10習題 進階題9": {
+          "page": 30,
+          "stem_sha256": "436c43d4d7a8cca523ffc3b5ddc3bb1c996fb080b41460a2f739e1e0ca1fa5c2",
+          "why": "圓方程與逆時針120°條件完備；所辨認的圖片是下一題正三角形，不可先給。",
+          "misattributed_pictures": [
+            "3d036d913d3eccad3cb53c123008070bfcbc838a2e78632f989eba3316fa6cc0"
+          ]
+        },
+        "隨堂練習9": {
+          "page": 24,
+          "stem_sha256": "ffec60e1ed20ed9ccc1793363c7be1469b87b8d5b89378123d43493b52b8ea0d",
+          "why": "員工輪調原題的 15%、35%、50% 全由題幹給定；裁到的是同頁的教學版面，不可附為題圖。依教學次序對應例題11。",
+          "misattributed_pictures": [
+            "fb7b685ec7a70ba5dc43f738b374e3e9cc74a08b9e89fb3947be9b66fe3d38ed"
+          ],
+          "misattributed_pdf_assets": [
+            "e953ff97eae5f6083f8f34de39ac1cf588fa19e2197388823099d9c878e4cea1"
+          ],
+          "reviewed_linked_example": "例題11"
+        },
+        "隨堂練習10": {
+          "page": 27,
+          "stem_sha256": "b702ef0df0c58f07f7bf21a240dd4fe39b1019737ba46623a8408b7783a8cc5f",
+          "why": "開車與不開車的穩定比例原題完全由文字給定；前方的矩陣內容屬例題12解析，不附圖。",
+          "misattributed_pictures": [
+            "dd711122accc1d50d8d5af536a22fcf58dea3d316770c27d3411096848635d5b"
+          ],
+          "reviewed_linked_example": "例題12"
+        },
+        "例題10": {
+          "page": 22,
+          "stem_sha256": "e69fe395260d23244716f6e67245de638d7ec4c9e7c1a7ea228178dda34fa589",
+          "why": "第20–21頁的市區／郊區遷移矩陣是先備給定，不是例題答案；在第22頁題面補回，以便獨立作答。",
+          "problem_text_repair": "每年市區、郊區的人口比例依轉移矩陣 \\(A=\\left[\\begin{array}{cc}0.9&0.2\\\\0.1&0.8\\end{array}\\right]\\) 變化。以市區、郊區為順序，欄代表本期、列代表下一期。已知目前市區與郊區人口的比例分別為70％與30％。\n(1) 求一年後市區與郊區人口的比例。\n(2) 求兩年後市區與郊區人口的比例。",
+          "stem_repair_resolves_dependency": true
+        },
+        "例題12": {
+          "page": 26,
+          "stem_sha256": "39c76266f850ff93520a1f989a2c9b38a3ea588d237220c25f0cd43ac48738bb",
+          "why": "第26及27頁題目、跨頁解答均完整；打地鼠插圖只是裝飾。正規化 Word 舊圈號，不變動四選項或三小題。",
+          "problem_text_repair": "一款打地鼠手機遊戲，初始關卡只有甲、乙兩個洞，地鼠每次只從一個洞冒出，且下次再從此洞冒出的機率是 \\(\\frac { 1 } { 3 }\\)，從另一個洞冒出的機率為 \\(\\frac { 2 } { 3 }\\)。已知地鼠第一次從甲洞冒出，且令 \\(a_{ n } ,\\ b_{ n }\\) 分別代表地鼠第 \\(n\\) 次從甲、乙兩洞冒出的機率。試回答下列問題。\n(1)下列哪一個選項表示 \\(\\left ( { a_{ 1 } ,b_{ 1 } } \\right )\\)？（單選）\n①\\(\\left ( { 0,1 } \\right )\\) ②\\(\\left ( { 1,0 } \\right )\\) ③\\(\\left ( { \\frac { 1 } { 3 },\\frac { 2 } { 3 } } \\right )\\) ④\\(\\left ( { \\frac { 2 } { 3 },\\frac { 1 } { 3 } } \\right )\\)。\n(2)若轉移矩陣 \\(A\\) 滿足 \\(\\left[ \\begin{array}{c} a_{ n+1 } \\\\ b_{ n+1 } \\end{array} \\right]=A\\left[ \\begin{array}{c} a_{ n } \\\\ b_{ n } \\end{array} \\right]\\)，則 \\(A=\\)________。\n(3)已知當遊戲長時間持續玩下去時，地鼠每次從甲洞出現的機率會趨近於定值k，求k的值。"
+        },
+        "隨堂練習8": {
+          "page": 19,
+          "stem_sha256": "f70e630c9cc3afdd861073c40393a3f82fe79ea202ac5815f2ebfd5c818ba47c",
+          "why": "已知比例、向量端點及矩陣皆一併保留，無需抽換原圖；對應例題9。",
+          "reviewed_linked_example": "例題9"
+        }
+      }
     }
   ]
 }
