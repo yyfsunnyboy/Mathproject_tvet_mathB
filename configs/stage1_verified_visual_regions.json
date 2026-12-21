@@ -3000,6 +3000,405 @@
           "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
         }
       }
+    },
+    {
+      "pdf_sha256": "b6fbea8302fe3a8e8469bff32f0d4ae79a8ef5d1a16269e37094c7a361bc5c67",
+      "docx_sha256": "48dd23c246aa2d506400dd65648da30d02b14a4e3805ac0521150b7d9018eeb9",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元2 空間向量的坐標表示法",
+      "section": "2.空間向量的坐標表示法",
+      "verified_by": "independent_math4a_u02_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題1": [
+          {
+            "page": 3,
+            "bbox": [
+              403,
+              430,
+              520,
+              558
+            ],
+            "why": "Cuboid with origin O and vertices A, B, C, P, Q, R, S and the coordinate axes; excludes the question text and solution."
+          }
+        ],
+        "隨堂練習1": [
+          {
+            "page": 4,
+            "bbox": [
+              348,
+              107,
+              518,
+              251
+            ],
+            "why": "Cuboid with labeled vertices and coordinates D(3,-4,0) and F(0,-4,2); retains D and G. The upper-left fragment of the stem text, 點，, is removed.",
+            "erase_boxes": [
+              [
+                344,
+                116,
+                368,
+                135
+              ]
+            ]
+          }
+        ],
+        "例題2": [
+          {
+            "page": 5,
+            "bbox": [
+              398,
+              246,
+              515,
+              370
+            ],
+            "why": "Cube with vertices A through H and coordinates of A and B; excludes the question text and solution."
+          }
+        ],
+        "隨堂練習5": [
+          {
+            "page": 9,
+            "bbox": [
+              382,
+              106,
+              516,
+              214
+            ],
+            "why": "Cuboid with vertices O, A, B, C, P, Q, R, S and coordinate axes."
+          }
+        ],
+        "例題10": [
+          {
+            "page": 17,
+            "bbox": [
+              377,
+              108,
+              514,
+              200
+            ],
+            "why": "Star-chart illustration naming 北極星, 天樞 and 天璇; excludes the solution diagram and question text."
+          }
+        ],
+        "隨堂練習11": [
+          {
+            "page": 17,
+            "bbox": [
+              374,
+              510,
+              523,
+              627
+            ],
+            "why": "Park illustration with triangle ABC; excludes the blue frame on the right."
+          }
+        ],
+        "2習題 基礎題1": [
+          {
+            "page": 18,
+            "bbox": [
+              414,
+              390,
+              534,
+              491
+            ],
+            "why": "Cuboid for basic exercise 1 with edge lengths 6, 2 and 4 and labeled vertices."
+          }
+        ],
+        "2習題 進階題11": [
+          {
+            "page": 20,
+            "bbox": [
+              420,
+              248,
+              533,
+              373
+            ],
+            "why": "Cuboid for advanced exercise 11 with diagonal AB, point C and point P."
+          }
+        ],
+        "2習題 進階題13": [
+          {
+            "page": 20,
+            "bbox": [
+              425,
+              487,
+              533,
+              610
+            ],
+            "why": "Cuboid for advanced exercise 13 with K at the center of rectangle CDHG and dashed red segment AK."
+          }
+        ],
+        "隨堂練習10": [
+          {
+            "page": 15,
+            "bbox": [
+              436,
+              630,
+              518,
+              709
+            ],
+            "why": "Parallelogram beside practice 10 with vertices O, A and B; excludes the practice text, the dotted separator and the example 9 solution panels."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "b9c575419363202792ea22d3e66e3c3971b2518758bfb02112c11e481cd11620",
+          "why": "PDF page 3: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題2": {
+          "page": 5,
+          "stem_sha256": "e48d6002a739f6d88cd524e935b0f69b2f25916a26e26fb3b08cad0725f75f7b",
+          "why": "PDF page 5: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題3": {
+          "page": 6,
+          "stem_sha256": "09d30d605d3b8b29346676d3c281c1abd837c72ee786f79a1623e4a229b9e87d",
+          "why": "PDF page 6: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題4": {
+          "page": 7,
+          "stem_sha256": "8eec7ee9e2fe55ea99a3d24e9462c2c69dc01405b45030df16854ccc6f86b27d",
+          "why": "PDF page 7: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題5": {
+          "page": 10,
+          "stem_sha256": "b6fcbc2b1da4b0247449db7f9a21e8e972cf4d2f7bf84db082aefa0564868c4a",
+          "why": "PDF page 10: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題6": {
+          "page": 12,
+          "stem_sha256": "ff8350e8f4d90e4a32376c8afcabf453f11fa3ca22fb27974c532a1f27a6e5e2",
+          "why": "PDF page 12: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題7": {
+          "page": 13,
+          "stem_sha256": "538468e0762a8a02ee553d0151a086f6f7bf92ae3e037b18be195531c0358570",
+          "why": "PDF page 13: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題8": {
+          "page": 14,
+          "stem_sha256": "2efb8c4458ca3e96978bfb2f82c129e4dfa0fd5de75804477f8655b0b67c76d3",
+          "why": "PDF page 14 prints circled equation labels ①, ② and ③ beside the three equations, and refers to ①② and ③ below them. Restore those labels in place of the unresolved private-use character U+F700 from the Wingdings 2 MathType labels.",
+          "detailed_solution_repair": {
+            "previous_sha256": "b3d17946fba59aa743a4cf018b6d6d0a51677fd72c318fcba123db8ef7701cf8",
+            "require_pdf_sha256": true,
+            "text": "因為\\(\\overrightarrow{OP}=x\\overrightarrow{OA}\\ +y\\overrightarrow{OB}\\)，所以\n\\(\\left ( { 1,\\ 5,\\ k } \\right )=x\\left ( { -2,\\ 2,\\ 0 } \\right )+y\\left ( { 3,\\ 6,\\ -3 } \\right )\\)\n\\(=\\left ( { -2x+3y,\\ 2x+6y,\\ -3y } \\right )\\)，\n得聯立方程式\n\\(\\left \\{ \\begin{array}{l} -2x+3y=1\\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad ① \\\\ 2x+6y=5\\ \\ \\,，\\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\ ② \\\\ -3y=k\\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\quad \\ \\ ③ \\end{array} \\right.\\)\n由\\(①②\\)解得\\(x=\\frac { 1 } { 2 },\\ y=\\frac { 2 } { 3 }\\)，代入\\(③\\)，再得\\(k=-2\\)。"
+          }
+        },
+        "例題9": {
+          "page": 15,
+          "stem_sha256": "f7352a6060b8b7b8aa9ccdf358db31c00c26dbd0ccc55ecfa5654aad2340818d",
+          "why": "PDF page 15: the stem of example 9 has no figure. The three panels (1), (2), (3) below it belong to the worked solution and show the requested regions. The Word picture beside practice 10 was associated with example 9 and is excluded. The attached crop of the question text is removed.",
+          "misattributed_pictures": [
+            "9e597247a0fa724a6b5da7d7b0313303bf14bf6aca7311ddf9d015c6b3e9019b"
+          ],
+          "misattributed_pdf_assets": [
+            "6b32b4ff8a1eea4021c2e4b014864371c74b06488147ff349294f1eda1eff96b"
+          ],
+          "response_contract": {
+            "mode": "drawing_reference",
+            "auto_grade": false,
+            "answer_input_type": "handwriting",
+            "reason": "The question asks the student to mark the regions formed by P for each parameter range."
+          }
+        },
+        "例題10": {
+          "page": 17,
+          "stem_sha256": "2475386d9f1530fa852142ddbeedafd6d4d1528a5aa4fe8663263384fb104c5e",
+          "why": "PDF page 17: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習1": {
+          "page": 4,
+          "stem_sha256": "4742c878294dafcb1dd42bd1aaa986a65853f08e098afb4b82ca431a046b9715",
+          "why": "PDF page 4: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習2": {
+          "page": 5,
+          "stem_sha256": "32026888a8ce16c975ab363fa5c9eeed6602f7a0be64948e316a11c77b9513ef",
+          "why": "PDF page 5: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "prompt": "求△ABC的三邊長。"
+              },
+              {
+                "part": 2,
+                "mode": "explanation_reference",
+                "auto_grade": false,
+                "prompt": "說明此三角形為等腰直角三角形。"
+              }
+            ],
+            "reason": "The question asks for the three side lengths and for an explanation that the triangle is isosceles and right-angled."
+          }
+        },
+        "隨堂練習3": {
+          "page": 6,
+          "stem_sha256": "374a69251e8f0351dd32b930552605ed9e0a4c0a45eb20adeb4d78821eb7f327",
+          "why": "PDF page 6: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習4": {
+          "page": 8,
+          "stem_sha256": "dff754303abf43d106bbe77eeddcafdbabcaefa36d98d8a9c998f7cb4e508d63",
+          "why": "PDF page 8: practice 4 contains only coordinate text. The attached crop reproduces the question box and its label, and the Word picture is the concept illustration 圖8 below the practice. Neither is a question figure.",
+          "misattributed_pictures": [
+            "3ee6f2afb7f1a23fd6da46295ececc0d923a2d84de27e3780ed0409bb8ee079b"
+          ],
+          "misattributed_pdf_assets": [
+            "3aff9f0fd33dce5e006f851113a3d6c2fa1226329237b5da0ecf4cb8856c778b"
+          ]
+        },
+        "隨堂練習5": {
+          "page": 9,
+          "stem_sha256": "2cb5e91797b7d5868d8f2d1fe454b925af1c8d1574887e909b8050905ac1115e",
+          "why": "PDF page 9: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習6": {
+          "page": 10,
+          "stem_sha256": "9a1d991f7a3d9dbde7abe06dd7ef84eadc84eef5988adf7a999a9c8a3912bc12",
+          "why": "PDF page 10: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習7": {
+          "page": 12,
+          "stem_sha256": "fe8979afffefe34aa482968a39de665f917568b1db7f014cff926c04e66d1993",
+          "why": "PDF page 12: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習8": {
+          "page": 13,
+          "stem_sha256": "286b3cc00648ad9020bbb7bacf76f957d3080eaf376d378ee8ea5a824f4266dd",
+          "why": "PDF page 13: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習9": {
+          "page": 14,
+          "stem_sha256": "a0083fab2eb1fbe0a580cdb6e9b81d7b4e64033ea0428d3affc398009dca3d23",
+          "why": "PDF page 14: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習10": {
+          "page": 15,
+          "stem_sha256": "6f91599e9406f774707f8a7dc31849e6880e40b2d3c47e4e0c484f60a30188fc",
+          "why": "PDF page 15: practice 10 begins with 承例題9. Restate the checked example 9 givens, nonparallel nonzero vectors OA and OB and OP = x OA + y OB, so the stem is self-contained. The printed parameter intervals remain unchanged. Area ratio is (1 - 1/2) × (1/2 - (-1)) = 3/4. The parallelogram beside the practice is attached; it is not one of the example 9 solution panels.",
+          "problem_text_repair": "設 \\(\\overrightarrow{OA}\\) 與 \\(\\overrightarrow{OB}\\) 為空間中兩個不平行的非零向量，且令\n\\(\\overrightarrow{OP}=x\\overrightarrow{OA}\\ +y\\overrightarrow{OB}\\)。\n若指定範圍為 \\(\\frac { 1 } { 2 }\\le x\\le 1,\\ -1\\le y\\le \\frac { 1 } { 2 }\\)，則所有P點所形成區域的面積是 \\(\\overrightarrow{OA}\\) 與 \\(\\overrightarrow{OB}\\) 決定的平行四邊形面積之多少倍？",
+          "reviewed_linked_example": "例題9",
+          "stem_repair_resolves_dependency": true,
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3/4",
+            "reason": "The region has parameter widths 1/2 and 3/2, so its area is 3/4 of the parallelogram determined by OA and OB."
+          }
+        },
+        "隨堂練習11": {
+          "page": 17,
+          "stem_sha256": "498cbfab7e5fb2c75505a676eadd4a0c81f1747d7818e2b955cc86edb1a71ebf",
+          "why": "PDF page 17: park illustration with triangle ABC belongs to practice 11. It follows example 10 and uses its own coordinates."
+        },
+        "2習題 觀念澄清1": {
+          "page": 18,
+          "stem_sha256": "c9724d42b69db118d7a1f725a689135f6cfe449ce8d93a226e53430600e4074e",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 觀念澄清2": {
+          "page": 18,
+          "stem_sha256": "57cb9adfb5202af3bee91aac5fee7bae9216c134334123b61788bdebb0194fcb",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 觀念澄清3": {
+          "page": 18,
+          "stem_sha256": "898845a0e789e54902187a60c25e17c17873bf5f42f8f495820c7cb444a269b7",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 觀念澄清4": {
+          "page": 18,
+          "stem_sha256": "f6feef1c1944aab71568866a99bf239a12ce9f1871760412778d46d7c2e4886c",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 觀念澄清5": {
+          "page": 18,
+          "stem_sha256": "94c27595e4f505b5b53ae87b0c28210f154274a04b606b5091f9b4f3bbdd934d",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題1": {
+          "page": 18,
+          "stem_sha256": "f334e9d3f29af89308cec336aa3c752f44b1b7eadaadc114972acf7af33c3c4b",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題2": {
+          "page": 18,
+          "stem_sha256": "1e90f7c6492a01eb71e3994df062f1ed80a75d03ae9d6bd64cb3907b25c407c9",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題3": {
+          "page": 18,
+          "stem_sha256": "4e7ca280b255989d830229b2c4208e0167f64796a8eca9d180e9a4c1dedb86f4",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題4": {
+          "page": 18,
+          "stem_sha256": "8cc239f5bc243b783bf37df6ea336d7c8b2ade485b1b0bc1f14b30e0bd798671",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題5": {
+          "page": 19,
+          "stem_sha256": "0e0d2e918326069e511338838b4e0680361c60a66ecf3896b6bbfa1248465875",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題6": {
+          "page": 19,
+          "stem_sha256": "6b72a7148e8a38fa9388171948f146d3726f269b5dbec6676b30a24151e65be6",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題7": {
+          "page": 19,
+          "stem_sha256": "4d7cf99cce01e254f18c13a6edfa30ef76739b502783b61fe32081d24872d8fc",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題8": {
+          "page": 19,
+          "stem_sha256": "0259f94b9aa01e3e660aa53893fd2bfa4c9ea47e453cb154a7d95fdebae0abbf",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 基礎題9": {
+          "page": 19,
+          "stem_sha256": "178fa3b4d5d1227cf3c84dc7aa151d3a45edddb2de8e032f9ab1570eeaaf7d72",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 進階題10": {
+          "page": 20,
+          "stem_sha256": "ab2d85c40dd1680a00b0a3ca0a07cb40f88a7de06fe7841bc3ceace2164ed372",
+          "why": "PDF page 20: advanced exercise 10 has no figure. The Word picture anchored before advanced exercise 11 is that exercise's cuboid.",
+          "misattributed_pictures": [
+            "e7213e49461d2a2e1a1357995d847522ca0534351afee5c8cd8c93bc518bbe0d"
+          ]
+        },
+        "2習題 進階題11": {
+          "page": 20,
+          "stem_sha256": "b2d0aafd9a7253412c3d865e4d1f78df78512b92532de37198de030f2076ed71",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 進階題12": {
+          "page": 20,
+          "stem_sha256": "d3e59e41e5ce58afc23ffb762864ed60a00008e95f7d16c59bc76df17792ac23",
+          "why": "PDF page 20: advanced exercise 12 has no figure. The Word picture between exercises 12 and 13 is the cuboid of advanced exercise 13.",
+          "misattributed_pictures": [
+            "de7a95f475bf9adfcc1acd01a5a0fd4f8a25a5939bdb2254958a463ddc5c402f"
+          ]
+        },
+        "2習題 進階題13": {
+          "page": 20,
+          "stem_sha256": "5fc1a0b37659658336e70cf4ab48d71cdeb953f8c9ce2925146ad6f3d974f786",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "2習題 進階題14": {
+          "page": 20,
+          "stem_sha256": "70cd6b9e92f42ffcaafc932031af602b237bd2f0d1c5ffd5fc61f10e4f1babec",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        }
+      }
     }
   ]
 }

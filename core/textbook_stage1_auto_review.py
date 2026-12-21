@@ -152,6 +152,8 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
                 or hashlib.sha256(current_solution.encode("utf-8")).hexdigest() != solution_repair.get("previous_sha256")
                 or math_fidelity_issues(replacement) or private_use_symbols(replacement)):
             return None
+        if solution_repair.get("require_pdf_sha256") is True and review.get("pdf_sha256") != pdf_hash:
+            return None
     stem_repair = spec.get("problem_text_repair")
     if stem_repair is not None:
         # Unlike inferred normalization, a stem repair changes givens. Both
@@ -246,6 +248,21 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
         _apply_confirmed_linked_example(
             row, notes, _row_label(row), spec["reviewed_linked_example"], review, report
         )
+    if stem_repair and spec.get("stem_repair_resolves_dependency") is True:
+        dependency = notes.get("source_dependency")
+        current_stem = str(getattr(row, "problem_text", "") or "")
+        if isinstance(dependency, dict) and dependency.get("kind") == "continues_example" and not re.search(
+            r"承\s*例題", current_stem
+        ):
+            notes.pop("source_dependency", None)
+            notes["source_dependency_resolution"] = {
+                "previous": dependency,
+                "resolved_by_reviewed_stem_repair": True,
+                "requires_example_data": False,
+                "linked_example": spec.get("reviewed_linked_example"),
+                "source_pdf_sha256": pdf_hash,
+                "source_docx_sha256": docx_hash,
+            }
     response_contract = spec.get("response_contract")
     if isinstance(response_contract, dict) and review.get("pdf_sha256") == pdf_hash:
         notes["source_response_contract"] = {

@@ -1244,9 +1244,10 @@ def crop_pdf_bbox(
     *,
     dpi: int = DEFAULT_DPI,
     pad_pt: float = 4.0,
+    erase_boxes: list[list[float]] | None = None,
 ) -> dict[str, Any]:
     import fitz
-    from PIL import Image
+    from PIL import Image, ImageDraw
 
     dest_path = Path(dest)
     dest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1264,6 +1265,20 @@ def crop_pdf_bbox(
         x1 = min(img.width, x1 + pad)
         y1 = min(img.height, y1 + pad)
         crop = img.crop((x0, y0, x1, y1))
+        if erase_boxes:
+            draw = ImageDraw.Draw(crop)
+            for box in erase_boxes:
+                ex0, ey0, ex1, ey1 = [int(round(float(v) * zoom)) for v in box]
+                left = max(0, ex0 - x0)
+                top = max(0, ey0 - y0)
+                right = min(crop.width - 1, ex1 - x0)
+                bottom = min(crop.height - 1, ey1 - y0)
+                if right > left and bottom > top:
+                    # Use the crop background so a reviewed stem fragment is removed
+                    # without changing the figure that remains inside the same rectangle.
+                    sample_x = min(crop.width - 1, right + 2)
+                    background = crop.getpixel((sample_x, min(crop.height - 1, max(0, top))))
+                    draw.rectangle((left, top, right, bottom), fill=background)
         crop.save(dest_path, format="PNG", optimize=True)
         return {
             "width": crop.width,
@@ -1442,7 +1457,19 @@ def load_visual_region_overrides(
         for spec in specs or []:
             bbox = spec.get("bbox") if isinstance(spec, dict) else None
             if isinstance(bbox, list) and len(bbox) == 4 and int(spec.get("page") or 0) > 0 and bbox[2] > bbox[0] and bbox[3] > bbox[1]:
-                valid.append({"page": int(spec["page"]), "bbox": [float(v) for v in bbox], "why": str(spec.get("why") or "")})
+                item = {"page": int(spec["page"]), "bbox": [float(v) for v in bbox], "why": str(spec.get("why") or "")}
+                erase = spec.get("erase_boxes")
+                if erase is not None:
+                    if not isinstance(erase, list) or not all(
+                        isinstance(box, list) and len(box) == 4
+                        and all(isinstance(v, (int, float)) for v in box)
+                        and box[2] > box[0] and box[3] > box[1]
+                        for box in erase
+                    ):
+                        valid = []
+                        break
+                    item["erase_boxes"] = [[float(v) for v in box] for box in erase]
+                valid.append(item)
         if valid and len(valid) == len(specs):
             out[normalize_question_label(str(label))] = valid
         else:
@@ -1461,7 +1488,10 @@ def apply_visual_region_overrides(matched: list[dict[str, Any]], overrides: dict
         if not specs:
             continue
         row["visual_crops"] = [
-            {"page": sp["page"], "bbox": sp["bbox"], "classification": "required", "visual_type": "diagram", "why": sp["why"]}
+            {
+                "page": sp["page"], "bbox": sp["bbox"], "classification": "required", "visual_type": "diagram", "why": sp["why"],
+                **({"erase_boxes": sp["erase_boxes"]} if sp.get("erase_boxes") else {}),
+            }
             for sp in specs
         ]
         row.update(
@@ -1716,7 +1746,10 @@ def enrich_textbook_examples_with_pdf_visuals(
                     rel_path = f"{rel_dir}/{filename}".replace("\\", "/")
                 abs_path = root / rel_path
                 reused = abs_path.is_file()
-                meta_img = crop_pdf_bbox(pdf, page_no, list(bbox), abs_path, dpi=dpi)
+                meta_img = crop_pdf_bbox(
+                    pdf, page_no, list(bbox), abs_path, dpi=dpi,
+                    erase_boxes=spec.get("erase_boxes"),
+                )
                 if reused:
                     summary["reused_count"] += 1
                 asset = build_pdf_visual_asset_record(
