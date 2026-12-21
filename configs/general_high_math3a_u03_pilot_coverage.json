@@ -1,0 +1,155 @@
+{
+  "schema": "math3a_u03_pilot_coverage.v1",
+  "status": "planned_not_released",
+  "curriculum": "general",
+  "volume": "數學3A",
+  "chapter": "單元3 三角的和差角公式",
+  "source_manifest_sha256": "d00d547c9391afacb27beb916332f4e59016137af0c083beaeaa6f087698a912",
+  "counts": {
+    "sources": 43,
+    "examples": 12,
+    "in_class": 13,
+    "exercises": 18,
+    "figures": 10,
+    "skills": {
+      "gh_SineAndCosineSumAndDifferenceFormulas": 13,
+      "gh_TangentSumAndDifferenceFormulas": 8,
+      "gh_DoubleAngleFormulas": 12,
+      "gh_HalfAngleFormulas": 10
+    },
+    "chapter_slots": 18
+  },
+  "sources": {
+    "2101420": {"source_label": "例題1", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 1, "linked_example": null, "parts": 2, "method": "正弦和角展開，以及餘弦和角的乘積式"},
+    "2101423": {"source_label": "隨堂練習1", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 2, "linked_example": "例題1", "parts": 2, "method": "餘弦和角展開，以及正弦和角的乘積式"},
+    "2101421": {"source_label": "例題2", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 3, "linked_example": null, "parts": 2, "method": "正弦差角展開，以及餘弦差角的乘積式"},
+    "2101424": {"source_label": "隨堂練習2", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 4, "linked_example": "例題2", "parts": 2, "method": "餘弦差角展開，以及正弦差角的乘積式"},
+    "2101422": {"source_label": "例題3", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 5, "linked_example": null, "parts": 2, "method": "先用餘角關係改寫，再合併為和角"},
+    "2101425": {"source_label": "隨堂練習3", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 6, "linked_example": "例題3", "parts": 2, "method": "先用餘角關係改寫，再合併為和差角"},
+    "2101429": {"source_label": "例題4", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 7, "linked_example": null, "parts": 2, "method": "依第一、第二象限決定符號，求和角"},
+    "2101433": {"source_label": "隨堂練習4", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 8, "linked_example": "例題4", "parts": 2, "method": "依第三、第四象限決定符號，求差角"},
+    "2101430": {"source_label": "例題5", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 9, "linked_example": null, "parts": 2, "method": "正切和角展開，以及正切差角的分式"},
+    "2101434": {"source_label": "隨堂練習5", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 10, "linked_example": "例題5", "parts": 2, "method": "由正切和角的值反求銳角和的度數"},
+    "2101431": {"source_label": "例題6", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 11, "linked_example": null, "parts": 3, "figure": "2101431-1.png", "method": "由斜率求斜角正切與兩直線夾角"},
+    "2101435": {"source_label": "隨堂練習6", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 12, "linked_example": "例題6", "parts": 3, "method": "平移後的直線，由斜率求斜角正切與夾角"},
+    "2101432": {"source_label": "例題7", "skill": "gh_DoubleAngleFormulas", "source_order": 13, "linked_example": null, "parts": 3, "method": "第二象限，由正弦求三個二倍角值"},
+    "2101436": {"source_label": "隨堂練習7", "skill": "gh_DoubleAngleFormulas", "source_order": 14, "linked_example": "例題7", "parts": 3, "method": "第四象限，由餘弦求三個二倍角值"},
+    "2101444": {"source_label": "例題8", "skill": "gh_DoubleAngleFormulas", "source_order": 15, "linked_example": null, "parts": 1, "method": "正弦與餘弦的和平方，求正弦二倍角"},
+    "2101446": {"source_label": "隨堂練習8", "skill": "gh_DoubleAngleFormulas", "source_order": 16, "linked_example": "例題8", "parts": 1, "method": "正弦與餘弦的差平方，求正弦二倍角"},
+    "2101445": {"source_label": "例題9", "skill": "gh_DoubleAngleFormulas", "source_order": 17, "linked_example": null, "parts": 1, "figure": "2101445-1.png", "method": "角平分線圖，用餘弦二倍角求邊長"},
+    "2101447": {"source_label": "隨堂練習9", "skill": "gh_DoubleAngleFormulas", "source_order": 18, "linked_example": "例題9", "parts": 1, "figure": "2101447-1.png", "method": "角平分線圖，用正切二倍角求線段"},
+    "2101448": {"source_label": "隨堂練習10", "skill": "gh_DoubleAngleFormulas", "source_order": 19, "linked_example": null, "parts": 1, "method": "獨立隨堂，由正弦求三倍角正弦"},
+    "2101454": {"source_label": "例題10", "skill": "gh_HalfAngleFormulas", "source_order": 20, "linked_example": null, "parts": 3, "method": "第一象限特殊角的半角正弦、餘弦、正切"},
+    "2101457": {"source_label": "隨堂練習11", "skill": "gh_HalfAngleFormulas", "source_order": 21, "linked_example": "例題11", "source_description_linked_example": "例題10", "parts": 2, "method": "利用半角公式求特殊角的正弦與餘弦"},
+    "2101455": {"source_label": "例題11", "skill": "gh_HalfAngleFormulas", "source_order": 22, "linked_example": null, "parts": 3, "method": "第三象限角的半角，依第二象限決定根號正負"},
+    "2101458": {"source_label": "隨堂練習12", "skill": "gh_HalfAngleFormulas", "source_order": 23, "linked_example": "例題12", "source_description_linked_example": "例題11", "parts": 3, "method": "由二倍角餘弦與角度範圍求半角的三個值"},
+    "2101456": {"source_label": "例題12", "skill": "gh_HalfAngleFormulas", "source_order": 24, "linked_example": null, "parts": 2, "figure": "2101456-1.png", "method": "圓角：單選角平分線，再用半角求長度"},
+    "2101459": {"source_label": "隨堂練習13", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 25, "linked_example": null, "parts": 1, "figure": "2101459-1.png", "method": "獨立隨堂，斜張橋兩角的正切差"},
+    "2101437": {"source_label": "3習題 觀念澄清1", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 26, "linked_example": null, "parts": 1, "method": "判斷正弦和角是否等於正弦相加"},
+    "2101426": {"source_label": "3習題 觀念澄清2", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 27, "linked_example": null, "parts": 1, "method": "判斷餘弦和角展開的符號"},
+    "2101460": {"source_label": "3習題 觀念澄清3", "skill": "gh_HalfAngleFormulas", "source_order": 28, "linked_example": null, "parts": 1, "method": "判斷半角餘弦根式的正負"},
+    "2101449": {"source_label": "3習題 觀念澄清4", "skill": "gh_DoubleAngleFormulas", "source_order": 29, "linked_example": null, "parts": 1, "method": "判斷正弦二倍角"},
+    "2101438": {"source_label": "3習題 觀念澄清5", "skill": "gh_DoubleAngleFormulas", "source_order": 30, "linked_example": null, "parts": 1, "method": "判斷三倍角正弦的和角展開"},
+    "2101439": {"source_label": "3習題 基礎題1", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 31, "linked_example": null, "parts": 3, "method": "三欄：正弦和角、餘角改寫、正切和角"},
+    "2101427": {"source_label": "3習題 基礎題2", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 32, "linked_example": null, "parts": 1, "method": "第二象限，求與 π/3 的和角餘弦"},
+    "2101440": {"source_label": "3習題 基礎題3", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 33, "linked_example": null, "parts": 1, "method": "由正切差角反求另一角的正切"},
+    "2101441": {"source_label": "3習題 基礎題4", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 34, "linked_example": null, "parts": 1, "method": "負斜率的兩直線夾角"},
+    "2101450": {"source_label": "3習題 基礎題5", "skill": "gh_DoubleAngleFormulas", "source_order": 35, "linked_example": null, "parts": 3, "method": "第三象限，三欄二倍角"},
+    "2101442": {"source_label": "3習題 基礎題6", "skill": "gh_HalfAngleFormulas", "source_order": 36, "linked_example": null, "parts": 1, "figure": "2101442-1.png", "method": "角平分線與邊長比，用半角求正弦"},
+    "2101461": {"source_label": "3習題 基礎題7", "skill": "gh_HalfAngleFormulas", "source_order": 37, "linked_example": null, "parts": 1, "figure": "2101461-1.png", "method": "單位圓八等分，圓心到弦的距離"},
+    "2101462": {"source_label": "3習題 基礎題8", "skill": "gh_HalfAngleFormulas", "source_order": 38, "linked_example": null, "parts": 3, "method": "第四象限角的半角，三欄並依象限決定正負"},
+    "2101451": {"source_label": "3習題 基礎題9", "skill": "gh_HalfAngleFormulas", "source_order": 39, "linked_example": null, "parts": 1, "figure": "2101451-1.png", "method": "半圓倉庫內矩形面積最大值"},
+    "2101428": {"source_label": "3習題 進階題10", "skill": "gh_SineAndCosineSumAndDifferenceFormulas", "source_order": 40, "linked_example": null, "parts": 1, "figure": "2101428-1.png", "response": "multi_choice", "method": "矩形內接直角三角形的複選"},
+    "2101443": {"source_label": "3習題 進階題11", "skill": "gh_TangentSumAndDifferenceFormulas", "source_order": 41, "linked_example": null, "parts": 2, "method": "三角形內角，由正切和角反求角 C"},
+    "2101452": {"source_label": "3習題 進階題12", "skill": "gh_DoubleAngleFormulas", "source_order": 42, "linked_example": null, "parts": 1, "figure": "2101452-1.png", "method": "等腰三角形與高，求角的餘弦"},
+    "2101453": {"source_label": "3習題 進階題13", "skill": "gh_DoubleAngleFormulas", "source_order": 43, "linked_example": null, "parts": 2, "method": "化簡為正切二倍角；承(1)求範圍內角度，排除 45° 無定義"}
+  },
+  "learning": {
+    "gh_SineAndCosineSumAndDifferenceFormulas": {
+      "basic": {
+        "sum_angle_sine_cosine": [2101420, 2101423],
+        "difference_angle_sine_cosine": [2101421, 2101424]
+      },
+      "advanced": {
+        "cofunction_then_sum_difference": [2101422, 2101425],
+        "quadrant_sum_difference": [2101429, 2101433]
+      }
+    },
+    "gh_TangentSumAndDifferenceFormulas": {
+      "basic": {
+        "tangent_sum_difference_value": [2101430]
+      },
+      "advanced": {
+        "tangent_sum_recover_angle": [2101434],
+        "slope_angle_between_lines": [2101431, 2101435],
+        "cable_stayed_bridge_tangent_difference": [2101459]
+      }
+    },
+    "gh_DoubleAngleFormulas": {
+      "basic": {
+        "double_angle_with_quadrant": [2101432, 2101436]
+      },
+      "advanced": {
+        "square_sum_or_difference_for_double_angle": [2101444, 2101446],
+        "bisector_cosine_double_angle": [2101445],
+        "bisector_tangent_double_angle": [2101447],
+        "independent_triple_angle_sine": [2101448]
+      }
+    },
+    "gh_HalfAngleFormulas": {
+      "basic": {
+        "half_angle_special_angles": [2101454, 2101457]
+      },
+      "advanced": {
+        "half_angle_quadrant_sign": [2101455],
+        "half_angle_from_double_angle_cosine": [2101458],
+        "rounded_corner_half_angle": [2101456]
+      }
+    }
+  },
+  "learning_group_counts": {
+    "gh_SineAndCosineSumAndDifferenceFormulas": {"basic": 2, "advanced": 2},
+    "gh_TangentSumAndDifferenceFormulas": {"basic": 1, "advanced": 3},
+    "gh_DoubleAngleFormulas": {"basic": 1, "advanced": 4},
+    "gh_HalfAngleFormulas": {"basic": 1, "advanced": 3}
+  },
+  "worksheet": [
+    {"position": 1, "source_id": 2101437, "format": "standalone_true_false", "mastery_id": "math3a_u03_worksheet_01_slot"},
+    {"position": 2, "source_id": 2101426, "format": "standalone_true_false", "mastery_id": "math3a_u03_worksheet_02_slot"},
+    {"position": 3, "source_id": 2101460, "format": "standalone_true_false", "mastery_id": "math3a_u03_worksheet_03_slot"},
+    {"position": 4, "source_id": 2101449, "format": "standalone_true_false", "mastery_id": "math3a_u03_worksheet_04_slot"},
+    {"position": 5, "source_id": 2101438, "format": "standalone_true_false", "mastery_id": "math3a_u03_worksheet_05_slot"},
+    {"position": 6, "source_id": 2101439, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_06_slot"},
+    {"position": 7, "source_id": 2101427, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_07_slot"},
+    {"position": 8, "source_id": 2101440, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_08_slot"},
+    {"position": 9, "source_id": 2101441, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_09_slot"},
+    {"position": 10, "source_id": 2101450, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_10_slot"},
+    {"position": 11, "source_id": 2101442, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_11_slot"},
+    {"position": 12, "source_id": 2101461, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_12_slot"},
+    {"position": 13, "source_id": 2101462, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_13_slot"},
+    {"position": 14, "source_id": 2101451, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_14_slot"},
+    {"position": 15, "source_id": 2101428, "format": "multi_choice", "mastery_id": "math3a_u03_worksheet_15_slot"},
+    {"position": 16, "source_id": 2101443, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_16_slot"},
+    {"position": 17, "source_id": 2101452, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_17_slot"},
+    {"position": 18, "source_id": 2101453, "format": "preserve_textbook_response", "mastery_id": "math3a_u03_worksheet_18_slot"}
+  ],
+  "original_figure_exceptions": {
+    "2101431": "例題6保留原題與兩直線原圖，斜角正切及兩個夾角仍判分。",
+    "2101445": "例題9保留角平分線原題與原圖，邊長仍判分。",
+    "2101447": "隨堂練習9保留角平分線原題與原圖，線段長仍判分。",
+    "2101456": "例題12保留原題與整張原圖，包含圖(a)兩張施工圖及圖(b)；單選與長度仍判分。",
+    "2101459": "隨堂練習13保留斜張橋原題與原圖；tan α 仍判分。",
+    "2101442": "基礎題6保留角平分線原題與原圖，正弦值仍判分。",
+    "2101461": "基礎題7保留八等分圓原題與原圖，距離仍判分。",
+    "2101451": "基礎題9保留半圓倉庫原題與原圖；最大面積仍判分。",
+    "2101428": "進階題10保留複選原題與原圖，圖留在題幹；選項集合仍判分。",
+    "2101452": "進階題12保留等腰三角形原題與原圖，餘弦值仍判分。"
+  },
+  "chapter_behavior": {
+    "header": "第 X 題／共 18 題",
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only"
+  },
+  "link_note": "隨堂練習11、12 的 linked_example 欄位分別是例題11、例題12，source_description 內的 linked_example 分別是例題10、例題11。候選保留來源欄位，不改來源。"
+}
