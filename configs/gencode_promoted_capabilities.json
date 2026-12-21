@@ -11301,8 +11301,8 @@
       }
     },
     "general_high.math3a_vector_operations": {
-      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; independent math and package verified; final native QA before formal deployment)",
-      "bundle_sha256": "4a5fe5303c750ae85e8b4502fa3ff981df8962605190c3135f19ca8be35475e8",
+      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; exhaustive display-only parity verified; formal browser QA before deployment)",
+      "bundle_sha256": "466c950e517b47bc48e62f406d064ea9b64db0ceaadc06d4c734ff5306faf01d",
       "capabilities": [
         "m3a_u09_src_2101649",
         "m3a_u09_src_2101650",
@@ -12169,15 +12169,15 @@
         "candidates/__init__.py": "cb9dd23d0e1751541d0babb1bb68872073d305caf911405f54340666f93cb7a2",
         "candidates/checkers.py": "04f002c407fa64ed445821ad14ff335fa77dd9134cfa723544982ac82aa50e4a",
         "candidates/domain.py": "cdd45b7f7a03b5ab9b9eedbbaef0ded668e03cd6dc4a5f8e586a39eb76f435c9",
-        "candidates/source_contracts.py": "9528dc28ec81a1223452890556507c76c08f37135a99b0c0d16d0d3a7da20905",
+        "candidates/source_contracts.py": "9437bd8aa6bca6097d0f516b24239ef69aa545fc00365f9b7fcbca89b2263553",
         "domain.py": "0547eefa78e8c96e90d7660a696d198019320cd44ca0af7d2ddde6b3cd677736",
         "verified_source_pins.json": "ab4117405cec4f1787837bfea220416de164dfd6f5a0cedcef552a621728225f"
       },
       "package_import": "core.domain.promoted.math3a_u09_vector_operations",
       "package_name": "math3a_u09_vector_operations",
       "proposal_id": "math3a_u09_vector_operations",
-      "proposal_revision": "8d540ad8d7e4475050ac01cd6ea6a935c8297338a47df53640531602b6196219",
-      "registry_revision": "promoted-4a5fe5303c75",
+      "proposal_revision": "dc11c29f80ffb09e7476ee1c9f6799b77bc659e1e160ca05c05e85010e30ac5a",
+      "registry_revision": "promoted-466c950e517b",
       "skill_bindings": {
         "gh_AngleBetweenTwoLines": {
           "allowed_operations": [
