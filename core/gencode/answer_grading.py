@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from typing import Any
 
 from core.gencode.answer_payload import (
@@ -232,6 +233,25 @@ def format_correct_answer_display(correct_answer: Any, current: dict[str, Any]) 
     return str(correct_answer)
 
 
+def _u05_reflection_expression(ctx: dict[str, Any], part: dict[str, Any], value: Any) -> str | None:
+    # U05 y-axis reflection stores the positive base as its grading value,
+    # but the requested answer (and the reference solution) is a function.
+    if (ctx.get("skill_id") != "gh_ExponentialFunctionsAndTheirGraphs"
+            or ctx.get("component_id") != "src_2101496"
+            or ctx.get("textbook_example_id") != 2101496
+            or ctx.get("problem_type_id") != "m3a_u05_reflect_exponential_in_y_axis"
+            or part.get("key") != "f"
+            or part.get("checker") != "exponential_function"):
+        return None
+    base = re.fullmatch(r"([1-9][0-9]*)(?:/([1-9][0-9]*))?", str(value))
+    if not base:
+        return None
+    numerator, denominator = base.groups()
+    if denominator:
+        return rf"\left(\frac{{{numerator}}}{{{denominator}}}\right)^{{x}}"
+    return rf"{numerator}^{{x}}"
+
+
 def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | None:
     """Build the student-safe, post-submit canonical-answer presentation contract.
 
@@ -264,7 +284,9 @@ def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | No
             value = part.get("canonical_answer", part.get("expected_answer", values.get(key)))
             if value is None:
                 continue
-            shown = inequality_answer_latex_display(ctx, value, part) or str(value)
+            shown = (_u05_reflection_expression(ctx, part, value)
+                     or inequality_answer_latex_display(ctx, value, part)
+                     or str(value))
             items.append({"key": key, "label": str(part.get("label") or key), "value": shown})
         if not items and isinstance(canonical, dict):
             items = [{"key": str(k), "label": str(k), "value": str(v)} for k, v in canonical.items()]
