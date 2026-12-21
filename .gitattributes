@@ -12,3 +12,4 @@ core/domain/promoted/math3a_u01_radians/** -text
 # Reviewed Math3A U03 bundle digests cover exact package bytes.
 core/domain/promoted/math3a_u03_angle_formulas/** text eol=lf
 core/domain/promoted/math3a_u04_superposition/** text eol=lf
+core/domain/promoted/math3a_u05_exponential_functions/** text eol=lf

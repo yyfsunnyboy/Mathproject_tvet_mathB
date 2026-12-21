@@ -357,7 +357,12 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
 
     from core.math3a_u04_candidate_runtime import is_question as is_u04
 
-    if is_u02(stored) or is_u03(stored) or is_u04(stored):
+    from core.math3a_u05_candidate_runtime import MANUAL_IDS as U05_MANUAL_IDS, is_question as is_u05
+
+    u05_manual = (stored["skill_id"] == "gh_ExponentialFunctionsAndTheirGraphs"
+                  and stored["textbook_example_id"] in U05_MANUAL_IDS
+                  and stored["check_mode"] == "ungraded_self_study")
+    if is_u02(stored) or is_u03(stored) or is_u04(stored) or is_u05(stored) or u05_manual:
         # The signed Flask cookie is visible to its holder, not encrypted.
         session.pop("current_answer", None)
     else:

@@ -1,0 +1,135 @@
+{
+  "schema": "math3a_u05_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學3A",
+  "chapter": "單元5 指數函數",
+  "stage1_snapshot": {
+    "path": "instance/u05_verified_source/verified-stage1.json",
+    "sha256": "fdc9862152bff57e3e9c0033aa41041717bbee315adc389e14ea8184dd1f0dae",
+    "row_count": 32
+  },
+  "source": {
+    "docx_sha256": "176595e40541d7344b7ea8f077e5106c356cec54fc373ae1e83cb72ad61981e4",
+    "pdf_sha256": "a781ae53290971e5afaea5cf884c459cad862e278e1b44e4778eeb5c3cd886af"
+  },
+  "sources": {
+    "ex1": {"label": "例題1", "source_id": 2101491, "source_order": 1, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u05_draw_increasing_graph", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "manual_reference"},
+    "pr1": {"label": "隨堂練習1", "source_id": 2101494, "source_order": 2, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u05_draw_increasing_graph", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題1", "pedagogical_linked_example": "例題1", "grading": "manual_reference"},
+    "ex2": {"label": "例題2", "source_id": 2101492, "source_order": 3, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u05_draw_decreasing_graph", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "manual_reference"},
+    "pr2": {"label": "隨堂練習2", "source_id": 2101495, "source_order": 4, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "reference", "operation": "m3a_u05_draw_decreasing_graph", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題2", "pedagogical_linked_example": "例題2", "grading": "manual_reference"},
+    "pr3": {"label": "隨堂練習3", "source_id": 2101496, "source_order": 5, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "basic", "operation": "m3a_u05_axis_reflection", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": null, "pedagogical_linked_example": null},
+    "ex3": {"label": "例題3", "source_id": 2101493, "source_order": 6, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "basic", "operation": "m3a_u05_graph_interpretation", "required_figure_count": 1, "figure_file": "2101493-1.png", "figure_sha256": "3c8bebee42cf2aafda28bcd48a0270352b4c68552471024c8c797f12e8311c50", "source_type": "textbook_example", "linked_example": null, "response": "multi_choice"},
+    "pr4": {"label": "隨堂練習4", "source_id": 2101497, "source_order": 7, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "basic", "operation": "m3a_u05_graph_interpretation", "required_figure_count": 1, "figure_file": "2101497-1.png", "figure_sha256": "a7e51094647183318e58372fc4b614aa66d1118ef881f1ef36090b934e0f0f05", "source_type": "in_class_practice", "linked_example": "例題3", "pedagogical_linked_example": "例題3", "response": "multi_choice"},
+    "ex4": {"label": "例題4", "source_id": 2101505, "source_order": 8, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "basic", "operation": "m3a_u05_equation_common_base_and_substitution", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "subtask_methods": ["common_base", "common_base", "positive_substitution"]},
+    "pr5": {"label": "隨堂練習5", "source_id": 2101510, "source_order": 9, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "advanced", "operation": "m3a_u05_equation_quadratic_exponent_and_substitution", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題5", "pedagogical_linked_example": "例題4", "subtask_methods": ["common_base", "quadratic_exponent", "positive_substitution"]},
+    "ex5": {"label": "例題5", "source_id": 2101506, "source_order": 10, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "basic", "operation": "m3a_u05_compare_decreasing_base", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr6": {"label": "隨堂練習6", "source_id": 2101511, "source_order": 11, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "basic", "operation": "m3a_u05_compare_increasing_base", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題6", "pedagogical_linked_example": "例題5"},
+    "ex6": {"label": "例題6", "source_id": 2101507, "source_order": 12, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "advanced", "operation": "m3a_u05_inequality_quadratic_exponent_and_substitution", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "subtask_methods": ["quadratic_exponent_decreasing_base", "positive_substitution"]},
+    "pr7": {"label": "隨堂練習7", "source_id": 2101512, "source_order": 13, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "advanced", "operation": "m3a_u05_inequality_increasing_base_and_closed_substitution", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題7", "pedagogical_linked_example": "例題6", "subtask_methods": ["increasing_base", "positive_substitution_closed_endpoints"]},
+    "ex7": {"label": "例題7", "source_id": 2101508, "source_order": 14, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "advanced", "operation": "m3a_u05_half_life_threshold_choice", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr8": {"label": "隨堂練習8", "source_id": 2101513, "source_order": 15, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "advanced", "operation": "m3a_u05_half_life_strict_threshold", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題7"},
+    "ex8": {"label": "例題8", "source_id": 2101509, "source_order": 16, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "basic", "operation": "m3a_u05_simple_compound_comparison", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr9": {"label": "隨堂練習9", "source_id": 2101514, "source_order": 17, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "advanced", "operation": "m3a_u05_simple_compound_difference", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題8"},
+    "tf1": {"label": "5習題 觀念澄清1", "source_id": 2101498, "source_order": 18, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_tf1", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf2": {"label": "5習題 觀念澄清2", "source_id": 2101499, "source_order": 19, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_tf2", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf3": {"label": "5習題 觀念澄清3", "source_id": 2101500, "source_order": 20, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_tf3", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf4": {"label": "5習題 觀念澄清4", "source_id": 2101501, "source_order": 21, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_tf4", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf5": {"label": "5習題 觀念澄清5", "source_id": 2101502, "source_order": 22, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_tf5", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "b1": {"label": "5習題 基礎題1", "source_id": 2101503, "source_order": 23, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_graph_matching", "required_figure_count": 1, "figure_file": "2101503-1.png", "figure_sha256": "e5a55e41dee114b30bf7f70124bbc7a15ecd3000081a09e843c6e7bfdca745f2", "source_type": "basic_exercise", "linked_example": null, "response": "ordered_matching"},
+    "b2": {"label": "5習題 基礎題2", "source_id": 2101504, "source_order": 24, "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "stage": "assessment", "operation": "m3a_u05_graph_interpretation", "required_figure_count": 1, "figure_file": "2101504-1.png", "figure_sha256": "d2ea9fa25ce9a1b7f3f061c2d35eb18e65c3c1e5b6ad9e94527ad346eb9c5dcd", "source_type": "basic_exercise", "linked_example": null, "response": "multi_choice"},
+    "b3": {"label": "5習題 基礎題3", "source_id": 2101515, "source_order": 25, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_equation_common_base_and_substitution", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b4": {"label": "5習題 基礎題4", "source_id": 2101516, "source_order": 26, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_compare_increasing_base", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b5": {"label": "5習題 基礎題5", "source_id": 2101517, "source_order": 27, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_inequality_decreasing_base_and_open_substitution", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b6": {"label": "5習題 基礎題6", "source_id": 2101518, "source_order": 28, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_half_life_inverse_time", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "b7": {"label": "5習題 基礎題7", "source_id": 2101519, "source_order": 29, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_compound_rounded", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "a8": {"label": "5習題 進階題8", "source_id": 2101520, "source_order": 30, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_inequality_quadratic_exponent", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null},
+    "a9": {"label": "5習題 進階題9", "source_id": 2101521, "source_order": 31, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_half_life_ratio", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null},
+    "a10": {"label": "5習題 進階題10", "source_id": 2101522, "source_order": 32, "skill_id": "gh_ApplicationsOfExponentialFunctions", "stage": "assessment", "operation": "m3a_u05_growth_factor", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null}
+  },
+  "manual_reference": {
+    "sources": ["ex1", "pr1", "ex2", "pr2"],
+    "source_ids": [2101491, 2101494, 2101492, 2101495],
+    "functions": ["2^x", "3^x", "(1/2)^x", "(1/3)^x"],
+    "answer": "",
+    "auto_graded": false,
+    "mastery_numerator": false,
+    "mastery_denominator": false,
+    "initial_canvas": "optional_blank_axes",
+    "solution_curve_visibility": "after_reference_action"
+  },
+  "skills": {
+    "gh_ExponentialFunctionsAndTheirGraphs": {
+      "basic": {
+        "axis_reflection": ["pr3"],
+        "graph_interpretation": ["ex3", "pr4"]
+      },
+      "advanced": {},
+      "assessment": {
+        "tf1": ["tf1"],
+        "tf2": ["tf2"],
+        "tf3": ["tf3"],
+        "tf4": ["tf4"],
+        "tf5": ["tf5"],
+        "graph_matching": ["b1"],
+        "graph_interpretation": ["b2"]
+      }
+    },
+    "gh_ApplicationsOfExponentialFunctions": {
+      "basic": {
+        "equation_common_base_and_substitution": ["ex4"],
+        "compare_decreasing_base": ["ex5"],
+        "compare_increasing_base": ["pr6"],
+        "simple_compound_comparison": ["ex8"]
+      },
+      "advanced": {
+        "equation_quadratic_exponent_and_substitution": ["pr5"],
+        "inequality_quadratic_exponent_and_substitution": ["ex6"],
+        "inequality_increasing_base_and_closed_substitution": ["pr7"],
+        "half_life_threshold_choice": ["ex7"],
+        "half_life_strict_threshold": ["pr8"],
+        "simple_compound_difference": ["pr9"]
+      },
+      "assessment": {
+        "b3": ["b3"],
+        "b4": ["b4"],
+        "b5": ["b5"],
+        "b6": ["b6"],
+        "b7": ["b7"],
+        "a8": ["a8"],
+        "a9": ["a9"],
+        "a10": ["a10"]
+      }
+    }
+  },
+  "worksheet": [
+    {"position": 1, "local_key": "tf1", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_tf1"},
+    {"position": 2, "local_key": "tf2", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_tf2"},
+    {"position": 3, "local_key": "tf3", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_tf3"},
+    {"position": 4, "local_key": "tf4", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_tf4"},
+    {"position": 5, "local_key": "tf5", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_tf5"},
+    {"position": 6, "local_key": "b1", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_graph_matching"},
+    {"position": 7, "local_key": "b2", "skill_id": "gh_ExponentialFunctionsAndTheirGraphs", "operation": "m3a_u05_graph_interpretation"},
+    {"position": 8, "local_key": "b3", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_equation_common_base_and_substitution"},
+    {"position": 9, "local_key": "b4", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_compare_increasing_base"},
+    {"position": 10, "local_key": "b5", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_inequality_decreasing_base_and_open_substitution"},
+    {"position": 11, "local_key": "b6", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_half_life_inverse_time"},
+    {"position": 12, "local_key": "b7", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_compound_rounded"},
+    {"position": 13, "local_key": "a8", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_inequality_quadratic_exponent"},
+    {"position": 14, "local_key": "a9", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_half_life_ratio"},
+    {"position": 15, "local_key": "a10", "skill_id": "gh_ApplicationsOfExponentialFunctions", "operation": "m3a_u05_growth_factor"}
+  ],
+  "chapter_behavior": {
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only",
+    "true_false_independent": true,
+    "dependent_subparts_grouped": true
+  },
+  "connection": {
+    "production_runtime": false,
+    "note": "Candidate only; runtime connection and publication are left for independent QA."
+  }
+}

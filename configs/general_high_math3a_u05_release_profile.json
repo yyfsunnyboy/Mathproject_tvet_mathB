@@ -1,0 +1,228 @@
+{
+  "schema": "math3a_u05_release_profile.v1",
+  "status": "review_candidate_not_released",
+  "curriculum": "general",
+  "volume": "數學3A",
+  "unit": "單元5 指數函數",
+  "skills": {
+    "gh_ExponentialFunctionsAndTheirGraphs": {
+      "basic": {
+        "m3a_u05_reflect_exponential_in_y_axis": {
+          "operation": "m3a_u05_reflect_exponential_in_y_axis",
+          "examples": [
+            2101496
+          ]
+        },
+        "m3a_u05_identify_exponential_curves": {
+          "operation": "m3a_u05_identify_exponential_curves",
+          "examples": [
+            2101493
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u05_reflect_and_compare_exponential_curves": {
+          "operation": "m3a_u05_reflect_and_compare_exponential_curves",
+          "examples": [
+            2101497
+          ]
+        }
+      }
+    },
+    "gh_ApplicationsOfExponentialFunctions": {
+      "basic": {
+        "m3a_u05_solve_common_base_and_positive_substitution": {
+          "operation": "m3a_u05_solve_common_base_and_positive_substitution",
+          "examples": [
+            2101505
+          ]
+        },
+        "m3a_u05_compare_values_decreasing_base": {
+          "operation": "m3a_u05_compare_values_decreasing_base",
+          "examples": [
+            2101506
+          ]
+        },
+        "m3a_u05_simple_and_compound_interest": {
+          "operation": "m3a_u05_simple_and_compound_interest",
+          "examples": [
+            2101509
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u05_solve_quadratic_exponent_and_two_positive_roots": {
+          "operation": "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+          "examples": [
+            2101510
+          ]
+        },
+        "m3a_u05_compare_radicals_with_common_base": {
+          "operation": "m3a_u05_compare_radicals_with_common_base",
+          "examples": [
+            2101511
+          ]
+        },
+        "m3a_u05_solve_strict_exponential_inequality": {
+          "operation": "m3a_u05_solve_strict_exponential_inequality",
+          "examples": [
+            2101507
+          ]
+        },
+        "m3a_u05_solve_mixed_endpoint_exponential_inequalities": {
+          "operation": "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+          "examples": [
+            2101512
+          ]
+        },
+        "m3a_u05_estimate_strict_decay_age": {
+          "operation": "m3a_u05_estimate_strict_decay_age",
+          "examples": [
+            2101508
+          ]
+        },
+        "m3a_u05_derive_strict_decay_threshold": {
+          "operation": "m3a_u05_derive_strict_decay_threshold",
+          "examples": [
+            2101513
+          ]
+        },
+        "m3a_u05_compare_rounded_interest_difference": {
+          "operation": "m3a_u05_compare_rounded_interest_difference",
+          "examples": [
+            2101514
+          ]
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "position": 1,
+      "example": 2101498,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_01_task",
+      "mastery_type": "m3a_u05_worksheet_01_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 2,
+      "example": 2101499,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_02_task",
+      "mastery_type": "m3a_u05_worksheet_02_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 3,
+      "example": 2101500,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_03_task",
+      "mastery_type": "m3a_u05_worksheet_03_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 4,
+      "example": 2101501,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_04_task",
+      "mastery_type": "m3a_u05_worksheet_04_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 5,
+      "example": 2101502,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_05_task",
+      "mastery_type": "m3a_u05_worksheet_05_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 6,
+      "example": 2101503,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_06_task",
+      "mastery_type": "m3a_u05_worksheet_06_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 7,
+      "example": 2101504,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_07_task",
+      "mastery_type": "m3a_u05_worksheet_07_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 8,
+      "example": 2101515,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_08_task",
+      "mastery_type": "m3a_u05_worksheet_08_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 9,
+      "example": 2101516,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_09_task",
+      "mastery_type": "m3a_u05_worksheet_09_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 10,
+      "example": 2101517,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_10_task",
+      "mastery_type": "m3a_u05_worksheet_10_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 11,
+      "example": 2101518,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_11_task",
+      "mastery_type": "m3a_u05_worksheet_11_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 12,
+      "example": 2101519,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_12_task",
+      "mastery_type": "m3a_u05_worksheet_12_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 13,
+      "example": 2101520,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_13_task",
+      "mastery_type": "m3a_u05_worksheet_13_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 14,
+      "example": 2101521,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_14_task",
+      "mastery_type": "m3a_u05_worksheet_14_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 15,
+      "example": 2101522,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_15_task",
+      "mastery_type": "m3a_u05_worksheet_15_task",
+      "records_skill_mastery": false
+    }
+  ],
+  "manual": [
+    2101491,
+    2101494,
+    2101492,
+    2101495
+  ],
+  "shows_total_score": false
+}

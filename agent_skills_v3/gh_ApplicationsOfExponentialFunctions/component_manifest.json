@@ -1,0 +1,205 @@
+{
+  "skill_id": "gh_ApplicationsOfExponentialFunctions",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 18,
+  "components": [
+    {
+      "component_id": "src_2101505",
+      "textbook_example_id": 2101505,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_solve_common_base_and_positive_substitution",
+      "domain_operation": "m3a_u05_solve_common_base_and_positive_substitution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101505/generate.py"
+    },
+    {
+      "component_id": "src_2101510",
+      "textbook_example_id": 2101510,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+      "domain_operation": "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101510/generate.py"
+    },
+    {
+      "component_id": "src_2101506",
+      "textbook_example_id": 2101506,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_compare_values_decreasing_base",
+      "domain_operation": "m3a_u05_compare_values_decreasing_base",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101506/generate.py"
+    },
+    {
+      "component_id": "src_2101511",
+      "textbook_example_id": 2101511,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_compare_radicals_with_common_base",
+      "domain_operation": "m3a_u05_compare_radicals_with_common_base",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101511/generate.py"
+    },
+    {
+      "component_id": "src_2101507",
+      "textbook_example_id": 2101507,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_solve_strict_exponential_inequality",
+      "domain_operation": "m3a_u05_solve_strict_exponential_inequality",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101507/generate.py"
+    },
+    {
+      "component_id": "src_2101512",
+      "textbook_example_id": 2101512,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+      "domain_operation": "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101512/generate.py"
+    },
+    {
+      "component_id": "src_2101508",
+      "textbook_example_id": 2101508,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_estimate_strict_decay_age",
+      "domain_operation": "m3a_u05_estimate_strict_decay_age",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "example",
+      "generate_py": "components/src_2101508/generate.py"
+    },
+    {
+      "component_id": "src_2101513",
+      "textbook_example_id": 2101513,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_derive_strict_decay_threshold",
+      "domain_operation": "m3a_u05_derive_strict_decay_threshold",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101513/generate.py"
+    },
+    {
+      "component_id": "src_2101509",
+      "textbook_example_id": 2101509,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_simple_and_compound_interest",
+      "domain_operation": "m3a_u05_simple_and_compound_interest",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101509/generate.py"
+    },
+    {
+      "component_id": "src_2101514",
+      "textbook_example_id": 2101514,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_compare_rounded_interest_difference",
+      "domain_operation": "m3a_u05_compare_rounded_interest_difference",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101514/generate.py"
+    },
+    {
+      "component_id": "src_2101515",
+      "textbook_example_id": 2101515,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_08_task",
+      "domain_operation": "m3a_u05_worksheet_08_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101515/generate.py"
+    },
+    {
+      "component_id": "src_2101516",
+      "textbook_example_id": 2101516,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_09_task",
+      "domain_operation": "m3a_u05_worksheet_09_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101516/generate.py"
+    },
+    {
+      "component_id": "src_2101517",
+      "textbook_example_id": 2101517,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_10_task",
+      "domain_operation": "m3a_u05_worksheet_10_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101517/generate.py"
+    },
+    {
+      "component_id": "src_2101518",
+      "textbook_example_id": 2101518,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_11_task",
+      "domain_operation": "m3a_u05_worksheet_11_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101518/generate.py"
+    },
+    {
+      "component_id": "src_2101519",
+      "textbook_example_id": 2101519,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_12_task",
+      "domain_operation": "m3a_u05_worksheet_12_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101519/generate.py"
+    },
+    {
+      "component_id": "src_2101520",
+      "textbook_example_id": 2101520,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_13_task",
+      "domain_operation": "m3a_u05_worksheet_13_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101520/generate.py"
+    },
+    {
+      "component_id": "src_2101521",
+      "textbook_example_id": 2101521,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_14_task",
+      "domain_operation": "m3a_u05_worksheet_14_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101521/generate.py"
+    },
+    {
+      "component_id": "src_2101522",
+      "textbook_example_id": 2101522,
+      "status": "verified",
+      "problem_type_id": "m3a_u05_worksheet_15_task",
+      "domain_operation": "m3a_u05_worksheet_15_task",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101522/generate.py"
+    }
+  ]
+}

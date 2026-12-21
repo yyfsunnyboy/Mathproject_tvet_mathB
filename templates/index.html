@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u04-first-keys-16"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u05-exponential-keys-17"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -1771,6 +1771,7 @@
         }
 
         #question-media-container .math3a-u04-candidate-reading-figure img,
+        #question-media-container .math3a-u05-candidate-reading-figure img,
         #question-media-container .math3a-u03-compact-choice-figure img {
             width: auto;
             min-width: 0;
@@ -4152,7 +4153,7 @@ span[style*="粗細"],
             const size = resolveScratchpadCssSize();
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
-                    || isMath3AU02ReadableComparisonFigure(payload)));
+                    || isMath3AU02ReadableComparisonFigure(payload) || isMath3AU05ManualPlot(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
             const bgInfo = layer.shouldRenderBackgroundForPayload(
@@ -6030,6 +6031,9 @@ span[style*="粗細"],
             return {
                 skill_id: skillId,
                 question_layout: payload.question_layout || '',
+                source_kind: payload.source_kind || '',
+                component_id: payload.component_id || '',
+                textbook_example_id: payload.textbook_example_id || null,
                 question_uid: payload.question_uid || '',
                 question_text_hash: payload.question_text_hash || '',
                 keyboard_groups: Array.isArray(payload.keyboard_groups) ? payload.keyboard_groups.slice() : null,
@@ -6500,6 +6504,46 @@ span[style*="粗細"],
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
         }
 
+        function isVerifiedMath3AU05Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            const authorized = payload?.source_kind === 'gencode_isolated_candidate'
+                || (payload?.source_kind === 'gencode_promoted' && checker === 'math3a_u05_verified_answer_checker');
+            return Boolean(authorized
+                && ['gh_ExponentialFunctionsAndTheirGraphs', 'gh_ApplicationsOfExponentialFunctions'].includes(payload.skill_id)
+                && source >= 2101491 && source <= 2101522 && Number.isInteger(source)
+                && payload.component_id === 'src_' + source
+                && /^m3a_u05_[a-z0-9_]+$/.test(String(payload.problem_type_id || '')));
+        }
+
+        function isVerifiedMath3AU05StemFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedMath3AU05Payload(payload)
+                && [2101493, 2101497, 2101503, 2101504].includes(Number(payload.textbook_example_id))
+                && spec?.kind === 'image' && spec.placement === 'stem');
+        }
+
+        function math3AU05NativeChoicePart(payload) {
+            if (!isVerifiedMath3AU05Payload(payload) || !getChoiceItems(payload).length) return null;
+            const parts = payload.answer_contract?.parts;
+            return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
+                ? parts[0] : null;
+        }
+
+        function isMath3AU05GraphMatching(payload) {
+            return Boolean(isVerifiedMath3AU05Payload(payload) && Number(payload.textbook_example_id) === 2101503
+                && payload.answer_contract?.parts?.length === 1
+                && payload.answer_contract.parts[0].key === 'matching'
+                && payload.answer_contract.parts[0].checker === 'ordered_matching');
+        }
+
+        function isMath3AU05ManualPlot(payload) {
+            return payload?.skill_id === 'gh_ExponentialFunctionsAndTheirGraphs'
+                && [2101491, 2101492, 2101494, 2101495].includes(Number(payload.textbook_example_id))
+                && payload.graded === false && payload.fixed_textbook_practice
+                && payload.check_mode === 'ungraded_self_study';
+        }
+
         function renderB4ReadingFigure(payload, allowGeneralHighChoiceGallery = false) {
             const skill = String(payload && payload.skill_id || '');
             const host = document.getElementById('question-media-container');
@@ -6516,6 +6560,7 @@ span[style*="粗細"],
             const wrap = document.createElement('div');
             wrap.className = 'question-visual b4-reading-figure';
             if (isVerifiedMath3AU04FigurePayload(payload)) wrap.classList.add('math3a-u04-candidate-reading-figure');
+            if (isVerifiedMath3AU05StemFigure(payload)) wrap.classList.add('math3a-u05-candidate-reading-figure');
             const verifiedRoundingPanels = isVerifiedMath3AU03FigurePayload(payload)
                 && payload.component_id === 'src_2101456' && images.length === 1
                 && payload.skill_id === 'gh_HalfAngleFormulas'
@@ -6706,6 +6751,7 @@ span[style*="粗細"],
 
         function isMultiPartQuestion(payload) {
             const cq = payload || currentQuestion || {};
+            if (math3AU05NativeChoicePart(cq)) return false;
             if (isTableFillQuestion(cq)) return true;
             return resolveMultiPartFields(cq).length > 0;
         }
@@ -6877,6 +6923,33 @@ span[style*="粗細"],
             }
             subquestionsContainer.style.display = 'block';
             subquestionsContainer.classList.add('multi-part-list');
+            if (isMath3AU05GraphMatching(payload)) {
+                const group = document.createElement('div');
+                group.className = 'multi-part-group';
+                ['\\(y=2^x\\)', '\\(y=(\\frac{1}{2})^x\\)', '\\(y=3^x\\)', '\\(y=(\\frac{1}{3})^x\\)'].forEach((formula, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'multi-part-row';
+                    const label = document.createElement('label');
+                    const control = document.createElement('select');
+                    control.id = `u05-graph-match-${index}`;
+                    control.className = 'multi-part-input';
+                    control.dataset.u05Match = String(index);
+                    label.htmlFor = control.id;
+                    label.textContent = formula;
+                    control.appendChild(new Option('\u8acb\u9078', ''));
+                    ['f', 'g', 'h', 'k'].forEach(name => control.appendChild(new Option(`${name}(x)`, name)));
+                    row.append(label, control);
+                    group.appendChild(row);
+                });
+                subquestionsContainer.appendChild(group);
+                if (answerInput) {
+                    answerInput.style.display = 'none';
+                    answerInput.disabled = true;
+                    answerInput.value = '';
+                }
+                renderMathContent(subquestionsContainer);
+                return;
+            }
             if (window.MultipartFieldRenderer && typeof window.MultipartFieldRenderer.render === 'function') {
                 window.MultipartFieldRenderer.render(subquestionsContainer, payload);
                 if (answerInput) {
@@ -6924,6 +6997,10 @@ span[style*="粗細"],
                 return collectTableAnswers().ordered;
             }
             if (!subquestionsContainer) return {};
+            if (isMath3AU05GraphMatching(currentQuestion)) {
+                const values = [...subquestionsContainer.querySelectorAll('select[data-u05-match]')].map(node => node.value);
+                return { matching: values.length === 4 && values.every(Boolean) ? values.join(',') : '' };
+            }
             const answer = {};
             subquestionsContainer.querySelectorAll('.multi-part-input[data-field-key], .table-fill-input[data-field-key]').forEach((node) => {
                 answer[String(node.dataset.fieldKey)] = String(window.PracticeMathLive?.getInputAnswer(node, currentQuestion) ?? node.value ?? '').trim();
@@ -7212,7 +7289,8 @@ span[style*="粗細"],
             const presentationMode = String(contract.presentation_mode || cq.presentation_mode || '');
             const equivalence = String(contract.answer_equivalence || contract.equivalence_type || '');
             return (
-                contract.checker_key === 'free_response_drawing_checker' ||
+                isMath3AU05ManualPlot(cq)
+                || contract.checker_key === 'free_response_drawing_checker' ||
                 contract.checker === 'free_response_drawing_checker' ||
                 contract.answer_shape === 'drawing' ||
                 contract.answer_type === 'drawing' ||
@@ -7376,6 +7454,13 @@ span[style*="粗細"],
 
         function applyAnalyzeButtonVisibility(aiCheckAvailable) {
             if (!analyzeBtn) return;
+            if (isMath3AU05ManualPlot(currentQuestion)) {
+                analyzeBtn.hidden = true;
+                analyzeBtn.setAttribute('aria-hidden', 'true');
+                analyzeBtn.style.display = 'none';
+                analyzeBtn.disabled = true;
+                return;
+            }
             // Always keep AI check button visible and enabled for student scratchpad / drawing
             analyzeBtn.hidden = false;
             analyzeBtn.removeAttribute('aria-hidden');
@@ -7416,6 +7501,12 @@ span[style*="粗細"],
                 submitBtn.removeAttribute("aria-disabled");
             }
 
+            if (isMath3AU05ManualPlot(cq)) {
+                answerInput.placeholder = '\u8acb\u5728\u4e0b\u65b9\u7a7a\u767d\u5ea7\u6a19\u7cfb\u4f5c\u5716';
+                answerInput.removeAttribute('title');
+                submitBtn.disabled = true;
+                submitBtn.setAttribute('aria-disabled', 'true');
+            }
             applyAnalyzeButtonVisibility(uiContract.aiCheckAvailable);
 
             const scratchpad = document.getElementById('scratchpad-container');
@@ -7450,7 +7541,7 @@ span[style*="粗細"],
         }
 
         function submitDrawingAnswerFromCanvas(triggerSource) {
-            if (isProcessing) return;
+            if (isProcessing || isMath3AU05ManualPlot(currentQuestion)) return;
             isProcessing = true;
             if (submitBtn) submitBtn.disabled = true;
             if (analyzeBtn) analyzeBtn.disabled = true;
@@ -7821,7 +7912,8 @@ span[style*="粗細"],
             }
             const math1NumberLineReference = data.skill_id === 'gh_RationalNumbers'
                 && Number(data.textbook_example_id) === 12277;
-            if (selfStudy && (String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference)) {
+            const unit5ManualPlot = isMath3AU05ManualPlot(data);
+            if (selfStudy && (unit5ManualPlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference)) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
@@ -7838,7 +7930,7 @@ span[style*="粗細"],
                         const result = await response.json();
                         if (!currentQuestion || currentQuestion.question_uid !== uid) return;
                         if (response.ok && result.graded === false) {
-                            showUngradedResult(result);
+                            showUngradedResult(result, { showU05ReferenceImage: unit5ManualPlot });
                         } else {
                             resultDisplay.textContent = result.message || '目前無法載入參考解法，請重試。';
                         }
@@ -7855,7 +7947,7 @@ span[style*="粗細"],
             host.insertAdjacentElement('beforebegin', tag);
         }
 
-        function showUngradedResult(data) {
+        function showUngradedResult(data, { showU05ReferenceImage = false } = {}) {
             resultDisplay.textContent = '';
             resultDisplay.className = 'ungraded-note';
             const message = document.createElement('div');
@@ -7877,6 +7969,15 @@ span[style*="粗細"],
                     list.appendChild(li);
                 });
                 resultDisplay.appendChild(list);
+            }
+            if (showU05ReferenceImage && typeof data.reference_image === 'string'
+                    && data.reference_image.length < 1500000
+                    && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)) {
+                const image = document.createElement('img');
+                image.src = data.reference_image;
+                image.alt = '\u53c3\u8003\u5716\u5f62\uff08\u8acb\u81ea\u884c\u6bd4\u5c0d\uff09';
+                image.style.cssText = 'display:block;max-width:100%;height:auto;margin-top:8px;';
+                resultDisplay.appendChild(image);
             }
             renderMathContent(resultDisplay);
         }
@@ -8047,7 +8148,7 @@ span[style*="粗細"],
                     );
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
-                        || isMath3AU04ScratchpadFigure(data)) {
+                        || isMath3AU04ScratchpadFigure(data) || isMath3AU05ManualPlot(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -8069,7 +8170,8 @@ span[style*="粗細"],
                         const unit3Stem = isVerifiedMath3AU03FigurePayload(data)
                             && ghSpec?.kind === 'image' && ghSpec.placement === 'stem';
                         const unit4Stem = isVerifiedMath3AU04FigurePayload(data) && ghSpec?.placement === 'stem';
-                        const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem || unit4Stem);
+                        const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem || unit4Stem
+                            || isVerifiedMath3AU05StemFigure(data));
                         if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                             saveState();
                         } else {
@@ -8352,16 +8454,22 @@ span[style*="粗細"],
             }
             questionChoices.style.display = '';
             questionChoices.classList.add('choice-list');
-            const multiSelect = String((payload && payload.presentation_mode) || '') === 'multi_choice';
+            const unit5Part = math3AU05NativeChoicePart(payload);
+            const multiSelect = unit5Part?.checker === 'multi_choice'
+                || String((payload && payload.presentation_mode) || '') === 'multi_choice';
             const selected = new Set();
             choices.forEach((choice, idx) => {
                 const rawText = extractChoiceText(choice).trim();
-                const label = extractChoiceLabel(choice, idx);
+                const nativeLabel = unit5Part && choice && typeof choice === 'object' ? String(choice.label || '') : '';
+                const label = nativeLabel || extractChoiceLabel(choice, idx);
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'choice-option';
                 if (multiSelect) button.setAttribute('aria-pressed', 'false');
-                button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx, skillId);
+                if (unit5Part?.checker === 'true_false') button.textContent = rawText;
+                else if (unit5Part && /^[1-9]$/.test(label)) {
+                    button.innerHTML = `<span class="choice-label">(${label})</span><span class="choice-text">${escapeHtml(rawText)}</span>`;
+                } else button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx, skillId);
                 button.addEventListener('click', () => {
                     if (isProcessing) return;
                     if (multiSelect) {

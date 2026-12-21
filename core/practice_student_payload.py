@@ -7,6 +7,7 @@ answer-like keys are removed at any depth, and the source rows of a fill-in tabl
 """
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from core.practice_keyboard_shortcuts import keyboard_shortcut_groups
@@ -144,6 +145,18 @@ def student_question_payload(
         for stem_key in ("question_text", "new_question_text"):
             if isinstance(out.get(stem_key), str) and out[stem_key].strip():
                 out[stem_key] += "\n" + notice
+
+    if (source.get("skill_id") == "gh_ExponentialFunctionsAndTheirGraphs"
+            and source.get("textbook_example_id") in {2101493, 2101497, 2101504}
+            and source.get("choices")):
+        from core.math3a_u05_candidate_runtime import is_verified_question as is_u05
+
+        if is_u05(source):
+            # The exact scanned source kept each choice as a stem line. The
+            # same options are supplied as tap controls; don't show both copies.
+            for key in ("question_text", "new_question_text"):
+                if isinstance(out.get(key), str):
+                    out[key] = re.split(r"\n\s*[（(]1[）)]", out[key], maxsplit=1)[0].rstrip()
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

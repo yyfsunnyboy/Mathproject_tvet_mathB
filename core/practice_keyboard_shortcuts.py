@@ -99,6 +99,26 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if checkers & {"sine_form", "trig_linear"}:
             return ["superposition"]
         return ["radian_entry"] if checkers & {"exact_radian", "exact_radian_set"} else []
+    from core.math3a_u05_candidate_runtime import is_verified_question as is_u05
+
+    if is_u05(question):
+        contract = question.get("answer_contract") or {}
+        if question.get("graded") is False or _response_modes(question, contract) & _NO_KEYBOARD:
+            return []
+        checkers = {part.get("checker") for part in contract.get("parts") or ()}
+        # Shape-based palettes contain both inequality directions and endpoints.
+        # This never needs an expected value or the actual sign of a solution.
+        if "solution_set" in checkers:
+            return ["exponential_inequality", "interval", "nth_root"]
+        if "ordering" in checkers:
+            return ["relation", "coefficients"]
+        if "exponential_function" in checkers:
+            return ["exponential_x", "nth_root"]
+        if "root_set" in checkers:
+            return ["set_braces", "nth_root"]
+        if "scalar" in checkers and str(question.get("component_id") or "") in {"src_2101509", "src_2101514", "src_2101522"}:
+            return ["nth_root"]
+        return []
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

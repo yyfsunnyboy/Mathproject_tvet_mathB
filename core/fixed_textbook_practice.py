@@ -175,6 +175,10 @@ def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
     from core.b4_reviewed_textbook_written import resolve_b4_written_entry
 
+    if getattr(row, "id", None) in (2101491, 2101492, 2101494, 2101495):
+        from core.math3a_u05_manual_plotting import entry_for_plot
+
+        return entry_for_plot(row)
     if getattr(row, "id", None) == 12277:
         from core.math1_number_line_reference import math1_number_line_reference
 
@@ -213,7 +217,11 @@ def math2_classroom_links(skill_id: str, rows: list[Any]) -> list[dict[str, Any]
         if (getattr(row, "skill_id", None) != skill_id
                 or not str(getattr(row, "source_description", "")).startswith(("隨堂練習", "例題"))):
             continue
-        if getattr(row, "id", None) == 12277:
+        if getattr(row, "id", None) in (2101491, 2101492, 2101494, 2101495):
+            from core.math3a_u05_manual_plotting import entry_for_plot
+
+            entry = entry_for_plot(row)
+        elif getattr(row, "id", None) == 12277:
             from core.math1_number_line_reference import math1_number_line_reference
 
             entry = math1_number_line_reference(row)

@@ -1,0 +1,521 @@
+{
+  "curriculum": "general",
+  "volume": "數學3A",
+  "chapter": "單元5 指數函數",
+  "source": {
+    "docx_sha256": "176595e40541d7344b7ea8f077e5106c356cec54fc373ae1e83cb72ad61981e4",
+    "pdf_sha256": "a781ae53290971e5afaea5cf884c459cad862e278e1b44e4778eeb5c3cd886af"
+  },
+  "schema": "math3a_u05_runtime_coverage.v1",
+  "snapshot_sha256": "fdc9862152bff57e3e9c0033aa41041717bbee315adc389e14ea8184dd1f0dae",
+  "sources": {
+    "2101491": {
+      "source_label": "例題1",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "manual",
+      "operation": "m3a_u05_draw_increasing_exponential",
+      "source_order": 1,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101494": {
+      "source_label": "隨堂練習1",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "manual",
+      "operation": "m3a_u05_draw_increasing_exponential",
+      "source_order": 2,
+      "linked_example": "例題1",
+      "asset_count": 0
+    },
+    "2101492": {
+      "source_label": "例題2",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "manual",
+      "operation": "m3a_u05_draw_decreasing_exponential",
+      "source_order": 3,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101495": {
+      "source_label": "隨堂練習2",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "manual",
+      "operation": "m3a_u05_draw_decreasing_exponential",
+      "source_order": 4,
+      "linked_example": "例題2",
+      "asset_count": 0
+    },
+    "2101496": {
+      "source_label": "隨堂練習3",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "basic",
+      "operation": "m3a_u05_reflect_exponential_in_y_axis",
+      "source_order": 5,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101493": {
+      "source_label": "例題3",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "basic",
+      "operation": "m3a_u05_identify_exponential_curves",
+      "source_order": 6,
+      "linked_example": null,
+      "asset_count": 1
+    },
+    "2101497": {
+      "source_label": "隨堂練習4",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "advanced",
+      "operation": "m3a_u05_reflect_and_compare_exponential_curves",
+      "source_order": 7,
+      "linked_example": "例題3",
+      "asset_count": 1
+    },
+    "2101505": {
+      "source_label": "例題4",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "basic",
+      "operation": "m3a_u05_solve_common_base_and_positive_substitution",
+      "source_order": 8,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101510": {
+      "source_label": "隨堂練習5",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+      "source_order": 9,
+      "linked_example": "例題5",
+      "asset_count": 0
+    },
+    "2101506": {
+      "source_label": "例題5",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "basic",
+      "operation": "m3a_u05_compare_values_decreasing_base",
+      "source_order": 10,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101511": {
+      "source_label": "隨堂練習6",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_compare_radicals_with_common_base",
+      "source_order": 11,
+      "linked_example": "例題6",
+      "asset_count": 0
+    },
+    "2101507": {
+      "source_label": "例題6",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_solve_strict_exponential_inequality",
+      "source_order": 12,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101512": {
+      "source_label": "隨堂練習7",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+      "source_order": 13,
+      "linked_example": "例題7",
+      "asset_count": 0
+    },
+    "2101508": {
+      "source_label": "例題7",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_estimate_strict_decay_age",
+      "source_order": 14,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101513": {
+      "source_label": "隨堂練習8",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_derive_strict_decay_threshold",
+      "source_order": 15,
+      "linked_example": "例題8",
+      "asset_count": 0
+    },
+    "2101509": {
+      "source_label": "例題8",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "basic",
+      "operation": "m3a_u05_simple_and_compound_interest",
+      "source_order": 16,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101514": {
+      "source_label": "隨堂練習9",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "advanced",
+      "operation": "m3a_u05_compare_rounded_interest_difference",
+      "source_order": 17,
+      "linked_example": "例題8",
+      "asset_count": 0
+    },
+    "2101498": {
+      "source_label": "5習題 觀念澄清1",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_01_task",
+      "source_order": 18,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101499": {
+      "source_label": "5習題 觀念澄清2",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_02_task",
+      "source_order": 19,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101500": {
+      "source_label": "5習題 觀念澄清3",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_03_task",
+      "source_order": 20,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101501": {
+      "source_label": "5習題 觀念澄清4",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_04_task",
+      "source_order": 21,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101502": {
+      "source_label": "5習題 觀念澄清5",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_05_task",
+      "source_order": 22,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101503": {
+      "source_label": "5習題 基礎題1",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_06_task",
+      "source_order": 23,
+      "linked_example": null,
+      "asset_count": 1
+    },
+    "2101504": {
+      "source_label": "5習題 基礎題2",
+      "skill_id": "gh_ExponentialFunctionsAndTheirGraphs",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_07_task",
+      "source_order": 24,
+      "linked_example": null,
+      "asset_count": 1
+    },
+    "2101515": {
+      "source_label": "5習題 基礎題3",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_08_task",
+      "source_order": 25,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101516": {
+      "source_label": "5習題 基礎題4",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_09_task",
+      "source_order": 26,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101517": {
+      "source_label": "5習題 基礎題5",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_10_task",
+      "source_order": 27,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101518": {
+      "source_label": "5習題 基礎題6",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_11_task",
+      "source_order": 28,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101519": {
+      "source_label": "5習題 基礎題7",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_12_task",
+      "source_order": 29,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101520": {
+      "source_label": "5習題 進階題8",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_13_task",
+      "source_order": 30,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101521": {
+      "source_label": "5習題 進階題9",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_14_task",
+      "source_order": 31,
+      "linked_example": null,
+      "asset_count": 0
+    },
+    "2101522": {
+      "source_label": "5習題 進階題10",
+      "skill_id": "gh_ApplicationsOfExponentialFunctions",
+      "stage": "assessment",
+      "operation": "m3a_u05_worksheet_15_task",
+      "source_order": 32,
+      "linked_example": null,
+      "asset_count": 0
+    }
+  },
+  "skills": {
+    "gh_ExponentialFunctionsAndTheirGraphs": {
+      "basic": {
+        "m3a_u05_reflect_exponential_in_y_axis": {
+          "operation": "m3a_u05_reflect_exponential_in_y_axis",
+          "examples": [
+            2101496
+          ]
+        },
+        "m3a_u05_identify_exponential_curves": {
+          "operation": "m3a_u05_identify_exponential_curves",
+          "examples": [
+            2101493
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u05_reflect_and_compare_exponential_curves": {
+          "operation": "m3a_u05_reflect_and_compare_exponential_curves",
+          "examples": [
+            2101497
+          ]
+        }
+      }
+    },
+    "gh_ApplicationsOfExponentialFunctions": {
+      "basic": {
+        "m3a_u05_solve_common_base_and_positive_substitution": {
+          "operation": "m3a_u05_solve_common_base_and_positive_substitution",
+          "examples": [
+            2101505
+          ]
+        },
+        "m3a_u05_compare_values_decreasing_base": {
+          "operation": "m3a_u05_compare_values_decreasing_base",
+          "examples": [
+            2101506
+          ]
+        },
+        "m3a_u05_simple_and_compound_interest": {
+          "operation": "m3a_u05_simple_and_compound_interest",
+          "examples": [
+            2101509
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u05_solve_quadratic_exponent_and_two_positive_roots": {
+          "operation": "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+          "examples": [
+            2101510
+          ]
+        },
+        "m3a_u05_compare_radicals_with_common_base": {
+          "operation": "m3a_u05_compare_radicals_with_common_base",
+          "examples": [
+            2101511
+          ]
+        },
+        "m3a_u05_solve_strict_exponential_inequality": {
+          "operation": "m3a_u05_solve_strict_exponential_inequality",
+          "examples": [
+            2101507
+          ]
+        },
+        "m3a_u05_solve_mixed_endpoint_exponential_inequalities": {
+          "operation": "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+          "examples": [
+            2101512
+          ]
+        },
+        "m3a_u05_estimate_strict_decay_age": {
+          "operation": "m3a_u05_estimate_strict_decay_age",
+          "examples": [
+            2101508
+          ]
+        },
+        "m3a_u05_derive_strict_decay_threshold": {
+          "operation": "m3a_u05_derive_strict_decay_threshold",
+          "examples": [
+            2101513
+          ]
+        },
+        "m3a_u05_compare_rounded_interest_difference": {
+          "operation": "m3a_u05_compare_rounded_interest_difference",
+          "examples": [
+            2101514
+          ]
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "position": 1,
+      "example": 2101498,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_01_task",
+      "mastery_type": "m3a_u05_worksheet_01_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 2,
+      "example": 2101499,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_02_task",
+      "mastery_type": "m3a_u05_worksheet_02_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 3,
+      "example": 2101500,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_03_task",
+      "mastery_type": "m3a_u05_worksheet_03_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 4,
+      "example": 2101501,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_04_task",
+      "mastery_type": "m3a_u05_worksheet_04_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 5,
+      "example": 2101502,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_05_task",
+      "mastery_type": "m3a_u05_worksheet_05_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 6,
+      "example": 2101503,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_06_task",
+      "mastery_type": "m3a_u05_worksheet_06_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 7,
+      "example": 2101504,
+      "skill": "gh_ExponentialFunctionsAndTheirGraphs",
+      "type": "m3a_u05_worksheet_07_task",
+      "mastery_type": "m3a_u05_worksheet_07_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 8,
+      "example": 2101515,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_08_task",
+      "mastery_type": "m3a_u05_worksheet_08_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 9,
+      "example": 2101516,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_09_task",
+      "mastery_type": "m3a_u05_worksheet_09_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 10,
+      "example": 2101517,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_10_task",
+      "mastery_type": "m3a_u05_worksheet_10_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 11,
+      "example": 2101518,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_11_task",
+      "mastery_type": "m3a_u05_worksheet_11_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 12,
+      "example": 2101519,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_12_task",
+      "mastery_type": "m3a_u05_worksheet_12_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 13,
+      "example": 2101520,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_13_task",
+      "mastery_type": "m3a_u05_worksheet_13_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 14,
+      "example": 2101521,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_14_task",
+      "mastery_type": "m3a_u05_worksheet_14_task",
+      "records_skill_mastery": false
+    },
+    {
+      "position": 15,
+      "example": 2101522,
+      "skill": "gh_ApplicationsOfExponentialFunctions",
+      "type": "m3a_u05_worksheet_15_task",
+      "mastery_type": "m3a_u05_worksheet_15_task",
+      "records_skill_mastery": false
+    }
+  ],
+  "manual": [
+    2101491,
+    2101494,
+    2101492,
+    2101495
+  ]
+}
