@@ -223,6 +223,36 @@ def _u07_logarithmic_graph_fields(out: dict[str, Any], source: dict[str, Any]) -
         out.pop("choices_display", None)
 
 
+def _u08_vector_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    if not str(source.get("problem_type_id") or "").startswith("m3a_u08_"):
+        return
+    from core.math3a_u08_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    sid = source.get("textbook_example_id")
+    if sid in {2101621, 2101629}:
+        out["u08_partial_original"] = True
+    figures = source.get("figure_media")
+    if isinstance(figures, list) and figures:
+        # Only trusted PNG bytes emitted by the verified binder, without extra fields.
+        out["figure_media"] = [
+            {"url": figure["url"], "alt": str(figure.get("alt") or "")}
+            for figure in figures if isinstance(figure, dict) and isinstance(figure.get("url"), str)
+            and re.fullmatch(r"data:image/png;base64,[A-Za-z0-9+/]+={0,2}", figure["url"])
+        ]
+    contract = out.get("answer_contract") or {}
+    parts = contract.get("parts") or []
+    if len(parts) > 1:
+        for part in parts:
+            if part.get("checker") == "yes_no" and not part.get("choices"):
+                part["choices"] = [{"label": label, "text": label} for label in ("\u662f", "\u5426")]
+            if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no"}:
+                part["input_type"] = "select"
+        out.pop("choices", None)
+        out.pop("choices_display", None)
+
+
 def student_question_payload(
     payload: dict[str, Any], *, keyboard_source: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -260,6 +290,7 @@ def student_question_payload(
 
     _u06_logarithm_fields(out, source)
     _u07_logarithmic_graph_fields(out, source)
+    _u08_vector_fields(out, {**source, **(keyboard_source or {}), **({"figure_media": source["figure_media"]} if source.get("figure_media") else {})})
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

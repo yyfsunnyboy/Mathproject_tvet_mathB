@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u07-logarithm-keys-19"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u08-vector-keys-20"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -4157,7 +4157,9 @@ span[style*="粗細"],
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
-            const bgInfo = layer.shouldRenderBackgroundForPayload(
+            const u08Panels = isMath3AU08WritableGivenFigure(payload) && Array.isArray(payload.figure_media)
+                ? payload.figure_media : [];
+            const bgInfo = u08Panels.length > 1 ? { kind: 'multi_image', rawImages: u08Panels.map(panel => typeof panel === 'string' ? panel : (panel.image_base64 || panel.url || panel.src)) } : layer.shouldRenderBackgroundForPayload(
                 polar ? {...payload, visual_spec: polar} : payload, window.VisualSpecRuntime
             );
             document.getElementById('scratchpad-container')?.classList.toggle('scratchpad-polar-reading', Boolean(polar));
@@ -5748,7 +5750,11 @@ span[style*="粗細"],
             if (checkPayload?.worked_solution?.kind === 'synthetic_division') return Promise.resolve();
             return window.PracticeCorrectAnswerFlow.handleCorrectAnswer({
                 confirmMessage: (message) => new Promise((resolve) => {
-                    showCustomAlert(message, resolve);
+                    const issued = currentQuestion;
+                    const objectiveMessage = Number(issued?.textbook_example_id) === 2101629
+                        ? '\u9762\u7a4d\u6b63\u78ba\u3002' : '\u4fc2\u6578\u6b63\u78ba\u3002';
+                    showCustomAlert(isMath3AU08Partial(issued)
+                        ? objectiveMessage + math3AU08PartialNotice(issued) : message, resolve);
                 }),
                 onConfirm: async () => {
                     if (await maybeShowB1SkillCompletion(checkPayload || {})) {
@@ -6033,6 +6039,11 @@ span[style*="粗細"],
                 skill_id: skillId,
                 question_layout: payload.question_layout || '',
                 source_kind: payload.source_kind || '',
+                ...(isVerifiedMath3AU08Payload(payload) ? {
+                    u08_partial_original: isMath3AU08Partial(payload),
+                    figure_media: Array.isArray(payload.figure_media)
+                        ? payload.figure_media.map(({url, alt}) => ({url, alt})) : [],
+                } : {}),
                 component_id: payload.component_id || '',
                 textbook_example_id: payload.textbook_example_id || null,
                 question_uid: payload.question_uid || '',
@@ -6576,13 +6587,50 @@ span[style*="粗細"],
                 && payload.check_mode === 'ungraded_self_study';
         }
 
+        const math3AU08Skills = new Set(['gh_VectorRepresentation','gh_VectorAdditionAndSubtraction',
+            'gh_ScalarMultiplicationOfVectors','gh_LinearCombinationOfVectors','gh_VectorSectionFormula']);
+
+        function isVerifiedMath3AU08Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            return Boolean(math3AU08Skills.has(payload?.skill_id) && Number.isInteger(source)
+                && payload.component_id === 'src_' + source && payload.problem_type_id === 'm3a_u08_src_' + source
+                && (payload.source_kind === 'gencode_isolated_candidate'
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'math3a_u08_verified_answer_checker')));
+        }
+
+        function isMath3AU08Manual(payload) {
+            return Boolean(math3AU08Skills.has(payload?.skill_id)
+                && [2101613, 2101617, 2101605, 2101633].includes(Number(payload.textbook_example_id))
+                && payload.graded === false && payload.fixed_textbook_practice
+                && payload.check_mode === 'ungraded_self_study');
+        }
+
+        function isMath3AU08Partial(payload) {
+            return Boolean(isVerifiedMath3AU08Payload(payload) && payload.u08_partial_original === true
+                && [2101621, 2101629].includes(Number(payload.textbook_example_id)));
+        }
+
+        function math3AU08PartialNotice(payload) {
+            return Number(payload.textbook_example_id) === 2101629
+                ? '\u53ea\u6279\u6539\u5169\u500b\u9762\u7a4d\uff1b\u4f5c\u5716\u4e0d\u81ea\u52d5\u8a55\u5206\u3002'
+                : '\u53ea\u6279\u6539\u5411\u91cf\u4fc2\u6578\uff1b\u63a8\u5c0e\u4e0d\u81ea\u52d5\u8a55\u5206\u3002';
+        }
+
+        function isMath3AU08WritableGivenFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedMath3AU08Payload(payload) && !isChoiceQuestionPayload(payload)
+                && (spec?.placement === 'stem_with_handwriting'
+                    || (isMath3AU08Partial(payload) && Number(payload.textbook_example_id) === 2101629)));
+        }
+
         function isScopedManualPlot(payload) {
-            return Boolean(isMath3AU05ManualPlot(payload) || isMath3AU07ManualPlot(payload));
+            return Boolean(isMath3AU05ManualPlot(payload) || isMath3AU07ManualPlot(payload) || isMath3AU08Manual(payload));
         }
 
         function math3ALiteralNativeChoicePart(payload) {
             if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
-                    && !isVerifiedMath3AU07Payload(payload))
+                    && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
@@ -7505,6 +7553,18 @@ span[style*="粗細"],
         function resolveDrawingUiContract(cq) {
             const question = cq || currentQuestion || {};
             const ui = getMergedUiContract(question);
+            if (isMath3AU08Partial(question)) {
+                return {
+                    responseMode: "text",
+                    textInputEnabled: true,
+                    normalSubmitEnabled: true,
+                    aiCheckAvailable: false,
+                    canvasRequired: true,
+                    handwritingEnabled: true,
+                    allowImageUpload: false,
+                    allowTextAnswer: true,
+                };
+            }
             const drawing = isDrawingQuestion(question);
             const handwritingEnabled = ui.handwriting_enabled !== false;
             const canvasRequired = ui.canvas_required !== false;
@@ -7522,7 +7582,7 @@ span[style*="粗細"],
 
         function applyAnalyzeButtonVisibility(aiCheckAvailable) {
             if (!analyzeBtn) return;
-            if (isScopedManualPlot(currentQuestion)) {
+            if (isScopedManualPlot(currentQuestion) || isMath3AU08Partial(currentQuestion)) {
                 analyzeBtn.hidden = true;
                 analyzeBtn.setAttribute('aria-hidden', 'true');
                 analyzeBtn.style.display = 'none';
@@ -7539,6 +7599,20 @@ span[style*="粗細"],
         function applyDrawingUiContract() {
             if (!answerInput || !submitBtn || !analyzeBtn) return;
             const cq = currentQuestion || {};
+            const partial = isMath3AU08Partial(cq);
+            let notice = document.getElementById('u08-partial-grading-scope');
+            if (partial) {
+                if (!notice) {
+                    notice = document.createElement('p');
+                    notice.id = 'u08-partial-grading-scope';
+                    notice.className = 'u08-partial-notice';
+                    const controls = document.getElementById('subquestions-container');
+                    (controls?.parentElement ? controls : submitBtn).before(notice);
+                }
+                notice.textContent = math3AU08PartialNotice(cq);
+            } else {
+                notice?.remove();
+            }
             const uiContract = resolveDrawingUiContract(cq);
             const drawing = uiContract.responseMode === "drawing";
             const drawingSurface = (drawing || isDrawingQuestion(cq)) && !uiContract.textInputEnabled;
@@ -7609,7 +7683,7 @@ span[style*="粗細"],
         }
 
         function submitDrawingAnswerFromCanvas(triggerSource) {
-            if (isProcessing || isScopedManualPlot(currentQuestion)) return;
+            if (isProcessing || isScopedManualPlot(currentQuestion) || isMath3AU08Partial(currentQuestion)) return;
             isProcessing = true;
             if (submitBtn) submitBtn.disabled = true;
             if (analyzeBtn) analyzeBtn.disabled = true;
@@ -8217,7 +8291,7 @@ span[style*="粗細"],
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
-                        || isMath3AU07WritableGivenFigure(data)) {
+                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -8240,7 +8314,8 @@ span[style*="粗細"],
                             && ghSpec?.kind === 'image' && ghSpec.placement === 'stem';
                         const unit4Stem = isVerifiedMath3AU04FigurePayload(data) && ghSpec?.placement === 'stem';
                         const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem || unit4Stem
-                            || isVerifiedMath3AU05StemFigure(data) || isVerifiedMath3AU07StemFigure(data));
+                            || isVerifiedMath3AU05StemFigure(data) || isVerifiedMath3AU07StemFigure(data)
+                            || (isVerifiedMath3AU08Payload(data) && ghSpec?.placement === 'stem'));
                         if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                             saveState();
                         } else {
@@ -9140,7 +9215,7 @@ span[style*="粗細"],
 
                 if (isProcessing) return;
                 const cq = currentQuestion || {};
-                if (isDrawingQuestion(cq)) {
+                if (isDrawingQuestion(cq) && !isMath3AU08Partial(cq)) {
                     submitDrawingAnswerFromCanvas('submit-button');
                     return;
                 }
@@ -9260,7 +9335,12 @@ span[style*="粗細"],
                         if (tableVerdict) applyTableGradingResult(data.per_part_results);
                         const frequencyWorksheet = tableVerdict
                             && getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction';
-                        if (CHAPTER_ASSESSMENT) {
+                        if (isMath3AU08Partial(currentQuestion)) {
+                            const title = Number(currentQuestion.textbook_example_id) === 2101629
+                                ? '\u9762\u7a4d\u6b63\u78ba\u3002' : '\u4fc2\u6578\u6b63\u78ba\u3002';
+                            resultDisplay.textContent = (data.correct ? title : (data.result || '')) + ' '
+                                + math3AU08PartialNotice(currentQuestion);
+                        } else if (CHAPTER_ASSESSMENT) {
                             // Chapter choice verdicts are plain text; don't wait for external MathJax.
                             resultDisplay.textContent = data.result || (data.correct ? '答對了！' : '還不對，可以再試一次。');
                         } else if (frequencyWorksheet) {

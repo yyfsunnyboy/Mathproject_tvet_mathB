@@ -144,6 +144,27 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if written - {"single_choice", "multi_choice", "true_false", "ordered_matching"}:
             return ["logarithm_unit"]
         return []
+    if str(question.get("problem_type_id") or "").startswith("m3a_u08_"):
+        from core.math3a_u08_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question) or question.get("graded") is False:
+            return []
+        written = [
+            part for part in (question.get("answer_contract") or {}).get("parts") or ()
+            if not part.get("choices")
+            and part.get("checker") not in {"single_choice", "multi_choice", "true_false", "yes_no"}
+        ]
+        if not written:
+            return []
+        component = str(question.get("component_id") or "")
+        checkers = " ".join(str(part.get("checker") or "") for part in written)
+        if "interval" in checkers or "inequality" in checkers:
+            return ["vector_interval", "vector_pair"]
+        if "set" in checkers:
+            return ["vector_points", "vector_pair"]
+        if "linear" in checkers or "expression" in checkers or "ratio" in checkers:
+            return ["vector_basis", "vector_pair"]
+        return ["vector_pair", "vector_basis"] if component else ["vector_pair"]
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

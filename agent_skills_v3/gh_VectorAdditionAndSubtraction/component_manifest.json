@@ -1,0 +1,62 @@
+{
+  "skill_id": "gh_VectorAdditionAndSubtraction",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 5,
+  "components": [
+    {
+      "component_id": "src_2101603",
+      "textbook_example_id": 2101603,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101603",
+      "domain_operation": "m3a_u08_src_2101603",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101603/generate.py"
+    },
+    {
+      "component_id": "src_2101606",
+      "textbook_example_id": 2101606,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101606",
+      "domain_operation": "m3a_u08_src_2101606",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101606/generate.py"
+    },
+    {
+      "component_id": "src_2101604",
+      "textbook_example_id": 2101604,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101604",
+      "domain_operation": "m3a_u08_src_2101604",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101604/generate.py"
+    },
+    {
+      "component_id": "src_2101607",
+      "textbook_example_id": 2101607,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101607",
+      "domain_operation": "m3a_u08_src_2101607",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101607/generate.py"
+    },
+    {
+      "component_id": "src_2101600",
+      "textbook_example_id": 2101600,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101600",
+      "domain_operation": "m3a_u08_src_2101600",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101600/generate.py"
+    }
+  ]
+}

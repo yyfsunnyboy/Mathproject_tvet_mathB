@@ -369,8 +369,16 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
     u07_manual = (stored["skill_id"] == "gh_LogarithmicFunctionsAndTheirGraphs"
                   and stored["textbook_example_id"] in {2101561, 2101562, 2101564, 2101566}
                   and stored["check_mode"] == "ungraded_self_study")
+    u08_manual = (str(stored.get("skill_id") or "").startswith("gh_")
+                  and stored.get("textbook_example_id") in {2101613, 2101617, 2101605, 2101633}
+                  and stored.get("check_mode") == "ungraded_self_study")
+    u08_scored = False
+    if str(stored.get("problem_type_id") or "").startswith("m3a_u08_"):
+        from core.math3a_u08_candidate_runtime import is_question as is_u08
+
+        u08_scored = is_u08(stored)
     if (is_u02(stored) or is_u03(stored) or is_u04(stored) or is_u05(stored) or u05_manual
-            or is_u06(stored) or is_u07(stored) or u07_manual):
+            or is_u06(stored) or is_u07(stored) or u07_manual or u08_scored or u08_manual):
         # The signed Flask cookie is visible to its holder, not encrypted.
         session.pop("current_answer", None)
     else:

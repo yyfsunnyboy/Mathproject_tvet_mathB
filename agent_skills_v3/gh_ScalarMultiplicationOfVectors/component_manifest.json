@@ -1,0 +1,117 @@
+{
+  "skill_id": "gh_ScalarMultiplicationOfVectors",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 10,
+  "components": [
+    {
+      "component_id": "src_2101622",
+      "textbook_example_id": 2101622,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101622",
+      "domain_operation": "m3a_u08_src_2101622",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101622/generate.py"
+    },
+    {
+      "component_id": "src_2101611",
+      "textbook_example_id": 2101611,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101611",
+      "domain_operation": "m3a_u08_src_2101611",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101611/generate.py"
+    },
+    {
+      "component_id": "src_2101623",
+      "textbook_example_id": 2101623,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101623",
+      "domain_operation": "m3a_u08_src_2101623",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101623/generate.py"
+    },
+    {
+      "component_id": "src_2101625",
+      "textbook_example_id": 2101625,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101625",
+      "domain_operation": "m3a_u08_src_2101625",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101625/generate.py"
+    },
+    {
+      "component_id": "src_2101614",
+      "textbook_example_id": 2101614,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101614",
+      "domain_operation": "m3a_u08_src_2101614",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101614/generate.py"
+    },
+    {
+      "component_id": "src_2101626",
+      "textbook_example_id": 2101626,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101626",
+      "domain_operation": "m3a_u08_src_2101626",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101626/generate.py"
+    },
+    {
+      "component_id": "src_2101635",
+      "textbook_example_id": 2101635,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101635",
+      "domain_operation": "m3a_u08_src_2101635",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101635/generate.py"
+    },
+    {
+      "component_id": "src_2101609",
+      "textbook_example_id": 2101609,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101609",
+      "domain_operation": "m3a_u08_src_2101609",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101609/generate.py"
+    },
+    {
+      "component_id": "src_2101637",
+      "textbook_example_id": 2101637,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101637",
+      "domain_operation": "m3a_u08_src_2101637",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101637/generate.py"
+    },
+    {
+      "component_id": "src_2101645",
+      "textbook_example_id": 2101645,
+      "status": "verified",
+      "problem_type_id": "m3a_u08_src_2101645",
+      "domain_operation": "m3a_u08_src_2101645",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101645/generate.py"
+    }
+  ]
+}

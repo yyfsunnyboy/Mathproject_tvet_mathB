@@ -1014,7 +1014,9 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
 
     from core.math3a_u07_candidate_runtime import grade as grade_u07, is_verified_question as is_u07
 
-    verified_grade = next((grade for check, grade in ((is_u07, grade_u07), (is_u06, grade_u06),
+    from core.math3a_u08_candidate_runtime import grade as grade_u08, is_verified_question as is_u08
+
+    verified_grade = next((grade for check, grade in ((is_u08, grade_u08), (is_u07, grade_u07), (is_u06, grade_u06),
                                                      (is_u05, grade_u05), (is_u04, grade_u04))
                            if check(trusted_question)), None)
     # Do not treat drawings or table rows as scalar fields.
@@ -1994,8 +1996,9 @@ def _math3a_u06_tutor_answers(question):
 def _math3a_u07_tutor_answers(question):
     """Protect verified written parts before students choose to see a solution."""
     from core.math3a_u07_candidate_runtime import is_verified_question
+    from core.math3a_u08_candidate_runtime import is_verified_question as is_u08
 
-    if not is_verified_question(question):
+    if not (is_verified_question(question) or is_u08(question)):
         return ()
     expected = question.get("correct_answer")
     if not isinstance(expected, dict):

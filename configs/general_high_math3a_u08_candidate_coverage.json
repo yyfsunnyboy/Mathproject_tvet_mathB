@@ -1,0 +1,247 @@
+{
+  "schema": "math3a_u08_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學3A",
+  "chapter": "單元8 平面向量",
+  "stage1_snapshot": {
+    "path": "instance/u08_verified_source/verified-stage1.json",
+    "sha256": "bcfc1f9b7adc1e28b6fb725ef1c2c708463da1dac0a85c00c5b92c29c3a76f30",
+    "row_count": 55
+  },
+  "independent_audit": {
+    "path": "instance/u08_verified_source/independent-answer-audit.md",
+    "role": "independent human-verifiable answer and scope audit"
+  },
+  "source": {
+    "docx_sha256": "e5fc3732b1c58294df3f2eef4240a8d8d7f502141150218d6f656fac35d20142",
+    "pdf_sha256": "b5f37e45a701613fedca9a76818c7b0b160f2915888c6e009a3e81ebdbb26f91"
+  },
+  "canonical_skill_counts": {
+    "gh_VectorRepresentation": 9,
+    "gh_VectorAdditionAndSubtraction": 6,
+    "gh_ScalarMultiplicationOfVectors": 11,
+    "gh_LinearCombinationOfVectors": 13,
+    "gh_VectorSectionFormula": 16
+  },
+  "source_composition": {
+    "textbook_example": 15,
+    "in_class_practice": 19,
+    "chapter_end": 21
+  },
+  "grading_counts": {
+    "fully_auto_graded": 49,
+    "mixed_partial": 2,
+    "manual_reference": 4
+  },
+  "sources": {
+    "ex1": {"label": "例題1", "source_id": 2101594, "source_order": 1, "skill_id": "gh_VectorRepresentation", "stage": "basic", "operation": "m3a_u08_equal_vectors_multiselect", "required_figure_count": 1, "source_type": "textbook_example", "linked_example": null, "response": "multi_choice", "fixed_original": true},
+    "pr1": {"label": "隨堂練習1", "source_id": 2101596, "source_order": 2, "skill_id": "gh_VectorRepresentation", "stage": "basic", "operation": "m3a_u08_distinct_square_side_vectors", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題1", "fixed_original": true},
+    "pr2": {"label": "隨堂練習2", "source_id": 2101597, "source_order": 3, "skill_id": "gh_VectorRepresentation", "stage": "advanced", "operation": "m3a_u08_angle_coordinate_vectors", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題2", "fixed_original": true},
+    "ex2": {"label": "例題2", "source_id": 2101595, "source_order": 4, "skill_id": "gh_VectorRepresentation", "stage": "basic", "operation": "m3a_u08_displacement_and_parallelogram_vertex", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr3": {"label": "隨堂練習3", "source_id": 2101598, "source_order": 5, "skill_id": "gh_VectorRepresentation", "stage": "basic", "operation": "m3a_u08_equal_displacement_endpoint_and_norm", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題2"},
+    "pr4": {"label": "隨堂練習4", "source_id": 2101605, "source_order": 6, "skill_id": "gh_VectorAdditionAndSubtraction", "stage": "reference", "operation": "m3a_u08_draw_vector_sums_on_oblique_grid", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題4", "grading": "manual_reference", "fixed_original": true},
+    "ex3": {"label": "例題3", "source_id": 2101603, "source_order": 7, "skill_id": "gh_VectorAdditionAndSubtraction", "stage": "basic", "operation": "m3a_u08_coordinate_sum_difference_and_norms", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr5": {"label": "隨堂練習5", "source_id": 2101606, "source_order": 8, "skill_id": "gh_VectorAdditionAndSubtraction", "stage": "basic", "operation": "m3a_u08_coordinate_difference_and_norm", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題4", "pedagogical_linked_example": "例題3"},
+    "ex4": {"label": "例題4", "source_id": 2101604, "source_order": 9, "skill_id": "gh_VectorAdditionAndSubtraction", "stage": "advanced", "operation": "m3a_u08_triangle_difference_and_perimeter", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr6": {"label": "隨堂練習6", "source_id": 2101607, "source_order": 10, "skill_id": "gh_VectorAdditionAndSubtraction", "stage": "advanced", "operation": "m3a_u08_midpoint_three_vectors", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題4", "fixed_original": true},
+    "pr7": {"label": "隨堂練習7", "source_id": 2101622, "source_order": 11, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "basic", "operation": "m3a_u08_signed_quarter_point_coefficients", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題7", "fixed_original": true},
+    "ex5": {"label": "例題5", "source_id": 2101611, "source_order": 12, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "basic", "operation": "m3a_u08_scalar_combinations_and_norms", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr8": {"label": "隨堂練習8", "source_id": 2101623, "source_order": 13, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "basic", "operation": "m3a_u08_scalar_difference_and_norm", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題8", "pedagogical_linked_example": "例題5"},
+    "ex6": {"label": "例題6", "source_id": 2101612, "source_order": 14, "skill_id": "gh_LinearCombinationOfVectors", "stage": "advanced", "operation": "m3a_u08_fence_linear_combinations", "required_figure_count": 1, "source_type": "textbook_example", "linked_example": null, "fixed_original": true},
+    "pr9": {"label": "隨堂練習9", "source_id": 2101624, "source_order": 15, "skill_id": "gh_LinearCombinationOfVectors", "stage": "advanced", "operation": "m3a_u08_fence_difference_vector", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題9", "pedagogical_linked_example": "例題6", "fixed_original": true, "inherited_figure_from": "ex6", "displayed_figure_file": "2101624-1.png"},
+    "ex7": {"label": "例題7", "source_id": 2101613, "source_order": 16, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "reference", "operation": "m3a_u08_midpoint_theorem_proof", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "manual_reference", "fixed_original": true},
+    "pr10": {"label": "隨堂練習10", "source_id": 2101625, "source_order": 17, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "basic", "operation": "m3a_u08_proportional_segment_scalar", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題10", "pedagogical_linked_example": "例題7"},
+    "ex8": {"label": "例題8", "source_id": 2101614, "source_order": 18, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "advanced", "operation": "m3a_u08_parallel_parameter", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr11": {"label": "隨堂練習11", "source_id": 2101626, "source_order": 19, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "advanced", "operation": "m3a_u08_collinear_parallel_and_coordinate", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題11", "pedagogical_linked_example": "例題8"},
+    "ex9": {"label": "例題9", "source_id": 2101615, "source_order": 20, "skill_id": "gh_LinearCombinationOfVectors", "stage": "advanced", "operation": "m3a_u08_parallelogram_two_decompositions", "required_figure_count": 1, "source_type": "textbook_example", "linked_example": null, "fixed_original": true},
+    "pr12": {"label": "隨堂練習12", "source_id": 2101627, "source_order": 21, "skill_id": "gh_LinearCombinationOfVectors", "stage": "advanced", "operation": "m3a_u08_parallelogram_diagonal_decompositions", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題12", "pedagogical_linked_example": "例題9", "fixed_original": true},
+    "ex10": {"label": "例題10", "source_id": 2101616, "source_order": 22, "skill_id": "gh_LinearCombinationOfVectors", "stage": "basic", "operation": "m3a_u08_express_as_linear_combination", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr13": {"label": "隨堂練習13", "source_id": 2101628, "source_order": 23, "skill_id": "gh_LinearCombinationOfVectors", "stage": "basic", "operation": "m3a_u08_ordered_linear_combination_coefficients", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題13", "pedagogical_linked_example": "例題10"},
+    "ex11": {"label": "例題11", "source_id": 2101617, "source_order": 24, "skill_id": "gh_LinearCombinationOfVectors", "stage": "reference", "operation": "m3a_u08_draw_linear_combination_regions", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "manual_reference", "fixed_original": true},
+    "pr14": {"label": "隨堂練習14", "source_id": 2101629, "source_order": 25, "skill_id": "gh_LinearCombinationOfVectors", "stage": "advanced", "operation": "m3a_u08_region_drawing_and_areas", "required_figure_count": 2, "source_type": "in_class_practice", "linked_example": "例題14", "pedagogical_linked_example": "例題11", "grading": "mixed_partial", "fixed_original": true},
+    "ex12": {"label": "例題12", "source_id": 2101618, "source_order": 26, "skill_id": "gh_VectorSectionFormula", "stage": "basic", "operation": "m3a_u08_internal_section_decompositions", "required_figure_count": 1, "source_type": "textbook_example", "linked_example": null, "fixed_original": true},
+    "pr15": {"label": "隨堂練習15", "source_id": 2101630, "source_order": 27, "skill_id": "gh_VectorSectionFormula", "stage": "basic", "operation": "m3a_u08_trisection_difference", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題15", "pedagogical_linked_example": "例題12", "fixed_original": true},
+    "ex13": {"label": "例題13", "source_id": 2101619, "source_order": 28, "skill_id": "gh_VectorSectionFormula", "stage": "advanced", "operation": "m3a_u08_external_section_beyond_b", "required_figure_count": 1, "source_type": "textbook_example", "linked_example": null, "fixed_original": true},
+    "pr16": {"label": "隨堂練習16", "source_id": 2101631, "source_order": 29, "skill_id": "gh_VectorSectionFormula", "stage": "advanced", "operation": "m3a_u08_external_section_beyond_a", "required_figure_count": 1, "source_type": "in_class_practice", "linked_example": "例題15", "pedagogical_linked_example": "例題13", "fixed_original": true},
+    "ex14": {"label": "例題14", "source_id": 2101620, "source_order": 30, "skill_id": "gh_VectorSectionFormula", "stage": "advanced", "operation": "m3a_u08_internal_and_external_division_points", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null},
+    "pr17": {"label": "隨堂練習17", "source_id": 2101632, "source_order": 31, "skill_id": "gh_VectorSectionFormula", "stage": "basic", "operation": "m3a_u08_internal_division_point", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題15", "pedagogical_linked_example": "例題14"},
+    "ex15": {"label": "例題15", "source_id": 2101621, "source_order": 32, "skill_id": "gh_VectorSectionFormula", "stage": "advanced", "operation": "m3a_u08_centroid_coefficients_and_proof", "required_figure_count": 0, "source_type": "textbook_example", "linked_example": null, "grading": "mixed_partial", "fixed_original": true},
+    "pr18": {"label": "隨堂練習18", "source_id": 2101633, "source_order": 33, "skill_id": "gh_VectorSectionFormula", "stage": "reference", "operation": "m3a_u08_centroid_vector_sum_proof", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題15", "grading": "manual_reference", "fixed_original": true},
+    "pr19": {"label": "隨堂練習19", "source_id": 2101634, "source_order": 34, "skill_id": "gh_VectorSectionFormula", "stage": "basic", "operation": "m3a_u08_forward_centroid", "required_figure_count": 0, "source_type": "in_class_practice", "linked_example": "例題15"},
+    "tf1": {"label": "8習題 觀念澄清1", "source_id": 2101599, "source_order": 35, "skill_id": "gh_VectorRepresentation", "stage": "assessment", "operation": "m3a_u08_tf_midpoint_orientation", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf2": {"label": "8習題 觀念澄清2", "source_id": 2101600, "source_order": 36, "skill_id": "gh_VectorAdditionAndSubtraction", "stage": "assessment", "operation": "m3a_u08_tf_chain_sum", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf3": {"label": "8習題 觀念澄清3", "source_id": 2101635, "source_order": 37, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "assessment", "operation": "m3a_u08_tf_unit_direction", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf4": {"label": "8習題 觀念澄清4", "source_id": 2101608, "source_order": 38, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_tf_vector_midpoint", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "tf5": {"label": "8習題 觀念澄清5", "source_id": 2101636, "source_order": 39, "skill_id": "gh_LinearCombinationOfVectors", "stage": "assessment", "operation": "m3a_u08_tf_independent_basis", "required_figure_count": 0, "source_type": "chapter_exercise", "linked_example": null},
+    "q1": {"label": "8習題 基礎題1", "source_id": 2101601, "source_order": 40, "skill_id": "gh_VectorRepresentation", "stage": "assessment", "operation": "m3a_u08_endpoint_from_displacement_and_norm", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q2": {"label": "8習題 基礎題2", "source_id": 2101602, "source_order": 41, "skill_id": "gh_VectorRepresentation", "stage": "assessment", "operation": "m3a_u08_parallelogram_unknown_coordinates", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q3": {"label": "8習題 基礎題3", "source_id": 2101609, "source_order": 42, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "assessment", "operation": "m3a_u08_scalar_combination_and_norm", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q4": {"label": "8習題 基礎題4", "source_id": 2101610, "source_order": 43, "skill_id": "gh_LinearCombinationOfVectors", "stage": "assessment", "operation": "m3a_u08_star_linear_combinations", "required_figure_count": 1, "source_type": "basic_exercise", "linked_example": null, "fixed_original": true},
+    "q5": {"label": "8習題 基礎題5", "source_id": 2101637, "source_order": 44, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "assessment", "operation": "m3a_u08_parallel_unknown_component", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q6": {"label": "8習題 基礎題6", "source_id": 2101638, "source_order": 45, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_extended_segment_decomposition", "required_figure_count": 1, "source_type": "basic_exercise", "linked_example": null, "fixed_original": true},
+    "q7": {"label": "8習題 基礎題7", "source_id": 2101639, "source_order": 46, "skill_id": "gh_LinearCombinationOfVectors", "stage": "assessment", "operation": "m3a_u08_ordered_basis_coefficients", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q8": {"label": "8習題 基礎題8", "source_id": 2101640, "source_order": 47, "skill_id": "gh_LinearCombinationOfVectors", "stage": "assessment", "operation": "m3a_u08_reverse_shaded_region_bounds", "required_figure_count": 1, "source_type": "basic_exercise", "linked_example": null, "fixed_original": true},
+    "q9": {"label": "8習題 基礎題9", "source_id": 2101641, "source_order": 48, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_internal_chain_decomposition", "required_figure_count": 1, "source_type": "basic_exercise", "linked_example": null, "fixed_original": true},
+    "q10": {"label": "8習題 基礎題10", "source_id": 2101642, "source_order": 49, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_two_division_points_set", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q11": {"label": "8習題 基礎題11", "source_id": 2101643, "source_order": 50, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_reverse_centroid_vertex", "required_figure_count": 0, "source_type": "basic_exercise", "linked_example": null},
+    "q12": {"label": "8習題 進階題12", "source_id": 2101644, "source_order": 51, "skill_id": "gh_LinearCombinationOfVectors", "stage": "assessment", "operation": "m3a_u08_hexagon_basis_decomposition", "required_figure_count": 1, "source_type": "advanced_exercise", "linked_example": null, "fixed_original": true},
+    "q13": {"label": "8習題 進階題13", "source_id": 2101645, "source_order": 52, "skill_id": "gh_ScalarMultiplicationOfVectors", "stage": "assessment", "operation": "m3a_u08_opposite_parallel_ratio_and_vertex", "required_figure_count": 1, "source_type": "advanced_exercise", "linked_example": null, "fixed_original": true},
+    "q14": {"label": "8習題 進階題14", "source_id": 2101646, "source_order": 53, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_area_ratio_and_signed_coefficients", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null},
+    "q15": {"label": "8習題 進階題15", "source_id": 2101647, "source_order": 54, "skill_id": "gh_VectorSectionFormula", "stage": "assessment", "operation": "m3a_u08_line_intersection_ratio_and_area", "required_figure_count": 1, "source_type": "advanced_exercise", "linked_example": null, "fixed_original": true},
+    "q16": {"label": "8習題 進階題16", "source_id": 2101648, "source_order": 55, "skill_id": "gh_VectorRepresentation", "stage": "assessment", "operation": "m3a_u08_rhombus_equal_sides_at_a", "required_figure_count": 0, "source_type": "advanced_exercise", "linked_example": null}
+  },
+  "manual_reference": {
+    "sources": ["ex7", "ex11", "pr4", "pr18"],
+    "source_ids": [2101613, 2101617, 2101605, 2101633],
+    "auto_graded": false,
+    "mastery_numerator": false,
+    "mastery_denominator": false,
+    "textbook_original": true,
+    "solution_visibility": "after_reference_action"
+  },
+  "mixed_partial": {
+    "ex15": {"scored": ["x", "y"], "not_scored": ["proof"], "scored_answer": ["1/3", "1/3"]},
+    "pr14": {"scored": ["area1", "area2"], "not_scored": ["draw1", "draw2"], "scored_answer": ["12", "24"]}
+  },
+  "fixed_original": {
+    "generator_mode": "original_fallback",
+    "pretend_regeneration": false,
+    "reason": "證明、作圖或依賴教材原圖的題目保留原題"
+  },
+  "skills": {
+    "gh_VectorRepresentation": {
+      "basic": {
+        "equal_vectors_multiselect": ["ex1"],
+        "distinct_square_side_vectors": ["pr1"],
+        "displacement_and_parallelogram_vertex": ["ex2"],
+        "equal_displacement_endpoint_and_norm": ["pr3"]
+      },
+      "advanced": {
+        "angle_coordinate_vectors": ["pr2"]
+      },
+      "assessment": {
+        "tf_midpoint_orientation": ["tf1"],
+        "endpoint_from_displacement_and_norm": ["q1"],
+        "parallelogram_unknown_coordinates": ["q2"],
+        "rhombus_equal_sides_at_a": ["q16"]
+      }
+    },
+    "gh_VectorAdditionAndSubtraction": {
+      "basic": {
+        "coordinate_sum_difference_and_norms": ["ex3"],
+        "coordinate_difference_and_norm": ["pr5"]
+      },
+      "advanced": {
+        "triangle_difference_and_perimeter": ["ex4"],
+        "midpoint_three_vectors": ["pr6"]
+      },
+      "assessment": {
+        "tf_chain_sum": ["tf2"]
+      },
+      "reference": {
+        "draw_vector_sums_on_oblique_grid": ["pr4"]
+      }
+    },
+    "gh_ScalarMultiplicationOfVectors": {
+      "basic": {
+        "signed_quarter_point_coefficients": ["pr7"],
+        "scalar_combinations_and_norms": ["ex5"],
+        "scalar_difference_and_norm": ["pr8"],
+        "proportional_segment_scalar": ["pr10"]
+      },
+      "advanced": {
+        "parallel_parameter": ["ex8"],
+        "collinear_parallel_and_coordinate": ["pr11"]
+      },
+      "assessment": {
+        "tf_unit_direction": ["tf3"],
+        "scalar_combination_and_norm": ["q3"],
+        "parallel_unknown_component": ["q5"],
+        "opposite_parallel_ratio_and_vertex": ["q13"]
+      },
+      "reference": {
+        "midpoint_theorem_proof": ["ex7"]
+      }
+    },
+    "gh_LinearCombinationOfVectors": {
+      "basic": {
+        "express_as_linear_combination": ["ex10"],
+        "ordered_linear_combination_coefficients": ["pr13"]
+      },
+      "advanced": {
+        "fence_linear_combinations": ["ex6"],
+        "fence_difference_vector": ["pr9"],
+        "parallelogram_two_decompositions": ["ex9"],
+        "parallelogram_diagonal_decompositions": ["pr12"],
+        "region_drawing_and_areas": ["pr14"]
+      },
+      "assessment": {
+        "tf_independent_basis": ["tf5"],
+        "star_linear_combinations": ["q4"],
+        "ordered_basis_coefficients": ["q7"],
+        "reverse_shaded_region_bounds": ["q8"],
+        "hexagon_basis_decomposition": ["q12"]
+      },
+      "reference": {
+        "draw_linear_combination_regions": ["ex11"]
+      }
+    },
+    "gh_VectorSectionFormula": {
+      "basic": {
+        "internal_section_decompositions": ["ex12"],
+        "trisection_difference": ["pr15"],
+        "internal_division_point": ["pr17"],
+        "forward_centroid": ["pr19"]
+      },
+      "advanced": {
+        "external_section_beyond_b": ["ex13"],
+        "external_section_beyond_a": ["pr16"],
+        "internal_and_external_division_points": ["ex14"],
+        "centroid_coefficients_and_proof": ["ex15"]
+      },
+      "assessment": {
+        "tf_vector_midpoint": ["tf4"],
+        "extended_segment_decomposition": ["q6"],
+        "internal_chain_decomposition": ["q9"],
+        "two_division_points_set": ["q10"],
+        "reverse_centroid_vertex": ["q11"],
+        "area_ratio_and_signed_coefficients": ["q14"],
+        "line_intersection_ratio_and_area": ["q15"]
+      },
+      "reference": {
+        "centroid_vector_sum_proof": ["pr18"]
+      }
+    }
+  },
+  "worksheet": [
+    {"position": 1, "local_key": "tf1"}, {"position": 2, "local_key": "tf2"},
+    {"position": 3, "local_key": "tf3"}, {"position": 4, "local_key": "tf4"},
+    {"position": 5, "local_key": "tf5"},
+    {"position": 6, "local_key": "q1"}, {"position": 7, "local_key": "q2"},
+    {"position": 8, "local_key": "q3"}, {"position": 9, "local_key": "q4"},
+    {"position": 10, "local_key": "q5"}, {"position": 11, "local_key": "q6"},
+    {"position": 12, "local_key": "q7"}, {"position": 13, "local_key": "q8"},
+    {"position": 14, "local_key": "q9"}, {"position": 15, "local_key": "q10"},
+    {"position": 16, "local_key": "q11"}, {"position": 17, "local_key": "q12"},
+    {"position": 18, "local_key": "q13"}, {"position": 19, "local_key": "q14"},
+    {"position": 20, "local_key": "q15"}, {"position": 21, "local_key": "q16"}
+  ],
+  "chapter_behavior": {
+    "total_score": false,
+    "skill_mastery": false,
+    "regenerate_scope": "current_item_only",
+    "true_false_independent": true,
+    "dependent_subparts_grouped": true,
+    "positions": 21,
+    "heading": "第 X 題／共 21 題"
+  },
+  "connection": {
+    "production_runtime": false,
+    "student_wiring": false,
+    "registry": false,
+    "note": "Candidate only; runtime, registry, and UI are outside this candidate."
+  }
+}
