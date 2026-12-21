@@ -1462,6 +1462,14 @@
                 };
             }
 
+            function previewStage1ReviewList(rows) {
+                if (!Array.isArray(rows) || !rows.length) return '';
+                return '<ul class="small mt-2 mb-0">' + rows.slice(0, 12).map(function (row) {
+                    return '<li>' + escapeHtml(row.label) + '：' +
+                        escapeHtml((row.reasons || []).join('、')) + '</li>';
+                }).join('') + '</ul>';
+            }
+
             function renderGeneralStatusBanner(data) {
                 var banner = document.getElementById('resultStatusBanner');
                 if (!banner) return;
@@ -1479,7 +1487,8 @@
                             escapeHtml(String(previewGate.rows || 0)) + '，阻擋：' +
                             escapeHtml(String(previewGate.blocked || 0)) + '，待確認：' +
                             escapeHtml(String(previewGate.needs_review || 0)) +
-                            (reasons ? '；原因：' + escapeHtml(reasons) : '') + '</div></div>';
+                            (reasons ? '；原因：' + escapeHtml(reasons) : '') + '</div>' +
+                            previewStage1ReviewList(data.result.stage1_review_rows) + '</div>';
                         return;
                     }
                     if (!ready) {

@@ -4755,7 +4755,8 @@ def process_textbook_file(
                     shutil.rmtree(auto_stage_root, ignore_errors=True)
                     queue.put("WARN: [AUTO REVIEW] stage=stage1_gate status=needs_review; staged DB changes rolled back")
                     return {"status": "needs_review", "message": "Stage 1 尚有需人工確認的內容，正式資料未寫入。",
-                            "stage1_gate": auto_review["gate"], "stage1_auto_review": result["stage1_auto_review"]}
+                            "stage1_gate": auto_review["gate"], "stage1_auto_review": result["stage1_auto_review"],
+                            **({"dry_run": True} if general_preview else {})}
                 db.session.flush()
                 queue.put("INFO: [AUTO REVIEW] stage=stage1_gate status=ready")
             else:

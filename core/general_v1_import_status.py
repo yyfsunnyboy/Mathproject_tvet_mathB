@@ -12,6 +12,7 @@ import queue
 import re
 import threading
 import time
+import unicodedata
 from collections import OrderedDict
 from typing import Any
 
@@ -60,6 +61,41 @@ _STAGE1_RANK = {"READY": 0, "NEEDS_REVIEW": 1, "BLOCKED": 2}
 _VISUAL_REVIEW_STATUSES = ("VISUAL_UNCERTAIN", "VISUAL_REQUIRED_MISSING")
 
 
+_MAX_STAGE1_REVIEW_ROWS = 12
+_RE_STAGE1_REVIEW_LABEL = re.compile(
+    r"(?:例題|例|隨堂練習)\s*[1-9][0-9]{0,2}|"
+    r"[1-9][0-9]{0,2}習題 (?:觀念澄清|基礎題|進階題)\s*[1-9][0-9]{0,2}"
+)
+_STAGE1_REVIEW_REASONS = frozenset({
+    "low_import_confidence", "needs_review_flag", "source_table_unrepresentable",
+    "visual_uncertain", "visual_partially_uncertain", "image_review_flag",
+    "solution_math_parse_marker", "solution_unbalanced_math_delimiters",
+    "solution_lost_symbol_gap", "solution_unresolved_private_use_symbol",
+})
+
+
+def _preview_review_rows(gate: Any, limit: int) -> list[dict[str, Any]]:
+    if not isinstance(gate, dict) or not isinstance(gate.get("needs_review"), list):
+        return []
+    result = []
+    for row in gate["needs_review"]:
+        if len(result) >= limit:
+            break
+        if not isinstance(row, dict) or not isinstance(row.get("label"), str):
+            continue
+        label = " ".join(unicodedata.normalize("NFKC", row["label"]).split())
+        if not _RE_STAGE1_REVIEW_LABEL.fullmatch(label):
+            continue
+        raw = row.get("reasons")
+        if not isinstance(raw, list):
+            continue
+        reasons = list(dict.fromkeys(reason for reason in raw
+                                     if isinstance(reason, str) and reason in _STAGE1_REVIEW_REASONS))
+        if reasons:
+            result.append({"label": label, "reasons": reasons})
+    return result
+
+
 def _add(current: int | None, value: int) -> int:
     return (current or 0) + value
 
@@ -86,6 +122,7 @@ class GeneralV1ImportStatus:
         self.pairs: list[dict[str, Any]] = []
         self._pair_open = False
         self._pair_baseline: dict[str, Any] = {}
+        self._stage1_review_rows: list[dict[str, Any]] = []
         self.error: dict[str, str] | None = None
         self.skill_ids: set[str] = set()
         self.counts: dict[str, Any] = {
@@ -143,6 +180,11 @@ class GeneralV1ImportStatus:
             self._pair_open = False
             status = str((process_result or {}).get("status") or "") if isinstance(process_result, dict) else ""
             if exc is None and status in ("success", "needs_review"):
+                if self.counts["dry_run"] and process_result.get("dry_run") is True and status == "needs_review":
+                    self._stage1_review_rows.extend(_preview_review_rows(
+                        process_result.get("stage1_gate"),
+                        _MAX_STAGE1_REVIEW_ROWS - len(self._stage1_review_rows),
+                    ))
                 self.counts["successful_pairs"] += 1
                 for stage, value in self.stages.items():
                     if value == "running":
@@ -346,6 +388,10 @@ class GeneralV1ImportStatus:
                 "pairs": list(self.pairs),
             }
         )
+        if c["dry_run"] and self._stage1_review_rows:
+            c["stage1_review_rows"] = [
+                {"label": row["label"], "reasons": row["reasons"][:]} for row in self._stage1_review_rows
+            ]
         return c
 
     def snapshot(self) -> dict[str, Any]:
