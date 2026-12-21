@@ -2358,12 +2358,12 @@
         ]
       },
       "verified_stems": {
-          "隨堂練習6": {
-            "page": 11,
-            "stem_sha256": "c8364e28800ec013367ac65853fe8beef20cecef3566dd0acae554c0935250fa",
+        "隨堂練習6": {
+          "page": 11,
+          "stem_sha256": "c8364e28800ec013367ac65853fe8beef20cecef3566dd0acae554c0935250fa",
           "reviewed_linked_example": "例題4",
-            "why": "The DOCX question and PDF page 11 (printed 156) agree on the midpoint D, both ordered directed vectors, and all three requested vectors. The question's own triangle is in the existing reviewed PDF region."
-          },
+          "why": "The DOCX question and PDF page 11 (printed 156) agree on the midpoint D, both ordered directed vectors, and all three requested vectors. The question's own triangle is in the existing reviewed PDF region."
+        },
         "隨堂練習16": {
           "page": 24,
           "stem_sha256": "08fa4053dd928b9a8ba883519d644fff378962626df87e551820fddeea04f995",
@@ -5356,6 +5356,952 @@
                 "reviewed_answer": "3√2",
                 "concept": "point_to_plane_distance",
                 "secondary_concept": "right_triangle_in_space"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pdf_sha256": "1feffa76e92f4dc02cc9820238ecb5aa2e69bd1bcf16f29babf186f4d85ea2a7",
+      "docx_sha256": "65b14a5e9a24c646bf1af187333447e87fc6970ff65a82c127876319f01506a1",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "publisher": "longteng",
+      "volume": "數學4A",
+      "chapter": "單元6 空間中的直線",
+      "section": "6.空間中的直線",
+      "verified_by": "independent_math4a_u06_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題13": [
+          {
+            "page": 20,
+            "bbox": [
+              193,
+              345,
+              426,
+              432
+            ],
+            "why": "Three Penrose-triangle views (a), (b) and (c) of example 13, including the labels A, B, P and Q and the panel labels."
+          }
+        ],
+        "隨堂練習14": [
+          {
+            "page": 20,
+            "bbox": [
+              350,
+              344,
+              426,
+              432
+            ],
+            "why": "Panel (c) of example 13 on PDF page 20, the view named by practice 14, including the panel label (c). The extension photographs on page 21 are excluded."
+          }
+        ],
+        "6習題 基礎題8": [
+          {
+            "page": 24,
+            "bbox": [
+              443,
+              571,
+              531,
+              663
+            ],
+            "why": "Cube of basic exercise 8 with all edges and the vertex labels A, B, C, D, E, F, G and H."
+          }
+        ],
+        "6習題 進階題13": [
+          {
+            "page": 26,
+            "bbox": [
+              406,
+              168,
+              525,
+              249
+            ],
+            "why": "Ceiling fan of advanced exercise 13 with the axis label L and the point label P(1, 2, 3)."
+          }
+        ],
+        "6習題 進階題14": [
+          {
+            "page": 26,
+            "bbox": [
+              416,
+              399,
+              531,
+              516
+            ],
+            "why": "Faucet of advanced exercise 14 with the labels A, A', B, Q and P, the rotation arc, and the full base of the faucet."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "9f647f5e6f3386bb308347b3208012dbf576a94854f9ffa48ac369fe5b0a6f8e",
+          "why": "PDF page 3: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) (x, y, z) = (2, -1, 3) + t(1, 2, -2)；(2) P 在 L 上，Q 不在 L 上",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(x, y, z) = (2, -1, 3) + t(1, 2, -2)",
+                "concept": "line_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "P 在 L 上，Q 不在 L 上",
+                "concept": "line_equation"
+              }
+            ]
+          }
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "a21c0e362c863a0902cf1917832a147eba2cba06a993d3c77de301ac4ed7aeea",
+          "why": "PDF page 4: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(x, y, z) = (2, -1, 3) + t(-2, -4, 4)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "equivalent_forms": "parametric equations may use another point on the line or a nonzero scalar multiple of the direction vector; proportional equations may use another point or proportional direction components"
+          }
+        },
+        "例題3": {
+          "page": 6,
+          "stem_sha256": "1f85ffa2a9c53b1b73402301b68b7371b1ee70c066620df90c907b7ff3d84412",
+          "why": "PDF page 6: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(x - 5)/(-2) = (y - 4)/(-3) = (z + 3)/4",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "equivalent_forms": "parametric equations may use another point on the line or a nonzero scalar multiple of the direction vector; proportional equations may use another point or proportional direction components"
+          }
+        },
+        "例題4": {
+          "page": 7,
+          "stem_sha256": "dfcf322ac6cbf058be23fe0596b453cf7af6bb5bf090f4de9607c615839cfd33",
+          "why": "PDF pages 7-8: the worked solution of example 4 labels the two simplified equations ① and ②, subtracts ① - ②, and substitutes into ①. Restore those circled labels in place of the unresolved private-use character U+F700. The two-plane form keeps both plane equations.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 3x + 2y + z = 4，x + 2y + 3z = -4；(2) x = 4 + t，y = -4 - 2t，z = t",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "3x + 2y + z = 4，x + 2y + 3z = -4",
+                "concept": "line_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "x = 4 + t，y = -4 - 2t，z = t",
+                "concept": "line_equation"
+              }
+            ],
+            "two_plane_form": "the simultaneous equations of the two planes are retained as separate equations"
+          },
+          "detailed_solution_repair": {
+            "previous_sha256": "cca2bcf6adc096e2c55b28b3f548a87275dda6fd89675e09c337bb144fa16866",
+            "require_pdf_sha256": true,
+            "text": "(1)\t由兩面式的定義，得直線L的兩面式為\n\\(\\left \\{ \\begin{array}{l} 3x+2y+z=4 \\\\ x+2y+3z=-4 \\end{array} \\right.\\)。\n(2)\t設點\\(P\\left ( { x,\\ y,\\ z } \\right )\\)在直線L上，即\\(x,\\ y,\\ z\\)滿足L的兩面式。令\\(z=t\\)代入\n(1)中的兩面式，得\n\\(\\left \\{ \\begin{array}{l} 3x+2y+t=4 \\\\ x+2y+3t=-4 \\end{array} \\right.\\)，\n整理得\n\\(\\left \\{ \\begin{array}{l} 3x+2y=4-t \\\\ x+2y=-4-3t \\end{array} \\right.\\)，\t\\(① \\\\ ②\\)\n由\\(①-②\\)消去y，得\\(2x=8+2t\\)，解得\n\\(x=4+t\\)，\n再將此式代入\\(①\\)，得\\(12+3t+2y=4-t\\)，解得\n\\(y=-4-2t\\)。\n因此，P點的坐標為\\(\\left ( { 4+t,\\ -4-2t,\\ t } \\right )\\)，即直線L的參數式為\n\\(\\left \\{ \\begin{array}{l} x=4+t \\\\ y=-4-2t \\\\ z=t \\end{array} \\right.\\)，t為實數。"
+          }
+        },
+        "例題5": {
+          "page": 9,
+          "stem_sha256": "cc70072e05abf56259e6ea4cd5598abd9beb01bbb7955f68a9fc9bc45fa7f848",
+          "why": "PDF page 9: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 恰交於一點 (3, -2, 4)；(2) L 落在 E2 上；(3) L 與 E3 平行",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "恰交於一點 (3, -2, 4)",
+                "concept": "line_and_plane_relationship"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L 落在 E2 上",
+                "concept": "line_and_plane_relationship"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L 與 E3 平行",
+                "concept": "line_and_plane_relationship"
+              }
+            ]
+          }
+        },
+        "例題6": {
+          "page": 11,
+          "stem_sha256": "888ca48f8881d5e3dbb67833046c5262d117657ef88eb8a9504eefdc05bdecf3",
+          "why": "PDF page 11: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(-4, -3, 1)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "例題7": {
+          "page": 12,
+          "stem_sha256": "db59f4531bc3b4b1ab6996151e3714307161a63af700943fb99666dfd5298d39",
+          "why": "PDF page 12: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) L 與 L1 平行；(2) L 與 L2 重合",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L 與 L1 平行",
+                "concept": "relationship_between_lines"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L 與 L2 重合",
+                "concept": "relationship_between_lines"
+              }
+            ]
+          }
+        },
+        "例題8": {
+          "page": 13,
+          "stem_sha256": "292938793d4dbcbd5c69fdddff2fc0e36c523c67fc4c76f26e51ff60e7195666",
+          "why": "PDF page 14: the worked solution of example 8 labels each three-equation system ①, ② and ③, and refers to ①, ② and ③. Restore those circled labels in place of the unresolved private-use character U+F700, keeping every equation.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) L 與 L1 交於一點 (2, 1, -3)；(2) L 與 L2 歪斜",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L 與 L1 交於一點 (2, 1, -3)",
+                "concept": "relationship_between_lines"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L 與 L2 歪斜",
+                "concept": "relationship_between_lines"
+              }
+            ]
+          },
+          "detailed_solution_repair": {
+            "previous_sha256": "4f77c87e3405c51248f167e0bf0430d8b4dd25bf3dac9d60ff1a214bfaf5351b",
+            "require_pdf_sha256": true,
+            "text": "首先，因為L的方向向量\\(\\vec{v}=\\left ( { 1,\\ 2,\\ 3 } \\right )\\)與\\(L_{ 1 } ,\\ L_{ 2 }\\)的方向向量\\(\\overrightarrow{v_{ 1 }}=\\left ( { 4,\\ -1,\\ 2 } \\right ),\\\\)\n\\(\\overrightarrow{v_{ 2 }}=\\left ( { 4,\\ -1,\\ -2 } \\right )\\)都不平行，所以L與\\(L_{ 1 } ,\\ L_{ 2 }\\)不是交於一點就是歪斜。\n接下來，分別檢查L與\\(L_{ 1 } ,\\ L_{ 2 }\\)是否有交點，如果有交點，代表L與該直線交於一點；如果沒有交點，代表L與該直線歪斜，並說明如下：由三直線的比例式可分別得它們的參數式為\n\\(L\\,\\ :\\ \\,\\left \\{ \\begin{array}{l} x=3+t \\\\ y=3+2t \\\\ z=3t \\end{array} \\right.\\)，t為實數，\\(L_{ 1 } \\,\\ :\\ \\,\\left \\{ \\begin{array}{l} x=6+4s \\\\ y=-s \\\\ z=-1+2s \\end{array} \\right.\\)，s為實數，\n\\(L_{ 2 } \\,\\ :\\ \\,\\left \\{ \\begin{array}{l} x=6+4r \\\\ y=-r \\\\ z=5-2r \\end{array} \\right.\\)，r為實數，\n(1)\t設L與\\(L_{ 1 }\\)的交點為\\(P\\left ( { x,\\ y,\\ z } \\right )\\)。因為P點既在L上也在\\(L_{ 1 }\\)上，所以\n\\(\\left \\{ \\begin{array}{l} 3+t=6+4s \\\\ 3+2t=-s \\\\ 3t=-1+2s \\end{array} \\right.\\)，\n整理得\n\\(\\left \\{ \\begin{array}{l} t-4s=3 \\\\ 2t+s=-3 \\\\ 3t-2s=-1 \\end{array} \\right.\\)，\t\\(① \\\\ ② \\\\ ③\\)\n由\\(①,\\ ②\\)解得\\(t=-1,\\ s=-1\\)，代入\\(③\\)也滿足。故可得L與\\(L_{ 1 }\\)交於一點，且其交點為\\(\\left ( { 2,\\ 1,\\ -3 } \\right )\\)。\n(2)\t設L與\\(L_{ 2 }\\)的交點為\\(P\\left ( { x,\\ y,\\ z } \\right )\\)。因為P點既在L上也在\\(L_{ 2 }\\)上，所以\n\\(\\left \\{ \\begin{array}{l} 3+t=6+4r \\\\ 3+2t=-r \\\\ 3t=5-2r \\end{array} \\right.\\)，\t\\(① \\\\ ② \\\\ ③\\)\n整理得\n\\(\\left \\{ \\begin{array}{l} t-4r=3 \\\\ 2t+r=-3 \\\\ 3t+2r=5 \\end{array} \\right.\\)，\t\\(① \\\\ ② \\\\ ③\\)\n由\\(①,\\ ②\\)解得\\(t=-1,\\ r=-1\\)，代入\\(③\\)得\\(-5=5\\)（不合）。故L與\\(L_{ 2 }\\)沒有交點，即L與\\(L_{ 2 }\\)歪斜。"
+          }
+        },
+        "例題9": {
+          "page": 15,
+          "stem_sha256": "2e65b7061cb4140e642f7030750a956ac8a4af7174ab6cf9c123a6649c085e3b",
+          "why": "PDF page 15: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3x + 2y + z = 4",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "equivalent_forms": "any nonzero scalar multiple of the plane equation"
+          }
+        },
+        "例題10": {
+          "page": 16,
+          "stem_sha256": "764e330d4f14691365f7e7d858faa99843097653cf9b4c438603e4d7736eadd1",
+          "why": "PDF page 16: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) (-1, 0, 2)；(2) 6",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(-1, 0, 2)",
+                "concept": "distance_related_to_lines"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "6",
+                "concept": "distance_related_to_lines"
+              }
+            ]
+          }
+        },
+        "例題11": {
+          "page": 17,
+          "stem_sha256": "d9a5cafc72e91df1985a4eaf83c841fe475079db57e791a040f5711626245b31",
+          "why": "PDF page 17: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "7",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "例題12": {
+          "page": 19,
+          "stem_sha256": "9092bbfb40e01caf4cdfc6c328874a51bc4137ad142684f7ad608dbc7e0e6271",
+          "why": "PDF page 19: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) (1, 0, -1) 與 (3, 1, 1)；(2) 3",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(1, 0, -1) 與 (3, 1, 1)",
+                "concept": "distance_related_to_lines"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "3",
+                "concept": "distance_related_to_lines"
+              }
+            ]
+          }
+        },
+        "例題13": {
+          "page": 20,
+          "stem_sha256": "27338e2aefe79fbb78e35fc07baa07b98a30d85cb6c7db257836df967e9b1aa2",
+          "why": "PDF page 20: example 13 refers to figures (a), (b) and (c), and prints the three Penrose-triangle views with labels A, B, P and Q. The imported stem matches the printed Word and PDF text, including all three subquestions. All three panels are required.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) 14；(2) (s, t) = (3, 2)；(3) Q = (10, 12, 5)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "14",
+                "concept": "line_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(s, t) = (3, 2)",
+                "concept": "line_equation"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "Q = (10, 12, 5)",
+                "concept": "line_equation"
+              }
+            ]
+          }
+        },
+        "隨堂練習1": {
+          "page": 4,
+          "stem_sha256": "181a2233a1d63dda7ca8884dd195af858a7a7624467c966dd263b14bf4aa5f29",
+          "why": "PDF page 4: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) (x, y, z) = (-3, 1, -1) + t(1, -2, 2)；(2) (h, k) = (-5, 5)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(x, y, z) = (-3, 1, -1) + t(1, -2, 2)",
+                "concept": "line_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(h, k) = (-5, 5)",
+                "concept": "line_equation"
+              }
+            ],
+            "equivalent_forms": "parametric equations may use another point on the line or a nonzero scalar multiple of the direction vector; proportional equations may use another point or proportional direction components"
+          }
+        },
+        "隨堂練習2": {
+          "page": 5,
+          "stem_sha256": "ab3949e2a32547316bec90b60cd4164dcb4e17d4778cf219840ca1b4f4b8b022",
+          "why": "PDF page 5: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(b, c, z0) = (2, -3, -3)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習3": {
+          "page": 6,
+          "stem_sha256": "760d446bb9e99869d38fc73c40055b8c36a7b5f759627f9a42f8b87358fe89aa",
+          "why": "PDF page 6: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(a, b, x0, y0) = (-2, 4, 3, -1)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習4": {
+          "page": 7,
+          "stem_sha256": "c5a690d02b52f07e82dd4fd63fd57a9c1de5e1800f43470ee9d0ff5a5fc34024",
+          "why": "PDF page 7: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(x, y, z) = (1, -2, 3) + t(2, 3, -1)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "equivalent_forms": "parametric equations may use another point on the line or a nonzero scalar multiple of the direction vector; proportional equations may use another point or proportional direction components"
+          }
+        },
+        "隨堂練習5": {
+          "page": 8,
+          "stem_sha256": "9b95f9ba034e367be335d6f2b1239cfc004ba4c1fd904bd49b6a880a9aa19760",
+          "why": "PDF page 8: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) x + 3y + z = 7，2x + y - 3z = 4；(2) (a, b, x0, y0) = (2, -1, 1, 2)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "x + 3y + z = 7，2x + y - 3z = 4",
+                "concept": "line_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(a, b, x0, y0) = (2, -1, 1, 2)",
+                "concept": "line_equation"
+              }
+            ],
+            "two_plane_form": "the simultaneous equations of the two planes are retained as separate equations"
+          }
+        },
+        "隨堂練習6": {
+          "page": 10,
+          "stem_sha256": "25f748799c1e0cc50c3ce43d5630cc9db4ce9738e049f906115f661426f84dc0",
+          "why": "PDF page 10: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(0, 2, -2)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習7": {
+          "page": 11,
+          "stem_sha256": "4d07b40373d5f87d6f43b4bd18c704c3b344e9c963f18edf1f353261168a85e9",
+          "why": "PDF page 11: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(5, 0, 7)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習8": {
+          "page": 13,
+          "stem_sha256": "0cb7bf999a6e6ce0c1337543e55a5a2f1c4c030226ee59f95316c9517c42e5ad",
+          "why": "PDF page 13: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(a, b, y0, z0) = (-2, 2, 1, 4)",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習9": {
+          "page": 14,
+          "stem_sha256": "c9368fe07f2c5f29a66b192a15cb14c8ba6d227ea7d44e4edf5d2fb816b81832",
+          "why": "PDF page 14: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(3, -2, 3)",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習10": {
+          "page": 15,
+          "stem_sha256": "081d8d716a35a88ad23ef9ce6007bf8678f49d7ed2d34e9b66a699c0000ffa83",
+          "why": "PDF page 15: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "5x - 2y + z = 7",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "equivalent_forms": "any nonzero scalar multiple of the plane equation"
+          }
+        },
+        "隨堂練習11": {
+          "page": 17,
+          "stem_sha256": "a5c01ae45b1634f47417c8fcfa25357e0926dfa22bd8cb97c836b2f3dc1d0735",
+          "why": "PDF page 17: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "7",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習12": {
+          "page": 18,
+          "stem_sha256": "5b52c1ba5c812331d487149121b7316b78a584eba1a50c09591491c6a95f5880",
+          "why": "PDF page 18: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習13": {
+          "page": 20,
+          "stem_sha256": "29d4310a5e52ed9a68096abd96cf377ba911418ac9f24adc7b6a25bac449c54c",
+          "why": "PDF page 20: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "2√3",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "隨堂練習14": {
+          "page": 21,
+          "stem_sha256": "39b88d21c9c22948fdb3469f26d1c8f96dfcb6326dde0a11f1b751d301022499",
+          "why": "PDF page 21: practice 14 begins with 承例題13 and asks for the camera position that produces figure (c), with the camera 2 meters above the ground. Restate the example 13 setting, the ground as the xy-plane, the known points P = (-4, -2, 19) and Q = (10, 12, 5), and that figure (c) is taken when P, Q and the camera are collinear. The camera coordinates are the requested answer and are not included. Keep figure (c), cropped from panel (c) on PDF page 20. The two photographs in the extension on page 21 are not this question's figure.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(13, 15, 2)",
+            "concept": "line_equation",
+            "reason": "P and Q lie on the line with direction (1, 1, -1). The point on that line at height 2 is (13, 15, 2)."
+          },
+          "problem_text_repair": "潘洛斯三角形的裝置藝術品由架設在空中的三根相同的長方體木頭所組成，且A、B、P、Q為長方體木頭的頂點。現在設定坐標空間，將地面視為 \\(xy\\) 平面，已知 \\(P(-4,-2,19),\\ Q=(10,12,5)\\)（坐標皆以公尺為單位）。圖(c)是當 \\(P\\)、\\(Q\\) 與相機所在位置這三點共線時，相機所拍出的圖形。欲拍得圖(c)，且相機離地面 \\(2\\) 公尺，求相機所在位置的坐標。",
+          "reviewed_linked_example": "例題13",
+          "stem_repair_resolves_dependency": true
+        },
+        "6習題 觀念澄清1": {
+          "page": 22,
+          "stem_sha256": "0fd5e1430d25cf90d0496a17a83e4d78819c584de6c8f634d571203b1b4dad1f",
+          "why": "PDF page 22: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "concept": "line_equation",
+            "reason": "In space, x + y = 2 represents a plane; a line in space is represented by parametric equations, proportional equations when the direction components are nonzero, or the two-plane form.",
+            "response": "true_false",
+            "denominator_zero": "When a direction component is zero, the corresponding coordinate stays fixed at the coordinate of the point; do not write a proportional fraction with denominator zero."
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "6習題 觀念澄清2": {
+          "page": 22,
+          "stem_sha256": "c3ec07a1fb95713ae70f025c9fb1a6e414c9c50ae1643ae0c9c1950c7dfa793e",
+          "why": "PDF page 22: true/false item 2 prints the parametric equations x = 1 + 2t, y = 2 - t, z = -1 + 3t and states that (2, -1, 3) is a direction vector. The statement is true. The imported stem matches the printed Word and PDF text.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "response": "true_false"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "6習題 觀念澄清3": {
+          "page": 22,
+          "stem_sha256": "80264203d6c11757a00320ad4e8b59da83be7abf90a032ddf19b5db77b1a030f",
+          "why": "PDF page 22: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "×",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "response": "true_false"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "6習題 觀念澄清4": {
+          "page": 22,
+          "stem_sha256": "354f22866fe6a2ce78bc6c6ae24fdf0ebb02701e5287e881439e8ca082ec65bd",
+          "why": "PDF page 22: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "response": "true_false"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "6習題 觀念澄清5": {
+          "page": 22,
+          "stem_sha256": "ce5f31ec61d3c6cb1556674701366d57002ad719e88b11caa3d2aab4c514a763",
+          "why": "PDF page 22: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "○",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "response": "true_false"
+          },
+          "shared_instruction": "下列敘述對的打「○」，錯的打「×」。"
+        },
+        "6習題 基礎題1": {
+          "page": 22,
+          "stem_sha256": "78c4e7c9390c47690dbe9288218e54b464dea2449adec46d66c6a5aaf94a9b0e",
+          "why": "PDF page 22: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) (x, y, z) = (2, -1, 1) + t(1, 2, 1)；(2) (x - 2)/1 = (y + 1)/2 = (z - 1)/1；(3) (h, k) = (-5, -1)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(x, y, z) = (2, -1, 1) + t(1, 2, 1)",
+                "concept": "line_equation"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(x - 2)/1 = (y + 1)/2 = (z - 1)/1",
+                "concept": "line_equation"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "(h, k) = (-5, -1)",
+                "concept": "line_equation"
+              }
+            ],
+            "equivalent_forms": "parametric equations may use another point on the line or a nonzero scalar multiple of the direction vector; proportional equations may use another point or proportional direction components"
+          }
+        },
+        "6習題 基礎題2": {
+          "page": 23,
+          "stem_sha256": "9d9bb2fd8600d79d15a6d4ffab5510dd6172fb792608631c4ef3cfd13cd96792",
+          "why": "PDF page 23: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(a, b, x0, y0) = (1, -2, 0, 2)",
+            "concept": "line_equation",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "two_plane_form": "the simultaneous equations of the two planes are retained as separate equations"
+          }
+        },
+        "6習題 基礎題3": {
+          "page": 23,
+          "stem_sha256": "b15b5c79f3a59dd745bfd67e56df2bc0e9d9933389b5225e7656560288c2ff26",
+          "why": "PDF page 23: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) L1 包含於平面 E；(2) L2 與平面 E 平行；(3) L3 與平面 E 交於 (3, 1, 0)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L1 包含於平面 E",
+                "concept": "line_and_plane_relationship"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L2 與平面 E 平行",
+                "concept": "line_and_plane_relationship"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "L3 與平面 E 交於 (3, 1, 0)",
+                "concept": "line_and_plane_relationship"
+              }
+            ],
+            "two_plane_form": "the simultaneous equations of the two planes are retained as separate equations"
+          }
+        },
+        "6習題 基礎題4": {
+          "page": 23,
+          "stem_sha256": "2b904290f58f3ed39b05fc98dbf95fafcfdc10418ebee8cf2c4830a3cc6d0bf7",
+          "why": "PDF page 23: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(b, c, x0, y0) = (-4, 6, 1, 2)",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "6習題 基礎題5": {
+          "page": 24,
+          "stem_sha256": "76077332838a0bd2414ebf2c5da9d87f435fedd230e5f56488f2564bd4fe9614",
+          "why": "PDF page 24: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "z0 = 3，交點 (1, 2, 3)",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "6習題 基礎題6": {
+          "page": 24,
+          "stem_sha256": "90e7568403e48203eff1895efc8aac84b3194cdc8730d44c8016fa16e8d1c132",
+          "why": "PDF page 24: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3x + 2y + z = 4",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "equivalent_forms": "any nonzero scalar multiple of the plane equation"
+          }
+        },
+        "6習題 基礎題7": {
+          "page": 24,
+          "stem_sha256": "0ad57968a915b47de4afa1146a530512877b638fe65677677d05891b8f8be96d",
+          "why": "PDF page 24: basic exercise 7 asks for the distance from the origin to the two-plane line x + y = 4, z = 1, and prints no figure. The Word picture associated with it is the cube of basic exercise 8. The distance is 3.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "3",
+            "concept": "distance_related_to_lines",
+            "reason": "The two-plane line x + y = 4, z = 1 has direction (1, -1, 0). The distance from the origin is 3.",
+            "two_plane_form": "the simultaneous equations of the two planes are retained as separate equations"
+          },
+          "misattributed_pictures": [
+            "8044855362fd229ed740e44c1c180cc62be311e990c645eca06a7a7ee6e36f2d"
+          ]
+        },
+        "6習題 基礎題8": {
+          "page": 24,
+          "stem_sha256": "2b0c09b51d5af984bac1184b74e3c987ebba7c44d69cf068f9d72b0375213b6e",
+          "why": "PDF page 24: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "54√2",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "6習題 基礎題9": {
+          "page": 25,
+          "stem_sha256": "22873dd40b837f00eb50aab7de4012bc8ed49c49b4a8c49db25f5a487aa314f1",
+          "why": "PDF page 25: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(17, 0, 2)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "6習題 進階題10": {
+          "page": 25,
+          "stem_sha256": "047476fea908934761ab02d6bfdc48940512efa97010a96afc9053a063860a5f",
+          "why": "PDF page 25: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(a, b) = (4, -3)",
+            "concept": "relationship_between_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "6習題 進階題11": {
+          "page": 25,
+          "stem_sha256": "39bd2d604292d10b9d0fda2adbed27c73b6edddcb06645b2b8cf2766d995ea66",
+          "why": "PDF page 25: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) x + y - z = 3；(2) √3",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "x + y - z = 3",
+                "concept": "distance_related_to_lines"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "√3",
+                "concept": "distance_related_to_lines"
+              }
+            ],
+            "equivalent_forms": "any nonzero scalar multiple of the plane equation"
+          }
+        },
+        "6習題 進階題12": {
+          "page": 25,
+          "stem_sha256": "72c4b331b8a005e79a63b252c24513c0a94c898d682a46ce1bb4446dfc053bb4",
+          "why": "PDF page 25: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "calculation",
+            "auto_grade": true,
+            "reviewed_answer": "(a, b) = (-11, 2)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit."
+          }
+        },
+        "6習題 進階題13": {
+          "page": 26,
+          "stem_sha256": "d8a701a3513fc4af3644bd53ba83847818eb3d9a3f222254bae9e1eacf4e66c6",
+          "why": "PDF page 26: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) x - y + 2z = 5；(2) 半徑 √2，圓心 (0, 1, 3)",
+            "concept": "line_and_plane_relationship",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "x - y + 2z = 5",
+                "concept": "line_and_plane_relationship"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "半徑 √2，圓心 (0, 1, 3)",
+                "concept": "line_and_plane_relationship"
+              }
+            ],
+            "equivalent_forms": "any nonzero scalar multiple of the plane equation"
+          }
+        },
+        "6習題 進階題14": {
+          "page": 26,
+          "stem_sha256": "c2be87ffe9527f7e58f0386f7361192e066a75cad0b2882b87ef51dbd89cb05b",
+          "why": "PDF page 26: stem, formulas, subquestions, figure requirement and mathematical concept checked against the matching Word and PDF source.",
+          "response_contract": {
+            "mode": "multi_part",
+            "auto_grade": true,
+            "reviewed_answer": "(1) Q = (7, 8, 9)；(2) 6；(3) 6",
+            "concept": "distance_related_to_lines",
+            "reason": "Reviewed against the matching Longteng Word/PDF source and the independent source audit.",
+            "parts": [
+              {
+                "part": 1,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "Q = (7, 8, 9)",
+                "concept": "distance_related_to_lines"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "6",
+                "concept": "distance_related_to_lines"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "reviewed_answer": "6",
+                "concept": "distance_related_to_lines"
               }
             ]
           }
