@@ -195,15 +195,15 @@ def test_package_rejects_unregistered_sources_and_changed_identity(imported):
         _build(2101769)
 
 
-def test_unregistered_domain_is_rejected_by_dispatcher_and_registry_stays_unchanged():
+def test_registered_domain_rejects_unreviewed_source_and_registry_stays_unchanged():
     before = _registry_digest()
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert DOMAIN in registry["domains"]
     assert "general_high.math4a_space_concepts" in registry["domains"]
     with pytest.raises((RegisteredOperationError, ValueError, LookupError, KeyError)):
         dispatch_registered_operation(
             DOMAIN, "m4a_u02_three_vector_linear_operation_and_length",
-            seed=0, constraints={"source_id": 2101776},
+            seed=0, constraints={"source_id": 2101757},
         )
     assert _registry_digest() == before
 
@@ -251,7 +251,7 @@ def test_committed_wrappers_match_compiler_and_cover_40_sources():
     assert {path.name for path in components} == {f"src_{sid}" for sid in domain.PINS["sources"]}
 
 
-def test_release_runtime_stays_closed_before_authorized_activation():
+def test_release_runtime_stays_closed_with_unreleased_profile(tmp_path, monkeypatch):
     app = Flask("math4a-u02-closed")
     app.config["TESTING"] = False
     app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite://"
@@ -261,7 +261,11 @@ def test_release_runtime_stays_closed_before_authorized_activation():
         from core import math4a_u02_candidate_runtime as runtime
 
         profile = json.loads(runtime.RELEASE_PROFILE.read_text(encoding="utf-8"))
-        assert profile["status"] == "review_candidate_not_released"
+        assert profile["status"] == "released"
+        profile["status"] = "review_candidate_not_released"
+        candidate_profile = tmp_path / "unreleased.json"
+        candidate_profile.write_text(json.dumps(profile), encoding="utf8")
+        monkeypatch.setattr(runtime, "RELEASE_PROFILE", candidate_profile)
         assert runtime.catalog() is None
 
 

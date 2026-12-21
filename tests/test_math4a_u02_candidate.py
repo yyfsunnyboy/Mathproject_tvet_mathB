@@ -89,8 +89,8 @@ def test_snapshot_hash_scope_sources_and_figures(binding):
     assert COVERAGE["status"] == "candidate_unpublished"
     assert COVERAGE["runtime_enabled"] is False
     assert COVERAGE["human_review"] == "not_approved"
-    assert PROFILE["status"] == "review_candidate_not_released"
-    assert PROFILE["human_review"] == "not_approved"
+    assert PROFILE["status"] == "released"
+    assert PROFILE["human_review"] == "human_approved"
 
 
 def test_seed_zero_matches_oracle_and_reviewed_figures(binding):
