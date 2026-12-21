@@ -51,7 +51,7 @@ PUBLIC_PART = frozenset({
     "equivalence_type", "answer_equivalence", "required_form", "allow_decimal", "significant_digits", "precision",
     "drawing_required", "text_answer_enabled", "ai_check_required",
     "role", "matrix_group", "matrix_label", "matrix_rows", "matrix_cols", "matrix_row", "matrix_col",
-    "availability_group", "hidden_when_unavailable", "optional_when_filled",
+    "availability_group", "hidden_when_unavailable",
 })
 
 PUBLIC_DRAWING_CHECK = frozenset({"enabled", "mode"})

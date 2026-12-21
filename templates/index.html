@@ -2307,7 +2307,7 @@
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=math2-readable-polar-3"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-10-m4a-u09-matrix"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-11-m4a-u09-status-first"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-b1-steps-20261217"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
@@ -7433,14 +7433,15 @@ span[style*="粗細"],
                     });
             }
             if (isVerifiedMath4AU09Payload(currentQuestion)) {
-                const unavailable = new Set(['沒有意義', '無意義', '不可乘', '不能相乘', '沒有反方陣', '無反方陣', '不存在', '奇異']);
-                (currentQuestion.answer_contract?.parts || [])
-                    .filter(part => part.role === 'status' && unavailable.has(String(answer[part.key] || '').trim()))
-                    .forEach(status => {
-                        (currentQuestion.answer_contract?.parts || [])
-                            .filter(part => part.role === 'matrix_cell' && part.availability_group === status.availability_group)
-                            .forEach(part => { delete answer[part.key]; });
-                    });
+                const available = new Set(['\u6709\u610f\u7fa9', '\u6709\u53cd\u65b9\u9663']);
+                const parts = currentQuestion.answer_contract?.parts || [];
+                const activeGroups = new Set(parts
+                    .filter(part => part.role === 'status' && available.has(answer[part.key]))
+                    .map(part => part.availability_group));
+                for (const part of parts) {
+                    if (part.role === 'matrix_cell' && part.availability_group
+                            && !activeGroups.has(part.availability_group)) delete answer[part.key];
+                }
             }
             return answer;
         }

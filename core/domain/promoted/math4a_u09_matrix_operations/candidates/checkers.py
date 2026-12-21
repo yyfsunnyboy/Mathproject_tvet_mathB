@@ -156,31 +156,18 @@ def _status(value):
 def _group_result(members, submitted):
     status_part = next(part for part in members if part.get("role") == "status")
     cells = [part for part in members if part.get("role") == "matrix_cell"]
-    unavailable = status_part.get("availability") == "unavailable"
-    status_value = submitted.get(status_part["key"])
-    selected = "" if blank(status_value) else _status(status_value)
-    filled = [not blank(submitted.get(cell["key"])) for cell in cells]
-    result = {}
-    if unavailable:
-        okay = selected == "unavailable" and not any(filled)
-        # Hidden cells are omitted by the page. A leftover value contradicts "unavailable".
-        if blank(status_value):
-            result[status_part["key"]] = "missing_part"
-        else:
-            result[status_part["key"]] = "correct" if okay else "incorrect"
-        for cell, has_value in zip(cells, filled):
-            result[cell["key"]] = "correct" if okay else ("incorrect" if has_value or not blank(status_value) else "missing_part")
-        return result
-
+    expected = status_part["availability"]
+    status_key = status_part["key"]
+    selected = _status(submitted.get(status_key, ""))
+    if blank(submitted.get(status_key)):
+        return {status_key: "missing_part"}
+    if selected != expected:
+        return {status_key: "incorrect"}
     if selected == "unavailable":
-        result[status_part["key"]] = "incorrect"
-        for cell in cells:
-            result[cell["key"]] = "incorrect" if not blank(submitted.get(cell["key"])) else "missing_part"
-        return result
-    if blank(status_value):
-        result[status_part["key"]] = "correct" if all(filled) else "missing_part"
-    else:
-        result[status_part["key"]] = "correct" if selected == "available" else "incorrect"
+        okay = all(blank(submitted.get(cell["key"])) for cell in cells)
+        return {status_key: "correct" if okay else "incorrect"}
+
+    result = {status_key: "correct"}
     for cell in cells:
         value = submitted.get(cell["key"])
         if blank(value):
@@ -226,6 +213,9 @@ def grade_details(question, response):
 
     details = []
     for part in parts:
+        if (part.get("role") == "matrix_cell" and part.get("availability_group")
+                and part["key"] not in assignment):
+            continue  # Wrong/unselected status, or a correctly unavailable result.
         if part["key"] in assignment:
             reason = assignment[part["key"]]
         else:

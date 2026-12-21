@@ -284,7 +284,7 @@ def matrix_parts(prefix, label, values, *, group_label=None, availability_group=
     return result
 
 
-def conditional_matrix(prefix, label, values, *, kind, group_label=None):
+def conditional_matrix(prefix, label, values, *, kind, dimensions=(2, 2), group_label=None):
     unavailable = values is None
     if kind == "product":
         choices = PRODUCT_CHOICES
@@ -298,13 +298,14 @@ def conditional_matrix(prefix, label, values, *, kind, group_label=None):
         f"{prefix}_status", status_label, answer, "choice",
         choices=choices, input_type="select", role="status",
         availability="unavailable" if unavailable else "available",
-        availability_group=prefix, optional_when_filled=not unavailable,
+        availability_group=prefix,
         matrix_group=prefix, group_label=group_label or label,
     )
-    if unavailable:
-        rows, cols = 2, 2
-    else:
-        rows, cols = shape(values)
+    # Use only the outer dimensions of the presented operands for the grid.
+    # Even an unavailable result must have the same answer-neutral structure.
+    rows, cols = dimensions
+    if values is not None and shape(values) != dimensions:
+        raise ValueError("conditional matrix dimensions do not match")
     cells = []
     for i in range(rows):
         for j in range(cols):
@@ -325,9 +326,6 @@ def conditional_matrix(prefix, label, values, *, kind, group_label=None):
                 availability_group=prefix,
                 hidden_when_unavailable=True,
             ))
-    if unavailable:
-        # No matrix exists, so do not present empty cells for it.
-        cells = []
     return [status, *cells]
 
 
@@ -589,7 +587,15 @@ def build_content(key, seed, source):
             X = scale(Fraction(1, 2), add(B, scale(3, A)))
             equation = "5X-A=B+2A+3X"
             rows, cols = 3, 2
-        if vary:
+        if vary and key == "pr8":
+            X = rand_matrix(rng, rows, cols, -4, 4)
+            # Construct each valid integer entry instead of rejecting whole matrices.
+            legal_a = {x: [a for a in range(-5, 6) if (2 * a - 3 * x) % 5 == 0]
+                       for x in range(-4, 5)}
+            A = [[rng.choice(legal_a[x]) for x in row] for row in X]
+            B = scale(Fraction(1, 5), sub(scale(2, A), scale(3, X)))
+            X = [[Fraction(v) for v in row] for row in X]
+        elif vary:
             while True:
                 X = rand_matrix(rng, rows, cols, -4, 4)
                 A = rand_matrix(rng, rows, cols, -5, 5)
@@ -599,19 +605,11 @@ def build_content(key, seed, source):
                     if all(Fraction(v) % 3 == 0 for row in numerator for v in row):
                         B = scale(Fraction(1, 3), numerator)
                         break
-                elif key == "pr8":
-                    # 2A - 2X = X + 5B -> B = (2A - 3X)/5
-                    numerator = sub(scale(2, A), scale(3, X))
-                    if all(Fraction(v) % 5 == 0 for row in numerator for v in row):
-                        B = scale(Fraction(1, 5), numerator)
-                        break
                 else:
                     # 2X = B + 3A -> B = 2X - 3A
                     B = sub(scale(2, X), scale(3, A))
                     break
             X = [[Fraction(v) for v in row] for row in X]
-            if key == "pr8":
-                X = scale(Fraction(1, 3), sub(scale(2, A), scale(5, B)))
         B = [[Fraction(v) for v in row] for row in B]
         if key == "ex7":
             check = scale(Fraction(1, 6), sub(scale(2, A), scale(3, B)))
@@ -664,8 +662,8 @@ def build_multiplication(key, seed, source, rng, original, vary, extra):
         )
         if original:
             text = source["problem_text"]
-        parts = conditional_matrix("AB", "AB", AB, kind="product", group_label="(1) AB")
-        parts += conditional_matrix("BA", "BA", BA, kind="product", group_label="(2) BA")
+        parts = conditional_matrix("AB", "AB", AB, kind="product", dimensions=(len(A), len(B[0])), group_label="(1) AB")
+        parts += conditional_matrix("BA", "BA", BA, kind="product", dimensions=(len(B), len(A[0])), group_label="(2) BA")
         extra.update(A=A, B=B, AB=AB, BA=BA)
         note = display_matrix("(1) AB", AB) + "；" + ("(2) BA：沒有意義" if BA is None else display_matrix("(2) BA", BA)) + "。"
         return text, parts, note, extra, "product"
@@ -1043,8 +1041,9 @@ def build_inverse_and_assessment(key, seed, source, rng, original, vary, extra):
             def symbolic(rows):
                 body = r" \\ ".join(" & ".join(row) for row in rows)
                 return r"\left[ \begin{array}{cc}" + body + r"\end{array} \right]"
+            rotation_matrix = symbolic([[r'\cos\theta', r'-\sin\theta'], [r'\sin\theta', r'\cos\theta']])
             statement = (
-                f"二階方陣 \\({symbolic([[r'\cos\theta', r'-\sin\theta'], [r'\sin\theta', r'\cos\theta']])}\\) "
+                f"二階方陣 \\({rotation_matrix}\\) "
                 f"的反方陣為 \\({symbolic(left)}\\)。"
             )
         text = "下列敘述對的打「○」，錯的打「×」。\n" + statement
@@ -1217,7 +1216,7 @@ def build_inverse_and_assessment(key, seed, source, rng, original, vary, extra):
                 trace = A[0][0] + A[1][1]
                 determinant = det2(A)
                 # A^2 - trace*A + det*I = 0, so A^-1 = (trace*I - A)/det? Use A(A - trace I) = -det I.
-                if determinant:
+                if determinant and (A[0][1] or A[1][0] or A[0][0] != A[1][1]):
                     break
         trace = Fraction(A[0][0] + A[1][1])
         determinant = det2(A)
@@ -1351,6 +1350,8 @@ def _display(parts):
     seen_groups = set()
     for item in parts:
         if item.get("role") == "matrix_cell":
+            if item["answer"] == "":
+                continue  # Availability placeholders are never shown as an answer.
             group = item["matrix_group"]
             if group in seen_groups:
                 continue

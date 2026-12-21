@@ -242,6 +242,10 @@ def test_forty_seeds_shape_inverse_equivalence_and_grading(binding):
                 assert 1 <= part["matrix_row"] <= part["matrix_rows"]
                 assert 1 <= part["matrix_col"] <= part["matrix_cols"]
                 groups.setdefault(part["matrix_group"], []).append(part)
+                if part["answer"] == "":
+                    assert part.get("availability_group")
+                    assert answer[part["availability_group"] + "_status"].startswith("\u6c92")
+                    continue
                 value = Fraction(part["answer"])
                 negative += value < 0
                 fraction += value.denominator != 1
@@ -258,6 +262,9 @@ def test_forty_seeds_shape_inverse_equivalence_and_grading(binding):
                 assert {(m["matrix_row"], m["matrix_col"]) for m in members} == {
                     (i, j) for i in range(1, rows + 1) for j in range(1, cols + 1)
                 }
+                if all(m["answer"] == "" for m in members):
+                    assert members[0].get("availability_group")
+                    continue
                 values = [Fraction(m["answer"]) for m in members]
                 if len(set(values)) > 1:
                     moved = dict(answer)
@@ -290,10 +297,12 @@ def test_unavailable_products_and_singular_matrices_accept_choice_only(binding):
         assert grade_details(question, dict(answer, BA_status="有意義"))[0] is False
     for key in ("ex16", "pr18"):
         question = binding.build_local(key, 0)
-        answer = {k: v for k, v in _answer(question).items() if not k.endswith("_status") or k == "Binv_status"}
+        answer = _answer(question)
         assert grade_details(question, answer)[0] is True
         singular = [part for part in question["answer_contract"]["parts"] if part.get("availability_group") == "Binv"]
-        assert [part["key"] for part in singular] == ["Binv_status"]
+        assert [part["key"] for part in singular] == ["Binv_status", "Binv_r1_c1", "Binv_r1_c2",
+                                                     "Binv_r2_c1", "Binv_r2_c2"]
+        assert all(part["answer"] == "" for part in singular[1:])
 
 
 def test_whole_matrix_latex_and_shape_rejection(binding):
@@ -316,3 +325,54 @@ def test_chapter_regeneration_keeps_other_positions(binding):
         if index != 5:
             assert changed[index] == chapter[index]
     assert changed[5]["question_text"] != chapter[5]["question_text"]
+
+
+def test_u09_known_scalar_q12_seeds_and_pr8_integer_construction(binding):
+    import re
+    from agent_domains_candidate.math4a_u09_matrix_operations.algebra import scale, sub
+    from core.domain.promoted.math4a_u09_matrix_operations.candidates import source_contracts as promoted
+
+    for key, seeds in (("q12", (91, 214, 1080, 2027, 3198, 4398, 5680, 6144)), ("pr8", range(1, 31))):
+        for seed in seeds:
+            candidate = binding.build_local(key, seed)
+            peer = promoted.build(key, seed, reviewed_source=binding.row(key))
+            assert candidate["question_text"] == peer["question_text"]
+            assert candidate["answer"] == peer["answer"]
+            written = re.findall(r"\\begin\{(?:bmatrix|array)\}.*?\\end\{(?:bmatrix|array)\}",
+                                 candidate["question_text"], flags=re.S)
+            a = parse_matrix_text(written[0])
+            if key == "q12":
+                assert a[0][1] or a[1][0] or a[0][0] != a[1][1], seed
+            else:
+                b = parse_matrix_text(written[1])
+                x = [[Fraction(candidate["answer"][f"X_r{i}_c{j}"]) for j in (1, 2)] for i in (1, 2, 3)]
+                assert all(-5 <= v <= 5 for row in a for v in row)
+                assert all(Fraction(v).denominator == 1 for mx in (a, b, x) for row in mx for v in row)
+                assert equal(sub(scale(2, a), scale(3, x)), scale(5, b))
+
+
+def test_u09_status_first_js_is_syntax_checked_and_state_is_answer_neutral():
+    import subprocess
+    for js in ("static/js/multipart_field_renderer.js", "static/js/mathlive_input.js"):
+        subprocess.run(["node", "--check", js], cwd=ROOT, check=True, timeout=10)
+    js = r"""
+const assert = require("node:assert/strict");
+const r = require("./static/js/multipart_field_renderer.js");
+let update;
+const select = {dataset:{availabilityGroup:"AB"}, value:"", addEventListener:(_, cb)=>{update=cb;}};
+const cell = {};
+const grid = {dataset:{matrixGroup:"AB"}, querySelectorAll:()=>[cell]};
+const root = {querySelectorAll:(selector)=>selector.startsWith("select") ? [select] : [grid]};
+r.configureMatrixAvailability(root);
+assert(grid.hidden && cell.disabled);
+select.value="\u6709\u610f\u7fa9"; update();
+assert(!grid.hidden && !cell.disabled);
+select.value="\u6c92\u6709\u610f\u7fa9"; update();
+assert(grid.hidden && cell.disabled);
+const p={answer_contract:{parts:[{key:"AB_status",role:"status",availability_group:"AB"},
+    {key:"AB_r1_c1",role:"matrix_cell",availability_group:"AB"},{key:"other",role:"matrix_cell"}]}};
+assert(!r.matrixAnswerComplete(p,{other:"1"}));
+assert(!r.matrixAnswerComplete(p,{AB_status:"x"}));
+assert(r.matrixAnswerComplete(p,{AB_status:"x",other:"1"}));
+"""
+    subprocess.run(["node", "-e", js], cwd=ROOT, check=True, timeout=10)

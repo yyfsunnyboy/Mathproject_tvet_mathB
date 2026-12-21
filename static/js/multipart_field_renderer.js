@@ -465,7 +465,8 @@
                 `.multi-part-input[data-field-key="${String(cell.key).replace(/"/g, '\\"')}"]`
             ));
             if (inputs.some((input) => !input)) return;
-            const firstRow = inputs[0].closest(".multi-part-row");
+            const inputRows = inputs.map(input => input.closest(".multi-part-row"));
+            const firstRow = inputRows[0];
             if (!firstRow || !firstRow.parentNode) return;
             const label = String(cells[0].matrix_label || group);
             const wrap = document.createElement("div");
@@ -498,10 +499,7 @@
             frame.appendChild(grid);
             wrap.append(caption, frame);
             firstRow.parentNode.insertBefore(wrap, firstRow);
-            inputs.forEach((input) => {
-                const row = input.closest(".multi-part-row");
-                if (row && row.parentNode && !wrap.contains(row)) row.parentNode.removeChild(row);
-            });
+            inputRows.forEach(row => row?.remove());
         });
         parts.filter((part) => part.role === "status" && part.availability_group).forEach((part) => {
             const select = container.querySelector(`select.multi-part-input[data-field-key="${part.key}"]`);
@@ -516,32 +514,31 @@
             const group = select.dataset.availabilityGroup;
             const grid = Array.from(container.querySelectorAll(".m4a-u09-matrix"))
                 .find((node) => node.dataset.matrixGroup === group);
-            const unavailable = new Set(["沒有意義", "無意義", "不可乘", "不能相乘", "沒有反方陣", "無反方陣", "不存在", "奇異"]);
+            const available = new Set(["\u6709\u610f\u7fa9", "\u6709\u53cd\u65b9\u9663"]);
             const update = () => {
-                if (grid) grid.hidden = unavailable.has(select.value);
+                if (!grid) return;
+                grid.hidden = !available.has(select.value);
+                grid.querySelectorAll(".multi-part-input, math-field").forEach((input) => {
+                    input.disabled = grid.hidden;
+                });
             };
-            select.addEventListener("change", update);
+            select.addEventListener("change", () => {
+                update();
+                if (typeof window !== "undefined") window.PracticeMathLive?.refreshAllInputs?.();
+            });
             update();
         });
     }
 
-    function matrixAnswerComplete(payload, answers, container) {
+    function matrixAnswerComplete(payload, answers) {
         const parts = ((payload && payload.answer_contract) || {}).parts || [];
-        const unavailable = new Set(["沒有意義", "無意義", "不可乘", "不能相乘", "沒有反方陣", "無反方陣", "不存在", "奇異"]);
-        const hiddenGroups = new Set(parts
-            .filter((part) => part.role === "status" && unavailable.has(String(answers[part.key] || "").trim()))
-            .map((part) => part.availability_group));
         return parts.every((part) => {
-            const value = String(answers[part.key] == null ? "" : answers[part.key]).trim();
-            if (part.role === "matrix_cell" && hiddenGroups.has(part.availability_group)) return true;
-            if (part.role === "status" && part.optional_when_filled && !value) {
-                const cells = parts.filter((cell) => cell.role === "matrix_cell" && cell.matrix_group === part.matrix_group);
-                return cells.length > 0 && cells.every((cell) => String(answers[cell.key] || "").trim());
-            }
-            if (part.checker === "multi_choice") return value.length > 0;
-            return value.length > 0;
+            // A student who mistakenly chooses available can submit that judgment
+            // without inventing matrix entries. The server then checks the status
+            // first; it requires entries only for a correctly available result.
+            if (part.role === "matrix_cell" && part.availability_group) return true;
+            return String(answers[part.key] ?? "").trim().length > 0;
         });
-    }
     }
 
     // The answer strip wraps naturally, but a submit button that lands alone on

@@ -210,10 +210,9 @@ def test_grading_correct_wrong_equivalent_shape_and_missing(student):
 
     question = _question(client, "ex8")
     answer = _answer(_trusted("ex8"))
-    answer = {k: v for k, v in answer.items() if k != "AB_status"}
     assert _submit(client, question, answer)["correct"] is True
     question = _question(client, "ex16")
-    answer = {k: v for k, v in _answer(_trusted("ex16")).items() if k != "Ainv_status"}
+    answer = _answer(_trusted("ex16"))
     assert answer["Binv_status"] == "沒有反方陣"
     assert _submit(client, question, answer)["correct"] is True
 
@@ -359,3 +358,49 @@ def test_tutor_returns_three_initial_hints_without_answers(student):
         display = str(_trusted(key).get("display_answer") or "")
         if len(display) > 12:
             assert display not in replies[0], key
+
+
+def test_u09_status_first_verified_http_and_original_q5(student):
+    _, client = student
+    yes, no = "\u6709\u610f\u7fa9", "\u6c92\u6709\u610f\u7fa9"
+    inv_yes, inv_no = "\u6709\u53cd\u65b9\u9663", "\u6c92\u6709\u53cd\u65b9\u9663"
+    original = _question(client, "ex8", 0)
+    parts = original["answer_contract"]["parts"]
+    statuses = {p["key"]: p for p in parts if p.get("role") == "status"}
+    assert set(statuses) == {"AB_status", "BA_status"}
+    for status in statuses.values():
+        assert {"availability", "optional_when_filled", "answer"}.isdisjoint(status)
+    for group in ("AB", "BA"):
+        assert any(p.get("role") == "matrix_cell" and p.get("matrix_group") == group for p in parts)
+    verdict = _submit(client, original, {"AB_status": no, "BA_status": yes})
+    assert verdict["correct"] is False
+    assert {r["key"]: r["reason"] for r in verdict["per_part_results"]} == {
+        "AB_status": "incorrect", "BA_status": "incorrect"
+    }
+    answers = _answer(_trusted("ex8"))
+    assert not _submit(client, _question(client, "ex8"), {k: v for k, v in answers.items() if k != "AB_status"})["correct"]
+    assert _submit(client, _question(client, "ex8"), answers)["correct"]
+
+    variants = [_trusted("ex16", seed) for seed in range(1, 12)]
+    assert {q["answer"]["Ainv_status"] for q in variants} == {inv_yes, inv_no}
+    baseline = _question(client, "ex16", 0)["answer_contract"]
+    for seed in (0, *[q["parameters"]["seed"] for q in variants]):
+        item = _question(client, "ex16", seed)
+        assert item["answer_contract"] == baseline
+        trusted = _trusted("ex16", seed)
+        answer = _answer(trusted)
+        wrong = {key: (inv_no if value == inv_yes else inv_yes)
+                 for key, value in answer.items() if key.endswith("_status")}
+        verdict = _submit(client, item, wrong)
+        assert not verdict["correct"] and {r["reason"] for r in verdict["per_part_results"]} == {"incorrect"}
+        assert _submit(client, _question(client, "ex16", seed), answer)["correct"]
+
+    complete = {}
+    for group, matrix in {
+        "AB": [[9, 1], [16, 11]], "CA": [[1, -2, -4], [4, 2, 0]], "C2": [[-1, -1], [2, -2]],
+    }.items():
+        complete.update({f"{group}_r{i}_c{j}": str(v)
+                         for i, row in enumerate(matrix, 1) for j, v in enumerate(row, 1)})
+    assert _submit(client, _question(client, "q5", 0), complete)["correct"]
+    complete["C2_r2_c2"] = "2"
+    assert not _submit(client, _question(client, "q5", 0), complete)["correct"]
