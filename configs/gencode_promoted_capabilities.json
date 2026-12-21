@@ -6816,6 +6816,624 @@
         }
       }
     },
+    "general_high.math3a_logarithmic_functions": {
+      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this revision independently verified)",
+      "bundle_sha256": "11de873f056d95fe69984f6c2a82b654e7b0aeb3f7e0dd377c547c71ed0d04ee",
+      "capabilities": [
+        "m3a_u07_src_2101563",
+        "m3a_u07_src_2101565",
+        "m3a_u07_src_2101567",
+        "m3a_u07_src_2101568",
+        "m3a_u07_src_2101569",
+        "m3a_u07_src_2101570",
+        "m3a_u07_src_2101571",
+        "m3a_u07_src_2101572",
+        "m3a_u07_src_2101573",
+        "m3a_u07_src_2101574",
+        "m3a_u07_src_2101575",
+        "m3a_u07_src_2101576",
+        "m3a_u07_src_2101577",
+        "m3a_u07_src_2101578",
+        "m3a_u07_src_2101579",
+        "m3a_u07_src_2101580",
+        "m3a_u07_src_2101581",
+        "m3a_u07_src_2101582",
+        "m3a_u07_src_2101583",
+        "m3a_u07_src_2101584",
+        "m3a_u07_src_2101585",
+        "m3a_u07_src_2101586",
+        "m3a_u07_src_2101587",
+        "m3a_u07_src_2101588",
+        "m3a_u07_src_2101589",
+        "m3a_u07_src_2101590",
+        "m3a_u07_src_2101591",
+        "m3a_u07_src_2101592",
+        "m3a_u07_src_2101593"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u07_logarithmic_functions.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u07_src_2101563": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101563"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101565": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101565"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101567": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101567"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101568": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101568"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101569": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101569"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101570": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101570"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101571": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101571"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101572": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101572"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101573": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101573"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101574": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101574"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "ordered_matching"
+          ],
+          "supported_presentation_modes": [
+            "ordered_matching"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101575": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101575"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101576": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101576"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101577": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101577"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101578": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101578"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101579": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101579"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101580": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101580"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101581": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101581"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101582": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101582"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101583": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101583"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101584": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101584"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101585": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101585"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101586": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101586"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101587": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101587"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101588": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101588"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101589": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101589"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101590": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101590"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101591": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101591"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101592": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101592"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u07_src_2101593": {
+          "checker_keys": [
+            "math3a_u07_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u07_logarithmic_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u07_src_2101593"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "44ca842e5dfdb7b4beb0908c178287eae4a27ccc7a49c8e7b7d6d67744e2c716",
+        "candidates/__init__.py": "bcfd21a4eef38a75a9b3c542bbc4d86184aef1f4862823932a3f042dc36ab6f3",
+        "candidates/checkers.py": "62ce3efdda959a9d72aa177be9cecaa4acb978bc9d79d99e8463f03e689a9b96",
+        "candidates/domain.py": "2c46494bd30abc76f76d5343f4b9d14dbc5a0dbc1da18391cc91b4c76bdf64d4",
+        "candidates/scalar_numbers.py": "2e9ec534a12eb4b34e7832dfaa8fd748693a0b0f4c67f237572f8ed1547d0293",
+        "candidates/scalar_parser.py": "02b7f5c1aa946ee09e39e62b0b1b9662df16dcb2ad3cec8979467a3534a02610",
+        "candidates/source_contracts.py": "4a327e03d7d32dca76c1d607fae0c097426155de253f41de07ae6e1198ba2f94",
+        "domain.py": "fabb118f4ae4b0e560481b6659845dfe0948556befc6a7dfac91003ab6eff7bc",
+        "verified_source_pins.json": "47289c6ecdc5cc8d288bd942f9867d59bfdb02df69ce9854a0c34cfb050b0472"
+      },
+      "package_import": "core.domain.promoted.math3a_u07_logarithmic_functions",
+      "package_name": "math3a_u07_logarithmic_functions",
+      "proposal_id": "math3a_u07_logarithmic_functions",
+      "proposal_revision": "5567de915381d9094818c8a0ae514252d3e0577afcc2567e8d7699017f4990b5",
+      "registry_revision": "promoted-11de873f056d",
+      "skill_bindings": {
+        "gh_LogarithmicEquationsAndInequalities": {
+          "allowed_operations": [
+            "m3a_u07_src_2101579",
+            "m3a_u07_src_2101584",
+            "m3a_u07_src_2101580",
+            "m3a_u07_src_2101585",
+            "m3a_u07_src_2101581",
+            "m3a_u07_src_2101586",
+            "m3a_u07_src_2101582",
+            "m3a_u07_src_2101587",
+            "m3a_u07_src_2101583",
+            "m3a_u07_src_2101588",
+            "m3a_u07_src_2101589",
+            "m3a_u07_src_2101590",
+            "m3a_u07_src_2101591",
+            "m3a_u07_src_2101592",
+            "m3a_u07_src_2101593"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_LogarithmicFunctionsAndTheirGraphs": {
+          "allowed_operations": [
+            "m3a_u07_src_2101565",
+            "m3a_u07_src_2101567",
+            "m3a_u07_src_2101563",
+            "m3a_u07_src_2101568",
+            "m3a_u07_src_2101569",
+            "m3a_u07_src_2101570",
+            "m3a_u07_src_2101571",
+            "m3a_u07_src_2101572",
+            "m3a_u07_src_2101573",
+            "m3a_u07_src_2101574",
+            "m3a_u07_src_2101575",
+            "m3a_u07_src_2101576",
+            "m3a_u07_src_2101577",
+            "m3a_u07_src_2101578"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math3a_logarithms": {
       "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; scoped clarification independently reviewed)",
       "bundle_sha256": "8aaa7e13d0487bb7ffaae8e33d695401744e0f3510b8a5cfadee4f03981880d9",
