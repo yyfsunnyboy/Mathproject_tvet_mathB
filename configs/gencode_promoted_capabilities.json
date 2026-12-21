@@ -8242,7 +8242,7 @@
     },
     "general_high.math3a_plane_vectors": {
       "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this revision independently verified)",
-      "bundle_sha256": "229c3bd5aa9d0e2d297d64000879062f45abd8f8627b7787a3a8de99dc787bcf",
+      "bundle_sha256": "afa32f4196c8afc1ad6a394cb0cffbceec464f99db8136cab9dcd2eae8e8bc8a",
       "capabilities": [
         "m3a_u08_src_2101594",
         "m3a_u08_src_2101595",
@@ -9223,15 +9223,15 @@
         "candidates/__init__.py": "88aaceaaa95c7f014b995f01673ee1f01acee61357ed8755be846e6d67979490",
         "candidates/checkers.py": "78791484ad8677ec222d99998a0cdc3b4765c54f3746a7ead4c3a9f1dd1b4b95",
         "candidates/domain.py": "6faf8df2e047f0f0b4f2e33a3621d3f17dcd68671fbf5ee7dbdb5e225cf88fee",
-        "candidates/source_contracts.py": "6f8eac961d29bf4f7952a0706ea144990970afa610343574e5dff7627c71117d",
+        "candidates/source_contracts.py": "5d546cfa90ea355f47a9f24440c422aaa78be8d8d233e930250e5cc4c2f1f201",
         "domain.py": "4d2e176e280f130682d3b9db0f95747751ca0df7cfe933630b295c47b7fb3e14",
         "verified_source_pins.json": "db36494c71284da0148af924e682c399c494f511ceb36caecb832cff3fb28830"
       },
       "package_import": "core.domain.promoted.math3a_u08_plane_vectors",
       "package_name": "math3a_u08_plane_vectors",
       "proposal_id": "math3a_u08_plane_vectors",
-      "proposal_revision": "4380a6b34fefc124b15252dae9fd6656627818a5d56d48f58d331e21983c5ce0",
-      "registry_revision": "promoted-229c3bd5aa9d",
+      "proposal_revision": "fe88ccaaeb8c9fc882bf9b6316de58e7c43e2ed4f950b647007b491705ba10af",
+      "registry_revision": "promoted-afa32f4196c8",
       "skill_bindings": {
         "gh_LinearCombinationOfVectors": {
           "allowed_operations": [
