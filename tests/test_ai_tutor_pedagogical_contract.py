@@ -685,3 +685,75 @@ def test_model_error_text_is_not_parsed_as_a_tutor_reply():
     from core.ai_analyzer import parse_tutor_model_text
 
     assert parse_tutor_model_text("Error: 429 quota exceeded") is None
+
+
+_U04_FIRST_HINT_REQUEST = (
+    "\u53ea\u7d66\u6211\u4e00\u500b\u63d0\u793a\uff0c\u9019\u984c\u7b2c\u4e00\u6b65\u600e\u9ebc\u627e\u632f\u5e45\uff1f"
+    "\u4e0d\u8981\u76f4\u63a5\u7d66\u7b54\u6848\u6216\u5b8c\u6574\u89e3\u6cd5\u3002"
+)
+
+
+def _install_u04_phase(owner, uid, *, shaped=False):
+    from core.domain.promoted.math3a_u04_superposition.candidates import source_contracts
+
+    q = source_contracts.build("b1", 3)
+    q.update(
+        skill_id="gh_SineAndCosineFunctionSuperposition", component_id="src_2101473",
+        problem_type_id="m3a_u04_b1", textbook_example_id=2101473, source_kind="gencode_promoted",
+        question_uid=uid, status="generated", correct_answer=q["answer"],
+    )
+    # Preserve the exact observed presentation forms independently of any
+    # later generator repair for already-shifted sine/cosine variants.
+    q["question_text"] = (
+        r"(1) \(y=3\cos\left(x+\frac{\pi}{3}\right)\)." if shaped else
+        r"(1) \(y=-2\sqrt{3}\sin x+2\cos x\)."
+    ) + "\n" + r"(2) \(y=-\sin x-\cos x\)."
+    _STORE[f"sid:{owner}"] = {uid: q}
+    return q
+
+
+@pytest.mark.parametrize("shaped", [False, True])
+def test_verified_u04_first_amplitude_hint_does_not_solve_or_call_provider(tutor_app, monkeypatch, shaped):
+    from core import math3a_u04_candidate_runtime as runtime
+
+    q = _install_u04_phase("u04-hints", "q-u04", shaped=shaped)
+    monkeypatch.setattr(runtime, "is_verified_question", lambda question: question["question_uid"] == q["question_uid"])
+    calls = _fake_chat(monkeypatch, ["\u628a\u81ea\u5df1\u627e\u5230\u7684\u4fc2\u6578\u4ee3\u5165\u4f60\u7684\u5f0f\u5b50\u3002"])
+    client = _client(tutor_app, "u04-hints")
+    payload = {"question_uid": "q-u04", "question": _U04_FIRST_HINT_REQUEST,
+               "context": "untrusted wrong stem: y=9cos(x)"}
+    result = client.post("/chat_ai", json=payload)
+    assert result.status_code == 200
+    hint = result.get_json()
+    assert hint["teaching_round"] == 1
+    assert not calls["prompts"]
+    assert len(hint["suggested_questions"]) == 3
+    assert not any(token in hint["reply"] for token in ("3", "9", r"\pi", "cos("))
+    if shaped:
+        assert "\u7d55\u5c0d\u503c" in hint["reply"]
+        assert "\u5e73\u65b9\u5f8c\u76f8\u52a0" not in hint["reply"]
+    else:
+        assert "\u5e73\u65b9\u5f8c\u76f8\u52a0" in hint["reply"]
+    follow_up = client.post("/chat_ai", json=dict(payload, question="\u7136\u5f8c\u5462\uff1f"))
+    assert follow_up.status_code == 200 and follow_up.get_json()["teaching_round"] == 2
+    assert len(calls["prompts"]) == 1
+    assert hint["reply"] in calls["prompts"][0]
+
+
+def test_u04_first_hint_requires_verified_operation_and_no_student_work(tutor_app, monkeypatch):
+    from core.routes.analysis import _math3a_u04_phase_starter
+    from core import math3a_u04_candidate_runtime as runtime
+
+    q = _install_u04_phase("u04-private", "q-u04-private", shaped=True)
+    monkeypatch.setattr(runtime, "is_verified_question", lambda _: True)
+    args = dict(teaching_round=1, student_work="")
+    second = _math3a_u04_phase_starter(q, "\u7b2c\u4e8c\u5c0f\u984c\u7b2c\u4e00\u6b65\u600e\u9ebc\u627e\u632f\u5e45\uff1f", **args)
+    assert "\u5e73\u65b9\u5f8c\u76f8\u52a0" in second["reply"]
+    assert _math3a_u04_phase_starter(q, "\u7b2c\u4e00\u6b65\u600e\u9ebc\u627e\u632f\u5e45\uff1f",
+                                     teaching_round=1, student_work="y=3cos(x)") is None
+    assert _math3a_u04_phase_starter(q, _U04_FIRST_HINT_REQUEST, has_diagnosis=True, **args) is None
+    assert _math3a_u04_phase_starter(q, "\u6211\u54ea\u88e1\u932f\u4e86\uff1f", **args) is None
+    assert _math3a_u04_phase_starter(dict(q, problem_type_id="m3a_u03_worksheet_18_task"),
+                                     _U04_FIRST_HINT_REQUEST, **args) is None
+    monkeypatch.setattr(runtime, "is_verified_question", lambda _: False)
+    assert _math3a_u04_phase_starter(q, _U04_FIRST_HINT_REQUEST, **args) is None

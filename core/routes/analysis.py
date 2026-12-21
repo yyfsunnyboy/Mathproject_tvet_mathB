@@ -1948,6 +1948,76 @@ def _math3a_u04_tutor_answers(question):
     return tuple(scoped)
 
 
+_MATH3A_U04_COEFFICIENT_HINT = "\u5148\u627e\u632f\u5e45\uff1a\u5c07\u6b63\u5f26\u8207\u9918\u5f26\u7684\u4fc2\u6578\u5404\u81ea\u5e73\u65b9\u5f8c\u76f8\u52a0\uff0c\u518d\u958b\u6839\u865f\u3002"
+
+
+def _math3a_u04_phase_starter(question, user_question, *, teaching_round, student_work,
+                              recognition_incomplete=False, has_diagnosis=False):
+    """Ground a verified U04 phase first hint in the *displayed* expression."""
+    if teaching_round != 1 or student_work or recognition_incomplete or has_diagnosis:
+        return None
+    if (question.get("source_kind") != "gencode_promoted"
+            or question.get("skill_id") != "gh_SineAndCosineFunctionSuperposition"
+            or question.get("problem_type_id") not in {
+                "m3a_u04_positive_phase", "m3a_u04_negative_phase", "m3a_u04_b1",
+            }):
+        return None
+    # A request such as "找振幅，不要給答案" is a hint request, not a request
+    # for a full solution. Preserve unrelated questions and diagnostic turns.
+    intent_text = re.split(r"\u4e0d\u8981|\u5148\u4e0d\u7528|\u4e0d\u7528\u7d66", user_question, maxsplit=1)[0]
+    if (_asks_where_wrong(intent_text) or classify_tutor_intent(intent_text) == "full_solution"
+            or not re.search(
+                r"\u7b2c\u4e00\u6b65|\u600e\u9ebc\u958b\u59cb|\u5982\u4f55\u958b\u59cb|\u627e\u632f\u5e45|\u6c42\u632f\u5e45|"
+                r"\u632f\u5e45.{0,5}(?:\u600e\u9ebc|\u5982\u4f55)|\u4e00\u500b\u63d0\u793a",
+                intent_text)):
+        return None
+    from core.math3a_u04_candidate_runtime import is_verified_question
+
+    if not is_verified_question(question):
+        return None
+    contract = question.get("answer_contract") or {}
+    parts = contract.get("parts") or []
+    if not parts or any(part.get("checker") != "sine_form" for part in parts):
+        return None
+    equations = re.findall(r"\\\(\s*y\s*=\s*(.*?)\\\)", question.get("question_text") or "", re.S)
+    if len(equations) != len(parts):
+        return None
+    second = bool(re.search(r"\u7b2c\s*[2\u4e8c]\s*(?:\u5c0f)?\u984c|[（(]\s*2\s*[）)]", intent_text))
+    index = 1 if second else 0
+    if index >= len(equations):
+        return None
+    expression = equations[index]
+    trig = re.findall(r"(?:\\)?(sin|cos)(?=\s|x|\\|\(|\{)", expression)
+    if len(trig) == 1:
+        # Some existing generated variants already show a single shifted
+        # term. Never invent a second coefficient or evaluate the amplitude.
+        reply = (
+            "\u9019\u5c0f\u984c\u5df2\u7d93\u53ea\u6709\u4e00\u500b\u4e09\u89d2\u51fd\u6578\u9805\u3002"
+            "\u5148\u5708\u51fa\u62ec\u865f\u5916\u4e58\u5728\u51fd\u6578\u524d\u9762\u7684\u4fc2\u6578\uff1b"
+            "\u632f\u5e45\u662f\u9019\u500b\u4fc2\u6578\u7684\u7d55\u5c0d\u503c\u3002"
+            "\u4f60\u5148\u627e\u51fa\u4fc2\u6578\uff0c\u4e0d\u7528\u6025\u8457\u7b97\u503c\u3002"
+        )
+    elif sorted(trig) == ["cos", "sin"]:
+        hints = question.get("tutor_hints")
+        if not isinstance(hints, list) or not hints or hints[0] != _MATH3A_U04_COEFFICIENT_HINT:
+            return None
+        reply = (
+            "\u5148\u628a\u6b63\u5f26\u9805\u548c\u9918\u5f26\u9805\u524d\u9762\u7684\u4fc2\u6578\u5206\u958b\u5708\u8d77\u4f86\u3002"
+            + hints[0] +
+            "\u4f60\u53ef\u4ee5\u5148\u628a\u5e73\u65b9\u548c\u5beb\u51fa\u4f86\uff0c\u4e0d\u7528\u7b97\u51fa\u7d50\u679c\u3002"
+        )
+    else:
+        return None
+    return {
+        "reply": reply,
+        "follow_up_prompts": [
+            "\u6211\u8981\u600e\u9ebc\u627e\u51fa\u4fc2\u6578\uff1f",
+            "\u9019\u984c\u7684\u632f\u5e45\u548c\u76f8\u4f4d\u6709\u4f55\u4e0d\u540c\uff1f",
+            "\u6211\u53ef\u4ee5\u600e\u9ebc\u6aa2\u67e5\u6211\u7684\u5f0f\u5b50\uff1f",
+        ],
+    }
+
+
 def _tutor_exposes_part(text, answers, *, student_work="", require_marker=True):
     return any(
         find_answer_disclosure(
@@ -2502,39 +2572,15 @@ def chat_ai():
 
 
 
-    result = get_chat_response(
-
-
-
-
-
-
-
-        full_prompt,
-
-
-
-
-
-
-
-        user_question=user_question,
-
-
-
-
-
-
-
-        question_context=full_question_context
-
-
-
-
-
-
-
+    result = _math3a_u04_phase_starter(
+        trusted_question, user_question, teaching_round=teaching_round, student_work=student_answer,
+        recognition_incomplete=recognition_incomplete,
+        has_diagnosis=bool(data.get("handwriting_analysis") or authoritative_correct is not None),
     )
+    if result is None:
+        result = get_chat_response(
+            full_prompt, user_question=user_question, question_context=full_question_context,
+        )
 
     if isinstance(result, dict) and result.get("ai_unavailable"):
         current_app.logger.warning(
