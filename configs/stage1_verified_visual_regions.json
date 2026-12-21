@@ -1433,6 +1433,100 @@
           "problem_text_repair": "(1)化簡 \\(\\frac { 1 } { 1-tan\\theta }-\\frac { 1 } { 1+tan\\theta }\\)。\n(2)承(1)，已知 \\(0{}^\\circ < \\theta < 90{}^\\circ\\) 且 \\(\\frac { 1 } { 1-tan\\theta }-\\frac { 1 } { 1+tan\\theta }=\\sqrt[] { 3 }\\)，求 \\(\\theta\\) 的度數。"
         }
       }
+    },
+    {
+      "curriculum": "general",
+      "volume": "數學3A",
+      "chapter": "單元4 正餘弦的疊合",
+      "pdf_sha256": "7ef61253177a1006076713b34d73911d11a59e769cc266f41549860bddb548e7",
+      "docx_sha256": "ac091fa61a0587cd699b5ee8ae6cbe5d42fa59a3f01198ebcd4cf40f03454b45",
+      "verified_by": "unit-source-qa",
+      "verified_on": "2026-12-21",
+      "regions": {
+        "例題7": [
+          {
+            "page": 11,
+            "bbox": [
+              391,
+              128,
+              515,
+              254
+            ],
+            "why": "Circle with complete A/B/C/D rectangle, diagonal 100, and x."
+          }
+        ],
+        "隨堂練習7": [
+          {
+            "page": 12,
+            "bbox": [
+              419,
+              116,
+              529,
+              216
+            ],
+            "why": "Brick/wall labels A, B, C, D, O, and x, no surrounding text."
+          }
+        ],
+        "4習題 基礎題6": [
+          {
+            "page": 14,
+            "bbox": [
+              408,
+              158,
+              537,
+              296
+            ],
+            "why": "T-shaped bridge with all A/B/C/O/D labels and endpoint."
+          }
+        ],
+        "4習題 進階題7": [
+          {
+            "page": 14,
+            "bbox": [
+              421,
+              337,
+              531,
+              455
+            ],
+            "why": "Rectangle/triangle vertices A–F, both angles and both given side labels."
+          }
+        ],
+        "4習題 進階題10": [
+          {
+            "page": 14,
+            "bbox": [
+              410,
+              625,
+              529,
+              728
+            ],
+            "why": "One-period graph: axes, both extrema and both phase labels."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題4": {
+          "page": 7,
+          "stem_sha256": "e6a467f9e7d14889fea83253a2043f27fc2375c2c1d7042962684299df69922f",
+          "why": "PDF p7 confirms exact pi/6-x, coefficient -2 on cos(x), and both extrema; no supplied figure."
+        },
+        "4習題 基礎題5": {
+          "page": 13,
+          "stem_sha256": "ff18a61a03231d585f1cffb35d144630216607482242bbec447db6a02d066fe2",
+          "why": "PDF p13 basic Q5 is text only, sqrt(3)sin(x)+cos(x)=-2 on (0,2pi); nearby illustration belongs to another question.",
+          "misattributed_pictures": [
+            "19c84056bbf03e5ba39370a30918cb984b0cfd94a62ec8ffd0865a9dd5708ca8"
+          ]
+        },
+        "4習題 進階題9": {
+          "page": 14,
+          "stem_sha256": "b0b83dcf872647a6fecffe8ce1eedbaea445fb8ee4e570d4980ef176a929dc95",
+          "why": "PDF p14 advanced Q9 is text only, sqrt(3)/sin(20 degrees)-1/cos(20 degrees); following graph is advanced Q10.",
+          "misattributed_pictures": [
+            "afef21b9d1be28006e069e8ea8d2c6983c96a272e3e0361dd5ef522393093634"
+          ]
+        }
+      }
     }
   ]
 }
