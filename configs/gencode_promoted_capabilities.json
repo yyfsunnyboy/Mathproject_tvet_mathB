@@ -6932,6 +6932,503 @@
         }
       }
     },
+    "general_high.math3a_superposition": {
+      "approved_by": "admin (project owner explicit U04–U10 workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this U04 revision independently verified)",
+      "bundle_sha256": "c4b7c7e69e13195c2eb11693b487608f0db728aa41254c13431d8a6aba7fe5cc",
+      "capabilities": [
+        "m3a_u04_a10",
+        "m3a_u04_a7",
+        "m3a_u04_a8",
+        "m3a_u04_a9",
+        "m3a_u04_b1",
+        "m3a_u04_b2",
+        "m3a_u04_b3",
+        "m3a_u04_b4",
+        "m3a_u04_b5",
+        "m3a_u04_b6",
+        "m3a_u04_equation_radian_roots",
+        "m3a_u04_expand_before_extrema",
+        "m3a_u04_global_extrema",
+        "m3a_u04_interval_extrema_and_positions",
+        "m3a_u04_interval_extrema_values_only",
+        "m3a_u04_model_then_invert",
+        "m3a_u04_model_then_optimize",
+        "m3a_u04_negative_phase",
+        "m3a_u04_positive_phase",
+        "m3a_u04_tf1",
+        "m3a_u04_tf2",
+        "m3a_u04_tf3",
+        "m3a_u04_tf4"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u04_superposition.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u04_a10": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_a10"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_a7": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_a7"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u04_a8": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_a8"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_a9": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_a9"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_b1": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_b1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_b2": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_b2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_b3": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_b3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_b4": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_b4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_b5": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_b5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_b6": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_b6"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_equation_radian_roots": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_equation_radian_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_expand_before_extrema": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_expand_before_extrema"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_global_extrema": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_global_extrema"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_interval_extrema_and_positions": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_interval_extrema_and_positions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_interval_extrema_values_only": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_interval_extrema_values_only"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_model_then_invert": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_model_then_invert"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_model_then_optimize": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_model_then_optimize"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_negative_phase": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_negative_phase"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_positive_phase": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_positive_phase"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u04_tf1": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_tf1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u04_tf2": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_tf2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u04_tf3": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_tf3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u04_tf4": {
+          "checker_keys": [
+            "math3a_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u04_superposition.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u04_tf4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "41c07244461e9d2421ff4ce6d07524e4627670431fb3377b1785947ba036139f",
+        "candidates/__init__.py": "1a9dffabc394eea6594170e4a012e71bd4b8acaac5bd8e7a3e16ac8adca1f931",
+        "candidates/checkers.py": "119b8a96ead050c5d764d9b04e99ffaf065270fbf55d3656f50a3797fccb145f",
+        "candidates/domain.py": "b427cf567ae89105f7495778b40728791be5c1485489591ebf88ba71964ba4ef",
+        "candidates/exact.py": "eacb8d0689c11bcb59316a76dfc3c07febc2e5ea7d397eafd6f45664460cb6a7",
+        "candidates/source_contracts.py": "0eca973382132c5d0fe7482fd14bffe0ea6f3b149714cc86b4b9dec5040f2a46",
+        "domain.py": "b759e7d666e6d420d487b061ccf6b399fa83a66d825e964ce143e405ddd177c8",
+        "verified_source_pins.json": "1e966693934d0dd9d532bc151207fe3f9964f03b134eac9af64ea22a91e43cae"
+      },
+      "package_import": "core.domain.promoted.math3a_u04_superposition",
+      "package_name": "math3a_u04_superposition",
+      "proposal_id": "math3a_u04_superposition",
+      "proposal_revision": "d2297b7505b7d17493391a4b83de0e98a4f669e5dc09999a3da6c5e046a8fe6b",
+      "registry_revision": "promoted-c4b7c7e69e13",
+      "skill_bindings": {
+        "gh_SineAndCosineFunctionSuperposition": {
+          "allowed_operations": [
+            "m3a_u04_positive_phase",
+            "m3a_u04_negative_phase",
+            "m3a_u04_tf1",
+            "m3a_u04_tf2",
+            "m3a_u04_b1",
+            "m3a_u04_a10"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_UsingSuperpositionToFindExtrema": {
+          "allowed_operations": [
+            "m3a_u04_global_extrema",
+            "m3a_u04_expand_before_extrema",
+            "m3a_u04_interval_extrema_and_positions",
+            "m3a_u04_interval_extrema_values_only",
+            "m3a_u04_equation_radian_roots",
+            "m3a_u04_model_then_optimize",
+            "m3a_u04_model_then_invert",
+            "m3a_u04_tf3",
+            "m3a_u04_tf4",
+            "m3a_u04_b2",
+            "m3a_u04_b3",
+            "m3a_u04_b4",
+            "m3a_u04_b5",
+            "m3a_u04_b6",
+            "m3a_u04_a7",
+            "m3a_u04_a8",
+            "m3a_u04_a9"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math3a_trig_graphs": {
       "approved_by": "admin (project owner explicit approval; 2026-12-21T08:04:59+08:00)",
       "bundle_sha256": "deb14a62aef0bba7b78e130feb5c322fb0c2a7d3935611fb9080068b7278b804",
