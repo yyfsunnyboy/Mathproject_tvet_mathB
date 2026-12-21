@@ -1,0 +1,99 @@
+{
+  "skill_id": "gh_LinearTransformationsOnAPlane",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 8,
+  "preserved_component_count": 0,
+  "math4a_u10_component_count": 8,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2102085",
+      "textbook_example_id": 2102085,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_point_forward_and_inverse",
+      "domain_operation": "m4a_u10_point_forward_and_inverse",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102085/generate.py"
+    },
+    {
+      "component_id": "src_2102088",
+      "textbook_example_id": 2102088,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_point_forward_and_inverse",
+      "domain_operation": "m4a_u10_point_forward_and_inverse",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102088/generate.py"
+    },
+    {
+      "component_id": "src_2102086",
+      "textbook_example_id": 2102086,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_matrix_from_two_independent_mappings",
+      "domain_operation": "m4a_u10_matrix_from_two_independent_mappings",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102086/generate.py"
+    },
+    {
+      "component_id": "src_2102089",
+      "textbook_example_id": 2102089,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_matrix_from_two_independent_mappings",
+      "domain_operation": "m4a_u10_matrix_from_two_independent_mappings",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102089/generate.py"
+    },
+    {
+      "component_id": "src_2102087",
+      "textbook_example_id": 2102087,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_vector_forward_image",
+      "domain_operation": "m4a_u10_vector_forward_image",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102087/generate.py"
+    },
+    {
+      "component_id": "src_2102090",
+      "textbook_example_id": 2102090,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_vector_inverse_preimage",
+      "domain_operation": "m4a_u10_vector_inverse_preimage",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102090/generate.py"
+    },
+    {
+      "component_id": "src_2102091",
+      "textbook_example_id": 2102091,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_point_forward_and_inverse",
+      "domain_operation": "m4a_u10_assessment_point_forward_and_inverse",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102091/generate.py"
+    },
+    {
+      "component_id": "src_2102092",
+      "textbook_example_id": 2102092,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_matrix_from_two_independent_mappings",
+      "domain_operation": "m4a_u10_assessment_matrix_from_two_independent_mappings",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102092/generate.py"
+    }
+  ]
+}

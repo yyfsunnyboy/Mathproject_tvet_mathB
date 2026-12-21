@@ -1,0 +1,384 @@
+{
+  "status": "review_candidate_not_released",
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "volume": "數學4A",
+  "section": "10.矩陣的應用",
+  "unit": "單元10 矩陣的應用",
+  "skills": {
+    "gh_LinearTransformationsOnAPlane": {
+      "basic": {
+        "m4a_u10_point_forward_and_inverse": {
+          "examples": [
+            2102085,
+            2102088
+          ],
+          "operation": "m4a_u10_point_forward_and_inverse",
+          "source_order": 1
+        },
+        "m4a_u10_vector_forward_image": {
+          "examples": [
+            2102087
+          ],
+          "operation": "m4a_u10_vector_forward_image",
+          "source_order": 5
+        },
+        "m4a_u10_vector_inverse_preimage": {
+          "examples": [
+            2102090
+          ],
+          "operation": "m4a_u10_vector_inverse_preimage",
+          "source_order": 6
+        }
+      },
+      "advanced": {
+        "m4a_u10_matrix_from_two_independent_mappings": {
+          "examples": [
+            2102086,
+            2102089
+          ],
+          "operation": "m4a_u10_matrix_from_two_independent_mappings",
+          "source_order": 3
+        }
+      }
+    },
+    "gh_ImportantLinearTransformations": {
+      "basic": {
+        "m4a_u10_scaling_square_vertices_and_area": {
+          "examples": [
+            2102094
+          ],
+          "operation": "m4a_u10_scaling_square_vertices_and_area",
+          "source_order": 7
+        },
+        "m4a_u10_scaling_drawing_and_area_ratio": {
+          "examples": [
+            2102099
+          ],
+          "operation": "m4a_u10_scaling_drawing_and_area_ratio",
+          "source_order": 8
+        },
+        "m4a_u10_equilateral_third_vertex_two_solutions": {
+          "examples": [
+            2102095
+          ],
+          "operation": "m4a_u10_equilateral_third_vertex_two_solutions",
+          "source_order": 9
+        },
+        "m4a_u10_regular_octagon_vertices": {
+          "examples": [
+            2102100
+          ],
+          "operation": "m4a_u10_regular_octagon_vertices",
+          "source_order": 10
+        },
+        "m4a_u10_isosceles_right_triangle_first_quadrant": {
+          "examples": [
+            2102096
+          ],
+          "operation": "m4a_u10_isosceles_right_triangle_first_quadrant",
+          "source_order": 11
+        },
+        "m4a_u10_rectangle_vertices_first_quadrant": {
+          "examples": [
+            2102101
+          ],
+          "operation": "m4a_u10_rectangle_vertices_first_quadrant",
+          "source_order": 12
+        },
+        "m4a_u10_reflection_over_line_through_origin": {
+          "examples": [
+            2102097
+          ],
+          "operation": "m4a_u10_reflection_over_line_through_origin",
+          "source_order": 13
+        },
+        "m4a_u10_reflection_over_negative_diagonal": {
+          "examples": [
+            2102102
+          ],
+          "operation": "m4a_u10_reflection_over_negative_diagonal",
+          "source_order": 14
+        },
+        "m4a_u10_horizontal_shear_area": {
+          "examples": [
+            2102098
+          ],
+          "operation": "m4a_u10_horizontal_shear_area",
+          "source_order": 15
+        }
+      },
+      "advanced": {}
+    },
+    "gh_AreaRatioOfLinearTransformations": {
+      "basic": {
+        "m4a_u10_transformed_triangle_area": {
+          "examples": [
+            2102109
+          ],
+          "operation": "m4a_u10_transformed_triangle_area",
+          "source_order": 16
+        },
+        "m4a_u10_transformed_parallelogram_area": {
+          "examples": [
+            2102110
+          ],
+          "operation": "m4a_u10_transformed_parallelogram_area",
+          "source_order": 17
+        }
+      },
+      "advanced": {}
+    },
+    "gh_TransitionMatrices": {
+      "basic": {
+        "m4a_u10_population_one_and_two_steps": {
+          "examples": [
+            2102113
+          ],
+          "operation": "m4a_u10_population_one_and_two_steps",
+          "source_order": 18
+        },
+        "m4a_u10_transition_matrix_and_two_periods": {
+          "examples": [
+            2102114
+          ],
+          "operation": "m4a_u10_transition_matrix_and_two_periods",
+          "source_order": 19
+        },
+        "m4a_u10_employee_transition_matrix_and_two_periods": {
+          "examples": [
+            2102116
+          ],
+          "operation": "m4a_u10_employee_transition_matrix_and_two_periods",
+          "source_order": 20
+        }
+      },
+      "advanced": {
+        "m4a_u10_initial_choice_transition_matrix_and_limit": {
+          "examples": [
+            2102115
+          ],
+          "operation": "m4a_u10_initial_choice_transition_matrix_and_limit",
+          "source_order": 21
+        },
+        "m4a_u10_stationary_driving_proportion": {
+          "examples": [
+            2102117
+          ],
+          "operation": "m4a_u10_stationary_driving_proportion",
+          "source_order": 22
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102103,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_rotation_matrix_statement",
+      "mastery_type": "m4a_u10_assessment_rotation_matrix_statement",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "10習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102104,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_reflection_matrix_statement",
+      "mastery_type": "m4a_u10_assessment_reflection_matrix_statement",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "10習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102111,
+      "skill": "gh_AreaRatioOfLinearTransformations",
+      "type": "m4a_u10_assessment_area_preserved_statement",
+      "mastery_type": "m4a_u10_assessment_area_preserved_statement",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "10習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102118,
+      "skill": "gh_TransitionMatrices",
+      "type": "m4a_u10_assessment_transition_matrix_statement",
+      "mastery_type": "m4a_u10_assessment_transition_matrix_statement",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "10習題 觀念澄清4",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102091,
+      "skill": "gh_LinearTransformationsOnAPlane",
+      "type": "m4a_u10_assessment_point_forward_and_inverse",
+      "mastery_type": "m4a_u10_assessment_point_forward_and_inverse",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "10習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102092,
+      "skill": "gh_LinearTransformationsOnAPlane",
+      "type": "m4a_u10_assessment_matrix_from_two_independent_mappings",
+      "mastery_type": "m4a_u10_assessment_matrix_from_two_independent_mappings",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "10習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102105,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_four_transformations_of_point",
+      "mastery_type": "m4a_u10_assessment_four_transformations_of_point",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "10習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102106,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_unsigned_angle_of_scaled_rotation",
+      "mastery_type": "m4a_u10_assessment_unsigned_angle_of_scaled_rotation",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "10習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102112,
+      "skill": "gh_AreaRatioOfLinearTransformations",
+      "type": "m4a_u10_assessment_transformed_triangle_area",
+      "mastery_type": "m4a_u10_assessment_transformed_triangle_area",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "10習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102119,
+      "skill": "gh_TransitionMatrices",
+      "type": "m4a_u10_assessment_taxi_transition_matrix_and_probabilities",
+      "mastery_type": "m4a_u10_assessment_taxi_transition_matrix_and_probabilities",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "10習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102120,
+      "skill": "gh_TransitionMatrices",
+      "type": "m4a_u10_assessment_stationary_bare_land",
+      "mastery_type": "m4a_u10_assessment_stationary_bare_land",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "10習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102093,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_parameter_for_transformed_line_slope",
+      "mastery_type": "m4a_u10_assessment_parameter_for_transformed_line_slope",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "10習題 進階題8",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102107,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_rotated_circle_equation",
+      "mastery_type": "m4a_u10_assessment_rotated_circle_equation",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "10習題 進階題9",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102108,
+      "skill": "gh_ImportantLinearTransformations",
+      "type": "m4a_u10_assessment_equilateral_vertex_first_quadrant",
+      "mastery_type": "m4a_u10_assessment_equilateral_vertex_first_quadrant",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "10習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": true
+    },
+    {
+      "example": 2102121,
+      "skill": "gh_TransitionMatrices",
+      "type": "m4a_u10_assessment_water_pouring_transition",
+      "mastery_type": "m4a_u10_assessment_water_pouring_transition",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "10習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_LinearTransformationsOnAPlane": {
+      "source_count": 8,
+      "learning_problem_types": 4,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 1,
+      "mastery_denominator": 4,
+      "assessment_positions": 2,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_ImportantLinearTransformations": {
+      "source_count": 16,
+      "learning_problem_types": 9,
+      "basic_problem_types": 9,
+      "advanced_problem_types": 0,
+      "mastery_denominator": 9,
+      "assessment_positions": 7,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_AreaRatioOfLinearTransformations": {
+      "source_count": 4,
+      "learning_problem_types": 2,
+      "basic_problem_types": 2,
+      "advanced_problem_types": 0,
+      "mastery_denominator": 2,
+      "assessment_positions": 2,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_TransitionMatrices": {
+      "source_count": 9,
+      "learning_problem_types": 5,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 2,
+      "mastery_denominator": 5,
+      "assessment_positions": 4,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  }
+}

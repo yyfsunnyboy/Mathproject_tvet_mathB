@@ -221,6 +221,18 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if any(part.get("checker") == "equation" for part in parts):
             groups.append("vector_pair")
         return groups
+    if str(question.get("problem_type_id") or "").startswith("m4a_u10_"):
+        from core.math4a_u10_candidate_runtime import is_verified_question
+
+        if not is_verified_question(question):
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no", "choice", "classification"}]
+        if not parts:
+            return []
+        # First keypad page: radical, fraction slash, minus, parentheses and angle.
+        return ["m4a_u10_transform"]
     if str(question.get("problem_type_id") or "").startswith("m4a_u09_"):
         from core.math4a_u09_candidate_runtime import is_verified_question
 

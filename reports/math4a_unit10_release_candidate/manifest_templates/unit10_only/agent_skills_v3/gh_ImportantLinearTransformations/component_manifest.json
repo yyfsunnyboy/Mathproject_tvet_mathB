@@ -1,0 +1,183 @@
+{
+  "skill_id": "gh_ImportantLinearTransformations",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 16,
+  "components": [
+    {
+      "component_id": "src_2102094",
+      "textbook_example_id": 2102094,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_scaling_square_vertices_and_area",
+      "domain_operation": "m4a_u10_scaling_square_vertices_and_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102094/generate.py"
+    },
+    {
+      "component_id": "src_2102099",
+      "textbook_example_id": 2102099,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_scaling_drawing_and_area_ratio",
+      "domain_operation": "m4a_u10_scaling_drawing_and_area_ratio",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102099/generate.py"
+    },
+    {
+      "component_id": "src_2102095",
+      "textbook_example_id": 2102095,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_equilateral_third_vertex_two_solutions",
+      "domain_operation": "m4a_u10_equilateral_third_vertex_two_solutions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102095/generate.py"
+    },
+    {
+      "component_id": "src_2102100",
+      "textbook_example_id": 2102100,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_regular_octagon_vertices",
+      "domain_operation": "m4a_u10_regular_octagon_vertices",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102100/generate.py"
+    },
+    {
+      "component_id": "src_2102096",
+      "textbook_example_id": 2102096,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_isosceles_right_triangle_first_quadrant",
+      "domain_operation": "m4a_u10_isosceles_right_triangle_first_quadrant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102096/generate.py"
+    },
+    {
+      "component_id": "src_2102101",
+      "textbook_example_id": 2102101,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_rectangle_vertices_first_quadrant",
+      "domain_operation": "m4a_u10_rectangle_vertices_first_quadrant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102101/generate.py"
+    },
+    {
+      "component_id": "src_2102097",
+      "textbook_example_id": 2102097,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_reflection_over_line_through_origin",
+      "domain_operation": "m4a_u10_reflection_over_line_through_origin",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102097/generate.py"
+    },
+    {
+      "component_id": "src_2102102",
+      "textbook_example_id": 2102102,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_reflection_over_negative_diagonal",
+      "domain_operation": "m4a_u10_reflection_over_negative_diagonal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102102/generate.py"
+    },
+    {
+      "component_id": "src_2102098",
+      "textbook_example_id": 2102098,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_horizontal_shear_area",
+      "domain_operation": "m4a_u10_horizontal_shear_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102098/generate.py"
+    },
+    {
+      "component_id": "src_2102103",
+      "textbook_example_id": 2102103,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_rotation_matrix_statement",
+      "domain_operation": "m4a_u10_assessment_rotation_matrix_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102103/generate.py"
+    },
+    {
+      "component_id": "src_2102104",
+      "textbook_example_id": 2102104,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_reflection_matrix_statement",
+      "domain_operation": "m4a_u10_assessment_reflection_matrix_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102104/generate.py"
+    },
+    {
+      "component_id": "src_2102105",
+      "textbook_example_id": 2102105,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_four_transformations_of_point",
+      "domain_operation": "m4a_u10_assessment_four_transformations_of_point",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102105/generate.py"
+    },
+    {
+      "component_id": "src_2102106",
+      "textbook_example_id": 2102106,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_unsigned_angle_of_scaled_rotation",
+      "domain_operation": "m4a_u10_assessment_unsigned_angle_of_scaled_rotation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102106/generate.py"
+    },
+    {
+      "component_id": "src_2102093",
+      "textbook_example_id": 2102093,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_parameter_for_transformed_line_slope",
+      "domain_operation": "m4a_u10_assessment_parameter_for_transformed_line_slope",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102093/generate.py"
+    },
+    {
+      "component_id": "src_2102107",
+      "textbook_example_id": 2102107,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_rotated_circle_equation",
+      "domain_operation": "m4a_u10_assessment_rotated_circle_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102107/generate.py"
+    },
+    {
+      "component_id": "src_2102108",
+      "textbook_example_id": 2102108,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_equilateral_vertex_first_quadrant",
+      "domain_operation": "m4a_u10_assessment_equilateral_vertex_first_quadrant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102108/generate.py"
+    }
+  ]
+}

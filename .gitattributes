@@ -51,3 +51,8 @@ core/domain/promoted/math4a_u08_linear_systems/** text eol=lf
 # Math4A unit 9 release-candidate package digests cover exact package bytes.
 # The pattern includes files directly in the package root and in its subdirectories.
 core/domain/promoted/math4a_u09_matrix_operations/** text eol=lf
+
+# Math4A unit 10 release-candidate package digests cover exact package bytes.
+# The pattern includes files directly in the package root and in its subdirectories.
+core/domain/promoted/math4a_u10_matrix_applications/** text eol=lf
+agent_domains_candidate/math4a_u10_matrix_applications/** text eol=lf

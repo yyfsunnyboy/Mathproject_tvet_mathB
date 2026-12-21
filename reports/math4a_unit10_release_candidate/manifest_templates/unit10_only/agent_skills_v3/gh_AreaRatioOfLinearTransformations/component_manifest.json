@@ -1,0 +1,51 @@
+{
+  "skill_id": "gh_AreaRatioOfLinearTransformations",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 4,
+  "components": [
+    {
+      "component_id": "src_2102109",
+      "textbook_example_id": 2102109,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_transformed_triangle_area",
+      "domain_operation": "m4a_u10_transformed_triangle_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102109/generate.py"
+    },
+    {
+      "component_id": "src_2102110",
+      "textbook_example_id": 2102110,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_transformed_parallelogram_area",
+      "domain_operation": "m4a_u10_transformed_parallelogram_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102110/generate.py"
+    },
+    {
+      "component_id": "src_2102111",
+      "textbook_example_id": 2102111,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_area_preserved_statement",
+      "domain_operation": "m4a_u10_assessment_area_preserved_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102111/generate.py"
+    },
+    {
+      "component_id": "src_2102112",
+      "textbook_example_id": 2102112,
+      "status": "verified",
+      "problem_type_id": "m4a_u10_assessment_transformed_triangle_area",
+      "domain_operation": "m4a_u10_assessment_transformed_triangle_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102112/generate.py"
+    }
+  ]
+}

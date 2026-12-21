@@ -321,6 +321,21 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
             if data.get("chapter_assessment") and data.get("reference_solution"):
                 solution = data["reference_solution"]
                 stored["chapter_reference_solution"] = list(solution) if isinstance(solution, list) else [str(solution)]
+    if stored["problem_type_id"].startswith("m4a_u10_"):
+        from core.math4a_u10_candidate_runtime import is_verified_question as is_verified_m4a_u10
+
+        if is_verified_m4a_u10(data):
+            for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
+                          "source_kind", "handwriting_allowed", "reference_parts", "records_skill_mastery",
+                          "fixed_original", "original_retention_reason", "variation_available", "reference_solution",
+                          "table_data", "visual_spec", "part_hints", "concept", "generator_mode",
+                          "assessment_total_score", "chapter_assessment", "answer_instruction", "matrix_input",
+                          "reference_note", "drawing_auto_graded", "image_base64"):
+                if field in data:
+                    stored[field] = data[field]
+            if data.get("chapter_assessment") and data.get("reference_solution"):
+                solution = data["reference_solution"]
+                stored["chapter_reference_solution"] = list(solution) if isinstance(solution, list) else [str(solution)]
     if stored["problem_type_id"].startswith("m4a_u09_"):
         from core.math4a_u09_candidate_runtime import is_verified_question as is_verified_m4a_u09
 
@@ -570,6 +585,10 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
         from core.math4a_u09_candidate_runtime import is_question as is_m4a_u09
 
         u10_protected = u10_protected or is_m4a_u09(stored)
+    if str(stored.get("problem_type_id") or "").startswith("m4a_u10_"):
+        from core.math4a_u10_candidate_runtime import is_question as is_m4a_u10
+
+        u10_protected = u10_protected or is_m4a_u10(stored)
     if (is_u02(stored) or is_u03(stored) or is_u04(stored) or is_u05(stored) or u05_manual
             or is_u06(stored) or is_u07(stored) or u07_manual or u08_scored or u08_manual or u09_protected or u10_protected):
         # The signed Flask cookie is visible to its holder, not encrypted.

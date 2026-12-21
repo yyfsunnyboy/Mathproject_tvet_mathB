@@ -1,0 +1,48 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_LinearTransformationsOnAPlane": {
+      "preserved_component_count": 0,
+      "math4a_u10_component_count": 8,
+      "merged_component_count": 8,
+      "installed_wrapper_changed": false
+    },
+    "gh_ImportantLinearTransformations": {
+      "preserved_component_count": 0,
+      "math4a_u10_component_count": 16,
+      "merged_component_count": 16,
+      "installed_wrapper_changed": false
+    },
+    "gh_AreaRatioOfLinearTransformations": {
+      "preserved_component_count": 0,
+      "math4a_u10_component_count": 4,
+      "merged_component_count": 4,
+      "installed_wrapper_changed": false
+    },
+    "gh_TransitionMatrices": {
+      "preserved_component_count": 0,
+      "math4a_u10_component_count": 9,
+      "merged_component_count": 9,
+      "installed_wrapper_changed": false
+    }
+  },
+  "math4a_u10_component_count": 37,
+  "checker_registration_template": {
+    "math4a_u10_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "table_fill"
+      ],
+      "equivalence_types": [
+        "math4a_u10_verified"
+      ],
+      "module": "core.domain.promoted.math4a_u10_matrix_applications.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

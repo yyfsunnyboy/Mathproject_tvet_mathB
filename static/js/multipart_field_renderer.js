@@ -37,7 +37,7 @@
                 checker: String(part.checker || part.checker_key || ""),
                 expected_answer: part.expected_answer == null ? "" : String(part.expected_answer),
                 answer_order: part.answer_order == null ? index : part.answer_order,
-                ...(String(cq.problem_type_id || "").startsWith("m4a_u09_") ? {
+                ...(/^m4a_u(?:09|10)_/.test(String(cq.problem_type_id || "")) ? {
                     role: part.role || "",
                     matrix_group: part.matrix_group || "",
                     matrix_label: part.matrix_label || "",
@@ -442,7 +442,7 @@
         } else {
             parts.forEach((part, index) => appendPartField(container, part, index, "", singleAnswer));
         }
-        if (String((payload && payload.problem_type_id) || "").startsWith("m4a_u09_")) {
+        if (/^m4a_u(?:09|10)_/.test(String((payload && payload.problem_type_id) || ""))) {
             layoutMatrixGrids(container, parts);
         }
         return { fields: parts, groups };
