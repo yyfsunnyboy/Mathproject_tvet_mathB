@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_TangentSumAndDifferenceFormulas",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2101430",
+      "textbook_example_id": 2101430,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_tangent_sum_difference_value",
+      "domain_operation": "m3a_u03_tangent_sum_difference_value",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101430/generate.py"
+    },
+    {
+      "component_id": "src_2101434",
+      "textbook_example_id": 2101434,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_tangent_sum_recover_angle",
+      "domain_operation": "m3a_u03_tangent_sum_recover_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101434/generate.py"
+    },
+    {
+      "component_id": "src_2101431",
+      "textbook_example_id": 2101431,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_slope_angle_between_lines",
+      "domain_operation": "m3a_u03_slope_angle_between_lines",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101431/generate.py"
+    },
+    {
+      "component_id": "src_2101435",
+      "textbook_example_id": 2101435,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_slope_angle_between_lines",
+      "domain_operation": "m3a_u03_slope_angle_between_lines",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101435/generate.py"
+    },
+    {
+      "component_id": "src_2101459",
+      "textbook_example_id": 2101459,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_cable_stayed_bridge_tangent_difference",
+      "domain_operation": "m3a_u03_cable_stayed_bridge_tangent_difference",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101459/generate.py"
+    },
+    {
+      "component_id": "src_2101440",
+      "textbook_example_id": 2101440,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_08_task",
+      "domain_operation": "m3a_u03_worksheet_08_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101440/generate.py"
+    },
+    {
+      "component_id": "src_2101441",
+      "textbook_example_id": 2101441,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_09_task",
+      "domain_operation": "m3a_u03_worksheet_09_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101441/generate.py"
+    },
+    {
+      "component_id": "src_2101443",
+      "textbook_example_id": 2101443,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_16_task",
+      "domain_operation": "m3a_u03_worksheet_16_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101443/generate.py"
+    }
+  ]
+}

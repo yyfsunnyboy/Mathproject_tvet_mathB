@@ -1,0 +1,117 @@
+{
+  "skill_id": "gh_HalfAngleFormulas",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 10,
+  "components": [
+    {
+      "component_id": "src_2101454",
+      "textbook_example_id": 2101454,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_half_angle_special_angles",
+      "domain_operation": "m3a_u03_half_angle_special_angles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101454/generate.py"
+    },
+    {
+      "component_id": "src_2101457",
+      "textbook_example_id": 2101457,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_half_angle_special_angles",
+      "domain_operation": "m3a_u03_half_angle_special_angles",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101457/generate.py"
+    },
+    {
+      "component_id": "src_2101455",
+      "textbook_example_id": 2101455,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_half_angle_quadrant_sign",
+      "domain_operation": "m3a_u03_half_angle_quadrant_sign",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101455/generate.py"
+    },
+    {
+      "component_id": "src_2101458",
+      "textbook_example_id": 2101458,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_half_angle_from_double_angle_cosine",
+      "domain_operation": "m3a_u03_half_angle_from_double_angle_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101458/generate.py"
+    },
+    {
+      "component_id": "src_2101456",
+      "textbook_example_id": 2101456,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_rounded_corner_half_angle",
+      "domain_operation": "m3a_u03_rounded_corner_half_angle",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101456/generate.py"
+    },
+    {
+      "component_id": "src_2101460",
+      "textbook_example_id": 2101460,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_03_task",
+      "domain_operation": "m3a_u03_worksheet_03_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101460/generate.py"
+    },
+    {
+      "component_id": "src_2101442",
+      "textbook_example_id": 2101442,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_11_task",
+      "domain_operation": "m3a_u03_worksheet_11_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101442/generate.py"
+    },
+    {
+      "component_id": "src_2101461",
+      "textbook_example_id": 2101461,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_12_task",
+      "domain_operation": "m3a_u03_worksheet_12_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101461/generate.py"
+    },
+    {
+      "component_id": "src_2101462",
+      "textbook_example_id": 2101462,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_13_task",
+      "domain_operation": "m3a_u03_worksheet_13_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101462/generate.py"
+    },
+    {
+      "component_id": "src_2101451",
+      "textbook_example_id": 2101451,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_14_task",
+      "domain_operation": "m3a_u03_worksheet_14_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101451/generate.py"
+    }
+  ]
+}

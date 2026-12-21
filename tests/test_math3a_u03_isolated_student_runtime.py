@@ -236,3 +236,84 @@ def test_symbolic_tangent_and_mixed_part_delivery(trial):
     assert _submit(client, q, {"p1": "B"})["correct"] is False
     verdict = _submit(client, q, expected)
     assert verdict["correct"], verdict
+
+
+
+def _seed_promoted_fixture(app, source, tmp_path, monkeypatch):
+    from shutil import copyfile
+
+    from core import math3a_u03_candidate_runtime as runtime
+    from core.domain.promoted.math3a_u03_angle_formulas import domain
+    from models import TextbookExample, db
+
+    media = tmp_path / "uploads" / "question_assets"
+    media.mkdir(parents=True)
+    monkeypatch.setattr(app, "root_path", str(tmp_path))
+    monkeypatch.setitem(app.config, "MATH3A_U03_RELEASE_SMOKE", True)
+    with app.app_context():
+        for row in source["rows"]:
+            assets = []
+            for image in row["images"]:
+                filename = image["file"]
+                copyfile(runtime.SNAPSHOT.parent / filename, media / filename)
+                assets.append({"path": f"uploads/question_assets/{filename}", "sha256": image["sha256"],
+                               "source_page": image["source_page"], "bbox": image["bbox"]})
+            saved = db.session.get(TextbookExample, row["id"])
+            saved.source_section = domain.PINS["section"]
+            saved.correct_answer = row["correct_answer"]
+            saved.detailed_solution = row["detailed_solution"]
+            saved.notes = json.dumps({
+                "question_anchor": {key: row[key] for key in ("anchor_id", "source_order")},
+                "linked_example_inference": {"linked_example": row["linked_example"]},
+                "image_assets": assets,
+            }, ensure_ascii=False)
+        db.session.commit()
+    return media
+
+
+def test_released_registry_dispatch_exact_sources_figures_and_student_flow(trial, tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    from agent_domains_candidate import gh_math3a_u03_review_dispatch as candidate
+    from core import math3a_u03_candidate_runtime as runtime
+    from models import PracticeAttempt, TextbookExample, db
+
+    app, client, source = trial
+    media = _seed_promoted_fixture(app, source, tmp_path, monkeypatch)
+    with app.test_request_context():
+        assert runtime.catalog()["reviewed_math3a_u03_release"] is True
+        for row in source["rows"]:
+            sid, skill = row["id"], row["skill_id"]
+            for seed in (0, 17):
+                built = runtime.generate(skill, f"src_{sid}", seed, operation=candidate.planned_type(sid))
+                match = candidate.build(row, seed)
+                for key in ("question_text", "correct_answer", "image_base64"):
+                    assert built.get(key) == match.get(key), (key, sid, seed)
+                assert built["source_kind"] == "gencode_promoted"
+                assert runtime.is_verified_question(built)
+                if sid in {2101441, 2101453}:
+                    from core.practice_keyboard_shortcuts import keyboard_shortcut_groups
+                    assert ("set_braces" if sid == 2101441 else "trig") in keyboard_shortcut_groups(built)
+                assert runtime.grade(built, built["correct_answer"])["correct"] is True
+                assert runtime.grade(built, "unambiguously incorrect")["correct"] is False
+
+    for pos in range(1, 19):
+        q, mode = _chapter(client, source, pos)
+        assert q["source_kind"] == "gencode_promoted"
+        stored = _stored(app, client, q)
+        assert _submit(client, q, stored["correct_answer"])["correct"], pos
+    with app.app_context():
+        assert PracticeAttempt.query.count() == 0
+
+    image_row = next(row for row in source["rows"] if row["images"])
+    sid, skill = image_row["id"], image_row["skill_id"]
+    original = media / image_row["images"][0]["file"]
+    assert sha256(original.read_bytes()).hexdigest() == image_row["images"][0]["sha256"]
+    original.write_bytes(original.read_bytes() + b" changed")
+    with app.test_request_context(), pytest.raises(ValueError):
+        runtime.generate(skill, f"src_{sid}", 0)
+    with app.app_context():
+        db.session.get(TextbookExample, sid).problem_text += " changed"
+        db.session.commit()
+    with app.test_request_context():
+        assert runtime.catalog() is None

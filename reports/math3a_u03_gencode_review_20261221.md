@@ -1,6 +1,6 @@
 # Math3A Unit 03 Gencode V3 review
 
-Status: reviewed candidate only. No production checker registration, branch push, or student runtime activation in this package. The independently verified Stage 1 import is already live and is a separate action.
+Status: approved scoped Gencode release. The independently verified Stage 1 import is a separate action and is not repeated at release.
 
 - Scope: Dragon Teng, general high, Math3A, Unit 03 sum and difference angle formulas. The official V3 importer replaced 25 old textbook records with 43 verified sources and 10 linked original diagrams. Other Math3A unit record IDs were unchanged. The import preview did not write records or assets.
 - Sources: 12 examples, 13 in-class exercises, 18 workbook slots (5 independent true/false, 9 basic workbook, 4 advanced workbook). Workbook order is authoritative, and chapter practice does not update ordinary Skill mastery or show a total score.
@@ -10,3 +10,6 @@ Status: reviewed candidate only. No production checker registration, branch push
 - Confirmed candidate fixes: Example 4 quadrant signs; Chapter Q15 native options and original rectangle diagram; Q18 unique admissible angle and equivalent tangent double-angle forms in typed/plain and MathLive inputs. Four previously invariant generated answers now have meaningful variants.
 - Draft build: `python -m scripts.build_math3a_u03_v3_review_draft --output <new-directory-outside-repository>`. With the separately verified local 43-row fixture, 215 deterministic sample builds and grading assertions pass. Fixture, source material, figures, and test data are not part of the Git commit.
 - Independent Chrome (isolated student account and scratch DB): 1024×768 Q17 original diagram in writable scratchpad, ink/Undo/Redo, wrong “0” retained item, keyboard-only “24 ÷ 25” advanced to Q18; submit visible above drawer. 390×844 Q15 all five native choices, one complete responsive figure, no horizontal page overflow; Q18 first-row tan, θ and π and visible submit. These are browser simulations, not physical devices.
+- Final narrow-screen retest of the rounded-corner mixed question: its single original is displayed as two unclipped viewports on 390×844 and 1024×768, one image on wide screens. Native choice plus a missing written answer showed a prompt; filling 3÷2 with the on-screen keypad subsequently graded correctly.
+- Project owner explicitly approved a Unit 03-only Gencode release at 2026-12-21 09:36:37 UTC+08. Promotion is separate from the Stage 1 import and does not rerun the importer. Before promoting, a read-only check revalidated current production source IDs, exact stems, anchors, and the 10 accepted figure hashes.
+- Standard promotion preflight and registered dispatch passed all 86 smoke cases in an isolated database. Final 254 regressions passed, including all 18 items through the release routes and 86 direct generated source/seed cases, with tampered stems or images rejected.

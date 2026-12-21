@@ -1751,6 +1751,25 @@
             }
         }
 
+        #question-media-container .math3a-u03-original-panels img,
+        #question-media-container .math3a-u03-original-panels svg {
+            min-width: 0;
+            max-width: 100%;
+            height: auto;
+        }
+        #question-media-container .math3a-u03-original-panels svg {
+            display: none;
+        }
+        @container question-main (max-width: 719px) {
+            #question-media-container .math3a-u03-original-panels img {
+                display: none;
+            }
+            #question-media-container .math3a-u03-original-panels svg {
+                display: block;
+                margin-block: 0.4rem;
+            }
+        }
+
         #question-media-container .math3a-u03-compact-choice-figure img {
             width: auto;
             min-width: 0;
@@ -6441,12 +6460,18 @@ span[style*="粗細"],
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
         }
 
-        function isMath3AU03CandidateScratchpadFigure(payload) {
+        function isVerifiedMath3AU03FigurePayload(payload) {
             const source = Number(payload?.textbook_example_id);
+            return Boolean(['gencode_candidate', 'gencode_promoted'].includes(payload?.source_kind)
+                && ['gh_SineAndCosineSumAndDifferenceFormulas', 'gh_TangentSumAndDifferenceFormulas',
+                    'gh_DoubleAngleFormulas', 'gh_HalfAngleFormulas'].includes(payload.skill_id)
+                && source > 0 && Number.isInteger(source) && payload.component_id === 'src_' + source
+                && /^m3a_u03_[a-z0-9_]+$/.test(String(payload.problem_type_id || '')));
+        }
+
+        function isMath3AU03ScratchpadFigure(payload) {
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
-            return Boolean(payload?.source_kind === 'gencode_candidate'
-                && payload.component_id === 'src_' + source
-                && /^m3a_u03_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
+            return Boolean(isVerifiedMath3AU03FigurePayload(payload)
                 && spec?.kind === 'image' && spec.usage === 'practice_scratchpad_background'
                 && spec.placement === 'stem_with_handwriting' && spec.handwriting_allowed === true
                 && !isChoiceQuestionPayload(payload)
@@ -6468,7 +6493,12 @@ span[style*="粗細"],
                 : kind === 'polygon' ? '題目用正多邊形' : '題目圖表';
             const wrap = document.createElement('div');
             wrap.className = 'question-visual b4-reading-figure';
-            if (payload.source_kind === 'gencode_candidate'
+            const verifiedRoundingPanels = isVerifiedMath3AU03FigurePayload(payload)
+                && payload.component_id === 'src_2101456' && images.length === 1
+                && payload.skill_id === 'gh_HalfAngleFormulas'
+                && payload.problem_type_id === 'm3a_u03_rounded_corner_half_angle';
+            if (verifiedRoundingPanels) wrap.classList.add('math3a-u03-original-panels');
+            if (isVerifiedMath3AU03FigurePayload(payload)
                 && payload.component_id === 'src_2101428'
                 && payload.problem_type_id === 'm3a_u03_worksheet_15_task') {
                 wrap.classList.add('math3a-u03-compact-choice-figure');
@@ -6514,6 +6544,25 @@ span[style*="粗細"],
                 img.decoding = 'async';
                 img.src = source;
                 wrap.appendChild(img);
+                if (verifiedRoundingPanels) {
+                    // View only the corresponding region of the same 889 x 339 source.
+                    // Split at x=540, between artwork (a) and (b), preserving all labels.
+                    const namespace = 'http://www.w3.org/2000/svg';
+                    [[0, 540, 'a'], [540, 349, 'b']].forEach(([left, width, panel]) => {
+                        const svg = document.createElementNS(namespace, 'svg');
+                        svg.setAttribute('viewBox', left + ' 0 ' + width + ' 339');
+                        svg.setAttribute('width', width);
+                        svg.setAttribute('height', 339);
+                        svg.setAttribute('role', 'img');
+                        svg.setAttribute('aria-label', label + ' (' + panel + ')');
+                        const art = document.createElementNS(namespace, 'image');
+                        art.setAttribute('href', source);
+                        art.setAttribute('width', '889');
+                        art.setAttribute('height', '339');
+                        svg.appendChild(art);
+                        wrap.appendChild(svg);
+                    });
+                }
             });
             if (wrap.childElementCount) return true;
 
@@ -7974,7 +8023,7 @@ span[style*="粗細"],
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
-                        || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03CandidateScratchpadFigure(data)) {
+                        || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -7993,8 +8042,7 @@ span[style*="粗細"],
                         if (renderQuestionDiagramSpec(data)) saveState();
                         else applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then(saveState);
                     } else {
-                        const unit3Stem = data.source_kind === 'gencode_candidate'
-                            && /^m3a_u03_[a-z0-9_]+$/.test(String(data.problem_type_id || ''))
+                        const unit3Stem = isVerifiedMath3AU03FigurePayload(data)
                             && ghSpec?.kind === 'image' && ghSpec.placement === 'stem';
                         const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem);
                         if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {

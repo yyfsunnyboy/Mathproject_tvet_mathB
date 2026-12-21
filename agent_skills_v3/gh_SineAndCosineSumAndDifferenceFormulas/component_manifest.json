@@ -1,0 +1,150 @@
+{
+  "skill_id": "gh_SineAndCosineSumAndDifferenceFormulas",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 13,
+  "components": [
+    {
+      "component_id": "src_2101420",
+      "textbook_example_id": 2101420,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_sum_angle_sine_cosine",
+      "domain_operation": "m3a_u03_sum_angle_sine_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101420/generate.py"
+    },
+    {
+      "component_id": "src_2101423",
+      "textbook_example_id": 2101423,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_sum_angle_sine_cosine",
+      "domain_operation": "m3a_u03_sum_angle_sine_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101423/generate.py"
+    },
+    {
+      "component_id": "src_2101421",
+      "textbook_example_id": 2101421,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_difference_angle_sine_cosine",
+      "domain_operation": "m3a_u03_difference_angle_sine_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101421/generate.py"
+    },
+    {
+      "component_id": "src_2101424",
+      "textbook_example_id": 2101424,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_difference_angle_sine_cosine",
+      "domain_operation": "m3a_u03_difference_angle_sine_cosine",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101424/generate.py"
+    },
+    {
+      "component_id": "src_2101422",
+      "textbook_example_id": 2101422,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_cofunction_then_sum_difference",
+      "domain_operation": "m3a_u03_cofunction_then_sum_difference",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101422/generate.py"
+    },
+    {
+      "component_id": "src_2101425",
+      "textbook_example_id": 2101425,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_cofunction_then_sum_difference",
+      "domain_operation": "m3a_u03_cofunction_then_sum_difference",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101425/generate.py"
+    },
+    {
+      "component_id": "src_2101429",
+      "textbook_example_id": 2101429,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_quadrant_sum_difference",
+      "domain_operation": "m3a_u03_quadrant_sum_difference",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101429/generate.py"
+    },
+    {
+      "component_id": "src_2101433",
+      "textbook_example_id": 2101433,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_quadrant_sum_difference",
+      "domain_operation": "m3a_u03_quadrant_sum_difference",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101433/generate.py"
+    },
+    {
+      "component_id": "src_2101437",
+      "textbook_example_id": 2101437,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_01_task",
+      "domain_operation": "m3a_u03_worksheet_01_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101437/generate.py"
+    },
+    {
+      "component_id": "src_2101426",
+      "textbook_example_id": 2101426,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_02_task",
+      "domain_operation": "m3a_u03_worksheet_02_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101426/generate.py"
+    },
+    {
+      "component_id": "src_2101439",
+      "textbook_example_id": 2101439,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_06_task",
+      "domain_operation": "m3a_u03_worksheet_06_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101439/generate.py"
+    },
+    {
+      "component_id": "src_2101427",
+      "textbook_example_id": 2101427,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_07_task",
+      "domain_operation": "m3a_u03_worksheet_07_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101427/generate.py"
+    },
+    {
+      "component_id": "src_2101428",
+      "textbook_example_id": 2101428,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_15_task",
+      "domain_operation": "m3a_u03_worksheet_15_task",
+      "presentation_mode": "multi_choice",
+      "answer_type": "choice_label_set",
+      "source_kind": "test",
+      "generate_py": "components/src_2101428/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "curriculum": "general",
+  "volume": "數學3A",
+  "unit": "單元3 三角的和差角公式",
+  "status": "released",
+  "skills": {
+    "gh_SineAndCosineSumAndDifferenceFormulas": {
+      "domain": "general_high.math3a_angle_formulas",
+      "reviewed_math3a_u03": true,
+      "basic": {
+        "m3a_u03_sum_angle_sine_cosine": {
+          "operation": "m3a_u03_sum_angle_sine_cosine",
+          "examples": [
+            2101420,
+            2101423
+          ]
+        },
+        "m3a_u03_difference_angle_sine_cosine": {
+          "operation": "m3a_u03_difference_angle_sine_cosine",
+          "examples": [
+            2101421,
+            2101424
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u03_cofunction_then_sum_difference": {
+          "operation": "m3a_u03_cofunction_then_sum_difference",
+          "examples": [
+            2101422,
+            2101425
+          ]
+        },
+        "m3a_u03_quadrant_sum_difference": {
+          "operation": "m3a_u03_quadrant_sum_difference",
+          "examples": [
+            2101429,
+            2101433
+          ]
+        }
+      }
+    },
+    "gh_TangentSumAndDifferenceFormulas": {
+      "domain": "general_high.math3a_angle_formulas",
+      "reviewed_math3a_u03": true,
+      "basic": {
+        "m3a_u03_tangent_sum_difference_value": {
+          "operation": "m3a_u03_tangent_sum_difference_value",
+          "examples": [
+            2101430
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u03_tangent_sum_recover_angle": {
+          "operation": "m3a_u03_tangent_sum_recover_angle",
+          "examples": [
+            2101434
+          ]
+        },
+        "m3a_u03_slope_angle_between_lines": {
+          "operation": "m3a_u03_slope_angle_between_lines",
+          "examples": [
+            2101431,
+            2101435
+          ]
+        },
+        "m3a_u03_cable_stayed_bridge_tangent_difference": {
+          "operation": "m3a_u03_cable_stayed_bridge_tangent_difference",
+          "examples": [
+            2101459
+          ]
+        }
+      }
+    },
+    "gh_DoubleAngleFormulas": {
+      "domain": "general_high.math3a_angle_formulas",
+      "reviewed_math3a_u03": true,
+      "basic": {
+        "m3a_u03_double_angle_with_quadrant": {
+          "operation": "m3a_u03_double_angle_with_quadrant",
+          "examples": [
+            2101432,
+            2101436
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u03_square_sum_or_difference_for_double_angle": {
+          "operation": "m3a_u03_square_sum_or_difference_for_double_angle",
+          "examples": [
+            2101444,
+            2101446
+          ]
+        },
+        "m3a_u03_bisector_cosine_double_angle": {
+          "operation": "m3a_u03_bisector_cosine_double_angle",
+          "examples": [
+            2101445
+          ]
+        },
+        "m3a_u03_bisector_tangent_double_angle": {
+          "operation": "m3a_u03_bisector_tangent_double_angle",
+          "examples": [
+            2101447
+          ]
+        },
+        "m3a_u03_independent_triple_angle_sine": {
+          "operation": "m3a_u03_independent_triple_angle_sine",
+          "examples": [
+            2101448
+          ]
+        }
+      }
+    },
+    "gh_HalfAngleFormulas": {
+      "domain": "general_high.math3a_angle_formulas",
+      "reviewed_math3a_u03": true,
+      "basic": {
+        "m3a_u03_half_angle_special_angles": {
+          "operation": "m3a_u03_half_angle_special_angles",
+          "examples": [
+            2101454,
+            2101457
+          ]
+        }
+      },
+      "advanced": {
+        "m3a_u03_half_angle_quadrant_sign": {
+          "operation": "m3a_u03_half_angle_quadrant_sign",
+          "examples": [
+            2101455
+          ]
+        },
+        "m3a_u03_half_angle_from_double_angle_cosine": {
+          "operation": "m3a_u03_half_angle_from_double_angle_cosine",
+          "examples": [
+            2101458
+          ]
+        },
+        "m3a_u03_rounded_corner_half_angle": {
+          "operation": "m3a_u03_rounded_corner_half_angle",
+          "examples": [
+            2101456
+          ]
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2101437,
+      "skill": "gh_SineAndCosineSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_01_task",
+      "mastery_type": "math3a_u03_worksheet_01_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101426,
+      "skill": "gh_SineAndCosineSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_02_task",
+      "mastery_type": "math3a_u03_worksheet_02_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101460,
+      "skill": "gh_HalfAngleFormulas",
+      "type": "m3a_u03_worksheet_03_task",
+      "mastery_type": "math3a_u03_worksheet_03_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101449,
+      "skill": "gh_DoubleAngleFormulas",
+      "type": "m3a_u03_worksheet_04_task",
+      "mastery_type": "math3a_u03_worksheet_04_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101438,
+      "skill": "gh_DoubleAngleFormulas",
+      "type": "m3a_u03_worksheet_05_task",
+      "mastery_type": "math3a_u03_worksheet_05_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101439,
+      "skill": "gh_SineAndCosineSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_06_task",
+      "mastery_type": "math3a_u03_worksheet_06_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101427,
+      "skill": "gh_SineAndCosineSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_07_task",
+      "mastery_type": "math3a_u03_worksheet_07_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101440,
+      "skill": "gh_TangentSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_08_task",
+      "mastery_type": "math3a_u03_worksheet_08_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101441,
+      "skill": "gh_TangentSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_09_task",
+      "mastery_type": "math3a_u03_worksheet_09_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101450,
+      "skill": "gh_DoubleAngleFormulas",
+      "type": "m3a_u03_worksheet_10_task",
+      "mastery_type": "math3a_u03_worksheet_10_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101442,
+      "skill": "gh_HalfAngleFormulas",
+      "type": "m3a_u03_worksheet_11_task",
+      "mastery_type": "math3a_u03_worksheet_11_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101461,
+      "skill": "gh_HalfAngleFormulas",
+      "type": "m3a_u03_worksheet_12_task",
+      "mastery_type": "math3a_u03_worksheet_12_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101462,
+      "skill": "gh_HalfAngleFormulas",
+      "type": "m3a_u03_worksheet_13_task",
+      "mastery_type": "math3a_u03_worksheet_13_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101451,
+      "skill": "gh_HalfAngleFormulas",
+      "type": "m3a_u03_worksheet_14_task",
+      "mastery_type": "math3a_u03_worksheet_14_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101428,
+      "skill": "gh_SineAndCosineSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_15_task",
+      "mastery_type": "math3a_u03_worksheet_15_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101443,
+      "skill": "gh_TangentSumAndDifferenceFormulas",
+      "type": "m3a_u03_worksheet_16_task",
+      "mastery_type": "math3a_u03_worksheet_16_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101452,
+      "skill": "gh_DoubleAngleFormulas",
+      "type": "m3a_u03_worksheet_17_task",
+      "mastery_type": "math3a_u03_worksheet_17_slot",
+      "records_skill_mastery": false
+    },
+    {
+      "example": 2101453,
+      "skill": "gh_DoubleAngleFormulas",
+      "type": "m3a_u03_worksheet_18_task",
+      "mastery_type": "math3a_u03_worksheet_18_slot",
+      "records_skill_mastery": false
+    }
+  ],
+  "chapter_header": "第 X 題／共 18 題",
+  "shows_total_score": false
+}

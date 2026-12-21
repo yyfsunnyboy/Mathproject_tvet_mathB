@@ -80,7 +80,8 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         contract = question.get("answer_contract") or {}
         if _response_modes(question, contract) & _NO_KEYBOARD:
             return []
-        checkers = {contract.get("checker"), *(p.get("checker") for p in contract.get("parts") or ())}
+        checkers = {contract.get("checker"), contract.get("source_checker"),
+                    *(p.get("checker") for p in contract.get("parts") or ())}
         if (question.get("component_id") == "src_2101453"
                 and question.get("problem_type_id") == "m3a_u03_worksheet_18_task"):
             # The symbolic tangent subpart needs tan and theta on the first row.

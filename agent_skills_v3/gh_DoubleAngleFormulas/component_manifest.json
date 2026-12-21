@@ -1,0 +1,139 @@
+{
+  "skill_id": "gh_DoubleAngleFormulas",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 12,
+  "components": [
+    {
+      "component_id": "src_2101432",
+      "textbook_example_id": 2101432,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_double_angle_with_quadrant",
+      "domain_operation": "m3a_u03_double_angle_with_quadrant",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2101432/generate.py"
+    },
+    {
+      "component_id": "src_2101436",
+      "textbook_example_id": 2101436,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_double_angle_with_quadrant",
+      "domain_operation": "m3a_u03_double_angle_with_quadrant",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101436/generate.py"
+    },
+    {
+      "component_id": "src_2101444",
+      "textbook_example_id": 2101444,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_square_sum_or_difference_for_double_angle",
+      "domain_operation": "m3a_u03_square_sum_or_difference_for_double_angle",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101444/generate.py"
+    },
+    {
+      "component_id": "src_2101446",
+      "textbook_example_id": 2101446,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_square_sum_or_difference_for_double_angle",
+      "domain_operation": "m3a_u03_square_sum_or_difference_for_double_angle",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101446/generate.py"
+    },
+    {
+      "component_id": "src_2101445",
+      "textbook_example_id": 2101445,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_bisector_cosine_double_angle",
+      "domain_operation": "m3a_u03_bisector_cosine_double_angle",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "example",
+      "generate_py": "components/src_2101445/generate.py"
+    },
+    {
+      "component_id": "src_2101447",
+      "textbook_example_id": 2101447,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_bisector_tangent_double_angle",
+      "domain_operation": "m3a_u03_bisector_tangent_double_angle",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101447/generate.py"
+    },
+    {
+      "component_id": "src_2101448",
+      "textbook_example_id": 2101448,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_independent_triple_angle_sine",
+      "domain_operation": "m3a_u03_independent_triple_angle_sine",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2101448/generate.py"
+    },
+    {
+      "component_id": "src_2101449",
+      "textbook_example_id": 2101449,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_04_task",
+      "domain_operation": "m3a_u03_worksheet_04_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101449/generate.py"
+    },
+    {
+      "component_id": "src_2101438",
+      "textbook_example_id": 2101438,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_05_task",
+      "domain_operation": "m3a_u03_worksheet_05_task",
+      "presentation_mode": "single_choice",
+      "answer_type": "choice_label",
+      "source_kind": "test",
+      "generate_py": "components/src_2101438/generate.py"
+    },
+    {
+      "component_id": "src_2101450",
+      "textbook_example_id": 2101450,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_10_task",
+      "domain_operation": "m3a_u03_worksheet_10_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101450/generate.py"
+    },
+    {
+      "component_id": "src_2101452",
+      "textbook_example_id": 2101452,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_17_task",
+      "domain_operation": "m3a_u03_worksheet_17_task",
+      "presentation_mode": "short_answer",
+      "answer_type": "expression",
+      "source_kind": "test",
+      "generate_py": "components/src_2101452/generate.py"
+    },
+    {
+      "component_id": "src_2101453",
+      "textbook_example_id": 2101453,
+      "status": "verified",
+      "problem_type_id": "m3a_u03_worksheet_18_task",
+      "domain_operation": "m3a_u03_worksheet_18_task",
+      "presentation_mode": "multiple_inputs",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2101453/generate.py"
+    }
+  ]
+}

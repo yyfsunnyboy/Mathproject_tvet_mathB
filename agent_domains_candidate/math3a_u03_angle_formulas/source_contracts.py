@@ -1,6 +1,7 @@
 """Source-pinned Math 3A Unit 3 candidates. No runtime registration or publication."""
 from __future__ import annotations
 
+import base64
 from collections.abc import Mapping
 from fractions import Fraction
 from functools import lru_cache
@@ -165,6 +166,12 @@ def _image(row):
     if not row["images"]:
         return None
     asset = row["images"][0]
+    load_figure = row.get("_verified_image_loader")
+    if load_figure is not None:
+        raw = load_figure(row["id"], 0, asset["sha256"])
+        if not raw.startswith(b"\x89PNG\r\n\x1a\n") or sha256(raw).hexdigest() != asset["sha256"]:
+            raise ValueError("Unit 3 reviewed image bytes changed")
+        return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
     return figures.load_snapshot(asset["file"], asset["sha256"])
 
 
@@ -233,7 +240,38 @@ def _two(stem, a, b, steps):
 
 
 def build(source, seed):
-    row = _row(source)
+    return _build_row(_row(source), seed)
+
+
+def validate_verified_row(source, *, pin, anchor):
+    """Validate exact DB-owned material against the reviewed import pins."""
+    parts = ("id", "source_description", "problem_type")
+    if (
+        type(source.get("id")) is not int
+        or any(source.get(key) != pin.get(key) for key in parts)
+        or source.get("skill_id") != pin["skill"]
+        or anchor.get("anchor_id") != pin["anchor_id"]
+        or anchor.get("source_order") != pin["source_order"]
+        or not isinstance(source.get("problem_text"), str)
+        or sha256(source["problem_text"].encode("utf8")).hexdigest() != pin["stem_sha256"]
+        or sha256((source.get("detailed_solution") or "").encode("utf8")).hexdigest() != pin["solution_sha256"]
+    ):
+        raise ValueError("Unit 3 source identity changed")
+
+
+def build_verified_row(source, seed, *, pin, anchor, load_figure):
+    """Build from verified server DB fields without reading a local fixture."""
+    validate_verified_row(source, pin=pin, anchor=anchor)
+    digests = pin["figure_sha256"]
+    if digests and not callable(load_figure):
+        raise ValueError("Unit 3 reviewed figure loader unavailable")
+    row = dict(source, source_label=pin["source_label"], linked_example=pin["linked_example"],
+               source_order=pin["source_order"], anchor_id=pin["anchor_id"],
+               images=[{"sha256": digest} for digest in digests], _verified_image_loader=load_figure)
+    return _build_row(row, seed)
+
+
+def _build_row(row, seed):
     seed = 0 if seed is None else int(seed)
     if row["id"] in ORIGINAL_FIGURE and row["id"] != 2101428:
         seed = 0

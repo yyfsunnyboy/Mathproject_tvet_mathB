@@ -5473,6 +5473,753 @@
         }
       }
     },
+    "general_high.math3a_angle_formulas": {
+      "approved_by": "admin (project owner explicit approval; 2026-12-21T09:36:37+08:00)",
+      "bundle_sha256": "3542cc221a4e34855854ff2c2960ce1e88eb2588da560602222a49493528c0f0",
+      "capabilities": [
+        "m3a_u03_bisector_cosine_double_angle",
+        "m3a_u03_bisector_tangent_double_angle",
+        "m3a_u03_cable_stayed_bridge_tangent_difference",
+        "m3a_u03_cofunction_then_sum_difference",
+        "m3a_u03_difference_angle_sine_cosine",
+        "m3a_u03_double_angle_with_quadrant",
+        "m3a_u03_half_angle_from_double_angle_cosine",
+        "m3a_u03_half_angle_quadrant_sign",
+        "m3a_u03_half_angle_special_angles",
+        "m3a_u03_independent_triple_angle_sine",
+        "m3a_u03_quadrant_sum_difference",
+        "m3a_u03_rounded_corner_half_angle",
+        "m3a_u03_slope_angle_between_lines",
+        "m3a_u03_square_sum_or_difference_for_double_angle",
+        "m3a_u03_sum_angle_sine_cosine",
+        "m3a_u03_tangent_sum_difference_value",
+        "m3a_u03_tangent_sum_recover_angle",
+        "m3a_u03_worksheet_01_task",
+        "m3a_u03_worksheet_02_task",
+        "m3a_u03_worksheet_03_task",
+        "m3a_u03_worksheet_04_task",
+        "m3a_u03_worksheet_05_task",
+        "m3a_u03_worksheet_06_task",
+        "m3a_u03_worksheet_07_task",
+        "m3a_u03_worksheet_08_task",
+        "m3a_u03_worksheet_09_task",
+        "m3a_u03_worksheet_10_task",
+        "m3a_u03_worksheet_11_task",
+        "m3a_u03_worksheet_12_task",
+        "m3a_u03_worksheet_13_task",
+        "m3a_u03_worksheet_14_task",
+        "m3a_u03_worksheet_15_task",
+        "m3a_u03_worksheet_16_task",
+        "m3a_u03_worksheet_17_task",
+        "m3a_u03_worksheet_18_task"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u03_angle_formulas.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u03_bisector_cosine_double_angle": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_bisector_cosine_double_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_bisector_tangent_double_angle": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_bisector_tangent_double_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_cable_stayed_bridge_tangent_difference": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_cable_stayed_bridge_tangent_difference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_cofunction_then_sum_difference": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_cofunction_then_sum_difference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_difference_angle_sine_cosine": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_difference_angle_sine_cosine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_double_angle_with_quadrant": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_double_angle_with_quadrant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_half_angle_from_double_angle_cosine": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_half_angle_from_double_angle_cosine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_half_angle_quadrant_sign": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_half_angle_quadrant_sign"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_half_angle_special_angles": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_half_angle_special_angles"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_independent_triple_angle_sine": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_independent_triple_angle_sine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_quadrant_sum_difference": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_quadrant_sum_difference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_rounded_corner_half_angle": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_rounded_corner_half_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_slope_angle_between_lines": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_slope_angle_between_lines"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_square_sum_or_difference_for_double_angle": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_square_sum_or_difference_for_double_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_sum_angle_sine_cosine": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_sum_angle_sine_cosine"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_tangent_sum_difference_value": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_tangent_sum_difference_value"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_tangent_sum_recover_angle": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_tangent_sum_recover_angle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_01_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_01_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_02_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_02_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_03_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_03_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_04_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_04_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_05_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_05_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_06_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_06_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_07_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_07_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_08_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_08_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_09_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_09_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_10_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_10_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_11_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_11_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_12_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_12_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_13_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_13_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_14_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_14_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_15_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_15_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_16_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_16_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_17_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_17_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "short_answer"
+          ],
+          "supported_presentation_modes": [
+            "short_answer"
+          ],
+          "validator": null
+        },
+        "m3a_u03_worksheet_18_task": {
+          "checker_keys": [
+            "math3a_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u03_angle_formulas.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u03_worksheet_18_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "5bbe1ba1f29df1930ba643dfa11d1b901a19543b9c0cab8806639e80bab2b7e0",
+        "candidates/__init__.py": "7bb2da170f3cc64631cca45064977ee5daee2ef2d95aff3dc7b594c786448517",
+        "candidates/checkers.py": "eacb8d0689c11bcb59316a76dfc3c07febc2e5ea7d397eafd6f45664460cb6a7",
+        "candidates/domain.py": "4a1adc4eb37406470309a99d1588fd103e85cb0ac1a247f5ff163e60875f5dde",
+        "candidates/figures.py": "cd74ac4f160faa4198585f84987708c3c742f091ab24752a6fec3f9ad2fe9b44",
+        "candidates/source_contracts.py": "66a3d38d762b76e2339ede6a9091f71013a5cd1131d08aecd146e203a942a756",
+        "domain.py": "1588fb422acf8ba05cf24bcb693cbaf5f0b81e3d22aeb00d67450a3d404dff13",
+        "verified_source_pins.json": "5959fa1cd90bc1df0be2f6de2b5b819e5ac3d61025f19291a9bbb1c840539d3f"
+      },
+      "package_import": "core.domain.promoted.math3a_u03_angle_formulas",
+      "package_name": "math3a_u03_angle_formulas",
+      "proposal_id": "math3a_u03_angle_formulas",
+      "proposal_revision": "c047138b48c6fcd6734c3f83f2dd93f7611f4b53a2ebf2000ea6cedbd673d4bb",
+      "registry_revision": "promoted-3542cc221a4e",
+      "skill_bindings": {
+        "gh_DoubleAngleFormulas": {
+          "allowed_operations": [
+            "m3a_u03_double_angle_with_quadrant",
+            "m3a_u03_square_sum_or_difference_for_double_angle",
+            "m3a_u03_bisector_cosine_double_angle",
+            "m3a_u03_bisector_tangent_double_angle",
+            "m3a_u03_independent_triple_angle_sine",
+            "m3a_u03_worksheet_04_task",
+            "m3a_u03_worksheet_05_task",
+            "m3a_u03_worksheet_10_task",
+            "m3a_u03_worksheet_17_task",
+            "m3a_u03_worksheet_18_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_HalfAngleFormulas": {
+          "allowed_operations": [
+            "m3a_u03_half_angle_special_angles",
+            "m3a_u03_half_angle_quadrant_sign",
+            "m3a_u03_half_angle_from_double_angle_cosine",
+            "m3a_u03_rounded_corner_half_angle",
+            "m3a_u03_worksheet_03_task",
+            "m3a_u03_worksheet_11_task",
+            "m3a_u03_worksheet_12_task",
+            "m3a_u03_worksheet_13_task",
+            "m3a_u03_worksheet_14_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_SineAndCosineSumAndDifferenceFormulas": {
+          "allowed_operations": [
+            "m3a_u03_sum_angle_sine_cosine",
+            "m3a_u03_difference_angle_sine_cosine",
+            "m3a_u03_cofunction_then_sum_difference",
+            "m3a_u03_quadrant_sum_difference",
+            "m3a_u03_worksheet_01_task",
+            "m3a_u03_worksheet_02_task",
+            "m3a_u03_worksheet_06_task",
+            "m3a_u03_worksheet_07_task",
+            "m3a_u03_worksheet_15_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_TangentSumAndDifferenceFormulas": {
+          "allowed_operations": [
+            "m3a_u03_tangent_sum_difference_value",
+            "m3a_u03_tangent_sum_recover_angle",
+            "m3a_u03_slope_angle_between_lines",
+            "m3a_u03_cable_stayed_bridge_tangent_difference",
+            "m3a_u03_worksheet_08_task",
+            "m3a_u03_worksheet_09_task",
+            "m3a_u03_worksheet_16_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math3a_radian_measure": {
       "approved_by": "admin",
       "bundle_sha256": "89f9f5efb683c4ce862dfd0d76d51aabaffe77684a9a85466c7c858e688deb39",
