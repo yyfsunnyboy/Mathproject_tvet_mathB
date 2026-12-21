@@ -6816,6 +6816,677 @@
         }
       }
     },
+    "general_high.math3a_linear_systems": {
+      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; independent math and package verified; final native QA before formal deployment)",
+      "bundle_sha256": "3c618d09195c0d2b7b7d089ffe0231c477501e7433bd64d4fe11faef6b6a895b",
+      "capabilities": [
+        "m3a_u10_assessment_cramer_two_systems",
+        "m3a_u10_assessment_determinant_coefficient_system",
+        "m3a_u10_assessment_donkey_mule_weights",
+        "m3a_u10_assessment_parallel_and_coincident",
+        "m3a_u10_assessment_symbolic_solution_exclusions",
+        "m3a_u10_assessment_three_solution_types",
+        "m3a_u10_assessment_transformed_determinant",
+        "m3a_u10_assessment_transformed_parallelogram_area",
+        "m3a_u10_assessment_triangle_and_region",
+        "m3a_u10_assessment_two_signed_determinants",
+        "m3a_u10_column_transformation_determinant",
+        "m3a_u10_cramer_negative_coefficient_determinant",
+        "m3a_u10_cramer_unique_solution",
+        "m3a_u10_elimination_scale_both_equations",
+        "m3a_u10_elimination_unique_solution",
+        "m3a_u10_helmet_count_application",
+        "m3a_u10_inconsistent_and_dependent_parametric_family",
+        "m3a_u10_parallel_excluding_coincident",
+        "m3a_u10_parallelogram_area_forward",
+        "m3a_u10_parallelogram_area_unknown_coefficient",
+        "m3a_u10_parameter_no_solution_and_infinite",
+        "m3a_u10_rectangle_arrangement_figure",
+        "m3a_u10_signed_determinant_adjacent_columns",
+        "m3a_u10_signed_determinant_by_properties",
+        "m3a_u10_tf_area_absolute_value",
+        "m3a_u10_tf_column_addition",
+        "m3a_u10_tf_cramer_constant_sign",
+        "m3a_u10_tf_determinant_factor",
+        "m3a_u10_tf_infinite_solution_classification",
+        "m3a_u10_triangle_and_linear_combination_region",
+        "m3a_u10_unique_solution_parameter_range_symbolic"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u10_linear_systems.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u10_assessment_cramer_two_systems": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_cramer_two_systems"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_determinant_coefficient_system": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_determinant_coefficient_system"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_donkey_mule_weights": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_donkey_mule_weights"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_parallel_and_coincident": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_parallel_and_coincident"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_symbolic_solution_exclusions": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_symbolic_solution_exclusions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_three_solution_types": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_three_solution_types"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_transformed_determinant": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_transformed_determinant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_transformed_parallelogram_area": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_transformed_parallelogram_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_triangle_and_region": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_triangle_and_region"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_assessment_two_signed_determinants": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_assessment_two_signed_determinants"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_column_transformation_determinant": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_column_transformation_determinant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_cramer_negative_coefficient_determinant": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_cramer_negative_coefficient_determinant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_cramer_unique_solution": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_cramer_unique_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_elimination_scale_both_equations": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_elimination_scale_both_equations"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_elimination_unique_solution": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_elimination_unique_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_helmet_count_application": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_helmet_count_application"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_inconsistent_and_dependent_parametric_family": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_inconsistent_and_dependent_parametric_family"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_parallel_excluding_coincident": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_parallel_excluding_coincident"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_parallelogram_area_forward": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_parallelogram_area_forward"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_parallelogram_area_unknown_coefficient": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_parallelogram_area_unknown_coefficient"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_parameter_no_solution_and_infinite": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_parameter_no_solution_and_infinite"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_rectangle_arrangement_figure": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_rectangle_arrangement_figure"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_signed_determinant_adjacent_columns": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_signed_determinant_adjacent_columns"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_signed_determinant_by_properties": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_signed_determinant_by_properties"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_tf_area_absolute_value": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_tf_area_absolute_value"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u10_tf_column_addition": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_tf_column_addition"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u10_tf_cramer_constant_sign": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_tf_cramer_constant_sign"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u10_tf_determinant_factor": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_tf_determinant_factor"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u10_tf_infinite_solution_classification": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_tf_infinite_solution_classification"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u10_triangle_and_linear_combination_region": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_triangle_and_linear_combination_region"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u10_unique_solution_parameter_range_symbolic": {
+          "checker_keys": [
+            "math3a_u10_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u10_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u10_unique_solution_parameter_range_symbolic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "ae4e649bbd81eb883882fd569b75e2d0028da2cededa226168c5a0f1efb6bba3",
+        "candidates/__init__.py": "b286a8d19a28c6e364bf3165da39cdca045bc045786d2e16a7d1c9c839151eb9",
+        "candidates/checkers.py": "020aea167a93086cc22648c9df134018199355d189c567e58bf5d6555682e3c9",
+        "candidates/domain.py": "84372f3dfbfbb30575445d1d26e17a6c6d84ff699ce17e04aec7126b81e48dc1",
+        "candidates/source_contracts.py": "016d57f73a73f383e31f1e0cc19ea0446542627d4b9b4535bd18862deea2882a",
+        "domain.py": "cfc8dc236b797e6f9528274cde921e0d1323fd337c558f21f0331c4f173da0f6",
+        "verified_source_pins.json": "e2b9d203bc26eb7e9a26dfaa976714e68b4fe4d70154667d3d250f32ab3f6736"
+      },
+      "package_import": "core.domain.promoted.math3a_u10_linear_systems",
+      "package_name": "math3a_u10_linear_systems",
+      "proposal_id": "math3a_u10_linear_systems",
+      "proposal_revision": "5e7177e1a052ac837a689e7d96367d8dba0eed9a70bd8dfeb1d1aff7602fb6d7",
+      "registry_revision": "promoted-3c618d09195c",
+      "skill_bindings": {
+        "gh_AreaAndDeterminants": {
+          "allowed_operations": [
+            "m3a_u10_parallelogram_area_forward",
+            "m3a_u10_parallelogram_area_unknown_coefficient",
+            "m3a_u10_triangle_and_linear_combination_region",
+            "m3a_u10_tf_area_absolute_value",
+            "m3a_u10_assessment_triangle_and_region",
+            "m3a_u10_assessment_transformed_parallelogram_area"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_CramersRule": {
+          "allowed_operations": [
+            "m3a_u10_cramer_negative_coefficient_determinant",
+            "m3a_u10_cramer_unique_solution",
+            "m3a_u10_helmet_count_application",
+            "m3a_u10_rectangle_arrangement_figure",
+            "m3a_u10_tf_cramer_constant_sign",
+            "m3a_u10_assessment_cramer_two_systems",
+            "m3a_u10_assessment_determinant_coefficient_system"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_EliminationMethod": {
+          "allowed_operations": [
+            "m3a_u10_elimination_unique_solution",
+            "m3a_u10_elimination_scale_both_equations",
+            "m3a_u10_inconsistent_and_dependent_parametric_family",
+            "m3a_u10_assessment_three_solution_types",
+            "m3a_u10_assessment_donkey_mule_weights"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_GeometricMeaningOfLinearEquations": {
+          "allowed_operations": [
+            "m3a_u10_parallel_excluding_coincident",
+            "m3a_u10_parameter_no_solution_and_infinite",
+            "m3a_u10_unique_solution_parameter_range_symbolic",
+            "m3a_u10_tf_infinite_solution_classification",
+            "m3a_u10_assessment_symbolic_solution_exclusions",
+            "m3a_u10_assessment_parallel_and_coincident"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PropertiesOfSecondOrderDeterminants": {
+          "allowed_operations": [
+            "m3a_u10_signed_determinant_by_properties",
+            "m3a_u10_signed_determinant_adjacent_columns",
+            "m3a_u10_column_transformation_determinant",
+            "m3a_u10_tf_determinant_factor",
+            "m3a_u10_tf_column_addition",
+            "m3a_u10_assessment_two_signed_determinants",
+            "m3a_u10_assessment_transformed_determinant"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math3a_logarithmic_functions": {
       "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this revision independently verified)",
       "bundle_sha256": "11de873f056d95fe69984f6c2a82b654e7b0aeb3f7e0dd377c547c71ed0d04ee",
