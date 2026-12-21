@@ -1,0 +1,1467 @@
+{
+  "fixture": "math4a_unit01_stage1_replay_summary",
+  "extraction": "programmatic projection of isolated POST /textbook_importer_v3 dry-run replays",
+  "entrypoint": "POST /textbook_importer_v3",
+  "scope": {
+    "curriculum": "general",
+    "volume": "數學4A",
+    "chapter": "單元1 空間概念"
+  },
+  "formal_import_performed": false,
+  "gencode_v3_started": false,
+  "student_grading_verified": false,
+  "baseline": {
+    "http_statuses": [
+      409,
+      200
+    ],
+    "http_errors": [
+      "general_replacement_confirmation_required"
+    ],
+    "task_state": "completed",
+    "dry_run": true,
+    "staged_rolled_back": true,
+    "parsed_questions": 27,
+    "mathtype_found": 159,
+    "mathtype_converted": 159,
+    "formula_failures": 0,
+    "pdf_visual_status_counts": {
+      "NO_VISUAL_REQUIRED": 5,
+      "VISUAL_ATTACHED": 10,
+      "VISUAL_REQUIRED_MISSING": 12
+    },
+    "result_gate": {
+      "blocked": 12,
+      "needs_review": 0,
+      "reasons": {
+        "low_import_confidence": 1,
+        "required_figure_missing": 12
+      },
+      "rows": 27,
+      "status": "BLOCKED"
+    },
+    "review_gate": {
+      "status": "BLOCKED",
+      "stage1_ready": false,
+      "rows": 27,
+      "blocked": [
+        {
+          "label": "隨堂練習1",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "隨堂練習2",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "隨堂練習3",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "1習題 基礎題2",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "1習題 進階題6",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "1習題 進階題7",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "1習題 基礎題4",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "1習題 進階題9",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "隨堂練習6",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "隨堂練習7",
+          "reasons": [
+            "required_figure_missing",
+            "low_import_confidence"
+          ]
+        },
+        {
+          "label": "1習題 基礎題5",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        },
+        {
+          "label": "1習題 進階題8",
+          "reasons": [
+            "required_figure_missing"
+          ]
+        }
+      ],
+      "needs_review": [],
+      "reasons": {
+        "required_figure_missing": 12,
+        "low_import_confidence": 1
+      }
+    },
+    "isolated_db_scope_unchanged": true,
+    "isolated_scope_count_before": 10,
+    "isolated_scope_count_after": 10,
+    "formal_db_unchanged": true,
+    "sources": {
+      "docx_sha256": "05da282e9526366adf9c8993e0b9b7740211033c16f1da85509522ed6b1b54c7",
+      "pdf_sha256": "818c5138d58e2c13f8386490dc7b0edf59553d5982fa24b16a971bc05fc2d0cb"
+    },
+    "figure_question_count": 10,
+    "asset_count": 10,
+    "rows": [
+      {
+        "label": "例題1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 4,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "967132a86a4133c9b90a7c4030c58bd8ff9edf7d829e1b8033419cbd68645815",
+        "detailed_solution_sha256": "bb30dff0163c82cbdc3e7374f7f95b6d24d657c0ba59d412fa6660b2583dd11b",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 4,
+            "bbox": [
+              86.00759887695312,
+              240.24700927734375,
+              524.6686401367188,
+              351.27099609375
+            ],
+            "sha256": "e61b6013a25f8299bb6b405685654b4e4257d0fa6927dc6d2719a446cd23c9b0",
+            "width": 1226,
+            "height": 317
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 4,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "6c79bc5d3c69cd76819d092a0a07643c971815a346cb158b8f96f81f6ab41118",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "c6ae2fa3a5e18a6a023c4648ff3c0b0482944786997e6065784e107a938d2c7c",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清2",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "50bd729ee96567230d89393afb8ad39d41c804c6a9ea0feb84606b5de454d529",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清5",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "1501f0e35376f1ce4c2b070b9e8601f07553aac5c0fbd53ea98a4719ab99b8f6",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "d1ed5ead2ebe33ec33ff8bd4bb518b4ea017d230e2bcf578c893fa46c5722af0",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 18,
+            "bbox": [
+              419.7394104003906,
+              372.5544128417969,
+              524.4091796875,
+              478.7127380371094
+            ],
+            "sha256": "d9d1c55d38e4193a19dcf4708fe36ca9d6155b8a85fda7e6772700c0f70e0e6d",
+            "width": 299,
+            "height": 303
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題2",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 6,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "c1c2a478252bb104b748b383f1f0e7748f62c40c83b8d44e5b30a9599c9af87b",
+        "detailed_solution_sha256": "406900d1f99104e1e7bbc12e00ed4eb866a710d70b6be3a4056401203ad99173",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 6,
+            "bbox": [
+              86.0078125,
+              239.04383850097656,
+              524.6688232421875,
+              398.0678405761719
+            ],
+            "sha256": "166b7372aac5afa575876cac5c1b7b4b9f26f34a9be10c412bb8d3f889eb13b2",
+            "width": 1226,
+            "height": 450
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 8,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "711815e84ad67503e613642a5cfc3feedd8daf82f4cfe8913b57c253fa06f711",
+        "detailed_solution_sha256": "0c1a5a31b065c656666bde2dafcd5b69a205ffb65c1b2d71e23e97de02f51c88",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 8,
+            "bbox": [
+              86.0078125,
+              86.03923034667969,
+              524.6688232421875,
+              245.063232421875
+            ],
+            "sha256": "7f5022dc5d64b181d02ddbd63e52e995e88bcc5d953f19a6d13f403367122bb4",
+            "width": 1226,
+            "height": 450
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習2",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 6,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "29632a4b2b70b89417b68b5a6c9c9fc020cfe4ecefd1dbadbfb534d6d0459e57",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 8,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "10d2405e495613df064a2e0e7d82860f81d17e533ae9e7c02e3a6e619dd60e57",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "906a70486c762b9f482a1eaa2b8a8bacaf3d6000b705b9f4f72920a7826eedcf",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清4",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "0799657610b0b0545acd78472b252d12f6bbe10cb7bd3c7f02729d285c96c151",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題2",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "231863a8c7c2cb7e3ce432f76ab45b83c9b69725f9229ca4497c77eeba6218d2",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題6",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 19,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "9bbd782da2bedbe2128b3dbec9faf731ae72e30b199c94a631f7b625cfa0ca42",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題7",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 20,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "20a5fcf2d0ae11fb72f2b443f0d9b38910231f6bf3c75c5263020660baa09ec3",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題4",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 11,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "d12b44531a2b80217f6e6d6f6e5c7226f25e4792f55aca26458c35962612f163",
+        "detailed_solution_sha256": "37db75b9175ee5975cadee8d0d66ef65e4ecea46e47d447d4f43e465cb5dede2",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 11,
+            "bbox": [
+              86.0078125,
+              86.03919982910156,
+              524.6688232421875,
+              270.96319580078125
+            ],
+            "sha256": "5d77e54862a161b952fb99be2706e512703f75a3d09f4e58b75136181d7a1747",
+            "width": 1226,
+            "height": 522
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習4",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 11,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "b407f1d6dc3ba9798426256d8f1f351b2935978771ae28e2701ade04364ee07b",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 11,
+            "bbox": [
+              404.7323913574219,
+              504.5394287109375,
+              509.58221435546875,
+              608.3453979492188
+            ],
+            "sha256": "e932f0aa43cde3588d3e546c43d4b71a6d5dba7ba65cc1da66f32f1f66df806d",
+            "width": 300,
+            "height": 297
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題3",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 19,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "f40c37aeb3109b40a29cd70bda995ec7a0f0eaf26320baba650551f6381e252d",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 19,
+            "bbox": [
+              414.66522216796875,
+              142.44131469726562,
+              524.4091796875,
+              233.95159912109375
+            ],
+            "sha256": "34ee877804bfb64ebed27c2c1140c49e782e44cad37dd77afe35b0ddad316b69",
+            "width": 313,
+            "height": 262
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題4",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 19,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "1c0eed6ffc82dc875d31e3e474224ce59392a79270957be5e409b92ce81d3ba5",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題9",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 20,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "47e231375122c82227aa728c1c7fefaf0521e51efe52421fa9f2945c9019dba0",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題5",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 13,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "063a6027a5e870272a27301fab04fd9cc16e79d93bc95b506f945fa6bd3d9f08",
+        "detailed_solution_sha256": "c588652a9a5fd633bbd1f08fee883f26d30e8be684ff71feb024aa5177ae2794",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 13,
+            "bbox": [
+              86.0078125,
+              86.03982543945312,
+              524.6688232421875,
+              239.52783203125
+            ],
+            "sha256": "cf1e3820692e6d87c7a1b1c7bab9c54cb3cd35172b0325a437158e52f31ef2e1",
+            "width": 1226,
+            "height": 434
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題6",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 14,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "32bbe65da3d6a796443ec0f096640c58252d516104d80a86dea8d5b0f6c5eec9",
+        "detailed_solution_sha256": "c819420ad1bd942a7966d36bab7df02178dbbe233545381c6c507e81d5e03dcc",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 14,
+            "bbox": [
+              86.0078125,
+              110.03923034667969,
+              524.6688232421875,
+              342.9632263183594
+            ],
+            "sha256": "5284e685507623354f5f80f80fd6157ee36a0ad5f2f21aab41d95e24a9e43b75",
+            "width": 1226,
+            "height": 655
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": true,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習5",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 13,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "7b5a55d98b754aea4f9e75b4470f23b37ab8c2d4c96ad291222b9d6c1bf74fce",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 13,
+            "bbox": [
+              368.13470458984375,
+              389.1487121582031,
+              511.45172119140625,
+              486.39422607421875
+            ],
+            "sha256": "43eb6d80579f1bd2033937b4b0591a9341f44798522a2a41a1307358f3fb1485",
+            "width": 406,
+            "height": 278
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習6",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 15,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "1346152acf71ec0e873b4ab4700b3c440061b931663e5c8f34b59dcff1b893a7",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習7",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 17,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "e4208c369aa4e0a93b980846d78b2db8beb42e6a1e45c35e98330a5822f4143a",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題5",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 19,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "7ce843f592149e150608893daf12d34286fde7ee55a485c909499aabccafa164",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題8",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 20,
+        "pdf_page_source": "pdf_visual_enrichment",
+        "reviewed_stem_sha256": null,
+        "problem_text_sha256": "7a97be3a204db8f1f92f5b05c30e49cf4e2db61466b1e7d8cf393cceab7126e8",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_REQUIRED_MISSING",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      }
+    ]
+  },
+  "candidate": {
+    "http_statuses": [
+      409,
+      200
+    ],
+    "http_errors": [
+      "general_replacement_confirmation_required"
+    ],
+    "task_state": "completed",
+    "dry_run": true,
+    "staged_rolled_back": true,
+    "parsed_questions": 27,
+    "mathtype_found": 159,
+    "mathtype_converted": 159,
+    "formula_failures": 0,
+    "pdf_visual_status_counts": {
+      "NO_VISUAL_REQUIRED": 5,
+      "VISUAL_ATTACHED": 22
+    },
+    "result_gate": {
+      "blocked": 0,
+      "needs_review": 0,
+      "reasons": {},
+      "rows": 27,
+      "status": "READY"
+    },
+    "review_gate": {
+      "status": "READY",
+      "stage1_ready": true,
+      "rows": 27,
+      "blocked": [],
+      "needs_review": [],
+      "reasons": {}
+    },
+    "isolated_db_scope_unchanged": true,
+    "isolated_scope_count_before": 10,
+    "isolated_scope_count_after": 10,
+    "formal_db_unchanged": true,
+    "sources": {
+      "docx_sha256": "05da282e9526366adf9c8993e0b9b7740211033c16f1da85509522ed6b1b54c7",
+      "pdf_sha256": "818c5138d58e2c13f8386490dc7b0edf59553d5982fa24b16a971bc05fc2d0cb"
+    },
+    "figure_question_count": 22,
+    "asset_count": 23,
+    "rows": [
+      {
+        "label": "例題1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 4,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "967132a86a4133c9b90a7c4030c58bd8ff9edf7d829e1b8033419cbd68645815",
+        "problem_text_sha256": "967132a86a4133c9b90a7c4030c58bd8ff9edf7d829e1b8033419cbd68645815",
+        "detailed_solution_sha256": "bb30dff0163c82cbdc3e7374f7f95b6d24d657c0ba59d412fa6660b2583dd11b",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 4,
+            "bbox": [
+              405.0,
+              254.0,
+              513.0,
+              345.0
+            ],
+            "sha256": "3f8627aa7ee17d324d9ec5c9ef203edb8bf4d7669403f462ae404a2d7d94818a",
+            "width": 308,
+            "height": 260
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 4,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "6c79bc5d3c69cd76819d092a0a07643c971815a346cb158b8f96f81f6ab41118",
+        "problem_text_sha256": "6c79bc5d3c69cd76819d092a0a07643c971815a346cb158b8f96f81f6ab41118",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 4,
+            "bbox": [
+              410.0,
+              580.0,
+              518.0,
+              665.0
+            ],
+            "sha256": "8861f3ea98b52899c93a184840cbb65c59b4d8cd029ce2b4667e2757fb5aaac0",
+            "width": 308,
+            "height": 244
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "c6ae2fa3a5e18a6a023c4648ff3c0b0482944786997e6065784e107a938d2c7c",
+        "problem_text_sha256": "c6ae2fa3a5e18a6a023c4648ff3c0b0482944786997e6065784e107a938d2c7c",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清2",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "50bd729ee96567230d89393afb8ad39d41c804c6a9ea0feb84606b5de454d529",
+        "problem_text_sha256": "50bd729ee96567230d89393afb8ad39d41c804c6a9ea0feb84606b5de454d529",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清5",
+        "skill_id": "gh_PointLinePlaneBasicFacts",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "1501f0e35376f1ce4c2b070b9e8601f07553aac5c0fbd53ea98a4719ab99b8f6",
+        "problem_text_sha256": "1501f0e35376f1ce4c2b070b9e8601f07553aac5c0fbd53ea98a4719ab99b8f6",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題1",
+        "skill_id": "gh_LineToLineRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "d1ed5ead2ebe33ec33ff8bd4bb518b4ea017d230e2bcf578c893fa46c5722af0",
+        "problem_text_sha256": "d1ed5ead2ebe33ec33ff8bd4bb518b4ea017d230e2bcf578c893fa46c5722af0",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 18,
+            "bbox": [
+              410.0,
+              351.0,
+              532.0,
+              490.0
+            ],
+            "sha256": "f6008cad4f8c1f1a9a642b86db85aca86c15780a9abf1a96cdc65e1766829c5d",
+            "width": 347,
+            "height": 394
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題2",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 6,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "c1c2a478252bb104b748b383f1f0e7748f62c40c83b8d44e5b30a9599c9af87b",
+        "problem_text_sha256": "c1c2a478252bb104b748b383f1f0e7748f62c40c83b8d44e5b30a9599c9af87b",
+        "detailed_solution_sha256": "406900d1f99104e1e7bbc12e00ed4eb866a710d70b6be3a4056401203ad99173",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 6,
+            "bbox": [
+              400.0,
+              252.0,
+              518.0,
+              350.0
+            ],
+            "sha256": "c6174d2572f271ae4acde0504bc57854a5668f01fd62f26a7af9257de38063f9",
+            "width": 336,
+            "height": 280
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 8,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "711815e84ad67503e613642a5cfc3feedd8daf82f4cfe8913b57c253fa06f711",
+        "problem_text_sha256": "711815e84ad67503e613642a5cfc3feedd8daf82f4cfe8913b57c253fa06f711",
+        "detailed_solution_sha256": "0c1a5a31b065c656666bde2dafcd5b69a205ffb65c1b2d71e23e97de02f51c88",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 8,
+            "bbox": [
+              407.0,
+              106.0,
+              517.0,
+              210.0
+            ],
+            "sha256": "025e59f6fe03e3201883e32c99c342f40da57bf762a3b18bc6079bd94bbc5e77",
+            "width": 313,
+            "height": 297
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": {
+          "parts": [
+            {
+              "part": 1,
+              "mode": "explanation_reference",
+              "auto_grade": false
+            },
+            {
+              "part": 2,
+              "mode": "explanation_reference",
+              "auto_grade": false
+            },
+            {
+              "part": 3,
+              "mode": "calculation",
+              "auto_grade": true
+            }
+          ],
+          "recorded_in_notes_only": true,
+          "student_grading_verified": false
+        }
+      },
+      {
+        "label": "隨堂練習2",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 6,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "29632a4b2b70b89417b68b5a6c9c9fc020cfe4ecefd1dbadbfb534d6d0459e57",
+        "problem_text_sha256": "29632a4b2b70b89417b68b5a6c9c9fc020cfe4ecefd1dbadbfb534d6d0459e57",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 6,
+            "bbox": [
+              405.0,
+              606.0,
+              516.0,
+              706.0
+            ],
+            "sha256": "796e6643a0301ce27b9cd3a71e37a91d342fbe60995a3c0a9fb9c7e8ff0594db",
+            "width": 316,
+            "height": 286
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 8,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "10d2405e495613df064a2e0e7d82860f81d17e533ae9e7c02e3a6e619dd60e57",
+        "problem_text_sha256": "10d2405e495613df064a2e0e7d82860f81d17e533ae9e7c02e3a6e619dd60e57",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 8,
+            "bbox": [
+              406.0,
+              580.0,
+              520.0,
+              677.0
+            ],
+            "sha256": "27a517dec6a8fa683701535a534d525777b88f64db3e62f4d6e80b07cd9903e7",
+            "width": 324,
+            "height": 278
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "906a70486c762b9f482a1eaa2b8a8bacaf3d6000b705b9f4f72920a7826eedcf",
+        "problem_text_sha256": "906a70486c762b9f482a1eaa2b8a8bacaf3d6000b705b9f4f72920a7826eedcf",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 觀念澄清4",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "0799657610b0b0545acd78472b252d12f6bbe10cb7bd3c7f02729d285c96c151",
+        "problem_text_sha256": "0799657610b0b0545acd78472b252d12f6bbe10cb7bd3c7f02729d285c96c151",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "NO_VISUAL_REQUIRED",
+        "assets": [],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題7",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 20,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "20a5fcf2d0ae11fb72f2b443f0d9b38910231f6bf3c75c5263020660baa09ec3",
+        "problem_text_sha256": "20a5fcf2d0ae11fb72f2b443f0d9b38910231f6bf3c75c5263020660baa09ec3",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 20,
+            "bbox": [
+              408.0,
+              137.0,
+              538.0,
+              267.0
+            ],
+            "sha256": "a2e2523e8d5ecdcd3b5f65f72651066f413a7b7d43c1a479316132ff7247e69c",
+            "width": 369,
+            "height": 369
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題4",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 11,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "d12b44531a2b80217f6e6d6f6e5c7226f25e4792f55aca26458c35962612f163",
+        "problem_text_sha256": "d12b44531a2b80217f6e6d6f6e5c7226f25e4792f55aca26458c35962612f163",
+        "detailed_solution_sha256": "37db75b9175ee5975cadee8d0d66ef65e4ecea46e47d447d4f43e465cb5dede2",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 11,
+            "bbox": [
+              344.0,
+              109.0,
+              523.0,
+              222.0
+            ],
+            "sha256": "fe1a20783cdb69005265a0a0890eb2588537acdadba4ce8e39e3d6ab1818b98f",
+            "width": 505,
+            "height": 322
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": {
+          "parts": [
+            {
+              "part": 1,
+              "mode": "explanation_reference",
+              "auto_grade": false
+            },
+            {
+              "part": 2,
+              "mode": "calculation",
+              "auto_grade": true
+            }
+          ],
+          "recorded_in_notes_only": true,
+          "student_grading_verified": false
+        }
+      },
+      {
+        "label": "隨堂練習4",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 11,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "b407f1d6dc3ba9798426256d8f1f351b2935978771ae28e2701ade04364ee07b",
+        "problem_text_sha256": "b407f1d6dc3ba9798426256d8f1f351b2935978771ae28e2701ade04364ee07b",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 11,
+            "bbox": [
+              398.0,
+              501.0,
+              517.0,
+              619.0
+            ],
+            "sha256": "503cb305d3c127d9546a68ee601a1ad9140799ecb7fa1e55380bed30809748de",
+            "width": 338,
+            "height": 335
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題9",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 20,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "47e231375122c82227aa728c1c7fefaf0521e51efe52421fa9f2945c9019dba0",
+        "problem_text_sha256": "47e231375122c82227aa728c1c7fefaf0521e51efe52421fa9f2945c9019dba0",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 20,
+            "bbox": [
+              196.0,
+              480.0,
+              406.0,
+              580.0
+            ],
+            "sha256": "e33c0fef24f428e1e6768ccac51eb54c74106c46bfde97a8ab9c3b0bf9b63b79",
+            "width": 592,
+            "height": 286
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題5",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 13,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "063a6027a5e870272a27301fab04fd9cc16e79d93bc95b506f945fa6bd3d9f08",
+        "problem_text_sha256": "063a6027a5e870272a27301fab04fd9cc16e79d93bc95b506f945fa6bd3d9f08",
+        "detailed_solution_sha256": "c588652a9a5fd633bbd1f08fee883f26d30e8be684ff71feb024aa5177ae2794",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 13,
+            "bbox": [
+              366.0,
+              107.0,
+              519.0,
+              240.0
+            ],
+            "sha256": "f8f60b573aa16803f78689927c88ca2ad7469a5a2721c27c70abe34c50e458bc",
+            "width": 433,
+            "height": 378
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "例題6",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 14,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "32bbe65da3d6a796443ec0f096640c58252d516104d80a86dea8d5b0f6c5eec9",
+        "problem_text_sha256": "694d514ab08ff68ff05aa751ead68eff9110ed15e4351cbcac84c3ccfc6c435b",
+        "detailed_solution_sha256": "4fe357c9d9ffba468abba832f9ea8009e99e97ac8b45c9aaba8cd572858997dd",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 14,
+            "bbox": [
+              361.0,
+              200.0,
+              515.0,
+              329.0
+            ],
+            "sha256": "858413815ebf1ae0602763d017f52a3594e72bc3a7d21c10640ff503566db368",
+            "width": 436,
+            "height": 366
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "populated",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習5",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 13,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "7b5a55d98b754aea4f9e75b4470f23b37ab8c2d4c96ad291222b9d6c1bf74fce",
+        "problem_text_sha256": "7b5a55d98b754aea4f9e75b4470f23b37ab8c2d4c96ad291222b9d6c1bf74fce",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 13,
+            "bbox": [
+              361.0,
+              384.0,
+              519.0,
+              502.0
+            ],
+            "sha256": "7f19a9d8927d2d69a1f286daf6a7c11a9f5b05555805bf2d690efdccf3f1d1bb",
+            "width": 447,
+            "height": 335
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習6",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 15,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "1346152acf71ec0e873b4ab4700b3c440061b931663e5c8f34b59dcff1b893a7",
+        "problem_text_sha256": "1346152acf71ec0e873b4ab4700b3c440061b931663e5c8f34b59dcff1b893a7",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 15,
+            "bbox": [
+              369.0,
+              113.0,
+              515.0,
+              236.0
+            ],
+            "sha256": "ed9b7825c6d888210bd76e903db7b10ffc6ce02ec18adcee71d2918f89c49121",
+            "width": 414,
+            "height": 350
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "隨堂練習7",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 17,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "e4208c369aa4e0a93b980846d78b2db8beb42e6a1e45c35e98330a5822f4143a",
+        "problem_text_sha256": "e4208c369aa4e0a93b980846d78b2db8beb42e6a1e45c35e98330a5822f4143a",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 17,
+            "bbox": [
+              393.0,
+              464.0,
+              515.0,
+              614.0
+            ],
+            "sha256": "890b0d87fd3b2750ea6e13b4fdd9a09abd8cd215141cfad2bbeef9d22b01a1b6",
+            "width": 347,
+            "height": 425
+          },
+          {
+            "source_page": 17,
+            "bbox": [
+              144.0,
+              552.0,
+              367.0,
+              638.0
+            ],
+            "sha256": "89beb370343b90b51930693548dd9b274b531cae2aaf1bf7b7b58a61434739a2",
+            "width": 627,
+            "height": 247
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": {
+          "mode": "drawing_reference",
+          "auto_grade": false,
+          "answer_input_type": "handwriting",
+          "recorded_in_notes_only": true,
+          "student_grading_verified": false
+        }
+      },
+      {
+        "label": "1習題 基礎題2",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 18,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "231863a8c7c2cb7e3ce432f76ab45b83c9b69725f9229ca4497c77eeba6218d2",
+        "problem_text_sha256": "231863a8c7c2cb7e3ce432f76ab45b83c9b69725f9229ca4497c77eeba6218d2",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 18,
+            "bbox": [
+              405.0,
+              535.0,
+              535.0,
+              631.0
+            ],
+            "sha256": "3f621399c4d6b7b3e9e469979df38325f60f55617bb9edeef1ffe3e748462854",
+            "width": 369,
+            "height": 275
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題3",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 19,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "f40c37aeb3109b40a29cd70bda995ec7a0f0eaf26320baba650551f6381e252d",
+        "problem_text_sha256": "f40c37aeb3109b40a29cd70bda995ec7a0f0eaf26320baba650551f6381e252d",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 19,
+            "bbox": [
+              405.0,
+              132.0,
+              532.0,
+              243.0
+            ],
+            "sha256": "3370715ab1e5a8118c93b05b6114a10e84e24014b60ec4d4f7982e0c0509da81",
+            "width": 361,
+            "height": 316
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題4",
+        "skill_id": "gh_PlaneToPlaneRelationships",
+        "pdf_page": 19,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "1c0eed6ffc82dc875d31e3e474224ce59392a79270957be5e409b92ce81d3ba5",
+        "problem_text_sha256": "1c0eed6ffc82dc875d31e3e474224ce59392a79270957be5e409b92ce81d3ba5",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 19,
+            "bbox": [
+              435.0,
+              266.0,
+              532.0,
+              365.0
+            ],
+            "sha256": "0b8817695712a91c2f09e40b621e3cd251a8b875af06f10cbfa365e100dfe5c3",
+            "width": 278,
+            "height": 283
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 基礎題5",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 19,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "7ce843f592149e150608893daf12d34286fde7ee55a485c909499aabccafa164",
+        "problem_text_sha256": "7ce843f592149e150608893daf12d34286fde7ee55a485c909499aabccafa164",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 19,
+            "bbox": [
+              405.0,
+              444.0,
+              528.0,
+              548.0
+            ],
+            "sha256": "e4f91c1dba7e9f8d877ebcead73f351b67816ccf9c2a2754814376b1dfc8174a",
+            "width": 350,
+            "height": 297
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題6",
+        "skill_id": "gh_LineToPlaneRelationships",
+        "pdf_page": 19,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "9bbd782da2bedbe2128b3dbec9faf731ae72e30b199c94a631f7b625cfa0ca42",
+        "problem_text_sha256": "9bbd782da2bedbe2128b3dbec9faf731ae72e30b199c94a631f7b625cfa0ca42",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 19,
+            "bbox": [
+              405.0,
+              602.0,
+              538.0,
+              704.0
+            ],
+            "sha256": "b6432024d5b1f556cdc494ad369a868c186c99f1123f7db7c480042914b183f4",
+            "width": 377,
+            "height": 292
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      },
+      {
+        "label": "1習題 進階題8",
+        "skill_id": "gh_ThreePerpendicularsTheorem",
+        "pdf_page": 20,
+        "pdf_page_source": "manual_stem_review",
+        "reviewed_stem_sha256": "7a97be3a204db8f1f92f5b05c30e49cf4e2db61466b1e7d8cf393cceab7126e8",
+        "problem_text_sha256": "7a97be3a204db8f1f92f5b05c30e49cf4e2db61466b1e7d8cf393cceab7126e8",
+        "detailed_solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "pdf_visual_status": "VISUAL_ATTACHED",
+        "assets": [
+          {
+            "source_page": 20,
+            "bbox": [
+              408.0,
+              260.0,
+              542.0,
+              366.0
+            ],
+            "sha256": "78fe8046ea40cfe9517d292afa2b022974b399c8943e64970d808be78fe77043",
+            "width": 381,
+            "height": 303
+          }
+        ],
+        "correct_answer_status": "empty",
+        "detailed_solution_status": "empty",
+        "contains_eq_overlay": false,
+        "response_contract": null
+      }
+    ]
+  }
+}

@@ -44,6 +44,8 @@ def verified_visual_regions(pdf_path: str | Path, *, curriculum: str, volume: st
         if (entry.get("pdf_sha256"), entry.get("curriculum"), entry.get("volume"), entry.get("chapter")) == (
             fingerprint, curriculum, volume, chapter
         ):
+            if entry.get("require_docx_sha256") and docx_sha256 != entry.get("docx_sha256"):
+                return None
             return entry
     return None
 
@@ -244,6 +246,14 @@ def apply_verified_text_review(row: Any, notes: dict, review: dict | None, *,
         _apply_confirmed_linked_example(
             row, notes, _row_label(row), spec["reviewed_linked_example"], review, report
         )
+    response_contract = spec.get("response_contract")
+    if isinstance(response_contract, dict) and review.get("pdf_sha256") == pdf_hash:
+        notes["source_response_contract"] = {
+            **response_contract,
+            "source_docx_sha256": docx_hash,
+            "source_pdf_sha256": pdf_hash,
+            "reviewed_stem_sha256": stem_hash,
+        }
     notes["manual_stem_review"] = {
         "source_pdf_sha256": pdf_hash, "source_docx_sha256": docx_hash,
         "page": page, "reviewed_stem_sha256": stem_hash,

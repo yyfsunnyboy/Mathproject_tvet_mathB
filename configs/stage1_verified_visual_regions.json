@@ -2510,6 +2510,496 @@
           ]
         }
       }
+    },
+    {
+      "pdf_sha256": "818c5138d58e2c13f8386490dc7b0edf59553d5982fa24b16a971bc05fc2d0cb",
+      "docx_sha256": "05da282e9526366adf9c8993e0b9b7740211033c16f1da85509522ed6b1b54c7",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元1 空間概念",
+      "verified_by": "independent_math4a_u01_exact_docx_pdf_source_review_2026_12_21",
+      "verified_on": "2026-12-21",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題1": [
+          {
+            "page": 4,
+            "bbox": [
+              405,
+              254,
+              513,
+              345
+            ],
+            "why": "Long cuboid with vertices A–H and the red edge AE; excludes the question text and the worked solution."
+          }
+        ],
+        "隨堂練習1": [
+          {
+            "page": 4,
+            "bbox": [
+              410,
+              580,
+              518,
+              665
+            ],
+            "why": "Square pyramid with apex E and base ABCD; excludes the question text."
+          }
+        ],
+        "例題2": [
+          {
+            "page": 6,
+            "bbox": [
+              400,
+              252,
+              518,
+              350
+            ],
+            "why": "Cuboid with P on AB and the red segments CP and EP; excludes the question text and solution."
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 6,
+            "bbox": [
+              405,
+              606,
+              516,
+              706
+            ],
+            "why": "Cuboid with vertices A–E and dashed red segments DA and BD."
+          }
+        ],
+        "例題3": [
+          {
+            "page": 8,
+            "bbox": [
+              407,
+              106,
+              517,
+              210
+            ],
+            "why": "Regular tetrahedron stem figure with projection H; excludes the lower solution figure that adds M."
+          }
+        ],
+        "隨堂練習3": [
+          {
+            "page": 8,
+            "bbox": [
+              406,
+              580,
+              520,
+              677
+            ],
+            "why": "Square pyramid E-ABCD with projection H; excludes the blue frame on the right."
+          }
+        ],
+        "例題4": [
+          {
+            "page": 11,
+            "bbox": [
+              344,
+              109,
+              523,
+              222
+            ],
+            "why": "Opened laptop with Q, P, R, A and the red segments; the top of label Q is included."
+          }
+        ],
+        "隨堂練習4": [
+          {
+            "page": 11,
+            "bbox": [
+              398,
+              501,
+              517,
+              619
+            ],
+            "why": "Regular tetrahedron ABCD with quarter points P, Q, R on AB and colored segments."
+          }
+        ],
+        "例題5": [
+          {
+            "page": 13,
+            "bbox": [
+              366,
+              107,
+              519,
+              240
+            ],
+            "why": "Three-perpendiculars figure with plane E, line L and points A, B, C, D."
+          }
+        ],
+        "隨堂練習5": [
+          {
+            "page": 13,
+            "bbox": [
+              361,
+              384,
+              519,
+              502
+            ],
+            "why": "Three-perpendiculars figure with plane E, line L and points A, B, C, D."
+          }
+        ],
+        "例題6": [
+          {
+            "page": 14,
+            "bbox": [
+              361,
+              200,
+              515,
+              329
+            ],
+            "why": "Only the given wall-corner illustration with spider P, cockroach and distances 5, 15, 20; excludes the solution diagram that adds H."
+          }
+        ],
+        "隨堂練習6": [
+          {
+            "page": 15,
+            "bbox": [
+              369,
+              113,
+              515,
+              236
+            ],
+            "why": "Semicircular pool with lifeguard at P, swimmer and points A, B, C."
+          }
+        ],
+        "隨堂練習7": [
+          {
+            "page": 17,
+            "bbox": [
+              393,
+              464,
+              515,
+              614
+            ],
+            "why": "Installation artwork of cubes with the front-direction arrow and label 前方; blank answer grids are a separate crop."
+          },
+          {
+            "page": 17,
+            "bbox": [
+              144,
+              552,
+              367,
+              638
+            ],
+            "why": "Blank front, right and top view grids printed for the student to draw; retained as the drawing workspace and contain no answer."
+          }
+        ],
+        "1習題 基礎題1": [
+          {
+            "page": 18,
+            "bbox": [
+              410,
+              351,
+              532,
+              490
+            ],
+            "why": "Cube with red diagonal AC and all vertex labels."
+          }
+        ],
+        "1習題 基礎題2": [
+          {
+            "page": 18,
+            "bbox": [
+              405,
+              535,
+              535,
+              631
+            ],
+            "why": "Cuboid with dashed segments AB, AC and BC."
+          }
+        ],
+        "1習題 基礎題3": [
+          {
+            "page": 19,
+            "bbox": [
+              405,
+              132,
+              532,
+              243
+            ],
+            "why": "Tetrahedron ABCD with projection H."
+          }
+        ],
+        "1習題 基礎題4": [
+          {
+            "page": 19,
+            "bbox": [
+              435,
+              266,
+              532,
+              365
+            ],
+            "why": "Tetrahedron with midpoint M, point O and red segment AM."
+          }
+        ],
+        "1習題 基礎題5": [
+          {
+            "page": 19,
+            "bbox": [
+              405,
+              444,
+              528,
+              548
+            ],
+            "why": "Three-perpendiculars figure with plane E and line L."
+          }
+        ],
+        "1習題 進階題6": [
+          {
+            "page": 19,
+            "bbox": [
+              405,
+              602,
+              538,
+              704
+            ],
+            "why": "Cuboid with square EFGH and dashed segments AF, AG, AH."
+          }
+        ],
+        "1習題 進階題7": [
+          {
+            "page": 20,
+            "bbox": [
+              408,
+              137,
+              538,
+              267
+            ],
+            "why": "Cube with midpoint M of BC and dashed red segment AM."
+          }
+        ],
+        "1習題 進階題8": [
+          {
+            "page": 20,
+            "bbox": [
+              408,
+              260,
+              542,
+              366
+            ],
+            "why": "Line L with A, B, O, C and right-angle mark; excludes text from the question stem on the left and the previous figure above."
+          }
+        ],
+        "1習題 進階題9": [
+          {
+            "page": 20,
+            "bbox": [
+              196,
+              480,
+              406,
+              580
+            ],
+            "why": "Both panels of the three mutually perpendicular rectangles, including labeled vertices A, B, C on the right panel."
+          }
+        ]
+      },
+      "answer_workspaces": {
+        "隨堂練習7": [
+          {
+            "page": 17,
+            "bbox": [
+              144,
+              552,
+              367,
+              638
+            ],
+            "docx_picture_sha256": "3567ee6c7967654d571766659ef697b13062a819723d99e800d61efb8e90dec5",
+            "why": "Blank 3×3 grids labeled 前視圖, 右視圖 and 上視圖, provided for the student's hand-drawn three views."
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 4,
+          "stem_sha256": "967132a86a4133c9b90a7c4030c58bd8ff9edf7d829e1b8033419cbd68645815",
+          "why": "PDF page 4: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習1": {
+          "page": 4,
+          "stem_sha256": "6c79bc5d3c69cd76819d092a0a07643c971815a346cb158b8f96f81f6ab41118",
+          "why": "PDF page 4: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題2": {
+          "page": 6,
+          "stem_sha256": "c1c2a478252bb104b748b383f1f0e7748f62c40c83b8d44e5b30a9599c9af87b",
+          "why": "PDF page 6: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習2": {
+          "page": 6,
+          "stem_sha256": "29632a4b2b70b89417b68b5a6c9c9fc020cfe4ecefd1dbadbfb534d6d0459e57",
+          "why": "PDF page 6: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題3": {
+          "page": 8,
+          "stem_sha256": "711815e84ad67503e613642a5cfc3feedd8daf82f4cfe8913b57c253fa06f711",
+          "why": "PDF page 8: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "parts": [
+              {
+                "part": 1,
+                "mode": "explanation_reference",
+                "auto_grade": false,
+                "prompt": "說明H為△BCD的外心。"
+              },
+              {
+                "part": 2,
+                "mode": "explanation_reference",
+                "auto_grade": false,
+                "prompt": "說明H為△BCD的重心。"
+              },
+              {
+                "part": 3,
+                "mode": "calculation",
+                "auto_grade": true,
+                "prompt": "求正四面體的高。"
+              }
+            ],
+            "reason": "Subquestions (1) and (2) ask for an explanation; only (3) asks for a calculated length."
+          }
+        },
+        "隨堂練習3": {
+          "page": 8,
+          "stem_sha256": "10d2405e495613df064a2e0e7d82860f81d17e533ae9e7c02e3a6e619dd60e57",
+          "why": "PDF page 8: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題4": {
+          "page": 11,
+          "stem_sha256": "d12b44531a2b80217f6e6d6f6e5c7226f25e4792f55aca26458c35962612f163",
+          "why": "PDF page 11: stem, formulas and figure requirement checked against the matching Word and PDF source.",
+          "response_contract": {
+            "parts": [
+              {
+                "part": 1,
+                "mode": "explanation_reference",
+                "auto_grade": false,
+                "prompt": "說明∠QPR=θ。"
+              },
+              {
+                "part": 2,
+                "mode": "calculation",
+                "auto_grade": true,
+                "prompt": "求θ的度數，四捨五入到整數位。"
+              }
+            ],
+            "reason": "Subquestion (1) asks for an explanation; subquestion (2) asks for the rounded degree measure."
+          }
+        },
+        "隨堂練習4": {
+          "page": 11,
+          "stem_sha256": "b407f1d6dc3ba9798426256d8f1f351b2935978771ae28e2701ade04364ee07b",
+          "why": "PDF page 11: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題5": {
+          "page": 13,
+          "stem_sha256": "063a6027a5e870272a27301fab04fd9cc16e79d93bc95b506f945fa6bd3d9f08",
+          "why": "PDF page 13: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習5": {
+          "page": 13,
+          "stem_sha256": "7b5a55d98b754aea4f9e75b4470f23b37ab8c2d4c96ad291222b9d6c1bf74fce",
+          "why": "PDF page 13: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "例題6": {
+          "page": 14,
+          "stem_sha256": "32bbe65da3d6a796443ec0f096640c58252d516104d80a86dea8d5b0f6c5eec9",
+          "why": "PDF page 14 prints the four choices with circled numbers ①–④; restore those Word EQ overlay numbers in the stem and the selected choice ③ in the solution. Figure is only the given wall illustration.",
+          "problem_text_repair": "如右圖，兩牆面與地板均互相垂直，在牆角有一隻蜘蛛停在P點，注視著從A點沿著直線爬到B點的蟑螂。已知 \\({\\overline{ OP }} =5,\\ {\\overline{ OA }} =15,\\ {\\overline{ OB }} =20\\)，關於整個注視的過程，回答下列問題。\n(1)當蟑螂爬到哪一個位置時，蜘蛛與蟑螂的距離最近？（單選）\n① A點　②\\({\\overline{ AB }}\\) 的中點\n③ O在直線AB上的投影點　④ B點。\n(2)求蜘蛛與蟑螂的最近距離。",
+          "detailed_solution_repair": {
+            "previous_sha256": "c819420ad1bd942a7966d36bab7df02178dbbe233545381c6c507e81d5e03dcc",
+            "text": "(1)過O作△OAB的高\\({\\overline{ OH }}\\)，連接\\({\\overline{ PH }}\\)，如右圖所示。\n因為兩牆面皆與地面垂直，所以它們的交線OP會\t與地面垂直；又\\({\\overline{ OH }} \\bot {\\overline{ AB }}\\)，所以根據三垂線定理，\t得\n\\({\\overline{ PH }} \\bot {\\overline{ AB }}\\)。\n因此當蟑螂爬到\\(H\\)(即O在直線\\(AB\\)上的投影點)\t時，蜘蛛與蟑螂的距離最近。故選③。\n(2)由(1)知，求蜘蛛與蟑螂的最近距離等同於求\\({\\overline{ PH }}\\)的長度。\n在直角三角形OAB中，利用畢氏定理，得\n\\({\\overline{ AB }} =\\sqrt[] { {\\overline{ OA }} ^ { 2 } + {\\overline{ OB }} ^ { 2 } }=\\sqrt[] { 15 ^ { 2 } +20 ^ { 2 } }=25\\)。\n因為直角三角形OAB的面積為\n\\(\\frac { {\\overline{ AB }} \\ ．\\ {\\overline{ OH }} } { 2 }=\\frac { {\\overline{ OA }} \\ ．\\ {\\overline{ OB }} } { 2 }\\)，即\\(\\frac { 25\\times {\\overline{ OH }} } { 2 }=\\frac { 15\\times 20 } { 2 }\\)，\n所以斜邊上的高\\({\\overline{ OH }} =12\\)。在直角三角形OPH中，利用畢氏定理，得\n\\({\\overline{ PH }} =\\sqrt[] { {\\overline{ OH }} ^ { 2 } + {\\overline{ OP }} ^ { 2 } }=\\sqrt[] { 12 ^ { 2 } +5 ^ { 2 } }=13\\)。\n故蜘蛛與蟑螂的最近距離為\\({\\overline{ PH }} =13\\)。"
+          }
+        },
+        "隨堂練習6": {
+          "page": 15,
+          "stem_sha256": "1346152acf71ec0e873b4ab4700b3c440061b931663e5c8f34b59dcff1b893a7",
+          "why": "PDF page 15: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "隨堂練習7": {
+          "page": 17,
+          "stem_sha256": "e4208c369aa4e0a93b980846d78b2db8beb42e6a1e45c35e98330a5822f4143a",
+          "why": "PDF page 17: freehand three-view drawing with the cube artwork and three blank grids. It is independent of example 6 and is kept as an ungraded drawing reference.",
+          "response_contract": {
+            "mode": "drawing_reference",
+            "auto_grade": false,
+            "answer_input_type": "handwriting",
+            "reason": "The student draws the three views by hand on the printed blank grids; keep it as an ungraded reference task."
+          }
+        },
+        "1習題 觀念澄清1": {
+          "page": 18,
+          "stem_sha256": "c6ae2fa3a5e18a6a023c4648ff3c0b0482944786997e6065784e107a938d2c7c",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 觀念澄清2": {
+          "page": 18,
+          "stem_sha256": "50bd729ee96567230d89393afb8ad39d41c804c6a9ea0feb84606b5de454d529",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 觀念澄清3": {
+          "page": 18,
+          "stem_sha256": "906a70486c762b9f482a1eaa2b8a8bacaf3d6000b705b9f4f72920a7826eedcf",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 觀念澄清4": {
+          "page": 18,
+          "stem_sha256": "0799657610b0b0545acd78472b252d12f6bbe10cb7bd3c7f02729d285c96c151",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 觀念澄清5": {
+          "page": 18,
+          "stem_sha256": "1501f0e35376f1ce4c2b070b9e8601f07553aac5c0fbd53ea98a4719ab99b8f6",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 基礎題1": {
+          "page": 18,
+          "stem_sha256": "d1ed5ead2ebe33ec33ff8bd4bb518b4ea017d230e2bcf578c893fa46c5722af0",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 基礎題2": {
+          "page": 18,
+          "stem_sha256": "231863a8c7c2cb7e3ce432f76ab45b83c9b69725f9229ca4497c77eeba6218d2",
+          "why": "PDF page 18: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 基礎題3": {
+          "page": 19,
+          "stem_sha256": "f40c37aeb3109b40a29cd70bda995ec7a0f0eaf26320baba650551f6381e252d",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 基礎題4": {
+          "page": 19,
+          "stem_sha256": "1c0eed6ffc82dc875d31e3e474224ce59392a79270957be5e409b92ce81d3ba5",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 基礎題5": {
+          "page": 19,
+          "stem_sha256": "7ce843f592149e150608893daf12d34286fde7ee55a485c909499aabccafa164",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 進階題6": {
+          "page": 19,
+          "stem_sha256": "9bbd782da2bedbe2128b3dbec9faf731ae72e30b199c94a631f7b625cfa0ca42",
+          "why": "PDF page 19: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 進階題7": {
+          "page": 20,
+          "stem_sha256": "20a5fcf2d0ae11fb72f2b443f0d9b38910231f6bf3c75c5263020660baa09ec3",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 進階題8": {
+          "page": 20,
+          "stem_sha256": "7a97be3a204db8f1f92f5b05c30e49cf4e2db61466b1e7d8cf393cceab7126e8",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        },
+        "1習題 進階題9": {
+          "page": 20,
+          "stem_sha256": "47e231375122c82227aa728c1c7fefaf0521e51efe52421fa9f2945c9019dba0",
+          "why": "PDF page 20: stem, formulas and figure requirement checked against the matching Word and PDF source."
+        }
+      }
     }
   ]
 }
