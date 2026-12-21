@@ -2358,6 +2358,12 @@
         ]
       },
       "verified_stems": {
+          "隨堂練習6": {
+            "page": 11,
+            "stem_sha256": "c8364e28800ec013367ac65853fe8beef20cecef3566dd0acae554c0935250fa",
+          "reviewed_linked_example": "例題4",
+            "why": "The DOCX question and PDF page 11 (printed 156) agree on the midpoint D, both ordered directed vectors, and all three requested vectors. The question's own triangle is in the existing reviewed PDF region."
+          },
         "隨堂練習16": {
           "page": 24,
           "stem_sha256": "08fa4053dd928b9a8ba883519d644fff378962626df87e551820fddeea04f995",
