@@ -131,7 +131,18 @@ Lean SOP §0.2.1 所列的缺圖檢查，以及 Generator 執行失敗後退回�
 4. Manifest 樣板位於 `reports/math4a_unit04_release_candidate/manifest_templates/`。狀態為 `manifest_template_not_installed`，人工審核為 `not_approved`。`gh_VolumeOfParallelepiped` 有 11 個 component，`gh_ThirdOrderDeterminant` 有 24 個 component，合計 35。
 5. `core/gencode/checker_registry.py` 登錄 `math4a_u04_verified_answer_checker`。登錄 checker 不會啟用 domain。
 
-BUNDLE_RESULT_PLACEHOLDER
+候選提交：`5dc6c9ee`。
+
+未核准 bundle 建立在 checkout 之外：`%TEMP%\mathb-4a-u04-inspect\release-bundle-5dc6c9ee`。
+
+標準 preflight 結果為未通過，阻擋項目只有兩項人工審核：
+
+- `human_review_not_approved`
+- `approved_revision_mismatch`
+
+Bundle SHA-256：`280409c2c25344e73613395cb70abfded4ca9d71dd9d3d3edde5be44462d58ec`。
+
+Bundle 包含 35 個 operation、70 個 smoke case 與 2 個 Skill 綁定。發布設定維持 `review_candidate_not_released`，正式發布 runtime 保持關閉。沒有登錄正式核准。
 
 ## 隔離測試
 
