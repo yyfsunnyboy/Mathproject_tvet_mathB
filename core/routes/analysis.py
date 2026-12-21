@@ -1008,7 +1008,12 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
     contract = trusted_question["answer_contract"]
     # Do not treat drawings or table rows as scalar fields.
     if contract.get("checker_key", contract.get("checker")) != "multi_part_answer_checker":
-        return None
+        from core.math3a_u02_candidate_runtime import is_verified_released_question
+
+        if (contract.get("source_checker") != "multi_part_answer_checker"
+                or not is_verified_released_question(trusted_question)):
+            return None
+        contract = dict(contract, checker="multi_part_answer_checker", checker_key="multi_part_answer_checker")
     from core.checkers.multi_part_answer_checker import check_multi_part_answer
 
     correct = trusted_question.get("correct_answer")

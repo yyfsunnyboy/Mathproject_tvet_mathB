@@ -331,7 +331,10 @@ def ai_check_handwriting():
 
     correct_answer = runtime.get("correct_answer", runtime.get("answer"))
 
+    from core.math3a_u02_candidate_runtime import is_verified_released_question
+
     ctx = HandwritingCheckContext(
+        verified_math3a_u02=bool(current_user.is_authenticated and is_verified_released_question(runtime)),
         question_uid=str(runtime.get("question_uid") or ""),
         component_id=str(runtime.get("component_id") or ""),
         skill_id=str(runtime.get("skill_id") or runtime.get("skill") or ""),
@@ -430,6 +433,13 @@ def ai_check_handwriting():
         ctx=ctx,
         ai_result=ai_result,
     )
+    if ctx.verified_math3a_u02 and response.get("completion_state") == "in_progress":
+        from core.routes.analysis import _handwriting_labeled_parts, _handwriting_missing_part_feedback
+
+        fields = _handwriting_labeled_parts(response.get("normalized_answer"), runtime)
+        missing_feedback = _handwriting_missing_part_feedback(fields, runtime)
+        if missing_feedback:
+            response.update(feedback=missing_feedback, completion_feedback_only=True)
     # Pure OCR / AI 檢查辨識不視為 assisted。
     # 學生自行手寫、首次檢查全對 → 後續 /check_answer 可取得 MASTERED。
     # AI 助教提示／診斷（/chat_ai、/analyze_handwriting）才 mark assisted。

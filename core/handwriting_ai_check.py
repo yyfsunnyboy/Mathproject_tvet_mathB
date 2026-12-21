@@ -96,6 +96,7 @@ class HandwritingCheckContext:
     choices: list[Any] | None = None
     rubric: str = ""
     component_id: str = ""
+    verified_math3a_u02: bool = False
 
 
 def _clean_text(value: Any) -> str:
@@ -1329,8 +1330,9 @@ def build_handwriting_check_response(
             or re.fullmatch(r"src_21013(?:4[3-9]|[5-7][0-9])", ctx.component_id)
         )
     )
+    math3a_process_guard = math3a_u01_guard or ctx.verified_math3a_u02
     if (
-        str(ctx.skill_id).startswith("vh_數學B4_") or math3a_u01_guard
+        str(ctx.skill_id).startswith("vh_數學B4_") or math3a_process_guard
     ) and confidence >= LOW_CONFIDENCE_THRESHOLD:
         # Vision can put the actual equation in recognized_latex/raw text
         # while recognized_steps contains only the final line or a summary.
@@ -1436,7 +1438,7 @@ def build_handwriting_check_response(
     final_correct = deterministic_final_answer_check(
         normalized["normalized_answer"], ctx, checker=checker
     )
-    if math3a_u01_guard and verified_arithmetic_error is not None:
+    if math3a_process_guard and verified_arithmetic_error is not None:
         return {
             **normalized,
             "completion_state": "needs_process_revision",

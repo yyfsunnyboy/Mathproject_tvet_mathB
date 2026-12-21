@@ -4124,7 +4124,8 @@ span[style*="粗細"],
             }
             const size = resolveScratchpadCssSize();
             if (typeof layer.setCompactQuestionFigure === 'function') {
-                layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)));
+                layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
+                    || isMath3AU02ReadableComparisonFigure(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
             const bgInfo = layer.shouldRenderBackgroundForPayload(
@@ -6406,6 +6407,16 @@ span[style*="粗細"],
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
         }
 
+        function isMath3AU02ReadableComparisonFigure(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const operation = {2101400: 'm3a_u02_compare_cosine_values', 2101411: 'm3a_u02_worksheet_10_task'}[source];
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(operation && payload.skill_id === 'gh_SineAndCosineFunctionGraphs'
+                && payload.component_id === 'src_' + source && payload.problem_type_id === operation
+                && spec?.kind === 'image' && spec.usage === 'practice_scratchpad_background'
+                && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
+        }
+
         function isMath3AU02CandidateScratchpadFigure(payload) {
             // Isolated V3 trial: only single given calculation figures. Keep the
             // graph bank for select-all and all choice images in question media.
@@ -7938,7 +7949,8 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)) {
+                    if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
+                        || isMath3AU02ReadableComparisonFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -9277,7 +9289,8 @@ span[style*="粗細"],
                 }
                 // Missing fields need completion guidance, not a tutor hint
                 // request that would mark an independently completed item assisted.
-                if (String(cq.skill_id || '').startsWith('vh_數學B4_') && isMultiPartQuestion(cq)) {
+                if (recognition.completion_feedback_only === true
+                    || (String(cq.skill_id || '').startsWith('vh_數學B4_') && isMultiPartQuestion(cq))) {
                     const message = recognition.feedback || '還有小題未寫完，請補齊後再按一次 AI 檢查。';
                     resultDisplay.textContent = message;
                     resultDisplay.className = '';

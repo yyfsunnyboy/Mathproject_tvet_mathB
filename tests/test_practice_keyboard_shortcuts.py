@@ -62,6 +62,8 @@ def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
     const parts = k.splitQuestionShortcuts('vh_test', groups).map(labels);
     console.log(JSON.stringify({
         parts, all: labels(k.getQuestionShortcuts('vh_test', groups)),
+        trigRanking: k.splitQuestionShortcuts('gh_SineAndCosineFunctionGraphs', ['relation', 'coefficients'])[0]
+            .map(key => [key.label, key.plain, k.mathliveLatexToPlain(key.latex)]),
         fractions: ['\\frac27','\\frac2{17}','\\frac{12}7','\\frac{12}{17}'].map(k.mathliveLatexToPlain),
         binomial: k.splitQuestionShortcuts('vh_test', ['binomial']).map(labels),
         percent: k.getQuestionShortcuts('vh_test', ['percent']).map(k1 => [k1.label, k.mathliveLatexToPlain('75'+k1.latex)]),
@@ -76,6 +78,10 @@ def test_keyboard_keeps_related_keys_together_and_preserves_explicit_space():
     assert len(primary) <= 8 and extra
     assert primary.isdisjoint(extra) and primary | extra == set(output["all"])
     assert {"<", ">", "≤", "≥"} <= primary
+    assert output["trigRanking"] == [
+        ["<", "<", "<"], [">", ">", ">"], ["≤", "<=", "<="], ["≥", ">=", ">="],
+        ["a", "a", "a"], ["b", "b", "b"], ["c", "c", "c"], ["d", "d", "d"],
+    ]
     assert output["spaces"] == ["2, 7", "2, 7", "2,7", "2, "]
     assert output["binomial"] == [["x", "y", "x²", "y²", "x³", "x⁴", "x⁵", "(　)²"], []]
     assert output["percent"] == [["%", "75%"]]
@@ -150,3 +156,27 @@ def test_math3a_angle_palette_is_scoped_and_serializes_pi_on_primary_row():
     """
     result = json.loads(subprocess.check_output([node, "-e", code, str(bridge), json.dumps(groups)], encoding="utf8"))
     assert ["π", "pi", "pi"] in result
+
+
+def test_math3a_u02_ranking_has_relation_and_letter_keys_without_leaking_order(monkeypatch):
+    from core import math3a_u02_candidate_runtime as runtime
+    from core.checkers.ordered_inequality_checker import check_ordered_inequality_answer
+
+    monkeypatch.setattr(runtime, "catalog", lambda: {"reviewed_math3a_u02_release": True})
+    question = {
+        "skill_id": "gh_SineAndCosineFunctionGraphs",
+        "problem_type_id": "m3a_u02_cosine_order",
+        "answer_contract": {"checker": "ordered_inequality_checker"},
+        "correct_answer": "b>a>d>c",
+    }
+    for answer in ("b>a>d>c", "c<d<a<b"):
+        assert check_ordered_inequality_answer(answer, question["correct_answer"])
+        public = student_question_payload({**question, "correct_answer": answer})
+        assert public["keyboard_groups"] == ["relation", "coefficients"]
+        assert "correct_answer" not in public
+    assert not check_ordered_inequality_answer("a>b>d>c", question["correct_answer"])
+    assert student_question_payload({**question, "answer_type": "single_choice"})["keyboard_groups"] == []
+    assert student_question_payload({**question, "answer_contract": {"checker": "pi_interval_checker"}})[
+        "keyboard_groups"] == ["angle", "relation", "interval"]
+    assert student_question_payload({**question, "answer_contract": {"checker": "pi_set_checker"}})[
+        "keyboard_groups"] == ["angle", "set_braces"]

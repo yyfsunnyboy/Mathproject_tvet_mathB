@@ -128,6 +128,8 @@ def test_real_chapter_positions_grades_and_single_item_resample(trial):
         q = get(pos)
         assert q["textbook_example_id"] == source_id
         expected = _stored(app, client, q)["correct_answer"]
+        if source_id == 2101411:
+            assert q["keyboard_groups"] == ["relation", "coefficients"]
         if source_id in (2101413, 2101416):
             assert "angle" in q["keyboard_groups"]
             expected = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1)/(\2)", expected).replace(r"\pi", "pi")
@@ -283,3 +285,94 @@ def test_promoted_release_student_entry_without_review_fixture_path(trial, monke
         db.session.commit()
     with app.test_request_context():
         assert runtime.catalog() is None
+
+
+@pytest.mark.parametrize("source_id", (2101388, 2101400, 2101411))
+@pytest.mark.parametrize("released", (False, True))
+def test_comparison_palette_from_skill_entry_and_both_order_directions(trial, source_id, released):
+    app, client, _ = trial
+    app.config["MATH3A_U02_RELEASE_SMOKE"] = released
+    response = client.get("/get_next_question", query_string={
+        "skill": "gh_SineAndCosineFunctionGraphs",
+        "component_id": f"src_{source_id}",
+        "gen_seed": 17,
+    })
+    assert response.status_code == 200, response.get_json()
+    q = response.get_json()
+    assert q["textbook_example_id"] == source_id
+    assert q["keyboard_groups"] == ["relation", "coefficients"]
+    _safe(q)
+    descending = _stored(app, client, q)["correct_answer"]
+    ascending = "<".join(reversed(descending.split(">")))
+    assert not _submit(client, q, descending.replace(">", "<"))["correct"]
+    assert not _submit(client, q, descending.replace(">", ">>", 1))["correct"]
+    assert not _submit(client, q, ">" + descending)["correct"]
+    assert _submit(client, q, descending)["correct"]
+    renewed = client.get("/get_next_question", query_string={
+        "skill": q["skill_id"], "component_id": f"src_{source_id}", "gen_seed": 17,
+    }).get_json()
+    assert _submit(client, renewed, ascending)["correct"]
+
+
+
+def test_released_oscilloscope_ocr_partial_feedback_and_wrong_process_guard(trial, monkeypatch):
+    import base64
+    from io import BytesIO
+    from PIL import Image, ImageDraw
+
+    from core.routes import adaptive_api, analysis
+    from models import PracticeAttempt, db
+
+    app, client, _ = trial
+    app.config["MATH3A_U02_RELEASE_SMOKE"] = True
+    response = client.get("/get_next_question", query_string={
+        "skill": "gh_SineAndCosineFunctionGraphs", "component_id": "src_2101414", "gen_seed": 17,
+    })
+    assert response.status_code == 200, response.get_json()
+    q = response.get_json()
+    assert q["textbook_example_id"] == 2101414 and "0.025" in q["question_text"]
+    assert q["image_base64"].startswith("data:image/png;base64,")
+    # Visible graph peak ±12, five grid spacings per cycle and 0.025 s/grid:
+    # T=1/8 s, angular frequency b=16π, rotational frequency 8/s.
+    full = {"a": "12", "b": "16*pi", "rps": "8"}
+    one_line = Image.new("RGB", (280, 120), "white")
+    ImageDraw.Draw(one_line).line((15, 45, 222, 52), fill="black", width=5)
+    buf = BytesIO()
+    one_line.save(buf, format="PNG")
+    image = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+
+    def recognize(values, *, wrong_step=False):
+        monkeypatch.setattr(adaptive_api, "_call_ai_handwriting_checker", lambda *_: {
+            "mode": "solution_with_steps" if wrong_step else "final_answer_only",
+            "confidence": .98,
+            "recognized_answer": values,
+            "recognized_steps": ["2+2=5"] if wrong_step else [],
+            "process_correct": True,
+        })
+        reply = client.post("/api/practice/ai-check-handwriting", json={
+            "question_uid": q["question_uid"], "image_base64": image,
+            "skill_id": "client_cannot_spoof_skill",
+        })
+        assert reply.status_code == 200, reply.get_json()
+        return reply.get_json()
+
+    def no_external_model(*args, **kwargs):
+        pytest.fail("missing-field explanation must remain deterministic")
+
+    monkeypatch.setattr(analysis, "call_ai", no_external_model)
+    monkeypatch.setattr(analysis, "call_google_model", no_external_model)
+    partial = recognize({"a": "12", "b": "16*pi"})
+    assert partial["completion_state"] == "in_progress"
+    assert not partial["is_correct"] and not partial["should_record_attempt"]
+    assert partial["completion_feedback_only"] is True
+    assert "圈數" in partial["feedback"]
+    assert "16" not in partial["feedback"]
+    conflict = recognize(full, wrong_step=True)
+    assert conflict["completion_state"] == "needs_process_revision"
+    assert conflict["final_answer_correct"] is True and not conflict["should_record_attempt"]
+    assert conflict["error_type"] == "arithmetic"
+    corrected = recognize(full)
+    assert corrected["completion_state"] == "completed" and corrected["is_correct"]
+    assert corrected["should_record_attempt"]
+    with app.app_context():
+        assert db.session.query(PracticeAttempt).count() == 0

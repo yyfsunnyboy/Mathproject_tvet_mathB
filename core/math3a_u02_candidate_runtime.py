@@ -1,5 +1,6 @@
 """Staged U02 routing, with a live-pinned reviewed release and an isolated fixture path."""
 import json
+import re
 from hashlib import sha256
 from pathlib import Path
 from tempfile import gettempdir
@@ -160,8 +161,35 @@ def is_question(question):
             and str(question.get("problem_type_id", "")).startswith("m3a_u02_"))
 
 
+def is_verified_released_question(question):
+    """Check the authoritative stored operation, not client or OCR metadata."""
+    if not is_question(question):
+        return False
+    profile = catalog()
+    if not (profile and profile.get("reviewed_math3a_u02_release")):
+        return False
+    from core.domain.promoted.math3a_u02_trig_graphs.domain import PINS, planned_type
+
+    sid = question.get("textbook_example_id")
+    pin = PINS["sources"].get(str(sid))
+    ac = question.get("answer_contract") or {}
+    return bool(type(sid) is int and pin and pin["skill"] == question.get("skill_id")
+                and question.get("component_id") == f"src_{sid}"
+                and question.get("problem_type_id") == planned_type(sid)
+                and ac.get("checker_key") == "math3a_u02_verified_answer_checker")
+
+
 def grade(question, submitted):
     profile = catalog()
+    if profile and question.get("textbook_example_id") in {2101388, 2101400, 2101411}:
+        # The shared ranking checker strips empty terms. U02 requires a
+        # complete chain, so malformed separators must not earn mastery.
+        from core.checkers.math_input_normalization import latex_to_plain
+        shape = re.fullmatch(r"[a-d]([<>])[a-d]\1[a-d]\1[a-d]",
+                             re.sub(r"\s+", "", latex_to_plain(submitted))) if (
+                                 isinstance(submitted, str) and len(submitted) <= 256) else None
+        if shape is None:
+            return {"correct": False, "status": "incorrect"}
     if profile and profile.get("reviewed_math3a_u02_release"):
         from core.domain.promoted.math3a_u02_trig_graphs.domain import grade_verified
         try:

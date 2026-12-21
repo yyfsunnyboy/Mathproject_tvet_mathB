@@ -63,7 +63,11 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if _response_modes(question, contract) & _NO_KEYBOARD or question.get("graded") is False:
             return []
         # Chosen by answer format (not values or endpoint direction).
-        checkers = {contract.get("checker"), *(p.get("checker") for p in contract.get("parts") or ())}
+        checkers = {contract.get("checker"), contract.get("source_checker"),
+                    *(p.get("checker") for p in contract.get("parts") or ())}
+        if "ordered_inequality_checker" in checkers:
+            # Keep both directions and all four operands on the first page.
+            return ["relation", "coefficients"]
         groups = ["angle"]
         if "pi_interval_checker" in checkers:
             groups.extend(("relation", "interval"))
