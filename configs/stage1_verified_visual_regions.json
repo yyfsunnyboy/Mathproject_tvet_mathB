@@ -6582,6 +6582,97 @@
           }
         }
       }
+    },
+    {
+      "pdf_sha256": "3eaa06f67c8dc33415995c787c2766644020da2725846bfe1c2b201ca86cb05c",
+      "docx_sha256": "49204bdcd15a1bc6b775736b6ed7cf2d41b1f90344abae8bf0beca8d2b26ae7c",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "數學4A",
+      "chapter": "單元9 矩陣的運算",
+      "section": "9.矩陣的運算",
+      "publisher": "longteng",
+      "verified_by": "Independent Math4A U09 Word/PDF source audit",
+      "verified_on": "2026-12-22",
+      "require_exact_visual_stem": true,
+      "regions": {},
+      "verified_stems": {
+        "例題2": {
+          "page": 3,
+          "stem_sha256": "eb896f33437b046074da4a170f1315756f25cc6c4085f04d63a6e1ceffb59a17",
+          "why": "p3 矩陣相等，a=5、b=-2、c=-4、d=2，含零係數，PDF拆行不代表原文缺失。"
+        },
+        "隨堂練習3": {
+          "page": 4,
+          "stem_sha256": "003b665a2c8e7ec94eb31b08b18c9e6a26da52e8413537cb3493b6a6f1d480b2",
+          "why": "p4 四個方程的四位置一致，a=1、b=2、c=3、d=2。此題給定完整，可單獨作答。",
+          "reviewed_linked_example": "例題2"
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "26cc5062580340c57929732926f98c8ac4e42c3f5dee7f1c83a309f0fe9be363",
+          "why": "p5 A/B 皆 2×3，含 A 的0及 B 的−1；S4承此兩組資料而非補充資料表。"
+        },
+        "隨堂練習6": {
+          "page": 9,
+          "stem_sha256": "47639c8ac395802268ddeaf777e0e35dace4fbeb3e6e8d5ff6667c28185e2719",
+          "why": "p9 原矩陣為 3×2，左側 X−A 非 X+A。"
+        },
+        "9習題 基礎題2": {
+          "page": 31,
+          "stem_sha256": "15bae5f8fa911e5b5e65f64a1ba0ac42886e28b4dbc4af471f2e149096bc0585",
+          "why": "p31 原陣列係數的位置為第一列 a+b,c，第二列 d,a−b。"
+        },
+        "9習題 基礎題6": {
+          "page": 32,
+          "stem_sha256": "20f73d62fb4db1accaeaea07d75ebda92edda7b847f4944fda5fc26026388ca3",
+          "why": "p32 三個二階矩陣與原式 AC+BC 一致；不能把C移到左側。"
+        },
+        "隨堂練習12": {
+          "page": 19,
+          "stem_sha256": "fbd3aa2fa7d245a3f354d60501a6ca35758b4d9feed4b4c32864ada3014c2547",
+          "why": "p19 兩個二階矩陣給定完整、保留正負與順序，只求 AB。"
+        },
+        "隨堂練習13": {
+          "page": 19,
+          "stem_sha256": "0ab52d6d2ec5606ad4c9b05ba78a7cb0435930d9c5a3a8be756f972eab5d74c1",
+          "why": "p19 兩非零矩陣完整，驗 AB=零矩陣，沒有必要的題面附圖。"
+        },
+        "隨堂練習1": {
+          "page": 2,
+          "stem_sha256": "dc90b9821aa87dd7077af53fbec0e00074a81eddd16187076de81814fa6a228d",
+          "why": "例題1前的獨立多選，不是承題。",
+          "reviewed_linked_example": null
+        },
+        "隨堂練習16": {
+          "page": 24,
+          "stem_sha256": "3c82d8a4bc384ae60cfb6fd9f1be0a5aa490bc8379023bbf5a626f7132360f51",
+          "why": "在二階反方陣節、例題15之前；題面已給 A、B，不屬乘法例題14。",
+          "reviewed_linked_example": null
+        },
+        "隨堂練習4": {
+          "page": 5,
+          "stem_sha256": "c1669f3d0371a126a761996d2fb3ee14d9974e52fbe315efe0755518bbfc907b",
+          "why": "保留承題的同一組已知矩陣，重述給定讓 Skill 可獨立出題；未寫入所求矩陣。",
+          "problem_text_repair": "已知矩陣 \\(A=\\left[ \\begin{array}{ccc} 3 & -2 & 1 \\\\ 2 & 5 & 0 \\end{array} \\right],\\ B=\\left[ \\begin{array}{ccc} 4 & 5 & 2 \\\\ 3 & -1 & 1 \\end{array} \\right]\\)，求 \\(B+A\\)。",
+          "reviewed_linked_example": "例題3",
+          "stem_repair_resolves_dependency": true
+        },
+        "隨堂練習11": {
+          "page": 18,
+          "stem_sha256": "2594159ae220a551e7e437d2e13b753cd48f0bf61760317f8a01829daadfeb13",
+          "why": "保留承題的同一組已知矩陣，重述給定讓 Skill 可獨立出題；未寫入所求矩陣。",
+          "problem_text_repair": "給定矩陣 \\(A=\\left[ \\begin{array}{cc} 5 & -2 \\\\ -1 & 1 \\end{array} \\right],\\ B=\\left[ \\begin{array}{cc} -2 & 2 \\\\ 1 & -1 \\end{array} \\right],\\ C=\\left[ \\begin{array}{cc} 3 & 4 \\\\ 2 & 1 \\end{array} \\right]\\)。判斷 \\((A+B)C\\) 與 \\(AC+BC\\) 是否相等。",
+          "reviewed_linked_example": "例題10",
+          "stem_repair_resolves_dependency": true
+        },
+        "9習題 進階題14": {
+          "page": 34,
+          "stem_sha256": "30ac1e04330a94471974139534d2e41832a8248e42efaa262215c13ad57c494f",
+          "why": "按 p34 復原第(1)問與全部第(2)問；第二因子依原頁是上列 a,c、下列 b,d。",
+          "problem_text_repair": "(1) 已知二階方陣A滿足\n\\(A\\left[ \\begin{array}{c} 7 \\\\ 3 \\end{array} \\right]=\\left[ \\begin{array}{c} 2 \\\\ 1 \\end{array} \\right]\\) 且 \\(A\\left[ \\begin{array}{c} 9 \\\\ 4 \\end{array} \\right]=\\left[ \\begin{array}{c} 1 \\\\ 5 \\end{array} \\right]\\)，求 \\(A\\)。\n(2) 承第一小題，已知 \\(A=\\left[\\begin{array}{cc}2&1\\\\1&5\\end{array}\\right]\\left[\\begin{array}{cc}a&c\\\\b&d\\end{array}\\right]\\)，求 \\(a,b,c,d\\) 的值。"
+        }
+      }
     }
   ]
 }
