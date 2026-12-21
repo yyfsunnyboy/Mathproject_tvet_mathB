@@ -190,6 +190,9 @@ def num_part(key, label, value):
 
 
 def solutions(values, label, dimension=3):
+    values = tuple(tuple(value) for value in values)
+    if len(values) != 2 or len(set(values)) != 2:
+        raise ValueError("Expected exactly two distinct coordinate solutions")
     return [
         _part(f"solution{index}", f"{label}（第{index}個解）", point(value), "vector",
               dimension=dimension, unordered_group="solutions")
@@ -787,7 +790,7 @@ def _variant(key, seed):
         a, dx, dy, dz, size = pick(seed, key, [
             ((0, 1, 2), 2, 2, 1, 3),
             ((1, -1, 0), 1, 2, 2, 3),
-            ((2, 0, 1), 3, 4, 0, 5),
+            ((2, 0, 1), 3, 4, 12, 13),
             ((-1, 2, 3), 2, 6, 3, 7),
         ])
         b = (a[0] + dx, a[1] + dy, "z")

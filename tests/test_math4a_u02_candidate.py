@@ -183,6 +183,13 @@ def test_q3_variants_keep_double_distance_and_two_integer_solutions(binding):
     assert len(seen) == 6
 
 
+def test_all_two_solution_variants_are_distinct():
+    for key in ("q3", "q4", "q8"):
+        for seed in range(1, 41):
+            _stem, parts, _solution, _figure, _reference = src._variant(key, seed)
+            assert len(parts) == 2 and len({p["answer"] for p in parts}) == 2, (key, seed)
+
+
 def test_pr3_keeps_confirmed_equilateral_prototype(binding):
     source = (ROOT / "agent_domains_candidate/math4a_u02_space_vector_coordinates/source_contracts.py").read_text(encoding="utf-8")
     assert "add((3, 0, 1), shift)" in source
