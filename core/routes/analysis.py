@@ -1016,21 +1016,23 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
         contract = dict(contract, checker="multi_part_answer_checker", checker_key="multi_part_answer_checker")
     from core.checkers.multi_part_answer_checker import check_multi_part_answer
 
-    correct = trusted_question.get("correct_answer")
-    if correct in (None, ""):
-        correct = trusted_question.get("answer")
-    verdict = check_multi_part_answer(
-        {key: value for key, _, _, value in fields},
-        correct,
-        answer_contract=contract,
-        payload=trusted_question,
-    )
-    rows = verdict["per_part_results"]
-    if len(rows) != len(fields) or any(
-        row["reason"] not in {"correct", "missing_part", "incorrect"}
-        or row.get("expected_answer") in (None, "", "[expected_drawing_spec]")
-        for row in rows
-    ):
+    from core.math3a_u03_candidate_runtime import grade as grade_u03, is_verified_question as is_u03
+
+    submitted = {key: value for key, _, _, value in fields}
+    if is_u03(trusted_question):
+        verdict = grade_u03(trusted_question, submitted)
+        if verdict is None:
+            return None
+        rows = verdict["per_part_results"]
+    else:
+        correct = trusted_question.get("correct_answer")
+        if correct in (None, ""):
+            correct = trusted_question.get("answer")
+        verdict = check_multi_part_answer(submitted, correct, answer_contract=contract, payload=trusted_question)
+        rows = verdict["per_part_results"]
+        if any(row.get("expected_answer") in (None, "", "[expected_drawing_spec]") for row in rows):
+            return None
+    if len(rows) != len(fields) or any(row["reason"] not in {"correct", "missing_part", "incorrect"} for row in rows):
         return None
 
     def describe(keys):
@@ -1901,6 +1903,27 @@ def _math3a_u01_tutor_answers(question):
     )
 
 
+def _math3a_u03_tutor_answers(question):
+    """Read multipart expected values only from verified candidate questions."""
+    from core.math3a_u03_candidate_runtime import is_verified_question
+
+    if not is_verified_question(question):
+        return ()
+    expected = question.get("correct_answer")
+    if not isinstance(expected, dict):
+        return ()
+    collected = []
+    for part in (question.get("answer_contract") or {}).get("parts") or ():
+        if part.get("checker") == "choice_label_checker":
+            continue
+        value = expected.get(part.get("key"))
+        if isinstance(value, (list, tuple)):
+            collected.extend(str(item) for item in value if isinstance(item, (str, int, float)))
+        elif isinstance(value, (str, int, float)) and not isinstance(value, bool):
+            collected.append(str(value))
+    return tuple(collected)
+
+
 def _tutor_exposes_part(text, answers, *, student_work="", require_marker=True):
     return any(
         find_answer_disclosure(
@@ -2058,7 +2081,7 @@ def chat_ai():
     correct_answer = _handwriting_expected_answer(trusted_question)
     teaching_round = current_teaching_round(requested_question_uid)
     scoped_answers = () if full_solution_allowed(teaching_round, classify_tutor_intent(user_question)) else (
-        _math3a_u01_tutor_answers(trusted_question)
+        _math3a_u01_tutor_answers(trusted_question) or _math3a_u03_tutor_answers(trusted_question)
     )
     conversation_context = format_ai_context_for_prompt(requested_question_uid)
     from core.ai_conversation_context import get_context as get_ai_context

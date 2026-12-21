@@ -74,6 +74,20 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if "pi_set_checker" in checkers:
             groups.append("set_braces")
         return groups
+    from core.math3a_u03_candidate_runtime import catalog as u03_catalog, is_question as is_u03
+
+    if is_u03(question) and u03_catalog():
+        contract = question.get("answer_contract") or {}
+        if _response_modes(question, contract) & _NO_KEYBOARD:
+            return []
+        checkers = {contract.get("checker"), *(p.get("checker") for p in contract.get("parts") or ())}
+        if (question.get("component_id") == "src_2101453"
+                and question.get("problem_type_id") == "m3a_u03_worksheet_18_task"):
+            # The symbolic tangent subpart needs tan and theta on the first row.
+            return ["trig", "angle", "nth_root"]
+        if "angle_set_checker" in checkers:
+            return ["angle", "set_braces", "nth_root"]
+        return ["angle", "nth_root"]
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

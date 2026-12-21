@@ -353,7 +353,9 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
     session["current_textbook_example_id"] = _small_session_value(stored.get("textbook_example_id", ""))
     from core.math3a_u02_candidate_runtime import is_question as is_u02
 
-    if is_u02(stored):
+    from core.math3a_u03_candidate_runtime import is_question as is_u03
+
+    if is_u02(stored) or is_u03(stored):
         # The signed Flask cookie is visible to its holder, not encrypted.
         session.pop("current_answer", None)
     else:

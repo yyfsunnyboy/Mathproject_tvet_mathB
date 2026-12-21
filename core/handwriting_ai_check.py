@@ -97,6 +97,7 @@ class HandwritingCheckContext:
     rubric: str = ""
     component_id: str = ""
     verified_math3a_u02: bool = False
+    verified_math3a_u03_grader: Callable[[Any], bool | None] | None = None
 
 
 def _clean_text(value: Any) -> str:
@@ -1071,6 +1072,8 @@ def deterministic_final_answer_check(
     expected = ctx.correct_answer if ctx.correct_answer not in (None, "") else ctx.semantic_answer
     if expected in (None, "") or not _clean_text(recognized_answer):
         return None
+    if ctx.verified_math3a_u03_grader is not None:
+        return ctx.verified_math3a_u03_grader(recognized_answer)
     if checker is None:
         from core.gencode.runtime_skill_wrapper import check_answer as checker
 
@@ -1330,7 +1333,7 @@ def build_handwriting_check_response(
             or re.fullmatch(r"src_21013(?:4[3-9]|[5-7][0-9])", ctx.component_id)
         )
     )
-    math3a_process_guard = math3a_u01_guard or ctx.verified_math3a_u02
+    math3a_process_guard = math3a_u01_guard or ctx.verified_math3a_u02 or ctx.verified_math3a_u03_grader is not None
     if (
         str(ctx.skill_id).startswith("vh_數學B4_") or math3a_process_guard
     ) and confidence >= LOW_CONFIDENCE_THRESHOLD:

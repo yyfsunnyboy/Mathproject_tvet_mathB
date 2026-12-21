@@ -1751,6 +1751,13 @@
             }
         }
 
+        #question-media-container .math3a-u03-compact-choice-figure img {
+            width: auto;
+            min-width: 0;
+            max-width: 100%;
+            height: auto;
+        }
+
         #question-choices {
             width: 100%;
             max-width: 100%;
@@ -6434,6 +6441,18 @@ span[style*="粗細"],
                 && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
         }
 
+        function isMath3AU03CandidateScratchpadFigure(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(payload?.source_kind === 'gencode_candidate'
+                && payload.component_id === 'src_' + source
+                && /^m3a_u03_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
+                && spec?.kind === 'image' && spec.usage === 'practice_scratchpad_background'
+                && spec.placement === 'stem_with_handwriting' && spec.handwriting_allowed === true
+                && !isChoiceQuestionPayload(payload)
+                && getScratchpadBackgroundLayer()?.extractImagesFromPayload(payload)?.length === 1);
+        }
+
         function renderB4ReadingFigure(payload, allowGeneralHighChoiceGallery = false) {
             const skill = String(payload && payload.skill_id || '');
             const host = document.getElementById('question-media-container');
@@ -6449,6 +6468,11 @@ span[style*="粗細"],
                 : kind === 'polygon' ? '題目用正多邊形' : '題目圖表';
             const wrap = document.createElement('div');
             wrap.className = 'question-visual b4-reading-figure';
+            if (payload.source_kind === 'gencode_candidate'
+                && payload.component_id === 'src_2101428'
+                && payload.problem_type_id === 'm3a_u03_worksheet_15_task') {
+                wrap.classList.add('math3a-u03-compact-choice-figure');
+            }
             host.appendChild(wrap);
             const previousDisplay = host.style.display;
             host.style.display = 'block';
@@ -7950,7 +7974,7 @@ span[style*="粗細"],
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
-                        || isMath3AU02ReadableComparisonFigure(data)) {
+                        || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03CandidateScratchpadFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -7969,7 +7993,10 @@ span[style*="粗細"],
                         if (renderQuestionDiagramSpec(data)) saveState();
                         else applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then(saveState);
                     } else {
-                        const figureVisible = renderB4ReadingFigure(data, ghLayout);
+                        const unit3Stem = data.source_kind === 'gencode_candidate'
+                            && /^m3a_u03_[a-z0-9_]+$/.test(String(data.problem_type_id || ''))
+                            && ghSpec?.kind === 'image' && ghSpec.placement === 'stem';
+                        const figureVisible = renderB4ReadingFigure(data, ghLayout || unit3Stem);
                         if (tableVisible || figureVisible || renderQuestionDiagramSpec(data)) {
                             saveState();
                         } else {

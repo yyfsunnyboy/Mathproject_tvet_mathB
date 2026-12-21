@@ -349,6 +349,11 @@ def _catalog():
 def general_high_chapter_preview(volume: str, chapter: str):
     from core.math3a_u02_candidate_runtime import catalog as math3a_u02_catalog
 
+    from core.math3a_u03_candidate_runtime import catalog as math3a_u03_catalog
+
+    candidate = math3a_u03_catalog()
+    if candidate and (volume, chapter) == (candidate["volume"], candidate["unit"]):
+        return candidate
     candidate = math3a_u02_catalog()
     if candidate and (volume, chapter) == (candidate["volume"], candidate["unit"]):
         return candidate
@@ -368,6 +373,11 @@ def checked_general_high_worksheet(unit):
     rows = TextbookExample.query.filter_by(
         source_curriculum=unit["curriculum"], source_volume=unit["volume"], source_chapter=unit["unit"]
     ).all()
+    if unit.get("isolated_math3a_u03_candidate"):
+        from core.math3a_u03_candidate_runtime import catalog
+        if catalog() is not unit:
+            raise ValueError("Unverified isolated Math3A U03 workbook")
+        return tuple(unit["worksheet"])
     if unit.get("isolated_math3a_u02_candidate"):
         from core.math3a_u02_candidate_runtime import catalog
         if catalog() is not unit:
@@ -451,6 +461,10 @@ def general_high_preview_enabled(skill_id: str) -> bool:
         return False
     from core.math3a_u02_candidate_runtime import SKILLS, staged
 
+    from core.math3a_u03_candidate_runtime import staged as staged_u03
+
+    if staged_u03(skill_id)[0]:
+        return True
     if skill_id in SKILLS and staged(skill_id)[0]:
         return True
     entry = _catalog().get(skill_id)
@@ -599,6 +613,10 @@ def general_high_stage_routes(skill_id: str):
         return {}
     from core.math3a_u02_candidate_runtime import SKILLS, staged
 
+    from core.math3a_u03_candidate_runtime import staged as staged_u03
+
+    if trial_routes := staged_u03(skill_id)[0]:
+        return trial_routes
     if skill_id in SKILLS and (trial_routes := staged(skill_id)[0]):
         return trial_routes
     routes = dict(_validated_routes(skill_id)[0])
@@ -619,6 +637,10 @@ def general_high_stage_generator_type(skill_id: str, mastery_type: str) -> str:
             return heron.OPERATION
     from core.math3a_u02_candidate_runtime import SKILLS, staged
 
+    from core.math3a_u03_candidate_runtime import staged as staged_u03
+
+    if operations := staged_u03(skill_id)[1]:
+        return operations.get(mastery_type, mastery_type)
     if skill_id in SKILLS and (operations := staged(skill_id)[1]):
         return operations.get(mastery_type, mastery_type)
     return _validated_routes(skill_id)[1].get(mastery_type, mastery_type)
