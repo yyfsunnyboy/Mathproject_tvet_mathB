@@ -37,6 +37,17 @@
                 checker: String(part.checker || part.checker_key || ""),
                 expected_answer: part.expected_answer == null ? "" : String(part.expected_answer),
                 answer_order: part.answer_order == null ? index : part.answer_order,
+                ...(String(cq.problem_type_id || "").startsWith("m4a_u09_") ? {
+                    role: part.role || "",
+                    matrix_group: part.matrix_group || "",
+                    matrix_label: part.matrix_label || "",
+                    matrix_rows: part.matrix_rows,
+                    matrix_cols: part.matrix_cols,
+                    matrix_row: part.matrix_row,
+                    matrix_col: part.matrix_col,
+                    availability_group: part.availability_group || "",
+                    hidden_when_unavailable: part.hidden_when_unavailable === true,
+                } : {}),
             }));
         if (fromParts.length > 0) return fromParts;
         const subqs = Array.isArray(cq.subquestions) ? cq.subquestions : [];
@@ -431,7 +442,106 @@
         } else {
             parts.forEach((part, index) => appendPartField(container, part, index, "", singleAnswer));
         }
+        if (String((payload && payload.problem_type_id) || "").startsWith("m4a_u09_")) {
+            layoutMatrixGrids(container, parts);
+        }
         return { fields: parts, groups };
+    }
+
+    // Math4A unit 9: place each matrix entry in a native grid by its row and column.
+    // Every cell keeps its own input and field key, so moving between cells cannot overwrite another cell.
+    function layoutMatrixGrids(container, parts) {
+        const groups = new Map();
+        parts.forEach((part) => {
+            if (part.role !== "matrix_cell" || !part.matrix_group) return;
+            if (!groups.has(part.matrix_group)) groups.set(part.matrix_group, []);
+            groups.get(part.matrix_group).push(part);
+        });
+        groups.forEach((cells, group) => {
+            const rows = Number(cells[0].matrix_rows);
+            const cols = Number(cells[0].matrix_cols);
+            if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows * cols !== cells.length) return;
+            const inputs = cells.map((cell) => container.querySelector(
+                `.multi-part-input[data-field-key="${String(cell.key).replace(/"/g, '\\"')}"]`
+            ));
+            if (inputs.some((input) => !input)) return;
+            const firstRow = inputs[0].closest(".multi-part-row");
+            if (!firstRow || !firstRow.parentNode) return;
+            const label = String(cells[0].matrix_label || group);
+            const wrap = document.createElement("div");
+            wrap.className = "m4a-u09-matrix";
+            wrap.dataset.matrixGroup = group;
+            wrap.setAttribute("role", "group");
+            wrap.setAttribute("aria-label", `${label}，${rows} 列 ${cols} 行`);
+            const caption = document.createElement("div");
+            caption.className = "m4a-u09-matrix-label";
+            caption.textContent = `${label} =（${rows}×${cols}）`;
+            const frame = document.createElement("div");
+            frame.className = "m4a-u09-matrix-frame";
+            const grid = document.createElement("div");
+            grid.className = "m4a-u09-matrix-grid";
+            grid.style.gridTemplateColumns = `repeat(${cols}, minmax(3.4rem, 1fr))`;
+            const ordered = cells.slice().sort((a, b) => (a.matrix_row - b.matrix_row) || (a.matrix_col - b.matrix_col));
+            ordered.forEach((cell) => {
+                const input = inputs[cells.indexOf(cell)];
+                const holder = document.createElement("div");
+                holder.className = "m4a-u09-matrix-cell";
+                holder.dataset.row = String(cell.matrix_row);
+                holder.dataset.col = String(cell.matrix_col);
+                input.setAttribute("aria-label", `${label} 第${cell.matrix_row}列第${cell.matrix_col}行`);
+                input.setAttribute("inputmode", "text");
+                input.dataset.matrixRow = String(cell.matrix_row);
+                input.dataset.matrixCol = String(cell.matrix_col);
+                holder.appendChild(input);
+                grid.appendChild(holder);
+            });
+            frame.appendChild(grid);
+            wrap.append(caption, frame);
+            firstRow.parentNode.insertBefore(wrap, firstRow);
+            inputs.forEach((input) => {
+                const row = input.closest(".multi-part-row");
+                if (row && row.parentNode && !wrap.contains(row)) row.parentNode.removeChild(row);
+            });
+        });
+        parts.filter((part) => part.role === "status" && part.availability_group).forEach((part) => {
+            const select = container.querySelector(`select.multi-part-input[data-field-key="${part.key}"]`);
+            if (!select) return;
+            select.dataset.availabilityGroup = part.availability_group;
+        });
+    }
+
+    function configureMatrixAvailability(container) {
+        if (!container) return;
+        container.querySelectorAll("select[data-availability-group]").forEach((select) => {
+            const group = select.dataset.availabilityGroup;
+            const grid = Array.from(container.querySelectorAll(".m4a-u09-matrix"))
+                .find((node) => node.dataset.matrixGroup === group);
+            const unavailable = new Set(["沒有意義", "無意義", "不可乘", "不能相乘", "沒有反方陣", "無反方陣", "不存在", "奇異"]);
+            const update = () => {
+                if (grid) grid.hidden = unavailable.has(select.value);
+            };
+            select.addEventListener("change", update);
+            update();
+        });
+    }
+
+    function matrixAnswerComplete(payload, answers, container) {
+        const parts = ((payload && payload.answer_contract) || {}).parts || [];
+        const unavailable = new Set(["沒有意義", "無意義", "不可乘", "不能相乘", "沒有反方陣", "無反方陣", "不存在", "奇異"]);
+        const hiddenGroups = new Set(parts
+            .filter((part) => part.role === "status" && unavailable.has(String(answers[part.key] || "").trim()))
+            .map((part) => part.availability_group));
+        return parts.every((part) => {
+            const value = String(answers[part.key] == null ? "" : answers[part.key]).trim();
+            if (part.role === "matrix_cell" && hiddenGroups.has(part.availability_group)) return true;
+            if (part.role === "status" && part.optional_when_filled && !value) {
+                const cells = parts.filter((cell) => cell.role === "matrix_cell" && cell.matrix_group === part.matrix_group);
+                return cells.length > 0 && cells.every((cell) => String(answers[cell.key] || "").trim());
+            }
+            if (part.checker === "multi_choice") return value.length > 0;
+            return value.length > 0;
+        });
+    }
     }
 
     // The answer strip wraps naturally, but a submit button that lands alone on
@@ -519,5 +629,7 @@
         mathSafeLabel,
         figureSlotDisplayLabel,
         fitAnswerStrip,
+        configureMatrixAvailability,
+        matrixAnswerComplete,
     };
 }));

@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_MatrixMeaningAndEquality",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2102033",
+      "textbook_example_id": 2102033,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_order_and_entry_selection",
+      "domain_operation": "m4a_u09_matrix_order_and_entry_selection",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102033/generate.py"
+    },
+    {
+      "component_id": "src_2102031",
+      "textbook_example_id": 2102031,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_from_entry_formula",
+      "domain_operation": "m4a_u09_matrix_from_entry_formula",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102031/generate.py"
+    },
+    {
+      "component_id": "src_2102034",
+      "textbook_example_id": 2102034,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_from_entry_formula",
+      "domain_operation": "m4a_u09_matrix_from_entry_formula",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102034/generate.py"
+    },
+    {
+      "component_id": "src_2102032",
+      "textbook_example_id": 2102032,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_equality_corresponding_entries",
+      "domain_operation": "m4a_u09_matrix_equality_corresponding_entries",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102032/generate.py"
+    },
+    {
+      "component_id": "src_2102035",
+      "textbook_example_id": 2102035,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_equality_simultaneous_unknowns",
+      "domain_operation": "m4a_u09_matrix_equality_simultaneous_unknowns",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102035/generate.py"
+    },
+    {
+      "component_id": "src_2102036",
+      "textbook_example_id": 2102036,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_matrix_from_entry_formula",
+      "domain_operation": "m4a_u09_assessment_matrix_from_entry_formula",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102036/generate.py"
+    },
+    {
+      "component_id": "src_2102037",
+      "textbook_example_id": 2102037,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_matrix_equality_unknowns",
+      "domain_operation": "m4a_u09_assessment_matrix_equality_unknowns",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102037/generate.py"
+    }
+  ]
+}

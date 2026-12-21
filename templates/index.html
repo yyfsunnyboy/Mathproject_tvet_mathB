@@ -2306,7 +2306,8 @@
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=math2-readable-polar-3"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-9-symbolic-remainder"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-10-m4a-u09-matrix"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-b1-steps-20261217"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
@@ -6811,6 +6812,20 @@ span[style*="粗細"],
                         && ['math4a_u08_source_contract', 'math4a_u08_verified_answer_checker'].includes(checker))));
         }
 
+        function isVerifiedMath4AU09Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            return Boolean(['gh_MatrixMeaningAndEquality', 'gh_MatrixAdditionSubtractionScalarMultiplication',
+                    'gh_MatrixMultiplication', 'gh_InverseOfSecondOrderMatrix'].includes(payload?.skill_id)
+                && Number.isInteger(source) && source >= 2102031 && source <= 2102084
+                && payload.component_id === 'src_' + source
+                && /^m4a_u09_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
+                && ((payload.source_kind === 'gencode_isolated_candidate'
+                        && checker === 'math4a_u09_source_contract')
+                    || (payload.source_kind === 'gencode_promoted'
+                        && ['math4a_u09_source_contract', 'math4a_u09_verified_answer_checker'].includes(checker))));
+        }
+
         function isMath4AU08WritableGivenFigure(payload) {
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
             return Boolean(isVerifiedMath4AU08Payload(payload)
@@ -6871,7 +6886,7 @@ span[style*="粗細"],
         function math3ALiteralNativeChoicePart(payload) {
             if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
                     && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload) && !isVerifiedMath3AU09Payload(payload)
-                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload))
+                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
@@ -7345,6 +7360,9 @@ span[style*="粗細"],
             if (window.MultipartFieldRenderer && typeof window.MultipartFieldRenderer.render === 'function') {
                 window.MultipartFieldRenderer.render(subquestionsContainer, payload);
                 configureMath4AU08SolutionChoices(payload);
+                if (isVerifiedMath4AU09Payload(payload)) {
+                    window.MultipartFieldRenderer.configureMatrixAvailability(subquestionsContainer);
+                }
                 if (answerInput) {
                     answerInput.style.display = 'none';
                     answerInput.disabled = true;
@@ -7379,6 +7397,9 @@ span[style*="粗細"],
                 });
             }
             configureMath4AU08SolutionChoices(payload);
+            if (isVerifiedMath4AU09Payload(payload) && window.MultipartFieldRenderer?.configureMatrixAvailability) {
+                window.MultipartFieldRenderer.configureMatrixAvailability(subquestionsContainer);
+            }
             if (answerInput) {
                 answerInput.style.display = 'none';
                 answerInput.disabled = true;
@@ -7409,6 +7430,16 @@ span[style*="粗細"],
                     .forEach(key => {
                         const prefix = key.replace(/status$/, '');
                         ['x', 'y', 'z'].forEach(axis => { delete answer[prefix + axis]; });
+                    });
+            }
+            if (isVerifiedMath4AU09Payload(currentQuestion)) {
+                const unavailable = new Set(['沒有意義', '無意義', '不可乘', '不能相乘', '沒有反方陣', '無反方陣', '不存在', '奇異']);
+                (currentQuestion.answer_contract?.parts || [])
+                    .filter(part => part.role === 'status' && unavailable.has(String(answer[part.key] || '').trim()))
+                    .forEach(status => {
+                        (currentQuestion.answer_contract?.parts || [])
+                            .filter(part => part.role === 'matrix_cell' && part.availability_group === status.availability_group)
+                            .forEach(part => { delete answer[part.key]; });
                     });
             }
             return answer;
@@ -8399,7 +8430,7 @@ span[style*="粗細"],
                     const li = document.createElement('li');
                     const math2Reference = CHAPTER_ASSESSMENT?.math2_layout
                         || Boolean(document.querySelector('.math2-classroom-original[aria-current="page"]'));
-                    const formattedReference = math2Reference || isVerifiedMath4AU05Payload(currentQuestion) || isVerifiedMath4AU06Payload(currentQuestion) || isVerifiedMath4AU07Payload(currentQuestion) || isVerifiedMath4AU08Payload(currentQuestion);
+                    const formattedReference = math2Reference || isVerifiedMath4AU05Payload(currentQuestion) || isVerifiedMath4AU06Payload(currentQuestion) || isVerifiedMath4AU07Payload(currentQuestion) || isVerifiedMath4AU08Payload(currentQuestion) || isVerifiedMath4AU09Payload(currentQuestion);
                     li.textContent = formattedReference && window.MathDisplayNormalizer?.normalizeReferenceText
                         ? window.MathDisplayNormalizer.normalizeReferenceText(step) : String(step);
                     list.appendChild(li);
@@ -9525,7 +9556,9 @@ span[style*="粗細"],
                     : '';
                 if (isMultiPartQuestion(currentQuestion) && !isTableFillQuestion(currentQuestion)) {
                     const partAnswers = collectMultiPartAnswers();
-                    const missingPart = isVerifiedMath4AU08Payload(currentQuestion)
+                    const missingPart = isVerifiedMath4AU09Payload(currentQuestion) && window.MultipartFieldRenderer?.matrixAnswerComplete
+                        ? !window.MultipartFieldRenderer.matrixAnswerComplete(currentQuestion, partAnswers, subquestionsContainer)
+                        : isVerifiedMath4AU08Payload(currentQuestion)
                         ? !math4AU08CompleteAnswer(currentQuestion, partAnswers)
                         : Object.keys(partAnswers).length === 0
                             || Object.values(partAnswers).some((value) => !String(value || '').trim());

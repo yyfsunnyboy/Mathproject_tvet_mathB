@@ -303,6 +303,7 @@
         plane_equation: [...literalKeys('x', 'y', 'z', '=', '+', '-', '(', ')', '/', 'k', 'c', 'd'), { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }],
         linear_system: literalKeys('x', 'y', 't', 's', '=', '-', '/', '+', ','),
         m4a_u08_system: literalKeys('x', 'y', 'z', 't', '/', '-', '=', '+'),
+        m4a_u09_matrix: literalKeys('-', '/', 'I', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '^', '(', ')', '+', '[', ']', ','),
         linear_param: literalKeys('k', 'x', 'y', '+', '-', '/', '(', ')'),
         linear_exclusion: [namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'),
             namedKey('\u2260', '\\ne', '!='), ...literalKeys('k', ',', '-', '/')],
@@ -356,6 +357,7 @@
             const b1Keys = [...unique.values()];
             return [b1Keys.slice(0, 8), b1Keys.slice(8)];
         }
+        if (Array.isArray(groups) && groups.includes('m4a_u09_matrix')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();
         for (const group of groups) {

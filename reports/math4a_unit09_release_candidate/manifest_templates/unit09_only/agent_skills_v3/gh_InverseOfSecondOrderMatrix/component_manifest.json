@@ -1,0 +1,172 @@
+{
+  "skill_id": "gh_InverseOfSecondOrderMatrix",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 15,
+  "components": [
+    {
+      "component_id": "src_2102074",
+      "textbook_example_id": 2102074,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_verify_inverse_by_products",
+      "domain_operation": "m4a_u09_verify_inverse_by_products",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102074/generate.py"
+    },
+    {
+      "component_id": "src_2102071",
+      "textbook_example_id": 2102071,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_inverse_of_second_order_matrix",
+      "domain_operation": "m4a_u09_inverse_of_second_order_matrix",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102071/generate.py"
+    },
+    {
+      "component_id": "src_2102075",
+      "textbook_example_id": 2102075,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_inverse_of_second_order_matrix",
+      "domain_operation": "m4a_u09_inverse_of_second_order_matrix",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102075/generate.py"
+    },
+    {
+      "component_id": "src_2102072",
+      "textbook_example_id": 2102072,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_invertible_and_singular_matrices",
+      "domain_operation": "m4a_u09_invertible_and_singular_matrices",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102072/generate.py"
+    },
+    {
+      "component_id": "src_2102076",
+      "textbook_example_id": 2102076,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_invertible_and_singular_matrices",
+      "domain_operation": "m4a_u09_invertible_and_singular_matrices",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102076/generate.py"
+    },
+    {
+      "component_id": "src_2102073",
+      "textbook_example_id": 2102073,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_left_matrix_equation_with_column_vector",
+      "domain_operation": "m4a_u09_left_matrix_equation_with_column_vector",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102073/generate.py"
+    },
+    {
+      "component_id": "src_2102077",
+      "textbook_example_id": 2102077,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_left_matrix_equation_with_column_vector",
+      "domain_operation": "m4a_u09_left_matrix_equation_with_column_vector",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102077/generate.py"
+    },
+    {
+      "component_id": "src_2102078",
+      "textbook_example_id": 2102078,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_rotation_inverse_statement",
+      "domain_operation": "m4a_u09_assessment_rotation_inverse_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102078/generate.py"
+    },
+    {
+      "component_id": "src_2102079",
+      "textbook_example_id": 2102079,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_parameter_for_singular_matrix",
+      "domain_operation": "m4a_u09_assessment_parameter_for_singular_matrix",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102079/generate.py"
+    },
+    {
+      "component_id": "src_2102080",
+      "textbook_example_id": 2102080,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_left_matrix_equation",
+      "domain_operation": "m4a_u09_assessment_left_matrix_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102080/generate.py"
+    },
+    {
+      "component_id": "src_2102081",
+      "textbook_example_id": 2102081,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_recover_common_left_factor",
+      "domain_operation": "m4a_u09_assessment_recover_common_left_factor",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102081/generate.py"
+    },
+    {
+      "component_id": "src_2102082",
+      "textbook_example_id": 2102082,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_matrix_equation_with_identity_term",
+      "domain_operation": "m4a_u09_assessment_matrix_equation_with_identity_term",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102082/generate.py"
+    },
+    {
+      "component_id": "src_2102069",
+      "textbook_example_id": 2102069,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_inverse_as_linear_combination",
+      "domain_operation": "m4a_u09_assessment_inverse_as_linear_combination",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102069/generate.py"
+    },
+    {
+      "component_id": "src_2102083",
+      "textbook_example_id": 2102083,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_matrix_from_column_actions_and_factorization",
+      "domain_operation": "m4a_u09_assessment_matrix_from_column_actions_and_factorization",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102083/generate.py"
+    },
+    {
+      "component_id": "src_2102084",
+      "textbook_example_id": 2102084,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_right_matrix_equation_password",
+      "domain_operation": "m4a_u09_assessment_right_matrix_equation_password",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102084/generate.py"
+    }
+  ]
+}

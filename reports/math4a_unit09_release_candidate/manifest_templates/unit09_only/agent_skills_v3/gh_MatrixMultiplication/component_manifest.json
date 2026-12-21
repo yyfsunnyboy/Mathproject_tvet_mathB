@@ -1,0 +1,216 @@
+{
+  "skill_id": "gh_MatrixMultiplication",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 19,
+  "components": [
+    {
+      "component_id": "src_2102051",
+      "textbook_example_id": 2102051,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_product_defined_in_one_order",
+      "domain_operation": "m4a_u09_product_defined_in_one_order",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102051/generate.py"
+    },
+    {
+      "component_id": "src_2102058",
+      "textbook_example_id": 2102058,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_product_defined_in_one_order",
+      "domain_operation": "m4a_u09_product_defined_in_one_order",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102058/generate.py"
+    },
+    {
+      "component_id": "src_2102052",
+      "textbook_example_id": 2102052,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_products_in_both_orders_different_shapes",
+      "domain_operation": "m4a_u09_products_in_both_orders_different_shapes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102052/generate.py"
+    },
+    {
+      "component_id": "src_2102059",
+      "textbook_example_id": 2102059,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_products_in_both_orders_same_shape_unequal",
+      "domain_operation": "m4a_u09_products_in_both_orders_same_shape_unequal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102059/generate.py"
+    },
+    {
+      "component_id": "src_2102053",
+      "textbook_example_id": 2102053,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_associative_and_left_distributive_laws",
+      "domain_operation": "m4a_u09_associative_and_left_distributive_laws",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102053/generate.py"
+    },
+    {
+      "component_id": "src_2102060",
+      "textbook_example_id": 2102060,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_right_distributive_law",
+      "domain_operation": "m4a_u09_right_distributive_law",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102060/generate.py"
+    },
+    {
+      "component_id": "src_2102054",
+      "textbook_example_id": 2102054,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_scalar_factors_and_product",
+      "domain_operation": "m4a_u09_scalar_factors_and_product",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102054/generate.py"
+    },
+    {
+      "component_id": "src_2102061",
+      "textbook_example_id": 2102061,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_product_of_two_matrices",
+      "domain_operation": "m4a_u09_product_of_two_matrices",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102061/generate.py"
+    },
+    {
+      "component_id": "src_2102055",
+      "textbook_example_id": 2102055,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_equal_products_with_different_factors",
+      "domain_operation": "m4a_u09_equal_products_with_different_factors",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102055/generate.py"
+    },
+    {
+      "component_id": "src_2102062",
+      "textbook_example_id": 2102062,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_nonzero_matrices_with_zero_product",
+      "domain_operation": "m4a_u09_nonzero_matrices_with_zero_product",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102062/generate.py"
+    },
+    {
+      "component_id": "src_2102056",
+      "textbook_example_id": 2102056,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_power_as_multiple_of_identity",
+      "domain_operation": "m4a_u09_matrix_power_as_multiple_of_identity",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102056/generate.py"
+    },
+    {
+      "component_id": "src_2102063",
+      "textbook_example_id": 2102063,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_power_by_period",
+      "domain_operation": "m4a_u09_matrix_power_by_period",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102063/generate.py"
+    },
+    {
+      "component_id": "src_2102057",
+      "textbook_example_id": 2102057,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_multiplication_property_selection",
+      "domain_operation": "m4a_u09_matrix_multiplication_property_selection",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102057/generate.py"
+    },
+    {
+      "component_id": "src_2102064",
+      "textbook_example_id": 2102064,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_parameter_for_commutative_square_expansion",
+      "domain_operation": "m4a_u09_parameter_for_commutative_square_expansion",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102064/generate.py"
+    },
+    {
+      "component_id": "src_2102065",
+      "textbook_example_id": 2102065,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_diagonal_left_multiplication_statement",
+      "domain_operation": "m4a_u09_assessment_diagonal_left_multiplication_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102065/generate.py"
+    },
+    {
+      "component_id": "src_2102066",
+      "textbook_example_id": 2102066,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_three_products_with_excel_reference",
+      "domain_operation": "m4a_u09_assessment_three_products_with_excel_reference",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102066/generate.py"
+    },
+    {
+      "component_id": "src_2102067",
+      "textbook_example_id": 2102067,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_common_right_factor",
+      "domain_operation": "m4a_u09_assessment_common_right_factor",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102067/generate.py"
+    },
+    {
+      "component_id": "src_2102068",
+      "textbook_example_id": 2102068,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_sum_of_matrix_powers",
+      "domain_operation": "m4a_u09_assessment_sum_of_matrix_powers",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102068/generate.py"
+    },
+    {
+      "component_id": "src_2102070",
+      "textbook_example_id": 2102070,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_power_coefficients",
+      "domain_operation": "m4a_u09_assessment_power_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102070/generate.py"
+    }
+  ]
+}

@@ -1028,8 +1028,9 @@ def _handwriting_missing_part_feedback(fields, trusted_question):
     from core.math4a_u06_candidate_runtime import grade as grade_m4a_u06, is_verified_question as is_m4a_u06
     from core.math4a_u07_candidate_runtime import grade as grade_m4a_u07, is_verified_question as is_m4a_u07
     from core.math4a_u08_candidate_runtime import grade as grade_m4a_u08, is_verified_question as is_m4a_u08
+    from core.math4a_u09_candidate_runtime import grade as grade_m4a_u09, is_verified_question as is_m4a_u09
 
-    verified_grade = next((grade for check, grade in ((is_m4a_u08, grade_m4a_u08), (is_m4a_u07, grade_m4a_u07), (is_m4a_u06, grade_m4a_u06), (is_m4a_u05, grade_m4a_u05), (is_m4a_u04, grade_m4a_u04), (is_m4a_u03, grade_m4a_u03), (is_m4a_u02, grade_m4a_u02), (is_m4a_u01, grade_m4a_u01), (is_u10, grade_u10), (is_u09, grade_u09), (is_u08, grade_u08), (is_u07, grade_u07), (is_u06, grade_u06),
+    verified_grade = next((grade for check, grade in ((is_m4a_u09, grade_m4a_u09), (is_m4a_u08, grade_m4a_u08), (is_m4a_u07, grade_m4a_u07), (is_m4a_u06, grade_m4a_u06), (is_m4a_u05, grade_m4a_u05), (is_m4a_u04, grade_m4a_u04), (is_m4a_u03, grade_m4a_u03), (is_m4a_u02, grade_m4a_u02), (is_m4a_u01, grade_m4a_u01), (is_u10, grade_u10), (is_u09, grade_u09), (is_u08, grade_u08), (is_u07, grade_u07), (is_u06, grade_u06),
                                                      (is_u05, grade_u05), (is_u04, grade_u04))
                            if check(trusted_question)), None)
     # Do not treat drawings or table rows as scalar fields.
@@ -2023,8 +2024,9 @@ def _math3a_u07_tutor_answers(question):
     from core.math4a_u06_candidate_runtime import is_verified_question as is_m4a_u06
     from core.math4a_u07_candidate_runtime import is_verified_question as is_m4a_u07
     from core.math4a_u08_candidate_runtime import is_verified_question as is_m4a_u08
+    from core.math4a_u09_candidate_runtime import is_verified_question as is_m4a_u09
 
-    if not (is_verified_question(question) or is_u08(question) or is_u09(question) or is_u10(question) or is_m4a_u01(question) or is_m4a_u02(question) or is_m4a_u03(question) or is_m4a_u04(question) or is_m4a_u05(question) or is_m4a_u06(question) or is_m4a_u07(question) or is_m4a_u08(question)):
+    if not (is_verified_question(question) or is_u08(question) or is_u09(question) or is_u10(question) or is_m4a_u01(question) or is_m4a_u02(question) or is_m4a_u03(question) or is_m4a_u04(question) or is_m4a_u05(question) or is_m4a_u06(question) or is_m4a_u07(question) or is_m4a_u08(question) or is_m4a_u09(question)):
         return ()
     expected = question.get("correct_answer")
     if not isinstance(expected, dict):
@@ -2707,8 +2709,9 @@ def chat_ai():
     from core.math4a_u06_candidate_runtime import is_verified_question as is_m4a_u06_hint
     from core.math4a_u07_candidate_runtime import is_verified_question as is_m4a_u07_hint
     from core.math4a_u08_candidate_runtime import is_verified_question as is_m4a_u08_hint
+    from core.math4a_u09_candidate_runtime import is_verified_question as is_m4a_u09_hint
 
-    if (is_m4a_u01_hint(trusted_question) or is_m4a_u02_hint(trusted_question) or is_m4a_u03_hint(trusted_question) or is_m4a_u04_hint(trusted_question) or is_m4a_u05_hint(trusted_question) or is_m4a_u06_hint(trusted_question) or is_m4a_u07_hint(trusted_question) or is_m4a_u08_hint(trusted_question)) and 1 <= teaching_round <= 3 and classify_tutor_intent(user_question) != "full_solution":
+    if (is_m4a_u01_hint(trusted_question) or is_m4a_u02_hint(trusted_question) or is_m4a_u03_hint(trusted_question) or is_m4a_u04_hint(trusted_question) or is_m4a_u05_hint(trusted_question) or is_m4a_u06_hint(trusted_question) or is_m4a_u07_hint(trusted_question) or is_m4a_u08_hint(trusted_question) or is_m4a_u09_hint(trusted_question)) and 1 <= teaching_round <= 3 and classify_tutor_intent(user_question) != "full_solution":
         hint_source = "handwriting_hints" if data.get("handwriting_analysis") or recognized_steps else "tutor_hints"
         hints = [str(item).strip() for item in list(trusted_question.get(hint_source) or [])[:3] if str(item).strip()]
         if len(hints) == 3:

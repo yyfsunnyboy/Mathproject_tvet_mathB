@@ -47,3 +47,7 @@ core/domain/promoted/math4a_u07_conditional_probability/** text eol=lf
 # Math4A unit 8 release-candidate package digests cover exact package bytes.
 # The pattern includes files directly in the package root and in its subdirectories.
 core/domain/promoted/math4a_u08_linear_systems/** text eol=lf
+
+# Math4A unit 9 release-candidate package digests cover exact package bytes.
+# The pattern includes files directly in the package root and in its subdirectories.
+core/domain/promoted/math4a_u09_matrix_operations/** text eol=lf

@@ -1,0 +1,150 @@
+{
+  "skill_id": "gh_MatrixAdditionSubtractionScalarMultiplication",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 13,
+  "components": [
+    {
+      "component_id": "src_2102038",
+      "textbook_example_id": 2102038,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_addition",
+      "domain_operation": "m4a_u09_matrix_addition",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102038/generate.py"
+    },
+    {
+      "component_id": "src_2102043",
+      "textbook_example_id": 2102043,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_addition",
+      "domain_operation": "m4a_u09_matrix_addition",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102043/generate.py"
+    },
+    {
+      "component_id": "src_2102039",
+      "textbook_example_id": 2102039,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_subtraction_both_orders",
+      "domain_operation": "m4a_u09_matrix_subtraction_both_orders",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102039/generate.py"
+    },
+    {
+      "component_id": "src_2102044",
+      "textbook_example_id": 2102044,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_matrix_subtraction_both_orders",
+      "domain_operation": "m4a_u09_matrix_subtraction_both_orders",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102044/generate.py"
+    },
+    {
+      "component_id": "src_2102040",
+      "textbook_example_id": 2102040,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_unknown_matrix_from_sum",
+      "domain_operation": "m4a_u09_unknown_matrix_from_sum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102040/generate.py"
+    },
+    {
+      "component_id": "src_2102045",
+      "textbook_example_id": 2102045,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_unknown_matrix_from_difference",
+      "domain_operation": "m4a_u09_unknown_matrix_from_difference",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102045/generate.py"
+    },
+    {
+      "component_id": "src_2102041",
+      "textbook_example_id": 2102041,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_scalar_multiple_and_linear_combination",
+      "domain_operation": "m4a_u09_scalar_multiple_and_linear_combination",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102041/generate.py"
+    },
+    {
+      "component_id": "src_2102046",
+      "textbook_example_id": 2102046,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_scalar_multiple_and_linear_combination",
+      "domain_operation": "m4a_u09_scalar_multiple_and_linear_combination",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102046/generate.py"
+    },
+    {
+      "component_id": "src_2102042",
+      "textbook_example_id": 2102042,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_unknown_matrix_from_scaled_equation",
+      "domain_operation": "m4a_u09_unknown_matrix_from_scaled_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102042/generate.py"
+    },
+    {
+      "component_id": "src_2102047",
+      "textbook_example_id": 2102047,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_unknown_matrix_on_both_sides",
+      "domain_operation": "m4a_u09_unknown_matrix_on_both_sides",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102047/generate.py"
+    },
+    {
+      "component_id": "src_2102048",
+      "textbook_example_id": 2102048,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_scalar_multiplication_statement",
+      "domain_operation": "m4a_u09_assessment_scalar_multiplication_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102048/generate.py"
+    },
+    {
+      "component_id": "src_2102049",
+      "textbook_example_id": 2102049,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_addition_and_linear_combination",
+      "domain_operation": "m4a_u09_assessment_addition_and_linear_combination",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102049/generate.py"
+    },
+    {
+      "component_id": "src_2102050",
+      "textbook_example_id": 2102050,
+      "status": "verified",
+      "problem_type_id": "m4a_u09_assessment_unknown_matrix_equation",
+      "domain_operation": "m4a_u09_assessment_unknown_matrix_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102050/generate.py"
+    }
+  ]
+}

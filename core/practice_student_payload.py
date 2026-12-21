@@ -50,6 +50,8 @@ PUBLIC_PART = frozenset({
     "input_type", "choices", "canvas", "answer_order", "answer_type", "answer_shape", "checker", "checker_key",
     "equivalence_type", "answer_equivalence", "required_form", "allow_decimal", "significant_digits", "precision",
     "drawing_required", "text_answer_enabled", "ai_check_required",
+    "role", "matrix_group", "matrix_label", "matrix_rows", "matrix_cols", "matrix_row", "matrix_col",
+    "availability_group", "hidden_when_unavailable", "optional_when_filled",
 })
 
 PUBLIC_DRAWING_CHECK = frozenset({"enabled", "mode"})
@@ -456,6 +458,40 @@ def _m4a_u08_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
                 part["input_type"] = "select"
 
+def _m4a_u09_matrix_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    if not str(source.get("problem_type_id") or "").startswith("m4a_u09_"):
+        return
+    from core.math4a_u09_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
+    out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
+    out["handwriting_allowed"] = True
+    out["figure_media"] = []
+    if isinstance(source.get("answer_instruction"), str):
+        out["answer_instruction"] = source["answer_instruction"]
+    if isinstance(source.get("reference_note"), str):
+        out["reference_note"] = source["reference_note"]
+    if isinstance(source.get("matrix_input"), str):
+        out["matrix_input"] = source["matrix_input"]
+    for field in ("fixed_original", "variation_available"):
+        if isinstance(source.get(field), bool):
+            out[field] = source[field]
+    if source.get("generator_mode") in {"original_fallback", "generated"}:
+        out["generator_mode"] = source["generator_mode"]
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") in {"true_false", "choice", "multi_choice"} and parts[0].get("choices"):
+        out["choices"] = parts[0]["choices"]
+        if parts[0].get("checker") == "multi_choice":
+            out["presentation_mode"] = "multi_choice"
+            out["answer_type"] = "multi_choice"
+    if len(parts) > 1:
+        for part in parts:
+            if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
+                part["input_type"] = "select"
+
+
 def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m4a_u03_"):
         return
@@ -617,6 +653,7 @@ def student_question_payload(
     _m4a_u06_plane_fields(out, exact_source)
     _m4a_u07_probability_fields(out, exact_source)
     _m4a_u08_system_fields(out, exact_source)
+    _m4a_u09_matrix_fields(out, exact_source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

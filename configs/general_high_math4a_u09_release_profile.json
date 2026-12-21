@@ -1,0 +1,481 @@
+{
+  "status": "review_candidate_not_released",
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "volume": "數學4A",
+  "section": "9.矩陣的運算",
+  "unit": "單元9 矩陣的運算",
+  "skills": {
+    "gh_MatrixMeaningAndEquality": {
+      "basic": {
+        "m4a_u09_matrix_order_and_entry_selection": {
+          "examples": [
+            2102033
+          ],
+          "operation": "m4a_u09_matrix_order_and_entry_selection",
+          "source_order": 1
+        },
+        "m4a_u09_matrix_from_entry_formula": {
+          "examples": [
+            2102031,
+            2102034
+          ],
+          "operation": "m4a_u09_matrix_from_entry_formula",
+          "source_order": 2
+        },
+        "m4a_u09_matrix_equality_corresponding_entries": {
+          "examples": [
+            2102032
+          ],
+          "operation": "m4a_u09_matrix_equality_corresponding_entries",
+          "source_order": 4
+        }
+      },
+      "advanced": {
+        "m4a_u09_matrix_equality_simultaneous_unknowns": {
+          "examples": [
+            2102035
+          ],
+          "operation": "m4a_u09_matrix_equality_simultaneous_unknowns",
+          "source_order": 5
+        }
+      }
+    },
+    "gh_MatrixAdditionSubtractionScalarMultiplication": {
+      "basic": {
+        "m4a_u09_matrix_addition": {
+          "examples": [
+            2102038,
+            2102043
+          ],
+          "operation": "m4a_u09_matrix_addition",
+          "source_order": 6
+        },
+        "m4a_u09_matrix_subtraction_both_orders": {
+          "examples": [
+            2102039,
+            2102044
+          ],
+          "operation": "m4a_u09_matrix_subtraction_both_orders",
+          "source_order": 8
+        },
+        "m4a_u09_scalar_multiple_and_linear_combination": {
+          "examples": [
+            2102041,
+            2102046
+          ],
+          "operation": "m4a_u09_scalar_multiple_and_linear_combination",
+          "source_order": 12
+        }
+      },
+      "advanced": {
+        "m4a_u09_unknown_matrix_from_sum": {
+          "examples": [
+            2102040
+          ],
+          "operation": "m4a_u09_unknown_matrix_from_sum",
+          "source_order": 10
+        },
+        "m4a_u09_unknown_matrix_from_difference": {
+          "examples": [
+            2102045
+          ],
+          "operation": "m4a_u09_unknown_matrix_from_difference",
+          "source_order": 11
+        },
+        "m4a_u09_unknown_matrix_from_scaled_equation": {
+          "examples": [
+            2102042
+          ],
+          "operation": "m4a_u09_unknown_matrix_from_scaled_equation",
+          "source_order": 14
+        },
+        "m4a_u09_unknown_matrix_on_both_sides": {
+          "examples": [
+            2102047
+          ],
+          "operation": "m4a_u09_unknown_matrix_on_both_sides",
+          "source_order": 15
+        }
+      }
+    },
+    "gh_MatrixMultiplication": {
+      "basic": {
+        "m4a_u09_product_defined_in_one_order": {
+          "examples": [
+            2102051,
+            2102058
+          ],
+          "operation": "m4a_u09_product_defined_in_one_order",
+          "source_order": 16
+        },
+        "m4a_u09_products_in_both_orders_different_shapes": {
+          "examples": [
+            2102052
+          ],
+          "operation": "m4a_u09_products_in_both_orders_different_shapes",
+          "source_order": 18
+        },
+        "m4a_u09_products_in_both_orders_same_shape_unequal": {
+          "examples": [
+            2102059
+          ],
+          "operation": "m4a_u09_products_in_both_orders_same_shape_unequal",
+          "source_order": 19
+        },
+        "m4a_u09_associative_and_left_distributive_laws": {
+          "examples": [
+            2102053
+          ],
+          "operation": "m4a_u09_associative_and_left_distributive_laws",
+          "source_order": 20
+        },
+        "m4a_u09_right_distributive_law": {
+          "examples": [
+            2102060
+          ],
+          "operation": "m4a_u09_right_distributive_law",
+          "source_order": 21
+        },
+        "m4a_u09_scalar_factors_and_product": {
+          "examples": [
+            2102054
+          ],
+          "operation": "m4a_u09_scalar_factors_and_product",
+          "source_order": 22
+        },
+        "m4a_u09_product_of_two_matrices": {
+          "examples": [
+            2102061
+          ],
+          "operation": "m4a_u09_product_of_two_matrices",
+          "source_order": 23
+        }
+      },
+      "advanced": {
+        "m4a_u09_equal_products_with_different_factors": {
+          "examples": [
+            2102055
+          ],
+          "operation": "m4a_u09_equal_products_with_different_factors",
+          "source_order": 24
+        },
+        "m4a_u09_nonzero_matrices_with_zero_product": {
+          "examples": [
+            2102062
+          ],
+          "operation": "m4a_u09_nonzero_matrices_with_zero_product",
+          "source_order": 25
+        },
+        "m4a_u09_matrix_power_as_multiple_of_identity": {
+          "examples": [
+            2102056
+          ],
+          "operation": "m4a_u09_matrix_power_as_multiple_of_identity",
+          "source_order": 26
+        },
+        "m4a_u09_matrix_power_by_period": {
+          "examples": [
+            2102063
+          ],
+          "operation": "m4a_u09_matrix_power_by_period",
+          "source_order": 27
+        },
+        "m4a_u09_matrix_multiplication_property_selection": {
+          "examples": [
+            2102057
+          ],
+          "operation": "m4a_u09_matrix_multiplication_property_selection",
+          "source_order": 28
+        },
+        "m4a_u09_parameter_for_commutative_square_expansion": {
+          "examples": [
+            2102064
+          ],
+          "operation": "m4a_u09_parameter_for_commutative_square_expansion",
+          "source_order": 29
+        }
+      }
+    },
+    "gh_InverseOfSecondOrderMatrix": {
+      "basic": {
+        "m4a_u09_verify_inverse_by_products": {
+          "examples": [
+            2102074
+          ],
+          "operation": "m4a_u09_verify_inverse_by_products",
+          "source_order": 30
+        },
+        "m4a_u09_inverse_of_second_order_matrix": {
+          "examples": [
+            2102071,
+            2102075
+          ],
+          "operation": "m4a_u09_inverse_of_second_order_matrix",
+          "source_order": 31
+        },
+        "m4a_u09_invertible_and_singular_matrices": {
+          "examples": [
+            2102072,
+            2102076
+          ],
+          "operation": "m4a_u09_invertible_and_singular_matrices",
+          "source_order": 33
+        }
+      },
+      "advanced": {
+        "m4a_u09_left_matrix_equation_with_column_vector": {
+          "examples": [
+            2102073,
+            2102077
+          ],
+          "operation": "m4a_u09_left_matrix_equation_with_column_vector",
+          "source_order": 35
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102048,
+      "skill": "gh_MatrixAdditionSubtractionScalarMultiplication",
+      "type": "m4a_u09_assessment_scalar_multiplication_statement",
+      "mastery_type": "m4a_u09_assessment_scalar_multiplication_statement",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "9習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102065,
+      "skill": "gh_MatrixMultiplication",
+      "type": "m4a_u09_assessment_diagonal_left_multiplication_statement",
+      "mastery_type": "m4a_u09_assessment_diagonal_left_multiplication_statement",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "9習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102078,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_rotation_inverse_statement",
+      "mastery_type": "m4a_u09_assessment_rotation_inverse_statement",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "9習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102036,
+      "skill": "gh_MatrixMeaningAndEquality",
+      "type": "m4a_u09_assessment_matrix_from_entry_formula",
+      "mastery_type": "m4a_u09_assessment_matrix_from_entry_formula",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "9習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102037,
+      "skill": "gh_MatrixMeaningAndEquality",
+      "type": "m4a_u09_assessment_matrix_equality_unknowns",
+      "mastery_type": "m4a_u09_assessment_matrix_equality_unknowns",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "9習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102049,
+      "skill": "gh_MatrixAdditionSubtractionScalarMultiplication",
+      "type": "m4a_u09_assessment_addition_and_linear_combination",
+      "mastery_type": "m4a_u09_assessment_addition_and_linear_combination",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "9習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102050,
+      "skill": "gh_MatrixAdditionSubtractionScalarMultiplication",
+      "type": "m4a_u09_assessment_unknown_matrix_equation",
+      "mastery_type": "m4a_u09_assessment_unknown_matrix_equation",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "9習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102066,
+      "skill": "gh_MatrixMultiplication",
+      "type": "m4a_u09_assessment_three_products_with_excel_reference",
+      "mastery_type": "m4a_u09_assessment_three_products_with_excel_reference",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "9習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102067,
+      "skill": "gh_MatrixMultiplication",
+      "type": "m4a_u09_assessment_common_right_factor",
+      "mastery_type": "m4a_u09_assessment_common_right_factor",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "9習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102068,
+      "skill": "gh_MatrixMultiplication",
+      "type": "m4a_u09_assessment_sum_of_matrix_powers",
+      "mastery_type": "m4a_u09_assessment_sum_of_matrix_powers",
+      "records_skill_mastery": false,
+      "source_order": 46,
+      "source_label": "9習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102079,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_parameter_for_singular_matrix",
+      "mastery_type": "m4a_u09_assessment_parameter_for_singular_matrix",
+      "records_skill_mastery": false,
+      "source_order": 47,
+      "source_label": "9習題 基礎題8",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102080,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_left_matrix_equation",
+      "mastery_type": "m4a_u09_assessment_left_matrix_equation",
+      "records_skill_mastery": false,
+      "source_order": 48,
+      "source_label": "9習題 基礎題9",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102081,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_recover_common_left_factor",
+      "mastery_type": "m4a_u09_assessment_recover_common_left_factor",
+      "records_skill_mastery": false,
+      "source_order": 49,
+      "source_label": "9習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102082,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_matrix_equation_with_identity_term",
+      "mastery_type": "m4a_u09_assessment_matrix_equation_with_identity_term",
+      "records_skill_mastery": false,
+      "source_order": 50,
+      "source_label": "9習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102069,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_inverse_as_linear_combination",
+      "mastery_type": "m4a_u09_assessment_inverse_as_linear_combination",
+      "records_skill_mastery": false,
+      "source_order": 51,
+      "source_label": "9習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102070,
+      "skill": "gh_MatrixMultiplication",
+      "type": "m4a_u09_assessment_power_coefficients",
+      "mastery_type": "m4a_u09_assessment_power_coefficients",
+      "records_skill_mastery": false,
+      "source_order": 52,
+      "source_label": "9習題 進階題13",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102083,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_matrix_from_column_actions_and_factorization",
+      "mastery_type": "m4a_u09_assessment_matrix_from_column_actions_and_factorization",
+      "records_skill_mastery": false,
+      "source_order": 53,
+      "source_label": "9習題 進階題14",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102084,
+      "skill": "gh_InverseOfSecondOrderMatrix",
+      "type": "m4a_u09_assessment_right_matrix_equation_password",
+      "mastery_type": "m4a_u09_assessment_right_matrix_equation_password",
+      "records_skill_mastery": false,
+      "source_order": 54,
+      "source_label": "9習題 進階題15",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_MatrixMeaningAndEquality": {
+      "source_count": 7,
+      "learning_problem_types": 4,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 1,
+      "mastery_denominator": 4,
+      "assessment_positions": 2,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_MatrixAdditionSubtractionScalarMultiplication": {
+      "source_count": 13,
+      "learning_problem_types": 7,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 7,
+      "assessment_positions": 3,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_MatrixMultiplication": {
+      "source_count": 19,
+      "learning_problem_types": 13,
+      "basic_problem_types": 7,
+      "advanced_problem_types": 6,
+      "mastery_denominator": 13,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_InverseOfSecondOrderMatrix": {
+      "source_count": 15,
+      "learning_problem_types": 4,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 1,
+      "mastery_denominator": 4,
+      "assessment_positions": 8,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  }
+}
