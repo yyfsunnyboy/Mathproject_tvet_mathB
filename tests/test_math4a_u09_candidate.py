@@ -61,8 +61,17 @@ ORACLE = {
     "pr8": cells("X", [[3, -6], [1, 1], [-2, -3]]),
     "ex8": {**cells("AB", [[5, -5], [4, 8], [8, 6]]), "AB_status": "有意義", "BA_status": "沒有意義"},
     "pr9": {**cells("AB", [[7, 11, 15], [6, 6, 6]]), "AB_status": "有意義", "BA_status": "沒有意義"},
-    "ex9": {**cells("AB", [[9, 2, -1], [8, 4, 3], [7, 6, 7]]), **cells("BA", [[14, 16], [-1, 6]])},
-    "pr10": {**cells("AB", [[13, 7], [20, 10]]), **cells("BA", [[6, 16], [7, 17]])},
+    # Ex9: (3×2)(2×3) and (2×3)(3×2) both have matching inner dimensions.
+    "ex9": {
+        **cells("AB", [[9, 2, -1], [8, 4, 3], [7, 6, 7]]),
+        **cells("BA", [[14, 16], [-1, 6]]),
+        "AB_status": "有意義", "BA_status": "有意義",
+    },
+    # Pr10: both factors are 2×2, so both products exist even though AB ≠ BA.
+    "pr10": {
+        **cells("AB", [[13, 7], [20, 10]]), **cells("BA", [[6, 16], [7, 17]]),
+        "AB_status": "有意義", "BA_status": "有意義",
+    },
     "pr11": {**cells("p_left", [[9, 12], [0, 0]]), **cells("p_right", [[9, 12], [0, 0]]), "p_equal": "相等"},
     "ex11": {"r": "13", "s": "6", **cells("AB", [[78, 0], [0, 78]])},
     "pr12": cells("AB", [[77, 0], [0, 77]]),
