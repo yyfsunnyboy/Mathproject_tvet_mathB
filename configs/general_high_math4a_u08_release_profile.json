@@ -1,0 +1,268 @@
+{
+  "status": "review_candidate_not_released",
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "volume": "數學4A",
+  "section": "8.三元一次聯立方程式",
+  "unit": "單元8 三元一次聯立方程式",
+  "skills": {
+    "gh_AdditionSubtractionEliminationMethod": {
+      "basic": {
+        "m4a_u08_elimination_unique_solution": {
+          "examples": [
+            2102000,
+            2102005
+          ],
+          "operation": "m4a_u08_elimination_unique_solution",
+          "source_order": 1
+        },
+        "m4a_u08_elimination_no_solution": {
+          "examples": [
+            2102001,
+            2102006
+          ],
+          "operation": "m4a_u08_elimination_no_solution",
+          "source_order": 3
+        },
+        "m4a_u08_elimination_infinite_solution_family": {
+          "examples": [
+            2102002,
+            2102007
+          ],
+          "operation": "m4a_u08_elimination_infinite_solution_family",
+          "source_order": 5
+        }
+      },
+      "advanced": {
+        "m4a_u08_quadratic_curve_through_three_points": {
+          "examples": [
+            2102003
+          ],
+          "operation": "m4a_u08_quadratic_curve_through_three_points",
+          "source_order": 7
+        },
+        "m4a_u08_circle_through_three_points": {
+          "examples": [
+            2102008
+          ],
+          "operation": "m4a_u08_circle_through_three_points",
+          "source_order": 8
+        },
+        "m4a_u08_ice_cream_price_model": {
+          "examples": [
+            2102004
+          ],
+          "operation": "m4a_u08_ice_cream_price_model",
+          "source_order": 9
+        },
+        "m4a_u08_fruit_price_model": {
+          "examples": [
+            2102009
+          ],
+          "operation": "m4a_u08_fruit_price_model",
+          "source_order": 10
+        }
+      }
+    },
+    "gh_GaussianElimination": {
+      "basic": {
+        "m4a_u08_equations_and_augmented_matrix_conversion": {
+          "examples": [
+            2102020
+          ],
+          "operation": "m4a_u08_equations_and_augmented_matrix_conversion",
+          "source_order": 11
+        },
+        "m4a_u08_gaussian_unique_solution": {
+          "examples": [
+            2102015,
+            2102021
+          ],
+          "operation": "m4a_u08_gaussian_unique_solution",
+          "source_order": 12
+        },
+        "m4a_u08_gaussian_no_solution": {
+          "examples": [
+            2102016,
+            2102022
+          ],
+          "operation": "m4a_u08_gaussian_no_solution",
+          "source_order": 14
+        },
+        "m4a_u08_gaussian_infinite_solution_family": {
+          "examples": [
+            2102017,
+            2102023
+          ],
+          "operation": "m4a_u08_gaussian_infinite_solution_family",
+          "source_order": 16
+        }
+      },
+      "advanced": {
+        "m4a_u08_parameter_discussion_of_solution_cases": {
+          "examples": [
+            2102018
+          ],
+          "operation": "m4a_u08_parameter_discussion_of_solution_cases",
+          "source_order": 18
+        },
+        "m4a_u08_parameter_for_infinitely_many_solutions": {
+          "examples": [
+            2102024
+          ],
+          "operation": "m4a_u08_parameter_for_infinitely_many_solutions",
+          "source_order": 19
+        },
+        "m4a_u08_vector_linear_combination_expression": {
+          "examples": [
+            2102019
+          ],
+          "operation": "m4a_u08_vector_linear_combination_expression",
+          "source_order": 20
+        },
+        "m4a_u08_vector_linear_combination_coefficients": {
+          "examples": [
+            2102025
+          ],
+          "operation": "m4a_u08_vector_linear_combination_coefficients",
+          "source_order": 21
+        }
+      }
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102010,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "mastery_type": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "8習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102011,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "mastery_type": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "8習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102026,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "mastery_type": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "8習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102012,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "mastery_type": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "8習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102013,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "mastery_type": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "8習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102027,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "mastery_type": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "8習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102028,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_parameter_for_no_solution",
+      "mastery_type": "m4a_u08_assessment_parameter_for_no_solution",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "8習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102029,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_row_echelon_entries",
+      "mastery_type": "m4a_u08_assessment_row_echelon_entries",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "8習題 進階題5",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102030,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "mastery_type": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "8習題 進階題6",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102014,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_production_line_days",
+      "mastery_type": "m4a_u08_assessment_production_line_days",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "8習題 進階題7",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_AdditionSubtractionEliminationMethod": {
+      "source_count": 15,
+      "learning_problem_types": 7,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 7,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_GaussianElimination": {
+      "source_count": 16,
+      "learning_problem_types": 8,
+      "basic_problem_types": 4,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 8,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  }
+}

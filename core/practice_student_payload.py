@@ -31,7 +31,7 @@ PUBLIC_TOP_LEVEL = frozenset({
     "scenario_id", "scenario_family", "parameter_signature", "variant", "n",
     "requires_handwriting", "requires_listing_or_tree", "requires_teacher_review", "practice_type_rotation",
     "fixed_textbook_practice", "practice_scaffold", "manual_review_unavailable", "reason", "future_path",
-    "reviewed_practice_adaptation", "practice_reflection_reference",
+    "reviewed_practice_adaptation", "practice_reflection_reference", "answer_instruction",
 })
 
 PUBLIC_METADATA = frozenset({
@@ -413,6 +413,49 @@ def _m4a_u07_probability_fields(out: dict[str, Any], source: dict[str, Any]) -> 
                 part["input_type"] = "select"
 
 
+
+def _m4a_u08_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    if not str(source.get("problem_type_id") or "").startswith("m4a_u08_"):
+        return
+    from core.math4a_u08_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    figures = source.get("figure_media")
+    if isinstance(figures, list):
+        out["figure_media"] = [
+            {"url": f["url"], "alt": str(f.get("alt") or "")}
+            for f in figures if isinstance(f, dict) and isinstance(f.get("url"), str)
+            and re.fullmatch(r"data:image/png;base64,[A-Za-z0-9+/]+={0,2}", f["url"])
+        ]
+    out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
+    out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
+    out["handwriting_allowed"] = True
+    if isinstance(source.get("answer_instruction"), str):
+        out["answer_instruction"] = source["answer_instruction"]
+    if isinstance(source.get("visual_spec"), dict):
+        spec = source["visual_spec"]
+        out["visual_spec"] = {
+            key: spec[key] for key in ("kind", "placement", "handwriting_allowed") if key in spec
+        }
+    for field in ("fixed_original", "variation_available"):
+        if isinstance(source.get(field), bool):
+            out[field] = source[field]
+    if source.get("generator_mode") in {"original_fallback", "generated"}:
+        out["generator_mode"] = source["generator_mode"]
+    if isinstance(source.get("table_data"), dict) and source["table_data"]:
+        out["table_data"] = source["table_data"]
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") in {"true_false", "choice", "multi_choice"} and parts[0].get("choices"):
+        out["choices"] = parts[0]["choices"]
+        if parts[0].get("checker") == "multi_choice":
+            out["presentation_mode"] = "multi_choice"
+            out["answer_type"] = "multi_choice"
+    if len(parts) > 1:
+        for part in parts:
+            if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
+                part["input_type"] = "select"
+
 def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m4a_u03_"):
         return
@@ -573,6 +616,7 @@ def student_question_payload(
     _m4a_u05_plane_fields(out, exact_source)
     _m4a_u06_plane_fields(out, exact_source)
     _m4a_u07_probability_fields(out, exact_source)
+    _m4a_u08_system_fields(out, exact_source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

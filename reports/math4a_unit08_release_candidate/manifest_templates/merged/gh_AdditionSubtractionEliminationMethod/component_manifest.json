@@ -1,0 +1,176 @@
+{
+  "skill_id": "gh_AdditionSubtractionEliminationMethod",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 15,
+  "preserved_component_count": 0,
+  "math4a_u08_component_count": 15,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2102000",
+      "textbook_example_id": 2102000,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_elimination_unique_solution",
+      "domain_operation": "m4a_u08_elimination_unique_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102000/generate.py"
+    },
+    {
+      "component_id": "src_2102005",
+      "textbook_example_id": 2102005,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_elimination_unique_solution",
+      "domain_operation": "m4a_u08_elimination_unique_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102005/generate.py"
+    },
+    {
+      "component_id": "src_2102001",
+      "textbook_example_id": 2102001,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_elimination_no_solution",
+      "domain_operation": "m4a_u08_elimination_no_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102001/generate.py"
+    },
+    {
+      "component_id": "src_2102006",
+      "textbook_example_id": 2102006,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_elimination_no_solution",
+      "domain_operation": "m4a_u08_elimination_no_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102006/generate.py"
+    },
+    {
+      "component_id": "src_2102002",
+      "textbook_example_id": 2102002,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_elimination_infinite_solution_family",
+      "domain_operation": "m4a_u08_elimination_infinite_solution_family",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102002/generate.py"
+    },
+    {
+      "component_id": "src_2102007",
+      "textbook_example_id": 2102007,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_elimination_infinite_solution_family",
+      "domain_operation": "m4a_u08_elimination_infinite_solution_family",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102007/generate.py"
+    },
+    {
+      "component_id": "src_2102003",
+      "textbook_example_id": 2102003,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_quadratic_curve_through_three_points",
+      "domain_operation": "m4a_u08_quadratic_curve_through_three_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102003/generate.py"
+    },
+    {
+      "component_id": "src_2102008",
+      "textbook_example_id": 2102008,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_circle_through_three_points",
+      "domain_operation": "m4a_u08_circle_through_three_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102008/generate.py"
+    },
+    {
+      "component_id": "src_2102004",
+      "textbook_example_id": 2102004,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_ice_cream_price_model",
+      "domain_operation": "m4a_u08_ice_cream_price_model",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102004/generate.py"
+    },
+    {
+      "component_id": "src_2102009",
+      "textbook_example_id": 2102009,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_fruit_price_model",
+      "domain_operation": "m4a_u08_fruit_price_model",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102009/generate.py"
+    },
+    {
+      "component_id": "src_2102010",
+      "textbook_example_id": 2102010,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "domain_operation": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102010/generate.py"
+    },
+    {
+      "component_id": "src_2102011",
+      "textbook_example_id": 2102011,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "domain_operation": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102011/generate.py"
+    },
+    {
+      "component_id": "src_2102012",
+      "textbook_example_id": 2102012,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "domain_operation": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102012/generate.py"
+    },
+    {
+      "component_id": "src_2102013",
+      "textbook_example_id": 2102013,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "domain_operation": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102013/generate.py"
+    },
+    {
+      "component_id": "src_2102014",
+      "textbook_example_id": 2102014,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_production_line_days",
+      "domain_operation": "m4a_u08_assessment_production_line_days",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102014/generate.py"
+    }
+  ]
+}

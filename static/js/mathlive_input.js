@@ -302,6 +302,7 @@
         vector_equation: [...literalKeys('x', 'y', '=', '+', '-'), powerKey('x', 2), powerKey('y', 2)],
         plane_equation: [...literalKeys('x', 'y', 'z', '=', '+', '-', '(', ')', '/', 'k', 'c', 'd'), { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }],
         linear_system: literalKeys('x', 'y', 't', 's', '=', '-', '/', '+', ','),
+        m4a_u08_system: literalKeys('x', 'y', 'z', 't', '/', '-', '=', '+'),
         linear_param: literalKeys('k', 'x', 'y', '+', '-', '/', '(', ')'),
         linear_exclusion: [namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'),
             namedKey('\u2260', '\\ne', '!='), ...literalKeys('k', ',', '-', '/')],

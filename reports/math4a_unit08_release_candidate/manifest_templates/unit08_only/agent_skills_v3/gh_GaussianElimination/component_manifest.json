@@ -1,0 +1,183 @@
+{
+  "skill_id": "gh_GaussianElimination",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 16,
+  "components": [
+    {
+      "component_id": "src_2102020",
+      "textbook_example_id": 2102020,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_equations_and_augmented_matrix_conversion",
+      "domain_operation": "m4a_u08_equations_and_augmented_matrix_conversion",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102020/generate.py"
+    },
+    {
+      "component_id": "src_2102015",
+      "textbook_example_id": 2102015,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_gaussian_unique_solution",
+      "domain_operation": "m4a_u08_gaussian_unique_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102015/generate.py"
+    },
+    {
+      "component_id": "src_2102021",
+      "textbook_example_id": 2102021,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_gaussian_unique_solution",
+      "domain_operation": "m4a_u08_gaussian_unique_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102021/generate.py"
+    },
+    {
+      "component_id": "src_2102016",
+      "textbook_example_id": 2102016,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_gaussian_no_solution",
+      "domain_operation": "m4a_u08_gaussian_no_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102016/generate.py"
+    },
+    {
+      "component_id": "src_2102022",
+      "textbook_example_id": 2102022,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_gaussian_no_solution",
+      "domain_operation": "m4a_u08_gaussian_no_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102022/generate.py"
+    },
+    {
+      "component_id": "src_2102017",
+      "textbook_example_id": 2102017,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_gaussian_infinite_solution_family",
+      "domain_operation": "m4a_u08_gaussian_infinite_solution_family",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102017/generate.py"
+    },
+    {
+      "component_id": "src_2102023",
+      "textbook_example_id": 2102023,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_gaussian_infinite_solution_family",
+      "domain_operation": "m4a_u08_gaussian_infinite_solution_family",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102023/generate.py"
+    },
+    {
+      "component_id": "src_2102018",
+      "textbook_example_id": 2102018,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_parameter_discussion_of_solution_cases",
+      "domain_operation": "m4a_u08_parameter_discussion_of_solution_cases",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102018/generate.py"
+    },
+    {
+      "component_id": "src_2102024",
+      "textbook_example_id": 2102024,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_parameter_for_infinitely_many_solutions",
+      "domain_operation": "m4a_u08_parameter_for_infinitely_many_solutions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102024/generate.py"
+    },
+    {
+      "component_id": "src_2102019",
+      "textbook_example_id": 2102019,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_vector_linear_combination_expression",
+      "domain_operation": "m4a_u08_vector_linear_combination_expression",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102019/generate.py"
+    },
+    {
+      "component_id": "src_2102025",
+      "textbook_example_id": 2102025,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_vector_linear_combination_coefficients",
+      "domain_operation": "m4a_u08_vector_linear_combination_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102025/generate.py"
+    },
+    {
+      "component_id": "src_2102026",
+      "textbook_example_id": 2102026,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "domain_operation": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102026/generate.py"
+    },
+    {
+      "component_id": "src_2102027",
+      "textbook_example_id": 2102027,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "domain_operation": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102027/generate.py"
+    },
+    {
+      "component_id": "src_2102028",
+      "textbook_example_id": 2102028,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_parameter_for_no_solution",
+      "domain_operation": "m4a_u08_assessment_parameter_for_no_solution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102028/generate.py"
+    },
+    {
+      "component_id": "src_2102029",
+      "textbook_example_id": 2102029,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_row_echelon_entries",
+      "domain_operation": "m4a_u08_assessment_row_echelon_entries",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102029/generate.py"
+    },
+    {
+      "component_id": "src_2102030",
+      "textbook_example_id": 2102030,
+      "status": "verified",
+      "problem_type_id": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "domain_operation": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102030/generate.py"
+    }
+  ]
+}

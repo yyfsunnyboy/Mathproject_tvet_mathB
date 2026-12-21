@@ -1,0 +1,780 @@
+{
+  "schema": "math4a_u08_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "數學4A",
+  "chapter": "單元8 三元一次聯立方程式",
+  "section": "8.三元一次聯立方程式",
+  "stage1_snapshot": {
+    "path": "instance/u08_verified_source/verified-stage1.json",
+    "sha256": "e808384dcefc4f74a4dace9f3b23f7e9ac0a077d855d58c214b7c8fc9fa481dc",
+    "row_count": 31,
+    "figure_count": 1,
+    "distinct_figure_hashes": 1
+  },
+  "source": {
+    "docx_sha256": "3cd748728351618503e9cfde438f32b256cde969f7317724286a7f324fb79560",
+    "pdf_sha256": "f4c5bb3b2c8dd8511de002110c079b4475b10fca8c58b0f6c126129789d64cba"
+  },
+  "source_composition": {
+    "textbook_example": 10,
+    "in_class_practice": 11,
+    "chapter_end": 10,
+    "independent_true_false": 3,
+    "basic_exercises": 4,
+    "advanced_exercises": 3
+  },
+  "skills": {
+    "gh_AdditionSubtractionEliminationMethod": {
+      "basic": {
+        "m4a_u08_elimination_unique_solution": {
+          "examples": [
+            2102000,
+            2102005
+          ],
+          "operation": "m4a_u08_elimination_unique_solution",
+          "source_order": 1
+        },
+        "m4a_u08_elimination_no_solution": {
+          "examples": [
+            2102001,
+            2102006
+          ],
+          "operation": "m4a_u08_elimination_no_solution",
+          "source_order": 3
+        },
+        "m4a_u08_elimination_infinite_solution_family": {
+          "examples": [
+            2102002,
+            2102007
+          ],
+          "operation": "m4a_u08_elimination_infinite_solution_family",
+          "source_order": 5
+        }
+      },
+      "advanced": {
+        "m4a_u08_quadratic_curve_through_three_points": {
+          "examples": [
+            2102003
+          ],
+          "operation": "m4a_u08_quadratic_curve_through_three_points",
+          "source_order": 7
+        },
+        "m4a_u08_circle_through_three_points": {
+          "examples": [
+            2102008
+          ],
+          "operation": "m4a_u08_circle_through_three_points",
+          "source_order": 8
+        },
+        "m4a_u08_ice_cream_price_model": {
+          "examples": [
+            2102004
+          ],
+          "operation": "m4a_u08_ice_cream_price_model",
+          "source_order": 9
+        },
+        "m4a_u08_fruit_price_model": {
+          "examples": [
+            2102009
+          ],
+          "operation": "m4a_u08_fruit_price_model",
+          "source_order": 10
+        }
+      }
+    },
+    "gh_GaussianElimination": {
+      "basic": {
+        "m4a_u08_equations_and_augmented_matrix_conversion": {
+          "examples": [
+            2102020
+          ],
+          "operation": "m4a_u08_equations_and_augmented_matrix_conversion",
+          "source_order": 11
+        },
+        "m4a_u08_gaussian_unique_solution": {
+          "examples": [
+            2102015,
+            2102021
+          ],
+          "operation": "m4a_u08_gaussian_unique_solution",
+          "source_order": 12
+        },
+        "m4a_u08_gaussian_no_solution": {
+          "examples": [
+            2102016,
+            2102022
+          ],
+          "operation": "m4a_u08_gaussian_no_solution",
+          "source_order": 14
+        },
+        "m4a_u08_gaussian_infinite_solution_family": {
+          "examples": [
+            2102017,
+            2102023
+          ],
+          "operation": "m4a_u08_gaussian_infinite_solution_family",
+          "source_order": 16
+        }
+      },
+      "advanced": {
+        "m4a_u08_parameter_discussion_of_solution_cases": {
+          "examples": [
+            2102018
+          ],
+          "operation": "m4a_u08_parameter_discussion_of_solution_cases",
+          "source_order": 18
+        },
+        "m4a_u08_parameter_for_infinitely_many_solutions": {
+          "examples": [
+            2102024
+          ],
+          "operation": "m4a_u08_parameter_for_infinitely_many_solutions",
+          "source_order": 19
+        },
+        "m4a_u08_vector_linear_combination_expression": {
+          "examples": [
+            2102019
+          ],
+          "operation": "m4a_u08_vector_linear_combination_expression",
+          "source_order": 20
+        },
+        "m4a_u08_vector_linear_combination_coefficients": {
+          "examples": [
+            2102025
+          ],
+          "operation": "m4a_u08_vector_linear_combination_coefficients",
+          "source_order": 21
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "source_id": 2102000,
+      "label": "例題1",
+      "source_order": 1,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_001_001",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=c344e2ffa5cc34db]",
+      "stem_sha256": "7c6b202bed1b683cd17f21eea90ebb357af27db11d0c21bfc64813391bfd60b0",
+      "solution_sha256": "074c0977cad6d39d4f8b6ec105f9cd8933943ba78fdc6825cc8bdfa20ca3b040",
+      "figures": [],
+      "operation": "m4a_u08_elimination_unique_solution",
+      "stage": "basic"
+    },
+    "pr1": {
+      "source_id": 2102005,
+      "label": "隨堂練習1",
+      "source_order": 2,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "in_class_practice",
+      "linked_example": "例題1",
+      "anchor_id": "general_4A_section_in_class_practice_001_002",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=554cc077fdf12915]",
+      "stem_sha256": "a16d48c94a4c5fb2e857132b3617a8bbc5f11bd3a6542c64b4e3e6ce733d7e83",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_elimination_unique_solution",
+      "stage": "basic"
+    },
+    "ex2": {
+      "source_id": 2102001,
+      "label": "例題2",
+      "source_order": 3,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_002_003",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=587f8c661c962431]",
+      "stem_sha256": "24c4dbcf5022190e66056b6436234fc84a640d6bc2e0e932d041ee42abd7988c",
+      "solution_sha256": "bb2bb8dc7ef582de8ccf3ef23de6681b251ddb1d1c462e64949f3ba2785c2934",
+      "figures": [],
+      "operation": "m4a_u08_elimination_no_solution",
+      "stage": "basic"
+    },
+    "pr2": {
+      "source_id": 2102006,
+      "label": "隨堂練習2",
+      "source_order": 4,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "in_class_practice",
+      "linked_example": "例題2",
+      "anchor_id": "general_4A_section_in_class_practice_002_004",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=582cf6e2d9d660a2]",
+      "stem_sha256": "8590033dc01308016df0f7920a78fcdab528bb3173fa0cf0b4d28a88733e47a3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_elimination_no_solution",
+      "stage": "basic"
+    },
+    "ex3": {
+      "source_id": 2102002,
+      "label": "例題3",
+      "source_order": 5,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_003_005",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=05b7b7790b8d94b7]",
+      "stem_sha256": "65bffd02427b6d28bdc26f99492c2ce333329f1126e5064a2ded5d5bc95385bd",
+      "solution_sha256": "0efc2419badcb916322d87c2d7575dde523de29a41e6b911a5c66af57ae496d3",
+      "figures": [],
+      "operation": "m4a_u08_elimination_infinite_solution_family",
+      "stage": "basic"
+    },
+    "pr3": {
+      "source_id": 2102007,
+      "label": "隨堂練習3",
+      "source_order": 6,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "in_class_practice",
+      "linked_example": "例題3",
+      "anchor_id": "general_4A_section_in_class_practice_003_006",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=a5d3071ba36b3321]",
+      "stem_sha256": "5eb3e9fefc583211de5ff327c5490e43057ddb4f3ebeddab204f5a0af89db9bc",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_elimination_infinite_solution_family",
+      "stage": "basic"
+    },
+    "ex4": {
+      "source_id": 2102003,
+      "label": "例題4",
+      "source_order": 7,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_004_007",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=703a302cd4d41abc]",
+      "stem_sha256": "c9a98961839e8a0eb964134dc005aee6eb6d425ef541999a76f4f6455d6d51f0",
+      "solution_sha256": "f822b7bede2e8254de4f21e2c7845a1072653143e6960b4979efe92bb38cf9c9",
+      "figures": [],
+      "operation": "m4a_u08_quadratic_curve_through_three_points",
+      "stage": "advanced"
+    },
+    "pr4": {
+      "source_id": 2102008,
+      "label": "隨堂練習4",
+      "source_order": 8,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "in_class_practice",
+      "linked_example": "例題4",
+      "anchor_id": "general_4A_section_in_class_practice_004_008",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=6f07539892fb2388]",
+      "stem_sha256": "e0b12c9c447a5ccd8139deade8b3235f2eba08be1d6f3fd47930553dae53df8f",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_circle_through_three_points",
+      "stage": "advanced"
+    },
+    "ex5": {
+      "source_id": 2102004,
+      "label": "例題5",
+      "source_order": 9,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_005_009",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=e0b04de402fa278d]",
+      "stem_sha256": "5b91cc8b7450e6f0713e8268469a9c3a5fcbe3a4b632898841c782480df4abb5",
+      "solution_sha256": "4eec09b90174d83e2f3b0aa6ef307868e5bda5e17e910992d7b752764f81b8f1",
+      "figures": [
+        {
+          "file": "2102004-1.png",
+          "sha256": "91ba9d9ccc817b74b45567d7004343c701eb091cccd57dc180e1e94adabdc9cf",
+          "source_page": 6,
+          "bbox": [
+            368.0,
+            386.0,
+            516.0,
+            465.0
+          ]
+        }
+      ],
+      "operation": "m4a_u08_ice_cream_price_model",
+      "stage": "advanced"
+    },
+    "pr5": {
+      "source_id": 2102009,
+      "label": "隨堂練習5",
+      "source_order": 10,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "in_class_practice",
+      "linked_example": "例題5",
+      "anchor_id": "general_4A_section_in_class_practice_005_010",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=dcc1fc83d403ec84]",
+      "stem_sha256": "d17a0edfb51ae9437ef4516b4e218104ebec9730335c759fb7b329fd39a8a752",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_fruit_price_model",
+      "stage": "advanced"
+    },
+    "pr6": {
+      "source_id": 2102020,
+      "label": "隨堂練習6",
+      "source_order": 11,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "in_class_practice",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_in_class_practice_006_011",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | dedupe=6e333c21101f5087]",
+      "stem_sha256": "afd18dcc0361284b5e9d03392821544acd01a96ebfd78c7c53cf8be4c7b0fd50",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_equations_and_augmented_matrix_conversion",
+      "stage": "basic"
+    },
+    "ex6": {
+      "source_id": 2102015,
+      "label": "例題6",
+      "source_order": 12,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_006_012",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=531a7f45fc621095]",
+      "stem_sha256": "37e57f7e6c74b2bca85b03888714562ba7b7c2fe007c1a0dded1e8cfbd057555",
+      "solution_sha256": "8422da6cb71ecdfd2be7091a8bf928538d924fa28caec16379482f041f92a187",
+      "figures": [],
+      "operation": "m4a_u08_gaussian_unique_solution",
+      "stage": "basic"
+    },
+    "pr7": {
+      "source_id": 2102021,
+      "label": "隨堂練習7",
+      "source_order": 13,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "in_class_practice",
+      "linked_example": "例題7",
+      "anchor_id": "general_4A_section_in_class_practice_007_013",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=a43ad381484d7411]",
+      "stem_sha256": "f5ab01c0ba45db0e9914b9905ff1a476b59eea26977db4cda487bcc7e14caa96",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_gaussian_unique_solution",
+      "stage": "basic"
+    },
+    "ex7": {
+      "source_id": 2102016,
+      "label": "例題7",
+      "source_order": 14,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_007_014",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=7e24d2898d4e08c7]",
+      "stem_sha256": "ab924435ef0addb968a9d17ff47fd56c857de4d692f596e66fb7a9ab28f8728c",
+      "solution_sha256": "5ac0045afbd19d217dfd87a360af702842c9d71e38650d6c7c95abdc9e0551db",
+      "figures": [],
+      "operation": "m4a_u08_gaussian_no_solution",
+      "stage": "basic"
+    },
+    "pr8": {
+      "source_id": 2102022,
+      "label": "隨堂練習8",
+      "source_order": 15,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "in_class_practice",
+      "linked_example": "例題8",
+      "anchor_id": "general_4A_section_in_class_practice_008_015",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=f021442a5461c5d7]",
+      "stem_sha256": "cf87d39d44436960ac422b83c7936296e5ace4707dfb62a9505c49ece2597d3e",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_gaussian_no_solution",
+      "stage": "basic"
+    },
+    "ex8": {
+      "source_id": 2102017,
+      "label": "例題8",
+      "source_order": 16,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_008_016",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=7f7ed9a772205c58]",
+      "stem_sha256": "763fd0c15247541c3e69cff5788015ca639722d56cfd3ab0b39e87eaa8c93943",
+      "solution_sha256": "2d2635947988653e3978e68755e09381bb03675630466d6acd0521858d485b2a",
+      "figures": [],
+      "operation": "m4a_u08_gaussian_infinite_solution_family",
+      "stage": "basic"
+    },
+    "pr9": {
+      "source_id": 2102023,
+      "label": "隨堂練習9",
+      "source_order": 17,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "in_class_practice",
+      "linked_example": "例題9",
+      "anchor_id": "general_4A_section_in_class_practice_009_017",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=df7df3da467f82b7]",
+      "stem_sha256": "c711dad0bb6e454ce020e935c7dd00b45258293623bc8d5bb037d7110fe29fa4",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_gaussian_infinite_solution_family",
+      "stage": "basic"
+    },
+    "ex9": {
+      "source_id": 2102018,
+      "label": "例題9",
+      "source_order": 18,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_009_018",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=362c5d4431bcb858]",
+      "stem_sha256": "a33f1ea6fe0669dd7f9b4cdb133483ba1be08d026f58f221188cc5887115b4dd",
+      "solution_sha256": "28e3d706842a477d60af8f640f2495f138589f68acaf33dfc9a2bb0c4377c7fa",
+      "figures": [],
+      "operation": "m4a_u08_parameter_discussion_of_solution_cases",
+      "stage": "advanced"
+    },
+    "pr10": {
+      "source_id": 2102024,
+      "label": "隨堂練習10",
+      "source_order": 19,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "in_class_practice",
+      "linked_example": "例題10",
+      "anchor_id": "general_4A_section_in_class_practice_010_019",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=c4b9e0ad83276d95]",
+      "stem_sha256": "1a2174320696057dfedf96e52f7eba9f05ad2c89fd51e68d3ec777f19068f077",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_parameter_for_infinitely_many_solutions",
+      "stage": "advanced"
+    },
+    "ex10": {
+      "source_id": 2102019,
+      "label": "例題10",
+      "source_order": 20,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "textbook_example",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_example_010_020",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=608ab0d01b7f4e3c]",
+      "stem_sha256": "51eace913e1aaa5edfe683c680149cfbbd541321c4506e4eb96d3e81125bc466",
+      "solution_sha256": "0c208dcd6f553d2c572d07af249168544529c57fdc20afed8e788f59f5aaada7",
+      "figures": [],
+      "operation": "m4a_u08_vector_linear_combination_expression",
+      "stage": "advanced"
+    },
+    "pr11": {
+      "source_id": 2102025,
+      "label": "隨堂練習11",
+      "source_order": 21,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "in_class_practice",
+      "linked_example": "例題10",
+      "anchor_id": "general_4A_section_in_class_practice_011_021",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | dedupe=a793386210377b39]",
+      "stem_sha256": "30db6f6a485d58e28bbb38f364459eae760606a82a2a1a2b836d3e568f203800",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_vector_linear_combination_coefficients",
+      "stage": "advanced"
+    },
+    "tf1": {
+      "source_id": 2102010,
+      "label": "8習題 觀念澄清1",
+      "source_order": 22,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "chapter_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_001_022",
+      "source_description": "8習題 觀念澄清1 [source_type=chapter_exercise | dedupe=9041ddf4e9f61ff8]",
+      "stem_sha256": "1976eb87c7c06065804b086385793e07667e559c0d14d82c795a9ad2f12ebb32",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "stage": "assessment"
+    },
+    "tf2": {
+      "source_id": 2102011,
+      "label": "8習題 觀念澄清2",
+      "source_order": 23,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "chapter_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_002_023",
+      "source_description": "8習題 觀念澄清2 [source_type=chapter_exercise | dedupe=33c1649ff3275999]",
+      "stem_sha256": "d349597bc68940fd1d0dada037718fcc4ddbecb5ba091be740922582f7463f34",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "stage": "assessment"
+    },
+    "tf3": {
+      "source_id": 2102026,
+      "label": "8習題 觀念澄清3",
+      "source_order": 24,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "chapter_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_003_024",
+      "source_description": "8習題 觀念澄清3 [source_type=chapter_exercise | dedupe=454100a7f73bfd43]",
+      "stem_sha256": "66824d88e53234c19a73cdc6803bfd07781d2f8b7ac6a8d72df80bf918cf70a0",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "stage": "assessment"
+    },
+    "q1": {
+      "source_id": 2102012,
+      "label": "8習題 基礎題1",
+      "source_order": 25,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "basic_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_001_025",
+      "source_description": "8習題 基礎題1 [source_type=basic_exercise | dedupe=d51681e2a77c1af1]",
+      "stem_sha256": "5adbfae481678c6ad7787120d52dd79f6445071af85655270c545c9f49d7bbed",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "stage": "assessment"
+    },
+    "q2": {
+      "source_id": 2102013,
+      "label": "8習題 基礎題2",
+      "source_order": 26,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "basic_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_002_026",
+      "source_description": "8習題 基礎題2 [source_type=basic_exercise | dedupe=ff7fc2ac33a7bb98]",
+      "stem_sha256": "d9fad32258496394887ef72b033ac5404582f4103b448636a1edcd37c5e1cfa3",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "stage": "assessment"
+    },
+    "q3": {
+      "source_id": 2102027,
+      "label": "8習題 基礎題3",
+      "source_order": 27,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "basic_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_003_027",
+      "source_description": "8習題 基礎題3 [source_type=basic_exercise | dedupe=5af192b49ff0ee57]",
+      "stem_sha256": "5440d9a3242678619dea202e6103445bc157069ef2bfcdbe9e3e0dd3e30be167",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "stage": "assessment"
+    },
+    "q4": {
+      "source_id": 2102028,
+      "label": "8習題 基礎題4",
+      "source_order": 28,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "basic_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_exercise_004_028",
+      "source_description": "8習題 基礎題4 [source_type=basic_exercise | dedupe=1e6106bbfe8e3d9b]",
+      "stem_sha256": "60612e78af1f7ee3ed3d46c5918c4d7fbc10ac3dee9aae34df43e26951bf70b2",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_parameter_for_no_solution",
+      "stage": "assessment"
+    },
+    "q5": {
+      "source_id": 2102029,
+      "label": "8習題 進階題5",
+      "source_order": 29,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "advanced_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_advanced_exercise_005_029",
+      "source_description": "8習題 進階題5 [source_type=advanced_exercise | dedupe=3e5c220b38f4cfb8]",
+      "stem_sha256": "352e90b36803f34de06438fce623455bf4996741d905ff2eadd32db0440acf1b",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_row_echelon_entries",
+      "stage": "assessment"
+    },
+    "q6": {
+      "source_id": 2102030,
+      "label": "8習題 進階題6",
+      "source_order": 30,
+      "skill_id": "gh_GaussianElimination",
+      "source_type": "advanced_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_advanced_exercise_006_030",
+      "source_description": "8習題 進階題6 [source_type=advanced_exercise | dedupe=c112b892d83a72a9]",
+      "stem_sha256": "55d552c10f7397c94c408a4eb96619e87e8b57605ba1fbeca23b743bd202c160",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "stage": "assessment"
+    },
+    "q7": {
+      "source_id": 2102014,
+      "label": "8習題 進階題7",
+      "source_order": 31,
+      "skill_id": "gh_AdditionSubtractionEliminationMethod",
+      "source_type": "advanced_exercise",
+      "linked_example": null,
+      "anchor_id": "general_4A_section_advanced_exercise_007_031",
+      "source_description": "8習題 進階題7 [source_type=advanced_exercise | dedupe=80d4837f2969e8f5]",
+      "stem_sha256": "2264402e6a2d18da5ff529c4a90dff23c354c8fdbaa4493cf5ccdd7923ada020",
+      "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "figures": [],
+      "operation": "m4a_u08_assessment_production_line_days",
+      "stage": "assessment"
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102010,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "mastery_type": "m4a_u08_assessment_triangular_system_unique_solution_statement",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "8習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102011,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "mastery_type": "m4a_u08_assessment_two_equation_system_no_solution_statement",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "8習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102026,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "mastery_type": "m4a_u08_assessment_row_swap_same_solution_statement",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "8習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102012,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "mastery_type": "m4a_u08_assessment_elimination_unique_none_and_infinite",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "8習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102013,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "mastery_type": "m4a_u08_assessment_cubic_curve_through_three_points",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "8習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102027,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "mastery_type": "m4a_u08_assessment_gaussian_unique_and_no_solution",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "8習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102028,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_parameter_for_no_solution",
+      "mastery_type": "m4a_u08_assessment_parameter_for_no_solution",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "8習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102029,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_row_echelon_entries",
+      "mastery_type": "m4a_u08_assessment_row_echelon_entries",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "8習題 進階題5",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102030,
+      "skill": "gh_GaussianElimination",
+      "type": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "mastery_type": "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "8習題 進階題6",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102014,
+      "skill": "gh_AdditionSubtractionEliminationMethod",
+      "type": "m4a_u08_assessment_production_line_days",
+      "mastery_type": "m4a_u08_assessment_production_line_days",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "8習題 進階題7",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "denominators": {
+    "gh_AdditionSubtractionEliminationMethod": {
+      "source_count": 15,
+      "learning_problem_types": 7,
+      "basic_problem_types": 3,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 7,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    },
+    "gh_GaussianElimination": {
+      "source_count": 16,
+      "learning_problem_types": 8,
+      "basic_problem_types": 4,
+      "advanced_problem_types": 4,
+      "mastery_denominator": 8,
+      "assessment_positions": 5,
+      "assessment_in_mastery_denominator": 0,
+      "self_study_sources": []
+    }
+  },
+  "fixed_originals": {},
+  "boundary_notes": {
+    "types": "唯一解、無解與完整無窮解族分開。參數討論與參數反求分開。方程式轉矩陣與矩陣轉方程式在隨堂練習6 中分成兩個作答方向。二次函數、圓與三次曲線建模分開。",
+    "family": "無窮多組解必須寫出 x、y、z 的完整參數式，並標明 t∈ℝ。接受同一條解直線的非零重新參數化，包括平移與更換自由變數。單一解點、錯誤座標或不完整的解族不接受。",
+    "none": "無解可從選單選擇「無解」，也可在座標欄填寫「無解」。",
+    "multipart": "基礎題1 的三小題與基礎題3 的兩小題全部評分。",
+    "table": "隨堂練習6 使用原生作答表。增廣矩陣保留列、行索引與零係數，待答格不預填答案。",
+    "figure": "例題5 使用教材價目圖，單球 30 元、雙球 50 元、三球 60 元。圖放在可手寫的題幹層。變題維持相同價格。",
+    "q5": "進階題5 的第二列為 y+z=a，最後一列為 z=b。",
+    "assessment": "章末依教材順序為觀念澄清1–3，再接基礎題1–4 與進階題5–7，共 10 題。章末不計總分，也不計入技能掌握。重出只更換目前這一題。"
+  }
+}
