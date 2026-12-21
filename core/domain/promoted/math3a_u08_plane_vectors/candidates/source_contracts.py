@@ -858,8 +858,11 @@ def _true_false(key, seed):
     number = int(key[2:])
     original = seed == 0
     if number == 1:
-        table = [("AM", "BM", False), ("AM", "MB", True), ("AM", "BM", False), ("MA", "MB", True)]
-        left, right, truth = table[0] if original else _pick(table, seed)
+        table = [("AM", "BM"), ("AM", "MB"), ("AM", "BM"), ("MA", "MB")]
+        left, right = table[0] if original else _pick(table, seed)
+        position = {"A": -1, "M": 0, "B": 1}
+        truth = (position[left[1]] - position[left[0]]
+                 == position[right[1]] - position[right[0]])
         stem = ORIGINAL[key] if original else (
             "下列敘述對的打「○」，錯的打「╳」。\n"
             rf"若M為 \({{\overline{{ AB }}}}\) 的中點，則 \(\overrightarrow{{{left}}}=\overrightarrow{{{right}}}\)。"
@@ -904,9 +907,10 @@ def _true_false(key, seed):
         table = [(Fraction(1, 2), Fraction(1, 2)), (Fraction(1, 2), Fraction(-1, 2)), (1, 1), (Fraction(1, 2), Fraction(1, 2))]
         p, q = table[0] if original else _pick(table, seed)
         truth = p == Fraction(1, 2) and q == Fraction(1, 2)
+        sign = "+" if q >= 0 else "-"
         stem = ORIGINAL[key] if original else (
             "下列敘述對的打「○」，錯的打「╳」。\n"
-            rf"在△ABC中，若P為 \({{\overline{{ BC }}}}\) 的中點，則 \(\overrightarrow{{AP}}={tex(p)}\overrightarrow{{AB}}+{tex(q)}\overrightarrow{{AC}}\)。"
+            rf"在△ABC中，若P為 \({{\overline{{ BC }}}}\) 的中點，則 \(\overrightarrow{{AP}}={tex(p)}\overrightarrow{{AB}}{sign}{tex(abs(q))}\overrightarrow{{AC}}\)。"
         )
         hint = "下一步：先把 AP 寫成 AB 加上由 B 到中點 P 的向量。"
     else:

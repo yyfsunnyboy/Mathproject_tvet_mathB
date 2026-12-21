@@ -335,3 +335,31 @@ def test_pr16_orientation_and_invalid_seed(bound):
         bound.build_local("ex2", True)
     with pytest.raises(ValueError):
         binding.ReviewedBinding(SNAPSHOT, expected_sha256="0" * 64)
+
+
+def test_true_false_statements_answered_independently_for_every_distinct_variant():
+    # Seed zero is the textbook wording. Variant fixture values are checked
+    # against independently calculated vectors rather than each payload's answer.
+    variants = {
+        "tf1": (False, False, True, False, False),  # AM and MB agree; BM and MA reverse direction.
+        "tf2": (True, True, True, False, False),  # Three displacement sums, including (3,1) and (4,4).
+        "tf3": (True, True, False, True, False, False),  # Same-direction normalization, not merely unit length.
+        "tf4": (True, True, False, False, True),  # The two coefficients must both be 1/2.
+        "tf5": (True, True, False, False, True),  # Independent vectors imply only zero coefficients.
+    }
+    for key, truth_table in variants.items():
+        for seed, truth in enumerate(truth_table):
+            payload = src.build(key, seed)
+            if seed == 0:
+                assert payload["question_text"] == src.ORIGINAL[key]
+            correct, wrong = ("\u25cb", "\u2573") if truth else ("\u2573", "\u25cb")
+            assert checkers.grade(payload, {"choice": correct}), (key, seed)
+            assert not checkers.grade(payload, {"choice": wrong}), (key, seed)
+
+
+def test_tf4_variant_prints_a_single_operator_for_the_negative_half():
+    positive = src.build("tf4", 1)["question_text"]
+    negative = src.build("tf4", 2)["question_text"]
+    assert r"\overrightarrow{AB}+\frac{1}{2}\overrightarrow{AC}" in positive
+    assert r"\overrightarrow{AB}-\frac{1}{2}\overrightarrow{AC}" in negative
+    assert "+-" not in negative
