@@ -6220,6 +6220,602 @@
         }
       }
     },
+    "general_high.math3a_exponential_functions": {
+      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this revision independently verified)",
+      "bundle_sha256": "0cc750a98dd9dd7b47922d6e066f2e3ed7e43e3af0e6159dae4b6e5c0e8505df",
+      "capabilities": [
+        "m3a_u05_compare_radicals_with_common_base",
+        "m3a_u05_compare_rounded_interest_difference",
+        "m3a_u05_compare_values_decreasing_base",
+        "m3a_u05_derive_strict_decay_threshold",
+        "m3a_u05_estimate_strict_decay_age",
+        "m3a_u05_identify_exponential_curves",
+        "m3a_u05_reflect_and_compare_exponential_curves",
+        "m3a_u05_reflect_exponential_in_y_axis",
+        "m3a_u05_simple_and_compound_interest",
+        "m3a_u05_solve_common_base_and_positive_substitution",
+        "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+        "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+        "m3a_u05_solve_strict_exponential_inequality",
+        "m3a_u05_worksheet_01_task",
+        "m3a_u05_worksheet_02_task",
+        "m3a_u05_worksheet_03_task",
+        "m3a_u05_worksheet_04_task",
+        "m3a_u05_worksheet_05_task",
+        "m3a_u05_worksheet_06_task",
+        "m3a_u05_worksheet_07_task",
+        "m3a_u05_worksheet_08_task",
+        "m3a_u05_worksheet_09_task",
+        "m3a_u05_worksheet_10_task",
+        "m3a_u05_worksheet_11_task",
+        "m3a_u05_worksheet_12_task",
+        "m3a_u05_worksheet_13_task",
+        "m3a_u05_worksheet_14_task",
+        "m3a_u05_worksheet_15_task"
+      ],
+      "domain_module": "core.domain.promoted.math3a_u05_exponential_functions.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m3a_u05_compare_radicals_with_common_base": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_compare_radicals_with_common_base"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_compare_rounded_interest_difference": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_compare_rounded_interest_difference"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_compare_values_decreasing_base": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_compare_values_decreasing_base"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_derive_strict_decay_threshold": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_derive_strict_decay_threshold"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_estimate_strict_decay_age": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_estimate_strict_decay_age"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_identify_exponential_curves": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_identify_exponential_curves"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_reflect_and_compare_exponential_curves": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_reflect_and_compare_exponential_curves"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_reflect_exponential_in_y_axis": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_reflect_exponential_in_y_axis"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_simple_and_compound_interest": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_simple_and_compound_interest"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_solve_common_base_and_positive_substitution": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_solve_common_base_and_positive_substitution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_solve_mixed_endpoint_exponential_inequalities": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_solve_mixed_endpoint_exponential_inequalities"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_solve_quadratic_exponent_and_two_positive_roots": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_solve_quadratic_exponent_and_two_positive_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_solve_strict_exponential_inequality": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_solve_strict_exponential_inequality"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_01_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_01_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_02_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_02_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_03_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_03_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_04_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_04_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_05_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_05_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_06_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_06_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "ordered_matching"
+          ],
+          "supported_presentation_modes": [
+            "ordered_matching"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_07_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_07_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_choice"
+          ],
+          "supported_presentation_modes": [
+            "multi_choice"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_08_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_08_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_09_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_09_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_10_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_10_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_11_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_11_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_12_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_12_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_13_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_13_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_14_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_14_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m3a_u05_worksheet_15_task": {
+          "checker_keys": [
+            "math3a_u05_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math3a_u05_exponential_functions.domain.adapt_source",
+          "provided_capabilities": [
+            "m3a_u05_worksheet_15_task"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "ce1f9de7337fcce9c84d48a67966ca33b7b815426758b79ecb00eb6ccaa2987f",
+        "candidates/__init__.py": "cc039821e7ebed9399cb650be0f22112163cdf4a9a7fc63912d885c1fd534a63",
+        "candidates/checkers.py": "a35f448171e2b0b4cfb07c808d8944ac9da450d1ab073c399d89157247fb3cf7",
+        "candidates/domain.py": "d5860a9753b5861bcb9d1d649b4f7d5504ed5f217891e00bd3a8610ea8597019",
+        "candidates/source_contracts.py": "e7f326f82be6cb6a85845ca5e9fb9b80ed0223a6eaa834f3659d1b7839d1919a",
+        "domain.py": "f60f49c2753f51d09b9a232871e15257ef831697bc8e2e52cba11f4a94580465",
+        "verified_source_pins.json": "5fd788285ba759da776e61121e931283d823cd5da505e0b99d872cdf8ce213d0"
+      },
+      "package_import": "core.domain.promoted.math3a_u05_exponential_functions",
+      "package_name": "math3a_u05_exponential_functions",
+      "proposal_id": "math3a_u05_exponential_functions",
+      "proposal_revision": "ab0833694f5f52b8ef4e3a2dc881da64bae23b31f01ec7a396861e91884c5f43",
+      "registry_revision": "promoted-0cc750a98dd9",
+      "skill_bindings": {
+        "gh_ApplicationsOfExponentialFunctions": {
+          "allowed_operations": [
+            "m3a_u05_solve_common_base_and_positive_substitution",
+            "m3a_u05_solve_quadratic_exponent_and_two_positive_roots",
+            "m3a_u05_compare_values_decreasing_base",
+            "m3a_u05_compare_radicals_with_common_base",
+            "m3a_u05_solve_strict_exponential_inequality",
+            "m3a_u05_solve_mixed_endpoint_exponential_inequalities",
+            "m3a_u05_estimate_strict_decay_age",
+            "m3a_u05_derive_strict_decay_threshold",
+            "m3a_u05_simple_and_compound_interest",
+            "m3a_u05_compare_rounded_interest_difference",
+            "m3a_u05_worksheet_08_task",
+            "m3a_u05_worksheet_09_task",
+            "m3a_u05_worksheet_10_task",
+            "m3a_u05_worksheet_11_task",
+            "m3a_u05_worksheet_12_task",
+            "m3a_u05_worksheet_13_task",
+            "m3a_u05_worksheet_14_task",
+            "m3a_u05_worksheet_15_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_ExponentialFunctionsAndTheirGraphs": {
+          "allowed_operations": [
+            "m3a_u05_reflect_exponential_in_y_axis",
+            "m3a_u05_identify_exponential_curves",
+            "m3a_u05_reflect_and_compare_exponential_curves",
+            "m3a_u05_worksheet_01_task",
+            "m3a_u05_worksheet_02_task",
+            "m3a_u05_worksheet_03_task",
+            "m3a_u05_worksheet_04_task",
+            "m3a_u05_worksheet_05_task",
+            "m3a_u05_worksheet_06_task",
+            "m3a_u05_worksheet_07_task"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math3a_radian_measure": {
       "approved_by": "admin",
       "bundle_sha256": "89f9f5efb683c4ce862dfd0d76d51aabaffe77684a9a85466c7c858e688deb39",
