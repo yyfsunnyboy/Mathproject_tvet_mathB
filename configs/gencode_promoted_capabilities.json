@@ -6818,7 +6818,7 @@
     },
     "general_high.math3a_logarithms": {
       "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; scoped clarification independently reviewed)",
-      "bundle_sha256": "dbea92c5cb3831ada9ef18dfcbda7621afa4125a340b6db823dab6bffce1e437",
+      "bundle_sha256": "8aaa7e13d0487bb7ffaae8e33d695401744e0f3510b8a5cfadee4f03981880d9",
       "capabilities": [
         "m3a_u06_src_2101523",
         "m3a_u06_src_2101524",
@@ -7550,7 +7550,7 @@
       "package_files": {
         "__init__.py": "ae2949d27aef190c42f077ace16d8a5170fec3924ab3a7a4744350c5046a797d",
         "candidates/__init__.py": "8259ab7cc2495911d01926c7782c9bb853f73d181bcd21c2d8c2adec851ef88b",
-        "candidates/checkers.py": "7a59e12173c4bdfc93b59a33bd1d03dfe1e63fc92eae312b5d8c6b1fdd510655",
+        "candidates/checkers.py": "4c539c053cb58cb479967cf079cb75a8b0114efa915363e92a1addcd4fe16c02",
         "candidates/domain.py": "c3b95bee5152732a08d32f26fc450138b75b72066d9796d8efc9c479a53e5974",
         "candidates/source_contracts.py": "ca35d90188af89bbaddd5d722a3279cbb834ff3fe987c12e4ca08a72466f4f91",
         "domain.py": "3642b74a08dba1866491202b868e3b80dd26a61bc3580b237baeb465e114b8bf",
@@ -7559,8 +7559,8 @@
       "package_import": "core.domain.promoted.math3a_u06_logarithms",
       "package_name": "math3a_u06_logarithms",
       "proposal_id": "math3a_u06_logarithms",
-      "proposal_revision": "9ed30fbe6c51db971bc54125701251e91aa1a3f583b34f7b2617aedfe79bef52",
-      "registry_revision": "promoted-dbea92c5cb38",
+      "proposal_revision": "e0cfb5579dc97be43c5555f796feb87bf9f1957b7cac3433d8b147fcc9c3875b",
+      "registry_revision": "promoted-8aaa7e13d048",
       "skill_bindings": {
         "gh_ChangeOfBaseFormula": {
           "allowed_operations": [
