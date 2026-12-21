@@ -13863,6 +13863,543 @@
         }
       }
     },
+    "general_high.math4a_linear_systems": {
+      "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
+      "bundle_sha256": "a772cdbedb9fe656ff3d935accd122ecbb3259f6e9dc9aafb3114252d6af1ed5",
+      "capabilities": [
+        "m4a_u08_assessment_cubic_curve_through_three_points",
+        "m4a_u08_assessment_elimination_unique_none_and_infinite",
+        "m4a_u08_assessment_gaussian_unique_and_no_solution",
+        "m4a_u08_assessment_parameter_for_no_solution",
+        "m4a_u08_assessment_production_line_days",
+        "m4a_u08_assessment_row_echelon_entries",
+        "m4a_u08_assessment_row_swap_same_solution_statement",
+        "m4a_u08_assessment_triangular_system_unique_solution_statement",
+        "m4a_u08_assessment_two_equation_system_no_solution_statement",
+        "m4a_u08_assessment_two_parameters_for_infinite_solutions",
+        "m4a_u08_circle_through_three_points",
+        "m4a_u08_elimination_infinite_solution_family",
+        "m4a_u08_elimination_no_solution",
+        "m4a_u08_elimination_unique_solution",
+        "m4a_u08_equations_and_augmented_matrix_conversion",
+        "m4a_u08_fruit_price_model",
+        "m4a_u08_gaussian_infinite_solution_family",
+        "m4a_u08_gaussian_no_solution",
+        "m4a_u08_gaussian_unique_solution",
+        "m4a_u08_ice_cream_price_model",
+        "m4a_u08_parameter_discussion_of_solution_cases",
+        "m4a_u08_parameter_for_infinitely_many_solutions",
+        "m4a_u08_quadratic_curve_through_three_points",
+        "m4a_u08_vector_linear_combination_coefficients",
+        "m4a_u08_vector_linear_combination_expression"
+      ],
+      "domain_module": "core.domain.promoted.math4a_u08_linear_systems.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "m4a_u08_assessment_cubic_curve_through_three_points": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_cubic_curve_through_three_points"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_elimination_unique_none_and_infinite": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_elimination_unique_none_and_infinite"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_gaussian_unique_and_no_solution": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_gaussian_unique_and_no_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_parameter_for_no_solution": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_parameter_for_no_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_production_line_days": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_production_line_days"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_row_echelon_entries": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_row_echelon_entries"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_row_swap_same_solution_statement": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_row_swap_same_solution_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_triangular_system_unique_solution_statement": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_triangular_system_unique_solution_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_two_equation_system_no_solution_statement": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_two_equation_system_no_solution_statement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_assessment_two_parameters_for_infinite_solutions": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_assessment_two_parameters_for_infinite_solutions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_circle_through_three_points": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_circle_through_three_points"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_elimination_infinite_solution_family": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_elimination_infinite_solution_family"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_elimination_no_solution": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_elimination_no_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_elimination_unique_solution": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_elimination_unique_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_equations_and_augmented_matrix_conversion": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_equations_and_augmented_matrix_conversion"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_fruit_price_model": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_fruit_price_model"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_gaussian_infinite_solution_family": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_gaussian_infinite_solution_family"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_gaussian_no_solution": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_gaussian_no_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_gaussian_unique_solution": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_gaussian_unique_solution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_ice_cream_price_model": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_ice_cream_price_model"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_parameter_discussion_of_solution_cases": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_parameter_discussion_of_solution_cases"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_parameter_for_infinitely_many_solutions": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_parameter_for_infinitely_many_solutions"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_quadratic_curve_through_three_points": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_quadratic_curve_through_three_points"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_vector_linear_combination_coefficients": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_vector_linear_combination_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "m4a_u08_vector_linear_combination_expression": {
+          "checker_keys": [
+            "math4a_u08_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.math4a_u08_linear_systems.domain.adapt_source",
+          "provided_capabilities": [
+            "m4a_u08_vector_linear_combination_expression"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e6ee0b47ea11a271d32ef7a3b1a3c906781123f809d8cf0ccb759383d77c3979",
+        "candidates/__init__.py": "f93cd2691150383ba71884f26304fbaa00069eb4796404345c8a97da2f1580a1",
+        "candidates/algebra.py": "3e48f05507cfe8b3abe3364fd005ae4adc6bc6396818f13ecedf8d66803c1404",
+        "candidates/checkers.py": "e82599309cd2834f7ee124b83d740b87b723a87f52ed142824343627fb6ea22b",
+        "candidates/safe_math.py": "84372f3dfbfbb30575445d1d26e17a6c6d84ff699ce17e04aec7126b81e48dc1",
+        "candidates/source_contracts.py": "0316500db7e9b8c6cc2af1fd9876a5293215c557608d80c3b634286cbb8a2b74",
+        "domain.py": "47cba6948574e1a08d2beb9dc9adaab0d4442b635a1e6269baa6d04165a0243f",
+        "verified_source_pins.json": "9728df5fde2974dd4177f725e9d7bc9fb59720ebe4c666e448bc82117a584785"
+      },
+      "package_import": "core.domain.promoted.math4a_u08_linear_systems",
+      "package_name": "math4a_u08_linear_systems",
+      "proposal_id": "math4a_u08_linear_systems",
+      "proposal_revision": "b54a013e16ab95adaed057c9a70609869120e9cc1d386943de0d99575ad80d63",
+      "registry_revision": "promoted-a772cdbedb9f",
+      "skill_bindings": {
+        "gh_AdditionSubtractionEliminationMethod": {
+          "allowed_operations": [
+            "m4a_u08_elimination_unique_solution",
+            "m4a_u08_elimination_no_solution",
+            "m4a_u08_elimination_infinite_solution_family",
+            "m4a_u08_quadratic_curve_through_three_points",
+            "m4a_u08_circle_through_three_points",
+            "m4a_u08_ice_cream_price_model",
+            "m4a_u08_fruit_price_model",
+            "m4a_u08_assessment_triangular_system_unique_solution_statement",
+            "m4a_u08_assessment_two_equation_system_no_solution_statement",
+            "m4a_u08_assessment_elimination_unique_none_and_infinite",
+            "m4a_u08_assessment_cubic_curve_through_three_points",
+            "m4a_u08_assessment_production_line_days"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_GaussianElimination": {
+          "allowed_operations": [
+            "m4a_u08_equations_and_augmented_matrix_conversion",
+            "m4a_u08_gaussian_unique_solution",
+            "m4a_u08_gaussian_no_solution",
+            "m4a_u08_gaussian_infinite_solution_family",
+            "m4a_u08_parameter_discussion_of_solution_cases",
+            "m4a_u08_parameter_for_infinitely_many_solutions",
+            "m4a_u08_vector_linear_combination_expression",
+            "m4a_u08_vector_linear_combination_coefficients",
+            "m4a_u08_assessment_row_swap_same_solution_statement",
+            "m4a_u08_assessment_gaussian_unique_and_no_solution",
+            "m4a_u08_assessment_parameter_for_no_solution",
+            "m4a_u08_assessment_row_echelon_entries",
+            "m4a_u08_assessment_two_parameters_for_infinite_solutions"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math4a_lines_in_space": {
       "approved_by": "admin (owner authorized 4A units 01–10 on 2026-12-21T18:57:18+08:00; Dot performs scoped revision QA)",
       "bundle_sha256": "d6bf155ae5435031ed12020e28d00c314173bea3667e674bf3589c47709ebb73",

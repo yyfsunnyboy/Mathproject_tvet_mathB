@@ -161,10 +161,12 @@ def test_checker_is_registered_and_domain_registry_stays_closed():
     assert capability["module"] == "core.domain.promoted.math4a_u08_linear_systems.domain"
     assert capability["equivalence_types"] == ["math4a_u08_verified"]
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    assert DOMAIN not in registry["domains"]
+    assert len(registry["domains"][DOMAIN]["operations"]) == 31
+    assert set(registry["domains"][DOMAIN]["skill_bindings"]) == set(SKILLS)
     bound = {
         skill
-        for entry in registry["domains"].values()
+        for name, entry in registry["domains"].items()
+        if name != DOMAIN
         for skill in (entry.get("skill_bindings") or {})
     }
     assert set(SKILLS).isdisjoint(bound)
