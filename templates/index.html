@@ -7255,6 +7255,42 @@ span[style*="粗細"],
             });
         }
 
+        function configureMath4AU08SolutionChoices(payload) {
+            if (!subquestionsContainer || !isVerifiedMath4AU08Payload(payload)) return;
+            const controls = Array.from(subquestionsContainer.querySelectorAll('.multi-part-input[data-field-key]'));
+            controls.filter(node => node.tagName === 'SELECT' && /^(p[123]_)?status$/.test(node.dataset.fieldKey || ''))
+                .forEach(select => {
+                    const prefix = select.dataset.fieldKey.replace(/status$/, '');
+                    const coordinates = controls.filter(input => ['x', 'y', 'z'].some(axis => input.dataset.fieldKey === prefix + axis));
+                    if (coordinates.length !== 3) return;
+                    if (select.options[0]?.value === '') select.options[0].textContent = '有解可直接填寫；無解請選擇';
+                    const showRelevant = () => {
+                        const hidden = select.value === '無解';
+                        coordinates.forEach(node => {
+                            const row = node.closest('.multi-part-row');
+                            if (row) row.style.display = hidden ? 'none' : '';
+                        });
+                    };
+                    select.addEventListener('change', showRelevant);
+                    showRelevant();
+                });
+        }
+
+        function math4AU08CompleteAnswer(payload, answers) {
+            if (!isVerifiedMath4AU08Payload(payload)) return false;
+            const expected = (payload.answer_contract?.parts || []).map(part => String(part.key || ''));
+            if (!expected.length) return false;
+            return expected.every(key => {
+                if (/^(p[123]_)?status$/.test(key)) {
+                    const prefix = key.replace(/status$/, '');
+                    return Boolean(answers[key]) || ['x','y','z'].every(axis => Boolean(answers[prefix + axis]));
+                }
+                const axis = key.match(/^(p[123]_)?[xyz]$/);
+                if (axis && answers[(axis[1] || '') + 'status'] === '無解') return true;
+                return Boolean(answers[key]);
+            });
+        }
+
         function renderSubquestionInputs(payload) {
             clearSubquestionInputs();
             if (isTableFillQuestion(payload)) {
@@ -7308,6 +7344,7 @@ span[style*="粗細"],
             }
             if (window.MultipartFieldRenderer && typeof window.MultipartFieldRenderer.render === 'function') {
                 window.MultipartFieldRenderer.render(subquestionsContainer, payload);
+                configureMath4AU08SolutionChoices(payload);
                 if (answerInput) {
                     answerInput.style.display = 'none';
                     answerInput.disabled = true;
@@ -7341,6 +7378,7 @@ span[style*="粗細"],
                     appendMultiPartField(subquestionsContainer, part, index, singleAnswer);
                 });
             }
+            configureMath4AU08SolutionChoices(payload);
             if (answerInput) {
                 answerInput.style.display = 'none';
                 answerInput.disabled = true;
@@ -7364,6 +7402,15 @@ span[style*="粗細"],
             subquestionsContainer.querySelectorAll('.multi-part-input[data-field-key], .table-fill-input[data-field-key]').forEach((node) => {
                 answer[String(node.dataset.fieldKey)] = String(window.PracticeMathLive?.getInputAnswer(node, currentQuestion) ?? node.value ?? '').trim();
             });
+            if (isVerifiedMath4AU08Payload(currentQuestion)) {
+                // A learner can switch back without erasing prior work, but
+                // unneeded coordinates must never reach the no-solution checker.
+                Object.keys(answer).filter(key => /^(p[123]_)?status$/.test(key) && answer[key] === '無解')
+                    .forEach(key => {
+                        const prefix = key.replace(/status$/, '');
+                        ['x', 'y', 'z'].forEach(axis => { delete answer[prefix + axis]; });
+                    });
+            }
             return answer;
         }
 
@@ -9478,8 +9525,10 @@ span[style*="粗細"],
                     : '';
                 if (isMultiPartQuestion(currentQuestion) && !isTableFillQuestion(currentQuestion)) {
                     const partAnswers = collectMultiPartAnswers();
-                    const missingPart = Object.keys(partAnswers).length === 0
-                        || Object.values(partAnswers).some((value) => !String(value || '').trim());
+                    const missingPart = isVerifiedMath4AU08Payload(currentQuestion)
+                        ? !math4AU08CompleteAnswer(currentQuestion, partAnswers)
+                        : Object.keys(partAnswers).length === 0
+                            || Object.values(partAnswers).some((value) => !String(value || '').trim());
                     if (missingPart) {
                         resultDisplay.textContent = '請完成每一小題的答案。';
                         resultDisplay.className = 'incorrect';

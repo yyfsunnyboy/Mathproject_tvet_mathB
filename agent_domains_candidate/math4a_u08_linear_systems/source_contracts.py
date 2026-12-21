@@ -600,24 +600,19 @@ def build_content(key, seed, source):
                 k = third[2]
                 rhs = p * rows[0][3] + q * rows[1][3] + nonzero(rng, 1, 5)
                 candidate = rows + [third + [rhs]]
-                from .algebra import rank
-                if rank([row[:3] for row in rows]) == 2 and classify(candidate) == "none" and (k != 5 or rhs != 3):
+                xy_minor = rows[0][0] * rows[1][1] - rows[1][0] * rows[0][1]
+                # Nonzero coefficient of k in det(A): exactly one singular k.
+                if xy_minor and classify(candidate) == "none" and (k != 5 or rhs != 3):
                     rows = candidate
                     break
         k = rows[2][2]
         if classify(rows) != "none":
             raise ValueError("parameter question must have no solution at the requested k")
         body = r" \\ ".join(equation_latex(row) for row in rows[:2])
-        last_left = equation_latex(rows[2]).rsplit("=", 1)[0]
-        last_left = last_left.replace(f"{'+' if k > 0 else ''}{'' if abs(k) == 1 else abs(k)}{'+' if False else ''}", "")
-        coefficient = "" if k == 1 else ("-" if k == -1 else latex_number(k))
-        sign = "+" if k > 0 else ""
         prefix = equation_latex([rows[2][0], rows[2][1], 0, rows[2][3]]).split("=")[0]
         if prefix == "0":
             prefix = ""
-        parameter_term = "kz" if not prefix or k < 0 and False else "+kz"
-        if not prefix:
-            parameter_term = "kz"
+        parameter_term = "+kz" if prefix else "kz"
         equations = r"\(\left\{\begin{array}{l}" + body + r" \\ " + prefix + parameter_term + "=" + latex_number(rows[2][3]) + r"\end{array}\right.\)"
         text = f"已知聯立方程式 {equations} 無解，求k的值。"
         if original:
@@ -629,22 +624,17 @@ def build_content(key, seed, source):
         rows = [[1, -1, -2, 3], [1, 1, 1, 1], [5, 1, -1, 9]]
         if not original:
             p, q = nonzero(rng, -3, 3), nonzero(rng, -3, 3)
-            while p * rows[0][0] + q * rows[1][0] != 5 or p * rows[0][1] + q * rows[1][1] != 1:
-                p, q = nonzero(rng, -3, 3), nonzero(rng, -3, 3)
-                if (p, q) == (2, 3):
-                    continue
-            # Solve for multipliers that reproduce 5x + y.
-            # first two rows: x - y and x + y, so p + q = 5 and -p + q = 1.
-            p, q = 2, 3
             rows = [row[:] for row in rows]
-            rows[0][3] = rng.randint(-5, 6)
-            rows[1][3] = rng.randint(-5, 6)
-            rows[2] = [5, 1, p * rows[0][2] + q * rows[1][2], p * rows[0][3] + q * rows[1][3]]
+            for row in rows[:2]:
+                row[2] = rng.randint(-4, 4)
+                row[3] = rng.randint(-5, 6)
+            rows[2] = [p * left + q * right for left, right in zip(*rows[:2])]
             a, b = rows[2][2], rows[2][3]
         if classify(rows) != "infinite":
             raise ValueError("two-parameter question must have infinitely many solutions")
         body = r" \\ ".join(equation_latex(row) for row in rows[:2])
-        equations = r"\(\left\{\begin{array}{l}" + body + r" \\ 5x+y+az=b\end{array}\right.\)"
+        last = equation_latex([*rows[2][:2], 0, 0]).split("=")[0] + "+az=b"
+        equations = r"\(\left\{\begin{array}{l}" + body + r" \\ " + last + r"\end{array}\right.\)"
         text = f"已知聯立方程式 {equations} 有無窮多組解，求實數 \\(a,\\ b\\) 的值。"
         if original:
             text = source["problem_text"]
@@ -733,10 +723,14 @@ def build_content(key, seed, source):
         if original:
             text = source["problem_text"]
         parts = [number_part(name, label, value) for name, label, value in zip("xyz", labels, coefficients)]
-        combination = "+".join(
-            ("" if value == 1 else ("-" if value == -1 else latex_number(value))) + rf"\vec{{{name}}}"
-            for name, value in zip("abc", coefficients)
-        )
+        terms = []
+        for name, value in zip("abc", coefficients):
+            if value == 0:
+                continue
+            sign = "-" if value < 0 else ("+" if terms else "")
+            coefficient = "" if abs(value) == 1 else latex_number(abs(value))
+            terms.append(sign + coefficient + rf"\vec{{{name}}}")
+        combination = "".join(terms) or r"\vec{0}"
         note = "解係數的聯立方程式，得 " + "，".join(f"{name}={plain(value)}" for name, value in zip("xyz", coefficients))
         note += rf"。線性組合為 \(\vec{{d}}={combination}\)。"
         extra["combination"] = [plain(v) for v in coefficients]
@@ -749,8 +743,8 @@ def build_content(key, seed, source):
                 rows = [[1, rng.randint(-3, 3), rng.randint(-3, 3), rng.randint(-4, 4)],
                         [0, nonzero(rng), rng.randint(-3, 3), rng.randint(-4, 4)],
                         [0, 0, nonzero(rng), rng.randint(-4, 4)]]
-            truth = classify(rows) == "unique"
-            claim = "恰有一組解"
+            claim = "恰有一組解" if original or seed % 2 == 0 else "有無窮多組解"
+            truth = classify(rows) == ("unique" if claim == "恰有一組解" else "infinite")
             statement = f"聯立方程式 {system_latex(rows)} {claim}。"
             answer = "○" if truth else "×"
         elif key == "tf2":
@@ -758,8 +752,9 @@ def build_content(key, seed, source):
             if not original:
                 rows = [[1, rng.randint(-3, 3), rng.randint(-3, 3), rng.randint(-4, 4)],
                         [0, nonzero(rng), rng.randint(-3, 3), rng.randint(-4, 4)]]
-            truth = classify(rows) == "none"
-            statement = f"聯立方程式 {system_latex(rows)} 無解。"
+            claim = "無解" if original or seed % 2 == 0 else "有無窮多組解"
+            truth = classify(rows) == ("none" if claim == "無解" else "infinite")
+            statement = f"聯立方程式 {system_latex(rows)} {claim}。"
             answer = "○" if truth else "×"
         else:
             first = [[1, -2, 1, 0], [3, 2, -1, 4], [1, 1, 2, 9]]

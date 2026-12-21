@@ -351,3 +351,54 @@ def test_python_syntax_promoted_copy_and_lf_bytes():
             assert not re.search(r"(?<![\w.])eval\s*\(", text)
             assert not re.search(r"(?<![\w.])exec\s*\(", text)
             assert "sympify(" not in text
+
+def test_q4_symbolic_coefficient_has_exactly_one_singular_value(binding):
+    from sympy import Matrix, symbols, linear_eq_to_matrix, solve, sympify
+    x, y, z, k = symbols("x y z k")
+    for seed in range(100):
+        payload = binding.build_local("q4", seed)
+        assert payload["question_text"].count("kz") == 1
+        body, = re.findall(r"\\begin\{array\}\{l\}(.*?)\\end\{array\}",payload["question_text"],re.S)
+        equations = []
+        for row in body.split(r"\\"):
+            lhs,rhs = row.split("=")
+            lhs = re.sub(r"(?<=[0-9k])(?=[xyz])","*",lhs)
+            equations.append(sympify(lhs) - sympify(rhs))
+        A,d = linear_eq_to_matrix(equations,(x,y,z))
+        roots=solve(A.det(),k)
+        assert len(roots)==1, (seed,payload["question_text"])
+        matrix=A.subs(k,roots[0])
+        assert matrix.rank()<matrix.row_join(d).rank(),seed
+
+
+def test_q6_and_true_false_generators_do_not_have_fixed_answers(binding):
+    assert len({binding.build_local("q6",seed)["answer"]["a"] for seed in range(1,41)})>4
+    for key in ("tf1","tf2"):
+        assert {binding.build_local(key,seed)["answer"]["truth"] for seed in range(1,8)}=={"○","×"}
+
+
+def test_ui_multipart_complete_respects_no_solution_branch():
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("Node is not installed")
+    html = (ROOT / "templates/index.html").read_text(encoding="utf8")
+    start=html.index("        function math4AU08CompleteAnswer")
+    end=html.index("        function renderSubquestionInputs",start)
+    fn=html[start:end]
+    snippet = """
+const assert = require('node:assert/strict');
+const isVerifiedMath4AU08Payload = p => p.verified;
+const p = {
+  verified: true,
+  answer_contract: {parts: ['p1_status','p1_x','p1_y','p1_z','p2_status','p2_x','p2_y','p2_z','p3_status','p3_x','p3_y','p3_z'].map(key=>({key}))}
+};
+const answer = {p1_x:'1',p1_y:'0',p1_z:'3',p2_status:'無解',p3_x:'4-2*t',p3_y:'7-6*t',p3_z:'2*t+1'};
+assert.equal(math4AU08CompleteAnswer(p, answer), true);
+assert.equal(math4AU08CompleteAnswer(p, {...answer,p1_z:''}), false);
+assert.equal(math4AU08CompleteAnswer(p, {...answer,p2_status:''}), false);
+assert.equal(math4AU08CompleteAnswer(p, {...answer,p2_status:'有解'}), false);
+assert.equal(math4AU08CompleteAnswer({...p,verified:false}, answer), false);
+"""
+    subprocess.run([node,"-e",fn+snippet],check=True,timeout=10,encoding="utf8")
