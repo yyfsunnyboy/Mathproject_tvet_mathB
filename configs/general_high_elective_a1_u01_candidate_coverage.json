@@ -1,0 +1,1087 @@
+{
+  "schema": "elective_a1_u01_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "選修數學甲(上)",
+  "chapter": "單元1 數列的極限與無窮等比級數",
+  "section": "1.數列的極限與無窮等比級數",
+  "stage1_snapshot": {
+    "path": "core/domain/promoted/elective_a1_u01_sequence_limits/verified-stage1.json",
+    "sha256": "a6a623e19a0d318a777e1d5efed48a870a801f9e98eec66109abd86501c9658a",
+    "row_count": 45,
+    "figure_count": 5
+  },
+  "source": {
+    "docx_sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+    "pdf_sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f"
+  },
+  "source_composition": {
+    "textbook_example": 13,
+    "in_class_practice": 17,
+    "chapter_end": 15,
+    "independent_true_false": 3,
+    "basic_exercises": 8,
+    "advanced_exercises": 4
+  },
+  "skill_names": {
+    "gh_LimitOfInfiniteSequences": "甲.無窮數列的極限",
+    "gh_OperationalPropertiesOfSequenceLimits": "乙.數列極限的運算性質",
+    "gh_InfiniteGeometricSeriesAndRepeatingDecimals": "丙.無窮等比級數與循環小數",
+    "gh_SqueezeTheorem": "丁.夾擠定理"
+  },
+  "skills": {
+    "gh_LimitOfInfiniteSequences": {
+      "basic": {
+        "elective_a1_u01_limit_of_sequence": {
+          "examples": [
+            2102122,
+            2102124
+          ],
+          "operation": "elective_a1_u01_limit_of_sequence",
+          "source_order": 1,
+          "description": "求無窮數列的極限",
+          "source_keys": [
+            "ex1",
+            "pr1"
+          ]
+        },
+        "elective_a1_u01_choose_divergent_sequences": {
+          "examples": [
+            2102125
+          ],
+          "operation": "elective_a1_u01_choose_divergent_sequences",
+          "source_order": 3,
+          "description": "選出發散的無窮數列",
+          "source_keys": [
+            "pr2"
+          ]
+        },
+        "elective_a1_u01_convergence_of_geometric_sequence": {
+          "examples": [
+            2102123,
+            2102126
+          ],
+          "operation": "elective_a1_u01_convergence_of_geometric_sequence",
+          "source_order": 4,
+          "description": "判斷等比型數列收斂或發散",
+          "source_keys": [
+            "ex2",
+            "pr3"
+          ]
+        }
+      },
+      "advanced": {}
+    },
+    "gh_OperationalPropertiesOfSequenceLimits": {
+      "basic": {
+        "elective_a1_u01_limit_operations": {
+          "examples": [
+            2102130,
+            2102134
+          ],
+          "operation": "elective_a1_u01_limit_operations",
+          "source_order": 6,
+          "description": "利用極限的四則運算",
+          "source_keys": [
+            "ex3",
+            "pr4"
+          ]
+        },
+        "elective_a1_u01_rational_and_exponential_limits": {
+          "examples": [
+            2102131,
+            2102135
+          ],
+          "operation": "elective_a1_u01_rational_and_exponential_limits",
+          "source_order": 8,
+          "description": "有理式與指數式的極限",
+          "source_keys": [
+            "ex4",
+            "pr5"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a1_u01_difference_of_fractions": {
+          "examples": [
+            2102132,
+            2102136
+          ],
+          "operation": "elective_a1_u01_difference_of_fractions",
+          "source_order": 10,
+          "description": "分式相減的極限",
+          "source_keys": [
+            "ex5",
+            "pr6"
+          ]
+        },
+        "elective_a1_u01_limit_of_partial_sum": {
+          "examples": [
+            2102133,
+            2102137
+          ],
+          "operation": "elective_a1_u01_limit_of_partial_sum",
+          "source_order": 12,
+          "description": "有限和的極限",
+          "source_keys": [
+            "ex6",
+            "pr7"
+          ]
+        }
+      }
+    },
+    "gh_InfiniteGeometricSeriesAndRepeatingDecimals": {
+      "basic": {
+        "elective_a1_u01_expand_summation": {
+          "examples": [
+            2102147
+          ],
+          "operation": "elective_a1_u01_expand_summation",
+          "source_order": 14,
+          "description": "將求和記號寫成連加並求值",
+          "source_keys": [
+            "pr8"
+          ]
+        },
+        "elective_a1_u01_finite_summation": {
+          "examples": [
+            2102142,
+            2102148
+          ],
+          "operation": "elective_a1_u01_finite_summation",
+          "source_order": 15,
+          "description": "利用求和公式計算有限和",
+          "source_keys": [
+            "ex7",
+            "pr9"
+          ]
+        },
+        "elective_a1_u01_infinite_series_notation": {
+          "examples": [
+            2102149
+          ],
+          "operation": "elective_a1_u01_infinite_series_notation",
+          "source_order": 17,
+          "description": "辨認無窮級數的表示",
+          "source_keys": [
+            "pr10"
+          ]
+        },
+        "elective_a1_u01_infinite_geometric_series": {
+          "examples": [
+            2102143,
+            2102150
+          ],
+          "operation": "elective_a1_u01_infinite_geometric_series",
+          "source_order": 18,
+          "description": "判斷無窮等比級數收斂或發散並求和",
+          "source_keys": [
+            "ex8",
+            "pr11"
+          ]
+        },
+        "elective_a1_u01_repeating_decimal": {
+          "examples": [
+            2102144,
+            2102151
+          ],
+          "operation": "elective_a1_u01_repeating_decimal",
+          "source_order": 20,
+          "description": "循環小數化成分數",
+          "source_keys": [
+            "ex9",
+            "pr12"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a1_u01_diagonal_length_series": {
+          "examples": [
+            2102145,
+            2102152
+          ],
+          "operation": "elective_a1_u01_diagonal_length_series",
+          "source_order": 22,
+          "description": "圖形中線段長度的無窮級數",
+          "source_keys": [
+            "ex10",
+            "pr13"
+          ]
+        },
+        "elective_a1_u01_area_series": {
+          "examples": [
+            2102146,
+            2102153
+          ],
+          "operation": "elective_a1_u01_area_series",
+          "source_order": 24,
+          "description": "圖形中面積的無窮級數",
+          "source_keys": [
+            "ex11",
+            "pr14"
+          ]
+        }
+      }
+    },
+    "gh_SqueezeTheorem": {
+      "basic": {
+        "elective_a1_u01_squeeze_between_bounds": {
+          "examples": [
+            2102161,
+            2102163
+          ],
+          "operation": "elective_a1_u01_squeeze_between_bounds",
+          "source_order": 26,
+          "description": "由上下界使用夾擠定理",
+          "source_keys": [
+            "ex12",
+            "pr15"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a1_u01_squeeze_with_given_inequality": {
+          "examples": [
+            2102162,
+            2102164
+          ],
+          "operation": "elective_a1_u01_squeeze_with_given_inequality",
+          "source_order": 28,
+          "description": "由已知不等式使用夾擠定理",
+          "source_keys": [
+            "ex13",
+            "pr16"
+          ]
+        },
+        "elective_a1_u01_closest_to_e": {
+          "examples": [
+            2102165
+          ],
+          "operation": "elective_a1_u01_closest_to_e",
+          "source_order": 30,
+          "description": "選出最接近 e 的式子",
+          "source_keys": [
+            "pr17"
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "id": 2102122,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+      "operation": "elective_a1_u01_limit_of_sequence",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "99b060059abb4345d6d02583585871e39ea6978461ddee2a3e296c6d0e208ea2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_limit_of_sequence"
+    },
+    "pr1": {
+      "id": 2102124,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+      "operation": "elective_a1_u01_limit_of_sequence",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題1",
+      "stem_sha256": "e5c2db3c144ddb91cb13d7fa19308869ee2899aa0e9ec59f6b1bbdf3a66d3e3a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_limit_of_sequence"
+    },
+    "pr2": {
+      "id": 2102125,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_003",
+      "operation": "elective_a1_u01_choose_divergent_sequences",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "e6e7b8d734414818ed09f622243ffee79fef7a57e681e45972a6f3bcde6f35db",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_choose_divergent_sequences"
+    },
+    "ex2": {
+      "id": 2102123,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_upper_section_example_002_004",
+      "operation": "elective_a1_u01_convergence_of_geometric_sequence",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "37681152918dbe216342a46e24b3ffd1501a61d58c660477626b1b63eee7d2ed",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_convergence_of_geometric_sequence"
+    },
+    "pr3": {
+      "id": 2102126,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_005",
+      "operation": "elective_a1_u01_convergence_of_geometric_sequence",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題2",
+      "stem_sha256": "c974f3cfa47ea1ac4fb5579b922e0646c08c50c69a683a8155a490a9f75fc6aa",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_convergence_of_geometric_sequence"
+    },
+    "ex3": {
+      "id": 2102130,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_upper_section_example_003_006",
+      "operation": "elective_a1_u01_limit_operations",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "94c6992af2ba6d3be64354fdaf04a80a5f943bb2b41660815a60b4eb22b77267",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_limit_operations"
+    },
+    "pr4": {
+      "id": 2102134,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_007",
+      "operation": "elective_a1_u01_limit_operations",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題3",
+      "stem_sha256": "3032f6ff0382f7f88cfcc5dd09758dfdf57f385edb9f4c1981371225067ee24f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_limit_operations"
+    },
+    "ex4": {
+      "id": 2102131,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_upper_section_example_004_008",
+      "operation": "elective_a1_u01_rational_and_exponential_limits",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "e4020da0698759ccba555e5e3fabd6f40e00c1f5be15a58669a0bbe0cb62f828",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_rational_and_exponential_limits"
+    },
+    "pr5": {
+      "id": 2102135,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_009",
+      "operation": "elective_a1_u01_rational_and_exponential_limits",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題4",
+      "stem_sha256": "1729673e4271786721cdfb5fc52fb0d022af1d63191c31a100b613ceeb077735",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_rational_and_exponential_limits"
+    },
+    "ex5": {
+      "id": 2102132,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_upper_section_example_005_010",
+      "operation": "elective_a1_u01_difference_of_fractions",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "e585becd980e9af7f78b32d5edd53f0ee8fa8a73ec8b0eaf00cfdc8bd279e100",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_difference_of_fractions"
+    },
+    "pr6": {
+      "id": 2102136,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_011",
+      "operation": "elective_a1_u01_difference_of_fractions",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題5",
+      "stem_sha256": "0d940f66b4d73e38cbb2b417d03da7e4cbf4b2f134fecc8f3e03f08f4e71140c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_difference_of_fractions"
+    },
+    "ex6": {
+      "id": 2102133,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_upper_section_example_006_012",
+      "operation": "elective_a1_u01_limit_of_partial_sum",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "1b3825ce4b91bc22376d6fde1cdbbe2fb731e1ceeecff591177ac63a669ef181",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_limit_of_partial_sum"
+    },
+    "pr7": {
+      "id": 2102137,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_013",
+      "operation": "elective_a1_u01_limit_of_partial_sum",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題6",
+      "stem_sha256": "7d6313d4ff7fc6333f8813de509f5a51d2e3216079744640e406367168edf20f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_limit_of_partial_sum"
+    },
+    "pr8": {
+      "id": 2102147,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_014",
+      "operation": "elective_a1_u01_expand_summation",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "3c87e34617742b0b1bab559cfe469141c6ec7f53e269a6e9a5414ddc697e7eb0",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_expand_summation"
+    },
+    "ex7": {
+      "id": 2102142,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_upper_section_example_007_015",
+      "operation": "elective_a1_u01_finite_summation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "6da1d58019c1451e200de21c0f98412ae4af4a94410a2e5846d87ba69b841385",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_finite_summation"
+    },
+    "pr9": {
+      "id": 2102148,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_016",
+      "operation": "elective_a1_u01_finite_summation",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題7",
+      "stem_sha256": "dc35d14402a54e516ce06af21551e7296bc46b26283c58ae7eb701d74e3b9c08",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_finite_summation"
+    },
+    "pr10": {
+      "id": 2102149,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_017",
+      "operation": "elective_a1_u01_infinite_series_notation",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "5e6c1492fd4ca03a247b11348a5ff0452b9a2aef6cae124a1056c820e5b239f7",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_infinite_series_notation"
+    },
+    "ex8": {
+      "id": 2102143,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_upper_section_example_008_018",
+      "operation": "elective_a1_u01_infinite_geometric_series",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "b9c42373cf8f627900c26890459407c74489730d4b80c2e9e05edaaa29697b6a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_infinite_geometric_series"
+    },
+    "pr11": {
+      "id": 2102150,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_019",
+      "operation": "elective_a1_u01_infinite_geometric_series",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題8",
+      "stem_sha256": "169f52817c0f7d752ae03ee4c043c22204733dcfd8a90031ed358efadaa36f96",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_infinite_geometric_series"
+    },
+    "ex9": {
+      "id": 2102144,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_upper_section_example_009_020",
+      "operation": "elective_a1_u01_repeating_decimal",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "b675604e4f93b0b97fe9d7e51307f7dfe7a5aaa130cbfcdd9187178d0179effb",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_repeating_decimal"
+    },
+    "pr12": {
+      "id": 2102151,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_021",
+      "operation": "elective_a1_u01_repeating_decimal",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題9",
+      "stem_sha256": "a789158c2a979087b82bdedf93094ffa27e09fc69989a274b236bf5398903867",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_repeating_decimal"
+    },
+    "ex10": {
+      "id": 2102145,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_upper_section_example_010_022",
+      "operation": "elective_a1_u01_diagonal_length_series",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "b7bfa7fdec9caa285eb1712c8f7c210617662ca5a4d988241650138ee4345fe7",
+      "figure_sha256": [
+        "84de19e493a9082129616b2334c01170bf8dcf4504d2ae07da036f535cb9d551"
+      ],
+      "fixed_original": true,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_diagonal_length_series"
+    },
+    "pr13": {
+      "id": 2102152,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_023",
+      "operation": "elective_a1_u01_diagonal_length_series",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題10",
+      "stem_sha256": "c07c2b4189e43a0ce388444c5a9b7a443aa52865b5135166f4b810b39890031a",
+      "figure_sha256": [
+        "555c6b28adf688f32696854ea6eea091738bb8e1355d4eedde809b28730daad3"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_diagonal_length_series"
+    },
+    "ex11": {
+      "id": 2102146,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_upper_section_example_011_024",
+      "operation": "elective_a1_u01_area_series",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "37b86048bf9875d63ed3d6d48ce5477d564c5b9b177b0f0ba051794918b31d92",
+      "figure_sha256": [
+        "c462ccd6465f1bf616d845deb282e12d523f5053f319f151b4fe82a9af0800ed"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_area_series"
+    },
+    "pr14": {
+      "id": 2102153,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_025",
+      "operation": "elective_a1_u01_area_series",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題11",
+      "stem_sha256": "bc5fc810fb2a9c64df0c8c2e627c0df4c05417b6b149b602dcf284cdcd894b0e",
+      "figure_sha256": [
+        "4ca322c4c6bda1ab11937799f5b0533bb8cd0cc130871dbc7f32a6e1e22b948b"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_area_series"
+    },
+    "ex12": {
+      "id": 2102161,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_upper_section_example_012_026",
+      "operation": "elective_a1_u01_squeeze_between_bounds",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "76330c5439b778d65a06a8fa533108eff66e0653d56d216fb0db7782c073c0d5",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_squeeze_between_bounds"
+    },
+    "pr15": {
+      "id": 2102163,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_027",
+      "operation": "elective_a1_u01_squeeze_between_bounds",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題12",
+      "stem_sha256": "5c6876a9c83008c7abb39830be7ce4f3dc0e5d19aa9b0d0db1795ccd78d934b0",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u01_squeeze_between_bounds"
+    },
+    "ex13": {
+      "id": 2102162,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_upper_section_example_013_028",
+      "operation": "elective_a1_u01_squeeze_with_given_inequality",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "8745324a7be2ef4bbbb15bcc901278f25f786a11387de8cc2f4d4048c0e522c4",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_squeeze_with_given_inequality"
+    },
+    "pr16": {
+      "id": 2102164,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_029",
+      "operation": "elective_a1_u01_squeeze_with_given_inequality",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題13",
+      "stem_sha256": "f6ef6753f39f071f836244129594c378ac01e6f5f0def62ff72b43fc231b56d1",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_squeeze_with_given_inequality"
+    },
+    "pr17": {
+      "id": 2102165,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_030",
+      "operation": "elective_a1_u01_closest_to_e",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "06d37c259e73268993ea78c6df17a2bb7e0cc8094aeb54ce8b15b591c97ce360",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u01_closest_to_e"
+    },
+    "tf1": {
+      "id": 2102127,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_031",
+      "operation": "elective_a1_u01_assessment_tf1",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "dd41185b12d336941cd76f12963a7484d1617e89e16d5ce5ea472e7fbc15a456",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "tf2": {
+      "id": 2102128,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_032",
+      "operation": "elective_a1_u01_assessment_tf2",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "969630c8f5eb6ef1ebf277d3e9abec47cca4d870410c233240fbdbc77c0af574",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "tf3": {
+      "id": 2102154,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_033",
+      "operation": "elective_a1_u01_assessment_tf3",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "946fc6762afc036415393f798228693fb7873ebf40d21140212f072504070cf3",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic1": {
+      "id": 2102129,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_034",
+      "operation": "elective_a1_u01_assessment_basic1",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "002faf211485eb574f4b56110ae15a0067be6288022cc37d2a7c2e9993688b78",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic2": {
+      "id": 2102138,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_035",
+      "operation": "elective_a1_u01_assessment_basic2",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "4929397b3471e857f07d624fa8cc265b8975898deb1bd7372d817384c350dd72",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic3": {
+      "id": 2102139,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
+      "operation": "elective_a1_u01_assessment_basic3",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "6cfa5bc6fde13373f88e2714d6fa2054df18992daec162e41d6d798ab558c17e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic4": {
+      "id": 2102140,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_037",
+      "operation": "elective_a1_u01_assessment_basic4",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "091c31d9334c4965df3566af396c163fd305ab493c23ff6f6103d1fecc46f86e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic5": {
+      "id": 2102155,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
+      "operation": "elective_a1_u01_assessment_basic5",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "0a4a8b2c3f04e57dc40ab0a787ad0985be13d06587bb5aabbfe7bdd940fa553d",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic6": {
+      "id": 2102156,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_006_039",
+      "operation": "elective_a1_u01_assessment_basic6",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "e40cd5eb2ca98c1c1dd66b91d707e968a6dff727a6a2ad547203180d352e6309",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic7": {
+      "id": 2102157,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_007_040",
+      "operation": "elective_a1_u01_assessment_basic7",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "c23c89f63b96e902a9ce3a118d9005c8911800072a4d2e84516f1595fba33ded",
+      "figure_sha256": [
+        "b22f03c433bb76df7a54092e391ae78340059f9058f348c1316c734a814a6bcc"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "basic8": {
+      "id": 2102158,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_008_041",
+      "operation": "elective_a1_u01_assessment_basic8",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "d8d0fb38c168850a44dd8b620ddfc0ac1decc486057ebc4c1316b9e124b9eb4b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "adv9": {
+      "id": 2102141,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_009_042",
+      "operation": "elective_a1_u01_assessment_adv9",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "c6066fb4c5e8ce3c0188032d010b81879b09a736ae85a0b2a82e8bb1c6e10de2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "adv10": {
+      "id": 2102159,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_010_043",
+      "operation": "elective_a1_u01_assessment_adv10",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "038ab93c73813d3b1f098c869afbd3536e26a09df27253165412983e2a3d532b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "adv11": {
+      "id": 2102160,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_044",
+      "operation": "elective_a1_u01_assessment_adv11",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "15547be7c1017d15c4cbd63297e7dfe9b8c7a9573566c4e714623d3af7d33ea4",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    },
+    "adv12": {
+      "id": 2102166,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_045",
+      "operation": "elective_a1_u01_assessment_adv12",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "0aa21afe5e6fd35c43841421a2509f9168d038c5aa746b08627b4f331c5b6ce5",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102127,
+      "skill": "gh_LimitOfInfiniteSequences",
+      "type": "elective_a1_u01_assessment_tf1",
+      "mastery_type": "elective_a1_u01_assessment_tf1",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "1習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102128,
+      "skill": "gh_LimitOfInfiniteSequences",
+      "type": "elective_a1_u01_assessment_tf2",
+      "mastery_type": "elective_a1_u01_assessment_tf2",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "1習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102154,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_tf3",
+      "mastery_type": "elective_a1_u01_assessment_tf3",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "1習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102129,
+      "skill": "gh_LimitOfInfiniteSequences",
+      "type": "elective_a1_u01_assessment_basic1",
+      "mastery_type": "elective_a1_u01_assessment_basic1",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "1習題 基礎題1",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102138,
+      "skill": "gh_OperationalPropertiesOfSequenceLimits",
+      "type": "elective_a1_u01_assessment_basic2",
+      "mastery_type": "elective_a1_u01_assessment_basic2",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "1習題 基礎題2",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102139,
+      "skill": "gh_OperationalPropertiesOfSequenceLimits",
+      "type": "elective_a1_u01_assessment_basic3",
+      "mastery_type": "elective_a1_u01_assessment_basic3",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "1習題 基礎題3",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102140,
+      "skill": "gh_OperationalPropertiesOfSequenceLimits",
+      "type": "elective_a1_u01_assessment_basic4",
+      "mastery_type": "elective_a1_u01_assessment_basic4",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "1習題 基礎題4",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102155,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_basic5",
+      "mastery_type": "elective_a1_u01_assessment_basic5",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "1習題 基礎題5",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102156,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_basic6",
+      "mastery_type": "elective_a1_u01_assessment_basic6",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "1習題 基礎題6",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102157,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_basic7",
+      "mastery_type": "elective_a1_u01_assessment_basic7",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "1習題 基礎題7",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102158,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_basic8",
+      "mastery_type": "elective_a1_u01_assessment_basic8",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "1習題 基礎題8",
+      "category": "basic_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102141,
+      "skill": "gh_OperationalPropertiesOfSequenceLimits",
+      "type": "elective_a1_u01_assessment_adv9",
+      "mastery_type": "elective_a1_u01_assessment_adv9",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "1習題 進階題9",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102159,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_adv10",
+      "mastery_type": "elective_a1_u01_assessment_adv10",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "1習題 進階題10",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102160,
+      "skill": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "type": "elective_a1_u01_assessment_adv11",
+      "mastery_type": "elective_a1_u01_assessment_adv11",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "1習題 進階題11",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    },
+    {
+      "example": 2102166,
+      "skill": "gh_SqueezeTheorem",
+      "type": "elective_a1_u01_assessment_adv12",
+      "mastery_type": "elective_a1_u01_assessment_adv12",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "1習題 進階題12",
+      "category": "advanced_exercise",
+      "fixed_original": false
+    }
+  ],
+  "self_study": [],
+  "learning_group_count": 17,
+  "learning_source_count": 30,
+  "chapter_position_count": 15,
+  "skill_assessment": "Skill 評量使用章末題源，經正常 Skill 階段指派時記錄掌握；章末自我評量不記錄 Skill 掌握。"
+}

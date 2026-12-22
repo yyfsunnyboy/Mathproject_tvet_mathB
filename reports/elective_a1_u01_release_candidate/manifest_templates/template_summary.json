@@ -1,0 +1,48 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_LimitOfInfiniteSequences": {
+      "preserved_component_count": 0,
+      "elective_a1_u01_component_count": 8,
+      "merged_component_count": 8,
+      "installed_wrapper_changed": false
+    },
+    "gh_OperationalPropertiesOfSequenceLimits": {
+      "preserved_component_count": 0,
+      "elective_a1_u01_component_count": 12,
+      "merged_component_count": 12,
+      "installed_wrapper_changed": false
+    },
+    "gh_InfiniteGeometricSeriesAndRepeatingDecimals": {
+      "preserved_component_count": 0,
+      "elective_a1_u01_component_count": 19,
+      "merged_component_count": 19,
+      "installed_wrapper_changed": false
+    },
+    "gh_SqueezeTheorem": {
+      "preserved_component_count": 0,
+      "elective_a1_u01_component_count": 6,
+      "merged_component_count": 6,
+      "installed_wrapper_changed": false
+    }
+  },
+  "elective_a1_u01_component_count": 45,
+  "checker_registration_template": {
+    "elective_a1_u01_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "table_fill"
+      ],
+      "equivalence_types": [
+        "elective_a1_u01_verified"
+      ],
+      "module": "core.domain.promoted.elective_a1_u01_sequence_limits.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

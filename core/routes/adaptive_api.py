@@ -388,7 +388,20 @@ def ai_check_handwriting():
     from core.math4a_u08_candidate_runtime import grade as grade_m4a_u08, is_verified_question as is_m4a_u08
     from core.math4a_u09_candidate_runtime import grade as grade_m4a_u09, is_verified_question as is_m4a_u09
     from core.math4a_u10_candidate_runtime import grade as grade_m4a_u10, is_verified_question as is_m4a_u10
+    from core.elective_a1_u01_candidate_runtime import grade as grade_elective_a1_u01, is_verified_question as is_elective_a1_u01
 
+    if current_user.is_authenticated and is_elective_a1_u01(runtime):
+        verified_u10 = True
+
+        def grade_u10(question, recognized):
+            if isinstance(recognized, str):
+                try:
+                    decoded = json.loads(recognized)
+                except (TypeError, ValueError):
+                    decoded = None
+                if isinstance(decoded, (dict, list)):
+                    recognized = decoded
+            return grade_elective_a1_u01(question, recognized)
     if current_user.is_authenticated and is_m4a_u10(runtime):
         verified_u10 = True
 

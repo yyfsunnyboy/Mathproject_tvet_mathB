@@ -4188,7 +4188,7 @@ span[style*="粗細"],
                     || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
-            const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload) || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload) || isMath4AU05WritableGivenFigure(payload) || isMath4AU06WritableGivenFigure(payload) || isMath4AU07WritableGivenFigure(payload) || isMath4AU08WritableGivenFigure(payload) || isMath4AU10WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
+            const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload) || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload) || isMath4AU05WritableGivenFigure(payload) || isMath4AU06WritableGivenFigure(payload) || isMath4AU07WritableGivenFigure(payload) || isMath4AU08WritableGivenFigure(payload) || isMath4AU10WritableGivenFigure(payload) || isElectiveA1U01WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
                 ? payload.figure_media : [];
             const bgInfo = u08Panels.length > 1 ? { kind: 'multi_image', rawImages: u08Panels.map(panel => typeof panel === 'string' ? panel : (panel.image_base64 || panel.url || panel.src)) } : layer.shouldRenderBackgroundForPayload(
                 polar ? {...payload, visual_spec: polar} : payload, window.VisualSpecRuntime
@@ -5456,7 +5456,7 @@ span[style*="粗細"],
                     });
                     const data = await r.json();
                     if (!r.ok) throw new Error('reference unavailable');
-                    showUngradedResult(data);
+                    showUngradedResult(data, { showPlotReferenceImage: isVerifiedElectiveA1U01Payload(currentQuestion) });
                 } catch (_) {
                     resultDisplay.textContent = '無法載入參考解法，請重整後再試。';
                 } finally {
@@ -6878,6 +6878,29 @@ span[style*="粗細"],
                 && Array.isArray(payload.figure_media) && payload.figure_media.length === 1);
         }
 
+        function isVerifiedElectiveA1U01Payload(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            return Boolean(['gh_LimitOfInfiniteSequences', 'gh_OperationalPropertiesOfSequenceLimits',
+                    'gh_InfiniteGeometricSeriesAndRepeatingDecimals', 'gh_SqueezeTheorem'].includes(payload?.skill_id)
+                && Number.isInteger(source) && source >= 2102122 && source <= 2102166
+                && payload.component_id === 'src_' + source
+                && /^elective_a1_u01_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
+                && payload.source_kind === 'gencode_isolated_candidate'
+                && checker === 'elective_a1_u01_source_contract');
+        }
+
+        function isElectiveA1U01WritableGivenFigure(payload) {
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return Boolean(isVerifiedElectiveA1U01Payload(payload)
+                && [2102145, 2102146, 2102152, 2102153, 2102157].includes(Number(payload.textbook_example_id))
+                && spec?.kind === 'image'
+                && spec?.usage === 'practice_scratchpad_background'
+                && spec?.placement === 'stem_with_handwriting'
+                && spec?.handwriting_allowed === true
+                && Array.isArray(payload.figure_media) && payload.figure_media.length === 1);
+        }
+
         function isMath4AU08WritableGivenFigure(payload) {
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
             return Boolean(isVerifiedMath4AU08Payload(payload)
@@ -6949,7 +6972,7 @@ span[style*="粗細"],
         function math3ALiteralNativeChoicePart(payload) {
             if ((!isMath3AU04NativeChoice(payload) && !isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
                     && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload) && !isVerifiedMath3AU09Payload(payload)
-                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU01Payload(payload) && !isVerifiedMath4AU02Payload(payload) && !isVerifiedMath4AU03Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload))
+                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU01Payload(payload) && !isVerifiedMath4AU02Payload(payload) && !isVerifiedMath4AU03Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload) && !isVerifiedElectiveA1U01Payload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && (['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
@@ -8423,13 +8446,17 @@ span[style*="粗細"],
             const host = document.getElementById('question-text');
             const pascal = data && data.skill_id === 'vh_數學B4_PascalTriangle'
                 && data.problem_type_id === 'pascal_triangle_handwriting';
-            if (!host || !data || (!data.fixed_textbook_practice && !pascal)) return;
+            const electiveReferenceOnly = Boolean(data && isVerifiedElectiveA1U01Payload(data)
+                && !data.fixed_textbook_practice && !pascal && !CHAPTER_ASSESSMENT);
+            if (!host || !data || (!data.fixed_textbook_practice && !pascal && !electiveReferenceOnly)) return;
             const tag = document.createElement('div');
             tag.id = 'fixed-practice-tag';
-            tag.style.cssText = 'display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:0.82em;line-height:1.3;color:#3f5b46;';
+            tag.style.cssText = electiveReferenceOnly
+                ? 'display:flex;gap:6px;align-items:center;margin:0;'
+                : 'display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:0.82em;line-height:1.3;color:#3f5b46;';
             const selfStudy = data.graded === false || pascal;
             const sourceLabel = pascal ? '自學練習' : data.reviewed_practice_adaptation ? '📖 教材原題改編' : '📖 課本原題';
-            [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']].forEach(([text, bg]) => {
+            (electiveReferenceOnly ? [] : [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']]).forEach(([text, bg]) => {
                 const chip = document.createElement('span');
                 chip.textContent = text;
                 chip.style.cssText = `padding:1px 8px;border-radius:10px;background:${bg};`;
@@ -8455,7 +8482,8 @@ span[style*="粗細"],
                 && Number(data.textbook_example_id) === 12277;
             const directReferencePlot = isScopedManualPlot(data);
             const math4aU03Proof = isVerifiedMath4AU03Payload(data) && Number(data.textbook_example_id) === 2101832;
-            if (selfStudy && (directReferencePlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference || math4aU03Proof)) {
+            const electiveReference = isVerifiedElectiveA1U01Payload(data);
+            if (electiveReference || (selfStudy && (directReferencePlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference || math4aU03Proof))) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
@@ -8472,7 +8500,7 @@ span[style*="粗細"],
                         const result = await response.json();
                         if (!currentQuestion || currentQuestion.question_uid !== uid) return;
                         if (response.ok && result.graded === false) {
-                            showUngradedResult(result, { showPlotReferenceImage: directReferencePlot });
+                            showUngradedResult(result, { showPlotReferenceImage: directReferencePlot || electiveReference });
                         } else {
                             resultDisplay.textContent = result.message || '目前無法載入參考解法，請重試。';
                         }
@@ -8506,7 +8534,7 @@ span[style*="粗細"],
                     const li = document.createElement('li');
                     const math2Reference = CHAPTER_ASSESSMENT?.math2_layout
                         || Boolean(document.querySelector('.math2-classroom-original[aria-current="page"]'));
-                    const formattedReference = math2Reference || isVerifiedMath4AU05Payload(currentQuestion) || isVerifiedMath4AU06Payload(currentQuestion) || isVerifiedMath4AU07Payload(currentQuestion) || isVerifiedMath4AU08Payload(currentQuestion) || isVerifiedMath4AU09Payload(currentQuestion) || isVerifiedMath4AU10Payload(currentQuestion);
+                    const formattedReference = math2Reference || isVerifiedMath4AU05Payload(currentQuestion) || isVerifiedMath4AU06Payload(currentQuestion) || isVerifiedMath4AU07Payload(currentQuestion) || isVerifiedMath4AU08Payload(currentQuestion) || isVerifiedMath4AU09Payload(currentQuestion) || isVerifiedMath4AU10Payload(currentQuestion) || isVerifiedElectiveA1U01Payload(currentQuestion);
                     li.textContent = formattedReference && window.MathDisplayNormalizer?.normalizeReferenceText
                         ? window.MathDisplayNormalizer.normalizeReferenceText(step) : String(step);
                     list.appendChild(li);
@@ -8692,7 +8720,7 @@ span[style*="粗細"],
                     if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
-                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data) || isMath4AU04WritableGivenFigure(data) || isMath4AU05WritableGivenFigure(data) || isMath4AU06WritableGivenFigure(data) || isMath4AU07WritableGivenFigure(data) || isMath4AU08WritableGivenFigure(data) || isMath4AU10WritableGivenFigure(data)) {
+                        || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data) || isMath4AU04WritableGivenFigure(data) || isMath4AU05WritableGivenFigure(data) || isMath4AU06WritableGivenFigure(data) || isMath4AU07WritableGivenFigure(data) || isMath4AU08WritableGivenFigure(data) || isMath4AU10WritableGivenFigure(data) || isElectiveA1U01WritableGivenFigure(data)) {
                         const issued = currentQuestion;
                         applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then((drawn) => {
                             if (currentQuestion !== issued) return;
@@ -9008,11 +9036,17 @@ span[style*="粗細"],
                 const rawText = extractChoiceText(choice).trim();
                 const nativeLabel = literalPart && choice && typeof choice === 'object' ? String(choice.label || '') : '';
                 const label = nativeLabel || extractChoiceLabel(choice, idx);
+                const electiveChoiceValue = literalPart && isVerifiedElectiveA1U01Payload(payload)
+                    && choice && typeof choice === 'object' && choice.value != null
+                    ? String(choice.value) : label;
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'choice-option';
                 if (multiSelect) button.setAttribute('aria-pressed', 'false');
                 if (literalPart?.checker === 'true_false') button.textContent = rawText;
+                else if (literalPart && nativeLabel && isVerifiedElectiveA1U01Payload(payload)) {
+                    button.innerHTML = `<span class="choice-text">${escapeHtml(nativeLabel)}</span>`;
+                }
                 else if (literalPart && /^[1-9]$/.test(label) && rawText.replace(/\s/g, '') === `(${label})`) {
                     button.innerHTML = `<span class="choice-text">${escapeHtml(rawText)}</span>`;
                 }
@@ -9025,15 +9059,15 @@ span[style*="粗細"],
                 button.addEventListener('click', () => {
                     if (isProcessing) return;
                     if (multiSelect) {
-                        if (selected.has(label)) selected.delete(label);
-                        else selected.add(label);
-                        button.classList.toggle('selected', selected.has(label));
-                        button.setAttribute('aria-pressed', String(selected.has(label)));
+                        if (selected.has(electiveChoiceValue)) selected.delete(electiveChoiceValue);
+                        else selected.add(electiveChoiceValue);
+                        button.classList.toggle('selected', selected.has(electiveChoiceValue));
+                        button.setAttribute('aria-pressed', String(selected.has(electiveChoiceValue)));
                         if (answerInput) answerInput.value = Array.from(selected).sort().join(',');
                         return;
                     }
                     if (answerInput) {
-                        answerInput.value = label;
+                        answerInput.value = electiveChoiceValue;
                     }
                     Array.from(questionChoices.querySelectorAll('.choice-option')).forEach((node) => node.classList.remove('selected'));
                     button.classList.add('selected');
@@ -10064,6 +10098,7 @@ span[style*="粗細"],
                     const message = recognition.feedback || '還有小題未寫完，請補齊後再按一次 AI 檢查。';
                     resultDisplay.textContent = message;
                     resultDisplay.className = '';
+                    if (isVerifiedElectiveA1U01Payload(cq)) renderTutorMath(resultDisplay);
                     addBotMessage(message);
                     return;
                 }

@@ -1167,6 +1167,181 @@ def _map_scaling_square_handwriting(value: Any) -> tuple[dict[str, str], str]:
     return mapped, "incomplete"
 
 
+def _elective_a1_u01_handwriting_text(value: Any, keys: list[str] | None = None) -> str:
+    keys = keys or []
+    if isinstance(value, dict):
+        if set(map(str, value)) & set(keys):
+            return "\n".join(str(item) for item in value.values())
+        return "\n".join(f"{key} {item}" for key, item in value.items())
+    if isinstance(value, (list, tuple)):
+        return "\n".join(str(item) for item in value)
+    text = _clean_text(value)
+    if text.startswith("{") and text.endswith("}"):
+        pairs = re.findall(r'"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"', text)
+        if pairs:
+            if {key for key, _ in pairs} & set(keys):
+                return "\n".join(item.replace(chr(92) * 2, chr(92)) for _, item in pairs)
+            return "\n".join(f"{key} {item.replace(chr(92) * 2, chr(92))}" for key, item in pairs)
+    return text
+
+
+def _elective_a1_u01_plain(text: str) -> str:
+    text = text.translate(_OCR_NUMBER_WIDTH).replace("（", "(").replace("）", ")")
+    text = text.replace("\\left", "").replace("\\right", "")
+    text = text.replace("\\(", " ").replace("\\)", " ").replace("$", "")
+    text = text.replace("−", "-").replace("＝", "=")
+    text = re.sub(r"\\lim(?![A-Za-z])", "lim", text)
+    text = re.sub(r"(\\infty|∞)(?=[A-Za-z])", lambda match: match.group(1) + " ", text)
+    text = re.sub(r"\\(?:limits|displaystyle|mathop)\b", "", text)
+    text = re.sub(r"([A-Za-z])_\s*\{\s*([^{}]+?)\s*\}", r"\1_\2", text)
+    text = re.sub(r"\\n", "\n", text)
+    return text
+
+
+_ELECTIVE_SYMBOL_LABEL = re.compile(
+    r"(?P<lim>lim(?:\s*_?\s*\{?\s*n\s*(?:\\to|→|->)\s*(?:\\infty|∞)\s*\}?)?\s*)?"
+    r"(?P<name>[SsaAdD])\s*_?\s*(?P<index>[0-9]+|n)(?![0-9A-Za-z])"
+    r"|(?P<sum>總和|總數量)"
+)
+
+
+def _elective_a1_u01_symbol_key(match: re.Match, keys: list[str]) -> str | None:
+    if match.group("sum"):
+        return "sum" if "sum" in keys else None
+    name = match.group("name").lower()
+    index = match.group("index")
+    if match.group("lim"):
+        return "limit" if "limit" in keys else None
+    candidate = f"{name}{index}"
+    return candidate if candidate in keys else None
+
+
+def _elective_a1_u01_assignments(text: str, keys: list[str]) -> dict[str, str] | None:
+    """Read answers written as S_1 = ..., a_n = ..., or lim S_n = ..."""
+    labels = []
+    for match in _ELECTIVE_SYMBOL_LABEL.finditer(text):
+        tail = text[match.end():]
+        equals = re.match(r"\s*(?:=|:|：)", tail)
+        if not equals:
+            continue
+        key = _elective_a1_u01_symbol_key(match, keys)
+        if key is None:
+            continue
+        labels.append((match.start(), match.end() + equals.end(), key))
+    if not labels:
+        return None
+    found: dict[str, list[str]] = {}
+    for index, (_start, value_start, key) in enumerate(labels):
+        end = labels[index + 1][0] if index + 1 < len(labels) else len(text)
+        value = text[value_start:end]
+        value = re.split(r"[\n;；]", value)[0]
+        value = re.sub(r"(?:\\[,;:!]|[,，、])+\s*$", "", value.strip()).strip(" ,，、")
+        value = re.sub(r"(?:\\[,;:!])+\s*$", "", value).strip()
+        value = re.sub(r"^\s*\\\(|\\\)\s*$", "", value).strip()
+        if value:
+            found.setdefault(key, []).append(value)
+    mapped = dict.fromkeys(keys, "")
+    for key, values in found.items():
+        distinct = {re.sub(r"\s+", "", value) for value in values}
+        if len(distinct) == 1:
+            mapped[key] = values[-1]
+    return mapped
+
+
+def _elective_a1_u01_grouped(text: str) -> list[tuple[int, str]]:
+    marks = list(re.finditer(r"\(\s*([1-9])\s*\)", text))
+    if not marks:
+        return []
+    return [
+        (int(mark[1]), text[mark.end():marks[index + 1].start() if index + 1 < len(marks) else len(text)])
+        for index, mark in enumerate(marks)
+    ]
+
+
+def _elective_a1_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    elective = (
+        str(ctx.problem_type_id or "").startswith("elective_a1_u01_")
+        or contract.get("checker_key") in {"elective_a1_u01_source_contract", "elective_a1_u01_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u01_source_contract", "elective_a1_u01_verified_answer_checker"}
+    )
+    if not elective or not keys:
+        return None
+    if isinstance(value, dict) and set(map(str, value)) & set(keys) and keys != ["solution_1", "solution_2"]:
+        return None
+    text = _elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value, keys))
+    if not text.strip():
+        return None
+    parts = [part for part in (ctx.answer_contract or {}).get("parts") or [] if isinstance(part, dict)]
+    checkers = {str(part.get("key")): str(part.get("checker") or "") for part in parts}
+
+    if any(key.endswith("_status") for key in keys):
+        groups = _elective_a1_u01_grouped(text)
+        if not groups:
+            return None
+        mapped = dict.fromkeys(keys, "")
+        for number, segment in groups:
+            status_key, limit_key = f"p{number}_status", f"p{number}_limit"
+            if status_key not in keys:
+                continue
+            statuses = re.findall(r"收斂|收敛|發散|发散", segment)
+            if len(set(statuses)) == 1:
+                mapped[status_key] = {"收敛": "收斂", "发散": "發散"}.get(statuses[0], statuses[0])
+            if limit_key in keys:
+                if "不存在" in segment:
+                    mapped[limit_key] = "不存在"
+                else:
+                    remainder = re.sub(r"收斂|收敛|發散|发散", " ", segment)
+                    remainder = re.sub(r"lim\s*_?\s*\{?[^{}=]*\}?", " ", remainder)
+                    remainder = re.sub(r"(?:極限|极限|和|數列|数列|級數|级数)\s*(?:為|为|是)?", " ", remainder)
+                    pieces = [piece.strip(" ,，、。.:：=") for piece in re.split(r"[,，、;；\n]", remainder)]
+                    pieces = [piece for piece in pieces if piece]
+                    equals = [piece for piece in pieces if "=" in piece]
+                    if equals:
+                        pieces = [equals[-1].rsplit("=", 1)[1].strip()]
+                    if len(pieces) == 1 and pieces[0]:
+                        mapped[limit_key] = pieces[0]
+        return mapped
+
+    if any(key.endswith("_expansion") for key in keys):
+        groups = _elective_a1_u01_grouped(text)
+        if not groups:
+            return None
+        mapped = dict.fromkeys(keys, "")
+        for number, segment in groups:
+            expansion_key, value_key = f"p{number}_expansion", f"p{number}_value"
+            segment = segment.strip(" \n,，;；")
+            if "=" not in segment:
+                if expansion_key in keys and "+" in segment:
+                    mapped[expansion_key] = segment
+                continue
+            left, right = segment.split("=", 1)
+            if expansion_key in keys:
+                mapped[expansion_key] = left.strip(" ,，;；")
+            if value_key in keys:
+                mapped[value_key] = re.split(r"[\n;；]", right)[0].strip(" ,，;；")
+        return mapped
+
+    if keys == ["solution_1", "solution_2"]:
+        body = re.sub(r"(?:其中一解|另一解|兩解|两个解|兩個解|解)\s*[:：=]?", " ", text)
+        pieces = [piece.strip(" .。") for piece in re.split(r"[,，;；\n]|或", body) if piece.strip(" .。")]
+        if len(pieces) == 2:
+            return {"solution_1": pieces[0], "solution_2": pieces[1]}
+        return None
+
+    symbol_keys = [key for key in keys if re.fullmatch(r"[sad](?:[0-9]+|n)|sum|limit", key)]
+    if symbol_keys:
+        return _elective_a1_u01_assignments(text, keys)
+
+    if len(keys) == 1 and checkers.get(keys[0]) in {"number", "fraction", "quantity", "expression"}:
+        equals = list(re.finditer(r"=", text))
+        if equals and re.match(r"\s*(?:lim|極限|和|總數量|答案)", text):
+            value_text = re.split(r"[\n;；]", text[equals[-1].end():])[0].strip(" ,，。")
+            if value_text:
+                return {keys[0]: value_text}
+    return None
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -1181,6 +1356,9 @@ def normalize_multi_part_handwriting_answer(
     if matrix_mapped is not None:
         return matrix_mapped
     keys = _multi_part_keys(ctx)
+    elective_mapped = _elective_a1_u01_handwriting(value, keys, ctx)
+    if elective_mapped is not None:
+        return _clean_multipart_values(elective_mapped, ctx)
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     is_multi_part = (
         _clean_text(ctx.answer_type).lower() == "multi_part"

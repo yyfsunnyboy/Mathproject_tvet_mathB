@@ -315,6 +315,13 @@
             { label: '2×2 矩陣', latex: '\\begin{bmatrix}#0&#?\\\\#?&#?\\end{bmatrix}', plain: '[[,],[]]', plainCaret: 2, title: '插入 2×2 矩陣' },
         ],
         m4a_u09_matrix: literalKeys('-', '/', 'I', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '^', '(', ')', '+', '[', ']', ',', 'x', 'y'),
+        elective_a1_u01_limit: [
+            { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
+            { label: '∞', latex: '\\infty', plain: 'oo' },
+            { label: 'lim', latex: '\\lim_{n\\to\\infty}', plain: 'lim' },
+            { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
+            ...literalKeys('n', '/', '-', '(', ')', '^', '+', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ','),
+        ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -376,6 +383,7 @@
         }
         if (Array.isArray(groups) && groups.includes('m4a_u09_matrix')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_u10_transform')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('elective_a1_u01_limit')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();

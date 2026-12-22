@@ -218,6 +218,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["math4a_u08_verified"],
         "module": "core.domain.promoted.math4a_u08_linear_systems.domain",
     },
+    "elective_a1_u01_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part", "short_answer"],
+        "equivalence_types": ["elective_a1_u01_verified"],
+        "module": "core.domain.promoted.elective_a1_u01_sequence_limits.domain",
+    },
     "math4a_u10_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_part", "short_answer"],
