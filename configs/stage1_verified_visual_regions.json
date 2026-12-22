@@ -9568,6 +9568,769 @@
           "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
         }
       }
+    },
+    {
+      "id": "elective_a_upper_u06_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "2646ffc17c237bddd5881086d39a1ec4fb28a4a5598e2d444c8d6c92112414bc",
+      "pdf_sha256": "1e219b37db4f73cbfbb2cde788681eda82bd7a44e9c3846ea05e1edc19438915",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(上)",
+      "chapter": "單元6 積分的應用",
+      "verified_by": "dot_elective_a_upper_u06_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題4": [
+          {
+            "page": 6,
+            "bbox": [
+              409.091,
+              261.164,
+              513.164,
+              388.145
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "隨堂練習4": [
+          {
+            "page": 7,
+            "bbox": [
+              392.727,
+              115.855,
+              515.127,
+              218.618
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "例題5": [
+          {
+            "page": 8,
+            "bbox": [
+              399.273,
+              433.309,
+              517.091,
+              551.127
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "隨堂練習5": [
+          {
+            "page": 9,
+            "bbox": [
+              392.727,
+              484.364,
+              517.091,
+              561.6
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "隨堂練習6": [
+          {
+            "page": 10,
+            "bbox": [
+              416.945,
+              602.836,
+              517.091,
+              712.145
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "例題7": [
+          {
+            "page": 13,
+            "bbox": [
+              432.0,
+              118.473,
+              513.818,
+              200.945
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "隨堂練習8": [
+          {
+            "page": 14,
+            "bbox": [
+              400.582,
+              113.891,
+              515.782,
+              192.436
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "隨堂練習10": [
+          {
+            "page": 17,
+            "bbox": [
+              392.727,
+              98.836,
+              517.091,
+              206.182
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 基礎題4": [
+          {
+            "page": 19,
+            "bbox": [
+              109.309,
+              163.636,
+              500.727,
+              300.436
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 基礎題7": [
+          {
+            "page": 19,
+            "bbox": [
+              392.727,
+              559.636,
+              527.564,
+              634.909
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 進階題9": [
+          {
+            "page": 20,
+            "bbox": [
+              402.545,
+              350.182,
+              530.836,
+              477.164
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 進階題10": [
+          {
+            "page": 20,
+            "bbox": [
+              445.091,
+              536.727,
+              536.727,
+              654.545
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 進階題11": [
+          {
+            "page": 21,
+            "bbox": [
+              425.455,
+              153.818,
+              527.564,
+              324.0
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 進階題12": [
+          {
+            "page": 21,
+            "bbox": [
+              411.055,
+              449.018,
+              528.873,
+              566.836
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 觀念澄清1": [
+          {
+            "page": 18,
+            "bbox": [
+              358.691,
+              181.309,
+              479.782,
+              288.0
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 觀念澄清2": [
+          {
+            "page": 18,
+            "bbox": [
+              358.691,
+              181.309,
+              479.782,
+              288.0
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 觀念澄清3": [
+          {
+            "page": 18,
+            "bbox": [
+              358.691,
+              181.309,
+              479.782,
+              288.0
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 觀念澄清4": [
+          {
+            "page": 18,
+            "bbox": [
+              358.691,
+              181.309,
+              479.782,
+              288.0
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ],
+        "6習題 觀念澄清5": [
+          {
+            "page": 18,
+            "bbox": [
+              358.691,
+              181.309,
+              479.782,
+              288.0
+            ],
+            "why": "原教材題幹圖，保留標示與坐標，不包含鄰題或解答。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "d86531e485ff6e8ed0a49fbd4e2461a0e4d5ac45ceb3d6f6a6d52337f251f3b7",
+          "why": "逐題對照同一 DOCX 與 PDF 第 3 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "於區間內上方為 f，下方為 g。面積 \\(\\int_{-1}^{1}(x^2-x+1)\\,dx=\\frac83\\)。",
+            "previous_sha256": "081e1dbaca7b4e29567958e9c7dec56d4f1aedcee1b9dc13f5d7d083e18b8887",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習1": {
+          "page": 3,
+          "stem_sha256": "b2bc90c8819fd5c782b7dad21a12dac6d2ea807dd0693bc1dd226dc252a5455a",
+          "why": "逐題對照同一 DOCX 與 PDF 第 3 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "因 \\(f-g=2x^2-2x+2>0\\)，面積 \\(\\int_{0}^{2}(2x^2-2x+2)\\,dx=\\frac{16}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1"
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "cabb306f600362bb348ce2bf3edb1adb4d0686cc9ea58ab88f58fc34d9601c17",
+          "why": "逐題對照同一 DOCX 與 PDF 第 4 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "聯立得交點 \\((-1,1),(2,4)\\)，區間內 f 在上。面積 \\(\\int_{-1}^{2}(-2x^2+2x+4)\\,dx=9\\)。",
+            "previous_sha256": "74e9a8cd8aede775c4e14ece6ab44576e1f65696e94f83797d2005c566535df2",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習2": {
+          "page": 4,
+          "stem_sha256": "3a5b4f6dfc201fcd7446b6fdc210776a7331b082ab264ae106b982e99b2f197a",
+          "why": "逐題對照同一 DOCX 與 PDF 第 4 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "聯立得 x=-1,2，直線在拋物線上方。面積 \\(\\int_{-1}^{2}(x+2-x^2)\\,dx=\\frac92\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題2"
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "c8fe3bf703d29e6b59501dd5b2cd4ee3bc91c99701391e7fb9540bd51f14f36e",
+          "why": "逐題對照同一 DOCX 與 PDF 第 5 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "交點的 x 坐標為 -2,0,2；左右兩區域上、下函數互換。面積 \\(\\int_{-2}^{0}(2x^3-8x)\\,dx+\\int_{0}^{2}(-2x^3+8x)\\,dx=8+8=16\\)。",
+            "previous_sha256": "f3b38db64a5fa77e7d36baa21bf13ed6b476c9a750a9d34885947af38c67cf0d",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習3": {
+          "page": 6,
+          "stem_sha256": "c0b2535b28e2ba663d90daefda963f02f108a7cc1987c929c248d364fb459e0f",
+          "why": "逐題對照同一 DOCX 與 PDF 第 6 頁，核對圖形、題意、積分上下限與完整參考解法。 原 PDF 題幹無題圖；Word 鄰題或解答圖誤掛，題意可獨立作答。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "交點的 x 坐標為 -1,0,1。面積 \\(\\int_{-1}^{0}(x^3-x)\\,dx+\\int_{0}^{1}(x-x^3)\\,dx=\\frac14+\\frac14=\\frac12\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3",
+          "misattributed_pictures": [
+            "e888b23e3e3be097c632997e53f1760dacd69db58cdc378e18b24ca9407c3935"
+          ],
+          "misattributed_pdf_assets": [
+            "27c326868f34690accdcd9aea275fc63090bda6fa3df4319159feff19a137baa"
+          ]
+        },
+        "例題4": {
+          "page": 6,
+          "stem_sha256": "b87be1dc85fa541cf4b138b965f2d1507f797de8d568d5dda12f92683394db41",
+          "why": "逐題對照同一 DOCX 與 PDF 第 6 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "紅色面積 \\(\\int_{0}^{1}(-2x^2+3x)\\,dx=\\frac56\\)；藍色 \\(\\int_{0}^{1}(-8x^3+12x^2-5x+1)\\,dx=\\frac12\\)；綠色 \\(2-\\frac56-\\frac12=\\frac23\\)。面積比為 5:3:4。",
+            "previous_sha256": "769483e6d87f82cbdab53c6d562eeecdd3bc01a102e4c4d6c9be448b21ef1ce6",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 7,
+          "stem_sha256": "1a81f195f335abeea9dfb75f103e76e126f920d975ee06bbc56f518a49d41ed4",
+          "why": "逐題對照同一 DOCX 與 PDF 第 7 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "A 在 g 下方，\\(\\int_{0}^{1}x^3\\,dx=\\frac14\\)；B 在 f 與 g 之間，\\(\\int_{0}^{1}(2x^3-6x^2+4x)\\,dx=\\frac12\\)；C 面積 \\(1-\\frac14-\\frac12=\\frac14\\)。面積比 1:2:1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4"
+        },
+        "例題5": {
+          "page": 8,
+          "stem_sha256": "39e2e14562b59e42ecac79596962cec14a488ade7f87d48875303a025b798f05",
+          "why": "逐題對照同一 DOCX 與 PDF 第 8 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) 由相似三角形，截面腰長 \\(\\frac23(3-x)\\)，所以 \\(A(x)=\\frac29(3-x)^2\\)。\n(2) 體積 \\(\\int_{0}^{3}\\frac29(3-x)^2\\,dx=2\\)。",
+            "previous_sha256": "b6d8cb908c77e4ee0df29ad3f73a1a8c6b90c6acc468d40fc346b6ec2c6ad383",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在空間中，設S為平面 \\(\\frac { x } { 3 }+\\frac { y } { 2 }+\\frac { z } { 2 }=1\\) 與三個坐標平面圍成的錐體，如圖所示。\n(1) 已知通過點 \\(\\left ( { x,\\ 0,\\ 0 } \\right )\\) 且垂直x軸的平面與S所截出的圖形為等腰直角三角形，其面積為 \\(A\\left ( { x } \\right )\\)，求 \\(A\\left ( { x } \\right )\\)。\n(2) 求S的體積。"
+        },
+        "隨堂練習5": {
+          "page": 9,
+          "stem_sha256": "19b4863923481df0bff542d4a58a774419cbd8f71b48d6ec5cad0bfa669a0e2b",
+          "why": "逐題對照同一 DOCX 與 PDF 第 9 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) 相似三角形得截面邊長 x；\\(A(x)=\\frac{\\sqrt3}{4}x^2\\)。\n(2) 體積 \\(\\int_{0}^{2}\\frac{\\sqrt3}{4}x^2\\,dx=\\frac{2\\sqrt3}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "如圖，在空間中，x軸從藍色正三角形的重心 \\(\\left ( { 2,\\ 0,\\ 0 } \\right )\\) 垂直穿過，且藍色正三角形的邊長為2。設S為藍色正三角形與原點O所構成的三角錐。\n(1) 已知通過點 \\(\\left ( { x,\\ 0,\\ 0 } \\right )\\) 且垂直x軸的平面與S所截出的圖形為正三角形，其面積為 \\(A\\left ( { x } \\right )\\)，求 \\(A\\left ( { x } \\right )\\)。\n(2) 求S的體積。",
+          "reviewed_linked_example": "例題5"
+        },
+        "隨堂練習6": {
+          "page": 10,
+          "stem_sha256": "860d45d9f29c1f019a9a04ab2396b1bc682844eb47948bc9aced153656897447",
+          "why": "逐題對照同一 DOCX 與 PDF 第 10 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "一個正四角錐的高度 \\(h=\\sqrt{a^2-(a/\\sqrt2)^2}=\\frac a{\\sqrt2}\\)，底面積 \\(a^2\\)。兩個錐體體積 \\(2\\cdot\\frac13a^2\\frac a{\\sqrt2}=\\frac{\\sqrt2}{3}a^3\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": null
+        },
+        "例題6": {
+          "page": 12,
+          "stem_sha256": "60c037bde7b3d682ab3c9d69fe43aa39d72d4b2346a7afdb42910ecdeb53bdbd",
+          "why": "逐題對照同一 DOCX 與 PDF 第 12 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "圓盤截面半徑 \\(-x^2+2x\\)，體積 \\(\\pi\\int_{0}^{1}(-x^2+2x)^2\\,dx=\\frac{8\\pi}{15}\\)。",
+            "previous_sha256": "07c49e6a19d91ec5aa56b5a365f655811b9bd1fea3feca8dcfd69549dcc37c00",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習7": {
+          "page": 12,
+          "stem_sha256": "5d71c0e83e8f4dddf6d10bd6d3b8a2f41fa8ed79560208359256328a8b1d1c64",
+          "why": "逐題對照同一 DOCX 與 PDF 第 12 頁，核對圖形、題意、積分上下限與完整參考解法。 原 PDF 題幹無題圖；Word 鄰題或解答圖誤掛，題意可獨立作答。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "圓盤截面半徑 \\(x^2\\)，體積 \\(\\pi\\int_{1}^{2}x^4\\,dx=\\frac{31\\pi}{5}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6",
+          "misattributed_pictures": [
+            "3ea2d25259b8dc969fbd87a804c8f727db38a15ea19f6cb60dbb5903ac9fa8a6"
+          ]
+        },
+        "例題7": {
+          "page": 13,
+          "stem_sha256": "3236aefacea4be8b5e18c74ab40cbbfec113c3d9be6cada9b6395b6bd8e67064",
+          "why": "逐題對照同一 DOCX 與 PDF 第 13 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "將球心置於原點。半徑 r 的上半圓 \\(y=\\sqrt{r^2-x^2},\\ -r\\le x\\le r\\) 繞 x 軸形成球體。截面為圓盤，體積 \\(V=\\pi\\int_{-r}^{r}(r^2-x^2)\\,dx=\\pi\\left[r^2x-\\frac{x^3}{3}\\right]_{-r}^{r}=\\frac43\\pi r^3\\)，故得證。",
+            "previous_sha256": "b6ce2d0bd293f9e11a761e21f664c920ae9c765edf2f8c2d98b93a9462851eda",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習8": {
+          "page": 14,
+          "stem_sha256": "3064b54d5d9d217d05db33aa777e219b4a46e6c34ed786bdf3fda1458c69569a",
+          "why": "逐題對照同一 DOCX 與 PDF 第 14 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "將錐頂放在原點，底面位於 x=h。由相似三角形，截面半徑 \\(\\frac rh x\\)。因此 \\(V=\\pi\\int_{0}^{h}\\left(\\frac rh x\\right)^2\\,dx=\\frac{\\pi r^2}{h^2}\\cdot\\frac{h^3}3=\\frac13\\pi r^2h\\)，故得證。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7"
+        },
+        "例題8": {
+          "page": 15,
+          "stem_sha256": "3429f1704c67baf33bb3d8bdf54ffa973a2cc31c7cadf734f3957ccf93ed3043",
+          "why": "逐題對照同一 DOCX 與 PDF 第 15 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "外半徑 x、內半徑 \\(x^2\\)，體積 \\(\\pi\\int_{0}^{1}(x^2-x^4)\\,dx=\\frac{2\\pi}{15}\\)。",
+            "previous_sha256": "9a06fa940938a9e9e9ca45036a95a837259f4eb240f445fcdd8f2db40f3569be",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習9": {
+          "page": 15,
+          "stem_sha256": "7444a6e02733e7ea454472aed709d2dc0977af89d06e788bd6aeddcaf78a7e97",
+          "why": "逐題對照同一 DOCX 與 PDF 第 15 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "外半徑 \\(-x^2+4x\\)、內半徑 \\(x^2\\)，體積 \\(\\pi\\int_{0}^{1}((-x^2+4x)^2-x^4)\\,dx=\\frac{10\\pi}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8"
+        },
+        "例題9": {
+          "page": 16,
+          "stem_sha256": "29b741cf37504ffce2ec400317b9d2e315db10484be040f23aee06efa2e4ae95",
+          "why": "逐題對照同一 DOCX 與 PDF 第 16 頁，核對圖形、題意、積分上下限與完整參考解法。 原 PDF 題幹無題圖；Word 鄰題或解答圖誤掛，題意可獨立作答。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) 圓方程式 \\(x^2+(y-3)^2=4\\)，上半圓弧為 \\(y=3+\\sqrt{4-x^2}\\)，選①。\n(2) 外半徑 \\(3+\\sqrt{4-x^2}\\)、內半徑 \\(3-\\sqrt{4-x^2}\\)。體積 \\(12\\pi\\int_{-2}^{2}\\sqrt{4-x^2}\\,dx=12\\pi\\cdot2\\pi=24\\pi^2\\)。",
+            "previous_sha256": "f2b219ddf711b2c2c0f8c46d58d47433c6f76fb6e6916c360ee89f5eebb605ab",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "設C是以點 \\(\\left ( { 0,\\ 3 } \\right )\\) 為圓心，半徑為 \\(2\\) 的圓。回答下列問題。\n(1) 下列哪一個是圓C上半圓弧的方程式？（單選）\n①\\(y=3+\\sqrt[] { 4-x ^ { 2 } }\\) ②\\(y=3-\\sqrt[] { 4-x ^ { 2 } }\\)\n③\\(x=\\sqrt[] { 4-\\left ( { y-3 } \\right ) ^ { 2 } }\\) ④\\(x=-\\sqrt[] { 4-\\left ( { y-3 } \\right ) ^ { 2 } }\\)。\n(2) 求圓C繞x軸所得的旋轉體體積。",
+          "misattributed_pictures": [
+            "a426e2644a8637d5bfc932ce505b450748befbba8cab46022f303364ed4c3163"
+          ],
+          "misattributed_pdf_assets": [
+            "fbb92b9f9d0af425c33c5cf86762c8a97ff4e1010508f15957e8bf827e3813ff"
+          ]
+        },
+        "隨堂練習10": {
+          "page": 17,
+          "stem_sha256": "f51b88695d08fcda26aacda75834276cb9130b97207077bcf5ec12d950d50286",
+          "why": "逐題對照同一 DOCX 與 PDF 第 17 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "截面半徑 \\(5+\\sqrt{9-x^2}\\)。體積 \\(\\pi\\int_{-3}^{3}(5+\\sqrt{9-x^2})^2\\,dx\\)。展開得 \\(\\pi(150+36+10\\cdot9\\pi/2)=186\\pi+45\\pi^2\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題9"
+        },
+        "6習題 觀念澄清1": {
+          "page": 18,
+          "stem_sha256": "5018c078920c863219f67ee0760dcbedb7e1049bec8b115a442ba1948beb365c",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "○。A 的上緣是 g，下緣是 x 軸。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在右圖中，區域 B 的上、下緣分別是函數 \\(f(x)\\) 與 \\(g(x)\\) 在區間 \\([0,1]\\) 上的圖形。下列敘述對的打「○」，錯的打「×」。\n區域 A 的面積為 \\(\\int_{0}^{1}g(x)\\,dx\\)。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "6習題 觀念澄清2": {
+          "page": 18,
+          "stem_sha256": "0a202937ab0932be553377469287dab2830ad72e34fab1d7c6cdddd5bbcd1477",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "○。上緣減下緣。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在右圖中，區域 B 的上、下緣分別是函數 \\(f(x)\\) 與 \\(g(x)\\) 在區間 \\([0,1]\\) 上的圖形。下列敘述對的打「○」，錯的打「×」。\n區域 B 的面積為 \\(\\int_{0}^{1}(f(x)-g(x))\\,dx\\)。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "6習題 觀念澄清3": {
+          "page": 18,
+          "stem_sha256": "14da61bd1e660cc9ff317f22314e36a32089a84184068332a9ed899795e2d596",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "×。C 的上緣是 y=1，正確面積 \\(\\int_{0}^{1}(1-f(x))\\,dx\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在右圖中，區域 B 的上、下緣分別是函數 \\(f(x)\\) 與 \\(g(x)\\) 在區間 \\([0,1]\\) 上的圖形。下列敘述對的打「○」，錯的打「×」。\n區域 C 的面積為 \\(\\int_{0}^{1}f(x)\\,dx\\)。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "6習題 觀念澄清4": {
+          "page": 18,
+          "stem_sha256": "d72ce456f7ee1768ea7ca1b15406dee1bad29e6960a82bd7a84939d5d351cd5f",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "○。圓盤半徑為 g(x)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在右圖中，區域 B 的上、下緣分別是函數 \\(f(x)\\) 與 \\(g(x)\\) 在區間 \\([0,1]\\) 上的圖形。下列敘述對的打「○」，錯的打「×」。\n區域 A 繞 x 軸所得的旋轉體體積為 \\(\\int_{0}^{1}\\pi(g(x))^2\\,dx\\)。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "6習題 觀念澄清5": {
+          "page": 18,
+          "stem_sha256": "f728fb6aa027162abf4797e8e978908b94b9d3d7e23176f1614a81717feabe8a",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "×。應用環形截面，正確體積 \\(\\int_{0}^{1}\\pi(f(x)^2-g(x)^2)\\,dx\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在右圖中，區域 B 的上、下緣分別是函數 \\(f(x)\\) 與 \\(g(x)\\) 在區間 \\([0,1]\\) 上的圖形。下列敘述對的打「○」，錯的打「×」。\n區域 B 繞 x 軸所得的旋轉體體積為 \\(\\int_{0}^{1}\\pi(f(x)-g(x))^2\\,dx\\)。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "6習題 基礎題1": {
+          "page": 18,
+          "stem_sha256": "8e6b98d5ea584abe1bc87c7657924e738117fa84964c84753bb64a430db2f81b",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "在 [-1,2] 直線在上。面積 \\(\\int_{-1}^{2}(-x^2+2x+6)\\,dx=18\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題2": {
+          "page": 18,
+          "stem_sha256": "d5d2c0b638e8c08553f53fd6d8e63d314d5da770237af8f5409e579d17909812",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "聯立得 x=±2。面積 \\(\\int_{-2}^{2}(4-x^2)\\,dx=\\frac{32}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題3": {
+          "page": 18,
+          "stem_sha256": "2c32c5bbc1e4bb343853912f32ac8d15a2af2f5af5a60bb3afbaefe644e65c8c",
+          "why": "逐題對照同一 DOCX 與 PDF 第 18 頁，核對圖形、題意、積分上下限與完整參考解法。 原 PDF 題幹無題圖；Word 鄰題或解答圖誤掛，題意可獨立作答。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "交點 x=-2,0,2。面積 \\(\\int_{-2}^{0}(x^3-4x)\\,dx+\\int_{0}^{2}(4x-x^3)\\,dx=4+4=8\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "941c9c7d4a1a5cced00bcf6ece06ec57623ca4e2dc88d4e9030d2cc22c929f11"
+          ]
+        },
+        "6習題 基礎題4": {
+          "page": 19,
+          "stem_sha256": "702fb2395fff696f260ee2c312f4fe55343a3ac54fc10ff253b54a1ed8e91313",
+          "why": "逐題對照同一 DOCX 與 PDF 第 19 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "由 \\(x^3-6x^2+2=2\\) 得交點 x=0,6。鋪色區域面積 \\(\\int_{0}^{6}(6x^2-x^3)\\,dx=108\\)，故後三碼為 108。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題5": {
+          "page": 19,
+          "stem_sha256": "ddb61d120fd99aefed40645b12879d471b94d2fe514d686368f02eff80ec1258",
+          "why": "逐題對照同一 DOCX 與 PDF 第 19 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "交點 x=±1，區間內 f≥g。\n(1) 面積 \\(\\int_{-1}^{1}(1-x^2)\\,dx=\\frac43\\)。\n(2) 體積 \\(\\pi\\int_{-1}^{1}((x^2+1)^2-(2x^2)^2)\\,dx=\\frac{32\\pi}{15}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "已知R為兩函數 \\(f\\left ( { x } \\right )=x ^ { 2 } +1\\) 與 \\(g\\left ( { x } \\right )=2x ^ { 2 }\\) 的圖形所圍成的區域。\n(1) 求R的面積。\n(2) 求R繞x軸所得的旋轉體體積。"
+        },
+        "6習題 基礎題6": {
+          "page": 19,
+          "stem_sha256": "369b26bc469840b178c37e1abebb7fb7b10767a28571cf7f18ecb95b2581e6a6",
+          "why": "逐題對照同一 DOCX 與 PDF 第 19 頁，核對圖形、題意、積分上下限與完整參考解法。 原 PDF 題幹無題圖；Word 鄰題或解答圖誤掛，題意可獨立作答。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "上半圓半徑函數 \\(\\sqrt{2-x^2}\\)，內半徑 \\(x^2\\)。交點 x=±1；體積 \\(\\pi\\int_{-1}^{1}(2-x^2-x^4)\\,dx=\\frac{44\\pi}{15}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "a93625acc8de999b9b182e8f486c1bc93c2fcaa50857c45215c29aa49bc251ec"
+          ]
+        },
+        "6習題 基礎題7": {
+          "page": 19,
+          "stem_sha256": "3cdbd0bc3bf48fb208c74917554930d2b402a47dd8db1a045a94d229a49f8f5e",
+          "why": "逐題對照同一 DOCX 與 PDF 第 19 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "取拋物線頂點為原點，兩端為 (-1,1),(1,1)，故曲線 \\(y=x^2\\)。藍色位於曲線上方，面積 \\(\\int_{-1}^{1}(1-x^2)\\,dx=\\frac43\\) 平方公尺。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 進階題8": {
+          "page": 20,
+          "stem_sha256": "7fda19903a8f1e3988dca509142a97d6bbe0e0ee2ddc86a1c62e3770c2d5d8a7",
+          "why": "逐題對照同一 DOCX 與 PDF 第 20 頁，核對圖形、題意、積分上下限與完整參考解法。 原 PDF 題幹無題圖；Word 鄰題或解答圖誤掛，題意可獨立作答。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) 面積 \\(\\int_{0}^{2}(-x^2+2x)\\,dx=\\frac43\\)。\n(2) 非零交點 x=2-c。兩曲線間面積 \\(\\int_{0}^{2-c}(-x^2+(2-c)x)\\,dx=\\frac{(2-c)^3}{6}=\\frac23\\)，所以 \\(c=2-\\sqrt[3]{4}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "設R為函數 \\(f\\left ( { x } \\right )=-x ^ { 2 } +2x\\) 與x軸所圍成的區域。\n(1) 求R的面積。\n(2) 已知直線 \\(y=cx\\) 將R分成面積相等的兩塊區域，求實數c的值。",
+          "misattributed_pictures": [
+            "14beeaa7ed515191a8e199e56f4570ed230736da233b4c7931cfb786867cf6b0"
+          ]
+        },
+        "6習題 進階題9": {
+          "page": 20,
+          "stem_sha256": "d361e9ef24cdba90db9947689c8b860558ba3a14463eb0ef89cc54e7be337348",
+          "why": "逐題對照同一 DOCX 與 PDF 第 20 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "設 \\(P=(t,t^2),t>0\\)。切線 \\(y=2tx-t^2\\)，與 x 軸交於 \\(x=t/2\\)。面積為 \\(\\int_{0}^{t}x^2\\,dx-\\frac12\\cdot\\frac t2\\cdot t^2=\\frac{t^3}{12}=18\\)；得 t=6，\\(P=(6,36)\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 進階題10": {
+          "page": 20,
+          "stem_sha256": "243f3e4b7e230e42b419368fe0ee10a6ef1d2f365a8c9cf095242c0e6ce00800",
+          "why": "逐題對照同一 DOCX 與 PDF 第 20 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) 面積和 \\(S(t)=\\int_{0}^{t}(t^2-x^2)\\,dx+\\int_{t}^{2}(x^2-t^2)\\,dx=\\frac43t^3-2t^2+\\frac83\\)。\n(2) \\(S'(t)=4t(t-1)\\)，在 (0,1) 遞減、(1,2) 遞增。t=1 時最小，\\(S(1)=2\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "設 \\(0 < t < { \\rm{ 2 } }\\)。如圖，水平線 \\(L:y=t ^ { 2 }\\)、函數 \\(f\\left ( { x } \\right )=x ^ { 2 }\\) 的圖形、\\(y\\) 軸及 \\(x={ \\rm{ 2 } }\\) 圍出兩塊封閉區域，回答下列問題。\n(1) 求該兩塊封閉區域面積的和（以 \\(t\\) 表示）。\n(2) 當 \\(t\\) 的值為何時，該兩塊封閉區域面積的和最小？又最小值為何？"
+        },
+        "6習題 進階題11": {
+          "page": 21,
+          "stem_sha256": "811c06b690477f5e8d2a5535f4ce5db6c1ddc838ccf4cb751c60314a3e771644",
+          "why": "逐題對照同一 DOCX 與 PDF 第 21 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_VolumeOfSolids",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) 由開口向下，x=-2 的半徑為 5、x=4 的半徑為 2。聯立 \\(4a+b=5,16a+b=2\\) 得 \\(a=-\\frac14,b=6\\)。\n(2) 體積 \\(\\pi\\int_{-2}^{4}(6-\\frac14x^2)^2\\,dx=\\frac{786\\pi}{5}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "橡木桶經常被用做儲存酒的容器，兩側是圓盤結構，桶身像旋轉體，如示意圖。\n今設計師設計一款橡木桶，它的桶身是開口向下的拋物線 \\(y=ax ^ { 2 } +b\\)（其中 \\(-2\\le x\\le 4\\)）之部分曲線繞x軸而成的曲面，且已知橡木桶的兩側分別是半徑為 \\(2\\) 與5的圓盤結構，回答下列問題。\n(1) 求 \\(a,\\ b\\) 的值。\n(2) 求橡木桶的體積。"
+        },
+        "6習題 進階題12": {
+          "page": 21,
+          "stem_sha256": "b0684dae686b4079791c67ae3a5ece71485c1909bd895c47ab3ca4d41d368934",
+          "why": "逐題對照同一 DOCX 與 PDF 第 21 頁，核對圖形、題意、積分上下限與完整參考解法。",
+          "skill_id": "gh_AreaBetweenCurves",
+          "classification_reason": "依原教材的數學方法與所求量分類。",
+          "detailed_solution_repair": {
+            "text": "(1) \\(f(0.3)=\\frac{14}{15}(0.3)^2+\\frac1{15}(0.3)=0.104\\)，即 10.4%。\n(2) 按定義 k=2。\n(3) 吉尼係數 \\(2\\int_{0}^{1}(x-\\frac{14}{15}x^2-\\frac1{15}x)\\,dx=\\frac{14}{45}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "設函數 \\(f\\left ( { x } \\right )\\) 是定義在 \\(\\left[ 0,\\ 1 \\right]\\) 上的遞增連續函數，且 \\(f\\left ( { 0 } \\right )=0,\\ f\\left ( { 1 } \\right )=1\\)。經濟學家將這類函數的圖形統稱為羅倫茲曲線，並常使用它們來測度「所得分配不均」的程度。例如 \\(f\\left ( { 0.2 } \\right )=0.15\\) 表示20％最低所得者的總所得占全部總所得的15％。\n除此之外，與羅倫茲曲線相關的吉尼係數（Gini coefficient）也可以用來測度所得分配不均程度，其定義如下：\n吉尼係數 \\(=2\\times \\left ( { R\\ 的面積 } \\right )\\)，\n其中R代表右圖中被羅倫茲曲線 \\(y=f\\left ( { x } \\right )\\) 割出的鋪色區域。吉尼係數愈大表示所得分配愈不平均；反之，係數愈小則分配愈平均。\n已知某一國家的所得分配符合羅倫茲曲線 \\(y=\\frac { 14 } { 15 }x ^ { 2 } +\\frac { 1 } { 15 }x\\)，回答下列問題。\n(1) 使用羅倫茲曲線，求這國家30％最低所得者的總所得占全部總所得的百分比。\n(2) 已知吉尼係數 \\(=k\\int_{0}^{1}(x-f(x))\\,dx\\)，其中k為定值，求k的值。\n(3) 求此國家的吉尼係數。"
+        }
+      }
     }
   ]
 }
