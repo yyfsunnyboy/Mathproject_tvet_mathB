@@ -1,0 +1,13 @@
+{
+  "status": "human_approved",
+  "approved_by": "admin",
+  "approved_revision": "2ff90859a872e9c7950f04396c10130600232357f5bb6e2341b88280458d0afa",
+  "reviewed_candidate_commit": "2dc8aa645a417dc5e4fa74a9c10fc31abc12be9f",
+  "approved_at": "2026-12-23T03:37:30.497744+08:00",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "authorization_kind": "delegated_release_judgment",
+  "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+  "approved_candidate_bundle_sha256": "3beae93eb94cf9ce7b2a9a5aa292813b9819655f588affaf3de47dfbe10445f0",
+  "approval_scope": "使用者明確委託 Dot 對選修數學單元驗收無問題後自主合併上線。此為 Dot 代理驗收，不代表使用者親自逐題審閱。U5 53來源、11圖、22章末；53原題、798非零種子獨立驗算、209固定圖驗證、3180判分、22學生端測試、25教材測試及既有程式回歸。實體/iPad、真筆 OCR 和整冊獨立QA尚未驗收。正式V3完成並已驗證全部53 anchor/Skill/題幹/詳解/圖雜湊後核准實際ID包。",
+  "formal_target_anchor_map_sha256": "48f1738b461cf8ac64e428f2b46f67f935748857da4341eb5c9ba023cb458942"
+}

@@ -4,19 +4,19 @@ from typing import Final
 COMPONENT_ID: Final[str] = "src_2102350"
 SKILL_ID: Final[str] = "gh_FundamentalTheoremOfCalculus"
 SOURCE_REF: Final[str] = "src_2102350"
-SOURCE_KIND: Final[str] = "quiz"
+SOURCE_KIND: Final[str] = "example"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 2102350
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 20
+ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_evaluate_polynomial_integrals"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_integral_interval_add"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_evaluate_polynomial_integrals"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_evaluate_polynomial_integrals"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_evaluate_polynomial_integrals"
+TARGET_TASK: Final[str] = "elective_a1_u05_integral_interval_add"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_integral_interval_add"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_integral_interval_add"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

@@ -1,0 +1,21 @@
+{
+  "task_id": "67d4c2ee-cd65-4fe9-b839-0d5e55e7ed74",
+  "before_total": 6074,
+  "after_total": 6120,
+  "old_count": 7,
+  "new_count": 53,
+  "new_id_range": [
+    2102337,
+    2102389
+  ],
+  "outside_hash_unchanged": true,
+  "student_tables_unchanged": true,
+  "integrity": "ok",
+  "gate": {
+    "blocked": 0,
+    "needs_review": 0,
+    "reasons": {},
+    "rows": 53,
+    "status": "READY"
+  }
+}

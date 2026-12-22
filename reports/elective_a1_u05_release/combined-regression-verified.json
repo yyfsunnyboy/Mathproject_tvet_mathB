@@ -1,0 +1,17 @@
+{
+  "passed": 155,
+  "preexisting_failures": [
+    "tests/test_elective_a1_u01_student_entries.py::test_released_bundle_records_human_approval",
+    "tests/test_handwriting_completion_runtime.py::test_wrong_37_then_new_submission_14_regrades_and_advances"
+  ],
+  "new_failures": 0,
+  "same_error_signatures": [
+    "AssertionError: __init__.py",
+    "37bf96409e3dc485cc3325ee6d8f009635490bbca38f498771475390ef75061f",
+    "316662d25b1a781481a2566a5765cb0ddb9ce2bc47365284b15117cc59c161a6",
+    "AssertionError: assert 'showCustomAlert(message, resolve);'"
+  ],
+  "baseline_note": "Both exact failing assertions existed on prior U4 combined regression; U1 report checkout CRLF digest, existing static modal assertion. Runtime 37 wrong then 14 right passes before static string assertion. No new failures.",
+  "log_sha256": "a3a965d11e5b9a744198f1ff219f309bf98c58820aa5483c9bf5bad314e64860",
+  "baseline_sha256": "6122b7a072cfc38cc61a3630e1df7fb00551e7e35bca4851b40c6813675e460d"
+}

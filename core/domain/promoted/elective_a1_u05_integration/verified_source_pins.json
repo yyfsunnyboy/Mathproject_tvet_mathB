@@ -5,7 +5,7 @@
   "volume": "選修數學甲(上)",
   "chapter": "單元5 積分",
   "section": "5.積分",
-  "stage1_snapshot_sha256": "c462ec0546759b4109d78d3bef69d3bcdcc1c7398c486c7c49724976e31edcf9",
+  "stage1_snapshot_sha256": "b6f50c4b432eb03862ab5413990c08a5fcc97e06c74ea1db3c8796dbc99e97ef",
   "docx_sha256": "6459262a23022404d27c8ae3e4040c816670fcada2be050e12addd590bea9b62",
   "pdf_sha256": "8711f222f7ebbfb2a194f8b91e05ad523c5ae69e0aa6a619ebc44102287ed0ce",
   "stage1_commit": "isolated source review on 3cf9f7f5",
@@ -149,8 +149,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102343": {
-      "id": 2102343,
+    "2102344": {
+      "id": 2102344,
       "builder_key": "ex4",
       "source_label": "例題4",
       "source_order": 7,
@@ -171,8 +171,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102344": {
-      "id": 2102344,
+    "2102345": {
+      "id": 2102345,
       "builder_key": "pr4",
       "source_label": "隨堂練習4",
       "source_order": 8,
@@ -193,8 +193,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102346": {
-      "id": 2102346,
+    "2102348": {
+      "id": 2102348,
       "builder_key": "ex5",
       "source_label": "例題5",
       "source_order": 9,
@@ -215,8 +215,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102350": {
-      "id": 2102350,
+    "2102352": {
+      "id": 2102352,
       "builder_key": "pr5",
       "source_label": "隨堂練習5",
       "source_order": 10,
@@ -237,8 +237,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102347": {
-      "id": 2102347,
+    "2102349": {
+      "id": 2102349,
       "builder_key": "ex6",
       "source_label": "例題6",
       "source_order": 11,
@@ -259,8 +259,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102351": {
-      "id": 2102351,
+    "2102353": {
+      "id": 2102353,
       "builder_key": "pr6",
       "source_label": "隨堂練習6",
       "source_order": 12,
@@ -281,8 +281,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102348": {
-      "id": 2102348,
+    "2102350": {
+      "id": 2102350,
       "builder_key": "ex7",
       "source_label": "例題7",
       "source_order": 13,
@@ -303,8 +303,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102352": {
-      "id": 2102352,
+    "2102354": {
+      "id": 2102354,
       "builder_key": "pr7",
       "source_label": "隨堂練習7",
       "source_order": 14,
@@ -325,8 +325,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102349": {
-      "id": 2102349,
+    "2102351": {
+      "id": 2102351,
       "builder_key": "ex8",
       "source_label": "例題8",
       "source_order": 15,
@@ -347,8 +347,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102353": {
-      "id": 2102353,
+    "2102355": {
+      "id": 2102355,
       "builder_key": "pr8",
       "source_label": "隨堂練習8",
       "source_order": 16,
@@ -369,8 +369,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102364": {
-      "id": 2102364,
+    "2102363": {
+      "id": 2102363,
       "builder_key": "ex9",
       "source_label": "例題9",
       "source_order": 17,
@@ -391,8 +391,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102370": {
-      "id": 2102370,
+    "2102369": {
+      "id": 2102369,
       "builder_key": "pr9",
       "source_label": "隨堂練習9",
       "source_order": 18,
@@ -413,8 +413,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102365": {
-      "id": 2102365,
+    "2102364": {
+      "id": 2102364,
       "builder_key": "ex10",
       "source_label": "例題10",
       "source_order": 19,
@@ -437,8 +437,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102371": {
-      "id": 2102371,
+    "2102370": {
+      "id": 2102370,
       "builder_key": "pr10",
       "source_label": "隨堂練習10",
       "source_order": 20,
@@ -461,8 +461,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102366": {
-      "id": 2102366,
+    "2102365": {
+      "id": 2102365,
       "builder_key": "ex11",
       "source_label": "例題11",
       "source_order": 21,
@@ -483,8 +483,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102372": {
-      "id": 2102372,
+    "2102371": {
+      "id": 2102371,
       "builder_key": "pr11",
       "source_label": "隨堂練習11",
       "source_order": 22,
@@ -505,8 +505,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102367": {
-      "id": 2102367,
+    "2102366": {
+      "id": 2102366,
       "builder_key": "ex12",
       "source_label": "例題12",
       "source_order": 23,
@@ -529,8 +529,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102373": {
-      "id": 2102373,
+    "2102372": {
+      "id": 2102372,
       "builder_key": "pr12",
       "source_label": "隨堂練習12",
       "source_order": 24,
@@ -553,8 +553,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102368": {
-      "id": 2102368,
+    "2102367": {
+      "id": 2102367,
       "builder_key": "ex13",
       "source_label": "例題13",
       "source_order": 25,
@@ -575,8 +575,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102374": {
-      "id": 2102374,
+    "2102373": {
+      "id": 2102373,
       "builder_key": "pr13",
       "source_label": "隨堂練習13",
       "source_order": 26,
@@ -597,8 +597,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102369": {
-      "id": 2102369,
+    "2102368": {
+      "id": 2102368,
       "builder_key": "ex14",
       "source_label": "例題14",
       "source_order": 27,
@@ -619,8 +619,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102375": {
-      "id": 2102375,
+    "2102374": {
+      "id": 2102374,
       "builder_key": "pr14",
       "source_label": "隨堂練習14",
       "source_order": 28,
@@ -641,8 +641,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102387": {
-      "id": 2102387,
+    "2102386": {
+      "id": 2102386,
       "builder_key": "ex15",
       "source_label": "例題15",
       "source_order": 29,
@@ -663,8 +663,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102389": {
-      "id": 2102389,
+    "2102388": {
+      "id": 2102388,
       "builder_key": "pr15",
       "source_label": "隨堂練習15",
       "source_order": 30,
@@ -685,8 +685,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102388": {
-      "id": 2102388,
+    "2102387": {
+      "id": 2102387,
       "builder_key": "ex16",
       "source_label": "例題16",
       "source_order": 31,
@@ -707,8 +707,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102376": {
-      "id": 2102376,
+    "2102375": {
+      "id": 2102375,
       "builder_key": "tf1",
       "source_label": "5習題 觀念澄清1",
       "source_order": 32,
@@ -731,8 +731,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102377": {
-      "id": 2102377,
+    "2102376": {
+      "id": 2102376,
       "builder_key": "tf2",
       "source_label": "5習題 觀念澄清2",
       "source_order": 33,
@@ -755,8 +755,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102378": {
-      "id": 2102378,
+    "2102377": {
+      "id": 2102377,
       "builder_key": "tf3",
       "source_label": "5習題 觀念澄清3",
       "source_order": 34,
@@ -779,8 +779,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102379": {
-      "id": 2102379,
+    "2102378": {
+      "id": 2102378,
       "builder_key": "tf4",
       "source_label": "5習題 觀念澄清4",
       "source_order": 35,
@@ -803,8 +803,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102380": {
-      "id": 2102380,
+    "2102379": {
+      "id": 2102379,
       "builder_key": "tf5",
       "source_label": "5習題 觀念澄清5",
       "source_order": 36,
@@ -827,8 +827,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102345": {
-      "id": 2102345,
+    "2102346": {
+      "id": 2102346,
       "builder_key": "basic1",
       "source_label": "5習題 基礎題1",
       "source_order": 37,
@@ -849,8 +849,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102354": {
-      "id": 2102354,
+    "2102356": {
+      "id": 2102356,
       "builder_key": "basic2",
       "source_label": "5習題 基礎題2",
       "source_order": 38,
@@ -871,8 +871,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102355": {
-      "id": 2102355,
+    "2102357": {
+      "id": 2102357,
       "builder_key": "basic3",
       "source_label": "5習題 基礎題3",
       "source_order": 39,
@@ -893,8 +893,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102356": {
-      "id": 2102356,
+    "2102358": {
+      "id": 2102358,
       "builder_key": "basic4",
       "source_label": "5習題 基礎題4",
       "source_order": 40,
@@ -915,8 +915,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102357": {
-      "id": 2102357,
+    "2102380": {
+      "id": 2102380,
       "builder_key": "basic5",
       "source_label": "5習題 基礎題5",
       "source_order": 41,
@@ -1029,8 +1029,8 @@
       ],
       "database_answer_empty": true
     },
-    "2102358": {
-      "id": 2102358,
+    "2102343": {
+      "id": 2102343,
       "builder_key": "basic10",
       "source_label": "5習題 基礎題10",
       "source_order": 46,
@@ -1051,8 +1051,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102359": {
-      "id": 2102359,
+    "2102347": {
+      "id": 2102347,
       "builder_key": "basic11",
       "source_label": "5習題 基礎題11",
       "source_order": 47,
@@ -1073,8 +1073,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102360": {
-      "id": 2102360,
+    "2102359": {
+      "id": 2102359,
       "builder_key": "basic12",
       "source_label": "5習題 基礎題12",
       "source_order": 48,
@@ -1095,8 +1095,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102361": {
-      "id": 2102361,
+    "2102360": {
+      "id": 2102360,
       "builder_key": "adv13",
       "source_label": "5習題 進階題13",
       "source_order": 49,
@@ -1139,8 +1139,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102362": {
-      "id": 2102362,
+    "2102361": {
+      "id": 2102361,
       "builder_key": "adv15",
       "source_label": "5習題 進階題15",
       "source_order": 51,
@@ -1161,8 +1161,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102386": {
-      "id": 2102386,
+    "2102362": {
+      "id": 2102362,
       "builder_key": "adv16",
       "source_label": "5習題 進階題16",
       "source_order": 52,
@@ -1183,8 +1183,8 @@
       "figure_sha256": [],
       "database_answer_empty": true
     },
-    "2102363": {
-      "id": 2102363,
+    "2102389": {
+      "id": 2102389,
       "builder_key": "adv17",
       "source_label": "5習題 進階題17",
       "source_order": 53,

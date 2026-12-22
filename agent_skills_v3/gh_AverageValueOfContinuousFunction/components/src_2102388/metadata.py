@@ -4,19 +4,19 @@ from typing import Final
 COMPONENT_ID: Final[str] = "src_2102388"
 SKILL_ID: Final[str] = "gh_AverageValueOfContinuousFunction"
 SOURCE_REF: Final[str] = "src_2102388"
-SOURCE_KIND: Final[str] = "example"
+SOURCE_KIND: Final[str] = "quiz"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 2102388
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 10
+ORDER_WEIGHT: Final[int] = 20
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_velocity_average"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_average_value_and_points"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_velocity_average"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_velocity_average"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_velocity_average"
+TARGET_TASK: Final[str] = "elective_a1_u05_average_value_and_points"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_average_value_and_points"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_average_value_and_points"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

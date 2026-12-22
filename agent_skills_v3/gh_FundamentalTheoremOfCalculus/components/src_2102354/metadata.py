@@ -4,19 +4,19 @@ from typing import Final
 COMPONENT_ID: Final[str] = "src_2102354"
 SKILL_ID: Final[str] = "gh_FundamentalTheoremOfCalculus"
 SOURCE_REF: Final[str] = "src_2102354"
-SOURCE_KIND: Final[str] = "test"
+SOURCE_KIND: Final[str] = "quiz"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 2102354
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 30
-DIFFICULTY_LEVEL: Final[str] = "hard"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_basic2"
+ORDER_WEIGHT: Final[int] = 20
+DIFFICULTY_LEVEL: Final[str] = "easy"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_integral_interval_subtract"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_basic2"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_basic2"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_basic2"
+TARGET_TASK: Final[str] = "elective_a1_u05_integral_interval_subtract"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_integral_interval_subtract"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_integral_interval_subtract"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

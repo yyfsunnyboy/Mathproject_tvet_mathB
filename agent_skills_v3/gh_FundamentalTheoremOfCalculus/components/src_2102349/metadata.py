@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_integral_variable_upper_quadratic"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_integral_parameter_system"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_integral_variable_upper_quadratic"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_integral_variable_upper_quadratic"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_integral_variable_upper_quadratic"
+TARGET_TASK: Final[str] = "elective_a1_u05_integral_parameter_system"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_integral_parameter_system"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_integral_parameter_system"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

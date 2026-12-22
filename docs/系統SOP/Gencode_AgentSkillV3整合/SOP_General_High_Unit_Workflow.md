@@ -101,3 +101,9 @@
 - Stage 1 READY 及隔離演練成功不等於正式 DB 的 ID 或 AI metadata 分類一定相同。正式 V3 匯入後必須以穩定 anchor_id 逐題比對實際 ID、題序、題幹與解答雜湊、Skill、圖檔雜湊；不得只比對整體分母或直接使用演練 ID。
 - 例如選修甲上 U4 正式 ID 排列與演練有 27 筆差異，且觀念澄清 5（以二階導數判極大值）一度被誤分成最佳化。保留 V3 原匯入結果和備份，只在核對教材與 anchor 後修正該筆 Skill，確認其他題目及學生紀錄完全不變，再以正式 ID 重建 wrappers、coverage、章末及 promotion bundle。不要為了重綁 ID 反覆刪題重匯。
 - 正式目標 ID 的套件要在正式 DB 複本、關閉 isolated candidate flag 且採正式服務模式驗收實際學生路徑；報告區的核准套件與正式套件均鎖定 LF 文字／原始圖檔 bytes，避免跨 Windows checkout 因換行而核准 hash 失效。
+
+### 積分與多元答案的新增驗收（甲上U5）
+- 積分的 DOCX/MathType 上下限可能被轉到 dx 後面，不能只修解析警告的題；逐題以 PDF 原文核對上下限、積分變數、被積函數、題意與詳解，原圖依實際題幹綁定。相同題圖供不同是非敘述時保留各題自己的 anchor；鄰題解答圖不得誤掛。
+- 由教材例題/隨堂確立基礎與進階的群組後，coverage.source.operation、verified_source_pins、V3元件及正常 type_rotation 群組操作必須同步；不能只驗指定 source ID 的直連。課本沒有相應習題的 Skill 不憑空增評量分母，應可正常完成已有課內群組。
+- 發佈包內 binding 必須只讀包內 verified_source_pins / snapshot，以免 promotion 演練查找外層工作樹配置時失敗。正式模式隔離驗收必須實際經 promotion 及每個operation smoke，再走正常學生端。
+- 參考解法在顯示層去除原Word的tab，不更改已審核原詳解的雜湊；全題原題與變題的參考解法需測，避免多個答案標題或裸露解析占位。反導函數所有解的任意常數 C 必不可少，接受代數等價且常數確為任意參數，不接受缺常數或 x 相關假常數。

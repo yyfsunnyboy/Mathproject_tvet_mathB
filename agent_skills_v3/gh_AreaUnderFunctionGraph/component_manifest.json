@@ -48,15 +48,15 @@
       "generate_py": "components/src_2102340/generate.py"
     },
     {
-      "component_id": "src_2102361",
-      "textbook_example_id": 2102361,
+      "component_id": "src_2102360",
+      "textbook_example_id": 2102360,
       "status": "verified",
       "problem_type_id": "elective_a1_u05_adv13",
       "domain_operation": "elective_a1_u05_adv13",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
-      "generate_py": "components/src_2102361/generate.py"
+      "generate_py": "components/src_2102360/generate.py"
     }
   ]
 }

@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 20
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_area_given_interval"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_area_shaded_original"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_area_given_interval"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_area_given_interval"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_area_given_interval"
+TARGET_TASK: Final[str] = "elective_a1_u05_area_shaded_original"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_area_shaded_original"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_area_shaded_original"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

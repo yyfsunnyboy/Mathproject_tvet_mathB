@@ -4,48 +4,48 @@
   "component_count": 4,
   "components": [
     {
-      "component_id": "src_2102343",
-      "textbook_example_id": 2102343,
+      "component_id": "src_2102344",
+      "textbook_example_id": 2102344,
       "status": "verified",
       "problem_type_id": "elective_a1_u05_antiderivative_family",
       "domain_operation": "elective_a1_u05_antiderivative_family",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "example",
-      "generate_py": "components/src_2102343/generate.py"
-    },
-    {
-      "component_id": "src_2102344",
-      "textbook_example_id": 2102344,
-      "status": "verified",
-      "problem_type_id": "elective_a1_u05_antiderivative_initial_value",
-      "domain_operation": "elective_a1_u05_antiderivative_initial_value",
-      "presentation_mode": "multi_part",
-      "answer_type": "structured_parts",
-      "source_kind": "quiz",
       "generate_py": "components/src_2102344/generate.py"
     },
     {
       "component_id": "src_2102345",
       "textbook_example_id": 2102345,
       "status": "verified",
+      "problem_type_id": "elective_a1_u05_antiderivative_initial_value",
+      "domain_operation": "elective_a1_u05_antiderivative_initial_value",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102345/generate.py"
+    },
+    {
+      "component_id": "src_2102346",
+      "textbook_example_id": 2102346,
+      "status": "verified",
       "problem_type_id": "elective_a1_u05_basic1",
       "domain_operation": "elective_a1_u05_basic1",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
-      "generate_py": "components/src_2102345/generate.py"
+      "generate_py": "components/src_2102346/generate.py"
     },
     {
-      "component_id": "src_2102359",
-      "textbook_example_id": 2102359,
+      "component_id": "src_2102347",
+      "textbook_example_id": 2102347,
       "status": "verified",
       "problem_type_id": "elective_a1_u05_basic11",
       "domain_operation": "elective_a1_u05_basic11",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
-      "generate_py": "components/src_2102359/generate.py"
+      "generate_py": "components/src_2102347/generate.py"
     }
   ]
 }

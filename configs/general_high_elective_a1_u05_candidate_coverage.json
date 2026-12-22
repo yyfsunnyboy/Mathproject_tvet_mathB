@@ -10,7 +10,7 @@
   "section": "5.積分",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a1_u05_integration/verified-stage1.json",
-    "sha256": "c462ec0546759b4109d78d3bef69d3bcdcc1c7398c486c7c49724976e31edcf9",
+    "sha256": "b6f50c4b432eb03862ab5413990c08a5fcc97e06c74ea1db3c8796dbc99e97ef",
     "row_count": 53,
     "figure_count": 11,
     "solution_figure_count": 0
@@ -39,7 +39,7 @@
       "basic": {
         "elective_a1_u05_antiderivative_family": {
           "examples": [
-            2102343
+            2102344
           ],
           "operation": "elective_a1_u05_antiderivative_family",
           "source_order": 7,
@@ -55,7 +55,7 @@
       "advanced": {
         "elective_a1_u05_antiderivative_initial_value": {
           "examples": [
-            2102344
+            2102345
           ],
           "operation": "elective_a1_u05_antiderivative_initial_value",
           "source_order": 8,
@@ -124,8 +124,8 @@
       "basic": {
         "elective_a1_u05_average_value_and_points": {
           "examples": [
-            2102387,
-            2102389
+            2102386,
+            2102388
           ],
           "operation": "elective_a1_u05_average_value_and_points",
           "source_order": 29,
@@ -143,7 +143,7 @@
       "advanced": {
         "elective_a1_u05_velocity_average": {
           "examples": [
-            2102388
+            2102387
           ],
           "operation": "elective_a1_u05_velocity_average",
           "source_order": 31,
@@ -183,8 +183,8 @@
       "basic": {
         "elective_a1_u05_area_given_interval": {
           "examples": [
-            2102364,
-            2102370
+            2102363,
+            2102369
           ],
           "operation": "elective_a1_u05_area_given_interval",
           "source_order": 17,
@@ -200,8 +200,8 @@
         },
         "elective_a1_u05_area_shaded_original": {
           "examples": [
-            2102365,
-            2102371
+            2102364,
+            2102370
           ],
           "operation": "elective_a1_u05_area_shaded_original",
           "source_order": 19,
@@ -217,8 +217,8 @@
         },
         "elective_a1_u05_area_enclosed_roots": {
           "examples": [
-            2102366,
-            2102372
+            2102365,
+            2102371
           ],
           "operation": "elective_a1_u05_area_enclosed_roots",
           "source_order": 21,
@@ -234,7 +234,7 @@
         },
         "elective_a1_u05_absolute_single_integral": {
           "examples": [
-            2102374
+            2102373
           ],
           "operation": "elective_a1_u05_absolute_single_integral",
           "source_order": 26,
@@ -248,7 +248,7 @@
         },
         "elective_a1_u05_quarter_circle_area": {
           "examples": [
-            2102369
+            2102368
           ],
           "operation": "elective_a1_u05_quarter_circle_area",
           "source_order": 27,
@@ -264,7 +264,7 @@
       "advanced": {
         "elective_a1_u05_equal_area_boundary": {
           "examples": [
-            2102367
+            2102366
           ],
           "operation": "elective_a1_u05_equal_area_boundary",
           "source_order": 23,
@@ -278,7 +278,7 @@
         },
         "elective_a1_u05_equal_area_coefficient": {
           "examples": [
-            2102373
+            2102372
           ],
           "operation": "elective_a1_u05_equal_area_coefficient",
           "source_order": 24,
@@ -292,7 +292,7 @@
         },
         "elective_a1_u05_absolute_sum_integral": {
           "examples": [
-            2102368
+            2102367
           ],
           "operation": "elective_a1_u05_absolute_sum_integral",
           "source_order": 25,
@@ -306,7 +306,7 @@
         },
         "elective_a1_u05_circle_sector_area": {
           "examples": [
-            2102375
+            2102374
           ],
           "operation": "elective_a1_u05_circle_sector_area",
           "source_order": 28,
@@ -324,8 +324,8 @@
       "basic": {
         "elective_a1_u05_evaluate_polynomial_integrals": {
           "examples": [
-            2102346,
-            2102350
+            2102348,
+            2102352
           ],
           "operation": "elective_a1_u05_evaluate_polynomial_integrals",
           "source_order": 9,
@@ -341,7 +341,7 @@
         },
         "elective_a1_u05_integral_interval_add": {
           "examples": [
-            2102348
+            2102350
           ],
           "operation": "elective_a1_u05_integral_interval_add",
           "source_order": 13,
@@ -355,7 +355,7 @@
         },
         "elective_a1_u05_integral_interval_subtract": {
           "examples": [
-            2102352
+            2102354
           ],
           "operation": "elective_a1_u05_integral_interval_subtract",
           "source_order": 14,
@@ -371,8 +371,8 @@
       "advanced": {
         "elective_a1_u05_integral_parameter_system": {
           "examples": [
-            2102347,
-            2102351
+            2102349,
+            2102353
           ],
           "operation": "elective_a1_u05_integral_parameter_system",
           "source_order": 11,
@@ -388,7 +388,7 @@
         },
         "elective_a1_u05_integral_variable_upper_quadratic": {
           "examples": [
-            2102349
+            2102351
           ],
           "operation": "elective_a1_u05_integral_variable_upper_quadratic",
           "source_order": 15,
@@ -402,7 +402,7 @@
         },
         "elective_a1_u05_integral_variable_upper_linear": {
           "examples": [
-            2102353
+            2102355
           ],
           "operation": "elective_a1_u05_integral_variable_upper_linear",
           "source_order": 16,
@@ -434,7 +434,7 @@
       "learning_group": "elective_a1_u05_upper_lower_sums",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102339,
@@ -452,7 +452,7 @@
       "learning_group": "elective_a1_u05_upper_lower_sums",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102338,
@@ -470,7 +470,7 @@
       "learning_group": "elective_a1_u05_riemann_sum_cube",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102340,
@@ -488,7 +488,7 @@
       "learning_group": "elective_a1_u05_riemann_sum_square",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102341,
@@ -506,7 +506,7 @@
       "learning_group": "elective_a1_u05_riemann_signed_integral",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102342,
@@ -524,10 +524,10 @@
       "learning_group": "elective_a1_u05_riemann_signed_integral",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
-      "id": 2102343,
+      "id": 2102344,
       "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
       "source_order": 7,
       "anchor_id": "general_elective_math_a_upper_section_example_004_007",
@@ -542,10 +542,10 @@
       "learning_group": "elective_a1_u05_antiderivative_family",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
-      "id": 2102344,
+      "id": 2102345,
       "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
       "source_order": 8,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
@@ -560,10 +560,10 @@
       "learning_group": "elective_a1_u05_antiderivative_initial_value",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
-      "id": 2102346,
+      "id": 2102348,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 9,
       "anchor_id": "general_elective_math_a_upper_section_example_005_009",
@@ -578,10 +578,10 @@
       "learning_group": "elective_a1_u05_evaluate_polynomial_integrals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
-      "id": 2102350,
+      "id": 2102352,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 10,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
@@ -596,10 +596,10 @@
       "learning_group": "elective_a1_u05_evaluate_polynomial_integrals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
-      "id": 2102347,
+      "id": 2102349,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 11,
       "anchor_id": "general_elective_math_a_upper_section_example_006_011",
@@ -614,10 +614,10 @@
       "learning_group": "elective_a1_u05_integral_parameter_system",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
-      "id": 2102351,
+      "id": 2102353,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 12,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
@@ -632,10 +632,10 @@
       "learning_group": "elective_a1_u05_integral_parameter_system",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
-      "id": 2102348,
+      "id": 2102350,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 13,
       "anchor_id": "general_elective_math_a_upper_section_example_007_013",
@@ -650,10 +650,10 @@
       "learning_group": "elective_a1_u05_integral_interval_add",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
-      "id": 2102352,
+      "id": 2102354,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 14,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
@@ -668,10 +668,10 @@
       "learning_group": "elective_a1_u05_integral_interval_subtract",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
-      "id": 2102349,
+      "id": 2102351,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 15,
       "anchor_id": "general_elective_math_a_upper_section_example_008_015",
@@ -686,10 +686,10 @@
       "learning_group": "elective_a1_u05_integral_variable_upper_quadratic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
-      "id": 2102353,
+      "id": 2102355,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 16,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
@@ -704,10 +704,10 @@
       "learning_group": "elective_a1_u05_integral_variable_upper_linear",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
-      "id": 2102364,
+      "id": 2102363,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 17,
       "anchor_id": "general_elective_math_a_upper_section_example_009_017",
@@ -722,10 +722,10 @@
       "learning_group": "elective_a1_u05_area_given_interval",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
-      "id": 2102370,
+      "id": 2102369,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 18,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_018",
@@ -740,10 +740,10 @@
       "learning_group": "elective_a1_u05_area_given_interval",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex10": {
-      "id": 2102365,
+      "id": 2102364,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 19,
       "anchor_id": "general_elective_math_a_upper_section_example_010_019",
@@ -760,10 +760,10 @@
       "learning_group": "elective_a1_u05_area_shaded_original",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr10": {
-      "id": 2102371,
+      "id": 2102370,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 20,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_020",
@@ -780,10 +780,10 @@
       "learning_group": "elective_a1_u05_area_shaded_original",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex11": {
-      "id": 2102366,
+      "id": 2102365,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 21,
       "anchor_id": "general_elective_math_a_upper_section_example_011_021",
@@ -798,10 +798,10 @@
       "learning_group": "elective_a1_u05_area_enclosed_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr11": {
-      "id": 2102372,
+      "id": 2102371,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 22,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_022",
@@ -816,10 +816,10 @@
       "learning_group": "elective_a1_u05_area_enclosed_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex12": {
-      "id": 2102367,
+      "id": 2102366,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 23,
       "anchor_id": "general_elective_math_a_upper_section_example_012_023",
@@ -836,10 +836,10 @@
       "learning_group": "elective_a1_u05_equal_area_boundary",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr12": {
-      "id": 2102373,
+      "id": 2102372,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 24,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_024",
@@ -856,10 +856,10 @@
       "learning_group": "elective_a1_u05_equal_area_coefficient",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex13": {
-      "id": 2102368,
+      "id": 2102367,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 25,
       "anchor_id": "general_elective_math_a_upper_section_example_013_025",
@@ -874,10 +874,10 @@
       "learning_group": "elective_a1_u05_absolute_sum_integral",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr13": {
-      "id": 2102374,
+      "id": 2102373,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 26,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_026",
@@ -892,10 +892,10 @@
       "learning_group": "elective_a1_u05_absolute_single_integral",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex14": {
-      "id": 2102369,
+      "id": 2102368,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 27,
       "anchor_id": "general_elective_math_a_upper_section_example_014_027",
@@ -910,10 +910,10 @@
       "learning_group": "elective_a1_u05_quarter_circle_area",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr14": {
-      "id": 2102375,
+      "id": 2102374,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 28,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_028",
@@ -928,10 +928,10 @@
       "learning_group": "elective_a1_u05_circle_sector_area",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex15": {
-      "id": 2102387,
+      "id": 2102386,
       "skill_id": "gh_AverageValueOfContinuousFunction",
       "source_order": 29,
       "anchor_id": "general_elective_math_a_upper_section_example_015_029",
@@ -946,10 +946,10 @@
       "learning_group": "elective_a1_u05_average_value_and_points",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr15": {
-      "id": 2102389,
+      "id": 2102388,
       "skill_id": "gh_AverageValueOfContinuousFunction",
       "source_order": 30,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_030",
@@ -964,10 +964,10 @@
       "learning_group": "elective_a1_u05_average_value_and_points",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex16": {
-      "id": 2102388,
+      "id": 2102387,
       "skill_id": "gh_AverageValueOfContinuousFunction",
       "source_order": 31,
       "anchor_id": "general_elective_math_a_upper_section_example_016_031",
@@ -982,10 +982,10 @@
       "learning_group": "elective_a1_u05_velocity_average",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
-      "id": 2102376,
+      "id": 2102375,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_upper_section_exercise_001_032",
@@ -1002,10 +1002,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
-      "id": 2102377,
+      "id": 2102376,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 33,
       "anchor_id": "general_elective_math_a_upper_section_exercise_002_033",
@@ -1022,10 +1022,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
-      "id": 2102378,
+      "id": 2102377,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 34,
       "anchor_id": "general_elective_math_a_upper_section_exercise_003_034",
@@ -1042,10 +1042,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf4": {
-      "id": 2102379,
+      "id": 2102378,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 35,
       "anchor_id": "general_elective_math_a_upper_section_exercise_004_035",
@@ -1062,10 +1062,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf5": {
-      "id": 2102380,
+      "id": 2102379,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 36,
       "anchor_id": "general_elective_math_a_upper_section_exercise_005_036",
@@ -1082,10 +1082,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
-      "id": 2102345,
+      "id": 2102346,
       "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
       "source_order": 37,
       "anchor_id": "general_elective_math_a_upper_section_exercise_001_037",
@@ -1100,10 +1100,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
-      "id": 2102354,
+      "id": 2102356,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 38,
       "anchor_id": "general_elective_math_a_upper_section_exercise_002_038",
@@ -1118,10 +1118,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
-      "id": 2102355,
+      "id": 2102357,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 39,
       "anchor_id": "general_elective_math_a_upper_section_exercise_003_039",
@@ -1136,10 +1136,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
-      "id": 2102356,
+      "id": 2102358,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 40,
       "anchor_id": "general_elective_math_a_upper_section_exercise_004_040",
@@ -1154,10 +1154,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
-      "id": 2102357,
+      "id": 2102380,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 41,
       "anchor_id": "general_elective_math_a_upper_section_exercise_005_041",
@@ -1172,7 +1172,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102381,
@@ -1190,7 +1190,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102382,
@@ -1210,7 +1210,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic8": {
       "id": 2102383,
@@ -1228,7 +1228,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic9": {
       "id": 2102384,
@@ -1248,10 +1248,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic10": {
-      "id": 2102358,
+      "id": 2102343,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 46,
       "anchor_id": "general_elective_math_a_upper_section_exercise_010_046",
@@ -1266,10 +1266,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic11": {
-      "id": 2102359,
+      "id": 2102347,
       "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
       "source_order": 47,
       "anchor_id": "general_elective_math_a_upper_section_exercise_011_047",
@@ -1284,10 +1284,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic12": {
-      "id": 2102360,
+      "id": 2102359,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 48,
       "anchor_id": "general_elective_math_a_upper_section_exercise_012_048",
@@ -1302,10 +1302,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv13": {
-      "id": 2102361,
+      "id": 2102360,
       "skill_id": "gh_AreaUnderFunctionGraph",
       "source_order": 49,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_049",
@@ -1320,7 +1320,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv14": {
       "id": 2102385,
@@ -1338,10 +1338,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv15": {
-      "id": 2102362,
+      "id": 2102361,
       "skill_id": "gh_DefiniteIntegralAndArea",
       "source_order": 51,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_051",
@@ -1356,10 +1356,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv16": {
-      "id": 2102386,
+      "id": 2102362,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 52,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_052",
@@ -1374,10 +1374,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv17": {
-      "id": 2102363,
+      "id": 2102389,
       "skill_id": "gh_FundamentalTheoremOfCalculus",
       "source_order": 53,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_017_053",
@@ -1392,12 +1392,12 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [
     {
-      "example": 2102376,
+      "example": 2102375,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_tf1",
       "mastery_type": "elective_a1_u05_assessment_tf1",
@@ -1410,7 +1410,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102377,
+      "example": 2102376,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_tf2",
       "mastery_type": "elective_a1_u05_assessment_tf2",
@@ -1423,7 +1423,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102378,
+      "example": 2102377,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_tf3",
       "mastery_type": "elective_a1_u05_assessment_tf3",
@@ -1436,7 +1436,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102379,
+      "example": 2102378,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_tf4",
       "mastery_type": "elective_a1_u05_assessment_tf4",
@@ -1449,7 +1449,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102380,
+      "example": 2102379,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_tf5",
       "mastery_type": "elective_a1_u05_assessment_tf5",
@@ -1462,7 +1462,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102345,
+      "example": 2102346,
       "skill": "gh_AntiderivativeOfPolynomialFunctions",
       "type": "elective_a1_u05_assessment_basic1",
       "mastery_type": "elective_a1_u05_assessment_basic1",
@@ -1475,7 +1475,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102354,
+      "example": 2102356,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_basic2",
       "mastery_type": "elective_a1_u05_assessment_basic2",
@@ -1488,7 +1488,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102355,
+      "example": 2102357,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_basic3",
       "mastery_type": "elective_a1_u05_assessment_basic3",
@@ -1501,7 +1501,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102356,
+      "example": 2102358,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_basic4",
       "mastery_type": "elective_a1_u05_assessment_basic4",
@@ -1514,7 +1514,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102357,
+      "example": 2102380,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_basic5",
       "mastery_type": "elective_a1_u05_assessment_basic5",
@@ -1579,7 +1579,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102358,
+      "example": 2102343,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_basic10",
       "mastery_type": "elective_a1_u05_assessment_basic10",
@@ -1592,7 +1592,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102359,
+      "example": 2102347,
       "skill": "gh_AntiderivativeOfPolynomialFunctions",
       "type": "elective_a1_u05_assessment_basic11",
       "mastery_type": "elective_a1_u05_assessment_basic11",
@@ -1605,7 +1605,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102360,
+      "example": 2102359,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_basic12",
       "mastery_type": "elective_a1_u05_assessment_basic12",
@@ -1618,7 +1618,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102361,
+      "example": 2102360,
       "skill": "gh_AreaUnderFunctionGraph",
       "type": "elective_a1_u05_assessment_adv13",
       "mastery_type": "elective_a1_u05_assessment_adv13",
@@ -1644,7 +1644,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102362,
+      "example": 2102361,
       "skill": "gh_DefiniteIntegralAndArea",
       "type": "elective_a1_u05_assessment_adv15",
       "mastery_type": "elective_a1_u05_assessment_adv15",
@@ -1657,7 +1657,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102386,
+      "example": 2102362,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_adv16",
       "mastery_type": "elective_a1_u05_assessment_adv16",
@@ -1670,7 +1670,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102363,
+      "example": 2102389,
       "skill": "gh_FundamentalTheoremOfCalculus",
       "type": "elective_a1_u05_assessment_adv17",
       "mastery_type": "elective_a1_u05_assessment_adv17",

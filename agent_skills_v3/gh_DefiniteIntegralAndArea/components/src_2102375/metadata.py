@@ -4,19 +4,19 @@ from typing import Final
 COMPONENT_ID: Final[str] = "src_2102375"
 SKILL_ID: Final[str] = "gh_DefiniteIntegralAndArea"
 SOURCE_REF: Final[str] = "src_2102375"
-SOURCE_KIND: Final[str] = "quiz"
+SOURCE_KIND: Final[str] = "test"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 2102375
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 20
-DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_circle_sector_area"
+ORDER_WEIGHT: Final[int] = 30
+DIFFICULTY_LEVEL: Final[str] = "hard"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_tf1"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_circle_sector_area"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_circle_sector_area"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_circle_sector_area"
+TARGET_TASK: Final[str] = "elective_a1_u05_tf1"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_tf1"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_tf1"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

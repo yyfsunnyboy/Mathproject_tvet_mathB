@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "pages": 6,
+    "normal": 6,
+    "direct": 53,
+    "wrong": 53,
+    "correct": 53,
+    "chapter": 22
+  },
+  "failures": [],
+  "mode": "正式runtime，正式DB隔離副本，非真實學生"
+}

@@ -1,0 +1,554 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+    "source_key": "ex1",
+    "isolated_id": 2102337,
+    "formal_id": 2102337,
+    "skill_id": "gh_AreaUnderFunctionGraph",
+    "stem_sha256": "ad67a0c2176d961e7ae30c0f54f6c3ea5c5eea271a7e9a12ed70a8146d570ae0",
+    "solution_sha256": "7fcd8af73d56d89159e26a834cf67fef7e48594132bd40a47821307bc2e1370f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+    "source_key": "pr1",
+    "isolated_id": 2102339,
+    "formal_id": 2102339,
+    "skill_id": "gh_AreaUnderFunctionGraph",
+    "stem_sha256": "eb3bce7ca29b7be04139e76bd4d71bff40cc9d93bb88e834081dc4cd6375c034",
+    "solution_sha256": "f516d3118d966f2d94c3f653bb2c3ef7f7e00f312f4adbaf52d593936d3c60c2",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_002_003",
+    "source_key": "ex2",
+    "isolated_id": 2102338,
+    "formal_id": 2102338,
+    "skill_id": "gh_AreaUnderFunctionGraph",
+    "stem_sha256": "d66cb9e1c16bf88b2a00e35839087c65651b840ea895e84c69ddd0f11512981e",
+    "solution_sha256": "c34f6e864f8e198c70e33319994dd9e76d2d90f576e38df8035ec980a92343f8",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_004",
+    "source_key": "pr2",
+    "isolated_id": 2102340,
+    "formal_id": 2102340,
+    "skill_id": "gh_AreaUnderFunctionGraph",
+    "stem_sha256": "cac50c8bb2d0f66294fa1ec40f16e29547c6130e4fa568ced34721984bb80869",
+    "solution_sha256": "d8bb03482921a6759976c14de09926084f5200fdc78b5456989376e99d7b2b71",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_003_005",
+    "source_key": "ex3",
+    "isolated_id": 2102341,
+    "formal_id": 2102341,
+    "skill_id": "gh_DefiniteIntegral",
+    "stem_sha256": "73cd4c9dd1b756ea925c1752df766cbde6430e10b9c5a993f93005732af21769",
+    "solution_sha256": "d7c3663328477e919e03e46bc65486a6fd4efc18ce9d04bc9ad097fceb00d9c8",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_006",
+    "source_key": "pr3",
+    "isolated_id": 2102342,
+    "formal_id": 2102342,
+    "skill_id": "gh_DefiniteIntegral",
+    "stem_sha256": "9789d71bbf8bb57e4d04338e553dea341031e51725917ca595ed6b2cc9654cf6",
+    "solution_sha256": "a52ffc3c3bd7e6c9731c9199816357b45f86aaf97d94bc8c1790bbf26ee99cba",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_004_007",
+    "source_key": "ex4",
+    "isolated_id": 2102343,
+    "formal_id": 2102344,
+    "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+    "stem_sha256": "5bc86ffb8d55d3cef0bc68c0df6b2b5a6a6fbf07964ee69540d6625982fd3500",
+    "solution_sha256": "8c36c5ad245e8c063bb1402e77714be77dd6e6af7dd02b1539a25c5070d5b5b0",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
+    "source_key": "pr4",
+    "isolated_id": 2102344,
+    "formal_id": 2102345,
+    "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+    "stem_sha256": "2075ab7c7498079f177eb4d856a5748d14f02bcae1da2e5395095061c4623f11",
+    "solution_sha256": "fc241500db7facd05d87aa99aafa0cc4fbbc1228dc438b7813dc662a7e8f107e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_005_009",
+    "source_key": "ex5",
+    "isolated_id": 2102346,
+    "formal_id": 2102348,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "c68cf7244033473eb7d1028904be0ac0737846cf3de1a8d54e334e49799c1b4e",
+    "solution_sha256": "e7a35819673976fea2cdabf4f3f049b5ef8c878c01fea6426ff9f641ae099d70",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
+    "source_key": "pr5",
+    "isolated_id": 2102350,
+    "formal_id": 2102352,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "85098704491a1b4cd7405b13086824190d5c0fef1d43d959719ba5da7b47098d",
+    "solution_sha256": "2ccb74b90482aa3b3e3b4737b11c7c92f154f2b76cbb5b13dbfe758a0715902f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_006_011",
+    "source_key": "ex6",
+    "isolated_id": 2102347,
+    "formal_id": 2102349,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "92901987225cdffac1dbf040a5c20eae34f56c2b721570aa5134d45428ac4637",
+    "solution_sha256": "7a6bc6b2d98647d40d307156f89939d7283831a93a5c7d62a9f59949f106dc55",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
+    "source_key": "pr6",
+    "isolated_id": 2102351,
+    "formal_id": 2102353,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "b3892d931d2acfac2d3a1af0e81ca82dad3278cf3372f954fc8ddb350cf2c724",
+    "solution_sha256": "6123f06188122b4385756deb18df6e74bc7bb69ad7dce86864570b906ce69d3a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_007_013",
+    "source_key": "ex7",
+    "isolated_id": 2102348,
+    "formal_id": 2102350,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "1c3eb06f7da4b9d7b944e92b3e0447f24f1461d84d381da371a0e371d6e599ea",
+    "solution_sha256": "3bf89826dc0d675ddcfd7f397d68724735e007f4384cb79a6122263ceb2e5c99",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
+    "source_key": "pr7",
+    "isolated_id": 2102352,
+    "formal_id": 2102354,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "f9f18fe5b020edceebd1b585f2eab40d75ea7fe506bd7092cf91b493d12dedd4",
+    "solution_sha256": "504a9fb1f9888861a7459ed4eb8dbd37de3797f3f6b6a1d7b89d055cc7cf80b7",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_008_015",
+    "source_key": "ex8",
+    "isolated_id": 2102349,
+    "formal_id": 2102351,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "f7956a5e43b149b390d6e810855807a561d7be1c30561a7d97d6d672cff8fd3b",
+    "solution_sha256": "589be3f8598c547aab111a78805302b15f35994379906164536364055efdf977",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
+    "source_key": "pr8",
+    "isolated_id": 2102353,
+    "formal_id": 2102355,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "9ba460d9297f3965b97a12bd0d2ca0685887af4c231596aae5801e240eed9464",
+    "solution_sha256": "844e17637f42c76535f4e469598d4ba70c8fba8ccb32f986f788e8afa7843cf1",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_009_017",
+    "source_key": "ex9",
+    "isolated_id": 2102364,
+    "formal_id": 2102363,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "5d58c7f3e38f3501c3cf438cbebac63538ef2c12f199b2c43f2bc1ff57556525",
+    "solution_sha256": "aadac3430d681767a6d06626b4bb9d72a42e2bcd5d1e04c541d311ab71db3dac",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_018",
+    "source_key": "pr9",
+    "isolated_id": 2102370,
+    "formal_id": 2102369,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "32e19b79d7e9a9d55d744dbb86ac69ac0ceefb2950cd2284539a1e9c3fcb6fe7",
+    "solution_sha256": "4c780cb449df6ce3891a8af357c089d83fd43900c1e507348e542188c2d21ad8",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_010_019",
+    "source_key": "ex10",
+    "isolated_id": 2102365,
+    "formal_id": 2102364,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "cde3de01ede9615a140cd5e6fd4d9413157363e370d1283a1920833ca06b1116",
+    "solution_sha256": "4fe387e430924254364aae834171e58046ee4ab021544436f65c2ab16f091012",
+    "figure_sha256": [
+      "1d69cd0a65043ab189df63c499af749c3d274a665c1839766bf3aeac3bddc876"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_020",
+    "source_key": "pr10",
+    "isolated_id": 2102371,
+    "formal_id": 2102370,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "713d8b77fd1de384856a0d189d03dff452fc4a9dbf613729e11dbb5e36a5b91e",
+    "solution_sha256": "9e0eacf82a9d66a5ec2feb5134d71968870c66c74465170216b63783cfcc67b5",
+    "figure_sha256": [
+      "745fb26988b7c1e7eca8066d308d52ba7a81db44b7c6d0cf87ca0bc46c639fc3"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_011_021",
+    "source_key": "ex11",
+    "isolated_id": 2102366,
+    "formal_id": 2102365,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "d07fb14d73d16de661cde2d8fc1a243843c76cf55587f0d3921ad274c4ffdbf6",
+    "solution_sha256": "a64473f823b177fa9677881e867c72a4168b5d1fd912a47df8fd4ff96f6176d2",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_022",
+    "source_key": "pr11",
+    "isolated_id": 2102372,
+    "formal_id": 2102371,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "f4afc1c5c53c7f94ca8f762339d5daa3684646505b05fbf04bf6a32888400401",
+    "solution_sha256": "3cca7740a16d60334d5105dd4f280e64ccaae3efb386a8c25ad9ded8373b9315",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_012_023",
+    "source_key": "ex12",
+    "isolated_id": 2102367,
+    "formal_id": 2102366,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "720d3d7b35395e7abaac15bd24f81153a71bb95191c0b4497c68a710905ab762",
+    "solution_sha256": "f784a97bf1af235c8c1805c86e20a8938df9abb6c3af1c668d4aa0cfd180acca",
+    "figure_sha256": [
+      "fc02958a5405923abb4b8cbad9a1d34acc91d685f8c0effdc4c8797adcd2453a"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_024",
+    "source_key": "pr12",
+    "isolated_id": 2102373,
+    "formal_id": 2102372,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "159868ff183b61b1ce8460c58904b24e2481e2cd15cf8ef38694b2134a1b5d5c",
+    "solution_sha256": "e1487f4c80e0e46eea15985ae2cf138d0dc7189880bf9fce1eb490aa2db0c3d0",
+    "figure_sha256": [
+      "113c49c370adacfb6246e3ec92e09803e9821c40e645f1826ed5b1c62c0c1ba8"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_013_025",
+    "source_key": "ex13",
+    "isolated_id": 2102368,
+    "formal_id": 2102367,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "ea46078aa5b1ce36bdbed8c6a06874978d65cab4aff617a1f91a91e399b4774d",
+    "solution_sha256": "dd82bc94160c60a7ff9df2c25257e611a7a1fe4d2a910264f3ed0e98db45b154",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_026",
+    "source_key": "pr13",
+    "isolated_id": 2102374,
+    "formal_id": 2102373,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "2817cbae3fa20e419a8eacd4387e2845e6f09e4fe66985a1cee16314fb2ea579",
+    "solution_sha256": "13e163dc85faade4eb46a966c0d4b9259521097da328761d8f3b4cd0c7ae7843",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_014_027",
+    "source_key": "ex14",
+    "isolated_id": 2102369,
+    "formal_id": 2102368,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "645f5bcbc5260b5e3db0fac7413b8d334c1cab58888c9bf31d11122060656432",
+    "solution_sha256": "fdaa1dec523c338b466f5beeabfcebcbd7314973bc1c1f64cb943b54c0ddb37f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_028",
+    "source_key": "pr14",
+    "isolated_id": 2102375,
+    "formal_id": 2102374,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "deab44fb71bd0dd7d9fef1ced6d2eda2ab8edf2aaff3d826aeab8b1c5ea39ea4",
+    "solution_sha256": "3e4fce0c43f34ec6fe19cc8c8f0291bb07697e4d7689f80006dac79806cd1134",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_015_029",
+    "source_key": "ex15",
+    "isolated_id": 2102387,
+    "formal_id": 2102386,
+    "skill_id": "gh_AverageValueOfContinuousFunction",
+    "stem_sha256": "1ad2ed0aa57c961997399047e9641f848d08f05aab8877f671cd11e16b071081",
+    "solution_sha256": "aafbba5eeb77ac90d69ade455e776de58028db24240a6704e54edc171dbb5774",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_030",
+    "source_key": "pr15",
+    "isolated_id": 2102389,
+    "formal_id": 2102388,
+    "skill_id": "gh_AverageValueOfContinuousFunction",
+    "stem_sha256": "e8133f2cd8295e56c1e32d9e2ee97f02d1c75a3aa1deeb82328f26999d12bf36",
+    "solution_sha256": "046f7153dda660a8a4a95243bd972d279d79078c0c3e901eb4761a7c75452c3b",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_016_031",
+    "source_key": "ex16",
+    "isolated_id": 2102388,
+    "formal_id": 2102387,
+    "skill_id": "gh_AverageValueOfContinuousFunction",
+    "stem_sha256": "2c3e2b967e12fe59c5c4702efbd0ba83b49e6ab3906a5e5f29ad53c0eeedfdf1",
+    "solution_sha256": "34eb38869e1efda007aae4d63c045f691a1485bb05156bf0d52e67f004499af6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_001_032",
+    "source_key": "tf1",
+    "isolated_id": 2102376,
+    "formal_id": 2102375,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "2a5f95ca699c666567615725ad9c6a620ded69065943c1064b78718e48399033",
+    "solution_sha256": "57fd21b288f1e23213e53d889cd4544739f9c52010615dd904974cccfc9b2e82",
+    "figure_sha256": [
+      "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_002_033",
+    "source_key": "tf2",
+    "isolated_id": 2102377,
+    "formal_id": 2102376,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "15778e181f263fae3e1fce94b93028130193bbaa9ee6b616cc5886cce97d1f0d",
+    "solution_sha256": "2a718b4e8c9bab5465ab2c11cf0c201cd13aeba4ff95813de1f7936e3a342243",
+    "figure_sha256": [
+      "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_003_034",
+    "source_key": "tf3",
+    "isolated_id": 2102378,
+    "formal_id": 2102377,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "8cefb5ed00430ec19a1758106e1ce98fd7427126b7a89b003e3fd0e564bb80af",
+    "solution_sha256": "ff3d4185e82b8ebdb1d8c6285c53a9253b578c1df8976d83b66e4359aadc349c",
+    "figure_sha256": [
+      "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_004_035",
+    "source_key": "tf4",
+    "isolated_id": 2102379,
+    "formal_id": 2102378,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "911bb55492357ded832b5236679316781c1ec103e0fcdf83606ca75ae29ceda9",
+    "solution_sha256": "bd3381c3dbad2b021fb5a2e6669489f6df4171da9b8a05fb3ae565880c99573d",
+    "figure_sha256": [
+      "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_005_036",
+    "source_key": "tf5",
+    "isolated_id": 2102380,
+    "formal_id": 2102379,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "e606d5be1892bd11bde0b9fff0d628fc35f129eb1e41742b2523fe6aae196cc9",
+    "solution_sha256": "248e367e3a66e491389c675f01061c80547418284c60fd7d72a3dd11936e7859",
+    "figure_sha256": [
+      "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_001_037",
+    "source_key": "basic1",
+    "isolated_id": 2102345,
+    "formal_id": 2102346,
+    "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+    "stem_sha256": "5df687eeac60654080c012faf2c0c2761e23ae717ad28ead6e3047cf35eb74bc",
+    "solution_sha256": "d165b60bc6d784360a3f66ea2cd689f7851ef599c2f5c99a8db01f81f476c5bc",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_002_038",
+    "source_key": "basic2",
+    "isolated_id": 2102354,
+    "formal_id": 2102356,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "ea5431e48978c96cd367224ca096c3c72b171d39b23c23b40792851e7f459e27",
+    "solution_sha256": "be9fcb9eda9642d8c5e4acc0764c9592d1ef62df2b17686e6f8655185f1d9452",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_003_039",
+    "source_key": "basic3",
+    "isolated_id": 2102355,
+    "formal_id": 2102357,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "e6a37c4940ae4e3ea871347b08eddc73b877a9b6ba8160aec9374c45d9831685",
+    "solution_sha256": "0ca2fe6a2aeef8183a0a9fbfcc17f638e04fa15176e6c6f36323545db1a0b930",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_004_040",
+    "source_key": "basic4",
+    "isolated_id": 2102356,
+    "formal_id": 2102358,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "b18f3a0fc9bd2eee48f41ce55727630529bcaec1b721e5471397d643d53c1e33",
+    "solution_sha256": "3b202b6b7c46611b788cc96101f95845d118166da2065c3e3ec08c130ff3585d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_005_041",
+    "source_key": "basic5",
+    "isolated_id": 2102357,
+    "formal_id": 2102380,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "1b63ed33eba5b2c78a9daa53720022b3e254904ab6650ac129eca2f966752aa1",
+    "solution_sha256": "cb675f2206c483f5f11a75dbe3e4ccb16cbb8ad906e446d0f26a47c40e9587f5",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_006_042",
+    "source_key": "basic6",
+    "isolated_id": 2102381,
+    "formal_id": 2102381,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "a3a982f21e72cacb602c39a28a70e02cc232b01f73bb0d8edf9f3eee2dc45e3d",
+    "solution_sha256": "8df025a499a8ff8eb2f77e11276235e8e02ddcd87cc63e44fe3eece352379668",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_007_043",
+    "source_key": "basic7",
+    "isolated_id": 2102382,
+    "formal_id": 2102382,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "96b67c2a78316845c3abd1b62e2480ee1dafbb8420a88e7db59a4f65db93967e",
+    "solution_sha256": "6fdfe85434d2332a60b158684902adb83461259141eeac73f21f024c84b43cf9",
+    "figure_sha256": [
+      "877446c3b3c2768727af860fa9b9f19bcaeecf3dc0ec99a23948dea0cf35ab4a"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_008_044",
+    "source_key": "basic8",
+    "isolated_id": 2102383,
+    "formal_id": 2102383,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "621832c23a0b8dae2ca31415926f2bb40b1837a8624f16b74eb669cca7bed3ee",
+    "solution_sha256": "dbbd8ab75c705af3f4eeebda09fa52b06d12e71aa944b95cf89941aa952aa791",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_009_045",
+    "source_key": "basic9",
+    "isolated_id": 2102384,
+    "formal_id": 2102384,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "226adcdf25827b20104d321c2bb9c96be3bbbf95e55f042662f2c39ddec1c9ff",
+    "solution_sha256": "7380a17f249cbdbe00c9c5242ee3b2601b07bc4265269347dc3210d4522b26df",
+    "figure_sha256": [
+      "2d8f1e465087d49fb160f8797d81b277d33012f137e5453b9f2a666af351e550"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_010_046",
+    "source_key": "basic10",
+    "isolated_id": 2102358,
+    "formal_id": 2102343,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "aa19b4e98a86ca445e0c583ecea88a81c6540914cf5af98e66db42522c8294ca",
+    "solution_sha256": "5f774ef69e31f3f1560d19fc2a269aea4d14df6e9ec441a889229ce64ed81e43",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_011_047",
+    "source_key": "basic11",
+    "isolated_id": 2102359,
+    "formal_id": 2102347,
+    "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+    "stem_sha256": "bb1a99d49e0f8f6cbe4410651b698e062dee2378c67bfa3dc1a6cffc2f152213",
+    "solution_sha256": "afdca22326c8c5744ea089d7e7f532919ae4efd54d7ca3a0442bd8d43e1967f9",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_012_048",
+    "source_key": "basic12",
+    "isolated_id": 2102360,
+    "formal_id": 2102359,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "46ec050cb988ceedef99317bec472a2f6ea301bd3011dda10af16ebd4bb9c312",
+    "solution_sha256": "c56c240ee219456a5fa14243af166a9e191e6a6dae616087cc515ae6565f68dc",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_049",
+    "source_key": "adv13",
+    "isolated_id": 2102361,
+    "formal_id": 2102360,
+    "skill_id": "gh_AreaUnderFunctionGraph",
+    "stem_sha256": "1a39f4781a441a67d0c7d7b83b657edc376be628767670930fcfc4a7a16a7c35",
+    "solution_sha256": "c7d011eb7e0237a29aa9bbc6e2a7527520b2024835106af008fd0b4ce802aaba",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_050",
+    "source_key": "adv14",
+    "isolated_id": 2102385,
+    "formal_id": 2102385,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "a99cf82e311593eb6729b7337a0a99426469fc27db6f8eaaf6acfd2ae0130248",
+    "solution_sha256": "9980a8b69b848079e3b8b72f481cc1f4f6080f11638f64d936293f76a4a1402e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_051",
+    "source_key": "adv15",
+    "isolated_id": 2102362,
+    "formal_id": 2102361,
+    "skill_id": "gh_DefiniteIntegralAndArea",
+    "stem_sha256": "991781afa80015fd558a186ed77b0e3c3667e6ce4fedb0af35c20441cd3d65be",
+    "solution_sha256": "5af59c4f22b2897515363bed477b43ae02a0e78e38ee11af5a0f4feaa3bc4b32",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_052",
+    "source_key": "adv16",
+    "isolated_id": 2102386,
+    "formal_id": 2102362,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "6924206ec56a8dd2d01268e1e45823570b2fb59519426e84c61a3fc17d8f8fb2",
+    "solution_sha256": "c0dd8721b6297d79c99f47db64e119cde06e23dc30c5606c3f088b5971ffe272",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_017_053",
+    "source_key": "adv17",
+    "isolated_id": 2102363,
+    "formal_id": 2102389,
+    "skill_id": "gh_FundamentalTheoremOfCalculus",
+    "stem_sha256": "33303336f636d7e04f9127f8d3624beab48296fd8b1092e40e544be2074c1ac5",
+    "solution_sha256": "0ffb0fb418bb8ea7bdfc8e77cd1e206eb11ab6d5efc273bb2b2b94b62c7adae4",
+    "figure_sha256": []
+  }
+]

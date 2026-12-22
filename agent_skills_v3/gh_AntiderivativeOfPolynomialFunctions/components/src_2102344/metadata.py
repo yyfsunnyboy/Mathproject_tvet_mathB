@@ -4,19 +4,19 @@ from typing import Final
 COMPONENT_ID: Final[str] = "src_2102344"
 SKILL_ID: Final[str] = "gh_AntiderivativeOfPolynomialFunctions"
 SOURCE_REF: Final[str] = "src_2102344"
-SOURCE_KIND: Final[str] = "quiz"
+SOURCE_KIND: Final[str] = "example"
 TEXTBOOK_EXAMPLE_ID: Final[int] = 2102344
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 20
+ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_antiderivative_initial_value"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_antiderivative_family"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_antiderivative_initial_value"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_antiderivative_initial_value"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_antiderivative_initial_value"
+TARGET_TASK: Final[str] = "elective_a1_u05_antiderivative_family"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_antiderivative_family"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_antiderivative_family"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

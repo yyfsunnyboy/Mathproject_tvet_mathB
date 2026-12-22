@@ -8,12 +8,12 @@ from core.gencode.skill_fixed_domain_authority import resolve_domain_authority
 
 PRESENTATION_MODE = "multi_part"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "elective_a1_u05_integral_variable_upper_quadratic"
+PROBLEM_TYPE_ID = "elective_a1_u05_integral_parameter_system"
 TEXTBOOK_EXAMPLE_ID = 2102349
 DEFAULT_COMPONENT_ID = "src_2102349" if TEXTBOOK_EXAMPLE_ID else ""
 SKILL_ID = "gh_FundamentalTheoremOfCalculus"
 FIXED_DOMAIN_KEY = "general_high.elective_a1_integration"
-DOMAIN_OPERATION = "elective_a1_u05_integral_variable_upper_quadratic"
+DOMAIN_OPERATION = "elective_a1_u05_integral_parameter_system"
 
 
 def _materialize_generation_constraints(raw_constraints: dict[str, Any], seed: int | None) -> dict[str, Any]:

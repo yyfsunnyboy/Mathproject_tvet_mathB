@@ -1,0 +1,1724 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a1_u05_integration",
+  "proposal_revision": "2ff90859a872e9c7950f04396c10130600232357f5bb6e2341b88280458d0afa",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "2ff90859a872e9c7950f04396c10130600232357f5bb6e2341b88280458d0afa",
+    "reviewed_candidate_commit": "2dc8aa645a417dc5e4fa74a9c10fc31abc12be9f",
+    "approved_at": "2026-12-23T03:37:30.497744+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "3beae93eb94cf9ce7b2a9a5aa292813b9819655f588affaf3de47dfbe10445f0",
+    "approval_scope": "使用者明確委託 Dot 對選修數學單元驗收無問題後自主合併上線。此為 Dot 代理驗收，不代表使用者親自逐題審閱。U5 53來源、11圖、22章末；53原題、798非零種子獨立驗算、209固定圖驗證、3180判分、22學生端測試、25教材測試及既有程式回歸。實體/iPad、真筆 OCR 和整冊獨立QA尚未驗收。正式V3完成並已驗證全部53 anchor/Skill/題幹/詳解/圖雜湊後核准實際ID包。",
+    "formal_target_anchor_map_sha256": "48f1738b461cf8ac64e428f2b46f67f935748857da4341eb5c9ba023cb458942"
+  },
+  "domain_key": "general_high.elective_a1_integration",
+  "package_name": "elective_a1_u05_integration",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "2999d539448537c94841c13c1c7dad7b45dcfb0b1c529c4395f50726280fc40f",
+    "candidates/__init__.py": "d2155a6371c7d9fcb2577550cef92cbe43820955b9948df5f26eca5dee279f62",
+    "candidates/binding.py": "c9de0a2bcc63e9b3b9b94be487025f0f0e0486f9a0fcbacadca8b7240f89bf5e",
+    "candidates/checkers.py": "1c3b367c84913a80f88d54ac246d74aa2907f322ff70ac9976a710cdcc77a692",
+    "candidates/source_contracts.py": "d4f9a33c3a609611c813b9a0d6dd9250fa3e706fcc7950ba6332b346b867f201",
+    "domain.py": "01b5ab7dfb451dbc2752493eafebeb5d57e0f5aeb67b858aeb3fd015c8f3a13b",
+    "figures/2102364-1.png": "1d69cd0a65043ab189df63c499af749c3d274a665c1839766bf3aeac3bddc876",
+    "figures/2102366-1.png": "fc02958a5405923abb4b8cbad9a1d34acc91d685f8c0effdc4c8797adcd2453a",
+    "figures/2102370-1.png": "745fb26988b7c1e7eca8066d308d52ba7a81db44b7c6d0cf87ca0bc46c639fc3",
+    "figures/2102372-1.png": "113c49c370adacfb6246e3ec92e09803e9821c40e645f1826ed5b1c62c0c1ba8",
+    "figures/2102375-1.png": "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c",
+    "figures/2102376-1.png": "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c",
+    "figures/2102377-1.png": "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c",
+    "figures/2102378-1.png": "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c",
+    "figures/2102379-1.png": "7b4a88f0b2d2f67bbc43c29cd12e7e4c223d12fd2db5e96374348c6bc21a4d9c",
+    "figures/2102382-1.png": "877446c3b3c2768727af860fa9b9f19bcaeecf3dc0ec99a23948dea0cf35ab4a",
+    "figures/2102384-1.png": "2d8f1e465087d49fb160f8797d81b277d33012f137e5453b9f2a666af351e550",
+    "verified-stage1.json": "b6f50c4b432eb03862ab5413990c08a5fcc97e06c74ea1db3c8796dbc99e97ef",
+    "verified_source_pins.json": "56288df110fe3ed83e1fda228e2a64854858ebd780d3058bceb98a726d779372"
+  },
+  "operations": {
+    "elective_a1_u05_upper_lower_sums": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_upper_lower_sums"
+      ]
+    },
+    "elective_a1_u05_riemann_sum_cube": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_riemann_sum_cube"
+      ]
+    },
+    "elective_a1_u05_riemann_sum_square": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_riemann_sum_square"
+      ]
+    },
+    "elective_a1_u05_riemann_signed_integral": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_riemann_signed_integral"
+      ]
+    },
+    "elective_a1_u05_antiderivative_family": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_antiderivative_family"
+      ]
+    },
+    "elective_a1_u05_antiderivative_initial_value": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_antiderivative_initial_value"
+      ]
+    },
+    "elective_a1_u05_evaluate_polynomial_integrals": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_evaluate_polynomial_integrals"
+      ]
+    },
+    "elective_a1_u05_integral_parameter_system": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_integral_parameter_system"
+      ]
+    },
+    "elective_a1_u05_integral_interval_add": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_integral_interval_add"
+      ]
+    },
+    "elective_a1_u05_integral_interval_subtract": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_integral_interval_subtract"
+      ]
+    },
+    "elective_a1_u05_integral_variable_upper_quadratic": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_integral_variable_upper_quadratic"
+      ]
+    },
+    "elective_a1_u05_integral_variable_upper_linear": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_integral_variable_upper_linear"
+      ]
+    },
+    "elective_a1_u05_area_given_interval": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_area_given_interval"
+      ]
+    },
+    "elective_a1_u05_area_shaded_original": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_area_shaded_original"
+      ]
+    },
+    "elective_a1_u05_area_enclosed_roots": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_area_enclosed_roots"
+      ]
+    },
+    "elective_a1_u05_equal_area_boundary": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_equal_area_boundary"
+      ]
+    },
+    "elective_a1_u05_equal_area_coefficient": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_equal_area_coefficient"
+      ]
+    },
+    "elective_a1_u05_absolute_sum_integral": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_absolute_sum_integral"
+      ]
+    },
+    "elective_a1_u05_absolute_single_integral": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_absolute_single_integral"
+      ]
+    },
+    "elective_a1_u05_quarter_circle_area": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_quarter_circle_area"
+      ]
+    },
+    "elective_a1_u05_circle_sector_area": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_circle_sector_area"
+      ]
+    },
+    "elective_a1_u05_average_value_and_points": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_average_value_and_points"
+      ]
+    },
+    "elective_a1_u05_velocity_average": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_velocity_average"
+      ]
+    },
+    "elective_a1_u05_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_tf1"
+      ]
+    },
+    "elective_a1_u05_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_tf2"
+      ]
+    },
+    "elective_a1_u05_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_tf3"
+      ]
+    },
+    "elective_a1_u05_tf4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_tf4"
+      ]
+    },
+    "elective_a1_u05_tf5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_tf5"
+      ]
+    },
+    "elective_a1_u05_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic1"
+      ]
+    },
+    "elective_a1_u05_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic2"
+      ]
+    },
+    "elective_a1_u05_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic3"
+      ]
+    },
+    "elective_a1_u05_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic4"
+      ]
+    },
+    "elective_a1_u05_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic5"
+      ]
+    },
+    "elective_a1_u05_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic6"
+      ]
+    },
+    "elective_a1_u05_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic7"
+      ]
+    },
+    "elective_a1_u05_basic8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic8"
+      ]
+    },
+    "elective_a1_u05_basic9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic9"
+      ]
+    },
+    "elective_a1_u05_basic10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic10"
+      ]
+    },
+    "elective_a1_u05_basic11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic11"
+      ]
+    },
+    "elective_a1_u05_basic12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_basic12"
+      ]
+    },
+    "elective_a1_u05_adv13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_adv13"
+      ]
+    },
+    "elective_a1_u05_adv14": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_adv14"
+      ]
+    },
+    "elective_a1_u05_adv15": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_adv15"
+      ]
+    },
+    "elective_a1_u05_adv16": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_adv16"
+      ]
+    },
+    "elective_a1_u05_adv17": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u05_adv17"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a1_u05_upper_lower_sums": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102337,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102337,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102339,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102339,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      }
+    ],
+    "elective_a1_u05_riemann_sum_cube": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102338,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102338,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      }
+    ],
+    "elective_a1_u05_riemann_sum_square": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102340,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102340,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      }
+    ],
+    "elective_a1_u05_riemann_signed_integral": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102341,
+          "skill_id": "gh_DefiniteIntegral"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102341,
+          "skill_id": "gh_DefiniteIntegral"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102342,
+          "skill_id": "gh_DefiniteIntegral"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102342,
+          "skill_id": "gh_DefiniteIntegral"
+        }
+      }
+    ],
+    "elective_a1_u05_antiderivative_family": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102344,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102344,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u05_antiderivative_initial_value": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102345,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102345,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u05_evaluate_polynomial_integrals": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102348,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102348,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102352,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102352,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_integral_parameter_system": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102349,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102349,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102353,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102353,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_integral_interval_add": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102350,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102350,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_integral_interval_subtract": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102354,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102354,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_integral_variable_upper_quadratic": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102351,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102351,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_integral_variable_upper_linear": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102355,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102355,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_area_given_interval": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102363,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102363,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102369,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102369,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_area_shaded_original": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102364,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102364,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102370,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102370,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_area_enclosed_roots": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102365,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102365,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102371,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102371,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_equal_area_boundary": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102366,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102366,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_equal_area_coefficient": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102372,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102372,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_absolute_sum_integral": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102367,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102367,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_absolute_single_integral": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102373,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102373,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_quarter_circle_area": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102368,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102368,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_circle_sector_area": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102374,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102374,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_average_value_and_points": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102386,
+          "skill_id": "gh_AverageValueOfContinuousFunction"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102386,
+          "skill_id": "gh_AverageValueOfContinuousFunction"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102388,
+          "skill_id": "gh_AverageValueOfContinuousFunction"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102388,
+          "skill_id": "gh_AverageValueOfContinuousFunction"
+        }
+      }
+    ],
+    "elective_a1_u05_velocity_average": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102387,
+          "skill_id": "gh_AverageValueOfContinuousFunction"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102387,
+          "skill_id": "gh_AverageValueOfContinuousFunction"
+        }
+      }
+    ],
+    "elective_a1_u05_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102375,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102375,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102376,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102376,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102377,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102377,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_tf4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102378,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102378,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_tf5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102379,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102379,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102346,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102346,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u05_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102356,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102356,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102357,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102357,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102358,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102358,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102380,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102380,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102381,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102381,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102382,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102382,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_basic8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102383,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102383,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_basic9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102384,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102384,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_basic10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102343,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102343,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_basic11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102347,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102347,
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u05_basic12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102359,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102359,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_adv13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102360,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102360,
+          "skill_id": "gh_AreaUnderFunctionGraph"
+        }
+      }
+    ],
+    "elective_a1_u05_adv14": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102385,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102385,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_adv15": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102361,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102361,
+          "skill_id": "gh_DefiniteIntegralAndArea"
+        }
+      }
+    ],
+    "elective_a1_u05_adv16": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102362,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102362,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ],
+    "elective_a1_u05_adv17": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102389,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102389,
+          "skill_id": "gh_FundamentalTheoremOfCalculus"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a1_u05_upper_lower_sums",
+    "elective_a1_u05_riemann_sum_cube",
+    "elective_a1_u05_riemann_sum_square",
+    "elective_a1_u05_riemann_signed_integral",
+    "elective_a1_u05_antiderivative_family",
+    "elective_a1_u05_antiderivative_initial_value",
+    "elective_a1_u05_evaluate_polynomial_integrals",
+    "elective_a1_u05_integral_parameter_system",
+    "elective_a1_u05_integral_interval_add",
+    "elective_a1_u05_integral_interval_subtract",
+    "elective_a1_u05_integral_variable_upper_quadratic",
+    "elective_a1_u05_integral_variable_upper_linear",
+    "elective_a1_u05_area_given_interval",
+    "elective_a1_u05_area_shaded_original",
+    "elective_a1_u05_area_enclosed_roots",
+    "elective_a1_u05_equal_area_boundary",
+    "elective_a1_u05_equal_area_coefficient",
+    "elective_a1_u05_absolute_sum_integral",
+    "elective_a1_u05_absolute_single_integral",
+    "elective_a1_u05_quarter_circle_area",
+    "elective_a1_u05_circle_sector_area",
+    "elective_a1_u05_average_value_and_points",
+    "elective_a1_u05_velocity_average",
+    "elective_a1_u05_tf1",
+    "elective_a1_u05_tf2",
+    "elective_a1_u05_tf3",
+    "elective_a1_u05_tf4",
+    "elective_a1_u05_tf5",
+    "elective_a1_u05_basic1",
+    "elective_a1_u05_basic2",
+    "elective_a1_u05_basic3",
+    "elective_a1_u05_basic4",
+    "elective_a1_u05_basic5",
+    "elective_a1_u05_basic6",
+    "elective_a1_u05_basic7",
+    "elective_a1_u05_basic8",
+    "elective_a1_u05_basic9",
+    "elective_a1_u05_basic10",
+    "elective_a1_u05_basic11",
+    "elective_a1_u05_basic12",
+    "elective_a1_u05_adv13",
+    "elective_a1_u05_adv14",
+    "elective_a1_u05_adv15",
+    "elective_a1_u05_adv16",
+    "elective_a1_u05_adv17"
+  ],
+  "skill_bindings": {
+    "gh_AreaUnderFunctionGraph": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u05_upper_lower_sums",
+        "elective_a1_u05_riemann_sum_cube",
+        "elective_a1_u05_riemann_sum_square",
+        "elective_a1_u05_adv13"
+      ]
+    },
+    "gh_DefiniteIntegral": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u05_riemann_signed_integral"
+      ]
+    },
+    "gh_AntiderivativeOfPolynomialFunctions": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u05_antiderivative_family",
+        "elective_a1_u05_antiderivative_initial_value",
+        "elective_a1_u05_basic1",
+        "elective_a1_u05_basic11"
+      ]
+    },
+    "gh_FundamentalTheoremOfCalculus": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u05_evaluate_polynomial_integrals",
+        "elective_a1_u05_integral_parameter_system",
+        "elective_a1_u05_integral_interval_add",
+        "elective_a1_u05_integral_interval_subtract",
+        "elective_a1_u05_integral_variable_upper_quadratic",
+        "elective_a1_u05_integral_variable_upper_linear",
+        "elective_a1_u05_basic2",
+        "elective_a1_u05_basic3",
+        "elective_a1_u05_basic4",
+        "elective_a1_u05_basic5",
+        "elective_a1_u05_basic12",
+        "elective_a1_u05_adv16",
+        "elective_a1_u05_adv17"
+      ]
+    },
+    "gh_DefiniteIntegralAndArea": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u05_area_given_interval",
+        "elective_a1_u05_area_shaded_original",
+        "elective_a1_u05_area_enclosed_roots",
+        "elective_a1_u05_equal_area_boundary",
+        "elective_a1_u05_equal_area_coefficient",
+        "elective_a1_u05_absolute_sum_integral",
+        "elective_a1_u05_absolute_single_integral",
+        "elective_a1_u05_quarter_circle_area",
+        "elective_a1_u05_circle_sector_area",
+        "elective_a1_u05_tf1",
+        "elective_a1_u05_tf2",
+        "elective_a1_u05_tf3",
+        "elective_a1_u05_tf4",
+        "elective_a1_u05_tf5",
+        "elective_a1_u05_basic6",
+        "elective_a1_u05_basic7",
+        "elective_a1_u05_basic8",
+        "elective_a1_u05_basic9",
+        "elective_a1_u05_basic10",
+        "elective_a1_u05_adv14",
+        "elective_a1_u05_adv15"
+      ]
+    },
+    "gh_AverageValueOfContinuousFunction": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u05_average_value_and_points",
+        "elective_a1_u05_velocity_average"
+      ]
+    }
+  }
+}

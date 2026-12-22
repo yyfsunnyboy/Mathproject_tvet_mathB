@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u05_average_value_and_points"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u05_velocity_average"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u05_average_value_and_points"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u05_average_value_and_points"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_average_value_and_points"
+TARGET_TASK: Final[str] = "elective_a1_u05_velocity_average"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u05_velocity_average"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u05_velocity_average"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

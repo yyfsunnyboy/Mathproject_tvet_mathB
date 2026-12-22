@@ -8,12 +8,12 @@ from core.gencode.skill_fixed_domain_authority import resolve_domain_authority
 
 PRESENTATION_MODE = "multi_part"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "elective_a1_u05_basic1"
+PROBLEM_TYPE_ID = "elective_a1_u05_antiderivative_initial_value"
 TEXTBOOK_EXAMPLE_ID = 2102345
 DEFAULT_COMPONENT_ID = "src_2102345" if TEXTBOOK_EXAMPLE_ID else ""
 SKILL_ID = "gh_AntiderivativeOfPolynomialFunctions"
 FIXED_DOMAIN_KEY = "general_high.elective_a1_integration"
-DOMAIN_OPERATION = "elective_a1_u05_basic1"
+DOMAIN_OPERATION = "elective_a1_u05_antiderivative_initial_value"
 
 
 def _materialize_generation_constraints(raw_constraints: dict[str, Any], seed: int | None) -> dict[str, Any]:
