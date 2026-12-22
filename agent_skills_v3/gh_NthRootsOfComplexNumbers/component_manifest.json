@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_NthRootsOfComplexNumbers",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2102583",
+      "textbook_example_id": 2102583,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_unit_root_plot",
+      "domain_operation": "elective_a2_u04_unit_root_plot",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102583/generate.py"
+    },
+    {
+      "component_id": "src_2102585",
+      "textbook_example_id": 2102585,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_unit_roots_excluding_one",
+      "domain_operation": "elective_a2_u04_unit_roots_excluding_one",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102585/generate.py"
+    },
+    {
+      "component_id": "src_2102584",
+      "textbook_example_id": 2102584,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_general_complex_roots_plot",
+      "domain_operation": "elective_a2_u04_general_complex_roots_plot",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102584/generate.py"
+    },
+    {
+      "component_id": "src_2102586",
+      "textbook_example_id": 2102586,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_complex_roots_triangle_area",
+      "domain_operation": "elective_a2_u04_complex_roots_triangle_area",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102586/generate.py"
+    },
+    {
+      "component_id": "src_2102587",
+      "textbook_example_id": 2102587,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_tf5",
+      "domain_operation": "elective_a2_u04_tf5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102587/generate.py"
+    },
+    {
+      "component_id": "src_2102588",
+      "textbook_example_id": 2102588,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_basic9",
+      "domain_operation": "elective_a2_u04_basic9",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102588/generate.py"
+    },
+    {
+      "component_id": "src_2102589",
+      "textbook_example_id": 2102589,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_basic10",
+      "domain_operation": "elective_a2_u04_basic10",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102589/generate.py"
+    },
+    {
+      "component_id": "src_2102590",
+      "textbook_example_id": 2102590,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_adv14",
+      "domain_operation": "elective_a2_u04_adv14",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102590/generate.py"
+    }
+  ]
+}

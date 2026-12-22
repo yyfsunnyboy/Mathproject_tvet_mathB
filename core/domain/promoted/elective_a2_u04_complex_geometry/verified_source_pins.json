@@ -5,7 +5,7 @@
   "chapter": "單元4 複數的幾何意涵",
   "section": "4.複數的幾何意涵",
   "publisher_key": "longteng",
-  "stage1_snapshot_sha256": "bc6c99d6688774a6cc606ae2b750966743e4ec55ad39d6d28ae9d751611ab4ee",
+  "stage1_snapshot_sha256": "80d1e1a115c9325c9581d6a489a6a118ec1b35a314c34a34421b9394740d06cb",
   "docx_sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
   "pdf_sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
   "stage1_commit": "isolated source review on 2f3de61d",
@@ -150,8 +150,8 @@
       "solution_sha256": "2e4769fd081d171744ddccfc78920bf9120068f13e1b196a1773224733f01b35",
       "database_answer_empty": true
     },
-    "2102554": {
-      "id": 2102554,
+    "2102556": {
+      "id": 2102556,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 7,
       "anchor_id": "general_elective_math_a_lower_section_example_004_007",
@@ -172,8 +172,8 @@
       "solution_sha256": "337a54bb559cc43b77db0734e7fbb6d29ea8a1f350a3bd9911f21e33c545160a",
       "database_answer_empty": true
     },
-    "2102561": {
-      "id": 2102561,
+    "2102563": {
+      "id": 2102563,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 8,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
@@ -194,8 +194,8 @@
       "solution_sha256": "c15fdc3419ef3607b690a05bae87b2a6408f2e63eaa08e9e338ddc7b7cc0ca1e",
       "database_answer_empty": true
     },
-    "2102555": {
-      "id": 2102555,
+    "2102557": {
+      "id": 2102557,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 9,
       "anchor_id": "general_elective_math_a_lower_section_example_005_009",
@@ -216,8 +216,8 @@
       "solution_sha256": "d972914beb0e69173cd3baddf83b67fc194c15a7db0caf06b225356fa005afaf",
       "database_answer_empty": true
     },
-    "2102562": {
-      "id": 2102562,
+    "2102564": {
+      "id": 2102564,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 10,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
@@ -238,8 +238,8 @@
       "solution_sha256": "7dd29a7951cf8e5f108a04cf01f587e6ee6d76425f6ba5149e225e702074fd9a",
       "database_answer_empty": true
     },
-    "2102556": {
-      "id": 2102556,
+    "2102558": {
+      "id": 2102558,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 11,
       "anchor_id": "general_elective_math_a_lower_section_example_006_011",
@@ -260,8 +260,8 @@
       "solution_sha256": "3ff4b6ebb87fa32b4785b2a0040cdb429b4ea72eea08c174a58de0b5ae6c9525",
       "database_answer_empty": true
     },
-    "2102563": {
-      "id": 2102563,
+    "2102565": {
+      "id": 2102565,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 12,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
@@ -282,8 +282,8 @@
       "solution_sha256": "ee47a35063dfe380e99759e9f5083b0a13576689d3de0f789f759230358eb1e9",
       "database_answer_empty": true
     },
-    "2102557": {
-      "id": 2102557,
+    "2102559": {
+      "id": 2102559,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 13,
       "anchor_id": "general_elective_math_a_lower_section_example_007_013",
@@ -304,8 +304,8 @@
       "solution_sha256": "79b8a17579cf5390754cb8e0fe54d32d30f4294fc6afd6396274240ffc5c730f",
       "database_answer_empty": true
     },
-    "2102564": {
-      "id": 2102564,
+    "2102566": {
+      "id": 2102566,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 14,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
@@ -326,8 +326,8 @@
       "solution_sha256": "bf407609a3b4d68094cbe7a963054a0fbcd9327bde367d6f2ea5efdec500f17a",
       "database_answer_empty": true
     },
-    "2102565": {
-      "id": 2102565,
+    "2102567": {
+      "id": 2102567,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 15,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_015",
@@ -350,8 +350,8 @@
       "solution_sha256": "edda106743afcf16eb71a1a40ae1e43ad1d6c72d5a7719bf8ac6c717cffbdeab",
       "database_answer_empty": true
     },
-    "2102558": {
-      "id": 2102558,
+    "2102560": {
+      "id": 2102560,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 16,
       "anchor_id": "general_elective_math_a_lower_section_example_008_016",
@@ -374,8 +374,8 @@
       "solution_sha256": "fc401a4b6ab899146e0d894b0c6f4d6a1b623cfbfc9c997535abaeb7d4e5f268",
       "database_answer_empty": true
     },
-    "2102566": {
-      "id": 2102566,
+    "2102568": {
+      "id": 2102568,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 17,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_017",
@@ -398,8 +398,8 @@
       "solution_sha256": "0bbe3b1c7bcbf30b3593bb2339ff0f753389b3f120a1a57a35ec4cbfc5e1bcdc",
       "database_answer_empty": true
     },
-    "2102559": {
-      "id": 2102559,
+    "2102561": {
+      "id": 2102561,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 18,
       "anchor_id": "general_elective_math_a_lower_section_example_009_018",
@@ -422,8 +422,8 @@
       "solution_sha256": "674c2adcca16f3cd7ccfb95fe0aef104faa9e00d38dd4104600724e732730bae",
       "database_answer_empty": true
     },
-    "2102567": {
-      "id": 2102567,
+    "2102569": {
+      "id": 2102569,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 19,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_019",
@@ -444,8 +444,8 @@
       "solution_sha256": "5c3915e9bb74fb0c8b860b44fa5e772b3d74c40c6c123c5c1bf4a56d0e2b38af",
       "database_answer_empty": true
     },
-    "2102560": {
-      "id": 2102560,
+    "2102562": {
+      "id": 2102562,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 20,
       "anchor_id": "general_elective_math_a_lower_section_example_010_020",
@@ -468,8 +468,8 @@
       "solution_sha256": "69b919ef5b37c4b21993329a2ea19cf62d0ae6bd29746271f6185ea185b67ac1",
       "database_answer_empty": true
     },
-    "2102568": {
-      "id": 2102568,
+    "2102570": {
+      "id": 2102570,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 21,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_021",
@@ -712,8 +712,8 @@
       "solution_sha256": "69047b8e42f63ea2afe6ec94774e5d6153db4addad9007815651cd80169d534f",
       "database_answer_empty": true
     },
-    "2102569": {
-      "id": 2102569,
+    "2102571": {
+      "id": 2102571,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_lower_section_exercise_003_032",
@@ -824,8 +824,8 @@
       "solution_sha256": "b17bf44a8c37383fa863d7f641b6d455a0458a6de4cb05abc97eccde7cef056e",
       "database_answer_empty": true
     },
-    "2102570": {
-      "id": 2102570,
+    "2102572": {
+      "id": 2102572,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 37,
       "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
@@ -846,8 +846,8 @@
       "solution_sha256": "2286642e984fd3968e7006412eaca8476015338382754a727ca2b862a9996760",
       "database_answer_empty": true
     },
-    "2102571": {
-      "id": 2102571,
+    "2102573": {
+      "id": 2102573,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 38,
       "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
@@ -868,8 +868,8 @@
       "solution_sha256": "4084c21e2c8eee58f5ed0d626da3d72b9902e36055d374e55695c7f42ae3184c",
       "database_answer_empty": true
     },
-    "2102572": {
-      "id": 2102572,
+    "2102574": {
+      "id": 2102574,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 39,
       "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
@@ -890,8 +890,8 @@
       "solution_sha256": "f92504abd1029e1663117a1c436c714e85c50892b2da4429ad1fc407916fc62d",
       "database_answer_empty": true
     },
-    "2102573": {
-      "id": 2102573,
+    "2102575": {
+      "id": 2102575,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 40,
       "anchor_id": "general_elective_math_a_lower_section_exercise_006_040",
@@ -914,8 +914,8 @@
       "solution_sha256": "2687e507f3e63690ea1db988c4e7ded602c0319a15610e2fdad3d0d09ab3f588",
       "database_answer_empty": true
     },
-    "2102574": {
-      "id": 2102574,
+    "2102576": {
+      "id": 2102576,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 41,
       "anchor_id": "general_elective_math_a_lower_section_exercise_007_041",
@@ -1024,8 +1024,8 @@
       "solution_sha256": "fc81bddca2dd36d85e88ffef63b0fcd473e034867607d986c32b5803349ab461",
       "database_answer_empty": true
     },
-    "2102575": {
-      "id": 2102575,
+    "2102554": {
+      "id": 2102554,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 46,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_046",
@@ -1048,8 +1048,8 @@
       "solution_sha256": "7dba46c05ce8a4602b006ab6a29e06f500e14975cc4965af0e2fdfc6a00850e2",
       "database_answer_empty": true
     },
-    "2102576": {
-      "id": 2102576,
+    "2102555": {
+      "id": 2102555,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 47,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_047",

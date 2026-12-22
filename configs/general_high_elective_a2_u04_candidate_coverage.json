@@ -10,7 +10,7 @@
   "section": "4.複數的幾何意涵",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a2_u04_complex_geometry/verified-stage1.json",
-    "sha256": "bc6c99d6688774a6cc606ae2b750966743e4ec55ad39d6d28ae9d751611ab4ee",
+    "sha256": "80d1e1a115c9325c9581d6a489a6a118ec1b35a314c34a34421b9394740d06cb",
     "row_count": 48,
     "figure_count": 12,
     "solution_figure_count": 0
@@ -113,8 +113,8 @@
       "basic": {
         "elective_a2_u04_cartesian_to_polar": {
           "examples": [
-            2102554,
-            2102561
+            2102556,
+            2102563
           ],
           "operation": "elective_a2_u04_cartesian_to_polar",
           "source_order": 7,
@@ -130,8 +130,8 @@
         },
         "elective_a2_u04_trigonometric_to_polar": {
           "examples": [
-            2102555,
-            2102562
+            2102557,
+            2102564
           ],
           "operation": "elective_a2_u04_trigonometric_to_polar",
           "source_order": 9,
@@ -147,8 +147,8 @@
         },
         "elective_a2_u04_polar_product_quotient": {
           "examples": [
-            2102556,
-            2102563
+            2102558,
+            2102565
           ],
           "operation": "elective_a2_u04_polar_product_quotient",
           "source_order": 11,
@@ -166,7 +166,7 @@
       "advanced": {
         "elective_a2_u04_polar_nonstandard_product": {
           "examples": [
-            2102557
+            2102559
           ],
           "operation": "elective_a2_u04_polar_nonstandard_product",
           "source_order": 13,
@@ -180,7 +180,7 @@
         },
         "elective_a2_u04_polar_nonstandard_quotient": {
           "examples": [
-            2102564
+            2102566
           ],
           "operation": "elective_a2_u04_polar_nonstandard_quotient",
           "source_order": 14,
@@ -194,7 +194,7 @@
         },
         "elective_a2_u04_complex_rotation_match": {
           "examples": [
-            2102565
+            2102567
           ],
           "operation": "elective_a2_u04_complex_rotation_match",
           "source_order": 15,
@@ -208,7 +208,7 @@
         },
         "elective_a2_u04_complex_rectangle_vertices": {
           "examples": [
-            2102558
+            2102560
           ],
           "operation": "elective_a2_u04_complex_rectangle_vertices",
           "source_order": 16,
@@ -222,7 +222,7 @@
         },
         "elective_a2_u04_complex_triangle_board": {
           "examples": [
-            2102566
+            2102568
           ],
           "operation": "elective_a2_u04_complex_triangle_board",
           "source_order": 17,
@@ -236,7 +236,7 @@
         },
         "elective_a2_u04_complex_square_edge_ratio": {
           "examples": [
-            2102559
+            2102561
           ],
           "operation": "elective_a2_u04_complex_square_edge_ratio",
           "source_order": 18,
@@ -250,7 +250,7 @@
         },
         "elective_a2_u04_complex_square_diagonal_ratio": {
           "examples": [
-            2102567
+            2102569
           ],
           "operation": "elective_a2_u04_complex_square_diagonal_ratio",
           "source_order": 19,
@@ -264,7 +264,7 @@
         },
         "elective_a2_u04_complex_lagrange_points": {
           "examples": [
-            2102560
+            2102562
           ],
           "operation": "elective_a2_u04_complex_lagrange_points",
           "source_order": 20,
@@ -278,7 +278,7 @@
         },
         "elective_a2_u04_complex_snowflake_neighbors": {
           "examples": [
-            2102568
+            2102570
           ],
           "operation": "elective_a2_u04_complex_snowflake_neighbors",
           "source_order": 21,
@@ -412,7 +412,7 @@
       "learning_group": "elective_a2_u04_complex_plane_draw_self_study",
       "ungraded_self_study": true,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102546,
@@ -432,7 +432,7 @@
       "learning_group": "elective_a2_u04_complex_plane_read_graph",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102544,
@@ -450,7 +450,7 @@
       "learning_group": "elective_a2_u04_complex_modulus_distance",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102547,
@@ -468,7 +468,7 @@
       "learning_group": "elective_a2_u04_conjugate_modulus",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102545,
@@ -486,7 +486,7 @@
       "learning_group": "elective_a2_u04_complex_locus_bisector",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102548,
@@ -504,10 +504,10 @@
       "learning_group": "elective_a2_u04_complex_locus_circle",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
-      "id": 2102554,
+      "id": 2102556,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 7,
       "anchor_id": "general_elective_math_a_lower_section_example_004_007",
@@ -522,10 +522,10 @@
       "learning_group": "elective_a2_u04_cartesian_to_polar",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
-      "id": 2102561,
+      "id": 2102563,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 8,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
@@ -540,10 +540,10 @@
       "learning_group": "elective_a2_u04_cartesian_to_polar",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
-      "id": 2102555,
+      "id": 2102557,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 9,
       "anchor_id": "general_elective_math_a_lower_section_example_005_009",
@@ -558,10 +558,10 @@
       "learning_group": "elective_a2_u04_trigonometric_to_polar",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
-      "id": 2102562,
+      "id": 2102564,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 10,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
@@ -576,10 +576,10 @@
       "learning_group": "elective_a2_u04_trigonometric_to_polar",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
-      "id": 2102556,
+      "id": 2102558,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 11,
       "anchor_id": "general_elective_math_a_lower_section_example_006_011",
@@ -594,10 +594,10 @@
       "learning_group": "elective_a2_u04_polar_product_quotient",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
-      "id": 2102563,
+      "id": 2102565,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 12,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
@@ -612,10 +612,10 @@
       "learning_group": "elective_a2_u04_polar_product_quotient",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
-      "id": 2102557,
+      "id": 2102559,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 13,
       "anchor_id": "general_elective_math_a_lower_section_example_007_013",
@@ -630,10 +630,10 @@
       "learning_group": "elective_a2_u04_polar_nonstandard_product",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
-      "id": 2102564,
+      "id": 2102566,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 14,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
@@ -648,10 +648,10 @@
       "learning_group": "elective_a2_u04_polar_nonstandard_quotient",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
-      "id": 2102565,
+      "id": 2102567,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 15,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_015",
@@ -668,10 +668,10 @@
       "learning_group": "elective_a2_u04_complex_rotation_match",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
-      "id": 2102558,
+      "id": 2102560,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 16,
       "anchor_id": "general_elective_math_a_lower_section_example_008_016",
@@ -688,10 +688,10 @@
       "learning_group": "elective_a2_u04_complex_rectangle_vertices",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
-      "id": 2102566,
+      "id": 2102568,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 17,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_017",
@@ -708,10 +708,10 @@
       "learning_group": "elective_a2_u04_complex_triangle_board",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
-      "id": 2102559,
+      "id": 2102561,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 18,
       "anchor_id": "general_elective_math_a_lower_section_example_009_018",
@@ -728,10 +728,10 @@
       "learning_group": "elective_a2_u04_complex_square_edge_ratio",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr10": {
-      "id": 2102567,
+      "id": 2102569,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 19,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_019",
@@ -746,10 +746,10 @@
       "learning_group": "elective_a2_u04_complex_square_diagonal_ratio",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex10": {
-      "id": 2102560,
+      "id": 2102562,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 20,
       "anchor_id": "general_elective_math_a_lower_section_example_010_020",
@@ -766,10 +766,10 @@
       "learning_group": "elective_a2_u04_complex_lagrange_points",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr11": {
-      "id": 2102568,
+      "id": 2102570,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 21,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_021",
@@ -786,7 +786,7 @@
       "learning_group": "elective_a2_u04_complex_snowflake_neighbors",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex11": {
       "id": 2102577,
@@ -804,7 +804,7 @@
       "learning_group": "elective_a2_u04_de_moivre_positive_power",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr12": {
       "id": 2102579,
@@ -822,7 +822,7 @@
       "learning_group": "elective_a2_u04_de_moivre_positive_power",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex12": {
       "id": 2102578,
@@ -840,7 +840,7 @@
       "learning_group": "elective_a2_u04_de_moivre_negative_power",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr13": {
       "id": 2102580,
@@ -858,7 +858,7 @@
       "learning_group": "elective_a2_u04_de_moivre_negative_power",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex13": {
       "id": 2102583,
@@ -876,7 +876,7 @@
       "learning_group": "elective_a2_u04_unit_root_plot",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr14": {
       "id": 2102585,
@@ -894,7 +894,7 @@
       "learning_group": "elective_a2_u04_unit_roots_excluding_one",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex14": {
       "id": 2102584,
@@ -912,7 +912,7 @@
       "learning_group": "elective_a2_u04_general_complex_roots_plot",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr15": {
       "id": 2102586,
@@ -930,7 +930,7 @@
       "learning_group": "elective_a2_u04_complex_roots_triangle_area",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102549,
@@ -948,7 +948,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102550,
@@ -966,10 +966,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
-      "id": 2102569,
+      "id": 2102571,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_lower_section_exercise_003_032",
@@ -984,7 +984,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf4": {
       "id": 2102581,
@@ -1002,7 +1002,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf5": {
       "id": 2102587,
@@ -1020,7 +1020,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102551,
@@ -1040,7 +1040,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102552,
@@ -1058,10 +1058,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
-      "id": 2102570,
+      "id": 2102572,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 37,
       "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
@@ -1076,10 +1076,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
-      "id": 2102571,
+      "id": 2102573,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 38,
       "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
@@ -1094,10 +1094,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
-      "id": 2102572,
+      "id": 2102574,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 39,
       "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
@@ -1112,10 +1112,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
-      "id": 2102573,
+      "id": 2102575,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 40,
       "anchor_id": "general_elective_math_a_lower_section_exercise_006_040",
@@ -1132,10 +1132,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
-      "id": 2102574,
+      "id": 2102576,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 41,
       "anchor_id": "general_elective_math_a_lower_section_exercise_007_041",
@@ -1150,7 +1150,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic8": {
       "id": 2102582,
@@ -1168,7 +1168,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic9": {
       "id": 2102588,
@@ -1186,7 +1186,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic10": {
       "id": 2102589,
@@ -1204,7 +1204,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv11": {
       "id": 2102553,
@@ -1222,10 +1222,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv12": {
-      "id": 2102575,
+      "id": 2102554,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 46,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_046",
@@ -1242,10 +1242,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv13": {
-      "id": 2102576,
+      "id": 2102555,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_order": 47,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_047",
@@ -1262,7 +1262,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv14": {
       "id": 2102590,
@@ -1282,7 +1282,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [
@@ -1313,7 +1313,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102569,
+      "example": 2102571,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_tf3",
       "mastery_type": "elective_a2_u04_assessment_tf3",
@@ -1378,7 +1378,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102570,
+      "example": 2102572,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_basic3",
       "mastery_type": "elective_a2_u04_assessment_basic3",
@@ -1391,7 +1391,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102571,
+      "example": 2102573,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_basic4",
       "mastery_type": "elective_a2_u04_assessment_basic4",
@@ -1404,7 +1404,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102572,
+      "example": 2102574,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_basic5",
       "mastery_type": "elective_a2_u04_assessment_basic5",
@@ -1417,7 +1417,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102573,
+      "example": 2102575,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_basic6",
       "mastery_type": "elective_a2_u04_assessment_basic6",
@@ -1430,7 +1430,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102574,
+      "example": 2102576,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_basic7",
       "mastery_type": "elective_a2_u04_assessment_basic7",
@@ -1495,7 +1495,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102575,
+      "example": 2102554,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_adv12",
       "mastery_type": "elective_a2_u04_assessment_adv12",
@@ -1508,7 +1508,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102576,
+      "example": 2102555,
       "skill": "gh_PolarFormOfComplexNumbers",
       "type": "elective_a2_u04_assessment_adv13",
       "mastery_type": "elective_a2_u04_assessment_adv13",

@@ -9,7 +9,7 @@
     "pdf_sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537"
   },
   "stage1_commit": "isolated source review on 2f3de61d",
-  "database_scope": "isolated exact official V3 import, 48 verified sources",
+  "database_scope": "formal exact ID rebind from official V3 import, 48 verified sources",
   "rows": [
     {
       "id": 2102543,
@@ -241,7 +241,7 @@
       "images": []
     },
     {
-      "id": 2102554,
+      "id": 2102556,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -277,7 +277,7 @@
       "images": []
     },
     {
-      "id": 2102561,
+      "id": 2102563,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -313,7 +313,7 @@
       "images": []
     },
     {
-      "id": 2102555,
+      "id": 2102557,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -349,7 +349,7 @@
       "images": []
     },
     {
-      "id": 2102562,
+      "id": 2102564,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -385,7 +385,7 @@
       "images": []
     },
     {
-      "id": 2102556,
+      "id": 2102558,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -421,7 +421,7 @@
       "images": []
     },
     {
-      "id": 2102563,
+      "id": 2102565,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -457,7 +457,7 @@
       "images": []
     },
     {
-      "id": 2102557,
+      "id": 2102559,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -493,7 +493,7 @@
       "images": []
     },
     {
-      "id": 2102564,
+      "id": 2102566,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -529,7 +529,7 @@
       "images": []
     },
     {
-      "id": 2102565,
+      "id": 2102567,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -564,7 +564,7 @@
       },
       "images": [
         {
-          "file": "2102565-1.png",
+          "file": "2102567-1.png",
           "sha256": "e164524bbb43716f54093d77e3cdaabc51e74b43986f9a7221be311dbf933f49",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習8_source_typein_class_practice_linked_example例題8_dedupebc1bf5099d3ae978_general__fig1.png",
           "source_page": 12,
@@ -578,7 +578,7 @@
       ]
     },
     {
-      "id": 2102558,
+      "id": 2102560,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -613,7 +613,7 @@
       },
       "images": [
         {
-          "file": "2102558-1.png",
+          "file": "2102560-1.png",
           "sha256": "0c77e2f727615a7bef0c88f19b5aefdb08de55c3bdf3916286d7c2aa8a2072a4",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/textbook_example_例8_source_typetextbook_example_dedupebdb7dcd896be19e9_general__fig1.png",
           "source_page": 13,
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "id": 2102566,
+      "id": 2102568,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -662,7 +662,7 @@
       },
       "images": [
         {
-          "file": "2102566-1.png",
+          "file": "2102568-1.png",
           "sha256": "d02fff3268c80fd220e5d5af00bbd3aeaff2c67e6b3b8f8d6691dad5289cbb34",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習9_source_typein_class_practice_linked_example例題9_dedupe8d923e44f8bca07b_general__fig1.png",
           "source_page": 13,
@@ -676,7 +676,7 @@
       ]
     },
     {
-      "id": 2102559,
+      "id": 2102561,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -711,7 +711,7 @@
       },
       "images": [
         {
-          "file": "2102559-1.png",
+          "file": "2102561-1.png",
           "sha256": "5280cd0ec123d8510b194d94cb20c56de3eada1e225a9bcbfc42de64e439c42b",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/textbook_example_例9_source_typetextbook_example_dedupeedd184ef00aa56ad_general__fig1.png",
           "source_page": 14,
@@ -725,7 +725,7 @@
       ]
     },
     {
-      "id": 2102567,
+      "id": 2102569,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -761,7 +761,7 @@
       "images": []
     },
     {
-      "id": 2102560,
+      "id": 2102562,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -796,7 +796,7 @@
       },
       "images": [
         {
-          "file": "2102560-1.png",
+          "file": "2102562-1.png",
           "sha256": "ac0df5674f6519a1012a245d81569ad6ad654f86c20b009e59f390b02cccbd75",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/textbook_example_例10_source_typetextbook_example_dedupeff1d1aeaaaad56a1_general__fig1.png",
           "source_page": 16,
@@ -810,7 +810,7 @@
       ]
     },
     {
-      "id": 2102568,
+      "id": 2102570,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -845,7 +845,7 @@
       },
       "images": [
         {
-          "file": "2102568-1.png",
+          "file": "2102570-1.png",
           "sha256": "6ae41caafdf42c6ac34341ca0f6e40f2d7fd92c9a0e22e6fc42abc0f2e1b48ae",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習11_source_typein_class_practice_linked_example例題10_needs_reviewtrue_dedupec4_general__fig1.png",
           "source_page": 17,
@@ -1219,7 +1219,7 @@
       "images": []
     },
     {
-      "id": 2102569,
+      "id": 2102571,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1412,7 +1412,7 @@
       "images": []
     },
     {
-      "id": 2102570,
+      "id": 2102572,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1448,7 +1448,7 @@
       "images": []
     },
     {
-      "id": 2102571,
+      "id": 2102573,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1484,7 +1484,7 @@
       "images": []
     },
     {
-      "id": 2102572,
+      "id": 2102574,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1520,7 +1520,7 @@
       "images": []
     },
     {
-      "id": 2102573,
+      "id": 2102575,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1555,7 +1555,7 @@
       },
       "images": [
         {
-          "file": "2102573-1.png",
+          "file": "2102575-1.png",
           "sha256": "dcf2210b107eda3be4394e383c523ce2af9fadaaba681b49b92e32af2d06badf",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/basic_exercise_4習題_基礎題6_source_typebasic_exercise_dedupeadb01f860904ae26_general__fig1.png",
           "source_page": 27,
@@ -1569,7 +1569,7 @@
       ]
     },
     {
-      "id": 2102574,
+      "id": 2102576,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1749,7 +1749,7 @@
       "images": []
     },
     {
-      "id": 2102575,
+      "id": 2102554,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1784,7 +1784,7 @@
       },
       "images": [
         {
-          "file": "2102575-1.png",
+          "file": "2102554-1.png",
           "sha256": "6c3fa1872aed8211370b22880c1499dc64bac19c027d8a93591eb139787b7478",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/advanced_exercise_4習題_進階題12_source_typeadvanced_exercise_dedupecfe548e551b27563_general__fig1.png",
           "source_page": 29,
@@ -1798,7 +1798,7 @@
       ]
     },
     {
-      "id": 2102576,
+      "id": 2102555,
       "skill_id": "gh_PolarFormOfComplexNumbers",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1833,7 +1833,7 @@
       },
       "images": [
         {
-          "file": "2102576-1.png",
+          "file": "2102555-1.png",
           "sha256": "0026ac43776714a353c6c305e8a65907e5e2b4f2aa3ac8691221acd34cce2a81",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/advanced_exercise_4習題_進階題13_source_typeadvanced_exercise_dedupe47e953b08cafbe26_general__fig1.png",
           "source_page": 30,

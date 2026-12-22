@@ -11312,6 +11312,925 @@
         }
       }
     },
+    "general_high.elective_a2_complex_geometry": {
+      "approved_by": "admin",
+      "bundle_sha256": "2d0fdd358bc2ef96706b0c5eeb9ed062ba3e6daf7d559b0c7b6230cc3c8df12a",
+      "capabilities": [
+        "elective_a2_u04_adv11",
+        "elective_a2_u04_adv12",
+        "elective_a2_u04_adv13",
+        "elective_a2_u04_adv14",
+        "elective_a2_u04_basic1",
+        "elective_a2_u04_basic10",
+        "elective_a2_u04_basic2",
+        "elective_a2_u04_basic3",
+        "elective_a2_u04_basic4",
+        "elective_a2_u04_basic5",
+        "elective_a2_u04_basic6",
+        "elective_a2_u04_basic7",
+        "elective_a2_u04_basic8",
+        "elective_a2_u04_basic9",
+        "elective_a2_u04_cartesian_to_polar",
+        "elective_a2_u04_complex_lagrange_points",
+        "elective_a2_u04_complex_locus_bisector",
+        "elective_a2_u04_complex_locus_circle",
+        "elective_a2_u04_complex_modulus_distance",
+        "elective_a2_u04_complex_plane_draw_self_study",
+        "elective_a2_u04_complex_plane_read_graph",
+        "elective_a2_u04_complex_rectangle_vertices",
+        "elective_a2_u04_complex_roots_triangle_area",
+        "elective_a2_u04_complex_rotation_match",
+        "elective_a2_u04_complex_snowflake_neighbors",
+        "elective_a2_u04_complex_square_diagonal_ratio",
+        "elective_a2_u04_complex_square_edge_ratio",
+        "elective_a2_u04_complex_triangle_board",
+        "elective_a2_u04_conjugate_modulus",
+        "elective_a2_u04_de_moivre_negative_power",
+        "elective_a2_u04_de_moivre_positive_power",
+        "elective_a2_u04_general_complex_roots_plot",
+        "elective_a2_u04_polar_nonstandard_product",
+        "elective_a2_u04_polar_nonstandard_quotient",
+        "elective_a2_u04_polar_product_quotient",
+        "elective_a2_u04_tf1",
+        "elective_a2_u04_tf2",
+        "elective_a2_u04_tf3",
+        "elective_a2_u04_tf4",
+        "elective_a2_u04_tf5",
+        "elective_a2_u04_trigonometric_to_polar",
+        "elective_a2_u04_unit_root_plot",
+        "elective_a2_u04_unit_roots_excluding_one"
+      ],
+      "domain_module": "core.domain.promoted.elective_a2_u04_complex_geometry.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "elective_a2_u04_adv11": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_adv11"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_adv12": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_adv12"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_adv13": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_adv13"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_adv14": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_adv14"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic1": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic10": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic10"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic2": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic3": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic4": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic5": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic6": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic6"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic7": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic7"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic8": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic8"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_basic9": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_basic9"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_cartesian_to_polar": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_cartesian_to_polar"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_lagrange_points": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_lagrange_points"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_locus_bisector": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_locus_bisector"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_locus_circle": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_locus_circle"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_modulus_distance": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_modulus_distance"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_plane_draw_self_study": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_plane_draw_self_study"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_plane_read_graph": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_plane_read_graph"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_rectangle_vertices": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_rectangle_vertices"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_roots_triangle_area": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_roots_triangle_area"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_rotation_match": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_rotation_match"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_snowflake_neighbors": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_snowflake_neighbors"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_square_diagonal_ratio": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_square_diagonal_ratio"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_square_edge_ratio": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_square_edge_ratio"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_complex_triangle_board": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_complex_triangle_board"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_conjugate_modulus": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_conjugate_modulus"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_de_moivre_negative_power": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_de_moivre_negative_power"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_de_moivre_positive_power": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_de_moivre_positive_power"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_general_complex_roots_plot": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_general_complex_roots_plot"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_polar_nonstandard_product": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_polar_nonstandard_product"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_polar_nonstandard_quotient": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_polar_nonstandard_quotient"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_polar_product_quotient": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_polar_product_quotient"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_tf1": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_tf1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_tf2": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_tf2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_tf3": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_tf3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_tf4": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_tf4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_tf5": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_tf5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_trigonometric_to_polar": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_trigonometric_to_polar"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_unit_root_plot": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_unit_root_plot"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u04_unit_roots_excluding_one": {
+          "checker_keys": [
+            "elective_a2_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u04_complex_geometry.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u04_unit_roots_excluding_one"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/binding.py": "e60d1777c95118a082d2cf29fbd8d750a605e716b72091ee2ab01dcf8234eb9b",
+        "candidates/checkers.py": "f91d40bde41e5e370b2b0de5fec5b61d822986c5f93782c13cb360e8b488d5a7",
+        "candidates/source_contracts.py": "1ee26f6ff96138981e1dbba785aa098244d14ddd9952f25135ca2862a0377122",
+        "domain.py": "40ce0de78f8ef927965eacb59d24f96b90c072d2deecf886d91df8127ab85af2",
+        "figures/2102546-1.png": "27c388c167d50a49f36b29ce62516f0e2bbf34115a5c237bdf3841c112b05f0e",
+        "figures/2102551-1.png": "73708d883e916fcc01c63438583c304bf5da69c3e322c86d95258b3e9e047cf6",
+        "figures/2102554-1.png": "6c3fa1872aed8211370b22880c1499dc64bac19c027d8a93591eb139787b7478",
+        "figures/2102555-1.png": "0026ac43776714a353c6c305e8a65907e5e2b4f2aa3ac8691221acd34cce2a81",
+        "figures/2102560-1.png": "0c77e2f727615a7bef0c88f19b5aefdb08de55c3bdf3916286d7c2aa8a2072a4",
+        "figures/2102561-1.png": "5280cd0ec123d8510b194d94cb20c56de3eada1e225a9bcbfc42de64e439c42b",
+        "figures/2102562-1.png": "ac0df5674f6519a1012a245d81569ad6ad654f86c20b009e59f390b02cccbd75",
+        "figures/2102567-1.png": "e164524bbb43716f54093d77e3cdaabc51e74b43986f9a7221be311dbf933f49",
+        "figures/2102568-1.png": "d02fff3268c80fd220e5d5af00bbd3aeaff2c67e6b3b8f8d6691dad5289cbb34",
+        "figures/2102570-1.png": "6ae41caafdf42c6ac34341ca0f6e40f2d7fd92c9a0e22e6fc42abc0f2e1b48ae",
+        "figures/2102575-1.png": "dcf2210b107eda3be4394e383c523ce2af9fadaaba681b49b92e32af2d06badf",
+        "figures/2102590-1.png": "3842ef3562634885efe41267f59ab960a947eb30eacd69e133e3202f4eae2296",
+        "verified-stage1.json": "80d1e1a115c9325c9581d6a489a6a118ec1b35a314c34a34421b9394740d06cb",
+        "verified_source_pins.json": "a6f432153b4820aa7a4522078c1a9a92d70b05fb8470ba85d09fc621a21a8098"
+      },
+      "package_import": "core.domain.promoted.elective_a2_u04_complex_geometry",
+      "package_name": "elective_a2_u04_complex_geometry",
+      "proposal_id": "elective_a2_u04_complex_geometry",
+      "proposal_revision": "e52e413ebb45894120448fb10e64a34eb69f6887ca23256adf10b383bec51785",
+      "registry_revision": "promoted-2d0fdd358bc2",
+      "skill_bindings": {
+        "gh_ComplexPlane": {
+          "allowed_operations": [
+            "elective_a2_u04_complex_plane_draw_self_study",
+            "elective_a2_u04_complex_plane_read_graph",
+            "elective_a2_u04_complex_modulus_distance",
+            "elective_a2_u04_conjugate_modulus",
+            "elective_a2_u04_complex_locus_bisector",
+            "elective_a2_u04_complex_locus_circle",
+            "elective_a2_u04_tf1",
+            "elective_a2_u04_tf2",
+            "elective_a2_u04_basic1",
+            "elective_a2_u04_basic2",
+            "elective_a2_u04_adv11"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_DeMoivresTheorem": {
+          "allowed_operations": [
+            "elective_a2_u04_de_moivre_positive_power",
+            "elective_a2_u04_de_moivre_negative_power",
+            "elective_a2_u04_tf4",
+            "elective_a2_u04_basic8"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_NthRootsOfComplexNumbers": {
+          "allowed_operations": [
+            "elective_a2_u04_unit_root_plot",
+            "elective_a2_u04_unit_roots_excluding_one",
+            "elective_a2_u04_general_complex_roots_plot",
+            "elective_a2_u04_complex_roots_triangle_area",
+            "elective_a2_u04_tf5",
+            "elective_a2_u04_basic9",
+            "elective_a2_u04_basic10",
+            "elective_a2_u04_adv14"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PolarFormOfComplexNumbers": {
+          "allowed_operations": [
+            "elective_a2_u04_cartesian_to_polar",
+            "elective_a2_u04_trigonometric_to_polar",
+            "elective_a2_u04_polar_product_quotient",
+            "elective_a2_u04_polar_nonstandard_product",
+            "elective_a2_u04_polar_nonstandard_quotient",
+            "elective_a2_u04_complex_rotation_match",
+            "elective_a2_u04_complex_rectangle_vertices",
+            "elective_a2_u04_complex_triangle_board",
+            "elective_a2_u04_complex_square_edge_ratio",
+            "elective_a2_u04_complex_square_diagonal_ratio",
+            "elective_a2_u04_complex_lagrange_points",
+            "elective_a2_u04_complex_snowflake_neighbors",
+            "elective_a2_u04_tf3",
+            "elective_a2_u04_basic3",
+            "elective_a2_u04_basic4",
+            "elective_a2_u04_basic5",
+            "elective_a2_u04_basic6",
+            "elective_a2_u04_basic7",
+            "elective_a2_u04_adv12",
+            "elective_a2_u04_adv13"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.elective_a2_complex_polynomial_roots": {
       "approved_by": "admin",
       "bundle_sha256": "3fbc06522ecf531d3ed10268fe2c995010e3019e952cf51fdd7492ab8eec49d0",

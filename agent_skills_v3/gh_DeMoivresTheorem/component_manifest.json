@@ -1,0 +1,73 @@
+{
+  "skill_id": "gh_DeMoivresTheorem",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 6,
+  "components": [
+    {
+      "component_id": "src_2102577",
+      "textbook_example_id": 2102577,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_de_moivre_positive_power",
+      "domain_operation": "elective_a2_u04_de_moivre_positive_power",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102577/generate.py"
+    },
+    {
+      "component_id": "src_2102579",
+      "textbook_example_id": 2102579,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_de_moivre_positive_power",
+      "domain_operation": "elective_a2_u04_de_moivre_positive_power",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102579/generate.py"
+    },
+    {
+      "component_id": "src_2102578",
+      "textbook_example_id": 2102578,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_de_moivre_negative_power",
+      "domain_operation": "elective_a2_u04_de_moivre_negative_power",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102578/generate.py"
+    },
+    {
+      "component_id": "src_2102580",
+      "textbook_example_id": 2102580,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_de_moivre_negative_power",
+      "domain_operation": "elective_a2_u04_de_moivre_negative_power",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102580/generate.py"
+    },
+    {
+      "component_id": "src_2102581",
+      "textbook_example_id": 2102581,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_tf4",
+      "domain_operation": "elective_a2_u04_tf4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102581/generate.py"
+    },
+    {
+      "component_id": "src_2102582",
+      "textbook_example_id": 2102582,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u04_basic8",
+      "domain_operation": "elective_a2_u04_basic8",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102582/generate.py"
+    }
+  ]
+}
