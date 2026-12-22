@@ -89,6 +89,10 @@ core/domain/promoted/elective_a1_u06_integral_applications/** text eol=lf
 core/domain/promoted/elective_a1_u06_integral_applications/figures/*.png -text
 agent_domains_candidate/elective_a1_u06_integral_applications/** text eol=lf
 
+# Elective A lower unit 1 verified package bytes.
+core/domain/promoted/elective_a2_u01_discrete_random_variables/** text eol=lf
+agent_domains_candidate/elective_a2_u01_discrete_random_variables/** text eol=lf
+
 # Preserve the exact reviewed U4 release bundle bytes across checkouts.
 reports/elective_a1_u04_release/u04/** text eol=lf
 reports/elective_a1_u04_release/u04/package/figures/*.png -text

@@ -385,6 +385,11 @@
             namedKey('%', '\\%', '%'),
             ...literalKeys('x', 't', 'a', 'b', 'c', 'r', 'h', 'k', '/', '-', '(', ')', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
         ],
+        elective_a2_u01_discrete_random_variables: [
+            { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
+            { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
+            ...literalKeys('x', 'y', 'a', 'b', 'n', 'k', '/', '-', '(', ')', '{', '}', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', ' ', '=', '<', '>', '\u2264', '\u2265'),
+        ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -452,6 +457,7 @@
         if (Array.isArray(groups) && groups.includes('elective_a1_u04_function_properties')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u05_integration')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u06_integral_applications')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('elective_a2_u01_discrete_random_variables')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();

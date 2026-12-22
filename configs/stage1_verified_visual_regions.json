@@ -10331,6 +10331,431 @@
           "problem_text_repair": "設函數 \\(f\\left ( { x } \\right )\\) 是定義在 \\(\\left[ 0,\\ 1 \\right]\\) 上的遞增連續函數，且 \\(f\\left ( { 0 } \\right )=0,\\ f\\left ( { 1 } \\right )=1\\)。經濟學家將這類函數的圖形統稱為羅倫茲曲線，並常使用它們來測度「所得分配不均」的程度。例如 \\(f\\left ( { 0.2 } \\right )=0.15\\) 表示20％最低所得者的總所得占全部總所得的15％。\n除此之外，與羅倫茲曲線相關的吉尼係數（Gini coefficient）也可以用來測度所得分配不均程度，其定義如下：\n吉尼係數 \\(=2\\times \\left ( { R\\ 的面積 } \\right )\\)，\n其中R代表右圖中被羅倫茲曲線 \\(y=f\\left ( { x } \\right )\\) 割出的鋪色區域。吉尼係數愈大表示所得分配愈不平均；反之，係數愈小則分配愈平均。\n已知某一國家的所得分配符合羅倫茲曲線 \\(y=\\frac { 14 } { 15 }x ^ { 2 } +\\frac { 1 } { 15 }x\\)，回答下列問題。\n(1) 使用羅倫茲曲線，求這國家30％最低所得者的總所得占全部總所得的百分比。\n(2) 已知吉尼係數 \\(=k\\int_{0}^{1}(x-f(x))\\,dx\\)，其中k為定值，求k的值。\n(3) 求此國家的吉尼係數。"
         }
       }
+    },
+    {
+      "id": "elective_a_lower_u01_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "dee648fb4c62ff8942fcd432ca7c540139e992503d929c8035828eebb03c4a99",
+      "pdf_sha256": "4697125bed90d3e91a1dfb58ae389afe8a4a312d1e6f256f69b1b17a5fea31ed",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(下)",
+      "chapter": "單元1 離散型隨機變數",
+      "verified_by": "dot_elective_a_lower_u01_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {},
+      "verified_stems": {
+        "例題1": {
+          "page": 2,
+          "stem_sha256": "d1cc39435a51eac8458b46aa291f26ecc88fe791771bdc67968baa389718f1f2",
+          "why": "對照同一 DOCX 與 PDF 第 2 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 兩顆球可能為兩白、一紅一白、兩紅，故紅球顆數 X=0,1,2。\n(2) X=0 表示沒有取到紅球，也就是取到兩顆白球。",
+            "previous_sha256": "3f1a2fd9e6cea49854d2e7e253bd5650bfc1c6700dc6a63947d95154e0e10b81",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "袋中裝有大小相同的紅球 \\(2\\) 顆，白球 \\(4\\) 顆。從袋中任取 \\(2\\) 顆球，並令隨機變數X表示取得紅球的顆數。\n(1) 寫出X所有可能的取值。\n(2) 描述 \\(X=0\\) 所表示的事件。"
+        },
+        "例題2": {
+          "page": 3,
+          "stem_sha256": "5cb6aca8aa67a4cacc1040084394c98b65f4d09e2df5b87390419c04fed2f424",
+          "why": "對照同一 DOCX 與 PDF 第 3 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 3 次擲硬幣，正面次數為 \\(0,1,2,3\\)。\n(2) 樣本空間有 \\(2^3=8\\) 個等可能結果。恰一正面有 \\(\\binom31=3\\) 個結果，三次皆正面只有 1 個。因此 \\(P(X=1)=\\frac38,\\ P(X=3)=\\frac18\\)。",
+            "previous_sha256": "d39192691319f5d092655583cf08cf73e2d91c3d135b19f71397fb8083d880e7",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "丟一枚均勻硬幣 \\(3\\) 次，並令隨機變數X表示正面出現的次數。\n(1) 寫出X所有可能的取值。\n(2) 求機率 \\(P\\left ( { X=1 } \\right )\\) 及 \\(P\\left ( { X=3 } \\right )\\) 的值。"
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "ba2ee234a0c88eaab3e27d22ea0d649e71b54014571e566b3561ed380dcf1934",
+          "why": "對照同一 DOCX 與 PDF 第 5 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) \\(X=1,2,3\\) 分別對應紅、白紅、白白紅。\\(P(X=1)=\\frac35,\\ P(X=2)=\\frac25\\cdot\\frac34=\\frac3{10},\\ P(X=3)=\\frac25\\cdot\\frac14=\\frac1{10}\\)。\n(2) \\(P(X\\le2)=\\frac35+\\frac3{10}=\\frac9{10}\\)。",
+            "previous_sha256": "c8b498dbd3cf59f0a1f3f9d3f46e5e223d828aa7b6bfa411a24b543e0cbf5d15",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習1": {
+          "page": 2,
+          "stem_sha256": "2a074858664450740d33f9044bb6efe3e3d2a609ac89fa13563759f72333b73a",
+          "why": "對照同一 DOCX 與 PDF 第 2 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 撲克牌中只有四張 K，抽五張可能抽到 0、1、2、3 或 4 張 K。\n(2) X=1 表示這五張牌中恰好一張是 K，其餘四張都不是 K。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1"
+        },
+        "隨堂練習2": {
+          "page": 3,
+          "stem_sha256": "e8471914ee7ffbedb66d4511615670e437304dbd90f220ecd0e8d21317c84a46",
+          "why": "對照同一 DOCX 與 PDF 第 3 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 正面次數為 \\(0,1,2,3,4\\)。\n(2) 16 個等可能結果，恰兩次正面有 \\(\\binom42=6\\) 個，恰三次有 \\(\\binom43=4\\) 個，故 \\(P(X=2)=\\frac{6}{16}=\\frac38,\\ P(X=3)=\\frac14\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "丟一枚均勻硬幣 \\(4\\) 次，並令隨機變數X表示正面出現的次數。\n(1) 寫出X所有可能的取值。\n(2) 求機率 \\(P\\left ( { X=2 } \\right )\\) 與 \\(P\\left ( { X=3 } \\right )\\) 的值。",
+          "reviewed_linked_example": "例題2"
+        },
+        "隨堂練習3": {
+          "page": 5,
+          "stem_sha256": "b4e793432f4f2ee6ba4849350cc352b49886aff18f1d06307eac03483255256a",
+          "why": "對照同一 DOCX 與 PDF 第 5 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 九個等可能數字對中，絕對差為 0、1、2 的結果數分別為 3、4、2。故 \\(P(X=0)=\\frac13,\\ P(X=1)=\\frac49,\\ P(X=2)=\\frac29\\)。\n(2) \\(P(X\\ge1)=1-P(X=0)=\\frac23\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3"
+        },
+        "1習題 觀念澄清1": {
+          "page": 16,
+          "stem_sha256": "2fac6e65ffd7ddc338128a84b6b551427145a603f84372a7a483ac9490daccfb",
+          "why": "對照同一 DOCX 與 PDF 第 16 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "錯。三次全反面仍是可能結果，\\(P(X=0)=(\\frac12)^3=\\frac18\\)，不是 0。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "對",
+              "錯"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "1習題 觀念澄清2": {
+          "page": 16,
+          "stem_sha256": "f7e378e6a708041ca7b48d7b276d7108a2fafbb220008e3e2c5ed590b6f59311",
+          "why": "對照同一 DOCX 與 PDF 第 16 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "對。X 的全部可能取值只有 1 與 2，故其互斥事件的機率和為 1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "對",
+              "錯"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "1習題 基礎題1": {
+          "page": 16,
+          "stem_sha256": "c6385fa8ecda96faef77b030bdb3e99c754a73f029d945ea17c8543a65e484d6",
+          "why": "對照同一 DOCX 與 PDF 第 16 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 可能取到 0、1、2 個偶數。\n(2) X=0 表示取到的兩個相異數字都是奇數，可能集合為 {1,3}、{1,5}、{3,5}。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "從1, 2, 3, 4, 5中任取兩個相異的數字，並令隨機變數X表示取到偶數的個數。\n(1) 寫出X所有可能的取值。\n(2) 描述 \\(X=0\\) 所表示的事件。"
+        },
+        "1習題 基礎題2": {
+          "page": 16,
+          "stem_sha256": "cbdc71405e419200f386061cdfe82dfb132e7a9071572ec996dae2e67b10fb7a",
+          "why": "對照同一 DOCX 與 PDF 第 16 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 紅球數可能為 \\(0,1,2\\)。\n(2) \\(P(X=2)=\\frac{\\binom42}{\\binom62}=\\frac6{15}=\\frac25\\)。\n(3) \\(P(X\\ge1)=1-\\frac{\\binom22}{\\binom62}=1-\\frac1{15}=\\frac{14}{15}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "袋中有紅球 \\(4\\) 顆、白球 \\(2\\) 顆。從袋中取出 \\(2\\) 顆球，且每球被取到的機會均等。令隨機變數X表示取出的紅球數，回答下列問題。\n(1) 寫出X所有可能的取值。\n(2) 求機率 \\(P\\left ( { X=2 } \\right )\\) 的值。\n(3) 求機率 \\(P\\left ( { X\\ge 1 } \\right )\\) 的值。"
+        },
+        "1習題 基礎題3": {
+          "page": 17,
+          "stem_sha256": "5aace9cd996869ae2790a202b37d323800f7464340136a17fad3ce03e21fcb21",
+          "why": "對照同一 DOCX 與 PDF 第 17 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_DiscreteRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "四個等可能數字對 (1,1)、(1,2)、(2,1)、(2,2) 的平方和為 2、5、5、8，前三個符合 \\(X\\le7\\)，故 \\(P(X\\le7)=\\frac34\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題4": {
+          "page": 7,
+          "stem_sha256": "9ee60350285c31fc06c7c469fc84b46738186653b144c1290fca9429aab9c879",
+          "why": "對照同一 DOCX 與 PDF 第 7 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "把四個紅包袋視為四個不同的物件，任取兩個共有 \\(\\binom42=6\\) 種。總金額 300、400、500 各有兩種組合，機率皆為 \\(\\frac13\\)。故 \\(E(X)=300\\cdot\\frac13+400\\cdot\\frac13+500\\cdot\\frac13=400\\) 元。",
+            "previous_sha256": "6f760a2ee1cb5e8884b9b0833426006c456ca265379c0971f9b5061084aa5589",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題5": {
+          "page": 8,
+          "stem_sha256": "c191ca8a7ced00229b84c7ea57b6335176851122633e5c7cc2e023c50044fe19",
+          "why": "對照同一 DOCX 與 PDF 第 8 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "各代幣等可能，總數為 \\(n+9\\)。因此 \\(E(X)=\\frac{100\\cdot3+50\\cdot6+20n}{n+9}=40\\)。整理得 \\(600+20n=40n+360\\)，故 \\(n=12\\)。",
+            "previous_sha256": "c3cceb9ec3b4478fc4633e5664b930404a4df2526f6f8f2d411bb5bfa25c13ba",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題6": {
+          "page": 10,
+          "stem_sha256": "8362223c0116f905595d45b4428d3b5036ae4175ee9095dadde6341f142b6fa6",
+          "why": "對照同一 DOCX 與 PDF 第 10 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "\\(P(X=2)=P(X=4)=P(X=6)=P(X=8)=\\frac14\\)。\\(E(X)=\\frac{2+4+6+8}{4}=5\\)。\\(\\operatorname{Var}(X)=\\frac{(2-5)^2+(4-5)^2+(6-5)^2+(8-5)^2}{4}=5\\)，標準差 \\(\\sigma(X)=\\sqrt5\\)。",
+            "previous_sha256": "ebe487ce0dc4eb413d6853bcaf47bbd7032892491f95c6392d8b8f9da816f027",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題7": {
+          "page": 12,
+          "stem_sha256": "7178ece14c846aa9cff03aa5eb340ae020b98abf559696e99548359f8342189c",
+          "why": "對照同一 DOCX 與 PDF 第 12 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "令點數為 \\(k\\) 的機率為 \\(\\frac{k}{21}\\)，因 \\(1+2+\\cdots+6=21\\)。\\(E(X)=\\frac{\\sum_{k=1}^6k^2}{21}=\\frac{91}{21}=\\frac{13}{3}\\)。\\(E(X^2)=\\frac{\\sum_{k=1}^6k^3}{21}=\\frac{441}{21}=21\\)，故 \\(\\operatorname{Var}(X)=21-(\\frac{13}{3})^2=\\frac{20}{9}\\)。",
+            "previous_sha256": "b2e4f9ebe26e0123b95c12cd85ade4b0606352c8dbfa9516cdc84237f9018ea1",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題8": {
+          "page": 13,
+          "stem_sha256": "d05848eb489b506def689404b707394e8b50afa2c8fc116ea4e2702602bfce05",
+          "why": "對照同一 DOCX 與 PDF 第 13 頁，完整核對題意、分類、數據及獨立驗算解法。 PDF 題目純文字完整：例題8 年貨插畫僅裝飾；隨堂8 的誤掛截圖為題幹與空白框，非必需圖。PDF 下方數學超展開不屬於該題。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 兩枚均勻硬幣的正面次數 0、1、2 的機率為 \\(\\frac14,\\frac12,\\frac14\\)。\\(E(X)=1,\\operatorname{Var}(X)=\\frac12,\\sigma(X)=\\frac{\\sqrt2}{2}\\)。\n(2) \\(Y=200X+100(2-X)=100X+200\\)，故 \\(a=100,b=200\\)。\n(3) \\(E(Y)=100E(X)+200=300\\) 元，\\(\\sigma(Y)=|100|\\sigma(X)=50\\sqrt2\\) 元。",
+            "previous_sha256": "fc27f89d50730405de7c916cb91cb3e68d3c9ea56c2874086014267e688188c8",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "某年貨大街的店家辦理丟硬幣送紅包的活動：顧客同時丟兩枚均勻的硬幣一次，每出現一枚正面可得紅包 \\(200\\) 元，每出現一枚反面可得紅包 \\(100\\) 元。設隨機變數X表示正面出現的枚數；Y表示所得的金額。\n(1) 求X的期望值 \\(E\\left ( { X } \\right )\\) 與標準差 \\(\\sigma \\left ( { X } \\right )\\)。\n(2) 已知X與Y的關係可表示成 \\(Y=aX+b\\)，求 \\(a,\\ b\\) 的值。\n(3) 利用(1)與(2)，求Y的期望值 \\(E\\left ( { Y } \\right )\\) 與標準差 \\(\\sigma \\left ( { Y } \\right )\\)。",
+          "misattributed_pictures": [
+            "e1f772f88965087c093931d285cbf5571801794172a519a763719f607d501ca5"
+          ]
+        },
+        "隨堂練習4": {
+          "page": 7,
+          "stem_sha256": "183301374804f505166ce47a23bb22574c90ab69c51e2064b713c36283131cff",
+          "why": "對照同一 DOCX 與 PDF 第 7 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "抽兩顆的取法數為 \\(\\binom82=28\\)。抽 0、1、2 顆杏仁的機率分別為 \\(\\frac{\\binom52}{28}=\\frac5{14},\\ \\frac{3\\cdot5}{28}=\\frac{15}{28},\\ \\frac{\\binom32}{28}=\\frac3{28}\\)。故 \\(E(X)=0+\\frac{15}{28}+2\\cdot\\frac3{28}=\\frac34\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4"
+        },
+        "隨堂練習5": {
+          "page": 8,
+          "stem_sha256": "411793584a91c24679a1c85e2b8c2b5425fb190760898dd776ff76d77c3f9a59",
+          "why": "對照同一 DOCX 與 PDF 第 8 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "出現 1、2、3 點的機率為 \\(\\frac36\\)，4、5 點為 \\(\\frac26\\)，6 點為 \\(\\frac16\\)。由 \\(200\\cdot\\frac36+500\\cdot\\frac26+k\\cdot\\frac16=400\\)，得 \\(600+1000+k=2400\\)，故 \\(k=800\\) 元。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題5"
+        },
+        "隨堂練習6": {
+          "page": 10,
+          "stem_sha256": "18a1cb7e0d11a0fe7ce4e76edea931d5254f854bcdeeef77c37e3bee4baa7ca2",
+          "why": "對照同一 DOCX 與 PDF 第 10 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "總球數 \\(1+2+3+4=10\\)，故 \\(E(X)=\\frac{5+2\\cdot6+3\\cdot7+4\\cdot8}{10}=7\\)。\\(\\operatorname{Var}(X)=\\frac{1(5-7)^2+2(6-7)^2+3(7-7)^2+4(8-7)^2}{10}=1\\)，標準差為 1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6"
+        },
+        "隨堂練習7": {
+          "page": 12,
+          "stem_sha256": "87888e6d344ed209b849af5391dc9229ae249babf006cee053ccc8ef8819aa9e",
+          "why": "對照同一 DOCX 與 PDF 第 12 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "任取兩顆共有六種等可能組合。最大號碼 2、3、4 分別有 1、2、3 種組合。\\(E(X)=\\frac{2+6+12}{6}=\\frac{10}{3}\\)，\\(E(X^2)=\\frac{4+18+48}{6}=\\frac{35}{3}\\)，故 \\(\\operatorname{Var}(X)=\\frac{35}{3}-\\frac{100}{9}=\\frac59\\)，標準差為 \\(\\frac{\\sqrt5}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7"
+        },
+        "隨堂練習8": {
+          "page": 15,
+          "stem_sha256": "d5e01febcab91fb130bdaf31f4ea459e291577f1734bab03939c4a6c52904602",
+          "why": "對照同一 DOCX 與 PDF 第 15 頁，完整核對題意、分類、數據及獨立驗算解法。 PDF 題目純文字完整：例題8 年貨插畫僅裝飾；隨堂8 的誤掛截圖為題幹與空白框，非必需圖。PDF 下方數學超展開不屬於該題。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "\\(E(-2X+3)=-2E(X)+3=47\\)，所以 \\(E(X)=-22\\)。由 \\(\\operatorname{Var}(-2X+3)=4\\operatorname{Var}(X)=196\\)，得 \\(\\operatorname{Var}(X)=49\\)，故 \\(\\sigma(X)=7\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8",
+          "misattributed_pictures": [
+            "54e4782765165fc934129bebab69d2721e415d11db6fa40832f5e0c7bcf35abb"
+          ],
+          "misattributed_pdf_assets": [
+            "2885e5db3daacea18c7789fb366f871c2ff13d7f151fc66470603bf701a52350"
+          ]
+        },
+        "1習題 觀念澄清3": {
+          "page": 16,
+          "stem_sha256": "9eb9a0e4d1a8267adbb60d9ba0f4a3a8c690e68cbc33af7c44a69056869d8a78",
+          "why": "對照同一 DOCX 與 PDF 第 16 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "錯。\\(E(Y)=-2E(X)+3=-2\\cdot2+3=-1\\)，不是 -4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "對",
+              "錯"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "1習題 基礎題4": {
+          "page": 17,
+          "stem_sha256": "de02facd0eec21f7638ca5bf51f6a85fe0fb0d36d35a38bd88aae60801da82a4",
+          "why": "對照同一 DOCX 與 PDF 第 17 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "設兩次是否擲到 6 點的指示變數為 \\(I_1,I_2\\)。\\(X=I_1+I_2\\)，故 \\(E(X)=\\frac16+\\frac16=\\frac13\\)。亦可用分布 0、1、2 的機率 \\(\\frac{25}{36},\\frac{10}{36},\\frac1{36}\\) 計算。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "1習題 基礎題5": {
+          "page": 17,
+          "stem_sha256": "5e5475463301c398c79d41a19be4463e10a9e5fb00faa471afac9237740bc4a0",
+          "why": "對照同一 DOCX 與 PDF 第 17 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "\\(E(X)=\\frac{500\\cdot2+200\\cdot5+0n}{n+7}=100\\)。因此 \\(2000=100(n+7)\\)，得 \\(n=13\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "1習題 基礎題6": {
+          "page": 18,
+          "stem_sha256": "c40dcb6ecdf709ec74d9483380f11cadcf713bef0919f6381e63dad9b3de0bcc",
+          "why": "對照同一 DOCX 與 PDF 第 18 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "兩枚代幣的總額為 2、6、10 元，機率為 \\(\\frac16,\\frac46,\\frac16\\)。\\(E(X)=\\frac{2+4\\cdot6+10}{6}=6\\)，\\(\\operatorname{Var}(X)=\\frac{16+0+16}{6}=\\frac{16}{3}\\)，故標準差 \\(\\frac{4\\sqrt3}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "1習題 基礎題7": {
+          "page": 18,
+          "stem_sha256": "133ca781bfdac566eb44c90f3184cbcd9b90ead56c45279e6fd47e3dc765efe3",
+          "why": "對照同一 DOCX 與 PDF 第 18 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "耗用次數 X 為 1、2、3 時的機率為 \\(\\frac23,\\frac13\\cdot\\frac23=\\frac29,(\\frac13)^2=\\frac19\\)，最後一項包含第三次的兩種結果。\\(E(X)=\\frac{6+4+3}{9}=\\frac{13}{9}\\)，\\(E(X^2)=\\frac{6+8+9}{9}=\\frac{23}{9}\\)。所以 \\(\\operatorname{Var}(X)=\\frac{23}{9}-(\\frac{13}{9})^2=\\frac{38}{81}\\)，標準差 \\(\\frac{\\sqrt{38}}9\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "1習題 基礎題8": {
+          "page": 18,
+          "stem_sha256": "f6cdf4fb6361895d5dc230ab3daa0afe899fd5397c2bd4a750095fa27f5d5073",
+          "why": "對照同一 DOCX 與 PDF 第 18 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) \\(X=0,1,2\\) 的機率為 \\(\\frac16,\\frac46,\\frac16\\)。\\(E(X)=1,\\operatorname{Var}(X)=\\frac13\\)。\n(2) \\(Y=3X+5\\)。\n(3) \\(E(Y)=3\\cdot1+5=8\\)，\\(\\operatorname{Var}(Y)=9\\cdot\\frac13=3\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "有一粒公正的特製骰子，其六個面分別為0, 1, 1, 1, 1, 2點。今投擲此骰子一次，可得到的金額為點數的 \\(3\\) 倍再加5（元）。設隨機變數X表示擲骰子一次所出現的點數；Y表示擲骰子一次所得到的金額。\n(1) 求X的期望值 \\(E\\left ( { X } \\right )\\) 與變異數 \\({ \\rm{ V } }{ \\rm{ a } }{ \\rm{ r } }\\left ( { X } \\right )\\)。\n(2) 寫出X與Y的關係。\n(3) 求Y的期望值 \\(E\\left ( { Y } \\right )\\) 與變異數 \\({ \\rm{ V } }{ \\rm{ a } }{ \\rm{ r } }\\left ( { Y } \\right )\\)。"
+        },
+        "1習題 進階題9": {
+          "page": 19,
+          "stem_sha256": "7f552e3fdd5a30fdbf3f1ff67b4b68a362b93c11615f47b8cb8cf957d9aabd5f",
+          "why": "對照同一 DOCX 與 PDF 第 19 頁，完整核對題意、分類、數據及獨立驗算解法。 PDF 第19頁機率表 x=0,1,2,3；P=1/4,a,b,1/6，DOCX 既有 array 與來源逐格一致，保留題目內表格。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 機率和為 1，得 \\(a+b=1-\\frac14-\\frac16=\\frac7{12}\\)。期望值為 \\(\\frac43\\)，得 \\(a+2b+\\frac36=\\frac43\\)，也就是 \\(a+2b=\\frac56\\)。相減得 \\(b=\\frac14,\\ a=\\frac13\\)。\n(2) \\(E(X^2)=\\frac13+4\\cdot\\frac14+9\\cdot\\frac16=\\frac{17}{6}\\)。故 \\(\\operatorname{Var}(X)=\\frac{17}{6}-(\\frac43)^2=\\frac{19}{18}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "設隨機變數X的機率分布表如下。\n\\(\\begin{array}{|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 \\\\ \\hline P\\left ( { X=x } \\right ) & \\frac { 1 } { 4 } & a & b & \\frac { 1 } { 6 } \\\\ \\hline \\end{array}\\)\n設X的期望值 \\(E\\left ( { X } \\right )=\\frac { 4 } { 3 }\\)。\n(1) 求實數 \\(a,\\ b\\) 的值。\n(2) 求隨機變數X的變異數 \\({ \\rm{ V } }{ \\rm{ a } }{ \\rm{ r } }\\left ( { X } \\right )\\)。"
+        },
+        "1習題 進階題10": {
+          "page": 19,
+          "stem_sha256": "781d5a5540d92f86911ade2176cb04eae49ede94cf97d178a9803a61d115ee37",
+          "why": "對照同一 DOCX 與 PDF 第 19 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "三個紅包兩兩相加，總額 300、600、700 元，各有相同機率 \\(\\frac13\\)。故 \\(E(X)=\\frac{300+600+700}{3}=\\frac{1600}{3}\\) 元。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "1習題 進階題11": {
+          "page": 20,
+          "stem_sha256": "41f49b7b06370edb625c08cbcb44ff4d34a5b9a940e16971598ecfd86a163a02",
+          "why": "對照同一 DOCX 與 PDF 第 20 頁，完整核對題意、分類、數據及獨立驗算解法。",
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+          "classification_reason": "依實際既有正式課綱 Skill ID，區分離散機率分布與期望值、變異數及標準差。",
+          "detailed_solution_repair": {
+            "text": "(1) 按獨立投籃計算，先 A 再 B，若前兩球皆中則停止，否則再投 B。0分：\\(\\frac34(\\frac13)^2=\\frac1{12}\\)；2分：\\(\\frac34\\cdot2\\cdot\\frac23\\cdot\\frac13=\\frac13\\)；3分：\\(\\frac14(\\frac13)^2=\\frac1{36}\\)；4分：\\(\\frac34(\\frac23)^2=\\frac13\\)；5分：\\(\\frac14\\cdot\\frac23+\\frac14\\cdot\\frac13\\cdot\\frac23=\\frac29\\)。\n(2) \\(P(X>3)=\\frac13+\\frac29=\\frac59\\)。\n(3) \\(E(X)=0\\cdot\\frac1{12}+2\\cdot\\frac13+3\\cdot\\frac1{36}+4\\cdot\\frac13+5\\cdot\\frac29=\\frac{115}{36}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "籃球校隊甄選隊員流程如下：參加者先在A處投第一球，接著在B處投第二球；若這兩球都進球，則停止投籃，否則最後在B處投第三球。已知在A與B兩處每投進一球分別得 \\(3\\) 分與 \\(2\\) 分，且某生在A與B兩處的命中率分別為 \\(\\frac { 1 } { 4 }\\) 與 \\(\\frac { 2 } { 3 }\\)。設隨機變數X表示該生甄選時所得的分數。\n(1) 寫出隨機變數X的機率分布表。\n(2) 求機率 \\(P\\left ( { X>3 } \\right )\\) 的值。\n(3) 求X的期望值。"
+        }
+      }
     }
   ]
 }

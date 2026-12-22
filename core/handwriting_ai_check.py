@@ -310,8 +310,8 @@ def _multi_part_keys(ctx: HandwritingCheckContext) -> list[str]:
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     parts = contract.get("parts")
     keys: list[str] = []
-    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_")) or contract.get("checker_key") in {
-        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker",
+    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_")) or contract.get("checker_key") in {
+        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker",
     }
     if isinstance(parts, list):
         for part in parts:
@@ -1500,6 +1500,80 @@ def _elective_a1_u03_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     return mapped if any(mapped.values()) else None
 
 
+
+def _elective_a2_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
+    """Map only explicitly observed probability-table headings and moment labels.
+    Never infer a missing cell or borrow an answer from the expected solution.
+    """
+    import json
+    if not str(ctx.problem_type_id or "").startswith("elective_a2_u01_") or not keys:
+        return None
+    if isinstance(value, str) and value.strip().startswith("{"):
+        try:
+            decoded = json.loads(value)
+            if isinstance(decoded, dict):
+                value = decoded
+        except (TypeError, ValueError):
+            pass
+    if isinstance(value, dict) and set(map(str, value)) & set(keys):
+        return {key: "" if value.get(key) is None else str(value[key]).strip() for key in keys}
+    text = _elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value, keys))
+    text = text.replace(r"\sigma", "sigma").replace("σ", "sigma")
+    text = text.replace(r"\leq", "<=").replace(r"\geq", ">=").replace("≤", "<=").replace("≥", ">=")
+    text = re.sub(r"\\(?:operatorname|mathrm|text)\{(Var|E|P|sigma)\}", r"\1", text)
+    text = text.replace("：", ":").replace("，", ",").replace("；", ";")
+    mapped = dict.fromkeys(keys, "")
+    def trim(v: str) -> str:
+        return v.strip(" \t\r\n,;。")
+    def assign(key, answer):
+        if key in mapped and not mapped[key]:
+            mapped[key] = trim(answer)
+    # Table OCR commonly transcribes two explicitly labelled rows, x and P,
+    # followed by numbered probability/expectation. Respect their paired order.
+    nx = len([key for key in keys if re.fullmatch(r"x\d+", key)])
+    if nx and all(f"p{i}" in keys for i in range(1, nx+1)):
+        xhead = re.search(r"(?i)(?<![A-Za-z])x\s*[:=]\s*", text)
+        phead = re.search(r"(?i)(?<![A-Za-z])P(?:\s*\(\s*X\s*=\s*x\s*\))?\s*[:=]\s*", text)
+        if xhead and phead and xhead.end() <= phead.start():
+            xs = [trim(v) for v in text[xhead.end():phead.start()].split(",") if trim(v)]
+            stop = re.search(r"(?:[;,\n]\s*)?\(\s*[23]\s*\)|[;,\n]\s*(?=P\s*\(|E\s*\()", text[phead.end():])
+            end = phead.end() + stop.start() if stop else len(text)
+            ps = [trim(v) for v in text[phead.end():end].split(",") if trim(v)]
+            if len(xs) == nx:
+                for i, v in enumerate(xs, 1): assign(f"x{i}", v)
+            if len(ps) == nx:
+                for i, v in enumerate(ps, 1): assign(f"p{i}", v)
+        # Alternative explicit indexed notation, no positional guessing.
+        for match in re.finditer(r"(?i)(?<![A-Za-z0-9])([xp])\s*_?\s*(\d+)\s*[:=]\s*([^,;\n]+)", text):
+            assign(match[1].lower()+match[2], match[3])
+        prob = re.search(r"(?i)P\s*\(\s*X\s*(?:<=|>=|<|>)\s*[^)]*\)\s*[:=]\s*([^,;\n]+?)(?=\s*\(\s*3\s*\)|[,;\n]|$)", text)
+        if prob: assign("prob", prob[1])
+        ex = re.search(r"(?i)E\s*\(\s*X\s*\)\s*[:=]\s*([^,;\n]+)", text)
+        if ex: assign("e", ex[1])
+        return mapped
+
+    # Match full mathematical labels before splitting so Var(X) never consumes
+    # sigma(X)'s value.  At most one explicit observed value per key.
+    labels = r"(?i)(?<![A-Za-z])(?P<name>Var|sigma|E)\s*\(\s*(?P<var>[XY])\s*\)\s*[:=]\s*"
+    hits=list(re.finditer(labels,text))
+    for i,hit in enumerate(hits):
+        name=hit["name"].lower();var=hit["var"].lower()
+        root={"var":"v","sigma":"s","e":"e"}[name]
+        key=root+var if root+var in mapped else root if var=="x" else ""
+        end=hits[i+1].start() if i+1<len(hits) else len(text)
+        raw=text[hit.end():end]
+        # Stop before other explicitly labelled outputs or subpart boundaries.
+        raw=re.split(r"[,;\n]\s*(?:[abnk]\s*[:=]|[yY]\s*=)|\(\s*[123]\s*\)",raw,maxsplit=1)[0]
+        assign(key,raw)
+    if hits:
+        for match in re.finditer(r"(?i)(?<![A-Za-z])([abnk])\s*[:=]\s*([^,;\n]+)",text):
+            assign(match[1].lower(),re.split(r"\(\s*[123]\s*\)",match[2],maxsplit=1)[0])
+        relation=re.search(r"(?i)(?<![A-Za-z])Y\s*=\s*([^,;\n]+)",text)
+        if relation:assign("rel","y="+re.split(r"\(\s*[123]\s*\)",relation[1],maxsplit=1)[0])
+        return mapped
+    return None
+
+
 def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
     """Map labelled or line-by-line handwriting onto elective A upper unit 4 fields.
 
@@ -1508,9 +1582,9 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     """
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     elective = (
-        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_"))
-        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker"}
-        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker"}
+        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_"))
+        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker"}
     )
     if not elective or not keys:
         return None
@@ -1533,7 +1607,7 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     if not text.strip():
         return None
     labels = {str(part.get("key")): str(part.get("label") or "") for part in parts}
-    if str(ctx.problem_type_id or "").startswith("elective_a1_u06_"):
+    if str(ctx.problem_type_id or "").startswith(("elective_a1_u06_", "elective_a2_u01_")):
         labels = {key: _elective_a1_u01_plain(label) for key, label in labels.items()}
     checkers = {str(part.get("key")): str(part.get("checker") or "") for part in parts}
     mapped = dict.fromkeys(keys, "")
@@ -1723,6 +1797,9 @@ def normalize_multi_part_handwriting_answer(
     if elective_u03_mapped is not None:
         # Line equations are the answer, so the leading "y=" must stay.
         return dict(elective_u03_mapped)
+    elective_a2_mapped = _elective_a2_u01_handwriting(value, keys, ctx)
+    if elective_a2_mapped is not None:
+        return dict(elective_a2_mapped)
     elective_u04_mapped = _elective_a1_u04_handwriting(value, keys, ctx)
     if elective_u04_mapped is not None:
         return dict(elective_u04_mapped)
