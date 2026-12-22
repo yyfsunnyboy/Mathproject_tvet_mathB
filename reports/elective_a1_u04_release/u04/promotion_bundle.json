@@ -1,0 +1,1573 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a1_u04_function_properties",
+  "proposal_revision": "dcddf1afb6f48ed3001b61fa2009b38f9a7df2b85ca979a2f051962d73d08fd9",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "dcddf1afb6f48ed3001b61fa2009b38f9a7df2b85ca979a2f051962d73d08fd9",
+    "reviewed_candidate_commit": "cfd760aa8376dd79bfdcda844b9877d5a6dc6ca3",
+    "approved_at": "2026-12-23T02:54:30.331664+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "07dd0df46e92410f72b253f55c4c9fab8479bffe0ebac2f258d8862894ff38af",
+    "approval_scope": "使用者葉士瑋授權後續各單元驗收無問題後由 Dot 自主合併上線；本 U4 驗收是代理判斷，不代表使用者逐題親自審閱。54 sources、11 figures、20 formal target ID rebindings verified; 1080 variants × correct/wrong/missing = 3240 pass, isolated student suite 23 pass/2 not-yet-released skips; selected common regression 295 pass, 5 documented pre-existing failures, 7 skips. Rehearsal READY, other textbooks and student hashes unchanged. Formal import still must match all anchors before deployment. 實際正式匯入後，觀念澄清5由AI誤分至最佳化，依二階導數極大判別人工修正1筆；其他資料與學生雜湊完全不變。27筆演練ID重新依正式anchor定位。所有原始答案和圖檔雜湊仍相同。",
+    "formal_target_anchor_map_sha256": "4737be324dace5b84425ebe5ff8af961e54f12803875d6342de526b0f52ac6c5"
+  },
+  "domain_key": "general_high.elective_a1_function_properties",
+  "package_name": "elective_a1_u04_function_properties",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "f9d1bb65e2e3bf01a3ec1cc12b7ef39bdb6c44fd41ac6eab16222e01364d7eb4",
+    "candidates/__init__.py": "c88372d46c697c4028f18844ef9ab5fff143d26559c4e565943a8002ca09d11f",
+    "candidates/binding.py": "88d4b45ea9dd2cb0b57dd00c69fda5fb52d520902730141bc157f0128e7075e2",
+    "candidates/checkers.py": "96d8c90bde1c6b1ad4d6741a1827798a24f35fcb0aa9a8c1c6011e7f0558a648",
+    "candidates/source_contracts.py": "92f579bb0d337a6ad2637819df82b0d860a75968a6df45e340b65732f9d66e3c",
+    "domain.py": "c972bc73976d1c28ee4465d635c34030741486243f9f9f75069eb556d0f5eb92",
+    "figures/2102311-1.png": "53c7afb6442eb5e8c1a4377dea43ed9e6f3f3e4f912f5a96f4bb10268de8aaea",
+    "figures/2102325-1.png": "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a",
+    "figures/2102326-1.png": "aabd88abbfac29d78cf065f74adf2acc36c35f1054575ea859455fa2365c9ee2",
+    "figures/2102327-1.png": "30295153bf60d73114bd1099a63ef61de1ab020739efc664f375f35350ed8e00",
+    "figures/2102328-1.png": "a210967056ca655f15f2230ebc5c072fe18fd7338c1dc01935ec8b621021acff",
+    "figures/2102329-1.png": "4497882a91b154019a797567b10215079a9351b616802b7ee28085f9f4ee3a3e",
+    "figures/2102330-1.png": "5418c9ed676079233fc7341d9ae1588493d41b99f4ca97a7ad7513c3e8ddaeff",
+    "figures/2102333-1.png": "d4d84de991fb7829aeba93b33120b0775ca6bf78516fbdff900706002849e622",
+    "figures/2102335-1.png": "76ba15e28bb0465f7d0f3a8cbdab7e91fa5b011b52746cf1b86e6eb447ad7ed8",
+    "figures/2102336-1.png": "662c7c4694c19e47d633da4e51277374e65e6b3cd4de19a571cc94cb6c916710",
+    "figures/2102336-2.png": "9f96a2148dd7fd9359f18ad8c2ffce9fda76c197077dfd4a61f6b3e859982c9a",
+    "verified-stage1.json": "b6a36d0c9c78a70215a8619ede6660300fd40e124bcf7ee22408062ba5892550",
+    "verified_source_pins.json": "c34e39d84d30d391fe9499d0ad8ecbc30747e97a4805b77c2dcf770538ac2430"
+  },
+  "operations": {
+    "elective_a1_u04_cubic_monotonic_intervals": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_cubic_monotonic_intervals"
+      ]
+    },
+    "elective_a1_u04_quartic_repeated_root_monotonic_intervals": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_quartic_repeated_root_monotonic_intervals"
+      ]
+    },
+    "elective_a1_u04_concavity_intervals": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_concavity_intervals"
+      ]
+    },
+    "elective_a1_u04_concavity_and_inflection": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_concavity_and_inflection"
+      ]
+    },
+    "elective_a1_u04_inflection_coefficients": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_inflection_coefficients"
+      ]
+    },
+    "elective_a1_u04_plot_cubic_with_extrema": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_plot_cubic_with_extrema"
+      ]
+    },
+    "elective_a1_u04_plot_quartic": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_plot_quartic"
+      ]
+    },
+    "elective_a1_u04_plot_monotone_cubic": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_plot_monotone_cubic"
+      ]
+    },
+    "elective_a1_u04_graph_extrema_on_closed_interval": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_graph_extrema_on_closed_interval"
+      ]
+    },
+    "elective_a1_u04_local_extrema": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_local_extrema"
+      ]
+    },
+    "elective_a1_u04_closed_interval_maximum_minimum": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_closed_interval_maximum_minimum"
+      ]
+    },
+    "elective_a1_u04_extrema_with_stationary_non_extremum": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_extrema_with_stationary_non_extremum"
+      ]
+    },
+    "elective_a1_u04_function_from_extrema": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_function_from_extrema"
+      ]
+    },
+    "elective_a1_u04_maximum_box_volume": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_maximum_box_volume"
+      ]
+    },
+    "elective_a1_u04_maximum_area_under_parabola": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_maximum_area_under_parabola"
+      ]
+    },
+    "elective_a1_u04_flight_path_cubic": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_flight_path_cubic"
+      ]
+    },
+    "elective_a1_u04_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_tf1"
+      ]
+    },
+    "elective_a1_u04_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_tf2"
+      ]
+    },
+    "elective_a1_u04_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_tf3"
+      ]
+    },
+    "elective_a1_u04_tf4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_tf4"
+      ]
+    },
+    "elective_a1_u04_tf5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_tf5"
+      ]
+    },
+    "elective_a1_u04_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic1"
+      ]
+    },
+    "elective_a1_u04_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic2"
+      ]
+    },
+    "elective_a1_u04_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic3"
+      ]
+    },
+    "elective_a1_u04_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic4"
+      ]
+    },
+    "elective_a1_u04_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic5"
+      ]
+    },
+    "elective_a1_u04_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic6"
+      ]
+    },
+    "elective_a1_u04_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic7"
+      ]
+    },
+    "elective_a1_u04_basic8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic8"
+      ]
+    },
+    "elective_a1_u04_basic9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic9"
+      ]
+    },
+    "elective_a1_u04_basic10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_basic10"
+      ]
+    },
+    "elective_a1_u04_adv11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_adv11"
+      ]
+    },
+    "elective_a1_u04_adv12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_adv12"
+      ]
+    },
+    "elective_a1_u04_adv13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_adv13"
+      ]
+    },
+    "elective_a1_u04_adv14": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_adv14"
+      ]
+    },
+    "elective_a1_u04_adv15": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_adv15"
+      ]
+    },
+    "elective_a1_u04_adv16": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u04_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u04_adv16"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a1_u04_cubic_monotonic_intervals": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102283,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102283,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102285,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102285,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      }
+    ],
+    "elective_a1_u04_quartic_repeated_root_monotonic_intervals": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102284,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102284,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102286,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102286,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      }
+    ],
+    "elective_a1_u04_concavity_intervals": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102290,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102290,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102293,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102293,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_concavity_and_inflection": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102291,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102291,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102294,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102294,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_inflection_coefficients": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102292,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102292,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102295,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102295,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_plot_cubic_with_extrema": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102298,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102298,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102301,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102301,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_plot_quartic": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102299,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102299,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102302,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102302,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_plot_monotone_cubic": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102300,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102300,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102303,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102303,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_graph_extrema_on_closed_interval": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102311,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102311,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_local_extrema": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102306,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102306,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102312,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102312,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102308,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102308,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102314,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102314,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_closed_interval_maximum_minimum": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102307,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102307,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102313,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102313,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_extrema_with_stationary_non_extremum": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102309,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102309,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102315,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102315,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_function_from_extrema": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102310,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102310,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102316,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102316,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_maximum_box_volume": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102325,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102325,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102328,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102328,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_maximum_area_under_parabola": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102326,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102326,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102329,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102329,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_flight_path_cubic": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102327,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102327,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102330,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102330,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102287,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102287,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102296,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102296,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102304,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102304,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_tf4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102317,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102317,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_tf5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102331,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102331,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102288,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102288,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      }
+    ],
+    "elective_a1_u04_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102289,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102289,
+          "skill_id": "gh_FunctionIncreaseAndDecrease"
+        }
+      }
+    ],
+    "elective_a1_u04_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102297,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102297,
+          "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102305,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102305,
+          "skill_id": "gh_PlottingPolynomialFunctionGraphs"
+        }
+      }
+    ],
+    "elective_a1_u04_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102318,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102318,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102319,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102319,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102320,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102320,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_basic8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102321,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102321,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_basic9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102332,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102332,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_basic10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102333,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102333,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_adv11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102322,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102322,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_adv12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102323,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102323,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_adv13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102324,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102324,
+          "skill_id": "gh_ExtremaOfPolynomialFunctions"
+        }
+      }
+    ],
+    "elective_a1_u04_adv14": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102334,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102334,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_adv15": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102335,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102335,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ],
+    "elective_a1_u04_adv16": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102336,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102336,
+          "skill_id": "gh_OptimizationProblems"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a1_u04_cubic_monotonic_intervals",
+    "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+    "elective_a1_u04_concavity_intervals",
+    "elective_a1_u04_concavity_and_inflection",
+    "elective_a1_u04_inflection_coefficients",
+    "elective_a1_u04_plot_cubic_with_extrema",
+    "elective_a1_u04_plot_quartic",
+    "elective_a1_u04_plot_monotone_cubic",
+    "elective_a1_u04_graph_extrema_on_closed_interval",
+    "elective_a1_u04_local_extrema",
+    "elective_a1_u04_closed_interval_maximum_minimum",
+    "elective_a1_u04_extrema_with_stationary_non_extremum",
+    "elective_a1_u04_function_from_extrema",
+    "elective_a1_u04_maximum_box_volume",
+    "elective_a1_u04_maximum_area_under_parabola",
+    "elective_a1_u04_flight_path_cubic",
+    "elective_a1_u04_tf1",
+    "elective_a1_u04_tf2",
+    "elective_a1_u04_tf3",
+    "elective_a1_u04_tf4",
+    "elective_a1_u04_tf5",
+    "elective_a1_u04_basic1",
+    "elective_a1_u04_basic2",
+    "elective_a1_u04_basic3",
+    "elective_a1_u04_basic4",
+    "elective_a1_u04_basic5",
+    "elective_a1_u04_basic6",
+    "elective_a1_u04_basic7",
+    "elective_a1_u04_basic8",
+    "elective_a1_u04_basic9",
+    "elective_a1_u04_basic10",
+    "elective_a1_u04_adv11",
+    "elective_a1_u04_adv12",
+    "elective_a1_u04_adv13",
+    "elective_a1_u04_adv14",
+    "elective_a1_u04_adv15",
+    "elective_a1_u04_adv16"
+  ],
+  "skill_bindings": {
+    "gh_FunctionIncreaseAndDecrease": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u04_cubic_monotonic_intervals",
+        "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+        "elective_a1_u04_basic1",
+        "elective_a1_u04_basic2"
+      ]
+    },
+    "gh_ConcavityAndInflectionPointsOfFunctionGraphs": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u04_concavity_intervals",
+        "elective_a1_u04_concavity_and_inflection",
+        "elective_a1_u04_inflection_coefficients",
+        "elective_a1_u04_tf1",
+        "elective_a1_u04_basic3"
+      ]
+    },
+    "gh_PlottingPolynomialFunctionGraphs": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u04_plot_cubic_with_extrema",
+        "elective_a1_u04_plot_quartic",
+        "elective_a1_u04_plot_monotone_cubic",
+        "elective_a1_u04_basic4"
+      ]
+    },
+    "gh_ExtremaOfPolynomialFunctions": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u04_graph_extrema_on_closed_interval",
+        "elective_a1_u04_local_extrema",
+        "elective_a1_u04_closed_interval_maximum_minimum",
+        "elective_a1_u04_extrema_with_stationary_non_extremum",
+        "elective_a1_u04_function_from_extrema",
+        "elective_a1_u04_tf2",
+        "elective_a1_u04_tf3",
+        "elective_a1_u04_tf4",
+        "elective_a1_u04_tf5",
+        "elective_a1_u04_basic5",
+        "elective_a1_u04_basic6",
+        "elective_a1_u04_basic7",
+        "elective_a1_u04_basic8",
+        "elective_a1_u04_adv11",
+        "elective_a1_u04_adv12",
+        "elective_a1_u04_adv13"
+      ]
+    },
+    "gh_OptimizationProblems": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u04_maximum_box_volume",
+        "elective_a1_u04_maximum_area_under_parabola",
+        "elective_a1_u04_flight_path_cubic",
+        "elective_a1_u04_basic9",
+        "elective_a1_u04_basic10",
+        "elective_a1_u04_adv14",
+        "elective_a1_u04_adv15",
+        "elective_a1_u04_adv16"
+      ]
+    }
+  }
+}

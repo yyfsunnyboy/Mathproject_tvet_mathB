@@ -1,0 +1,617 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+    "source": "例題1",
+    "isolated_id": 2102283,
+    "rehearsal_id": 2102283,
+    "formal_id": 2102283,
+    "stem_sha256": "732a9192f729bd339447c91421501ac77148132baee4b07120c0324ffda28bfb",
+    "solution_sha256": "804c963d98e125540fabe46fb9cf61552bb0f093b9fe8b3aea79f3600c72edf7",
+    "skill_id": "gh_FunctionIncreaseAndDecrease",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+    "source": "隨堂練習1",
+    "isolated_id": 2102285,
+    "rehearsal_id": 2102285,
+    "formal_id": 2102285,
+    "stem_sha256": "c18d9ef25952a8f865a25a7983400b10b95212356bb9e2788283f823114f94c4",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_FunctionIncreaseAndDecrease",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_002_003",
+    "source": "例題2",
+    "isolated_id": 2102284,
+    "rehearsal_id": 2102284,
+    "formal_id": 2102284,
+    "stem_sha256": "c6bfda3b6ec97f8a60b4d7f8fd688b424a1cd91801f28d0839cab3103ff5373c",
+    "solution_sha256": "f9d6c85ce59a6bd3186aaef662d3631c59b732cc7f645a0d7d2571f0a8c99bac",
+    "skill_id": "gh_FunctionIncreaseAndDecrease",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_004",
+    "source": "隨堂練習2",
+    "isolated_id": 2102286,
+    "rehearsal_id": 2102286,
+    "formal_id": 2102286,
+    "stem_sha256": "0f1ba1fb80b5169dae17e585c43268e526493079f28123fb25a1b75c2d51e101",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_FunctionIncreaseAndDecrease",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_003_005",
+    "source": "例題3",
+    "isolated_id": 2102290,
+    "rehearsal_id": 2102290,
+    "formal_id": 2102290,
+    "stem_sha256": "79e6b6099bfba441580c1155ccf7e259d0b4b4a2f6fc434193c91568553091c9",
+    "solution_sha256": "8c705dd39dbba0b0d3cf1194caf098cf43196d223e65d821a6311352bd2aa7d0",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_006",
+    "source": "隨堂練習3",
+    "isolated_id": 2102293,
+    "rehearsal_id": 2102293,
+    "formal_id": 2102293,
+    "stem_sha256": "24a30690e96e6b3ffa9cb4849e613e441d8a07191e550331c3b68b8c379143f5",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_004_007",
+    "source": "例題4",
+    "isolated_id": 2102291,
+    "rehearsal_id": 2102291,
+    "formal_id": 2102291,
+    "stem_sha256": "4e34f9790691d6f8600ec777a485ac359c018b67d692d6c4b8e2f092baaf7051",
+    "solution_sha256": "9ffc585dd2089d02348e838cee21ee6eadcae62a5ff82c6c21cd29da40385407",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
+    "source": "隨堂練習4",
+    "isolated_id": 2102294,
+    "rehearsal_id": 2102294,
+    "formal_id": 2102294,
+    "stem_sha256": "7321dfddb530b9c6275f6e8e0b14581a66d251bdf54fb2d9b5362308da9d217c",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_005_009",
+    "source": "例題5",
+    "isolated_id": 2102292,
+    "rehearsal_id": 2102292,
+    "formal_id": 2102292,
+    "stem_sha256": "f64651611b7627cf102f5a558e0203d8e64448f67fc3bae1528d9055ba44477a",
+    "solution_sha256": "e4d393efa6ab47d53c3f77de227aecc55648cdddd18e8a69bd81c1e56dc8e06c",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
+    "source": "隨堂練習5",
+    "isolated_id": 2102295,
+    "rehearsal_id": 2102295,
+    "formal_id": 2102295,
+    "stem_sha256": "fbc5351e74213bcb03184d888e5e6472d84f44700ce8ad7fe5c3ac00d05aa2b7",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_006_011",
+    "source": "例題6",
+    "isolated_id": 2102299,
+    "rehearsal_id": 2102298,
+    "formal_id": 2102298,
+    "stem_sha256": "65081debfb5df5fd729ec97a9393546d58a6fc52a203db450592c5f50c8a2a3e",
+    "solution_sha256": "3098200098e24ffe11d6cf975657eaa014eb4c6681dcadbe72b5530c0e152545",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
+    "source": "隨堂練習6",
+    "isolated_id": 2102302,
+    "rehearsal_id": 2102301,
+    "formal_id": 2102301,
+    "stem_sha256": "59947e40110b8371cf66c883a53a36e5948504f62278944caa1010a4dc97984f",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_007_013",
+    "source": "例題7",
+    "isolated_id": 2102300,
+    "rehearsal_id": 2102299,
+    "formal_id": 2102299,
+    "stem_sha256": "e0b15ce80bdae40e06ba2b841986f331d5601305e2f12befbfea17e94888fa07",
+    "solution_sha256": "588c708679923c108c0350f47a1b4e0ee1703c9d9f5740b862f6130035641f1e",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
+    "source": "隨堂練習7",
+    "isolated_id": 2102303,
+    "rehearsal_id": 2102302,
+    "formal_id": 2102302,
+    "stem_sha256": "d8380165efbbf4c55bb1a69236d02f40c1c181b0dfb8ef1bdbb3f825069ab60c",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_008_015",
+    "source": "例題8",
+    "isolated_id": 2102301,
+    "rehearsal_id": 2102300,
+    "formal_id": 2102300,
+    "stem_sha256": "3200c65ce4f15ee87b29d7b3c972624f7065287685fa9803cc7cf445d663ebc3",
+    "solution_sha256": "8d2a3f9cefa5433f95ecd27b7d91fc3410b4717763156488ea4341e409b6862d",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
+    "source": "隨堂練習8",
+    "isolated_id": 2102304,
+    "rehearsal_id": 2102303,
+    "formal_id": 2102303,
+    "stem_sha256": "98108fdb4c8afba77743a96ea0e982fee8999621ad9ad0230604c2f36ec89ca0",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_017",
+    "source": "隨堂練習9",
+    "isolated_id": 2102311,
+    "rehearsal_id": 2102310,
+    "formal_id": 2102311,
+    "stem_sha256": "0dc2a018eca326f8cd69477df8a639b59e454f42cd92aebaac0b69b44fd6d1e1",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": [
+      "53c7afb6442eb5e8c1a4377dea43ed9e6f3f3e4f912f5a96f4bb10268de8aaea"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_009_018",
+    "source": "例題9",
+    "isolated_id": 2102306,
+    "rehearsal_id": 2102305,
+    "formal_id": 2102306,
+    "stem_sha256": "133fbd864931199894242d518a670090e23d7a7f5c1b8b8d96a605c00de6cd22",
+    "solution_sha256": "5ae0e14fb63647ba36c9061bbf56e1fb10603faf58b2435a16b15702ba74cf68",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_019",
+    "source": "隨堂練習10",
+    "isolated_id": 2102312,
+    "rehearsal_id": 2102311,
+    "formal_id": 2102312,
+    "stem_sha256": "d59ab1576330c4846402a27e61ad42c525186cd8219d0af2099925f7f7673397",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_010_020",
+    "source": "例題10",
+    "isolated_id": 2102307,
+    "rehearsal_id": 2102306,
+    "formal_id": 2102307,
+    "stem_sha256": "3b05990d6bf3270f72f45369201739740e8236fe54d4b7a50be34dbf644c77b4",
+    "solution_sha256": "f8c49ec20ed867a621965b20274fb4da0863e13c00f26fa2823435707bb19f74",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_021",
+    "source": "隨堂練習11",
+    "isolated_id": 2102313,
+    "rehearsal_id": 2102312,
+    "formal_id": 2102313,
+    "stem_sha256": "8fe348a36b6da363a8d78eb4251112287c33731c4351901f916078c80ab82afd",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_011_022",
+    "source": "例題11",
+    "isolated_id": 2102308,
+    "rehearsal_id": 2102307,
+    "formal_id": 2102308,
+    "stem_sha256": "5a63a07c3823040b3d3552fcbb48f5c58324440dee3df9f444bbddcf8f616f0c",
+    "solution_sha256": "4c0ac7a3f2866ad83a30d22333ef25c418a3e4ff866e61bd1da29a031cfce13b",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_023",
+    "source": "隨堂練習12",
+    "isolated_id": 2102314,
+    "rehearsal_id": 2102313,
+    "formal_id": 2102314,
+    "stem_sha256": "adc7c93a5d7fbb953a2bd4fc1617e602f6c761c8d3565844b78ae357aca2803e",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_012_024",
+    "source": "例題12",
+    "isolated_id": 2102309,
+    "rehearsal_id": 2102308,
+    "formal_id": 2102309,
+    "stem_sha256": "cf52b441d3f8544ceacefa58b5e8199300d6300658d590c7296d7dc89da9309b",
+    "solution_sha256": "01115142bf112bfcca963c523ca1a8fa46718caef61ae7dfd0e9d66b5e013c2f",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_025",
+    "source": "隨堂練習13",
+    "isolated_id": 2102315,
+    "rehearsal_id": 2102314,
+    "formal_id": 2102315,
+    "stem_sha256": "116a28e9be41a7aca521f69701c1cfeea71914442bc93ba9458bea8670a2777b",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_013_026",
+    "source": "例題13",
+    "isolated_id": 2102310,
+    "rehearsal_id": 2102309,
+    "formal_id": 2102310,
+    "stem_sha256": "33e39215257c431dfab452899a9f7a594208cabd71d79bf008638e1b5d925569",
+    "solution_sha256": "44cc484589b37989ff74e69e6e3baf94bd24cf9211a932e5916d6f2ef2f32701",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_027",
+    "source": "隨堂練習14",
+    "isolated_id": 2102316,
+    "rehearsal_id": 2102315,
+    "formal_id": 2102316,
+    "stem_sha256": "770c3c124327febdb3752336fc7f730a7d4728f8ad79a87d07a564240d6673b2",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_014_028",
+    "source": "例題14",
+    "isolated_id": 2102326,
+    "rehearsal_id": 2102326,
+    "formal_id": 2102325,
+    "stem_sha256": "bb847a3d88ade6d5b95a89c1769eca750b69a9887e5cf203bdcd6cdb6dccfbad",
+    "solution_sha256": "e0957b15f92c32a79f22a0657bb6702522cf39c823402b3d4f22bbf4d22f6176",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_029",
+    "source": "隨堂練習15",
+    "isolated_id": 2102329,
+    "rehearsal_id": 2102329,
+    "formal_id": 2102328,
+    "stem_sha256": "316791b6152ff59b02f257679daf3cae1117b007c06791b2bcf48d2153b1d62d",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "a210967056ca655f15f2230ebc5c072fe18fd7338c1dc01935ec8b621021acff"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_015_030",
+    "source": "例題15",
+    "isolated_id": 2102327,
+    "rehearsal_id": 2102327,
+    "formal_id": 2102326,
+    "stem_sha256": "ec26438dde0050c798e03bb312a921613abee49781da10d6be9fc8ef26ab5264",
+    "solution_sha256": "e4e4deb15ce06ece5c2b54dfd2d8df1272e606673ef06e01b96f57cd3ed646e2",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "aabd88abbfac29d78cf065f74adf2acc36c35f1054575ea859455fa2365c9ee2"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_031",
+    "source": "隨堂練習16",
+    "isolated_id": 2102330,
+    "rehearsal_id": 2102330,
+    "formal_id": 2102329,
+    "stem_sha256": "dcb6e8136570c7d983055f77678f93a3a440b6821386879e5326e565fcde5e36",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "4497882a91b154019a797567b10215079a9351b616802b7ee28085f9f4ee3a3e"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_016_032",
+    "source": "例題16",
+    "isolated_id": 2102328,
+    "rehearsal_id": 2102328,
+    "formal_id": 2102327,
+    "stem_sha256": "ed6e17d8365d8338baedca10fbed61a98d534204242587f214c8a32b9842e28a",
+    "solution_sha256": "4e7574842766926f1e623da0be602c9ff2cd07883c9f571def2dc74e99ff999e",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "30295153bf60d73114bd1099a63ef61de1ab020739efc664f375f35350ed8e00"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_033",
+    "source": "隨堂練習17",
+    "isolated_id": 2102331,
+    "rehearsal_id": 2102331,
+    "formal_id": 2102330,
+    "stem_sha256": "1f6c31ef4346a8802639c9569aa11c8af48dd132d158debc6cd530a571c4bfc7",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "5418c9ed676079233fc7341d9ae1588493d41b99f4ca97a7ad7513c3e8ddaeff"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_001_034",
+    "source": "4習題 觀念澄清1",
+    "isolated_id": 2102287,
+    "rehearsal_id": 2102287,
+    "formal_id": 2102287,
+    "stem_sha256": "99e0b9e4d9ff7c3bc6f24c87a1508298330bd01da1bbde2d0a7d250ee59c7450",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_002_035",
+    "source": "4習題 觀念澄清2",
+    "isolated_id": 2102296,
+    "rehearsal_id": 2102296,
+    "formal_id": 2102296,
+    "stem_sha256": "a6e42308e971b301832e7229628d436f94d0a9fc71f5e3e9f7df43be972416cf",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
+    "source": "4習題 觀念澄清3",
+    "isolated_id": 2102297,
+    "rehearsal_id": 2102316,
+    "formal_id": 2102304,
+    "stem_sha256": "a52e68daa4989f03903b582933493d6ec500412022b22e87af5720489792db12",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_004_037",
+    "source": "4習題 觀念澄清4",
+    "isolated_id": 2102317,
+    "rehearsal_id": 2102317,
+    "formal_id": 2102317,
+    "stem_sha256": "840f0d423954dced3627eba5336067fe3fd8e5371bda5a5002fe2c80031d06a4",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
+    "source": "4習題 觀念澄清5",
+    "isolated_id": 2102318,
+    "rehearsal_id": 2102318,
+    "formal_id": 2102331,
+    "stem_sha256": "2e37ebbd0daf83a695658a4dd507ee6a1d4e42d759177b5de060f49cae739a59",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_001_039",
+    "source": "4習題 基礎題1",
+    "isolated_id": 2102288,
+    "rehearsal_id": 2102288,
+    "formal_id": 2102288,
+    "stem_sha256": "aeed88d495a40af38cf016c939c26ca9414e98a5f104921a3fc121586bfee32c",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_FunctionIncreaseAndDecrease",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_002_040",
+    "source": "4習題 基礎題2",
+    "isolated_id": 2102289,
+    "rehearsal_id": 2102289,
+    "formal_id": 2102289,
+    "stem_sha256": "ebaa3f951854f1111a38a2f0085eda11e20a9402698e6a2d31af6f675425cac2",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_FunctionIncreaseAndDecrease",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_003_041",
+    "source": "4習題 基礎題3",
+    "isolated_id": 2102298,
+    "rehearsal_id": 2102297,
+    "formal_id": 2102297,
+    "stem_sha256": "3588fa21fb5f8750ef9eeccc2496973958f9c04902f9005c575ccadbb990e061",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_004_042",
+    "source": "4習題 基礎題4",
+    "isolated_id": 2102305,
+    "rehearsal_id": 2102304,
+    "formal_id": 2102305,
+    "stem_sha256": "1cb4b44539416afd1b6beae37150327da23521642a5680b6b4761044e8cf43ef",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_005_043",
+    "source": "4習題 基礎題5",
+    "isolated_id": 2102319,
+    "rehearsal_id": 2102319,
+    "formal_id": 2102318,
+    "stem_sha256": "d2c00910d27327561e5882e763072db2438e4f717c7bb50a9d627ef01a1a6e48",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_006_044",
+    "source": "4習題 基礎題6",
+    "isolated_id": 2102320,
+    "rehearsal_id": 2102320,
+    "formal_id": 2102319,
+    "stem_sha256": "cc12e8b2308ea75ea6d4ca5c97c91328e9f78a3efef2783a2f02c7982bfd9c07",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_007_045",
+    "source": "4習題 基礎題7",
+    "isolated_id": 2102321,
+    "rehearsal_id": 2102321,
+    "formal_id": 2102320,
+    "stem_sha256": "989f62061d5b5bba767bfbbe88ffeb46dcf3b837098451b0a62371e6b0181550",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_008_046",
+    "source": "4習題 基礎題8",
+    "isolated_id": 2102322,
+    "rehearsal_id": 2102322,
+    "formal_id": 2102321,
+    "stem_sha256": "4c409b634aa7539acfa2bb40d5e1bea788305c352e7a797ff349d4cdd40bb5da",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_009_047",
+    "source": "4習題 基礎題9",
+    "isolated_id": 2102332,
+    "rehearsal_id": 2102332,
+    "formal_id": 2102332,
+    "stem_sha256": "780260920e8ec0e0b4feeefdb2df744cbdf8127e7fa643f9c44be362b70de460",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_010_048",
+    "source": "4習題 基礎題10",
+    "isolated_id": 2102333,
+    "rehearsal_id": 2102333,
+    "formal_id": 2102333,
+    "stem_sha256": "1b28b2d5c9bce660333a30a0bb14a22b6723f69d8377477b5013e8f66a03331f",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "d4d84de991fb7829aeba93b33120b0775ca6bf78516fbdff900706002849e622"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_049",
+    "source": "4習題 進階題11",
+    "isolated_id": 2102323,
+    "rehearsal_id": 2102323,
+    "formal_id": 2102322,
+    "stem_sha256": "376472876d9091425872eb4327eea563a8e4f1338ef3ea58a3ae415064b18655",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_050",
+    "source": "4習題 進階題12",
+    "isolated_id": 2102324,
+    "rehearsal_id": 2102324,
+    "formal_id": 2102323,
+    "stem_sha256": "82b63b797fe46ae427e034554f085ffab17fbc775845ac012c8f7580b2938301",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_051",
+    "source": "4習題 進階題13",
+    "isolated_id": 2102325,
+    "rehearsal_id": 2102325,
+    "formal_id": 2102324,
+    "stem_sha256": "ad6c100f427af39ddb7848bcc1ccdfc9959c5c8eccd65b46bb916966e7758fc2",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_ExtremaOfPolynomialFunctions",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_052",
+    "source": "4習題 進階題14",
+    "isolated_id": 2102334,
+    "rehearsal_id": 2102334,
+    "formal_id": 2102334,
+    "stem_sha256": "8d666e1f8c7a8d697627493a9f11b18d7a3a9b7ca344050b5669728c54c8f02b",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_053",
+    "source": "4習題 進階題15",
+    "isolated_id": 2102335,
+    "rehearsal_id": 2102335,
+    "formal_id": 2102335,
+    "stem_sha256": "c12a48a4492bacd3556c27e7c017a7a0b4212e0ae22bab58de64d4059c295201",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "76ba15e28bb0465f7d0f3a8cbdab7e91fa5b011b52746cf1b86e6eb447ad7ed8"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_054",
+    "source": "4習題 進階題16",
+    "isolated_id": 2102336,
+    "rehearsal_id": 2102336,
+    "formal_id": 2102336,
+    "stem_sha256": "4ced6f2d4b36ccf3742f3bc2fb5ac034ebe80580c284f5c4fff47a50659a3af4",
+    "solution_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "skill_id": "gh_OptimizationProblems",
+    "figure_sha256": [
+      "662c7c4694c19e47d633da4e51277374e65e6b3cd4de19a571cc94cb6c916710",
+      "9f96a2148dd7fd9359f18ad8c2ffce9fda76c197077dfd4a61f6b3e859982c9a"
+    ]
+  }
+]

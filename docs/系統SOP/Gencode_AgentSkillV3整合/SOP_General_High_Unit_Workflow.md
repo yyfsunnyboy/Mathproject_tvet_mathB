@@ -95,3 +95,9 @@
 ### 6.4 結案紀錄
 
 沿用 §4 的四項交付，另列本節 9 項的結果。每項附測試名稱或學生端紀錄。模擬辨識、viewport 模擬、載入覆蓋與真實送答分開標示。未測項目保留 NOT_TESTED。
+
+### 正式匯入後的真實 ID 與 Skill 二次驗收
+
+- Stage 1 READY 及隔離演練成功不等於正式 DB 的 ID 或 AI metadata 分類一定相同。正式 V3 匯入後必須以穩定 anchor_id 逐題比對實際 ID、題序、題幹與解答雜湊、Skill、圖檔雜湊；不得只比對整體分母或直接使用演練 ID。
+- 例如選修甲上 U4 正式 ID 排列與演練有 27 筆差異，且觀念澄清 5（以二階導數判極大值）一度被誤分成最佳化。保留 V3 原匯入結果和備份，只在核對教材與 anchor 後修正該筆 Skill，確認其他題目及學生紀錄完全不變，再以正式 ID 重建 wrappers、coverage、章末及 promotion bundle。不要為了重綁 ID 反覆刪題重匯。
+- 正式目標 ID 的套件要在正式 DB 複本、關閉 isolated candidate flag 且採正式服務模式驗收實際學生路徑；報告區的核准套件與正式套件均鎖定 LF 文字／原始圖檔 bytes，避免跨 Windows checkout 因換行而核准 hash 失效。

@@ -1,0 +1,16 @@
+{
+  "id": 2102331,
+  "anchor": "general_elective_math_a_upper_section_exercise_005_038",
+  "before": "gh_OptimizationProblems",
+  "after": "gh_ExtremaOfPolynomialFunctions",
+  "backup_sha256": "b0a694c14b9a582d9dee1f70624f850e15da597729972393c1572d54addce8aa",
+  "other_rows_and_student_hashes_unchanged": true,
+  "review": {
+    "from": "gh_OptimizationProblems",
+    "to": "gh_ExtremaOfPolynomialFunctions",
+    "reason": "二階導數判別極大值屬多項式函數的極值，非最佳化應用；已核對教材與隔離驗收。",
+    "method": "delegated SA review following V3 import",
+    "reviewed_at": "2026-12-23T02:53:40.220062+08:00",
+    "authorization_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5"
+  }
+}

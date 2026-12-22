@@ -10,7 +10,7 @@
   "section": "4.函數性質的判定",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a1_u04_function_properties/verified-stage1.json",
-    "sha256": "cd4f110e0bc490c4df9586a0069f319ae077d71872c5c68e95447bf873db55f3",
+    "sha256": "b6a36d0c9c78a70215a8619ede6660300fd40e124bcf7ee22408062ba5892550",
     "row_count": 54,
     "figure_count": 11,
     "solution_figure_count": 0
@@ -134,8 +134,8 @@
       "basic": {
         "elective_a1_u04_plot_cubic_with_extrema": {
           "examples": [
-            2102299,
-            2102302
+            2102298,
+            2102301
           ],
           "operation": "elective_a1_u04_plot_cubic_with_extrema",
           "source_order": 11,
@@ -151,8 +151,8 @@
         },
         "elective_a1_u04_plot_quartic": {
           "examples": [
-            2102300,
-            2102303
+            2102299,
+            2102302
           ],
           "operation": "elective_a1_u04_plot_quartic",
           "source_order": 13,
@@ -168,8 +168,8 @@
         },
         "elective_a1_u04_plot_monotone_cubic": {
           "examples": [
-            2102301,
-            2102304
+            2102300,
+            2102303
           ],
           "operation": "elective_a1_u04_plot_monotone_cubic",
           "source_order": 15,
@@ -284,8 +284,8 @@
       "basic": {
         "elective_a1_u04_maximum_box_volume": {
           "examples": [
-            2102326,
-            2102329
+            2102325,
+            2102328
           ],
           "operation": "elective_a1_u04_maximum_box_volume",
           "source_order": 28,
@@ -301,8 +301,8 @@
         },
         "elective_a1_u04_maximum_area_under_parabola": {
           "examples": [
-            2102327,
-            2102330
+            2102326,
+            2102329
           ],
           "operation": "elective_a1_u04_maximum_area_under_parabola",
           "source_order": 30,
@@ -320,8 +320,8 @@
       "advanced": {
         "elective_a1_u04_flight_path_cubic": {
           "examples": [
-            2102328,
-            2102331
+            2102327,
+            2102330
           ],
           "operation": "elective_a1_u04_flight_path_cubic",
           "source_order": 32,
@@ -355,7 +355,7 @@
       "learning_group": "elective_a1_u04_cubic_monotonic_intervals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102285,
@@ -373,7 +373,7 @@
       "learning_group": "elective_a1_u04_cubic_monotonic_intervals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102284,
@@ -391,7 +391,7 @@
       "learning_group": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102286,
@@ -409,7 +409,7 @@
       "learning_group": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102290,
@@ -427,7 +427,7 @@
       "learning_group": "elective_a1_u04_concavity_intervals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102293,
@@ -445,7 +445,7 @@
       "learning_group": "elective_a1_u04_concavity_intervals",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102291,
@@ -463,7 +463,7 @@
       "learning_group": "elective_a1_u04_concavity_and_inflection",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102294,
@@ -481,7 +481,7 @@
       "learning_group": "elective_a1_u04_concavity_and_inflection",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102292,
@@ -499,7 +499,7 @@
       "learning_group": "elective_a1_u04_inflection_coefficients",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102295,
@@ -517,10 +517,10 @@
       "learning_group": "elective_a1_u04_inflection_coefficients",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
-      "id": 2102299,
+      "id": 2102298,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_order": 11,
       "anchor_id": "general_elective_math_a_upper_section_example_006_011",
@@ -535,10 +535,10 @@
       "learning_group": "elective_a1_u04_plot_cubic_with_extrema",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
-      "id": 2102302,
+      "id": 2102301,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_order": 12,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
@@ -553,10 +553,10 @@
       "learning_group": "elective_a1_u04_plot_cubic_with_extrema",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
-      "id": 2102300,
+      "id": 2102299,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_order": 13,
       "anchor_id": "general_elective_math_a_upper_section_example_007_013",
@@ -571,10 +571,10 @@
       "learning_group": "elective_a1_u04_plot_quartic",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
-      "id": 2102303,
+      "id": 2102302,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_order": 14,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
@@ -589,10 +589,10 @@
       "learning_group": "elective_a1_u04_plot_quartic",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
-      "id": 2102301,
+      "id": 2102300,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_order": 15,
       "anchor_id": "general_elective_math_a_upper_section_example_008_015",
@@ -607,10 +607,10 @@
       "learning_group": "elective_a1_u04_plot_monotone_cubic",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
-      "id": 2102304,
+      "id": 2102303,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_order": 16,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
@@ -625,7 +625,7 @@
       "learning_group": "elective_a1_u04_plot_monotone_cubic",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
       "id": 2102311,
@@ -645,7 +645,7 @@
       "learning_group": "elective_a1_u04_graph_extrema_on_closed_interval",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
       "id": 2102306,
@@ -663,7 +663,7 @@
       "learning_group": "elective_a1_u04_local_extrema",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr10": {
       "id": 2102312,
@@ -681,7 +681,7 @@
       "learning_group": "elective_a1_u04_local_extrema",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex10": {
       "id": 2102307,
@@ -699,7 +699,7 @@
       "learning_group": "elective_a1_u04_closed_interval_maximum_minimum",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr11": {
       "id": 2102313,
@@ -717,7 +717,7 @@
       "learning_group": "elective_a1_u04_closed_interval_maximum_minimum",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex11": {
       "id": 2102308,
@@ -735,7 +735,7 @@
       "learning_group": "elective_a1_u04_local_extrema",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr12": {
       "id": 2102314,
@@ -753,7 +753,7 @@
       "learning_group": "elective_a1_u04_local_extrema",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex12": {
       "id": 2102309,
@@ -771,7 +771,7 @@
       "learning_group": "elective_a1_u04_extrema_with_stationary_non_extremum",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr13": {
       "id": 2102315,
@@ -789,7 +789,7 @@
       "learning_group": "elective_a1_u04_extrema_with_stationary_non_extremum",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex13": {
       "id": 2102310,
@@ -807,7 +807,7 @@
       "learning_group": "elective_a1_u04_function_from_extrema",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr14": {
       "id": 2102316,
@@ -825,10 +825,10 @@
       "learning_group": "elective_a1_u04_function_from_extrema",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex14": {
-      "id": 2102326,
+      "id": 2102325,
       "skill_id": "gh_OptimizationProblems",
       "source_order": 28,
       "anchor_id": "general_elective_math_a_upper_section_example_014_028",
@@ -845,10 +845,10 @@
       "learning_group": "elective_a1_u04_maximum_box_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr15": {
-      "id": 2102329,
+      "id": 2102328,
       "skill_id": "gh_OptimizationProblems",
       "source_order": 29,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_029",
@@ -865,10 +865,10 @@
       "learning_group": "elective_a1_u04_maximum_box_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex15": {
-      "id": 2102327,
+      "id": 2102326,
       "skill_id": "gh_OptimizationProblems",
       "source_order": 30,
       "anchor_id": "general_elective_math_a_upper_section_example_015_030",
@@ -885,10 +885,10 @@
       "learning_group": "elective_a1_u04_maximum_area_under_parabola",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr16": {
-      "id": 2102330,
+      "id": 2102329,
       "skill_id": "gh_OptimizationProblems",
       "source_order": 31,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_031",
@@ -905,10 +905,10 @@
       "learning_group": "elective_a1_u04_maximum_area_under_parabola",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex16": {
-      "id": 2102328,
+      "id": 2102327,
       "skill_id": "gh_OptimizationProblems",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_upper_section_example_016_032",
@@ -925,10 +925,10 @@
       "learning_group": "elective_a1_u04_flight_path_cubic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr17": {
-      "id": 2102331,
+      "id": 2102330,
       "skill_id": "gh_OptimizationProblems",
       "source_order": 33,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_033",
@@ -945,7 +945,7 @@
       "learning_group": "elective_a1_u04_flight_path_cubic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102287,
@@ -963,7 +963,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102296,
@@ -981,10 +981,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
-      "id": 2102297,
+      "id": 2102304,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 36,
       "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
@@ -999,7 +999,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf4": {
       "id": 2102317,
@@ -1017,10 +1017,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf5": {
-      "id": 2102318,
+      "id": 2102331,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 38,
       "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
@@ -1035,7 +1035,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102288,
@@ -1053,7 +1053,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102289,
@@ -1071,10 +1071,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
-      "id": 2102298,
+      "id": 2102297,
       "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
       "source_order": 41,
       "anchor_id": "general_elective_math_a_upper_section_exercise_003_041",
@@ -1089,7 +1089,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102305,
@@ -1107,10 +1107,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
-      "id": 2102319,
+      "id": 2102318,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 43,
       "anchor_id": "general_elective_math_a_upper_section_exercise_005_043",
@@ -1125,10 +1125,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
-      "id": 2102320,
+      "id": 2102319,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 44,
       "anchor_id": "general_elective_math_a_upper_section_exercise_006_044",
@@ -1143,10 +1143,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
-      "id": 2102321,
+      "id": 2102320,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 45,
       "anchor_id": "general_elective_math_a_upper_section_exercise_007_045",
@@ -1161,10 +1161,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic8": {
-      "id": 2102322,
+      "id": 2102321,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 46,
       "anchor_id": "general_elective_math_a_upper_section_exercise_008_046",
@@ -1179,7 +1179,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic9": {
       "id": 2102332,
@@ -1197,7 +1197,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic10": {
       "id": 2102333,
@@ -1217,10 +1217,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv11": {
-      "id": 2102323,
+      "id": 2102322,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 49,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_049",
@@ -1235,10 +1235,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv12": {
-      "id": 2102324,
+      "id": 2102323,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 50,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_050",
@@ -1253,10 +1253,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv13": {
-      "id": 2102325,
+      "id": 2102324,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_order": 51,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_051",
@@ -1271,7 +1271,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv14": {
       "id": 2102334,
@@ -1289,7 +1289,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv15": {
       "id": 2102335,
@@ -1309,7 +1309,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv16": {
       "id": 2102336,
@@ -1330,7 +1330,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [
@@ -1361,7 +1361,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102297,
+      "example": 2102304,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_tf3",
       "mastery_type": "elective_a1_u04_assessment_tf3",
@@ -1387,7 +1387,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102318,
+      "example": 2102331,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_tf5",
       "mastery_type": "elective_a1_u04_assessment_tf5",
@@ -1426,7 +1426,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102298,
+      "example": 2102297,
       "skill": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
       "type": "elective_a1_u04_assessment_basic3",
       "mastery_type": "elective_a1_u04_assessment_basic3",
@@ -1452,7 +1452,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102319,
+      "example": 2102318,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_basic5",
       "mastery_type": "elective_a1_u04_assessment_basic5",
@@ -1465,7 +1465,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102320,
+      "example": 2102319,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_basic6",
       "mastery_type": "elective_a1_u04_assessment_basic6",
@@ -1478,7 +1478,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102321,
+      "example": 2102320,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_basic7",
       "mastery_type": "elective_a1_u04_assessment_basic7",
@@ -1491,7 +1491,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102322,
+      "example": 2102321,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_basic8",
       "mastery_type": "elective_a1_u04_assessment_basic8",
@@ -1530,7 +1530,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102323,
+      "example": 2102322,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_adv11",
       "mastery_type": "elective_a1_u04_assessment_adv11",
@@ -1543,7 +1543,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102324,
+      "example": 2102323,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_adv12",
       "mastery_type": "elective_a1_u04_assessment_adv12",
@@ -1556,7 +1556,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102325,
+      "example": 2102324,
       "skill": "gh_ExtremaOfPolynomialFunctions",
       "type": "elective_a1_u04_assessment_adv13",
       "mastery_type": "elective_a1_u04_assessment_adv13",
@@ -1613,5 +1613,5 @@
   "chapter_position_count": 21,
   "skill_assessment": "Skill 評量使用章末題源，經正常 Skill 階段指派時記錄掌握；章末自我評量不記錄 Skill 掌握。",
   "drawing_policy": "徒手描繪圖形題保留教材原題。作圖本身不自動評分；可判分的極值點、反曲點、嚴格遞增與遞減區間、凹口向上與向下區間照常判分。",
-  "identity_note": "此處的 id 是隔離 U4 資料庫的 ID。正式匯入後須依 anchor_id 重綁為正式資料庫 ID，並核對題幹、解答與圖形 hash。"
+  "identity_note": "Actual formal database anchor mapping after scoped tf5 Skill correction; mathematical content unchanged."
 }

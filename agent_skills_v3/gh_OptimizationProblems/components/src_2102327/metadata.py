@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u04_flight_path_cubic"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
+TARGET_TASK: Final[str] = "elective_a1_u04_flight_path_cubic"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u04_flight_path_cubic"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_flight_path_cubic"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

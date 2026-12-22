@@ -7274,6 +7274,809 @@
         }
       }
     },
+    "general_high.elective_a1_function_properties": {
+      "approved_by": "admin",
+      "bundle_sha256": "25d45c3b008b03636a57e768855368516f264e573c059ec6e2a5f85ae0706663",
+      "capabilities": [
+        "elective_a1_u04_adv11",
+        "elective_a1_u04_adv12",
+        "elective_a1_u04_adv13",
+        "elective_a1_u04_adv14",
+        "elective_a1_u04_adv15",
+        "elective_a1_u04_adv16",
+        "elective_a1_u04_basic1",
+        "elective_a1_u04_basic10",
+        "elective_a1_u04_basic2",
+        "elective_a1_u04_basic3",
+        "elective_a1_u04_basic4",
+        "elective_a1_u04_basic5",
+        "elective_a1_u04_basic6",
+        "elective_a1_u04_basic7",
+        "elective_a1_u04_basic8",
+        "elective_a1_u04_basic9",
+        "elective_a1_u04_closed_interval_maximum_minimum",
+        "elective_a1_u04_concavity_and_inflection",
+        "elective_a1_u04_concavity_intervals",
+        "elective_a1_u04_cubic_monotonic_intervals",
+        "elective_a1_u04_extrema_with_stationary_non_extremum",
+        "elective_a1_u04_flight_path_cubic",
+        "elective_a1_u04_function_from_extrema",
+        "elective_a1_u04_graph_extrema_on_closed_interval",
+        "elective_a1_u04_inflection_coefficients",
+        "elective_a1_u04_local_extrema",
+        "elective_a1_u04_maximum_area_under_parabola",
+        "elective_a1_u04_maximum_box_volume",
+        "elective_a1_u04_plot_cubic_with_extrema",
+        "elective_a1_u04_plot_monotone_cubic",
+        "elective_a1_u04_plot_quartic",
+        "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+        "elective_a1_u04_tf1",
+        "elective_a1_u04_tf2",
+        "elective_a1_u04_tf3",
+        "elective_a1_u04_tf4",
+        "elective_a1_u04_tf5"
+      ],
+      "domain_module": "core.domain.promoted.elective_a1_u04_function_properties.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "elective_a1_u04_adv11": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_adv11"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_adv12": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_adv12"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_adv13": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_adv13"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_adv14": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_adv14"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_adv15": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_adv15"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_adv16": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_adv16"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic1": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic10": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic10"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic2": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic3": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic4": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic5": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic6": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic6"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic7": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic7"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic8": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic8"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_basic9": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_basic9"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_closed_interval_maximum_minimum": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_closed_interval_maximum_minimum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_concavity_and_inflection": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_concavity_and_inflection"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_concavity_intervals": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_concavity_intervals"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_cubic_monotonic_intervals": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_cubic_monotonic_intervals"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_extrema_with_stationary_non_extremum": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_extrema_with_stationary_non_extremum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_flight_path_cubic": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_flight_path_cubic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_function_from_extrema": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_function_from_extrema"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_graph_extrema_on_closed_interval": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_graph_extrema_on_closed_interval"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_inflection_coefficients": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_inflection_coefficients"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_local_extrema": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_local_extrema"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_maximum_area_under_parabola": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_maximum_area_under_parabola"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_maximum_box_volume": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_maximum_box_volume"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_plot_cubic_with_extrema": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_plot_cubic_with_extrema"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_plot_monotone_cubic": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_plot_monotone_cubic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_plot_quartic": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_plot_quartic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_quartic_repeated_root_monotonic_intervals": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_quartic_repeated_root_monotonic_intervals"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_tf1": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_tf1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_tf2": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_tf2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_tf3": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_tf3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_tf4": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_tf4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a1_u04_tf5": {
+          "checker_keys": [
+            "elective_a1_u04_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a1_u04_function_properties.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a1_u04_tf5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "f9d1bb65e2e3bf01a3ec1cc12b7ef39bdb6c44fd41ac6eab16222e01364d7eb4",
+        "candidates/__init__.py": "c88372d46c697c4028f18844ef9ab5fff143d26559c4e565943a8002ca09d11f",
+        "candidates/binding.py": "88d4b45ea9dd2cb0b57dd00c69fda5fb52d520902730141bc157f0128e7075e2",
+        "candidates/checkers.py": "96d8c90bde1c6b1ad4d6741a1827798a24f35fcb0aa9a8c1c6011e7f0558a648",
+        "candidates/source_contracts.py": "92f579bb0d337a6ad2637819df82b0d860a75968a6df45e340b65732f9d66e3c",
+        "domain.py": "c972bc73976d1c28ee4465d635c34030741486243f9f9f75069eb556d0f5eb92",
+        "figures/2102311-1.png": "53c7afb6442eb5e8c1a4377dea43ed9e6f3f3e4f912f5a96f4bb10268de8aaea",
+        "figures/2102325-1.png": "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a",
+        "figures/2102326-1.png": "aabd88abbfac29d78cf065f74adf2acc36c35f1054575ea859455fa2365c9ee2",
+        "figures/2102327-1.png": "30295153bf60d73114bd1099a63ef61de1ab020739efc664f375f35350ed8e00",
+        "figures/2102328-1.png": "a210967056ca655f15f2230ebc5c072fe18fd7338c1dc01935ec8b621021acff",
+        "figures/2102329-1.png": "4497882a91b154019a797567b10215079a9351b616802b7ee28085f9f4ee3a3e",
+        "figures/2102330-1.png": "5418c9ed676079233fc7341d9ae1588493d41b99f4ca97a7ad7513c3e8ddaeff",
+        "figures/2102333-1.png": "d4d84de991fb7829aeba93b33120b0775ca6bf78516fbdff900706002849e622",
+        "figures/2102335-1.png": "76ba15e28bb0465f7d0f3a8cbdab7e91fa5b011b52746cf1b86e6eb447ad7ed8",
+        "figures/2102336-1.png": "662c7c4694c19e47d633da4e51277374e65e6b3cd4de19a571cc94cb6c916710",
+        "figures/2102336-2.png": "9f96a2148dd7fd9359f18ad8c2ffce9fda76c197077dfd4a61f6b3e859982c9a",
+        "verified-stage1.json": "b6a36d0c9c78a70215a8619ede6660300fd40e124bcf7ee22408062ba5892550",
+        "verified_source_pins.json": "c34e39d84d30d391fe9499d0ad8ecbc30747e97a4805b77c2dcf770538ac2430"
+      },
+      "package_import": "core.domain.promoted.elective_a1_u04_function_properties",
+      "package_name": "elective_a1_u04_function_properties",
+      "proposal_id": "elective_a1_u04_function_properties",
+      "proposal_revision": "dcddf1afb6f48ed3001b61fa2009b38f9a7df2b85ca979a2f051962d73d08fd9",
+      "registry_revision": "promoted-25d45c3b008b",
+      "skill_bindings": {
+        "gh_ConcavityAndInflectionPointsOfFunctionGraphs": {
+          "allowed_operations": [
+            "elective_a1_u04_concavity_intervals",
+            "elective_a1_u04_concavity_and_inflection",
+            "elective_a1_u04_inflection_coefficients",
+            "elective_a1_u04_tf1",
+            "elective_a1_u04_basic3"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_ExtremaOfPolynomialFunctions": {
+          "allowed_operations": [
+            "elective_a1_u04_graph_extrema_on_closed_interval",
+            "elective_a1_u04_local_extrema",
+            "elective_a1_u04_closed_interval_maximum_minimum",
+            "elective_a1_u04_extrema_with_stationary_non_extremum",
+            "elective_a1_u04_function_from_extrema",
+            "elective_a1_u04_tf2",
+            "elective_a1_u04_tf3",
+            "elective_a1_u04_tf4",
+            "elective_a1_u04_tf5",
+            "elective_a1_u04_basic5",
+            "elective_a1_u04_basic6",
+            "elective_a1_u04_basic7",
+            "elective_a1_u04_basic8",
+            "elective_a1_u04_adv11",
+            "elective_a1_u04_adv12",
+            "elective_a1_u04_adv13"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_FunctionIncreaseAndDecrease": {
+          "allowed_operations": [
+            "elective_a1_u04_cubic_monotonic_intervals",
+            "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+            "elective_a1_u04_basic1",
+            "elective_a1_u04_basic2"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_OptimizationProblems": {
+          "allowed_operations": [
+            "elective_a1_u04_maximum_box_volume",
+            "elective_a1_u04_maximum_area_under_parabola",
+            "elective_a1_u04_flight_path_cubic",
+            "elective_a1_u04_basic9",
+            "elective_a1_u04_basic10",
+            "elective_a1_u04_adv14",
+            "elective_a1_u04_adv15",
+            "elective_a1_u04_adv16"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PlottingPolynomialFunctionGraphs": {
+          "allowed_operations": [
+            "elective_a1_u04_plot_cubic_with_extrema",
+            "elective_a1_u04_plot_quartic",
+            "elective_a1_u04_plot_monotone_cubic",
+            "elective_a1_u04_basic4"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.elective_a1_sequence_limits": {
       "approved_by": "admin",
       "bundle_sha256": "61da6f55ec90be9166a29201ff177bd2fffef62bf6f51a397008156f8db301d7",

@@ -1,22 +1,22 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_2102298"
-SKILL_ID: Final[str] = "gh_ConcavityAndInflectionPointsOfFunctionGraphs"
-SOURCE_REF: Final[str] = "src_2102298"
+COMPONENT_ID: Final[str] = "src_2102331"
+SKILL_ID: Final[str] = "gh_ExtremaOfPolynomialFunctions"
+SOURCE_REF: Final[str] = "src_2102331"
 SOURCE_KIND: Final[str] = "test"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 2102298
+TEXTBOOK_EXAMPLE_ID: Final[int] = 2102331
 IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 30
 DIFFICULTY_LEVEL: Final[str] = "hard"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u04_basic3"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u04_tf5"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u04_basic3"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u04_basic3"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_basic3"
+TARGET_TASK: Final[str] = "elective_a1_u04_tf5"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u04_tf5"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_tf5"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

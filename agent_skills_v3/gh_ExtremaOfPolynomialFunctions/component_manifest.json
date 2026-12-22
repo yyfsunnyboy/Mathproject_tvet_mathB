@@ -136,15 +136,15 @@
       "generate_py": "components/src_2102296/generate.py"
     },
     {
-      "component_id": "src_2102297",
-      "textbook_example_id": 2102297,
+      "component_id": "src_2102304",
+      "textbook_example_id": 2102304,
       "status": "verified",
       "problem_type_id": "elective_a1_u04_tf3",
       "domain_operation": "elective_a1_u04_tf3",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
-      "generate_py": "components/src_2102297/generate.py"
+      "generate_py": "components/src_2102304/generate.py"
     },
     {
       "component_id": "src_2102317",
@@ -158,11 +158,22 @@
       "generate_py": "components/src_2102317/generate.py"
     },
     {
-      "component_id": "src_2102318",
-      "textbook_example_id": 2102318,
+      "component_id": "src_2102331",
+      "textbook_example_id": 2102331,
       "status": "verified",
       "problem_type_id": "elective_a1_u04_tf5",
       "domain_operation": "elective_a1_u04_tf5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102331/generate.py"
+    },
+    {
+      "component_id": "src_2102318",
+      "textbook_example_id": 2102318,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_basic5",
+      "domain_operation": "elective_a1_u04_basic5",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
@@ -172,8 +183,8 @@
       "component_id": "src_2102319",
       "textbook_example_id": 2102319,
       "status": "verified",
-      "problem_type_id": "elective_a1_u04_basic5",
-      "domain_operation": "elective_a1_u04_basic5",
+      "problem_type_id": "elective_a1_u04_basic6",
+      "domain_operation": "elective_a1_u04_basic6",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
@@ -183,8 +194,8 @@
       "component_id": "src_2102320",
       "textbook_example_id": 2102320,
       "status": "verified",
-      "problem_type_id": "elective_a1_u04_basic6",
-      "domain_operation": "elective_a1_u04_basic6",
+      "problem_type_id": "elective_a1_u04_basic7",
+      "domain_operation": "elective_a1_u04_basic7",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
@@ -194,8 +205,8 @@
       "component_id": "src_2102321",
       "textbook_example_id": 2102321,
       "status": "verified",
-      "problem_type_id": "elective_a1_u04_basic7",
-      "domain_operation": "elective_a1_u04_basic7",
+      "problem_type_id": "elective_a1_u04_basic8",
+      "domain_operation": "elective_a1_u04_basic8",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
@@ -205,8 +216,8 @@
       "component_id": "src_2102322",
       "textbook_example_id": 2102322,
       "status": "verified",
-      "problem_type_id": "elective_a1_u04_basic8",
-      "domain_operation": "elective_a1_u04_basic8",
+      "problem_type_id": "elective_a1_u04_adv11",
+      "domain_operation": "elective_a1_u04_adv11",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
@@ -216,8 +227,8 @@
       "component_id": "src_2102323",
       "textbook_example_id": 2102323,
       "status": "verified",
-      "problem_type_id": "elective_a1_u04_adv11",
-      "domain_operation": "elective_a1_u04_adv11",
+      "problem_type_id": "elective_a1_u04_adv12",
+      "domain_operation": "elective_a1_u04_adv12",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
@@ -227,23 +238,12 @@
       "component_id": "src_2102324",
       "textbook_example_id": 2102324,
       "status": "verified",
-      "problem_type_id": "elective_a1_u04_adv12",
-      "domain_operation": "elective_a1_u04_adv12",
-      "presentation_mode": "multi_part",
-      "answer_type": "structured_parts",
-      "source_kind": "test",
-      "generate_py": "components/src_2102324/generate.py"
-    },
-    {
-      "component_id": "src_2102325",
-      "textbook_example_id": 2102325,
-      "status": "verified",
       "problem_type_id": "elective_a1_u04_adv13",
       "domain_operation": "elective_a1_u04_adv13",
       "presentation_mode": "multi_part",
       "answer_type": "structured_parts",
       "source_kind": "test",
-      "generate_py": "components/src_2102325/generate.py"
+      "generate_py": "components/src_2102324/generate.py"
     }
   ]
 }

@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 20
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u04_plot_quartic"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
+TARGET_TASK: Final[str] = "elective_a1_u04_plot_quartic"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u04_plot_quartic"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_plot_quartic"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

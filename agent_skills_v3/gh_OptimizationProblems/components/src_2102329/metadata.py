@@ -10,13 +10,13 @@ IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 20
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u04_maximum_box_volume"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u04_maximum_box_volume"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u04_maximum_box_volume"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_maximum_box_volume"
+TARGET_TASK: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_maximum_area_under_parabola"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

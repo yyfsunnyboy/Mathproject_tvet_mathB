@@ -8,12 +8,12 @@ from core.gencode.skill_fixed_domain_authority import resolve_domain_authority
 
 PRESENTATION_MODE = "multi_part"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "elective_a1_u04_adv13"
-TEXTBOOK_EXAMPLE_ID = 2102325
-DEFAULT_COMPONENT_ID = "src_2102325" if TEXTBOOK_EXAMPLE_ID else ""
+PROBLEM_TYPE_ID = "elective_a1_u04_tf3"
+TEXTBOOK_EXAMPLE_ID = 2102304
+DEFAULT_COMPONENT_ID = "src_2102304" if TEXTBOOK_EXAMPLE_ID else ""
 SKILL_ID = "gh_ExtremaOfPolynomialFunctions"
 FIXED_DOMAIN_KEY = "general_high.elective_a1_function_properties"
-DOMAIN_OPERATION = "elective_a1_u04_adv13"
+DOMAIN_OPERATION = "elective_a1_u04_tf3"
 
 
 def _materialize_generation_constraints(raw_constraints: dict[str, Any], seed: int | None) -> dict[str, Any]:
@@ -52,7 +52,7 @@ def generate(level: int = 1, seed: int | None = None, **kwargs: Any) -> dict[str
             f"{resolution.binding_status}:{resolution.fixed_domain_key}:{resolution.selected_operation}"
         )
 
-    constraints = _materialize_generation_constraints(dict({'source_id': 2102325}), seed)
+    constraints = _materialize_generation_constraints(dict({'source_id': 2102304}), seed)
     constraints["skill_id"] = SKILL_ID
     _matrix, payload = dispatch_registered_operation(
         resolution.fixed_domain_key,

@@ -1,22 +1,22 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_2102304"
+COMPONENT_ID: Final[str] = "src_2102298"
 SKILL_ID: Final[str] = "gh_PlottingPolynomialFunctionGraphs"
-SOURCE_REF: Final[str] = "src_2102304"
-SOURCE_KIND: Final[str] = "quiz"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 2102304
+SOURCE_REF: Final[str] = "src_2102298"
+SOURCE_KIND: Final[str] = "example"
+TEXTBOOK_EXAMPLE_ID: Final[int] = 2102298
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 20
+ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u04_plot_monotone_cubic"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u04_plot_monotone_cubic"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u04_plot_monotone_cubic"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_plot_monotone_cubic"
+TARGET_TASK: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_plot_cubic_with_extrema"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

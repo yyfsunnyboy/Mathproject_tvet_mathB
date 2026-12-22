@@ -1,11 +1,11 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_2102297"
+COMPONENT_ID: Final[str] = "src_2102304"
 SKILL_ID: Final[str] = "gh_ExtremaOfPolynomialFunctions"
-SOURCE_REF: Final[str] = "src_2102297"
+SOURCE_REF: Final[str] = "src_2102304"
 SOURCE_KIND: Final[str] = "test"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 2102297
+TEXTBOOK_EXAMPLE_ID: Final[int] = 2102304
 IS_REQUIRED_CORE: Final[bool] = False
 
 ORDER_WEIGHT: Final[int] = 30

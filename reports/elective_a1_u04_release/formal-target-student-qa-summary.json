@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "pages": 5,
+    "normal": 5,
+    "direct": 54,
+    "wrong": 54,
+    "correct": 54,
+    "chapter": 21
+  },
+  "failures": [],
+  "isolated_copy": true,
+  "candidate_flag": false
+}

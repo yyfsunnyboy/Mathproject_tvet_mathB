@@ -9,7 +9,7 @@
     "pdf_sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8"
   },
   "stage1_commit": "uncommitted U4 source review on dea3b86a",
-  "database_scope": "isolated U4 database; isolated IDs must be rechecked after formal import",
+  "database_scope": "Actual formal V3 import, matched anchor and complete content hashes after explicit tf5 skill review.",
   "rows": [
     {
       "id": 2102283,
@@ -372,7 +372,7 @@
       "images": []
     },
     {
-      "id": 2102299,
+      "id": 2102298,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -408,7 +408,7 @@
       "images": []
     },
     {
-      "id": 2102302,
+      "id": 2102301,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -444,7 +444,7 @@
       "images": []
     },
     {
-      "id": 2102300,
+      "id": 2102299,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -480,7 +480,7 @@
       "images": []
     },
     {
-      "id": 2102303,
+      "id": 2102302,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -516,7 +516,7 @@
       "images": []
     },
     {
-      "id": 2102301,
+      "id": 2102300,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -552,7 +552,7 @@
       "images": []
     },
     {
-      "id": 2102304,
+      "id": 2102303,
       "skill_id": "gh_PlottingPolynomialFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -997,7 +997,7 @@
       "images": []
     },
     {
-      "id": 2102326,
+      "id": 2102325,
       "skill_id": "gh_OptimizationProblems",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1032,7 +1032,7 @@
       },
       "images": [
         {
-          "file": "2102326-1.png",
+          "file": "2102325-1.png",
           "sha256": "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/textbook_example_例14_source_typetextbook_example_dedupe74bddfb852dabe03_general__fig1.png",
           "source_page": 25,
@@ -1046,7 +1046,7 @@
       ]
     },
     {
-      "id": 2102329,
+      "id": 2102328,
       "skill_id": "gh_OptimizationProblems",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1081,7 +1081,7 @@
       },
       "images": [
         {
-          "file": "2102329-1.png",
+          "file": "2102328-1.png",
           "sha256": "a210967056ca655f15f2230ebc5c072fe18fd7338c1dc01935ec8b621021acff",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習15_source_typein_class_practice_linked_example例題15_deduped4899364364ac496_general__fig1.png",
           "source_page": 26,
@@ -1095,7 +1095,7 @@
       ]
     },
     {
-      "id": 2102327,
+      "id": 2102326,
       "skill_id": "gh_OptimizationProblems",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1130,7 +1130,7 @@
       },
       "images": [
         {
-          "file": "2102327-1.png",
+          "file": "2102326-1.png",
           "sha256": "aabd88abbfac29d78cf065f74adf2acc36c35f1054575ea859455fa2365c9ee2",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/textbook_example_例15_source_typetextbook_example_dedupe99a0f9ae7a7f1b6b_general__fig1.png",
           "source_page": 27,
@@ -1144,7 +1144,7 @@
       ]
     },
     {
-      "id": 2102330,
+      "id": 2102329,
       "skill_id": "gh_OptimizationProblems",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1179,7 +1179,7 @@
       },
       "images": [
         {
-          "file": "2102330-1.png",
+          "file": "2102329-1.png",
           "sha256": "4497882a91b154019a797567b10215079a9351b616802b7ee28085f9f4ee3a3e",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習16_source_typein_class_practice_linked_example例題16_dedupec8c5f75e3324e253_general__fig1.png",
           "source_page": 28,
@@ -1193,7 +1193,7 @@
       ]
     },
     {
-      "id": 2102328,
+      "id": 2102327,
       "skill_id": "gh_OptimizationProblems",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1228,7 +1228,7 @@
       },
       "images": [
         {
-          "file": "2102328-1.png",
+          "file": "2102327-1.png",
           "sha256": "30295153bf60d73114bd1099a63ef61de1ab020739efc664f375f35350ed8e00",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/textbook_example_例16_source_typetextbook_example_dedupea86f9dd9d606eea8_general__fig1.png",
           "source_page": 28,
@@ -1242,7 +1242,7 @@
       ]
     },
     {
-      "id": 2102331,
+      "id": 2102330,
       "skill_id": "gh_OptimizationProblems",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1277,7 +1277,7 @@
       },
       "images": [
         {
-          "file": "2102331-1.png",
+          "file": "2102330-1.png",
           "sha256": "5418c9ed676079233fc7341d9ae1588493d41b99f4ca97a7ad7513c3e8ddaeff",
           "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習17_source_typein_class_practice_linked_example例題16_needs_reviewtrue_dedupeea_general__fig1.png",
           "source_page": 30,
@@ -1363,7 +1363,7 @@
       "images": []
     },
     {
-      "id": 2102297,
+      "id": 2102304,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1435,7 +1435,7 @@
       "images": []
     },
     {
-      "id": 2102318,
+      "id": 2102331,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1543,7 +1543,7 @@
       "images": []
     },
     {
-      "id": 2102298,
+      "id": 2102297,
       "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1615,7 +1615,7 @@
       "images": []
     },
     {
-      "id": 2102319,
+      "id": 2102318,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1651,7 +1651,7 @@
       "images": []
     },
     {
-      "id": 2102320,
+      "id": 2102319,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1687,7 +1687,7 @@
       "images": []
     },
     {
-      "id": 2102321,
+      "id": 2102320,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1723,7 +1723,7 @@
       "images": []
     },
     {
-      "id": 2102322,
+      "id": 2102321,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1844,7 +1844,7 @@
       ]
     },
     {
-      "id": 2102323,
+      "id": 2102322,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1880,7 +1880,7 @@
       "images": []
     },
     {
-      "id": 2102324,
+      "id": 2102323,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",
@@ -1916,7 +1916,7 @@
       "images": []
     },
     {
-      "id": 2102325,
+      "id": 2102324,
       "skill_id": "gh_ExtremaOfPolynomialFunctions",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(上)",

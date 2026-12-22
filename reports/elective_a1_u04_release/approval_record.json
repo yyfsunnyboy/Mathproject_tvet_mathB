@@ -1,0 +1,20 @@
+{
+  "approver": "admin",
+  "authorization_kind": "delegated_release_judgment",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "user_authorization_at": "2026-12-23T00:13:36+08:00",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "dcddf1afb6f48ed3001b61fa2009b38f9a7df2b85ca979a2f051962d73d08fd9",
+    "reviewed_candidate_commit": "cfd760aa8376dd79bfdcda844b9877d5a6dc6ca3",
+    "approved_at": "2026-12-23T02:54:30.331664+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "07dd0df46e92410f72b253f55c4c9fab8479bffe0ebac2f258d8862894ff38af",
+    "approval_scope": "使用者葉士瑋授權後續各單元驗收無問題後由 Dot 自主合併上線；本 U4 驗收是代理判斷，不代表使用者逐題親自審閱。54 sources、11 figures、20 formal target ID rebindings verified; 1080 variants × correct/wrong/missing = 3240 pass, isolated student suite 23 pass/2 not-yet-released skips; selected common regression 295 pass, 5 documented pre-existing failures, 7 skips. Rehearsal READY, other textbooks and student hashes unchanged. Formal import still must match all anchors before deployment. 實際正式匯入後，觀念澄清5由AI誤分至最佳化，依二階導數極大判別人工修正1筆；其他資料與學生雜湊完全不變。27筆演練ID重新依正式anchor定位。所有原始答案和圖檔雜湊仍相同。",
+    "formal_target_anchor_map_sha256": "4737be324dace5b84425ebe5ff8af961e54f12803875d6342de526b0f52ac6c5"
+  },
+  "approved_bundle_sha256": "8c0af980c28a6e8257a3cc90d2f9874869309fcf242a2f9196b0f22cc0f6455b"
+}

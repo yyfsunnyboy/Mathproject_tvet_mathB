@@ -8,12 +8,12 @@ from core.gencode.skill_fixed_domain_authority import resolve_domain_authority
 
 PRESENTATION_MODE = "multi_part"
 ANSWER_TYPE = "multi_part"
-PROBLEM_TYPE_ID = "elective_a1_u04_tf5"
+PROBLEM_TYPE_ID = "elective_a1_u04_basic5"
 TEXTBOOK_EXAMPLE_ID = 2102318
 DEFAULT_COMPONENT_ID = "src_2102318" if TEXTBOOK_EXAMPLE_ID else ""
 SKILL_ID = "gh_ExtremaOfPolynomialFunctions"
 FIXED_DOMAIN_KEY = "general_high.elective_a1_function_properties"
-DOMAIN_OPERATION = "elective_a1_u04_tf5"
+DOMAIN_OPERATION = "elective_a1_u04_basic5"
 
 
 def _materialize_generation_constraints(raw_constraints: dict[str, Any], seed: int | None) -> dict[str, Any]:

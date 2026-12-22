@@ -1,22 +1,22 @@
 from __future__ import annotations
 from typing import Final
 
-COMPONENT_ID: Final[str] = "src_2102331"
+COMPONENT_ID: Final[str] = "src_2102325"
 SKILL_ID: Final[str] = "gh_OptimizationProblems"
-SOURCE_REF: Final[str] = "src_2102331"
-SOURCE_KIND: Final[str] = "quiz"
-TEXTBOOK_EXAMPLE_ID: Final[int] = 2102331
+SOURCE_REF: Final[str] = "src_2102325"
+SOURCE_KIND: Final[str] = "example"
+TEXTBOOK_EXAMPLE_ID: Final[int] = 2102325
 IS_REQUIRED_CORE: Final[bool] = False
 
-ORDER_WEIGHT: Final[int] = 20
+ORDER_WEIGHT: Final[int] = 10
 DIFFICULTY_LEVEL: Final[str] = "easy"
-DOMAIN_OPERATION: Final[str] = "elective_a1_u04_flight_path_cubic"
+DOMAIN_OPERATION: Final[str] = "elective_a1_u04_maximum_box_volume"
 ANSWER_SCHEMA_KEY: Final[str] = ""
 LINE_TYPE: Final[str] = ""
 
-TARGET_TASK: Final[str] = "elective_a1_u04_flight_path_cubic"
-TEMPLATE_SLOT: Final[str] = "elective_a1_u04_flight_path_cubic"
-PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_flight_path_cubic"
+TARGET_TASK: Final[str] = "elective_a1_u04_maximum_box_volume"
+TEMPLATE_SLOT: Final[str] = "elective_a1_u04_maximum_box_volume"
+PROBLEM_TYPE_ID: Final[str] = "elective_a1_u04_maximum_box_volume"
 PRESENTATION_MODE: Final[str] = "multi_part"
 RESPONSE_MODE: Final[str] = "multi_part"
 INTERACTION_TYPE: Final[str] = "multi_part"

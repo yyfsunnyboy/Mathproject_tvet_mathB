@@ -78,3 +78,7 @@ agent_domains_candidate/elective_a1_u03_differentiation/** text eol=lf
 core/domain/promoted/elective_a1_u04_function_properties/** text eol=lf
 core/domain/promoted/elective_a1_u04_function_properties/figures/*.png -text
 agent_domains_candidate/elective_a1_u04_function_properties/** text eol=lf
+
+# Preserve the exact reviewed U4 release bundle bytes across checkouts.
+reports/elective_a1_u04_release/u04/** text eol=lf
+reports/elective_a1_u04_release/u04/package/figures/*.png -text
