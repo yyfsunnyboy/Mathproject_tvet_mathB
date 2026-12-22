@@ -1,0 +1,1045 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a2_u05_parabola",
+  "proposal_revision": "80bf498c567547209676a7b84348ccd735ddf6abfde677246e4e366d058f6367",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "80bf498c567547209676a7b84348ccd735ddf6abfde677246e4e366d058f6367",
+    "reviewed_candidate_commit": "604229fc276f79735c41465e6300b9d2b33a6b13",
+    "approved_at": "2026-12-23T06:06:48.035314+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "542415d8683c92bf90701d166fca8f734fea2681b3297bf8245684a4247092ce",
+    "approval_scope": "使用者委託 Dot 完成驗收後合併上線；代理驗收，非本人逐題審閱。甲下U5 30來源、9圖、14章末、14課內組、6固定原題；600獨立抽題/2400判分、12學生測試、5 Gemini 合成、24 DPR3版面、2多選/x首鍵/畫筆。真機及獨立Antigravity未測。正式V3 ID核對。",
+    "formal_target_anchor_map_sha256": "3925f691958d0ce0f87b632c78477131dec108a9517b5276dd4b4bc085e27973"
+  },
+  "domain_key": "general_high.elective_a2_parabola",
+  "package_name": "elective_a2_u05_parabola",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/binding.py": "26bb3bd6b9955be83dc26935e8eed34f8accdbfb91b13aeea2b2036ea55d7ac2",
+    "candidates/checkers.py": "121efc5993795d9758b6a314fe0b53d9f58f66f92be88c7243279e0b76e6428b",
+    "candidates/source_contracts.py": "c8c5e561acb4b1986dcc0099035cf27a80cbfe8555b00f84305bfbc1a7b6426b",
+    "domain.py": "f56b99012be5a48e218d30324fed976ff22aca91b99a7a159afa420359cc5a7c",
+    "figures/2102591-1.png": "d4ee73df554ff896df5aef7e8944e50f2ddf0734fec39c84fe88e1fca3f2d414",
+    "figures/2102592-1.png": "8e15bdc7683da6635cd4eaa92723539c44617ea997e22a9cd2085764f29f82bc",
+    "figures/2102593-1.png": "05a7a887521bb275e6100c89bf4569d63f4e416d6d624318c4ac72813f694df8",
+    "figures/2102594-1.png": "bde9139f2c4376dc5e9b0716968c7838d0c26ca4dd91b46c7007353469862e2b",
+    "figures/2102597-1.png": "0ba5086bd645d30cacf999674e8b8a7d0b888ff1a52656a2def99c27abb7fe8a",
+    "figures/2102599-1.png": "55c329b9f1b1e54d943dbbcd8d58b494ed72727f1872947a5847c1771ed1926c",
+    "figures/2102610-1.png": "b6c99679980a50a9bf7f2b72306785a695e02db126ff69737a3759e76436320a",
+    "figures/2102614-1.png": "1675459b5127d2bffa74e6d4d2685a907f22344ec72c4a1e939a013ff0159c75",
+    "figures/2102619-1.png": "51e89fcb29962ae33645fcf8b42d9ecddeed4a0cc4ac93882f10889b71792016",
+    "verified-stage1.json": "a6af16c25d3745e85b41dbeeacf7ff10a211f791f020c7f3f09d57bcd74c07e8",
+    "verified_source_pins.json": "f2afa13f9686328a94ce0b895b2f202b64f969f4ec4b44417568ad7383826795"
+  },
+  "operations": {
+    "elective_a2_u05_distance_rank": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_distance_rank"
+      ]
+    },
+    "elective_a2_u05_grid_directrix_distance": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_grid_directrix_distance"
+      ]
+    },
+    "elective_a2_u05_focal_chord_project": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_focal_chord_project"
+      ]
+    },
+    "elective_a2_u05_focal_chord_inverse": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_focal_chord_inverse"
+      ]
+    },
+    "elective_a2_u05_origin_from_vertex_focus": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_origin_from_vertex_focus"
+      ]
+    },
+    "elective_a2_u05_origin_from_vertex_directrix": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_origin_from_vertex_directrix"
+      ]
+    },
+    "elective_a2_u05_origin_read_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_origin_read_elements"
+      ]
+    },
+    "elective_a2_u05_shifted_from_vertex_directrix": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_shifted_from_vertex_directrix"
+      ]
+    },
+    "elective_a2_u05_shifted_from_vertex_focus": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_shifted_from_vertex_focus"
+      ]
+    },
+    "elective_a2_u05_shifted_read_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_shifted_read_elements"
+      ]
+    },
+    "elective_a2_u05_three_points_vertical": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_three_points_vertical"
+      ]
+    },
+    "elective_a2_u05_three_points_horizontal": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_three_points_horizontal"
+      ]
+    },
+    "elective_a2_u05_telescope_focus_depth": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_telescope_focus_depth"
+      ]
+    },
+    "elective_a2_u05_headlamp_inverse_focus": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_headlamp_inverse_focus"
+      ]
+    },
+    "elective_a2_u05_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_tf1"
+      ]
+    },
+    "elective_a2_u05_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_tf2"
+      ]
+    },
+    "elective_a2_u05_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_tf3"
+      ]
+    },
+    "elective_a2_u05_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic1"
+      ]
+    },
+    "elective_a2_u05_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic2"
+      ]
+    },
+    "elective_a2_u05_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic3"
+      ]
+    },
+    "elective_a2_u05_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic4"
+      ]
+    },
+    "elective_a2_u05_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic5"
+      ]
+    },
+    "elective_a2_u05_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic6"
+      ]
+    },
+    "elective_a2_u05_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_basic7"
+      ]
+    },
+    "elective_a2_u05_adv8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_adv8"
+      ]
+    },
+    "elective_a2_u05_adv9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_adv9"
+      ]
+    },
+    "elective_a2_u05_adv10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_adv10"
+      ]
+    },
+    "elective_a2_u05_adv11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u05_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u05_adv11"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a2_u05_distance_rank": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102591,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102591,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_grid_directrix_distance": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102593,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102593,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_focal_chord_project": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102592,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102592,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_focal_chord_inverse": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102594,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102594,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_origin_from_vertex_focus": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102600,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102600,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u05_origin_from_vertex_directrix": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102602,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102602,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u05_origin_read_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102601,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102601,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102603,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102603,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u05_shifted_from_vertex_directrix": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102607,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102607,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_shifted_from_vertex_focus": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102611,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102611,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_shifted_read_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102608,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102608,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102612,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102612,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_three_points_vertical": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102609,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102609,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_three_points_horizontal": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102613,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102613,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_telescope_focus_depth": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102610,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102610,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_headlamp_inverse_focus": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102614,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102614,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102595,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102595,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102596,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102596,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102615,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102615,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102597,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102597,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102604,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102604,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u05_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102605,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102605,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u05_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102616,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102616,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102617,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102617,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102618,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102618,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102619,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102619,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_adv8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102598,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102598,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_adv9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102599,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102599,
+          "skill_id": "gh_GeometricDefinitionOfParabola"
+        }
+      }
+    ],
+    "elective_a2_u05_adv10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102606,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102606,
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u05_adv11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102620,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102620,
+          "skill_id": "gh_StandardFormOfParabola"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a2_u05_distance_rank",
+    "elective_a2_u05_grid_directrix_distance",
+    "elective_a2_u05_focal_chord_project",
+    "elective_a2_u05_focal_chord_inverse",
+    "elective_a2_u05_origin_from_vertex_focus",
+    "elective_a2_u05_origin_from_vertex_directrix",
+    "elective_a2_u05_origin_read_elements",
+    "elective_a2_u05_shifted_from_vertex_directrix",
+    "elective_a2_u05_shifted_from_vertex_focus",
+    "elective_a2_u05_shifted_read_elements",
+    "elective_a2_u05_three_points_vertical",
+    "elective_a2_u05_three_points_horizontal",
+    "elective_a2_u05_telescope_focus_depth",
+    "elective_a2_u05_headlamp_inverse_focus",
+    "elective_a2_u05_tf1",
+    "elective_a2_u05_tf2",
+    "elective_a2_u05_tf3",
+    "elective_a2_u05_basic1",
+    "elective_a2_u05_basic2",
+    "elective_a2_u05_basic3",
+    "elective_a2_u05_basic4",
+    "elective_a2_u05_basic5",
+    "elective_a2_u05_basic6",
+    "elective_a2_u05_basic7",
+    "elective_a2_u05_adv8",
+    "elective_a2_u05_adv9",
+    "elective_a2_u05_adv10",
+    "elective_a2_u05_adv11"
+  ],
+  "skill_bindings": {
+    "gh_GeometricDefinitionOfParabola": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u05_distance_rank",
+        "elective_a2_u05_grid_directrix_distance",
+        "elective_a2_u05_focal_chord_project",
+        "elective_a2_u05_focal_chord_inverse",
+        "elective_a2_u05_tf1",
+        "elective_a2_u05_tf2",
+        "elective_a2_u05_basic1",
+        "elective_a2_u05_adv8",
+        "elective_a2_u05_adv9"
+      ]
+    },
+    "gh_ParabolaEquationWithVertexAtOrigin": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u05_origin_from_vertex_focus",
+        "elective_a2_u05_origin_from_vertex_directrix",
+        "elective_a2_u05_origin_read_elements",
+        "elective_a2_u05_basic2",
+        "elective_a2_u05_basic3",
+        "elective_a2_u05_adv10"
+      ]
+    },
+    "gh_StandardFormOfParabola": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u05_shifted_from_vertex_directrix",
+        "elective_a2_u05_shifted_from_vertex_focus",
+        "elective_a2_u05_shifted_read_elements",
+        "elective_a2_u05_three_points_vertical",
+        "elective_a2_u05_three_points_horizontal",
+        "elective_a2_u05_telescope_focus_depth",
+        "elective_a2_u05_headlamp_inverse_focus",
+        "elective_a2_u05_tf3",
+        "elective_a2_u05_basic4",
+        "elective_a2_u05_basic5",
+        "elective_a2_u05_basic6",
+        "elective_a2_u05_basic7",
+        "elective_a2_u05_adv11"
+      ]
+    }
+  }
+}

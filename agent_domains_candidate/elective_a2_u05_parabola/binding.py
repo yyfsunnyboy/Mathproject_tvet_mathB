@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "core/domain/promoted/elective_a2_u05_parabola"
 COVERAGE = json.loads((ROOT / "configs/general_high_elective_a2_u05_candidate_coverage.json").read_text(encoding="utf-8"))
 SNAPSHOT = PACKAGE / "verified-stage1.json"
-SNAPSHOT_SHA256 = "19bccbcefa9b0c663c9460badbc9cb6966dacdb53eceb1f4c0995cbe336dd448"
+SNAPSHOT_SHA256 = "a6af16c25d3745e85b41dbeeacf7ff10a211f791f020c7f3f09d57bcd74c07e8"
 HIDDEN = frozenset({
     "answer", "correct_answer", "display_answer", "parameters", "reference_solution",
     "reference_parts", "detailed_solution", "boundary_notes", "generation_details",

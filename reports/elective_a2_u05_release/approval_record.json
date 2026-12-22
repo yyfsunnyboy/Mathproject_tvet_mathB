@@ -1,0 +1,13 @@
+{
+  "status": "human_approved",
+  "approved_by": "admin",
+  "approved_revision": "80bf498c567547209676a7b84348ccd735ddf6abfde677246e4e366d058f6367",
+  "reviewed_candidate_commit": "604229fc276f79735c41465e6300b9d2b33a6b13",
+  "approved_at": "2026-12-23T06:06:48.035314+08:00",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "authorization_kind": "delegated_release_judgment",
+  "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+  "approved_candidate_bundle_sha256": "542415d8683c92bf90701d166fca8f734fea2681b3297bf8245684a4247092ce",
+  "approval_scope": "使用者委託 Dot 完成驗收後合併上線；代理驗收，非本人逐題審閱。甲下U5 30來源、9圖、14章末、14課內組、6固定原題；600獨立抽題/2400判分、12學生測試、5 Gemini 合成、24 DPR3版面、2多選/x首鍵/畫筆。真機及獨立Antigravity未測。正式V3 ID核對。",
+  "formal_target_anchor_map_sha256": "3925f691958d0ce0f87b632c78477131dec108a9517b5276dd4b4bc085e27973"
+}

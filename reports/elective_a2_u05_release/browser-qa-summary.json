@@ -1,0 +1,516 @@
+{
+  "visual": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "pr1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex2",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "pr2",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "pr8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "basic1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "basic7",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv9",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex6",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv11",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "pr1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex2",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "pr2",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "pr8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "basic1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "basic7",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv9",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex6",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv11",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    }
+  ],
+  "keyboard": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "first_key": "x",
+      "active_bottom": 424.078125,
+      "drawer_top": 480,
+      "visible_keys": [
+        "逗號 ,",
+        "空白 ␣",
+        "x",
+        "y",
+        "=",
+        "a",
+        "b",
+        "c",
+        "h",
+        "k",
+        "(",
+        ")",
+        "[",
+        "]",
+        "<",
+        ">",
+        "≤",
+        "≥",
+        "x²",
+        "y²"
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "first_key": "x",
+      "active_bottom": 397.140625,
+      "drawer_top": 430,
+      "visible_keys": [
+        "逗號 ,",
+        "空白 ␣",
+        "x",
+        "y",
+        "=",
+        "a",
+        "b",
+        "c",
+        "h",
+        "k",
+        "(",
+        ")",
+        "[",
+        "]",
+        "<",
+        ">",
+        "≤",
+        "≥",
+        "x²",
+        "y²"
+      ]
+    }
+  ],
+  "ink": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "ink_test": {
+        "stroke_added": true,
+        "undo_restored": true,
+        "background_preserved": true
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "ink_test": {
+        "stroke_added": true,
+        "undo_restored": true,
+        "background_preserved": true
+      }
+    }
+  ],
+  "retry": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "wrong_result": {
+        "text": "還不對，可以再試一次。",
+        "source": 2102598,
+        "enabled": true,
+        "selected": 1
+      },
+      "correct_result": {
+        "text": "答對了！",
+        "source": 2102598
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "wrong_result": {
+        "text": "還不對，可以再試一次。",
+        "source": 2102598,
+        "enabled": true,
+        "selected": 1
+      },
+      "correct_result": {
+        "text": "答對了！",
+        "source": 2102598
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "key": "ex3",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "ex6",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "ex6",
+    "expected_correct": false,
+    "status": 200,
+    "observed_correct": false
+  },
+  {
+    "key": "adv11",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "pr1",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  }
+]

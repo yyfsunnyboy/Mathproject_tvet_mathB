@@ -1,0 +1,106 @@
+{
+  "skill_id": "gh_GeometricDefinitionOfParabola",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 9,
+  "components": [
+    {
+      "component_id": "src_2102591",
+      "textbook_example_id": 2102591,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_distance_rank",
+      "domain_operation": "elective_a2_u05_distance_rank",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102591/generate.py"
+    },
+    {
+      "component_id": "src_2102593",
+      "textbook_example_id": 2102593,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_grid_directrix_distance",
+      "domain_operation": "elective_a2_u05_grid_directrix_distance",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102593/generate.py"
+    },
+    {
+      "component_id": "src_2102592",
+      "textbook_example_id": 2102592,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_focal_chord_project",
+      "domain_operation": "elective_a2_u05_focal_chord_project",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102592/generate.py"
+    },
+    {
+      "component_id": "src_2102594",
+      "textbook_example_id": 2102594,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_focal_chord_inverse",
+      "domain_operation": "elective_a2_u05_focal_chord_inverse",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102594/generate.py"
+    },
+    {
+      "component_id": "src_2102595",
+      "textbook_example_id": 2102595,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_tf1",
+      "domain_operation": "elective_a2_u05_tf1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102595/generate.py"
+    },
+    {
+      "component_id": "src_2102596",
+      "textbook_example_id": 2102596,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_tf2",
+      "domain_operation": "elective_a2_u05_tf2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102596/generate.py"
+    },
+    {
+      "component_id": "src_2102597",
+      "textbook_example_id": 2102597,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_basic1",
+      "domain_operation": "elective_a2_u05_basic1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102597/generate.py"
+    },
+    {
+      "component_id": "src_2102598",
+      "textbook_example_id": 2102598,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_adv8",
+      "domain_operation": "elective_a2_u05_adv8",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102598/generate.py"
+    },
+    {
+      "component_id": "src_2102599",
+      "textbook_example_id": 2102599,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u05_adv9",
+      "domain_operation": "elective_a2_u05_adv9",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102599/generate.py"
+    }
+  ]
+}

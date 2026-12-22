@@ -10,7 +10,7 @@
   "section": "5.拋物線",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a2_u05_parabola/verified-stage1.json",
-    "sha256": "19bccbcefa9b0c663c9460badbc9cb6966dacdb53eceb1f4c0995cbe336dd448",
+    "sha256": "a6af16c25d3745e85b41dbeeacf7ff10a211f791f020c7f3f09d57bcd74c07e8",
     "row_count": 30,
     "figure_count": 9,
     "solution_figure_count": 0
@@ -272,7 +272,7 @@
       "learning_group": "elective_a2_u05_distance_rank",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102593,
@@ -292,7 +292,7 @@
       "learning_group": "elective_a2_u05_grid_directrix_distance",
       "ungraded_self_study": false,
       "drawing_question": true,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102592,
@@ -312,7 +312,7 @@
       "learning_group": "elective_a2_u05_focal_chord_project",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102594,
@@ -332,7 +332,7 @@
       "learning_group": "elective_a2_u05_focal_chord_inverse",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102600,
@@ -350,7 +350,7 @@
       "learning_group": "elective_a2_u05_origin_from_vertex_focus",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102602,
@@ -368,7 +368,7 @@
       "learning_group": "elective_a2_u05_origin_from_vertex_directrix",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102601,
@@ -386,7 +386,7 @@
       "learning_group": "elective_a2_u05_origin_read_elements",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102603,
@@ -404,7 +404,7 @@
       "learning_group": "elective_a2_u05_origin_read_elements",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102607,
@@ -422,7 +422,7 @@
       "learning_group": "elective_a2_u05_shifted_from_vertex_directrix",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102611,
@@ -440,7 +440,7 @@
       "learning_group": "elective_a2_u05_shifted_from_vertex_focus",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
       "id": 2102608,
@@ -458,7 +458,7 @@
       "learning_group": "elective_a2_u05_shifted_read_elements",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
       "id": 2102612,
@@ -476,7 +476,7 @@
       "learning_group": "elective_a2_u05_shifted_read_elements",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
       "id": 2102609,
@@ -494,7 +494,7 @@
       "learning_group": "elective_a2_u05_three_points_vertical",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
       "id": 2102613,
@@ -512,7 +512,7 @@
       "learning_group": "elective_a2_u05_three_points_horizontal",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
       "id": 2102610,
@@ -532,7 +532,7 @@
       "learning_group": "elective_a2_u05_telescope_focus_depth",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
       "id": 2102614,
@@ -552,7 +552,7 @@
       "learning_group": "elective_a2_u05_headlamp_inverse_focus",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102595,
@@ -570,7 +570,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102596,
@@ -588,7 +588,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
       "id": 2102615,
@@ -606,7 +606,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102597,
@@ -626,7 +626,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102604,
@@ -644,7 +644,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
       "id": 2102605,
@@ -662,7 +662,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102616,
@@ -680,7 +680,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
       "id": 2102617,
@@ -698,7 +698,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102618,
@@ -716,7 +716,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102619,
@@ -736,7 +736,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv8": {
       "id": 2102598,
@@ -754,7 +754,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv9": {
       "id": 2102599,
@@ -774,7 +774,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv10": {
       "id": 2102606,
@@ -792,7 +792,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv11": {
       "id": 2102620,
@@ -810,7 +810,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [

@@ -1,0 +1,320 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+    "source_key": "ex1",
+    "isolated_id": 2102591,
+    "formal_id": 2102591,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "04325013fef20a2799d09d60170a826d28ed0741b454a40a6c6e816c42cf5ec3",
+    "solution_sha256": "8bf38d77b3b62f6323b6707e2bf45fff1a24dd5bcd5605be34b2ee401dc8d2f6",
+    "figure_sha256": [
+      "d4ee73df554ff896df5aef7e8944e50f2ddf0734fec39c84fe88e1fca3f2d414"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+    "source_key": "pr1",
+    "isolated_id": 2102593,
+    "formal_id": 2102593,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "132e9dcc42ac9b0fa965ffbd357820a0604c251201d8d0c2a0128d1bcc3e6d66",
+    "solution_sha256": "b1da899d1d24d57933e7328dbe5a85ac53d8e93a3c5d1ac6130f6af88bda02e5",
+    "figure_sha256": [
+      "05a7a887521bb275e6100c89bf4569d63f4e416d6d624318c4ac72813f694df8"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+    "source_key": "ex2",
+    "isolated_id": 2102592,
+    "formal_id": 2102592,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "87e3e259c16044e85a9df5d05b4656fac02aa66192faffbaf3dd1b23a8d51001",
+    "solution_sha256": "6eb64017bb1f78a4bf9e16e7ef8cdcfff28a6f95aad5c720797a427557029361",
+    "figure_sha256": [
+      "8e15bdc7683da6635cd4eaa92723539c44617ea997e22a9cd2085764f29f82bc"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+    "source_key": "pr2",
+    "isolated_id": 2102594,
+    "formal_id": 2102594,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "730e52a6c25b1b17f1e55d1920ceed97d36cd997920a488851db6bdea672867b",
+    "solution_sha256": "f7db0940cec71b804cec590133e341648bf734a2c4b99e6570a6e437c4928764",
+    "figure_sha256": [
+      "bde9139f2c4376dc5e9b0716968c7838d0c26ca4dd91b46c7007353469862e2b"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+    "source_key": "ex3",
+    "isolated_id": 2102600,
+    "formal_id": 2102600,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "290a9ec804c1ad915f61747c732b5a76fe178b78d1ca3865e1c35be5e736c64d",
+    "solution_sha256": "dda5323cbb1ff42bdb6b15f6615340ad1c956ead0eef4a55b77e42d660d188d6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+    "source_key": "pr3",
+    "isolated_id": 2102602,
+    "formal_id": 2102602,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "7adfef423f1836ac8f95026d2dd49effd1165ae0af3151e75531319febf06302",
+    "solution_sha256": "6a709edac3a6f8bc7d790c6adddfee8e1ba0c85a17e8d3986e7e9c0785eda8d6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+    "source_key": "ex4",
+    "isolated_id": 2102601,
+    "formal_id": 2102601,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "07cb524c4f0df89cf231f9cfbcfe9f95b7207e85634b8484363e28ce380625ea",
+    "solution_sha256": "b2f16f8191d7c6af35087bbaa2f4cab205d96c3aad21da0d20885b48c8fac6e4",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+    "source_key": "pr4",
+    "isolated_id": 2102603,
+    "formal_id": 2102603,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "eccd11d652c99393073050790e5f233f17b346a47ce7b186b3c6f8b6e50f79ab",
+    "solution_sha256": "b8f0e15b818d2fad533c8e918b4f29bd19a883dd8e7df9019c5560f80d6c2d2f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+    "source_key": "ex5",
+    "isolated_id": 2102607,
+    "formal_id": 2102607,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "48cd144b412102fc3ff09b91e29dd6882f4346529e8cb9bc238a9e637caf0f3a",
+    "solution_sha256": "f067b008043337f2387a24ac44cc5af7025402eaab49181a19d752141f92e12a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+    "source_key": "pr5",
+    "isolated_id": 2102611,
+    "formal_id": 2102611,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "166b62dbe9e5c4b3a9fe3c56c393835f2042a67d511e221f3f1d3fc010d517c7",
+    "solution_sha256": "0ca918e6d6728c20c35ce7a5b5fb3b0f8f3f6a969e4b9fbca04f0ad4e5a31123",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+    "source_key": "ex6",
+    "isolated_id": 2102608,
+    "formal_id": 2102608,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "41701c68741583e41cdc5090cce2fa6c85c3ee88322035f8d3a35d61c618d7ec",
+    "solution_sha256": "bf289c4db6b900e9b2eaf4947643a2bc34bbfeeab10d035a2d35cb30d296e6e3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+    "source_key": "pr6",
+    "isolated_id": 2102612,
+    "formal_id": 2102612,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "9ff45e905cd28480bdb83130112c7609926b42be8ee348ab69981a2a9842975a",
+    "solution_sha256": "a6a165423de7c61fa68876f8eb953b7d2ac747f2f288aeebf1a380b8c177e99d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+    "source_key": "ex7",
+    "isolated_id": 2102609,
+    "formal_id": 2102609,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "cb0ed1c6f8515cb91b28e8451e5d5095c8a5792680b487a5339959ff430f0bd2",
+    "solution_sha256": "514071df2938673c02597c36f1a4eaff09860a856f1f8127f2f9a6a2c1244470",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+    "source_key": "pr7",
+    "isolated_id": 2102613,
+    "formal_id": 2102613,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "65b609e619713e0a9439341582ad5a92684330cec306ac9ae4b42540970a4e18",
+    "solution_sha256": "20f16073ceadcc7ad8c846339bf3e790cba0bdb08dd675c20a27ef75cb72e4df",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+    "source_key": "ex8",
+    "isolated_id": 2102610,
+    "formal_id": 2102610,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "9476f24ffafad27d21cba10d9ec3ab335052a5c556f98b6b9220a2ebf7c4f576",
+    "solution_sha256": "a7e87f43bbbc1074a658f6e0c5e3a560c02d71044496598e454ba0686527c60b",
+    "figure_sha256": [
+      "b6c99679980a50a9bf7f2b72306785a695e02db126ff69737a3759e76436320a"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+    "source_key": "pr8",
+    "isolated_id": 2102614,
+    "formal_id": 2102614,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "e1e9fb2605f0f484a434980273093a5dcb515ecc9e70658c0487c06bab4bc41f",
+    "solution_sha256": "f5d584f1da40a76a94a97ad3bb787f7a7ad4c95600d383f8e11a593ffd5d1756",
+    "figure_sha256": [
+      "1675459b5127d2bffa74e6d4d2685a907f22344ec72c4a1e939a013ff0159c75"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_017",
+    "source_key": "tf1",
+    "isolated_id": 2102595,
+    "formal_id": 2102595,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "ff69f1a1d1268f02ea26ee65050e9c7137f848f2eed4a5b87d75f833fca26e37",
+    "solution_sha256": "ce6cbabbc1bcf930994b46a8f0a2fd0b72a141a74fc0e56cb3560f8033974171",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_018",
+    "source_key": "tf2",
+    "isolated_id": 2102596,
+    "formal_id": 2102596,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "50fd35c705341b7ba8cd410bab5990017344346ad5ad273c37b1a3851c03e550",
+    "solution_sha256": "2bc2bdc0798c464abf63f70b99dc4f7455ece54df9f17d05ae129962527863c0",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_019",
+    "source_key": "tf3",
+    "isolated_id": 2102615,
+    "formal_id": 2102615,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "c9d6ab707b2be585e65997b18398f1db16760d0144d2859f789848ec41b78c67",
+    "solution_sha256": "f1f1eaa33f360a7fb1b46fc56c15ebc86ad4f095fcfb3c08cc96348ec5ef4fea",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_020",
+    "source_key": "basic1",
+    "isolated_id": 2102597,
+    "formal_id": 2102597,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "6945bf11f19803f83b3c606c57cfa78a938737e49f95c93cca802afb8912d005",
+    "solution_sha256": "f08f38560f2b2ada710ec161667d0ba92fc825a555e7810f8a5ba64b6c92c799",
+    "figure_sha256": [
+      "0ba5086bd645d30cacf999674e8b8a7d0b888ff1a52656a2def99c27abb7fe8a"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_021",
+    "source_key": "basic2",
+    "isolated_id": 2102604,
+    "formal_id": 2102604,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "a38994a53b659c6160cb93b7ba03d247c568f05a97e42642bf9ed27ca65ededa",
+    "solution_sha256": "a5a9464e47a0059e43ad6c562b8b980c498ebcec42af116c39accad9e4cbf399",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_022",
+    "source_key": "basic3",
+    "isolated_id": 2102605,
+    "formal_id": 2102605,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "708272010bcd48414bc0a436eb1ea7df665c235534750a1665de1388a3ecdd87",
+    "solution_sha256": "daf7e057a5ccbeee97ec10f708678b55fdc4cfbd0ca8ddd56133c9db9d575c18",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_004_023",
+    "source_key": "basic4",
+    "isolated_id": 2102616,
+    "formal_id": 2102616,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "0fdf82dcf7f372a56c0ff782bb5d082010c17006374e39efd146a98acb163951",
+    "solution_sha256": "eb103a989f6366eab5c36d3036bf114f89bf4c2209452d9b82ad62d41b517b82",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_005_024",
+    "source_key": "basic5",
+    "isolated_id": 2102617,
+    "formal_id": 2102617,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "75feda22b82d533b5c96cd41b83359f02c505fe2dacb569ae0311f2eba507a45",
+    "solution_sha256": "a382c0475413961ab596085d105ab3580aa84f2993c8a481bde5c4ed5af03e9e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_006_025",
+    "source_key": "basic6",
+    "isolated_id": 2102618,
+    "formal_id": 2102618,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "80e83b50659a484065e3051312d5abfd532947c1fbaf5d91654490469108af51",
+    "solution_sha256": "9b67b9a39431008d863d7c951a36860ccc0a845681e6b5867407d84e880f4307",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_007_026",
+    "source_key": "basic7",
+    "isolated_id": 2102619,
+    "formal_id": 2102619,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "f3ebae0ec35f4d4f4d954251ac9746f7ca94a89b4683e3b206dd189b7187737f",
+    "solution_sha256": "ea7b1c3b57f0c529551df4da4c5fbac699aa0ecb020d6840165056fd03c12744",
+    "figure_sha256": [
+      "51e89fcb29962ae33645fcf8b42d9ecddeed4a0cc4ac93882f10889b71792016"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_027",
+    "source_key": "adv8",
+    "isolated_id": 2102598,
+    "formal_id": 2102598,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "e862a9b05dbeefb7af1dd6daab17b2484d213c77b5e9834d8407e9a9c4d6c41d",
+    "solution_sha256": "fd72fd52fa949f392fa3035d1b81771033244a2552bde37f604782d16c54bb34",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_028",
+    "source_key": "adv9",
+    "isolated_id": 2102599,
+    "formal_id": 2102599,
+    "skill_id": "gh_GeometricDefinitionOfParabola",
+    "stem_sha256": "a641eeec219a54d444803c6cec0de6d82abb6947355a4a4407bdf42d1415ef42",
+    "solution_sha256": "ea5dd2f7ec4726179a20bfc17d3f4cbe7e10dc0fa1127c3ab7e1b784ecd21a1c",
+    "figure_sha256": [
+      "55c329b9f1b1e54d943dbbcd8d58b494ed72727f1872947a5847c1771ed1926c"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_029",
+    "source_key": "adv10",
+    "isolated_id": 2102606,
+    "formal_id": 2102606,
+    "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+    "stem_sha256": "c1fbf24d1a675c1464d63214c28834935eb45a1bae68a05e88ef90e05b12f196",
+    "solution_sha256": "3780db1af21683ee0cba10131fd187723f88add60944d491791419aacdd3ff17",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_030",
+    "source_key": "adv11",
+    "isolated_id": 2102620,
+    "formal_id": 2102620,
+    "skill_id": "gh_StandardFormOfParabola",
+    "stem_sha256": "a44b279c3b6d49158086fd95ee8f1b2e816043fa478144496f740a5e97bc7e8b",
+    "solution_sha256": "b8ee7ccdc0b7656cbaf649953ce19eaaca5cca16a6f3f4e4589b20a75e0c335b",
+    "figure_sha256": []
+  }
+]
