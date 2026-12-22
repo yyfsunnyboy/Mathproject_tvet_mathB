@@ -7,6 +7,7 @@ reference solution together.
 from __future__ import annotations
 
 from fractions import Fraction
+import re
 
 from . import domain
 
@@ -948,7 +949,8 @@ def build(key, seed, *, reviewed_source=None):
         "operation": OPERATIONS[key],
         "stage": STAGES[key],
         "seed": seed,
-        "question_text": stem,
+        "question_text": re.sub(r"\\([tn])(?![A-Za-z])", lambda m: " " if m.group(1) == "t" else "\n",
+                                stem.replace("\t", " ")),
         "answer": answer,
         "answer_contract": {
             "answer_type": "multi_part" if len(parts) > 1 else parts[0]["checker"],

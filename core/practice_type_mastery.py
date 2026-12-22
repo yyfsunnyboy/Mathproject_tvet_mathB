@@ -9,6 +9,7 @@ authoritative source for B1 practice-page ``X/Y`` progress where:
 
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Any
 
@@ -115,9 +116,18 @@ def is_type_mastery_skill(skill_id: str) -> bool:
     return is_b1_type_mastery_skill(skill_id)
 
 
+# Source-bound Math3A mastery IDs end in the textbook example id
+# (for example ``m3a_u06_src_2101523``). That number identifies the type;
+# it is not a generated variant suffix.
+_SOURCE_BOUND_TYPE_ID = re.compile(r"^m[34]a_u\d+_src_\d+$")
+
+
 def normalize_type_id(problem_type_id: str) -> str:
     from core.gencode.services.generator_problem_type_inventory import normalize_problem_type_id
 
+    raw = str(problem_type_id or "").strip()
+    if _SOURCE_BOUND_TYPE_ID.fullmatch(raw):
+        return raw
     return normalize_problem_type_id(problem_type_id)
 
 

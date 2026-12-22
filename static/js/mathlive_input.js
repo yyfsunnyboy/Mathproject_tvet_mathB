@@ -282,7 +282,7 @@
         angle: [namedKey('θ', '\\theta', 'theta'), namedKey('π', '\\pi', 'pi'),
             namedKey('°', '^{\\circ}', '°'), namedKey('rad', '\\mathrm{rad}', 'rad')],
         trig: KEYBOARD_SHORTCUTS.trig.slice(0, 3),
-        superposition: [symbolKey('x'), ...KEYBOARD_SHORTCUTS.trig.slice(0, 2), KEYBOARD_SHORTCUTS.trig[4]],
+        superposition: [symbolKey('x'), ...KEYBOARD_SHORTCUTS.trig.slice(0, 3), KEYBOARD_SHORTCUTS.trig[4]],
         radian_entry: [KEYBOARD_SHORTCUTS.trig[4]],
         inverse_trig: ['arcsin', 'arccos', 'arctan'].map(trigKey),
         log: ['log', 'ln'].map(trigKey).concat(symbolKey('e')),
@@ -1024,11 +1024,26 @@
             try {
                 mf.focus();
                 if (cmd === 'backspace') {
-                    mf.executeCommand('deleteBackward');
+                    const leftover = (mf.value || '').replace(/\s+/g, '');
+                    if (['\\left(\\right)', '\\left.\\right)', '\\left(\\right.', '()'].includes(leftover)
+                            && mf.selectionIsCollapsed !== false) {
+                        // Empty parentheses left by a deleted log template.
+                        mf.setValue('');
+                    } else {
+                        mf.executeCommand('deleteBackward');
+                    }
                 } else if (cmd === 'left') {
                     mf.executeCommand('moveToPreviousChar');
                 } else if (cmd === 'right') {
                     mf.executeCommand('moveToNextChar');
+                    // After leaving a logarithm base, one right arrow stops just
+                    // before the argument parentheses. Enter the argument.
+                    const prefix = mf.getValue(0, mf.position);
+                    const suffix = mf.getValue(mf.position, mf.lastOffset);
+                    if (/\\log_(?:\{[^{}]*\}|[A-Za-z0-9])$/.test(prefix)
+                            && /^\\left\(/.test(suffix)) {
+                        mf.executeCommand('moveToNextChar');
+                    }
                 } else if (cmd === 'up' || cmd === 'down') {
                     mf.executeCommand(cmd === 'up' ? 'moveUp' : 'moveDown');
                 }

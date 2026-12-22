@@ -252,6 +252,79 @@ def _u05_reflection_expression(ctx: dict[str, Any], part: dict[str, Any], value:
     return rf"{numerator}^{{x}}"
 
 
+def _u04_sine_form_display(ctx: dict[str, Any], part: dict[str, Any], value: Any) -> str | None:
+    """Show a U04 superposition answer as y = r sin(x ± θ), not its coefficient pair."""
+    if (ctx.get("skill_id") != "gh_SineAndCosineFunctionSuperposition"
+            or part.get("checker") != "sine_form"
+            or not isinstance(value, (list, tuple)) or len(value) != 2):
+        return None
+    from sympy import atan2, latex, pi, simplify, sqrt, sympify
+
+    def coefficient(item: Any):
+        text = str(item).strip()
+        # Stored coefficients can be LaTeX with its commands and braces removed,
+        # for example ``frac5sqrt22`` or ``3sqrt3``.
+        text = re.sub(r"\\sqrt\s*\{\s*([^{}]+?)\s*\}", r"sqrt(\1)", text)
+        text = re.sub(r"\\frac\s*\{\s*((?:[^{}]|\{[^{}]*\})+?)\s*\}\s*\{\s*((?:[^{}]|\{[^{}]*\})+?)\s*\}", r"((\1)/(\2))", text)
+        text = re.sub(r"frac(-?\d+)sqrt(\d+)(\d+)", r"(\1*sqrt(\2))/\3", text)
+        text = re.sub(r"frac(-?\d+)(\d+)", r"(\1)/\2", text)
+        text = re.sub(r"frac\s*\{\s*((?:[^{}]|\{[^{}]*\})+?)\s*\}\s*\{\s*((?:[^{}]|\{[^{}]*\})+?)\s*\}", r"((\1)/(\2))", text)
+        text = re.sub(r"sqrt\s*\{\s*([^{}]+?)\s*\}", r"sqrt(\1)", text)
+        text = text.replace("{", "").replace("}", "")
+        text = re.sub(r"(\d|\))\s*(sqrt)", r"\1*\2", text)
+        text = re.sub(r"(\d*)sqrt(\d+)", lambda m: f"{m.group(1) or '1'}*sqrt({m.group(2)})", text)
+        text = text.replace("\\frac", "").replace("\\sqrt", "sqrt")
+        return sympify(text, locals={"sqrt": sqrt})
+
+    try:
+        a, b = (coefficient(item) for item in value)
+        if not all(item.is_real and item.is_number for item in (a, b)):
+            return None
+        amplitude = simplify(sqrt(a**2 + b**2))
+        phase = simplify(atan2(b, a))
+    except (TypeError, ValueError, SyntaxError):
+        return None
+    if phase > pi:
+        phase = simplify(phase - 2 * pi)
+    elif phase <= -pi:
+        phase = simplify(phase + 2 * pi)
+    amp = "" if amplitude == 1 else latex(amplitude)
+    if phase == 0:
+        argument = "x"
+    else:
+        sign = "+" if phase > 0 else "-"
+        argument = rf"x{sign}{latex(abs(phase))}"
+    return rf"\(y={amp}\sin({argument})\)"
+
+
+def _list_answer_display(ctx: dict[str, Any], part: dict[str, Any], value: Any) -> str | None:
+    """Join multi-value Math3A answers into readable text instead of a Python list."""
+    if not isinstance(value, (list, tuple)) or not value:
+        return None
+    checker = str(part.get("checker") or "")
+    skill = str(ctx.get("skill_id") or "")
+    if checker == "angle_set_checker" and skill.startswith("gh_"):
+        items = [str(item).strip() for item in value]
+        if all(re.fullmatch(r"-?\d+(?:\.\d+)?", item) for item in items):
+            items = [rf"{item}^\circ" for item in items]
+        return ", ".join(items)
+    if checker in {"root_set", "exact_radian_set"} and skill in {
+        "gh_ApplicationsOfExponentialFunctions",
+        "gh_ExponentialFunctionsAndTheirGraphs",
+        "gh_UsingSuperpositionToFindExtrema",
+        "gh_SineAndCosineFunctionSuperposition",
+    }:
+        return " 或 ".join(str(item).strip() for item in value)
+    if all(isinstance(item, (str, int, float)) for item in value) and skill in {
+        "gh_SineAndCosineFunctionSuperposition",
+        "gh_UsingSuperpositionToFindExtrema",
+        "gh_ApplicationsOfExponentialFunctions",
+        "gh_TangentSumAndDifferenceFormulas",
+    }:
+        return ", ".join(str(item).strip() for item in value)
+    return None
+
+
 def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | None:
     """Build the student-safe, post-submit canonical-answer presentation contract.
 
@@ -285,6 +358,8 @@ def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | No
             if value is None:
                 continue
             shown = (_u05_reflection_expression(ctx, part, value)
+                     or _u04_sine_form_display(ctx, part, value)
+                     or _list_answer_display(ctx, part, value)
                      or inequality_answer_latex_display(ctx, value, part)
                      or str(value))
             items.append({"key": key, "label": str(part.get("label") or key), "value": shown})

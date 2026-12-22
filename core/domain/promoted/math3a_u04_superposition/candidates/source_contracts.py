@@ -62,7 +62,8 @@ def _simple_extrema(pairs):
     out=[]
     for i,(a,b) in enumerate(pairs,1):
         amp=sqrt(a*a+b*b)
-        out.extend((_part(f"max{i}",f"({i}) 最大值",_tex(amp)),_part(f"min{i}",f"({i}) 最小值",_tex(-amp))))
+        prefix = f"({i}) " if len(pairs) > 1 else ""
+        out.extend((_part(f"max{i}",f"{prefix}最大值",_tex(amp)),_part(f"min{i}",f"{prefix}最小值",_tex(-amp))))
     return out
 
 

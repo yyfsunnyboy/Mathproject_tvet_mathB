@@ -4172,7 +4172,10 @@ span[style*="粗細"],
             const size = resolveScratchpadCssSize();
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
-                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)));
+                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)
+                    || (isMath3AU03ScratchpadFigure(payload)
+                        && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
+                        && (payload.answer_contract?.parts || []).some(part => part.checker === 'angle_set_checker'))));
             }
             const polar = layer.polarReadingVisual?.(payload);
             const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload) || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload) || isMath4AU05WritableGivenFigure(payload) || isMath4AU06WritableGivenFigure(payload) || isMath4AU07WritableGivenFigure(payload) || isMath4AU08WritableGivenFigure(payload) || isMath4AU10WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
@@ -6909,8 +6912,19 @@ span[style*="粗細"],
             return Boolean(isMath3AU05ManualPlot(payload) || isMath3AU07ManualPlot(payload) || isMath3AU08Manual(payload) || isMath3AU09Proof(payload));
         }
 
+        function isMath3AU04NativeChoice(payload) {
+            const source = Number(payload?.textbook_example_id);
+            const checker = payload?.answer_contract?.checker_key || payload?.answer_contract?.checker;
+            const authorized = payload?.source_kind === 'gencode_isolated_candidate'
+                || (payload?.source_kind === 'gencode_promoted' && checker === 'math3a_u04_verified_answer_checker');
+            return Boolean(authorized
+                && ['gh_SineAndCosineFunctionSuperposition', 'gh_UsingSuperpositionToFindExtrema'].includes(payload?.skill_id)
+                && Number.isInteger(source)
+                && payload.component_id === 'src_' + source);
+        }
+
         function math3ALiteralNativeChoicePart(payload) {
-            if ((!isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
+            if ((!isMath3AU04NativeChoice(payload) && !isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
                     && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload) && !isVerifiedMath3AU09Payload(payload)
                     && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload))
                 || !getChoiceItems(payload).length) return null;
