@@ -1,0 +1,161 @@
+{
+  "home": 200,
+  "dashboard": 200,
+  "units": {
+    "u04": {
+      "pages": {
+        "gh_ComplexPlane": 200,
+        "gh_PolarFormOfComplexNumbers": 200,
+        "gh_DeMoivresTheorem": 200,
+        "gh_NthRootsOfComplexNumbers": 200
+      },
+      "pages_with_stage_labels": 4,
+      "stage_delivery": {
+        "basic": [
+          14,
+          14
+        ],
+        "advanced": [
+          15,
+          15
+        ],
+        "assessment": [
+          19,
+          19
+        ]
+      },
+      "rotation": [
+        [
+          "gh_ComplexPlane",
+          200,
+          2102546,
+          "elective_a2_u04_complex_plane_read_graph"
+        ],
+        [
+          "gh_PolarFormOfComplexNumbers",
+          200,
+          2102563,
+          "elective_a2_u04_cartesian_to_polar"
+        ],
+        [
+          "gh_DeMoivresTheorem",
+          200,
+          2102579,
+          "elective_a2_u04_de_moivre_positive_power"
+        ],
+        [
+          "gh_NthRootsOfComplexNumbers",
+          200,
+          2102583,
+          "elective_a2_u04_unit_root_plot"
+        ]
+      ],
+      "chapter_ok": 19,
+      "chapter_total": 19,
+      "failures": 0,
+      "failure_sample": [],
+      "verified_figure_count": 12
+    }
+  },
+  "cross_volume": [
+    {
+      "chapter_page": "單元10 矩陣的應用",
+      "status": 200,
+      "source": 2102103,
+      "problem_type": "m4a_u10_assessment_rotation_matrix_statement"
+    },
+    {
+      "skill": "gh_ImportantLinearTransformations",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m4a_u10_scaling_square_vertices_and_area",
+      "source": 2102094,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元10 二元一次聯立方程式",
+      "status": 200,
+      "source": 2101700,
+      "problem_type": "m3a_u10_tf_cramer_constant_sign"
+    },
+    {
+      "skill": "gh_AreaAndDeterminants",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m3a_u10_tf_area_absolute_value",
+      "source": 2101715,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元2 函數與函數的極限",
+      "status": 200,
+      "source": 2102174,
+      "problem_type": "elective_a1_u02_assessment_tf1"
+    },
+    {
+      "skill": "gh_FunctionConcept",
+      "page": 200,
+      "question": 200,
+      "problem_type": "elective_a1_u02_domain_range_absolute_value",
+      "source": 2102167,
+      "has_text": true,
+      "error": null
+    }
+  ],
+  "student_tables_unchanged": {
+    "practice_attempts": true,
+    "mistake_logs": true,
+    "student_problem_type_mastery": true,
+    "mistake_notebook_entries": true,
+    "units": true,
+    "integrity": true
+  },
+  "units_in_db": [
+    [
+      "單元1 離散型隨機變數",
+      30,
+      2102426,
+      2102455
+    ],
+    [
+      "單元2 二項分布與幾何分布",
+      33,
+      2102456,
+      2102488
+    ],
+    [
+      "單元3 複數與多項式方程式",
+      54,
+      2102489,
+      2102542
+    ],
+    [
+      "單元4 複數的幾何意涵",
+      48,
+      2102543,
+      2102590
+    ],
+    [
+      "單元5 拋物線",
+      25,
+      3216,
+      3240
+    ],
+    [
+      "單元6 橢圓",
+      30,
+      3241,
+      3270
+    ],
+    [
+      "單元7 雙曲線",
+      28,
+      3271,
+      3298
+    ]
+  ],
+  "integrity": "ok",
+  "mode": "public read-only test student; no live submissions"
+}
