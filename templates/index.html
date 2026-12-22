@@ -7113,7 +7113,10 @@ span[style*="粗細"],
                 if (!input) return;
                 const cell = input.closest('td') || input.closest('.table-fill-fallback-row');
                 const canCorrectFrequency = getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction';
-                input.disabled = !canCorrectFrequency || row.correct === true;
+                const canCorrectMath4ATable = ['m4a_u05_coordinate_plane_table', 'm4a_u08_equations_and_augmented_matrix_conversion']
+                    .includes(String((currentQuestion || {}).problem_type_id || ''));
+                // Keep correct cells unchanged and leave incorrect or missing cells editable.
+                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable) || row.correct === true;
                 input.classList.remove('table-fill-correct', 'table-fill-incorrect', 'table-fill-missing');
                 if (cell) {
                     cell.classList.remove('table-fill-cell-correct', 'table-fill-cell-incorrect', 'table-fill-cell-missing');

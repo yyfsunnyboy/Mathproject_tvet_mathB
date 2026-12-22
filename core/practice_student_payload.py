@@ -352,6 +352,11 @@ def _m4a_u05_plane_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     parts = (out.get("answer_contract") or {}).get("parts") or []
     if len(parts) == 1 and parts[0].get("checker") == "true_false" and parts[0].get("choices"):
         out["choices"] = parts[0]["choices"]
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            # Word spacing commands between inline formulas are not rendered as math.
+            out[key] = re.sub(r"\\\)\s*,\s*\\\s+(?=\\\()", r"\\), ", out[key])
+    _m4a_angle_rounding_instruction(out, parts, str(source.get("problem_type_id") or ""))
 
 
 def _m4a_u06_plane_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -396,6 +401,23 @@ def _m4a_u07_probability_fields(out: dict[str, Any], source: dict[str, Any]) -> 
 
     if not is_verified_question(source):
         return
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str) and "人兩者都會" in out[key]:
+            text = out[key]
+            # Match the verb used by each activity; ability questions keep 「兩者都會」.
+            phrase = "兩者都會"
+            for marker, replacement in (
+                ("訂購", "兩者都訂購"),
+                ("購買", "兩者都購買"),
+                ("參加", "兩者都參加"),
+                ("選修", "兩者都選修"),
+                ("搭公車", "兩者都搭乘"),
+                ("喜歡", "兩者都喜歡"),
+            ):
+                if marker in text:
+                    phrase = replacement
+                    break
+            out[key] = text.replace("人兩者都會", "人" + phrase)
     figures = source.get("figure_media")
     if isinstance(figures, list):
         out["figure_media"] = [
@@ -471,6 +493,13 @@ def _m4a_u08_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if len(parts) > 1:
         for part in parts:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
+                part["input_type"] = "select"
+            if part.get("checker") == "case_text" and part.get("key") == "other":
+                # Chinese solution cases are selected from a menu instead of typed in a math field.
+                part["choices"] = [
+                    {"label": name, "value": name, "text": name}
+                    for name in ("無解", "沒有解", "恰有一組解", "無限多組解")
+                ]
                 part["input_type"] = "select"
 
 def _m4a_u10_transform_fields(out: dict[str, Any], source: dict[str, Any]) -> None:

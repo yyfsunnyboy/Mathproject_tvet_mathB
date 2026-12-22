@@ -925,7 +925,7 @@
         // MathLive moves focus to its keyboard sink asynchronously. Until
         // then, a genuine click-then-type can dispatch to the previous target.
         STATE.pendingKeyboardFocus = {
-            field, previous: document.activeElement, expires: performance.now() + 180,
+            field, previous: document.activeElement, expires: performance.now() + 1000,
         };
     }
 

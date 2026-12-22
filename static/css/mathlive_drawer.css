@@ -407,6 +407,12 @@ math-field.ml-practice-field.table-fill-missing {
 /* Keep the last controls, including submit, scrollable above the dock at every width. */
 body { padding-bottom: var(--ml-drawer-space, 0px); }
 
+/* The practice column scrolls independently of the document. Leave room at
+   its end so the handwriting area and submit controls can move above the keyboard. */
+.practice-area {
+    padding-bottom: calc(8px + var(--ml-drawer-space, 0px)) !important;
+}
+
 /* Mobile compact layout (360px - 430px): keys >= 44px, extra shortcuts may wrap */
 @media (max-width: 640px) {
     .ml-math-drawer {

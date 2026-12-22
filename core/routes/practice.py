@@ -2403,6 +2403,7 @@ def _emit_check_result(
     practice_attempt = None
     b1_was_complete_before = None
     b1_mastery_write_attempted = False
+    assisted_correct_without_mastery = False
     if record_progress and _is_gradable and not is_guest_demo():
         try:
             update_progress(current_user.id, skill_id, bool(out.get("correct", False)), commit=False)
@@ -2512,6 +2513,10 @@ def _emit_check_result(
                         commit=False,
                     )
                     b1_mastery_write_attempted = True
+                    if (bool(out.get("correct", False)) and assisted
+                            and str(cq.get("problem_type_id") or "").startswith(
+                                ("m4a_u05_", "m4a_u06_", "m4a_u07_", "m4a_u08_"))):
+                        assisted_correct_without_mastery = True
                     if bool(out.get("correct", False)) and not assisted:
                         clear_question_assisted(session, uid)
             except Exception:
@@ -2539,6 +2544,12 @@ def _emit_check_result(
                 getattr(current_user, "id", None),
                 skill_id,
             )
+    if assisted_correct_without_mastery and out.get("correct") is True:
+        notice = "本次答對使用過 AI 助教，不計入掌握。請在下一題同題型的變化題獨立答對。"
+        current_result = str(out.get("result") or "答對了！")
+        if notice not in current_result:
+            out["result"] = current_result.rstrip() + " " + notice
+        out["assisted_mastery_notice"] = notice
     if cr_run_id and record_progress and _is_gradable:
         _chapter_review_apply_verdict(skill_id, cr_run_id, cr_type_key, out)
     if record_progress and _is_gradable and not is_guest_demo():
@@ -5515,7 +5526,23 @@ def check_answer():
 
     skill_id = str(current.get('skill_id', current.get('skill', ''))).strip()
     question_uid = str(current.get('question_uid', body.get('question_uid', ''))).strip()
-    if current.get("chapter_assessment") is True:
+    # Skill assessment stages reuse chapter-assessment sources. Those sources carry
+    # chapter_assessment=True, which would otherwise skip skill mastery.
+    # The question store keeps the mastery type and review flag, but not practice_stage.
+    # Staged skill assessment assigns mastery_problem_type_id. Direct component
+    # requests and chapter self-assessment do not receive that stage assignment.
+    skill_assessment_stage = (
+        str(current.get("mastery_problem_type_id") or "").startswith(
+            ("m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_")
+        )
+        and not current.get("practice_stage_review")
+        and not current.get("chapter_review_run_id")
+        and str(current.get("problem_type_id") or "").startswith(
+            ("m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_")
+        )
+        and body.get("reference_only") is not True
+    )
+    if current.get("chapter_assessment") is True and not skill_assessment_stage:
         return _grade_chapter_practice(current, user_ans, body.get("reference_only") is True)
     if _is_withheld_b4_drawing(
         current.get("component_id"), current.get("textbook_example_id"), current.get("problem_type_id")
