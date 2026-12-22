@@ -276,6 +276,47 @@ def test_unfinished_and_uncertain_checks_clear_only_previous_handwriting_fills()
     assert "delete field.dataset.handwritingFill" in snippet
 
 
+FOLLOWUP_FIELDS = {
+    "Pp_x": "16", "Pp_y": "2",
+    "Qp_x": "-16", "Qp_y": "2",
+    "Rp_x": "-16", "Rp_y": "-2",
+    "Sp_x": "16", "Sp_y": "-2",
+    "area": "128",
+}
+
+
+def test_live_dictionary_and_latex_line_break_keep_wrong_area():
+    response = _response({
+        "recognized_answer": {
+            "(1)": "P' = (16, 2), Q' = (-16, 2), R' = (-16, -2), S' = (16, -2)",
+            "(2)": "129",
+        },
+        "recognized_latex": r"(1)\ P' = (16, 2),\ Q' = (-16, 2),\ R' = (-16, -2),\ S' = (16, -2)\\ (2)\ \text{area} = 129",
+        "recognized_steps": ["(1)", "P' = (16, 2)", "Q' = (-16, 2)", "R' = (-16, -2)", "S' = (16, -2)", "(2)", "area = 129"],
+        "mode": "solution_with_steps",
+    })
+    assert response["normalized_answer"] == {**FOLLOWUP_FIELDS, "area": "129"}
+    assert response["completion_state"] == "completed"
+    assert response["is_correct"] is False
+
+
+def test_live_aligned_latex_keeps_corrected_chinese_area():
+    fields = FOLLOWUP_FIELDS
+    response = _response({
+        "recognized_answer": "(1) P' = (16, 2), Q' = (-16, 2), R' = (-16, -2), S' = (16, -2); (2) 面積 = 128",
+        "recognized_latex": (
+            r"\begin{aligned} P' &= (16, 2) \\ Q' &= (-16, 2) \\ R' &= (-16, -2) "
+            r"\\ S' &= (16, -2) \\ \text{面積} &= 128 \end{aligned}"
+        ),
+        "recognized_steps": ["P' = (16, 2)", "Q' = (-16, 2)", "R' = (-16, -2)", "S' = (16, -2)", "面積 = 128"],
+        "mode": "solution_with_steps",
+    }, checker=lambda answer, expected, **kwargs: answer == fields)
+    assert response["normalized_answer"] == fields
+    assert response["completion_state"] == "completed"
+    assert response["is_correct"] is True
+    assert response["final_answer_correct"] is True
+
+
 def test_u09_matrix_mapping_is_unchanged():
     parts = [
         {

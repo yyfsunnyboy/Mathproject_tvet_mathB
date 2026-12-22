@@ -987,8 +987,13 @@ def _scaling_square_text(value: Any) -> str:
     }))
     text = re.sub(r"\\text\s*\{\s*([^{}]*)\s*\}", r"\1", text)
     text = re.sub(r"\\(?:left|right|,|;|!|quad|qquad)", " ", text)
-    # LaTeX control space, as in "(1)\ P'=(6, 2)". It is spacing, not part of a label.
+    # LaTeX line breaks and alignment markers are layout, as in
+    # "(1)\ P'=(6, 2)", "S' = (16, -2)\\  (2)" and "P' &= (16, 2)".
+    text = re.sub(r"\\begin\s*\{(?:aligned|align\*?|array|gather\*?)\}(?:\s*\{[^{}]*\})?", " ", text)
+    text = re.sub(r"\\end\s*\{(?:aligned|align\*?|array|gather\*?)\}", " ", text)
+    text = text.replace("\\\\", "\n")
     text = re.sub(r"\\(?=\s)", " ", text)
+    text = re.sub(r"&(?=\s*(?:=|＝))", " ", text)
     text = text.replace(r"\(", " ").replace(r"\)", " ").replace(r"\[", " ").replace(r"\]", " ")
     text = text.replace("$", " ")
     return text
