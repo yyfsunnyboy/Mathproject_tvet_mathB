@@ -145,3 +145,9 @@ core/domain/promoted/elective_a2_u05_parabola/figures/*.png -text
 # Elective A lower unit 5 approved report bundle exact bytes
 reports/elective_a2_u05_release/u05/** text eol=lf
 reports/elective_a2_u05_release/u05/package/figures/*.png -text
+
+# Elective A lower unit 3 package exact bytes
+core/domain/promoted/elective_a2_u06_ellipse/** text eol=lf
+agent_domains_candidate/elective_a2_u06_ellipse/** text eol=lf
+
+core/domain/promoted/elective_a2_u06_ellipse/figures/*.png -text

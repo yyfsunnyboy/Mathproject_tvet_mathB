@@ -13228,6 +13228,580 @@
           }
         }
       }
+    },
+    {
+      "id": "elective_a_lower_u06_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "7b645b799c2013765cf3d5c6f2601b3057af44b5777cac76cde28dc04771aefd",
+      "pdf_sha256": "9dfc5d100f144405db1292945096b219735173320aa8e9e5cbe0d0cac6394ed9",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(下)",
+      "chapter": "單元6 橢圓",
+      "verified_by": "dot_elective_a_lower_u06_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "隨堂練習1": [
+          {
+            "page": 2,
+            "bbox": [
+              335.333,
+              615.333,
+              510.667,
+              762.667
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "例題2": [
+          {
+            "page": 4,
+            "bbox": [
+              335.333,
+              403.333,
+              511.333,
+              524.0
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 5,
+            "bbox": [
+              364.0,
+              122.0,
+              511.333,
+              215.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "例題3": [
+          {
+            "page": 6,
+            "bbox": [
+              384.667,
+              206.667,
+              513.333,
+              321.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "隨堂練習3": [
+          {
+            "page": 7,
+            "bbox": [
+              389.333,
+              176.0,
+              512.0,
+              294.0
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "6習題 基礎題1": [
+          {
+            "page": 25,
+            "bbox": [
+              406.0,
+              374.0,
+              526.0,
+              468.0
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "6習題 基礎題2": [
+          {
+            "page": 25,
+            "bbox": [
+              405.333,
+              574.0,
+              527.333,
+              685.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ],
+        "6習題 進階題10": [
+          {
+            "page": 28,
+            "bbox": [
+              406.667,
+              166.667,
+              526.667,
+              281.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對真圖，非解答圖。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 2,
+          "stem_sha256": "bb240c95f185c1f96d8ecefa7880fe38f9523f09ae8a282a22ba42d95174cce3",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。例題1實際無圖；已目視誤判crop只截題幹文字，按雙SHA排除。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "焦點(4,0),(−4,0)，P到兩焦點距離和10。A為√58+√10，B為2√2+2√10，C為5+5=10，故 C。",
+            "previous_sha256": "f307af57fde1b58e9f7cf24c80975b1ac6696108d90de59023d8084603b7bf8b",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "185c1e9657c309d78520feed67102ed4bd1c91d623141733ebe1b6fa528eb931"
+          ],
+          "misattributed_pdf_assets": [
+            "2b33ad626e35cdeb32dbc37407c62a8f9dbd5bf6c06ef49380cc48ed49380fcf"
+          ]
+        },
+        "隨堂練習1": {
+          "page": 2,
+          "stem_sha256": "cecdad621a96af120d5eca72078725eae5998800f07ae3009d5e1fb20622c7ab",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "以F2為(0,0)，F1為(8,0)，P=(6,4)，A=(0,3)，B=(2,−4)，C=(6,−3)。P與B到兩焦點距離和均為√20+√52，故B。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1"
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "18a4967060cde3bd5d96c19dd24cf0892a035c128ec6451381da8e57c0a3aed1",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "圖中2a=10，2b=6，c=√(25−9)=4，焦點間距2c=8。",
+            "previous_sha256": "210f164cd5a0648a58fa46ad4c34e4ea28dd3156eafff70c31f1f5d14dfbb9e7",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習2": {
+          "page": 5,
+          "stem_sha256": "18a4967060cde3bd5d96c19dd24cf0892a035c128ec6451381da8e57c0a3aed1",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "圖中2a=8，2b=4，c=√(16−4)=2√3，2c=4√3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題2"
+        },
+        "例題3": {
+          "page": 6,
+          "stem_sha256": "6b84c3200e46d0a5271da9ea637d92876fb9adf8146531235d58338b9127c805",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "近35遠45，解a−c=35、a+c=45，得2a=80、2c=10；另一焦點距離80−x。餘弦定理(80−x)²=x²+100−10x，得x=42。",
+            "previous_sha256": "f61a2a712653efe07d59981fee2a7e663d0451215c8ac5cc1d89df795715e536",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習3": {
+          "page": 7,
+          "stem_sha256": "42d6e819ced8a47fd5df9769b5fe573a223284120b0bd0a64b56818973398c1e",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "近30遠50，得2a=80、2c=20。設距離x，(80−x)²=x²+400−20x，得x=300/7。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3"
+        },
+        "例題4": {
+          "page": 9,
+          "stem_sha256": "ae78d067ce0b61cad20e8ac4fb4e65a3b2d0c71ff16549c77e3b363de5c210f8",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1)a=5,c=4,b=3，x²/25+y²/9=1。(2)b=4,c=3,a=5，x²/16+y²/25=1。",
+            "previous_sha256": "7c84002798c2d0589daeeb59db0fb69a0cf5b7728a51d561e3132d7eca5fa5b6",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 10,
+          "stem_sha256": "b2d1d962fca917f10912e85d3a98123a83223fcc9780d05d9c9d9997c4d722ca",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1)b=4,c=3,a=5，x²/25+y²/16=1。(2)半軸長2、3，x²/4+y²/9=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4"
+        },
+        "例題5": {
+          "page": 11,
+          "stem_sha256": "1a98a5518a979205b885f0506bd61919b983ce93e7dfb92d147c7c5cd764c9c6",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "a=5,b=4,c=3。四頂點(±5,0),(0,±4)；兩焦點(±3,0)。",
+            "previous_sha256": "e6cd8ae85d8050f2786784e569c40dcedd682f7acaca3a5c390cc495212b3b78",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習5": {
+          "page": 11,
+          "stem_sha256": "633b66158f2ed56b2459fdaf6812f7b679a72688086df51d308be2cfa223e20f",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "a=5,b=3,c=4。四頂點(±3,0),(0,±5)；兩焦點(0,±4)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題5"
+        },
+        "例題6": {
+          "page": 13,
+          "stem_sha256": "406752d57e46810cf742ae938f1379ae5fd6e33ab0b2023a0f5d06b4b9ca884e",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "中心(1,1)，a=√5,c=2,b=1，(x−1)²/5+(y−1)²=1。",
+            "previous_sha256": "fbd0dc3ad0a04f2f1e8fdeca6904ad914cf73bf3b656c6f05714032c128113e6",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習6": {
+          "page": 13,
+          "stem_sha256": "29d835549003cd6ccbc00f5205f547ff3f6b01802333dbd55cb305cb14c2d72c",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "中心(2,−2)，a=5,c=4,b=3，(x−2)²/9+(y+2)²/25=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6"
+        },
+        "例題7": {
+          "page": 14,
+          "stem_sha256": "5644558b87010d9f03c95c97fde6b0557673ad39b0ddf3de2ebecc5bec8b3e67",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "配方4(x+2)²+(y+1)²=4。中心(−2,−1)，半長軸2、半短1；四頂點(−3,−1),(−1,−1),(−2,1),(−2,−3)，兩焦點(−2,−1±√3)。",
+            "previous_sha256": "91d1be1b327c7207154897894027d1815c4127fb59269e3187aada3eaea4183b",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習7": {
+          "page": 14,
+          "stem_sha256": "c377413859a276f0fcf5336506290af684876feb3ecf078498e7916176e33547",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "配方4(x−2)²+9(y−1)²=36。中心(2,1)，a=3,b=2,c=√5，頂點(−1,1),(5,1),(2,−1),(2,3)，焦點(2±√5,1)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7"
+        },
+        "例題8": {
+          "page": 17,
+          "stem_sha256": "c103ecc9c61e735a3afcbf7ea3f5004e63af6ca59710cc80846cc0d12c5842b2",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1)x=2cosθ,y=2sinθ；(2)x=4cosθ,y=3sinθ；(3)x=1+√2cosθ,y=−3+2sinθ，0≤θ<2π。",
+            "previous_sha256": "ec9a0a0a880f45f03b57bd3c1715889198b7479822cee9918be841a0f38da8ec",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習8": {
+          "page": 17,
+          "stem_sha256": "8d40b17e80fd502a1183a928c88f75aa7d1e72eb84895ef2d8f37e88bec3d890",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "x=−1+√5cosθ，y=2+3sinθ，0≤θ<2π。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8"
+        },
+        "例題9": {
+          "page": 18,
+          "stem_sha256": "7643d7f4d5cd0349e8726f4ad2f60912b753936c317593ef0c6b6359d4e52fa3",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "P=(√3cosθ,sinθ)，√3cosθ+sinθ的範圍[−2,2]。距離=|√3cosθ+sinθ−4|/√2，最大3√2、最小√2。",
+            "previous_sha256": "e8fd199556d9fac2b878963c4794ad77f9102ad0361796c46657e5227b31405a",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習9": {
+          "page": 19,
+          "stem_sha256": "3b129ada72fe85030c882a884b9d77b215e921bf88d83a72d89a751d73b63284",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "AB在2x+y=7上，|AB|=2√5。P=(cosθ,2sinθ)，面積=|2cosθ+2sinθ−7|；故最大7+2√2、最小7−2√2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題9"
+        },
+        "例題10": {
+          "page": 20,
+          "stem_sha256": "a280886c32c1a49d1deff19de37eb0f69fdcae063eff52b561b7508ce711dfcd",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "P=(x/4,y/3)；代入原橢圓式，得x²/32+y²/9=1。",
+            "previous_sha256": "a017be76f2eb3005fb7ec2db9ec139d53042d5386303dd1e3aed8d10f0b79bb0",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習10": {
+          "page": 21,
+          "stem_sha256": "1e61ccfacfc0fd7891d6928075da6f41480f120f0b278464188fb115352b9058",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "將原式x換成x/2、y換成y/3，x²/12+y²/36=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題10"
+        },
+        "例題11": {
+          "page": 23,
+          "stem_sha256": "d6f998a60f3b7334d7ab1187f2f1e74806f856045c19e687e32cf2fd96d35e4e",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "tanθ=3/4，sin=3/5,cos=4/5。逆轉座標(4x+3y)/5,(-3x+4y)/5代入原式得59x²−24xy+66y²=150。",
+            "previous_sha256": "95c4ecc71820a59b300e305d3f8499ff3b0f2ad2204c9a7ab3ddaebcbddf8388",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習11": {
+          "page": 24,
+          "stem_sha256": "ba8e9f664fd07be273b942eb9f90efe6ad5d55aed79f728368244998986f7c04",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "逆旋轉60°，s=(x+√3y)/2,t=(−√3x+y)/2，代入s²/3+t²/4=1，得13x²+2√3xy+15y²=48。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題11"
+        },
+        "6習題 觀念澄清1": {
+          "page": 25,
+          "stem_sha256": "8063dd1fb50c761536675f9813b9a43b6546d3a5d63396d6940a058708be986e",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "×。到兩焦點距離和2a=10。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 觀念澄清2": {
+          "page": 25,
+          "stem_sha256": "6ded9d2d1774b2b06fc88faaef0768a866d8ca48b73c30b939e36369a2a6e0ec",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "○。y項分母9大於x項分母4，長軸平行y軸。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 觀念澄清3": {
+          "page": 25,
+          "stem_sha256": "f6b3ce7da5bacc37a47f9aedc7703ef0c4c898be219e41e000a55cd05778cefc",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "×。應x=√2cosθ、y=√3sinθ。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。橢圓 \\(\\frac{x^2}{2}+\\frac{y^2}{3}=1\\) 的參數式為 \\(x=2\\cos\\theta,\\ y=3\\sin\\theta\\)（\\(0\\le\\theta<2\\pi\\)）。"
+        },
+        "6習題 基礎題1": {
+          "page": 25,
+          "stem_sha256": "1f941a4935d96d5156fcf3eae4df1a49f76486fa0cf657369e369088fde02a31",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "P距F1,F2分別2、3，距和5；A距4、1，D距3、2，同為5；B距4、3，C距3、3。故選1、4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題2": {
+          "page": 25,
+          "stem_sha256": "efce20cfd236a31feeb6bd8ca9cf5f224ac4b2548e2e35f8e647d409a2d19e03",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "PF2=5，2a=3+5=8，c=2，b=√(16−4)=2√3，短軸4√3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題3": {
+          "page": 26,
+          "stem_sha256": "ce956d066746b6373adb9d1f01ded11d40d87f0f15f95f81d42b2768c7a33eb8",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "長軸在y軸，半長5半短3，x²/9+y²/25=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題4": {
+          "page": 26,
+          "stem_sha256": "34cd26980e5de4716538aea56c8d729dbea0806d59cc343aa0cae186dcd761d6",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "x²/9+y²/4=1，頂點(±3,0),(0,±2)，焦點(±√5,0)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題5": {
+          "page": 26,
+          "stem_sha256": "2adca5b071fc38040491ded12990e009ce768708625fb860162db2426caae9af",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "短軸水平y=3，中心(6,3)，c=3,b=4,a=5，(x−6)²/16+(y−3)²/25=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題6": {
+          "page": 26,
+          "stem_sha256": "7b3852f726e7e9ee83712befc397a7cfd8c68a1522d30be9b279055bdbf5f0e0",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "配方4(x−2)²+(y+5)²=16。中心(2,−5)，頂點(0,−5),(4,−5),(2,−1),(2,−9)，焦點(2,−5±2√3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題7": {
+          "page": 27,
+          "stem_sha256": "35a23c0b20550e6dfeae0ac928d2714dc5ed31cf2a44ebbc60c02a1a5165086d",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "a−c=0.6,c=0.8a，故a=3,c=2.4；遠距5.4天文單位。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題8": {
+          "page": 27,
+          "stem_sha256": "8d0d038cdff79bec7091bea53e6daee1761f7a0b036aeeb9caa47a374a4613ea",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "x=2cosθ,y=2+√3sinθ，0≤θ<2π。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 基礎題9": {
+          "page": 27,
+          "stem_sha256": "6ef541ebea77f41ab2ff003de23a8d3d1ca4900b41f172822bae6e732349e8ff",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "令P=(4cosθ,2sinθ)，距圓心(0,2)平方20−8sinθ−12sin²θ，最大在sinθ=−1/3，最大距離√(64/3)=8√3/3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 進階題10": {
+          "page": 28,
+          "stem_sha256": "64c9896e2cee9ce94e95a350367867092e05b83b11ff4d5995c53007b4aeedda",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "正三角形兩邊和8即2a，a=4，中心(2,0)，c=2,b²=12，(x−2)²/16+y²/12=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 進階題11": {
+          "page": 28,
+          "stem_sha256": "06bd08459b68d19ed38c334bb312134595b6cdda3bc83c1843d4ab3c42cd36a5",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "原橢圓焦距參數c²=24−8=16，短半軸3，a²=25。x²/25+y²/9=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "6習題 進階題12": {
+          "page": 28,
+          "stem_sha256": "261aa88570d6204ba29145f5e03c9a746bdf01efc7c3e7ee48c495897816ae23",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricApplicationsOfEllipse",
+          "classification_reason": "橢圓焦距與定義、中心原點方程、平移標準式、參數/伸縮/旋轉應用依實際題型歸屬。",
+          "detailed_solution_repair": {
+            "text": "頂點(±t,±t)，t²/4+t²/9=1，t²=36/13，正方形面積4t²=144/13。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        }
+      }
     }
   ]
 }

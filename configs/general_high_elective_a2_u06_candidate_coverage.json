@@ -1,0 +1,1234 @@
+{
+  "schema": "elective_a2_u06_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元6 橢圓",
+  "section": "6.橢圓",
+  "stage1_snapshot": {
+    "path": "core/domain/promoted/elective_a2_u06_ellipse/verified-stage1.json",
+    "sha256": "8bef26667a26960f7fddb5e51e3e34ddd7fabaaff639d412d96c59da76630c51",
+    "row_count": 37,
+    "figure_count": 8,
+    "solution_figure_count": 0
+  },
+  "source": {
+    "docx_sha256": "7b645b799c2013765cf3d5c6f2601b3057af44b5777cac76cde28dc04771aefd",
+    "pdf_sha256": "9dfc5d100f144405db1292945096b219735173320aa8e9e5cbe0d0cac6394ed9"
+  },
+  "source_composition": {
+    "textbook_example": 11,
+    "in_class_practice": 11,
+    "chapter_exercise": 3,
+    "basic_exercise": 9,
+    "advanced_exercise": 3
+  },
+  "skill_names": {
+    "gh_GeometricDefinitionOfEllipse": "橢圓的幾何定義",
+    "gh_EllipseEquationCenteredAtOrigin": "中心為原點的橢圓方程式",
+    "gh_StandardFormOfEllipse": "橢圓的標準式",
+    "gh_GeometricApplicationsOfEllipse": "橢圓的幾何應用"
+  },
+  "skills": {
+    "gh_GeometricDefinitionOfEllipse": {
+      "basic": {
+        "elective_a2_u06_point_membership_coordinates": {
+          "examples": [
+            2102621
+          ],
+          "operation": "elective_a2_u06_point_membership_coordinates",
+          "source_order": 1,
+          "description": "座標焦距和判定點",
+          "source_keys": [
+            "ex1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_001_001"
+          ]
+        },
+        "elective_a2_u06_point_membership_graph": {
+          "examples": [
+            2102624
+          ],
+          "operation": "elective_a2_u06_point_membership_graph",
+          "source_order": 2,
+          "description": "方格讀圖焦距和",
+          "source_keys": [
+            "pr1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_001_002"
+          ]
+        },
+        "elective_a2_u06_read_axes_focus_distance": {
+          "examples": [
+            2102622,
+            2102625
+          ],
+          "operation": "elective_a2_u06_read_axes_focus_distance",
+          "source_order": 3,
+          "description": "方格橢圓長短軸反求焦點距離",
+          "source_keys": [
+            "ex2",
+            "pr2"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_002_003",
+            "general_elective_math_a_lower_section_in_class_practice_002_004"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u06_orbit_focal_distances_expression": {
+          "examples": [
+            2102623
+          ],
+          "operation": "elective_a2_u06_orbit_focal_distances_expression",
+          "source_order": 5,
+          "description": "近日遠日、另一焦點距離及餘弦定理",
+          "source_keys": [
+            "ex3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_003_005"
+          ]
+        },
+        "elective_a2_u06_orbit_focal_distance_inverse": {
+          "examples": [
+            2102626
+          ],
+          "operation": "elective_a2_u06_orbit_focal_distance_inverse",
+          "source_order": 6,
+          "description": "近日遠日與夾角反求距離",
+          "source_keys": [
+            "pr3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_003_006"
+          ]
+        }
+      }
+    },
+    "gh_EllipseEquationCenteredAtOrigin": {
+      "basic": {
+        "elective_a2_u06_origin_foci_axis_equation": {
+          "examples": [
+            2102631
+          ],
+          "operation": "elective_a2_u06_origin_foci_axis_equation",
+          "source_order": 7,
+          "description": "原點型由焦點、軸長求式",
+          "source_keys": [
+            "ex4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_004_007"
+          ]
+        },
+        "elective_a2_u06_origin_vertices_foci_equation": {
+          "examples": [
+            2102633
+          ],
+          "operation": "elective_a2_u06_origin_vertices_foci_equation",
+          "source_order": 8,
+          "description": "原點型由頂點、焦點求式",
+          "source_keys": [
+            "pr4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_004_008"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u06_origin_horizontal_elements": {
+          "examples": [
+            2102632
+          ],
+          "operation": "elective_a2_u06_origin_horizontal_elements",
+          "source_order": 9,
+          "description": "水平長軸反求頂點焦點",
+          "source_keys": [
+            "ex5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_005_009"
+          ]
+        },
+        "elective_a2_u06_origin_vertical_elements": {
+          "examples": [
+            2102634
+          ],
+          "operation": "elective_a2_u06_origin_vertical_elements",
+          "source_order": 10,
+          "description": "垂直長軸反求頂點焦點",
+          "source_keys": [
+            "pr5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_005_010"
+          ]
+        }
+      }
+    },
+    "gh_StandardFormOfEllipse": {
+      "basic": {
+        "elective_a2_u06_shifted_foci_major_equation": {
+          "examples": [
+            2102640
+          ],
+          "operation": "elective_a2_u06_shifted_foci_major_equation",
+          "source_order": 11,
+          "description": "平移型焦點及長軸求式",
+          "source_keys": [
+            "ex6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_006_011"
+          ]
+        },
+        "elective_a2_u06_shifted_vertices_focus_equation": {
+          "examples": [
+            2102642
+          ],
+          "operation": "elective_a2_u06_shifted_vertices_focus_equation",
+          "source_order": 12,
+          "description": "平移型頂點及焦點求式",
+          "source_keys": [
+            "pr6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_006_012"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u06_complete_square_elements": {
+          "examples": [
+            2102641,
+            2102643
+          ],
+          "operation": "elective_a2_u06_complete_square_elements",
+          "source_order": 13,
+          "description": "配方反求頂點焦點",
+          "source_keys": [
+            "ex7",
+            "pr7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_007_013",
+            "general_elective_math_a_lower_section_in_class_practice_007_014"
+          ]
+        }
+      }
+    },
+    "gh_GeometricApplicationsOfEllipse": {
+      "basic": {
+        "elective_a2_u06_param_circle_ellipse_shifted": {
+          "examples": [
+            2102647
+          ],
+          "operation": "elective_a2_u06_param_circle_ellipse_shifted",
+          "source_order": 15,
+          "description": "圓、原點橢圓與平移參數式",
+          "source_keys": [
+            "ex8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_008_015"
+          ]
+        },
+        "elective_a2_u06_param_translated": {
+          "examples": [
+            2102651
+          ],
+          "operation": "elective_a2_u06_param_translated",
+          "source_order": 16,
+          "description": "平移橢圓參數式",
+          "source_keys": [
+            "pr8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_008_016"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u06_distance_extrema_to_line": {
+          "examples": [
+            2102648
+          ],
+          "operation": "elective_a2_u06_distance_extrema_to_line",
+          "source_order": 17,
+          "description": "點線距離極值",
+          "source_keys": [
+            "ex9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_009_017"
+          ]
+        },
+        "elective_a2_u06_triangle_area_extrema": {
+          "examples": [
+            2102652
+          ],
+          "operation": "elective_a2_u06_triangle_area_extrema",
+          "source_order": 18,
+          "description": "三角形面積極值",
+          "source_keys": [
+            "pr9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_009_018"
+          ]
+        },
+        "elective_a2_u06_scale_preimage_and_equation": {
+          "examples": [
+            2102649
+          ],
+          "operation": "elective_a2_u06_scale_preimage_and_equation",
+          "source_order": 19,
+          "description": "伸縮逆座標及方程",
+          "source_keys": [
+            "ex10"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_010_019"
+          ]
+        },
+        "elective_a2_u06_scale_equation": {
+          "examples": [
+            2102653
+          ],
+          "operation": "elective_a2_u06_scale_equation",
+          "source_order": 20,
+          "description": "伸縮求新方程",
+          "source_keys": [
+            "pr10"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_010_020"
+          ]
+        },
+        "elective_a2_u06_rotation_infer_angle": {
+          "examples": [
+            2102650
+          ],
+          "operation": "elective_a2_u06_rotation_infer_angle",
+          "source_order": 21,
+          "description": "由新長軸反求旋轉角及方程",
+          "source_keys": [
+            "ex11"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_011_021"
+          ]
+        },
+        "elective_a2_u06_rotation_given_angle": {
+          "examples": [
+            2102654
+          ],
+          "operation": "elective_a2_u06_rotation_given_angle",
+          "source_order": 22,
+          "description": "指定旋轉角求新方程",
+          "source_keys": [
+            "pr11"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_011_022"
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "id": 2102621,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|1|1",
+      "operation": "elective_a2_u06_point_membership_coordinates",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "bb240c95f185c1f96d8ecefa7880fe38f9523f09ae8a282a22ba42d95174cce3",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_point_membership_coordinates",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr1": {
+      "id": 2102624,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|1|2",
+      "operation": "elective_a2_u06_point_membership_graph",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題1",
+      "stem_sha256": "cecdad621a96af120d5eca72078725eae5998800f07ae3009d5e1fb20622c7ab",
+      "figure_sha256": [
+        "b71c5a467d7048fc1d667b2b56c8b7fc25746ac09f8947e47f176ccde6d14d4e"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_point_membership_graph",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex2": {
+      "id": 2102622,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|2|3",
+      "operation": "elective_a2_u06_read_axes_focus_distance",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "18a4967060cde3bd5d96c19dd24cf0892a035c128ec6451381da8e57c0a3aed1",
+      "figure_sha256": [
+        "ccaab84597a21b8335f544bd992d579e10c53074313537ac91cc5e290c4fbe18"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_read_axes_focus_distance",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr2": {
+      "id": 2102625,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|2|4",
+      "operation": "elective_a2_u06_read_axes_focus_distance",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題2",
+      "stem_sha256": "18a4967060cde3bd5d96c19dd24cf0892a035c128ec6451381da8e57c0a3aed1",
+      "figure_sha256": [
+        "27b6559bfe523568258382005daf1ef8057041527efaaf060478cde5918e0d14"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_read_axes_focus_distance",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex3": {
+      "id": 2102623,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|3|5",
+      "operation": "elective_a2_u06_orbit_focal_distances_expression",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "6b84c3200e46d0a5271da9ea637d92876fb9adf8146531235d58338b9127c805",
+      "figure_sha256": [
+        "32b619d62f2763b60a68f7c564f8d0eeb5af440112348549638ca42d6596512c"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_orbit_focal_distances_expression",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr3": {
+      "id": 2102626,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|3|6",
+      "operation": "elective_a2_u06_orbit_focal_distance_inverse",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題3",
+      "stem_sha256": "42d6e819ced8a47fd5df9769b5fe573a223284120b0bd0a64b56818973398c1e",
+      "figure_sha256": [
+        "bc67140dc80f5a5dc4c51697e5e1b15dec9d311a5f721a850beaf03f8a96b308"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_orbit_focal_distance_inverse",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex4": {
+      "id": 2102631,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|4|7",
+      "operation": "elective_a2_u06_origin_foci_axis_equation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "ae78d067ce0b61cad20e8ac4fb4e65a3b2d0c71ff16549c77e3b363de5c210f8",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_origin_foci_axis_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr4": {
+      "id": 2102633,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|4|8",
+      "operation": "elective_a2_u06_origin_vertices_foci_equation",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題4",
+      "stem_sha256": "b2d1d962fca917f10912e85d3a98123a83223fcc9780d05d9c9d9997c4d722ca",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_origin_vertices_foci_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex5": {
+      "id": 2102632,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|5|9",
+      "operation": "elective_a2_u06_origin_horizontal_elements",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "1a98a5518a979205b885f0506bd61919b983ce93e7dfb92d147c7c5cd764c9c6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_origin_horizontal_elements",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr5": {
+      "id": 2102634,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|5|10",
+      "operation": "elective_a2_u06_origin_vertical_elements",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題5",
+      "stem_sha256": "633b66158f2ed56b2459fdaf6812f7b679a72688086df51d308be2cfa223e20f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_origin_vertical_elements",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex6": {
+      "id": 2102640,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|6|11",
+      "operation": "elective_a2_u06_shifted_foci_major_equation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "406752d57e46810cf742ae938f1379ae5fd6e33ab0b2023a0f5d06b4b9ca884e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_shifted_foci_major_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr6": {
+      "id": 2102642,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|6|12",
+      "operation": "elective_a2_u06_shifted_vertices_focus_equation",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題6",
+      "stem_sha256": "29d835549003cd6ccbc00f5205f547ff3f6b01802333dbd55cb305cb14c2d72c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_shifted_vertices_focus_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex7": {
+      "id": 2102641,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|7|13",
+      "operation": "elective_a2_u06_complete_square_elements",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "5644558b87010d9f03c95c97fde6b0557673ad39b0ddf3de2ebecc5bec8b3e67",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_complete_square_elements",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr7": {
+      "id": 2102643,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|7|14",
+      "operation": "elective_a2_u06_complete_square_elements",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題7",
+      "stem_sha256": "c377413859a276f0fcf5336506290af684876feb3ecf078498e7916176e33547",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_complete_square_elements",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex8": {
+      "id": 2102647,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|8|15",
+      "operation": "elective_a2_u06_param_circle_ellipse_shifted",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "c103ecc9c61e735a3afcbf7ea3f5004e63af6ca59710cc80846cc0d12c5842b2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_param_circle_ellipse_shifted",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr8": {
+      "id": 2102651,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|8|16",
+      "operation": "elective_a2_u06_param_translated",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題8",
+      "stem_sha256": "8d40b17e80fd502a1183a928c88f75aa7d1e72eb84895ef2d8f37e88bec3d890",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u06_param_translated",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex9": {
+      "id": 2102648,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|9|17",
+      "operation": "elective_a2_u06_distance_extrema_to_line",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "7643d7f4d5cd0349e8726f4ad2f60912b753936c317593ef0c6b6359d4e52fa3",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_distance_extrema_to_line",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr9": {
+      "id": 2102652,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|9|18",
+      "operation": "elective_a2_u06_triangle_area_extrema",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題9",
+      "stem_sha256": "3b129ada72fe85030c882a884b9d77b215e921bf88d83a72d89a751d73b63284",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_triangle_area_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex10": {
+      "id": 2102649,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_example_010_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|10|19",
+      "operation": "elective_a2_u06_scale_preimage_and_equation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "a280886c32c1a49d1deff19de37eb0f69fdcae063eff52b561b7508ce711dfcd",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_scale_preimage_and_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr10": {
+      "id": 2102653,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|10|20",
+      "operation": "elective_a2_u06_scale_equation",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題10",
+      "stem_sha256": "1e61ccfacfc0fd7891d6928075da6f41480f120f0b278464188fb115352b9058",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_scale_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex11": {
+      "id": 2102650,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_example_011_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|example|11|21",
+      "operation": "elective_a2_u06_rotation_infer_angle",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "d6f998a60f3b7334d7ab1187f2f1e74806f856045c19e687e32cf2fd96d35e4e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_rotation_infer_angle",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr11": {
+      "id": 2102654,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|in_class_practice|11|22",
+      "operation": "elective_a2_u06_rotation_given_angle",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題11",
+      "stem_sha256": "ba8e9f664fd07be273b942eb9f90efe6ad5d55aed79f728368244998986f7c04",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u06_rotation_given_angle",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf1": {
+      "id": 2102635,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|1|23",
+      "operation": "elective_a2_u06_tf1",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "8063dd1fb50c761536675f9813b9a43b6546d3a5d63396d6940a058708be986e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf2": {
+      "id": 2102644,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|2|24",
+      "operation": "elective_a2_u06_tf2",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "6ded9d2d1774b2b06fc88faaef0768a866d8ca48b73c30b939e36369a2a6e0ec",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf3": {
+      "id": 2102655,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|3|25",
+      "operation": "elective_a2_u06_tf3",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "4c6621f7fe6687cdb59c80409a3cc1219d57ce981ccff225e19a6e9eba056e10",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic1": {
+      "id": 2102627,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|1|26",
+      "operation": "elective_a2_u06_basic1",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "1f941a4935d96d5156fcf3eae4df1a49f76486fa0cf657369e369088fde02a31",
+      "figure_sha256": [
+        "f3022a9459ec9c8ef7cf5d35690fe77f77cff1aeee16a78e15d6c6498bce3f4a"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic2": {
+      "id": 2102628,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|2|27",
+      "operation": "elective_a2_u06_basic2",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "efce20cfd236a31feeb6bd8ca9cf5f224ac4b2548e2e35f8e647d409a2d19e03",
+      "figure_sha256": [
+        "9ee8e6850c4e9480f61263ff299ecf93d1f227d1ecbf98fff27992418fc36412"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic3": {
+      "id": 2102636,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|3|28",
+      "operation": "elective_a2_u06_basic3",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "ce956d066746b6373adb9d1f01ded11d40d87f0f15f95f81d42b2768c7a33eb8",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic4": {
+      "id": 2102637,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|4|29",
+      "operation": "elective_a2_u06_basic4",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "34cd26980e5de4716538aea56c8d729dbea0806d59cc343aa0cae186dcd761d6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic5": {
+      "id": 2102645,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|5|30",
+      "operation": "elective_a2_u06_basic5",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "2adca5b071fc38040491ded12990e009ce768708625fb860162db2426caae9af",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic6": {
+      "id": 2102646,
+      "skill_id": "gh_StandardFormOfEllipse",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|6|31",
+      "operation": "elective_a2_u06_basic6",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "7b3852f726e7e9ee83712befc397a7cfd8c68a1522d30be9b279055bdbf5f0e0",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic7": {
+      "id": 2102629,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_032",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|7|32",
+      "operation": "elective_a2_u06_basic7",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "35a23c0b20550e6dfeae0ac928d2714dc5ed31cf2a44ebbc60c02a1a5165086d",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic8": {
+      "id": 2102656,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_008_033",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|8|33",
+      "operation": "elective_a2_u06_basic8",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "8d0d038cdff79bec7091bea53e6daee1761f7a0b036aeeb9caa47a374a4613ea",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic9": {
+      "id": 2102657,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_009_034",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|exercise|9|34",
+      "operation": "elective_a2_u06_basic9",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "6ef541ebea77f41ab2ff003de23a8d3d1ca4900b41f172822bae6e732349e8ff",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv10": {
+      "id": 2102630,
+      "skill_id": "gh_GeometricDefinitionOfEllipse",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_035",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|advanced_exercise|10|35",
+      "operation": "elective_a2_u06_adv10",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "64c9896e2cee9ce94e95a350367867092e05b83b11ff4d5995c53007b4aeedda",
+      "figure_sha256": [
+        "7534ea798d556b6499ccdb7235b5ba1182a71fd8b62d2775363bb66ec259f60b"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv11": {
+      "id": 2102638,
+      "skill_id": "gh_EllipseEquationCenteredAtOrigin",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_036",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|advanced_exercise|11|36",
+      "operation": "elective_a2_u06_adv11",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "06bd08459b68d19ed38c334bb312134595b6cdda3bc83c1843d4ab3c42cd36a5",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv12": {
+      "id": 2102639,
+      "skill_id": "gh_GeometricApplicationsOfEllipse",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_037",
+      "anchor_key": "general|longteng|elective_math_a_lower|6|section|advanced_exercise|12|37",
+      "operation": "elective_a2_u06_adv12",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "261aa88570d6204ba29145f5e03c9a746bdf01efc7c3e7ee48c495897816ae23",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102635,
+      "skill": "gh_EllipseEquationCenteredAtOrigin",
+      "type": "elective_a2_u06_assessment_tf1",
+      "mastery_type": "elective_a2_u06_assessment_tf1",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "6習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_023",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102644,
+      "skill": "gh_StandardFormOfEllipse",
+      "type": "elective_a2_u06_assessment_tf2",
+      "mastery_type": "elective_a2_u06_assessment_tf2",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "6習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_024",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102655,
+      "skill": "gh_GeometricApplicationsOfEllipse",
+      "type": "elective_a2_u06_assessment_tf3",
+      "mastery_type": "elective_a2_u06_assessment_tf3",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "6習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_025",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102627,
+      "skill": "gh_GeometricDefinitionOfEllipse",
+      "type": "elective_a2_u06_assessment_basic1",
+      "mastery_type": "elective_a2_u06_assessment_basic1",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "6習題 基礎題1",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_026",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102628,
+      "skill": "gh_GeometricDefinitionOfEllipse",
+      "type": "elective_a2_u06_assessment_basic2",
+      "mastery_type": "elective_a2_u06_assessment_basic2",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "6習題 基礎題2",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_027",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102636,
+      "skill": "gh_EllipseEquationCenteredAtOrigin",
+      "type": "elective_a2_u06_assessment_basic3",
+      "mastery_type": "elective_a2_u06_assessment_basic3",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "6習題 基礎題3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_028",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102637,
+      "skill": "gh_EllipseEquationCenteredAtOrigin",
+      "type": "elective_a2_u06_assessment_basic4",
+      "mastery_type": "elective_a2_u06_assessment_basic4",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "6習題 基礎題4",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_029",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102645,
+      "skill": "gh_StandardFormOfEllipse",
+      "type": "elective_a2_u06_assessment_basic5",
+      "mastery_type": "elective_a2_u06_assessment_basic5",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "6習題 基礎題5",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_030",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102646,
+      "skill": "gh_StandardFormOfEllipse",
+      "type": "elective_a2_u06_assessment_basic6",
+      "mastery_type": "elective_a2_u06_assessment_basic6",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "6習題 基礎題6",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_031",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102629,
+      "skill": "gh_GeometricDefinitionOfEllipse",
+      "type": "elective_a2_u06_assessment_basic7",
+      "mastery_type": "elective_a2_u06_assessment_basic7",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "6習題 基礎題7",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_032",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102656,
+      "skill": "gh_GeometricApplicationsOfEllipse",
+      "type": "elective_a2_u06_assessment_basic8",
+      "mastery_type": "elective_a2_u06_assessment_basic8",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "6習題 基礎題8",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_008_033",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102657,
+      "skill": "gh_GeometricApplicationsOfEllipse",
+      "type": "elective_a2_u06_assessment_basic9",
+      "mastery_type": "elective_a2_u06_assessment_basic9",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "6習題 基礎題9",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_009_034",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102630,
+      "skill": "gh_GeometricDefinitionOfEllipse",
+      "type": "elective_a2_u06_assessment_adv10",
+      "mastery_type": "elective_a2_u06_assessment_adv10",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "6習題 進階題10",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_035",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102638,
+      "skill": "gh_EllipseEquationCenteredAtOrigin",
+      "type": "elective_a2_u06_assessment_adv11",
+      "mastery_type": "elective_a2_u06_assessment_adv11",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "6習題 進階題11",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_036",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102639,
+      "skill": "gh_GeometricApplicationsOfEllipse",
+      "type": "elective_a2_u06_assessment_adv12",
+      "mastery_type": "elective_a2_u06_assessment_adv12",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "6習題 進階題12",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_037",
+      "ungraded_self_study": false
+    }
+  ],
+  "self_study": [],
+  "learning_group_count": 20,
+  "learning_source_count": 22,
+  "chapter_position_count": 15,
+  "skill_assessment": "Skill 評量依章末題源，正常 Skill 階段計掌握；章末自我評量不計掌握；部分作圖不自動評分，僅評數字欄。",
+  "identity_note": "隔離 ID；正式匯入後依 anchor及題幹、詳解、Skill、圖形 hash 重綁。"
+}
