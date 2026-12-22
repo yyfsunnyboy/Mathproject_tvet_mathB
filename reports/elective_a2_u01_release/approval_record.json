@@ -1,0 +1,13 @@
+{
+  "status": "human_approved",
+  "approved_by": "admin",
+  "approved_revision": "8d68bc9bc578523ed48fb35498784bdb63fe0a63bf54bae75c164cba2516cd79",
+  "reviewed_candidate_commit": "28f4997e0db0ff2fc31e8dcd0318fa61fbec0499",
+  "approved_at": "2026-12-23T04:45:56.090825+08:00",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "authorization_kind": "delegated_release_judgment",
+  "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+  "approved_candidate_bundle_sha256": "ad520563ccd6002a185b5365284785daf6dd7d48a3261e5708aa057e2ac9df40",
+  "approval_scope": "使用者明確委託 Dot 對選修數學單元驗收無問題後自主合併上線。此為 Dot 代理驗收，不代表使用者親自逐題審閱。甲下U1 30來源、0必要圖、14章末題、15學習題型；600獨立種子、2400判分、85學生端與回歸測試、11跳過，真實Gemini三張合成字型圖、10個DPR3 Chrome畫面和鍵盤首鍵驗證完成。非實體iPad、真筆或獨立Antigravity。正式V3完成，所有30 anchor/Skill/題幹/詳解與圖雜湊相符。",
+  "formal_target_anchor_map_sha256": "cf90de30b965b179e82a01e92ea7d4ab4ad6ddcc219083cc1f9a49543d22c799"
+}

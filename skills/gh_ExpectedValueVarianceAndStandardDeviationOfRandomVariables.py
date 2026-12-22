@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from core.gencode.runtime_skill_wrapper import (
+    dispatch_check,
+    dispatch_generate,
+    dispatch_get_hint,
+)
+
+SKILL_ID = 'gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables'
+GENERATOR_KEYS = ['src_2102437', 'src_2102442', 'src_2102438', 'src_2102443', 'src_2102439', 'src_2102444', 'src_2102440', 'src_2102445', 'src_2102441', 'src_2102446', 'src_2102447', 'src_2102448', 'src_2102449', 'src_2102450', 'src_2102451', 'src_2102452', 'src_2102453', 'src_2102454', 'src_2102455']
+GENERATOR_SPECS = [{'textbook_example_id': 2102437, 'component_id': 'src_2102437', 'generator_key': 'src_2102437', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'example', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_expectation_sum_draw', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 7, 'source_order': 7, 'sampling_weight': 1.0}, {'textbook_example_id': 2102442, 'component_id': 'src_2102442', 'generator_key': 'src_2102442', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'quiz', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_expectation_count_draw', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 8, 'source_order': 8, 'sampling_weight': 1.0}, {'textbook_example_id': 2102438, 'component_id': 'src_2102438', 'generator_key': 'src_2102438', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'example', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_inverse_count_expectation', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 9, 'source_order': 9, 'sampling_weight': 1.0}, {'textbook_example_id': 2102443, 'component_id': 'src_2102443', 'generator_key': 'src_2102443', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'quiz', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_inverse_payout_expectation', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 10, 'source_order': 10, 'sampling_weight': 1.0}, {'textbook_example_id': 2102439, 'component_id': 'src_2102439', 'generator_key': 'src_2102439', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'example', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_uniform_moments', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 11, 'source_order': 11, 'sampling_weight': 1.0}, {'textbook_example_id': 2102444, 'component_id': 'src_2102444', 'generator_key': 'src_2102444', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'quiz', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_weighted_moments', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 12, 'source_order': 12, 'sampling_weight': 1.0}, {'textbook_example_id': 2102440, 'component_id': 'src_2102440', 'generator_key': 'src_2102440', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'example', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_proportional_dice_moments', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 13, 'source_order': 13, 'sampling_weight': 1.0}, {'textbook_example_id': 2102445, 'component_id': 'src_2102445', 'generator_key': 'src_2102445', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'quiz', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_maximum_draw_moments', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 14, 'source_order': 14, 'sampling_weight': 1.0}, {'textbook_example_id': 2102441, 'component_id': 'src_2102441', 'generator_key': 'src_2102441', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'example', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_affine_forward', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 15, 'source_order': 15, 'sampling_weight': 1.0}, {'textbook_example_id': 2102446, 'component_id': 'src_2102446', 'generator_key': 'src_2102446', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'quiz', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_affine_inverse', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 16, 'source_order': 16, 'sampling_weight': 1.0}, {'textbook_example_id': 2102447, 'component_id': 'src_2102447', 'generator_key': 'src_2102447', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_tf3', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 19, 'source_order': 19, 'sampling_weight': 1.0}, {'textbook_example_id': 2102448, 'component_id': 'src_2102448', 'generator_key': 'src_2102448', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_basic4', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 23, 'source_order': 23, 'sampling_weight': 1.0}, {'textbook_example_id': 2102449, 'component_id': 'src_2102449', 'generator_key': 'src_2102449', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_basic5', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 24, 'source_order': 24, 'sampling_weight': 1.0}, {'textbook_example_id': 2102450, 'component_id': 'src_2102450', 'generator_key': 'src_2102450', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_basic6', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 25, 'source_order': 25, 'sampling_weight': 1.0}, {'textbook_example_id': 2102451, 'component_id': 'src_2102451', 'generator_key': 'src_2102451', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_basic7', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 26, 'source_order': 26, 'sampling_weight': 1.0}, {'textbook_example_id': 2102452, 'component_id': 'src_2102452', 'generator_key': 'src_2102452', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_basic8', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 27, 'source_order': 27, 'sampling_weight': 1.0}, {'textbook_example_id': 2102453, 'component_id': 'src_2102453', 'generator_key': 'src_2102453', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_adv9', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 28, 'source_order': 28, 'sampling_weight': 1.0}, {'textbook_example_id': 2102454, 'component_id': 'src_2102454', 'generator_key': 'src_2102454', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_adv10', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 29, 'source_order': 29, 'sampling_weight': 1.0}, {'textbook_example_id': 2102455, 'component_id': 'src_2102455', 'generator_key': 'src_2102455', 'presentation_mode': 'multi_part', 'response_mode': 'multi_part', 'interaction_type': 'multi_part', 'source_kind': 'test', 'line_type': None, 'answer_type': 'structured_parts', 'answer_value_type': 'structured_parts', 'problem_type_id': 'elective_a2_u01_adv11', 'checker_key': 'elective_a2_u01_verified_answer_checker', 'equivalence_type': 'elective_a2_u01_verified', 'display_order': 30, 'source_order': 30, 'sampling_weight': 1.0}]
+
+
+def _resolve_v3_package_root() -> str:
+    """Resolve V3 house root from this facade location: skills/ -> <root>/agent_skills_v3."""
+    return str((Path(__file__).resolve().parent.parent / "agent_skills_v3").resolve())
+
+
+def generate(
+    level: int = 1,
+    seed: int | None = None,
+    difficulty: int | str | None = None,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    return dispatch_generate(
+        SKILL_ID,
+        GENERATOR_KEYS,
+        GENERATOR_SPECS,
+        v3_package_root=_resolve_v3_package_root(),
+        level=level,
+        seed=seed,
+        difficulty=difficulty,
+        **kwargs,
+    )
+
+
+def check(
+    user_answer: Any,
+    correct_answer: Any,
+    question_payload: dict[str, Any] | None = None,
+) -> Any:
+    return dispatch_check(
+        user_answer,
+        correct_answer,
+        question_payload=question_payload,
+        v3_package_root=_resolve_v3_package_root(),
+        skill_id=SKILL_ID,
+    )
+
+
+def get_hint(step: int, question_payload: dict[str, Any] | None = None) -> str:
+    return dispatch_get_hint(
+        step,
+        question_payload=question_payload,
+        v3_package_root=_resolve_v3_package_root(),
+        skill_id=SKILL_ID,
+    )

@@ -1,0 +1,23 @@
+[
+  {
+    "key": "pr8",
+    "image": "variance-wrong",
+    "expected_correct": false,
+    "status": 200,
+    "observed_correct": false
+  },
+  {
+    "key": "pr8",
+    "image": "variance-correct",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "ex3",
+    "image": "distribution-table",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  }
+]

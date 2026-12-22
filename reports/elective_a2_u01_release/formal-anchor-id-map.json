@@ -1,0 +1,302 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+    "source_key": "ex1",
+    "isolated_id": 2102426,
+    "formal_id": 2102426,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "4e43cd5a117816128650829342a77bf4fd087540fc611dca0aa190b7e5130c3b",
+    "solution_sha256": "823680ba248872a3e0b13674b9e0bcbefc1f4b149ed2063667e0b166391c0eca",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+    "source_key": "pr1",
+    "isolated_id": 2102429,
+    "formal_id": 2102429,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "2a074858664450740d33f9044bb6efe3e3d2a609ac89fa13563759f72333b73a",
+    "solution_sha256": "8b229d7049750be31582cfb4d80a3313c30fa2f9ee02bae9bcadd4061a1ffd9f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+    "source_key": "ex2",
+    "isolated_id": 2102427,
+    "formal_id": 2102427,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "7c982865870c28c00901a39e308453fb205581925501d81b8fa9ebe283d1a9d7",
+    "solution_sha256": "24a3672c67a01a8ec715de6d99f5769338d05ed0f3a32a3e84292470cbad680e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+    "source_key": "pr2",
+    "isolated_id": 2102430,
+    "formal_id": 2102430,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "3c10f0650741a71c431516b688964665c85375b38fe336df973762def733c15c",
+    "solution_sha256": "08e0e418eb7ecab82ac4977e8791068a5a5e1e625676f91fb5460a0c5967a78d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+    "source_key": "ex3",
+    "isolated_id": 2102428,
+    "formal_id": 2102428,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "ba2ee234a0c88eaab3e27d22ea0d649e71b54014571e566b3561ed380dcf1934",
+    "solution_sha256": "436b4d2f9bf2a2bccb5da502e7830bb3645d300956898e0aef99d5d201781a5c",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+    "source_key": "pr3",
+    "isolated_id": 2102431,
+    "formal_id": 2102431,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "b4e793432f4f2ee6ba4849350cc352b49886aff18f1d06307eac03483255256a",
+    "solution_sha256": "ab771438d49d4b7c38c1f6ce13e036875da7c408a4a9bb57c183599c3f54964f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+    "source_key": "ex4",
+    "isolated_id": 2102437,
+    "formal_id": 2102437,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "9ee60350285c31fc06c7c469fc84b46738186653b144c1290fca9429aab9c879",
+    "solution_sha256": "f6f75f0fa97f27d553e24273e1e2e5b1cc16f190c04bfdb8315883f3ba66699a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+    "source_key": "pr4",
+    "isolated_id": 2102442,
+    "formal_id": 2102442,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "183301374804f505166ce47a23bb22574c90ab69c51e2064b713c36283131cff",
+    "solution_sha256": "29ebc64fdfb6d1de416791b3f6e1a09576c84336ccc0e09f848d438262a05ced",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+    "source_key": "ex5",
+    "isolated_id": 2102438,
+    "formal_id": 2102438,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "c191ca8a7ced00229b84c7ea57b6335176851122633e5c7cc2e023c50044fe19",
+    "solution_sha256": "b8eadc9dc4427f6ce1fd8e098647849381805c45bba7fd2cb408aa7c032ed478",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+    "source_key": "pr5",
+    "isolated_id": 2102443,
+    "formal_id": 2102443,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "411793584a91c24679a1c85e2b8c2b5425fb190760898dd776ff76d77c3f9a59",
+    "solution_sha256": "910d117cdf4d707d4231369ed3c7944eae70c9676482740bc4e193145c2f620d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+    "source_key": "ex6",
+    "isolated_id": 2102439,
+    "formal_id": 2102439,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "8362223c0116f905595d45b4428d3b5036ae4175ee9095dadde6341f142b6fa6",
+    "solution_sha256": "7e88a1f6a850c7dbd9b525113f8bbfa348efa23204ee628920c456e97b0ac2fa",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+    "source_key": "pr6",
+    "isolated_id": 2102444,
+    "formal_id": 2102444,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "18a1cb7e0d11a0fe7ce4e76edea931d5254f854bcdeeef77c37e3bee4baa7ca2",
+    "solution_sha256": "6fff63195e50cddfb394cfc78b81c93cb8a831d8a1b796d0ebae2eb29a7a5d2d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+    "source_key": "ex7",
+    "isolated_id": 2102440,
+    "formal_id": 2102440,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "7178ece14c846aa9cff03aa5eb340ae020b98abf559696e99548359f8342189c",
+    "solution_sha256": "b446aecdde6cae917a59cfafb3c6a7a17f548cefb181ca23e156d6e3200b35ab",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+    "source_key": "pr7",
+    "isolated_id": 2102445,
+    "formal_id": 2102445,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "87888e6d344ed209b849af5391dc9229ae249babf006cee053ccc8ef8819aa9e",
+    "solution_sha256": "8568362bd0ba729166ea23825d9e9798e84aa0256b1d32882cfa0b23eb92d732",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+    "source_key": "ex8",
+    "isolated_id": 2102441,
+    "formal_id": 2102441,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "7858c7eb669ed4b62e41a8e2714bd4c0b3f50e65bdd850d478e7ba66664424ac",
+    "solution_sha256": "019dc9b2c31559a1be149e22c7c87a8e78642c0029caf6bbf84246bbae139356",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+    "source_key": "pr8",
+    "isolated_id": 2102446,
+    "formal_id": 2102446,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "d5e01febcab91fb130bdaf31f4ea459e291577f1734bab03939c4a6c52904602",
+    "solution_sha256": "340bc59854daca546c9ee9743dfbb1decb9174e23e24449d32d42ef3824aadc7",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_017",
+    "source_key": "tf1",
+    "isolated_id": 2102432,
+    "formal_id": 2102432,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "2fac6e65ffd7ddc338128a84b6b551427145a603f84372a7a483ac9490daccfb",
+    "solution_sha256": "9e4b6c7714925e91b77e34295c197446c8e22065ece22dc38249571da07d9076",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_018",
+    "source_key": "tf2",
+    "isolated_id": 2102433,
+    "formal_id": 2102433,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "f7e378e6a708041ca7b48d7b276d7108a2fafbb220008e3e2c5ed590b6f59311",
+    "solution_sha256": "f8e0117deab91b0d35286e4a8031d79a7b02d72ffc76feeb1992721a5d963cd8",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_019",
+    "source_key": "tf3",
+    "isolated_id": 2102447,
+    "formal_id": 2102447,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "9eb9a0e4d1a8267adbb60d9ba0f4a3a8c690e68cbc33af7c44a69056869d8a78",
+    "solution_sha256": "d1ae0c3f5c056a35c3e2c48ba22e54b0ab12221cde6c7bc2db3b3223b539a4c6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_020",
+    "source_key": "basic1",
+    "isolated_id": 2102434,
+    "formal_id": 2102434,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "254beabad28dd1889937ea7a6dc4ae896882db2e544e6f32190c49942fcdf88f",
+    "solution_sha256": "46e46a98fbffb9ce2e517c24797feb86e48b55f38af01a85c650fc60543464ab",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_021",
+    "source_key": "basic2",
+    "isolated_id": 2102435,
+    "formal_id": 2102435,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "a949c13ac778199ae8a8f879ee93337ba25205d1013ed9d3f636fa57e6c5bf3c",
+    "solution_sha256": "eb0f0ad97c43754e833ad03d748aabf50ab5cd5acc91b5c659271bcc5ed223ec",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_022",
+    "source_key": "basic3",
+    "isolated_id": 2102436,
+    "formal_id": 2102436,
+    "skill_id": "gh_DiscreteRandomVariables",
+    "stem_sha256": "5aace9cd996869ae2790a202b37d323800f7464340136a17fad3ce03e21fcb21",
+    "solution_sha256": "328487989c95ecc39a2e8e05c729fa06d3af4812113e7030843f6474151fda65",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_004_023",
+    "source_key": "basic4",
+    "isolated_id": 2102448,
+    "formal_id": 2102448,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "de02facd0eec21f7638ca5bf51f6a85fe0fb0d36d35a38bd88aae60801da82a4",
+    "solution_sha256": "2c31d915831f35253ac5a4add35d6a246188c5ab0e6e7ee10f2a56d11f1e0537",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_005_024",
+    "source_key": "basic5",
+    "isolated_id": 2102449,
+    "formal_id": 2102449,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "5e5475463301c398c79d41a19be4463e10a9e5fb00faa471afac9237740bc4a0",
+    "solution_sha256": "907d9f9c7e4f4f3e7cc458d3eef86ac46028c541a4418ba04135490f35f3c26a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_006_025",
+    "source_key": "basic6",
+    "isolated_id": 2102450,
+    "formal_id": 2102450,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "c40dcb6ecdf709ec74d9483380f11cadcf713bef0919f6381e63dad9b3de0bcc",
+    "solution_sha256": "781a5733cd96d49570bd23ab442bf24e8422616e12dcaa7ec18b2d0b13b99843",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_007_026",
+    "source_key": "basic7",
+    "isolated_id": 2102451,
+    "formal_id": 2102451,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "133ca781bfdac566eb44c90f3184cbcd9b90ead56c45279e6fd47e3dc765efe3",
+    "solution_sha256": "fb5b7c26ac1d9606844cdd1093a3084afc0ddbd06919281ccab343054622ef1b",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_008_027",
+    "source_key": "basic8",
+    "isolated_id": 2102452,
+    "formal_id": 2102452,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "20a350af96abd987cdeb4da5046e541d7c4ce53d563a401948644cd301613815",
+    "solution_sha256": "e66f83c655197f6b253330eda47c82cebcfb2ade8da7f61eeca785c18cff0598",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_028",
+    "source_key": "adv9",
+    "isolated_id": 2102453,
+    "formal_id": 2102453,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "49162b38ea168d56faeb41e0e828b8103161783995ea9e01e97ec0fc95973d4d",
+    "solution_sha256": "1760f58634a341988141569d98450ee5d1ce310aa1ec2a92dc5f721a88e07816",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_029",
+    "source_key": "adv10",
+    "isolated_id": 2102454,
+    "formal_id": 2102454,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "781d5a5540d92f86911ade2176cb04eae49ede94cf97d178a9803a61d115ee37",
+    "solution_sha256": "cc3c54e4a8f8466a5bd334e07fa45006169c34f7d18928d2b8db6ee241614ffd",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_030",
+    "source_key": "adv11",
+    "isolated_id": 2102455,
+    "formal_id": 2102455,
+    "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables",
+    "stem_sha256": "4f0fe26a6e01fa733f470fc907f8e721d719447b96881baf1bd6d68cd7f917e4",
+    "solution_sha256": "9a77987dfa56b9e0adf5afae7ed2af6757c2d3ae71d9470bfcda3fe319bb9e50",
+    "figure_sha256": []
+  }
+]

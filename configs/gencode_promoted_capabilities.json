@@ -10636,6 +10636,623 @@
         }
       }
     },
+    "general_high.elective_a2_discrete_random_variables": {
+      "approved_by": "admin",
+      "bundle_sha256": "7a39a025abefdec4b0735265a21a39bee5252e84a36e2d7ecadd2924506870ef",
+      "capabilities": [
+        "elective_a2_u01_absolute_difference_distribution",
+        "elective_a2_u01_adv10",
+        "elective_a2_u01_adv11",
+        "elective_a2_u01_adv9",
+        "elective_a2_u01_affine_forward",
+        "elective_a2_u01_affine_inverse",
+        "elective_a2_u01_basic1",
+        "elective_a2_u01_basic2",
+        "elective_a2_u01_basic3",
+        "elective_a2_u01_basic4",
+        "elective_a2_u01_basic5",
+        "elective_a2_u01_basic6",
+        "elective_a2_u01_basic7",
+        "elective_a2_u01_basic8",
+        "elective_a2_u01_coin_count_probability",
+        "elective_a2_u01_expectation_count_draw",
+        "elective_a2_u01_expectation_sum_draw",
+        "elective_a2_u01_inverse_count_expectation",
+        "elective_a2_u01_inverse_payout_expectation",
+        "elective_a2_u01_maximum_draw_moments",
+        "elective_a2_u01_proportional_dice_moments",
+        "elective_a2_u01_stop_without_replacement",
+        "elective_a2_u01_support_card_rank",
+        "elective_a2_u01_support_without_replacement",
+        "elective_a2_u01_tf1",
+        "elective_a2_u01_tf2",
+        "elective_a2_u01_tf3",
+        "elective_a2_u01_uniform_moments",
+        "elective_a2_u01_weighted_moments"
+      ],
+      "domain_module": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "elective_a2_u01_absolute_difference_distribution": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_absolute_difference_distribution"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_adv10": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_adv10"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_adv11": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_adv11"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_adv9": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_adv9"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_affine_forward": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_affine_forward"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_affine_inverse": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_affine_inverse"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic1": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic2": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic3": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic4": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic5": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic6": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic6"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic7": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic7"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_basic8": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_basic8"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_coin_count_probability": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_coin_count_probability"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_expectation_count_draw": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_expectation_count_draw"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_expectation_sum_draw": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_expectation_sum_draw"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_inverse_count_expectation": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_inverse_count_expectation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_inverse_payout_expectation": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_inverse_payout_expectation"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_maximum_draw_moments": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_maximum_draw_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_proportional_dice_moments": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_proportional_dice_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_stop_without_replacement": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_stop_without_replacement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_support_card_rank": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_support_card_rank"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_support_without_replacement": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_support_without_replacement"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_tf1": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_tf1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_tf2": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_tf2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_tf3": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_tf3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_uniform_moments": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_uniform_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u01_weighted_moments": {
+          "checker_keys": [
+            "elective_a2_u01_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u01_weighted_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/binding.py": "b8f1954f4cc02cfa241600f1b35b40d6aa016ff15c933c82142aab6a2179ab5e",
+        "candidates/checkers.py": "04e9339cb6ba98af1f2c04d7f2d69e07660dba7bcecf039afe06722801ae56df",
+        "candidates/source_contracts.py": "b8c551ce4461836cae15f4c7d7ae2871d3f78baee53bb708cf66947d2fde5f34",
+        "domain.py": "658a4926e1624283869be0f8b3d1cf8162d4e579aadf8d335031c2cc94132495",
+        "verified-stage1.json": "12ef4522499a4f4de41a178fe6e4102ef68aeceaea547326c5eababeb37c4aac",
+        "verified_source_pins.json": "68b7eb3d16f1a9b504525b82878685ce1198692bd2ba133a44764a6dbef8aacf"
+      },
+      "package_import": "core.domain.promoted.elective_a2_u01_discrete_random_variables",
+      "package_name": "elective_a2_u01_discrete_random_variables",
+      "proposal_id": "elective_a2_u01_discrete_random_variables",
+      "proposal_revision": "8d68bc9bc578523ed48fb35498784bdb63fe0a63bf54bae75c164cba2516cd79",
+      "registry_revision": "promoted-7a39a025abef",
+      "skill_bindings": {
+        "gh_DiscreteRandomVariables": {
+          "allowed_operations": [
+            "elective_a2_u01_support_without_replacement",
+            "elective_a2_u01_support_card_rank",
+            "elective_a2_u01_coin_count_probability",
+            "elective_a2_u01_stop_without_replacement",
+            "elective_a2_u01_absolute_difference_distribution",
+            "elective_a2_u01_tf1",
+            "elective_a2_u01_tf2",
+            "elective_a2_u01_basic1",
+            "elective_a2_u01_basic2",
+            "elective_a2_u01_basic3"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables": {
+          "allowed_operations": [
+            "elective_a2_u01_expectation_sum_draw",
+            "elective_a2_u01_expectation_count_draw",
+            "elective_a2_u01_inverse_count_expectation",
+            "elective_a2_u01_inverse_payout_expectation",
+            "elective_a2_u01_uniform_moments",
+            "elective_a2_u01_weighted_moments",
+            "elective_a2_u01_proportional_dice_moments",
+            "elective_a2_u01_maximum_draw_moments",
+            "elective_a2_u01_affine_forward",
+            "elective_a2_u01_affine_inverse",
+            "elective_a2_u01_tf3",
+            "elective_a2_u01_basic4",
+            "elective_a2_u01_basic5",
+            "elective_a2_u01_basic6",
+            "elective_a2_u01_basic7",
+            "elective_a2_u01_basic8",
+            "elective_a2_u01_adv9",
+            "elective_a2_u01_adv10",
+            "elective_a2_u01_adv11"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.math2_trigonometry": {
       "approved_by": "葉士瑋",
       "bundle_sha256": "963400c4042486a2d0fe6218b3202aba6619d8f850f054f2fbf8f9033c5040e1",

@@ -10,7 +10,7 @@
   "section": "1.離散型隨機變數",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a2_u01_discrete_random_variables/verified-stage1.json",
-    "sha256": "e90f08c875dd409362357125bc439a01884e6a0ed75b6bd634e4c741325acd8d",
+    "sha256": "12ef4522499a4f4de41a178fe6e4102ef68aeceaea547326c5eababeb37c4aac",
     "row_count": 30,
     "figure_count": 0,
     "solution_figure_count": 0
@@ -274,7 +274,7 @@
       "learning_group": "elective_a2_u01_support_without_replacement",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102429,
@@ -292,7 +292,7 @@
       "learning_group": "elective_a2_u01_support_card_rank",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102427,
@@ -310,7 +310,7 @@
       "learning_group": "elective_a2_u01_coin_count_probability",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102430,
@@ -328,7 +328,7 @@
       "learning_group": "elective_a2_u01_coin_count_probability",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102428,
@@ -346,7 +346,7 @@
       "learning_group": "elective_a2_u01_stop_without_replacement",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102431,
@@ -364,7 +364,7 @@
       "learning_group": "elective_a2_u01_absolute_difference_distribution",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102437,
@@ -382,7 +382,7 @@
       "learning_group": "elective_a2_u01_expectation_sum_draw",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102442,
@@ -400,7 +400,7 @@
       "learning_group": "elective_a2_u01_expectation_count_draw",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102438,
@@ -418,7 +418,7 @@
       "learning_group": "elective_a2_u01_inverse_count_expectation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102443,
@@ -436,7 +436,7 @@
       "learning_group": "elective_a2_u01_inverse_payout_expectation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
       "id": 2102439,
@@ -454,7 +454,7 @@
       "learning_group": "elective_a2_u01_uniform_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
       "id": 2102444,
@@ -472,7 +472,7 @@
       "learning_group": "elective_a2_u01_weighted_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
       "id": 2102440,
@@ -490,7 +490,7 @@
       "learning_group": "elective_a2_u01_proportional_dice_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
       "id": 2102445,
@@ -508,7 +508,7 @@
       "learning_group": "elective_a2_u01_maximum_draw_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
       "id": 2102441,
@@ -526,7 +526,7 @@
       "learning_group": "elective_a2_u01_affine_forward",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
       "id": 2102446,
@@ -544,7 +544,7 @@
       "learning_group": "elective_a2_u01_affine_inverse",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102432,
@@ -562,7 +562,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102433,
@@ -580,7 +580,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
       "id": 2102447,
@@ -598,7 +598,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102434,
@@ -616,7 +616,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102435,
@@ -634,7 +634,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
       "id": 2102436,
@@ -652,7 +652,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102448,
@@ -670,7 +670,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
       "id": 2102449,
@@ -688,7 +688,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102450,
@@ -706,7 +706,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102451,
@@ -724,7 +724,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic8": {
       "id": 2102452,
@@ -742,7 +742,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv9": {
       "id": 2102453,
@@ -760,7 +760,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv10": {
       "id": 2102454,
@@ -778,7 +778,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv11": {
       "id": 2102455,
@@ -796,7 +796,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [

@@ -1,0 +1,1051 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a2_u01_discrete_random_variables",
+  "proposal_revision": "8d68bc9bc578523ed48fb35498784bdb63fe0a63bf54bae75c164cba2516cd79",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "8d68bc9bc578523ed48fb35498784bdb63fe0a63bf54bae75c164cba2516cd79",
+    "reviewed_candidate_commit": "28f4997e0db0ff2fc31e8dcd0318fa61fbec0499",
+    "approved_at": "2026-12-23T04:45:56.090825+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "ad520563ccd6002a185b5365284785daf6dd7d48a3261e5708aa057e2ac9df40",
+    "approval_scope": "使用者明確委託 Dot 對選修數學單元驗收無問題後自主合併上線。此為 Dot 代理驗收，不代表使用者親自逐題審閱。甲下U1 30來源、0必要圖、14章末題、15學習題型；600獨立種子、2400判分、85學生端與回歸測試、11跳過，真實Gemini三張合成字型圖、10個DPR3 Chrome畫面和鍵盤首鍵驗證完成。非實體iPad、真筆或獨立Antigravity。正式V3完成，所有30 anchor/Skill/題幹/詳解與圖雜湊相符。",
+    "formal_target_anchor_map_sha256": "cf90de30b965b179e82a01e92ea7d4ab4ad6ddcc219083cc1f9a49543d22c799"
+  },
+  "domain_key": "general_high.elective_a2_discrete_random_variables",
+  "package_name": "elective_a2_u01_discrete_random_variables",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/binding.py": "b8f1954f4cc02cfa241600f1b35b40d6aa016ff15c933c82142aab6a2179ab5e",
+    "candidates/checkers.py": "04e9339cb6ba98af1f2c04d7f2d69e07660dba7bcecf039afe06722801ae56df",
+    "candidates/source_contracts.py": "b8c551ce4461836cae15f4c7d7ae2871d3f78baee53bb708cf66947d2fde5f34",
+    "domain.py": "658a4926e1624283869be0f8b3d1cf8162d4e579aadf8d335031c2cc94132495",
+    "verified-stage1.json": "12ef4522499a4f4de41a178fe6e4102ef68aeceaea547326c5eababeb37c4aac",
+    "verified_source_pins.json": "68b7eb3d16f1a9b504525b82878685ce1198692bd2ba133a44764a6dbef8aacf"
+  },
+  "operations": {
+    "elective_a2_u01_support_without_replacement": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_support_without_replacement"
+      ]
+    },
+    "elective_a2_u01_support_card_rank": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_support_card_rank"
+      ]
+    },
+    "elective_a2_u01_coin_count_probability": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_coin_count_probability"
+      ]
+    },
+    "elective_a2_u01_stop_without_replacement": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_stop_without_replacement"
+      ]
+    },
+    "elective_a2_u01_absolute_difference_distribution": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_absolute_difference_distribution"
+      ]
+    },
+    "elective_a2_u01_expectation_sum_draw": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_expectation_sum_draw"
+      ]
+    },
+    "elective_a2_u01_expectation_count_draw": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_expectation_count_draw"
+      ]
+    },
+    "elective_a2_u01_inverse_count_expectation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_inverse_count_expectation"
+      ]
+    },
+    "elective_a2_u01_inverse_payout_expectation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_inverse_payout_expectation"
+      ]
+    },
+    "elective_a2_u01_uniform_moments": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_uniform_moments"
+      ]
+    },
+    "elective_a2_u01_weighted_moments": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_weighted_moments"
+      ]
+    },
+    "elective_a2_u01_proportional_dice_moments": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_proportional_dice_moments"
+      ]
+    },
+    "elective_a2_u01_maximum_draw_moments": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_maximum_draw_moments"
+      ]
+    },
+    "elective_a2_u01_affine_forward": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_affine_forward"
+      ]
+    },
+    "elective_a2_u01_affine_inverse": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_affine_inverse"
+      ]
+    },
+    "elective_a2_u01_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_tf1"
+      ]
+    },
+    "elective_a2_u01_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_tf2"
+      ]
+    },
+    "elective_a2_u01_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_tf3"
+      ]
+    },
+    "elective_a2_u01_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic1"
+      ]
+    },
+    "elective_a2_u01_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic2"
+      ]
+    },
+    "elective_a2_u01_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic3"
+      ]
+    },
+    "elective_a2_u01_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic4"
+      ]
+    },
+    "elective_a2_u01_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic5"
+      ]
+    },
+    "elective_a2_u01_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic6"
+      ]
+    },
+    "elective_a2_u01_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic7"
+      ]
+    },
+    "elective_a2_u01_basic8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_basic8"
+      ]
+    },
+    "elective_a2_u01_adv9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_adv9"
+      ]
+    },
+    "elective_a2_u01_adv10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_adv10"
+      ]
+    },
+    "elective_a2_u01_adv11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u01_adv11"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a2_u01_support_without_replacement": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102426,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102426,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_support_card_rank": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102429,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102429,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_coin_count_probability": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102427,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102427,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102430,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102430,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_stop_without_replacement": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102428,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102428,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_absolute_difference_distribution": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102431,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102431,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_expectation_sum_draw": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102437,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102437,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_expectation_count_draw": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102442,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102442,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_inverse_count_expectation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102438,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102438,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_inverse_payout_expectation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102443,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102443,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_uniform_moments": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102439,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102439,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_weighted_moments": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102444,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102444,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_proportional_dice_moments": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102440,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102440,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_maximum_draw_moments": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102445,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102445,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_affine_forward": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102441,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102441,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_affine_inverse": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102446,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102446,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102432,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102432,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102433,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102433,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102447,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102447,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102434,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102434,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102435,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102435,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102436,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102436,
+          "skill_id": "gh_DiscreteRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102448,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102448,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102449,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102449,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102450,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102450,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102451,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102451,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_basic8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102452,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102452,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_adv9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102453,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102453,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_adv10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102454,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102454,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ],
+    "elective_a2_u01_adv11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102455,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102455,
+          "skill_id": "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a2_u01_support_without_replacement",
+    "elective_a2_u01_support_card_rank",
+    "elective_a2_u01_coin_count_probability",
+    "elective_a2_u01_stop_without_replacement",
+    "elective_a2_u01_absolute_difference_distribution",
+    "elective_a2_u01_expectation_sum_draw",
+    "elective_a2_u01_expectation_count_draw",
+    "elective_a2_u01_inverse_count_expectation",
+    "elective_a2_u01_inverse_payout_expectation",
+    "elective_a2_u01_uniform_moments",
+    "elective_a2_u01_weighted_moments",
+    "elective_a2_u01_proportional_dice_moments",
+    "elective_a2_u01_maximum_draw_moments",
+    "elective_a2_u01_affine_forward",
+    "elective_a2_u01_affine_inverse",
+    "elective_a2_u01_tf1",
+    "elective_a2_u01_tf2",
+    "elective_a2_u01_tf3",
+    "elective_a2_u01_basic1",
+    "elective_a2_u01_basic2",
+    "elective_a2_u01_basic3",
+    "elective_a2_u01_basic4",
+    "elective_a2_u01_basic5",
+    "elective_a2_u01_basic6",
+    "elective_a2_u01_basic7",
+    "elective_a2_u01_basic8",
+    "elective_a2_u01_adv9",
+    "elective_a2_u01_adv10",
+    "elective_a2_u01_adv11"
+  ],
+  "skill_bindings": {
+    "gh_DiscreteRandomVariables": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u01_support_without_replacement",
+        "elective_a2_u01_support_card_rank",
+        "elective_a2_u01_coin_count_probability",
+        "elective_a2_u01_stop_without_replacement",
+        "elective_a2_u01_absolute_difference_distribution",
+        "elective_a2_u01_tf1",
+        "elective_a2_u01_tf2",
+        "elective_a2_u01_basic1",
+        "elective_a2_u01_basic2",
+        "elective_a2_u01_basic3"
+      ]
+    },
+    "gh_ExpectedValueVarianceAndStandardDeviationOfRandomVariables": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u01_expectation_sum_draw",
+        "elective_a2_u01_expectation_count_draw",
+        "elective_a2_u01_inverse_count_expectation",
+        "elective_a2_u01_inverse_payout_expectation",
+        "elective_a2_u01_uniform_moments",
+        "elective_a2_u01_weighted_moments",
+        "elective_a2_u01_proportional_dice_moments",
+        "elective_a2_u01_maximum_draw_moments",
+        "elective_a2_u01_affine_forward",
+        "elective_a2_u01_affine_inverse",
+        "elective_a2_u01_tf3",
+        "elective_a2_u01_basic4",
+        "elective_a2_u01_basic5",
+        "elective_a2_u01_basic6",
+        "elective_a2_u01_basic7",
+        "elective_a2_u01_basic8",
+        "elective_a2_u01_adv9",
+        "elective_a2_u01_adv10",
+        "elective_a2_u01_adv11"
+      ]
+    }
+  }
+}

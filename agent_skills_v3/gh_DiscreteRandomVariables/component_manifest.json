@@ -1,0 +1,128 @@
+{
+  "skill_id": "gh_DiscreteRandomVariables",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 11,
+  "components": [
+    {
+      "component_id": "src_2102426",
+      "textbook_example_id": 2102426,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_support_without_replacement",
+      "domain_operation": "elective_a2_u01_support_without_replacement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102426/generate.py"
+    },
+    {
+      "component_id": "src_2102429",
+      "textbook_example_id": 2102429,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_support_card_rank",
+      "domain_operation": "elective_a2_u01_support_card_rank",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102429/generate.py"
+    },
+    {
+      "component_id": "src_2102427",
+      "textbook_example_id": 2102427,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_coin_count_probability",
+      "domain_operation": "elective_a2_u01_coin_count_probability",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102427/generate.py"
+    },
+    {
+      "component_id": "src_2102430",
+      "textbook_example_id": 2102430,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_coin_count_probability",
+      "domain_operation": "elective_a2_u01_coin_count_probability",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102430/generate.py"
+    },
+    {
+      "component_id": "src_2102428",
+      "textbook_example_id": 2102428,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_stop_without_replacement",
+      "domain_operation": "elective_a2_u01_stop_without_replacement",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102428/generate.py"
+    },
+    {
+      "component_id": "src_2102431",
+      "textbook_example_id": 2102431,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_absolute_difference_distribution",
+      "domain_operation": "elective_a2_u01_absolute_difference_distribution",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102431/generate.py"
+    },
+    {
+      "component_id": "src_2102432",
+      "textbook_example_id": 2102432,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_tf1",
+      "domain_operation": "elective_a2_u01_tf1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102432/generate.py"
+    },
+    {
+      "component_id": "src_2102433",
+      "textbook_example_id": 2102433,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_tf2",
+      "domain_operation": "elective_a2_u01_tf2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102433/generate.py"
+    },
+    {
+      "component_id": "src_2102434",
+      "textbook_example_id": 2102434,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_basic1",
+      "domain_operation": "elective_a2_u01_basic1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102434/generate.py"
+    },
+    {
+      "component_id": "src_2102435",
+      "textbook_example_id": 2102435,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_basic2",
+      "domain_operation": "elective_a2_u01_basic2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102435/generate.py"
+    },
+    {
+      "component_id": "src_2102436",
+      "textbook_example_id": 2102436,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u01_basic3",
+      "domain_operation": "elective_a2_u01_basic3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102436/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "before_total": 6122,
+  "after_total": 6128,
+  "old_count": 24,
+  "new_count": 30,
+  "new_id_range": [
+    2102426,
+    2102455
+  ],
+  "outside_hash_unchanged": true,
+  "student_tables_unchanged": true,
+  "integrity": "ok",
+  "gate": {
+    "blocked": 0,
+    "needs_review": 0,
+    "reasons": {},
+    "rows": 30,
+    "status": "READY"
+  }
+}

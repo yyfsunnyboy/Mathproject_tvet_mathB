@@ -38,7 +38,7 @@ COVERAGE = {
     },
 }
 SNAPSHOT = PACKAGE / "verified-stage1.json"
-SNAPSHOT_SHA256 = "e90f08c875dd409362357125bc439a01884e6a0ed75b6bd634e4c741325acd8d"
+SNAPSHOT_SHA256 = "12ef4522499a4f4de41a178fe6e4102ef68aeceaea547326c5eababeb37c4aac"
 HIDDEN = frozenset({
     "answer", "correct_answer", "display_answer", "parameters", "reference_solution",
     "reference_parts", "detailed_solution", "boundary_notes", "generation_details",
