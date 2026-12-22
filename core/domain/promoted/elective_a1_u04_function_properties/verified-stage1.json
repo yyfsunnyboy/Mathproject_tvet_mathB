@@ -1,0 +1,2101 @@
+{
+  "curriculum": "general",
+  "publisher": "longteng",
+  "volume": "選修數學甲(上)",
+  "chapter": "單元4 函數性質的判定",
+  "section": "4.函數性質的判定",
+  "source": {
+    "docx_sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+    "pdf_sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8"
+  },
+  "stage1_commit": "uncommitted U4 source review on dea3b86a",
+  "database_scope": "isolated U4 database; isolated IDs must be rechecked after formal import",
+  "rows": [
+    {
+      "id": 2102283,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=7c3b1cd5e5440f4a]",
+      "source_label": "例題1",
+      "problem_type": "textbook_example",
+      "problem_text": "函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -3x+2\\) 在下列哪些區間上為嚴格遞增函數？\n(1)\\(\\left[ -3,\\ -2 \\right]\\) (2)\\(\\left[ 0,\\ 2 \\right]\\) (3)\\(\\left[ 2,\\ 3 \\right]\\) (4)\\(\\left [ { 2,\\ \\infty } \\right )\\)。",
+      "detailed_solution": "首先，求出\\(f\\left ( { x } \\right )\\)的導函數，並將其因式分解如下：\n\\(f'\\left ( { x } \\right )=3x ^ { 2 } -3=3\\left ( { x+1 } \\right )\\left ( { x-1 } \\right )\\)。\n接著，用方程式\\(f'\\left ( { x } \\right )=0\\)的實根將數線分成數個區間，再由各區間中導數\\(f'\\left ( { x } \\right )\\)的正或負討論\\(f\\left ( { x } \\right )\\)的遞增或遞減狀況，列表如下：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x &  & -1 &  & 1 &  \\\\ \\hline f'\\left ( { x } \\right ) & \\text{+} & 0 & \\text{−} & 0 & \\text{+} \\\\ \\hline \\text{增減變化} & \\text{↗} &  & \\text{↘} &  & \\text{↗} \\\\ \\hline \\end{array}\\)\n由上表可得下面的結果。\n(1)\t在區間\\(\\left ( { -3,\\ -2 } \\right )\\)上，\\(f'\\left ( { x } \\right )>0\\)都成立。\n(2)\t在區間\\(\\left ( { 0,\\ 2 } \\right )\\)上，\\(f'\\left ( { x } \\right )\\)有負值。\n(3)\t在區間\\(\\left ( { 2,\\ 3 } \\right )\\)上，\\(f'\\left ( { x } \\right )>0\\)都成立。\n(4)\t在區間\\(\\left ( { 2,\\ \\infty } \\right )\\)上，\\(f'\\left ( { x } \\right )>0\\)都成立。\n最後，根據函數遞增與遞減的判定，得\\(f\\left ( { x } \\right )\\)在區間\\(\\left[ -3,\\ -2 \\right],\\ \\left[ 2,\\ 3 \\right]\\)與\\(\\left [ { 2,\\ \\infty } \\right )\\)上為嚴格遞增函數。\n故選(1)(3)(4)。",
+      "correct_answer": "",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|1|1",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102285,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=f2a65c6867bd4f72]",
+      "source_label": "隨堂練習1",
+      "problem_type": "in_class_practice",
+      "problem_text": "函數 \\(f\\left ( { x } \\right )=-x ^ { 3 } +6x\\) 在下列哪些區間上為嚴格遞減函數？\n(1)\\(\\left[ -5,\\ -2 \\right]\\) (2)\\(\\left[ -1,\\ 1 \\right]\\) (3)\\(\\left[ 1,\\ 2 \\right]\\) (4)\\(\\left [ { 2,\\ \\infty } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|1|2",
+      "publisher": "longteng",
+      "linked_example": "例題1",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102284,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=d86685bc34d9b7de]",
+      "source_label": "例題2",
+      "problem_type": "textbook_example",
+      "problem_text": "函數 \\(f\\left ( { x } \\right )=x ^ { 4 } +4x ^ { 3 } +5\\) 在下列哪些區間上為嚴格遞增函數？\n(1)\\(\\left[ -4,\\ -2 \\right]\\) (2)\\(\\left[ -2,\\ 0 \\right]\\) (3)\\(\\left[ 0,\\ 3 \\right]\\) (4)\\(\\left[ -2,\\ 3 \\right]\\)。",
+      "detailed_solution": "首先，先求出\\(f\\left ( { x } \\right )\\)的導函數，並將其因式分解如下：\n\\(f'\\left ( { x } \\right )=4x ^ { 3 } +12x ^ { 2 } =4x ^ { 2 } \\left ( { x+3 } \\right )\\)。\n接著，將\\(f'\\left ( { x } \\right )\\)的正、負列表如下：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x &  & -3 &  & 0 &  \\\\ \\hline f'\\left ( { x } \\right ) & \\text{−} & 0 & \\text{+} & 0 & \\text{+} \\\\ \\hline \\text{增減變化} & \\text{↘} &  & \\text{↗} &  & \\text{↗} \\\\ \\hline \\end{array}\\)\n由上表可得下面的結果。\n(1)\t在區間\\(\\left ( { -4,\\ -2 } \\right )\\)上，\\(f'\\left ( { x } \\right )\\)有負值。\n(2)\t在區間\\(\\left ( { -2,\\ 0 } \\right )\\)上，\\(f'\\left ( { x } \\right )>0\\)都成立。\n(3)\t在區間\\(\\left ( { 0,\\ 3 } \\right )\\)上，\\(f'\\left ( { x } \\right )>0\\)都成立。\n(4)\t在區間\\(\\left ( { -2,\\ 3 } \\right )\\)上，除了\\(f'\\left ( { 0 } \\right )=0\\)外，其餘的\\(f'\\left ( { x } \\right )\\)都是正值，即\\(f\\left ( { x } \\right )\\)在區間\\(\\left[ -2,\\ 0 \\right]\\)與\\(\\left[ 0,\\ 3 \\right]\\)上都是嚴格遞增函數。因為多項式函數\\(f\\left ( { x } \\right )\\)是連續函數，所以\\(f\\left ( { x } \\right )\\)在區間\\(\\left[ -2,\\ 3 \\right]\\)上為嚴格遞增函數。\n最後，根據函數遞增與遞減的判定，得\\(f\\left ( { x } \\right )\\)在區間\\(\\left[ -2,\\ 0 \\right],\\ \\left[ 0,\\ 3 \\right]\\)與\\(\\left[ -2,\\ 3 \\right]\\)上為嚴格遞增函數。\n故選(2)(3)(4)。",
+      "correct_answer": "",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_upper_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|2|3",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102286,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=7e2719c487a75636]",
+      "source_label": "隨堂練習2",
+      "problem_type": "in_class_practice",
+      "problem_text": "函數 \\(f\\left ( { x } \\right )=x ^ { 4 } +8x ^ { 3 } +18x ^ { 2 } +8\\) 在下列哪些區間上為嚴格遞減函數？\n(1)\\(\\left[ -5,\\ -3 \\right]\\) (2)\\(\\left[ -3,\\ -1 \\right]\\) (3)\\(\\left[ -5,\\ -1 \\right]\\) (4)\\(\\left[ -1,\\ 2 \\right]\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|2|4",
+      "publisher": "longteng",
+      "linked_example": "例題2",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102290,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=48d61ba3d52c9710]",
+      "source_label": "例題3",
+      "problem_type": "textbook_example",
+      "problem_text": "討論函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -3x+2\\) 圖形的凹向。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)\n\\(f'\\left ( { x } \\right )=3x ^ { 2 } -3,\\)\n\\(f''\\left ( { x } \\right )=6x\\)。\n接著，將\\(f''\\left ( { x } \\right )\\)的正、負列表如下：\n\\(\\begin{array}{|c|c|c|c|}\\hline x &  & 0 &  \\\\ \\hline f''\\left ( { x } \\right ) & \\text{−} & 0 & \\text{+} \\\\ \\hline \\text{凹向變化} & \\text{凹口向下} &  & \\text{凹口向上} \\\\ \\hline \\end{array}\\)\n最後，根據函數圖形凹向的判定，可得下面的結果。\n①\\(f\\left ( { x } \\right )\\)在區間\\(\\left ( { -\\infty ,\\ 0 } \\right )\\)的圖形是凹口向下。\n②\\(f\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ \\infty } \\right )\\)的圖形是凹口向上。",
+      "correct_answer": "",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_upper_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|3|5",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102293,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=7a548a91c0b60533]",
+      "source_label": "隨堂練習3",
+      "problem_type": "in_class_practice",
+      "problem_text": "討論函數 \\(f\\left ( { x } \\right )=x ^ { 2 } -4x+3\\) 圖形的凹向。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|3|6",
+      "publisher": "longteng",
+      "linked_example": "例題3",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102291,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=0e26df3f785ccc1c]",
+      "source_label": "例題4",
+      "problem_type": "textbook_example",
+      "problem_text": "討論函數 \\(f\\left ( { x } \\right )=x ^ { 4 } -6x ^ { 2 } +5\\) 圖形的凹向，並求其反曲點。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)，並將\\(f''\\left ( { x } \\right )\\)因式分解如下：\n\\(f'\\left ( { x } \\right )=4x ^ { 3 } -12x,\\)\n\\(f''\\left ( { x } \\right )=12x ^ { 2 } -12=12\\left ( { x+1 } \\right )\\left ( { x-1 } \\right )\\)。\n接著，將\\(f''\\left ( { x } \\right )\\)的正、負列表如下：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x &  & -1 &  & 1 &  \\\\ \\hline f''\\left ( { x } \\right ) & \\text{+} & 0 & \\text{−} & 0 & \\text{+} \\\\ \\hline \\end{array}\\)\n最後，根據函數圖形凹向的判定，可得下面的結果。\n①\\(f\\left ( { x } \\right )\\)在區間\\(\\left ( { -\\infty ,\\ -1 } \\right )\\)與\\(\\left ( { 1,\\ \\infty } \\right )\\)的圖形是凹口向上。\n②\\(f\\left ( { x } \\right )\\)在區間\\(\\left ( { -1,\\ 1 } \\right )\\)的圖形是凹口向下。\n又因為\\(f\\left ( { x } \\right )\\)圖形的凹向在\\(x=-1\\)與\\(x=1\\)兩處都改變，所以點\\(\\left ( { -1,\\ 0 } \\right )\\)與點\\(\\left ( { 1,\\ 0 } \\right )\\)都是反曲點。",
+      "correct_answer": "",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_upper_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|4|7",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102294,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=b4bce1347d411fd9]",
+      "source_label": "隨堂練習4",
+      "problem_type": "in_class_practice",
+      "problem_text": "討論函數 \\(f\\left ( { x } \\right )=-x ^ { 3 } +6x ^ { 2 } -9x+5\\) 圖形的凹向，並求其反曲點。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|4|8",
+      "publisher": "longteng",
+      "linked_example": "例題4",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102292,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=1c22f84c5f295294]",
+      "source_label": "例題5",
+      "problem_type": "textbook_example",
+      "problem_text": "已知 \\(\\left ( { 1,\\ 2 } \\right )\\) 為四次函數 \\(f\\left ( { x } \\right )=x ^ { 4 } +ax ^ { 2 } +b\\) 圖形的一個反曲點，求實數 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "函數\\(f\\left ( { x } \\right )\\)的導函數與二階導函數分別為\n\\(f'\\left ( { x } \\right )=4x ^ { 3 } +2ax, \\\\ f''\\left ( { x } \\right )=12x ^ { 2 } +2a\\)。\n因為\\(\\left ( { 1,\\ 2 } \\right )\\)為圖形上一點且為反曲點，所以\\(f\\left ( { 1 } \\right )=2\\)且\\(f''\\left ( { 1 } \\right )=0\\)，即\n\\(\\left \\{ \\begin{array}{l} 1+a+b=2 \\\\ 12+2a=0 \\end{array} \\right.\\)。\n解得\\(a=-6,\\ b=7\\)。",
+      "correct_answer": "",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_upper_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|5|9",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102295,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=26b682cb12628e5a]",
+      "source_label": "隨堂練習5",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知點 \\(P\\left ( { 1,\\ 3 } \\right )\\) 為三次函數 \\(f\\left ( { x } \\right )=x ^ { 3 } +ax ^ { 2 } +bx+c\\) 圖形的反曲點，且以P點為切點的切線斜率為4，求實數 \\(a,\\ b,\\ c\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|5|10",
+      "publisher": "longteng",
+      "linked_example": "例題5",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102299,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=9ccff7ec1c9c4b67]",
+      "source_label": "例題6",
+      "problem_type": "textbook_example",
+      "problem_text": "描繪函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -3x+2\\) 的圖形。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)，並將它們因式分解如下：\n\\(f'\\left ( { x } \\right )=3x ^ { 2 } -3=3\\left ( { x+1 } \\right )\\left ( { x-1 } \\right ), \\\\ f''\\left ( { x } \\right )=6x\\)。\n接著，將\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)的正、負列表，再綜合遞增、遞減及凹向的資訊，得出各區間內圖形的大略形狀，列表如下：\nx\n−1\n0\n1\n\\(f'\\left ( { x } \\right )\\)\n+\n0\n−\n−\n−\n0\n+\n\\(f''\\left ( { x } \\right )\\)\n−\n−\n−\n0\n+\n+\n+\n\\(f\\left ( { x } \\right )\\)\n4\n2\n0\n上表中的紅色曲線為各區間內圖形的大略形狀，那是綜合遞增、遞減及凹向的資訊得到的，說明如下。\n①當\\(x < -1\\)時，\\(f\\left ( { x } \\right )\\)為嚴格遞增且凹口向下，其略圖為。\n②當\\(-1 < x < 0\\)時，\\(f\\left ( { x } \\right )\\)為嚴格遞減且凹口向下，其略圖為。\n③當\\(0 < x < 1\\)時，\\(f\\left ( { x } \\right )\\)為嚴格遞減且凹口向上，其略圖為。\n④當\\(x>1\\)時，\\(f\\left ( { x } \\right )\\)為嚴格遞增且凹口向上，其略圖為。\n最後，在坐標平面上，點出\\(\\left ( { -1,\\ 4 } \\right ),\\ \\left ( { 1,\\ 0 } \\right )\\)二點與反曲點\\(\\left ( { 0,\\ 2 } \\right )\\)，及描出一些其他點，如\\(\\left ( { -2,\\ 0 } \\right ),\\ \\left ( { 2,\\ 4 } \\right )\\)等，再以平滑曲線連接，可得\\(y=x ^ { 3 } -3x+2\\)的近似圖形如右。",
+      "correct_answer": "",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_upper_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|6|11",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102302,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=21e463eedbf92cc8]",
+      "source_label": "隨堂練習6",
+      "problem_type": "in_class_practice",
+      "problem_text": "描繪函數 \\(f\\left ( { x } \\right )=-x ^ { 3 } +6x ^ { 2 } -9x+5\\) 的圖形。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|6|12",
+      "publisher": "longteng",
+      "linked_example": "例題6",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102300,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=11a1e3edfd4ee160]",
+      "source_label": "例題7",
+      "problem_type": "textbook_example",
+      "problem_text": "描繪函數 \\(f\\left ( { x } \\right )=x ^ { 4 } -6x ^ { 2 } +5\\) 的圖形。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)，並將它們因式分解如下：\n\\(f'\\left ( { x } \\right )=4x ^ { 3 } -12x=4x\\left ( { x+\\sqrt[] { 3 } } \\right )\\left ( { x-\\sqrt[] { 3 } } \\right ), \\\\ f''\\left ( { x } \\right )=12x ^ { 2 } -12=12\\left ( { x+1 } \\right )\\left ( { x-1 } \\right )\\)。\n接著，將\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)的正、負及各區間的略圖列表如下：\nx\n\\(-\\sqrt[] { 3 }\\)\n−1\n0\n1\n\\(\\sqrt[] { 3 }\\)\n\\(f'\\left ( { x } \\right )\\)\n−\n0\n+\n+\n+\n0\n−\n−\n−\n0\n+\n\\(f''\\left ( { x } \\right )\\)\n+\n+\n+\n0\n−\n−\n−\n0\n+\n+\n+\n\\(f\\left ( { x } \\right )\\)\n−4\n0\n5\n0\n−4\n最後，在坐標平面上，點出\\(\\left ( { －\\sqrt[] { 3 },\\ -4 } \\right ),\\ \\left ( { 0,\\ 5 } \\right ),\\)\\(\\left ( { \\sqrt[] { 3 },\\ -4 } \\right )\\)三點與反曲點\\(\\left ( { -1,\\ 0 } \\right ),\\ \\left ( { 1,\\ 0 } \\right )\\)二點，及描出一些其他點，如\\(\\left ( { -2,\\ -3 } \\right ),\\ \\left ( { 2,\\ -3 } \\right )\\)等，再以平滑曲線連接，可得\\(y=x ^ { 4 } -6x ^ { 2 } +5\\)的近似圖形如右。",
+      "correct_answer": "",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_upper_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|7|13",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102303,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=0c4aa8a2856cd1d1]",
+      "source_label": "隨堂練習7",
+      "problem_type": "in_class_practice",
+      "problem_text": "描繪函數 \\(f\\left ( { x } \\right )=x ^ { 4 } -2x ^ { 2 } +1\\) 的圖形。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|7|14",
+      "publisher": "longteng",
+      "linked_example": "例題7",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102301,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=bd55e0800d875871]",
+      "source_label": "例題8",
+      "problem_type": "textbook_example",
+      "problem_text": "描繪函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -3x ^ { 2 } +4x-1\\) 的圖形。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)，如下：\n\\(f'\\left ( { x } \\right )=3x ^ { 2 } -6x+4=3\\left ( { x-1 } \\right ) ^ { 2 } +1\\ \\,（恆正）\\ \\,， \\\\ f''\\left ( { x } \\right )=6x-6=6\\left ( { x-1 } \\right )\\)。\n接著，將\\(f'\\left ( { x } \\right )\\)及\\(f''\\left ( { x } \\right )\\)的正、負及各區間的略圖列表如下：\nx\n1\n\\(f'\\left ( { x } \\right )\\)\n+\n+\n+\n\\(f''\\left ( { x } \\right )\\)\n−\n0\n+\n\\(f\\left ( { x } \\right )\\)\n1\n最後，在坐標平面上，點出反曲點\\(\\left ( { 1,\\ 1 } \\right )\\)，及描出一些其他點，如\\(\\left ( { 2,\\ 3 } \\right ),\\ \\left ( { 0,\\ -1 } \\right )\\)等，再以平滑曲線連接，可得\\(y=x ^ { 3 } -3x ^ { 2 } +4x-1\\)的近似圖形如右。",
+      "correct_answer": "",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_upper_section_example_008_015",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|8|15",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102304,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=f2eb2d074868dd67]",
+      "source_label": "隨堂練習8",
+      "problem_type": "in_class_practice",
+      "problem_text": "描繪函數 \\(f\\left ( { x } \\right )=-x ^ { 3 } -2x+3\\) 的圖形。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|8|16",
+      "publisher": "longteng",
+      "linked_example": "例題8",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102311,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | dedupe=f61219d80b832f91]",
+      "source_label": "隨堂練習9",
+      "problem_type": "in_class_practice",
+      "problem_text": "下圖是多項式函數 \\(f\\left ( { x } \\right )\\) 在閉區間 \\(\\left[ -4,\\ 6 \\right]\\) 的圖形，求 \\(f\\left ( { x } \\right )\\) 的極大值、極小值、最大值與最小值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_017",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|9|17",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102311-1.png",
+          "sha256": "53c7afb6442eb5e8c1a4377dea43ed9e6f3f3e4f912f5a96f4bb10268de8aaea",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習9_source_typein_class_practice_linked_example例題9_dedupef61219d80b832f91_general__fig1.png",
+          "source_page": 16,
+          "bbox": [
+            228.0,
+            548.0,
+            405.0,
+            679.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102306,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=1c7a6cf9148f4269]",
+      "source_label": "例題9",
+      "problem_type": "textbook_example",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=x ^ { 4 } -6x ^ { 2 } +5\\) 的極大值與極小值。",
+      "detailed_solution": "首先，求出\\(f\\left ( { x } \\right )\\)的導函數，並將其因式分解如下：\n\\(f'\\left ( { x } \\right )=4x ^ { 3 } -12x=4x\\left ( { x-\\sqrt[] { 3 } } \\right )\\left ( { x+\\sqrt[] { 3 } } \\right )\\)。\n接著，解\\(f'\\left ( { x } \\right )=0\\)，得\\(x=-\\sqrt[] { 3 },\\ 0\\)或\\(\\sqrt[] { 3 }\\)。\n將\\(f'\\left ( { x } \\right )\\)的正、負整理成下表：\n\\(\\begin{array}{|c|c|c|c|c|c|c|c|}\\hline x &  & -\\sqrt[] { 3 } &  & 0 &  & \\sqrt[] { 3 } &  \\\\ \\hline f'\\left ( { x } \\right ) & \\text{−} & 0 & \\text{+} & 0 & \\text{−} & 0 & \\text{+} \\\\ \\hline f\\left ( { x } \\right ) & \\text{↘} & -4 & \\text{↗} & 5 & \\text{↘} & -4 & \\text{↗} \\\\ \\hline \\end{array}\\)\n最後，利用上表及極值的一階檢定法，得極大值為\\(f\\left ( { 0 } \\right )=5\\)；極小值為\\(f\\left ( { -\\sqrt[] { 3 } } \\right )\\)\\(=f\\left ( { \\sqrt[] { 3 } } \\right )=-4\\)。",
+      "correct_answer": "",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_upper_section_example_009_018",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|9|18",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102312,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題10 | dedupe=3ae12a79bbaa79d7]",
+      "source_label": "隨堂練習10",
+      "problem_type": "in_class_practice",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -12x+2\\) 的極大值與極小值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_019",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|10|19",
+      "publisher": "longteng",
+      "linked_example": "例題10",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102307,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=a91539cffd38c5e2]",
+      "source_label": "例題10",
+      "problem_type": "textbook_example",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -3x+2\\) 在閉區間 \\(\\left[ -3,\\ 3 \\right]\\) 上的最大值與最小值。",
+      "detailed_solution": "首先，求出\\(f\\left ( { x } \\right )\\)的導函數，並將其因式分解如下：\n\\(f'\\left ( { x } \\right )=3x ^ { 2 } -3=3\\left ( { x+1 } \\right )\\left ( { x-1 } \\right )\\)。\n接著，解\\(f'\\left ( { x } \\right )=0\\)，得\\(x=-1\\)或1。\n再加上閉區間\\(\\left[ -3,\\ 3 \\right]\\)的兩個端點\\(-3\\)與3，因此\\(f\\left ( { x } \\right )\\)的極值只可能發生在\\(x=-3,\\)\\(-1,\\ 1\\)與3共四點。\n將\\(f'\\left ( { x } \\right )\\)的正、負整理成下表：\n\\(\\begin{array}{|c|c|c|c|c|c|c|c|}\\hline x & -3 &  & -1 &  & 1 &  & 3 \\\\ \\hline f'\\left ( { x } \\right ) &  & \\text{+} & 0 & \\text{−} & 0 & \\text{+} &  \\\\ \\hline f\\left ( { x } \\right ) & -16 & \\text{↗} & 4 & \\text{↘} & 0 & \\text{↗} & 20 \\\\ \\hline \\end{array}\\)\n最後，利用上表，得\n極大值有\\(f\\left ( { -1 } \\right )=4\\)及\\(f\\left ( { 3 } \\right )=20\\)，極小值有\\(f\\left ( { -3 } \\right )=-16\\)及\\(f\\left ( { 1 } \\right )=0\\)。\n由於\\(f\\left ( { x } \\right )\\)在閉區間\\(\\left[ -3,\\ 3 \\right]\\)上一定有最大值與最小值，因此極大值中最大者\\(f\\left ( { 3 } \\right )=20\\)為最大值，極小值中最小者\\(f\\left ( { -3 } \\right )=-16\\)為最小值。",
+      "correct_answer": "",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_upper_section_example_010_020",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|10|20",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102313,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題11 | dedupe=a2fca58061136e0e]",
+      "source_label": "隨堂練習11",
+      "problem_type": "in_class_practice",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=-x ^ { 3 } -3x ^ { 2 } +9x+2\\) 在閉區間 \\(\\left[ -4,\\ 2 \\right]\\) 上的最大值與最小值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_021",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|11|21",
+      "publisher": "longteng",
+      "linked_example": "例題11",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102308,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題11 [source_type=textbook_example | dedupe=f8d6241a595445fd]",
+      "source_label": "例題11",
+      "problem_type": "textbook_example",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=-x ^ { 4 } +8x ^ { 2 } -3\\) 的極大值與極小值。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)與\\(f''\\left ( { x } \\right )\\)，並將\\(f'\\left ( { x } \\right )\\)因式分解如下：\n\\(f'\\left ( { x } \\right )=-4x ^ { 3 } +16x=-4x\\left ( { x-2 } \\right )\\left ( { x+2 } \\right ), \\\\ f''\\left ( { x } \\right )=-12x ^ { 2 } +16\\)。\n接著，解\\(f'\\left ( { x } \\right )=0\\)，得\\(x=-2,\\ 0\\)或2。\n最後，利用極值的二階檢定法判定。\n①\t因為\\(f''\\left ( { -2 } \\right )=-32<0\\)，所以\\(f\\left ( { -2 } \\right )\\)\\(=13\\)是極大值。\n②\t因為\\(f''\\left ( { 0 } \\right )=16>0\\)，所以\\(f\\left ( { 0 } \\right )=-3\\)是極小值。\n③\t因為\\(f''\\left ( { 2 } \\right )=-32<0\\)，所以\\(f\\left ( { 2 } \\right )=13\\)是極大值。\n故\\(f\\left ( { x } \\right )\\)的極大值為13，極小值為\\(-3\\)。",
+      "correct_answer": "",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_upper_section_example_011_022",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|11|22",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102314,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題12 | dedupe=2d76e7fccbf25240]",
+      "source_label": "隨堂練習12",
+      "problem_type": "in_class_practice",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -6x ^ { 2 } +9x+4\\) 的極大值與極小值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_023",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|12|23",
+      "publisher": "longteng",
+      "linked_example": "例題12",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102309,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題12 [source_type=textbook_example | dedupe=93aa4a61171da2ab]",
+      "source_label": "例題12",
+      "problem_type": "textbook_example",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=x ^ { 4 } +4x ^ { 3 } +2\\) 的極值。",
+      "detailed_solution": "首先，求出\\(f'\\left ( { x } \\right )\\)與\\(f''\\left ( { x } \\right )\\)，並將\\(f'\\left ( { x } \\right )\\)因式分解如下：\n\\(f'\\left ( { x } \\right )=4x ^ { 3 } +12x ^ { 2 } =4x ^ { 2 } \\left ( { x+3 } \\right ), \\\\ f''\\left ( { x } \\right )=12x ^ { 2 } +24x\\)。\n接著，解\\(f'\\left ( { x } \\right )=0\\)，得\\(x=-3\\)或0。\n最後，利用極值的二階檢定法判定。\n①\t因為\\(f''\\left ( { -3 } \\right )=36>0\\)，所以\\(f\\left ( { -3 } \\right )=-25\\)是極小值。\n②\t因為\\(f''\\left ( { 0 } \\right )=0\\)，所以二階檢定法不適用。此時，改用一階檢定法。將\\(f'\\left ( { x } \\right )\\)的正、負整理成下表：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x &  & -3 &  & 0 &  \\\\ \\hline f'\\left ( { x } \\right ) & \\text{−} & 0 & \\text{+} & 0 & \\text{+} \\\\ \\hline f\\left ( { x } \\right ) & \\text{↘} & -25 & \\text{↗} & 2 & \\text{↗} \\\\ \\hline \\end{array}\\)\n由上表得知，\\(f\\left ( { x } \\right )\\)在\\(x=0\\)處的左右兩邊都遞增。因此\\(f\\left ( { 0 } \\right )=2\\)不是極值。\n故\\(f\\left ( { x } \\right )\\)有極小值\\(f\\left ( { -3 } \\right )=-25\\)，沒有極大值。\n在上例中，滿足\\(f'\\left ( { c } \\right )=f''\\left ( { c } \\right )=0\\)的函數值\\(f\\left ( { c } \\right )\\)不是極值；但事實上，滿足一階導數與二階導數同時為0的點也有可能是發生極值的點。例如，\n\\(f\\left ( { x } \\right )=x ^ { 4 } ,\\ f'\\left ( { x } \\right )=4x ^ { 3 } ,\\ f''\\left ( { x } \\right )=12x ^ { 2 }\\)，\n滿足\\(f'\\left ( { 0 } \\right )=f''\\left ( { 0 } \\right )=0\\)。我們由\\(y=x ^ { 4 }\\)的圖形得知，\\(f\\left ( { 0 } \\right )=0\\)是極小值，如圖13所示。因此，遇到\\(f'\\left ( { c } \\right )=f''\\left ( { c } \\right )=0\\)這種情況時，不可直接認定\\(f\\left ( { c } \\right )\\)不是極值，須再利用一階檢定法來確認。",
+      "correct_answer": "",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_upper_section_example_012_024",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|12|24",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102315,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題13 | dedupe=aede62af46104947]",
+      "source_label": "隨堂練習13",
+      "problem_type": "in_class_practice",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=3x ^ { 5 } -5x ^ { 3 } +2\\) 的極值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_025",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|13|25",
+      "publisher": "longteng",
+      "linked_example": "例題13",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102310,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題13 [source_type=textbook_example | dedupe=6c88a07f222c5a23]",
+      "source_label": "例題13",
+      "problem_type": "textbook_example",
+      "problem_text": "已知三次函數 \\(f\\left ( { x } \\right )\\) 在 \\(x=0\\) 處有極大值2，在 \\(x=2\\) 處有極小值 \\(-2\\)，求 \\(f\\left ( { x } \\right )\\)。",
+      "detailed_solution": "設\\(f\\left ( { x } \\right )=ax ^ { 3 } +bx ^ { 2 } +cx+d\\)（\\(a\\ne 0\\)）；其導函數為\n\\(f'\\left ( { x } \\right )=3ax ^ { 2 } +2bx+c\\)。\n因為\\(f\\left ( { x } \\right )\\)在\\(x=0\\)與\\(x=2\\)處有極值，所以\n\\(f'\\left ( { 0 } \\right )=0\\)且\\(f'\\left ( { 2 } \\right )=0\\)。\n又因為\\(f\\left ( { x } \\right )\\)在\\(x=0\\)與\\(x=2\\)時的函數值分別為2與\\(-2\\)，所以\n\\(f\\left ( { 0 } \\right )=2\\)且\\(f\\left ( { 2 } \\right )=-2\\)。\n因此，可得聯立方程式\n\\(\\left \\{ \\begin{array}{l} f'\\left ( { 0 } \\right )=c=0 \\\\ f'\\left ( { 2 } \\right )=12a+4b+c=0 \\\\ f\\left ( { 0 } \\right )=d=2 \\\\ f\\left ( { 2 } \\right )=8a+4b+2c+d=-2 \\end{array} \\right.\\)。\n解得\\(a=1,\\ b=-3,\\ c=0,\\ d=2\\)。\n故\\(f\\left ( { x } \\right )=x ^ { 3 } -3x ^ { 2 } +2\\)。",
+      "correct_answer": "",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_upper_section_example_013_026",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|13|26",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102316,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習14 [source_type=in_class_practice | linked_example=例題13 | dedupe=feaa843fcc6bad1a]",
+      "source_label": "隨堂練習14",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知函數 \\(f\\left ( { x } \\right )=x ^ { 3 } +ax ^ { 2 } +bx+5\\) 在 \\(x=1\\) 處有極小值3，求實數 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_027",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|14|27",
+      "publisher": "longteng",
+      "linked_example": "例題13",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102326,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題14 [source_type=textbook_example | dedupe=74bddfb852dabe03]",
+      "source_label": "例題14",
+      "problem_type": "textbook_example",
+      "problem_text": "將一個邊長為 \\(12\\) 公寸的正六邊形紙張，六個角各截去一個相同的箏形，如圖所示；然後再將各邊沿著虛線摺起來，做成一個無蓋的正六角柱形狀的盒子。\n設箏形的短邊長度為x公寸，且盒子的容積為 \\(f\\left ( { x } \\right )\\) 立方公寸（紙張厚度不計），回答下列問題。\n(1)\t盒子的高度為 公寸。（以x表示）\n(2)\t寫出函數 \\(f\\left ( { x } \\right )\\)。\n(3)\t當x為多少時，盒子有最大的容積？又最大容積為何？",
+      "detailed_solution": "(1)\t因為正六邊形的每一個內角為120°，\n所以箏形的四個內角分別為90°、120°、60°、90°。\n因此，箏形的長對角線會將其分割成兩個\n\\(90{}^\\circ -60{}^\\circ -30{}^\\circ\\)的直角三角形，如右圖所示。\n因為箏形的短邊長度為x公寸，\n即圖中\\(30{}^\\circ\\)角的對邊長為x公寸，\n所以\\(60{}^\\circ\\)角的對邊長為\\(\\sqrt[] { 3 }x\\)公寸，\n也就是說，盒子的高度為\\(\\sqrt[] { 3 }x\\)公寸。\n(2)\t因為箏形的短邊長小於原正六邊形邊長的一半，且邊長為正數，所以\n\\(0 < x < 6\\)。\n盒子的底面仍為一個正六邊形，其邊長為\\(12-2x\\)公寸，且其面積為\n\\(6\\times \\frac { \\sqrt[] { 3 } } { 4 }\\left ( { 12-2x } \\right ) ^ { 2 } =\\frac { 3\\sqrt[] { 3 } } { 2 }\\left ( { 12-2x } \\right ) ^ { 2 } =6\\sqrt[] { 3 }\\left ( { 6-x } \\right ) ^ { 2 }\\)\n平方公寸。又由(1)得知盒子的高為\\(\\sqrt[] { 3 }x\\)公寸，因此盒子的容積為\n\\(6\\sqrt[] { 3 }\\left ( { 6-x } \\right ) ^ { 2 } \\times \\sqrt[] { 3 }x=18x\\left ( { 6-x } \\right ) ^ { 2 } =18\\left ( { x ^ { 3 } -12x ^ { 2 } +36x } \\right )\\)\n立方公寸，即\\(f\\left ( { x } \\right )=18\\left ( { x ^ { 3 } -12x ^ { 2 } +36x } \\right )\\)。\n(3)\t首先，求出\\(f'\\left ( { x } \\right )\\)，並將\\(f'\\left ( { x } \\right )\\)因式分解如下：\n\\(f'\\left ( { x } \\right )=18\\left ( { 3x ^ { 2 } -24x+36 } \\right )=54\\left ( { x ^ { 2 } -8x+12 } \\right )=54\\left ( { x-2 } \\right )\\left ( { x-6 } \\right )\\)。\n接著，將\\(f'\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ 6 } \\right )\\)的正、負整理成下表：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 &  & 2 &  & 6 \\\\ \\hline f'\\left ( { x } \\right ) &  & \\text{+} & 0 & \\text{−} &  \\\\ \\hline f\\left ( { x } \\right ) &  & \\text{↗} & 576 & \\text{↘} &  \\\\ \\hline \\end{array}\\)\n最後，由函數的遞增與遞減得知，\\(f\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ 6 } \\right )\\)上的最大值為\\(f\\left ( { 2 } \\right )=576\\)。\n故當\\(x=2\\)時，盒子有最大的容積，且最大容積為576立方公寸。",
+      "correct_answer": "",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_upper_section_example_014_028",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|14|28",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102326-1.png",
+          "sha256": "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/textbook_example_例14_source_typetextbook_example_dedupe74bddfb852dabe03_general__fig1.png",
+          "source_page": 25,
+          "bbox": [
+            374.0,
+            201.0,
+            512.0,
+            351.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102329,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習15 [source_type=in_class_practice | linked_example=例題14 | dedupe=d4899364364ac496]",
+      "source_label": "隨堂練習15",
+      "problem_type": "in_class_practice",
+      "problem_text": "將長 \\(8\\) 公寸、寬 \\(5\\) 公寸的矩形鐵片，四個角各截去一個面積相等的正方形，然後再將各邊摺起來，做成一個無蓋的長方體容器。試問應截去邊長為多少公寸的正方形，才能使長方體的容積最大？",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_029",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|15|29",
+      "publisher": "longteng",
+      "linked_example": "例題14",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102329-1.png",
+          "sha256": "a210967056ca655f15f2230ebc5c072fe18fd7338c1dc01935ec8b621021acff",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習15_source_typein_class_practice_linked_example例題15_deduped4899364364ac496_general__fig1.png",
+          "source_page": 26,
+          "bbox": [
+            368.0,
+            538.0,
+            512.0,
+            635.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102327,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題15 [source_type=textbook_example | dedupe=99a0f9ae7a7f1b6b]",
+      "source_label": "例題15",
+      "problem_type": "textbook_example",
+      "problem_text": "如右圖，已知 \\(A\\left ( { -3,\\ 0 } \\right ),\\ B\\left ( { 3,\\ 0 } \\right ),\\ C,\\ D\\) 是拋物線 \\(y=9-x ^ { 2 }\\) 上的四點，且ABCD形成一個梯形，求此梯形的最大面積。",
+      "detailed_solution": "因為拋物線\\(y=9-x ^ { 2 }\\)的圖形對稱於y軸，又\\({\\overline{ CD }}\\)與\\({\\overline{ AB }}\\)平行，所以可設\\(C,\\ D\\)兩點的坐標分別為\\(\\left ( { x,\\ 9-x ^ { 2 } } \\right ),\\ \\left ( { -x,\\ 9-x ^ { 2 } } \\right )\\)。\n①\t因為C點的x坐標為正，且小於B點的x坐標3，所以\n\\(0 < x < 3\\)。\n②\t因為梯形的上底\\({\\overline{ CD }} =2x\\)，下底\\({\\overline{ AB }} =6\\)，高等於\\(9-x ^ { 2 }\\)，所以梯形的面積為\n\\(\\frac { \\left ( { 2x+6 } \\right )\\left ( { 9-x ^ { 2 } } \\right ) } { 2 }=\\left ( { x+3 } \\right )\\left ( { 9-x ^ { 2 } } \\right )=-x ^ { 3 } -3x ^ { 2 } +9x+27\\)。\n③\t設\\(f\\left ( { x } \\right )=-x ^ { 3 } -3x ^ { 2 } +9x+27\\)。首先，求出\\(f'\\left ( { x } \\right )\\)，並將\\(f'\\left ( { x } \\right )\\)因式分解如下：\n\\(f'\\left ( { x } \\right )=-3x ^ { 2 } -6x+9=-3\\left ( { x ^ { 2 } +2x-3 } \\right )=-3\\left ( { x+3 } \\right )\\left ( { x-1 } \\right )\\)。\n接著，將\\(f'\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ 3 } \\right )\\)的正、負整理成下表（因為\\(0 < x < 3\\)，所以\\(x=-3\\)不予考慮。）：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 &  & 1 &  & 3 \\\\ \\hline f'\\left ( { x } \\right ) &  & \\text{+} & 0 & \\text{−} &  \\\\ \\hline f\\left ( { x } \\right ) &  & \\text{↗} & 32 & \\text{↘} &  \\\\ \\hline \\end{array}\\)\n最後，由函數的遞增與遞減得知，\\(f\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ 3 } \\right )\\)上的最大值為\\(f\\left ( { 1 } \\right )=32\\)。\n故當\\(x=1\\)時，梯形有最大面積32。",
+      "correct_answer": "",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_upper_section_example_015_030",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|15|30",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102327-1.png",
+          "sha256": "aabd88abbfac29d78cf065f74adf2acc36c35f1054575ea859455fa2365c9ee2",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/textbook_example_例15_source_typetextbook_example_dedupe99a0f9ae7a7f1b6b_general__fig1.png",
+          "source_page": 27,
+          "bbox": [
+            418.0,
+            168.0,
+            514.0,
+            282.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102330,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習16 [source_type=in_class_practice | linked_example=例題15 | dedupe=c8c5f75e3324e253]",
+      "source_label": "隨堂練習16",
+      "problem_type": "in_class_practice",
+      "problem_text": "如右圖，已知 \\(A,\\ B\\) 是x軸上兩點，\\(C,\\ D\\) 是拋物線 \\(y=12-x ^ { 2 }\\) 上的兩點，且ABCD形成一個矩形，求此矩形的最大面積。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_031",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|16|31",
+      "publisher": "longteng",
+      "linked_example": "例題15",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102330-1.png",
+          "sha256": "4497882a91b154019a797567b10215079a9351b616802b7ee28085f9f4ee3a3e",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習16_source_typein_class_practice_linked_example例題16_dedupec8c5f75e3324e253_general__fig1.png",
+          "source_page": 28,
+          "bbox": [
+            424.0,
+            184.0,
+            513.0,
+            305.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102328,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "例題16 [source_type=textbook_example | dedupe=a86f9dd9d606eea8]",
+      "source_label": "例題16",
+      "problem_type": "textbook_example",
+      "problem_text": "將一架飛機飛行路徑的高度軌跡標示於坐標平面上，如圖所示，此架飛機自原點O離地飛起，當飛機升高至坐標 \\(\\left ( { 4,\\ 1 } \\right )\\) 時，開始水平飛行。已知此軌跡是三次函數 \\(y=f\\left ( { x } \\right )\\) 圖形的一部分，且 \\(y=f\\left ( { x } \\right )\\) 的圖形在原點O及點 \\(\\left ( { 4,\\ 1 } \\right )\\) 處有水平切線，回答下列問題。\n(1)函數 \\(f\\left ( { x } \\right )=\\) 。\n(2)在此路徑中，求飛機高度變化率的最大值，及此時飛機的坐標。",
+      "detailed_solution": "(1)\t設\\(f\\left ( { x } \\right )=ax ^ { 3 } +bx ^ { 2 } +cx+d\\)（\\(a\\ne 0\\)）。其導函數為\n\\(f'\\left ( { x } \\right )=3ax ^ { 2 } +2bx+c\\)。\n因為\\(y=f\\left ( { x } \\right )\\)的圖形通過\\(\\left ( { 0,\\ 0 } \\right )\\)及\\(\\left ( { 4,\\ 1 } \\right )\\)，且此兩點有水平切線，所以\n\\(\\left \\{ \\begin{array}{l} f\\left ( { 0 } \\right )=d=0 \\\\ f\\left ( { 4 } \\right )=64a+16b+4c+d=1 \\\\ f'\\left ( { 0 } \\right )=c=0 \\\\ f'\\left ( { 4 } \\right )=48a+8b+c=0 \\end{array} \\right.\\)。\n解得\\(a=-\\frac { 1 } { 32 },\\ b=\\frac { 3 } { 16 },\\ c=0,\\ d=0\\)。\n故\\(f\\left ( { x } \\right )=-\\frac { 1 } { 32 }x ^ { 3 } +\\frac { 3 } { 16 }x ^ { 2 }\\)。\n(2)\t因為導數\\(f'\\left ( { x_{ 0 } } \\right )=\\mathop { lim } \\limits_{ x\\to x_{ 0 } } \\frac { f\\left ( { x } \\right )-f\\left ( { x_{ 0 } } \\right ) } { x-x_{ 0 } }\\)是\\(f\\left ( { x } \\right )\\)在\\(x=x_{ 0 }\\)處的變化率，所以導函數\n\\(f'\\left ( { x } \\right )=-\\frac { 3 } { 32 }x ^ { 2 } +\\frac { 3 } { 8 }x\\)\n可視為飛機高度的變化率函數。首先，求出\\(f'\\left ( { x } \\right )\\)的導函數\\(f''\\left ( { x } \\right )\\)，並將\\(f''\\left ( { x } \\right )\\)因式分解如下：\n\\(f''\\left ( { x } \\right )=-\\frac { 3 } { 16 } x+\\frac { 3 } { 8 } =-\\frac { 3 } { 16 } \\left ( { x-2 } \\right )\\)。\n接著，將\\(f''\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ 4 } \\right )\\)的正、負整理成下表：\n\\(\\begin{array}{|c|c|c|c|c|c|}\\hline x & 0 &  & 2 &  & 4 \\\\ \\hline f''\\left ( { x } \\right ) &  & \\text{+} & 0 & \\text{−} &  \\\\ \\hline f'\\left ( { x } \\right ) &  & \\text{↗} & \\frac { 3 } { 8 } & \\text{↘} &  \\\\ \\hline \\end{array}\\)\n最後，由函數的遞增與遞減得知，\\(f'\\left ( { x } \\right )\\)在區間\\(\\left ( { 0,\\ 4 } \\right )\\)上的最大值為\\(f'\\left ( { 2 } \\right )=\\frac { 3 } { 8 }\\)。\n故飛機高度變化率的最大值為\\(\\frac { 3 } { 8 }\\)，此時飛機的坐標為\\(\\left ( { 2,\\ \\frac { 1 } { 2 } } \\right )\\)。",
+      "correct_answer": "",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_upper_section_example_016_032",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|16|32",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102328-1.png",
+          "sha256": "30295153bf60d73114bd1099a63ef61de1ab020739efc664f375f35350ed8e00",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/textbook_example_例16_source_typetextbook_example_dedupea86f9dd9d606eea8_general__fig1.png",
+          "source_page": 28,
+          "bbox": [
+            218.0,
+            601.0,
+            418.0,
+            706.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102331,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "隨堂練習17 [source_type=in_class_practice | linked_example=例題16 | dedupe=eaf589d4898f0981]",
+      "source_label": "隨堂練習17",
+      "problem_type": "in_class_practice",
+      "problem_text": "將一架飛機飛行路徑的高度軌跡標示於坐標平面上，如圖所示，此架飛機自點 \\(\\left ( { -5,\\ 1 } \\right )\\) 開始下降，在原點O著地。已知此段軌跡是三次函數 \\(y=f\\left ( { x } \\right )\\) 圖形的一部分，且 \\(y=f\\left ( { x } \\right )\\) 的圖形在點 \\(\\left ( { -5,\\ 1 } \\right )\\) 及原點O處有水平切線，求函數 \\(f\\left ( { x } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_033",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|17|33",
+      "publisher": "longteng",
+      "linked_example": "例題16",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102331-1.png",
+          "sha256": "5418c9ed676079233fc7341d9ae1588493d41b99f4ca97a7ad7513c3e8ddaeff",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/in_class_practice_隨堂練習17_source_typein_class_practice_linked_example例題16_needs_reviewtrue_dedupeea_general__fig1.png",
+          "source_page": 30,
+          "bbox": [
+            212.0,
+            207.0,
+            420.0,
+            313.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102287,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 觀念澄清1 [source_type=chapter_exercise | dedupe=58a9263768dd2f71]",
+      "source_label": "4習題 觀念澄清1",
+      "problem_type": "chapter_exercise",
+      "problem_text": "關於多項式函數 \\(f\\left ( { x } \\right )\\)。下列敘述對的打「○」，錯的打「×」。\n若點 \\(\\left ( { 1,\\ f\\left ( { 1 } \\right ) } \\right )\\) 為 \\(f\\left ( { x } \\right )\\) 圖形的反曲點，則 \\(f''\\left ( { 1 } \\right )=0\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_034",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|1|34",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102296,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 觀念澄清2 [source_type=chapter_exercise | dedupe=7c1a12627535fd4b]",
+      "source_label": "4習題 觀念澄清2",
+      "problem_type": "chapter_exercise",
+      "problem_text": "關於多項式函數 \\(f\\left ( { x } \\right )\\)。下列敘述對的打「○」，錯的打「×」。\n若 \\(f\\left ( { x } \\right )\\) 在 \\(x=2\\) 處有極值，則 \\(f'\\left ( { 2 } \\right )=0\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_035",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|2|35",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102297,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 觀念澄清3 [source_type=chapter_exercise | dedupe=30d0d65c52eacab0]",
+      "source_label": "4習題 觀念澄清3",
+      "problem_type": "chapter_exercise",
+      "problem_text": "關於多項式函數 \\(f\\left ( { x } \\right )\\)。下列敘述對的打「○」，錯的打「×」。\n若 \\(f'\\left ( { 3 } \\right )=0\\)，則 \\(f\\left ( { x } \\right )\\) 在 \\(x=3\\) 處有極值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|3|36",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102317,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 觀念澄清4 [source_type=chapter_exercise | dedupe=0c4a0eea192254c0]",
+      "source_label": "4習題 觀念澄清4",
+      "problem_type": "chapter_exercise",
+      "problem_text": "關於多項式函數 \\(f\\left ( { x } \\right )\\)。下列敘述對的打「○」，錯的打「×」。\n函數 \\(f\\left ( { x } \\right )\\) 在閉區間 \\(\\left[ 5,\\ 7 \\right]\\) 上有最大值也有最小值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_037",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|4|37",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102318,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 觀念澄清5 [source_type=chapter_exercise | dedupe=b77a2bf2b0547ff2]",
+      "source_label": "4習題 觀念澄清5",
+      "problem_type": "chapter_exercise",
+      "problem_text": "關於多項式函數 \\(f\\left ( { x } \\right )\\)。下列敘述對的打「○」，錯的打「×」。\n若 \\(f'\\left ( { 4 } \\right )=0\\) 且 \\(f''\\left ( { 4 } \\right )<0\\)，則 \\(f\\left ( { x } \\right )\\) 在 \\(x=4\\) 處有極大值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|5|38",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102288,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題1 [source_type=basic_exercise | dedupe=2835e5a3ca7cd286]",
+      "source_label": "4習題 基礎題1",
+      "problem_type": "basic_exercise",
+      "problem_text": "關於函數 \\(f\\left ( { x } \\right )=-2x ^ { 3 } +3x ^ { 2 } +12x-10\\)，選出所有正確的選項。\n(1)\t\\(f\\left ( { x } \\right )\\) 在區間 \\(\\left[ -1,\\ 2 \\right]\\) 上是遞增函數\n(2)\t\\(f\\left ( { x } \\right )\\) 在區間 \\(\\left [ { 2,\\ \\infty } \\right )\\) 上是遞減函數\n(3)\t\\(f\\left ( { x } \\right )\\) 在區間 \\(\\left ( { 1,\\ \\infty } \\right )\\) 的圖形是凹口向下\n(4)\t\\(f\\left ( { x } \\right )\\) 圖形的反曲點為 \\(\\left ( { 1,\\ 3 } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_039",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|1|39",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102289,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題2 [source_type=basic_exercise | dedupe=d775ab8bf8cb6870]",
+      "source_label": "4習題 基礎題2",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知 \\(f\\left ( { x } \\right )=2x ^ { 3 } +ax ^ { 2 } +bx+3\\) 在區間 \\(\\left[ 2,\\ 5 \\right]\\) 上為遞減函數，在區間 \\(\\left[ -3,\\ 2 \\right]\\) 與 \\(\\left[ 5,\\ 8 \\right]\\) 上為遞增函數，求實數 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_040",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|2|40",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102298,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題3 [source_type=basic_exercise | dedupe=9d2a20c8188dab4d]",
+      "source_label": "4習題 基礎題3",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知點 \\(\\left ( { 1,\\ 8 } \\right )\\) 為三次函數 \\(f\\left ( { x } \\right )=x ^ { 3 } +ax ^ { 2 } +bx+1\\) 圖形的反曲點，求實數 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_041",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|3|41",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102305,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題4 [source_type=basic_exercise | dedupe=adfe6003da7fd5c0]",
+      "source_label": "4習題 基礎題4",
+      "problem_type": "basic_exercise",
+      "problem_text": "描繪下列各函數的圖形。\n(1)\t\\(f\\left ( { x } \\right )=x ^ { 3 } -3x ^ { 2 } +2\\)。\n(2)\t\\(f\\left ( { x } \\right )=-x ^ { 4 } +8x ^ { 2 } -3\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_042",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|4|42",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102319,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題5 [source_type=basic_exercise | dedupe=30c7c9a20ebf5eb7]",
+      "source_label": "4習題 基礎題5",
+      "problem_type": "basic_exercise",
+      "problem_text": "求下列各函數的極大值與極小值。\n(1)\t\\(f\\left ( { x } \\right )=x ^ { 3 } -9x ^ { 2 } +15x+7\\)。\n(2)\t\\(f\\left ( { x } \\right )=3x ^ { 4 } -8x ^ { 3 } +6x ^ { 2 } +5\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_043",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|5|43",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102320,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題6 [source_type=basic_exercise | dedupe=ea602bc971ce45b5]",
+      "source_label": "4習題 基礎題6",
+      "problem_type": "basic_exercise",
+      "problem_text": "求函數 \\(f\\left ( { x } \\right )=-x ^ { 3 } +3x\\) 在閉區間 \\(\\left[ 0,\\ 2 \\right]\\) 上的最大值與最小值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_006_044",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|6|44",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102321,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題7 [source_type=basic_exercise | dedupe=17028ac7d569a7d0]",
+      "source_label": "4習題 基礎題7",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知函數 \\(f\\left ( { x } \\right )=2x ^ { 3 } +ax ^ { 2 } +12x+b\\) 在 \\(x=1\\) 處有極大值3，求實數 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_007_045",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|7|45",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102322,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題8 [source_type=basic_exercise | dedupe=ec77099786347997]",
+      "source_label": "4習題 基礎題8",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知三次函數 \\(f\\left ( { x } \\right )\\) 在 \\(x=2\\) 處有極小值 \\(-2\\)，且此函數的圖形在 \\(\\left ( { 3,\\ 2 } \\right )\\) 與直線 \\(y=9x-25\\) 相切，求 \\(f\\left ( { x } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 46,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_008_046",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|8|46",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102332,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題9 [source_type=basic_exercise | dedupe=634ab6db99d61b62]",
+      "source_label": "4習題 基礎題9",
+      "problem_type": "basic_exercise",
+      "problem_text": "設服用某藥物後，體溫會隨著吸收劑量變化。已知吸收劑量x毫克與體溫變化 \\(f\\left ( { x } \\right )\\) 度的關係式為\n\\(f\\left ( { x } \\right )=x ^ { 2 } \\left ( { 1-\\frac { x } { 3 } } \\right )\\)，其中 \\(0\\le x\\le 3\\)。\n試問當吸收劑量為多少毫克時，體溫變化最大？",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 47,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_009_047",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|9|47",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102333,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 基礎題10 [source_type=basic_exercise | dedupe=bd56cdf6c05fb96d]",
+      "source_label": "4習題 基礎題10",
+      "problem_type": "basic_exercise",
+      "problem_text": "要將一根直徑為 \\(30\\) 吋的圓柱形木材鋸成長方體的橫梁，截面是矩形，如圖所示。\n設截面是寬為x吋、高為y吋的矩形，且橫梁的強度S和 \\(xy ^ { 2 }\\) 成正比，即\n\\(S=kxy ^ { 2 }\\)，\n其中k是一個固定的正數。請回答下列問題。\n(1)\t寫出x與y的關係式。\n(2)\t求x的範圍。\n(3)\t已知橫梁的強度S為x的函數 \\(f\\left ( { x } \\right )\\)，求 \\(f\\left ( { x } \\right )\\)。\n(4)\t當x與y分別為多少時，橫梁的強度S最大？",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 48,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_010_048",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|10|48",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102333-1.png",
+          "sha256": "d4d84de991fb7829aeba93b33120b0775ca6bf78516fbdff900706002849e622",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/basic_exercise_4習題_基礎題10_source_typebasic_exercise_dedupebd56cdf6c05fb96d_general__fig1.png",
+          "source_page": 34,
+          "bbox": [
+            421.0,
+            138.0,
+            542.0,
+            260.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102323,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 進階題11 [source_type=advanced_exercise | dedupe=1803fb05c1370c8d]",
+      "source_label": "4習題 進階題11",
+      "problem_type": "advanced_exercise",
+      "problem_text": "已知三次函數 \\(f\\left ( { x } \\right )\\) 在 \\(x=-1\\) 處有極大值3，且 \\(\\left ( { 0,\\ -1 } \\right )\\) 是其圖形的反曲點，求 \\(f\\left ( { x } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 49,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_049",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|11|49",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102324,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 進階題12 [source_type=advanced_exercise | dedupe=f58614d87b452094]",
+      "source_label": "4習題 進階題12",
+      "problem_type": "advanced_exercise",
+      "problem_text": "已知函數 \\(f\\left ( { x } \\right )=x ^ { 3 } -3x+k\\) 的圖形與直線 \\(y=3\\) 相切，求實數k的值（兩解）。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 50,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_050",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|12|50",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102325,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 進階題13 [source_type=advanced_exercise | dedupe=d596f8c89a550f4b]",
+      "source_label": "4習題 進階題13",
+      "problem_type": "advanced_exercise",
+      "problem_text": "設多項式函數 \\(f\\left ( { x } \\right )\\) 滿足 \\(f'\\left ( { x } \\right )\\) 的圖形為開口向下的拋物線，且該拋物線通過 \\(\\left ( { 1,\\ 0 } \\right )\\) 與 \\(\\left ( { 2,\\ 0 } \\right )\\) 二點。選出所有正確的選項。\n(1)\t\\(f\\left ( { x } \\right )\\) 為三次多項式函數\n(2)\t在 \\(f\\left ( { x } \\right )\\) 的圖形上，以 \\(\\left ( { 3,\\ f\\left ( { 3 } \\right ) } \\right )\\) 為切點的切線之斜率為正數\n(3)\t\\(f\\left ( { x } \\right )\\) 的圖形恰有一個反曲點 \\(\\left ( { \\frac { 3 } { 2 },\\ f\\left ( { \\frac { 3 } { 2 } } \\right ) } \\right )\\)\n(4)\t\\(f\\left ( { x } \\right )\\) 在 \\(x=1\\) 處有極大值\n(5)\t\\(f\\left ( { x } \\right )\\) 在區間 \\(\\left ( { 2,\\ \\infty } \\right )\\) 的圖形是凹口向下。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 51,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_051",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|13|51",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102334,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 進階題14 [source_type=advanced_exercise | dedupe=0a5cb77a27dcc79a]",
+      "source_label": "4習題 進階題14",
+      "problem_type": "advanced_exercise",
+      "problem_text": "咳嗽是利用氣管收縮所產生的壓力差，加速氣體流動，進而將氣管中的氣體或異物排出體外。假設原來氣管的半徑為 \\(1\\) 單位，當氣管收縮後的半徑為x單位時，氣體流動的速度 \\(V\\left ( { x } \\right )\\) 可用函數\n\\(V\\left ( { x } \\right )=c\\left ( { 1-x } \\right )x ^ { 4 }\\)\n表示，其中c是一個固定的正數。\n當氣管收縮後的半徑x為多少單位時，氣體流動的速度最大？",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 52,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_052",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|14|52",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102335,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 進階題15 [source_type=advanced_exercise | dedupe=f9096ae16d56c71f]",
+      "source_label": "4習題 進階題15",
+      "problem_type": "advanced_exercise",
+      "problem_text": "如右圖，已知在拋物線 \\(y=x ^ { 2 }\\)、x軸及直線 \\(x=3\\) 所圍成的區域內，P是拋物線 \\(y=x ^ { 2 }\\) 上一點，△ABC是以P為切點的切線、x軸及直線 \\(x=3\\) 所圍成的直角三角形，求△ABC面積的最大值，及此時P點的坐標。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 53,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_053",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|15|53",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102335-1.png",
+          "sha256": "76ba15e28bb0465f7d0f3a8cbdab7e91fa5b011b52746cf1b86e6eb447ad7ed8",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/advanced_exercise_4習題_進階題15_source_typeadvanced_exercise_dedupef9096ae16d56c71f_general__fig1.png",
+          "source_page": 36,
+          "bbox": [
+            430.0,
+            150.0,
+            532.0,
+            310.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102336,
+      "skill_id": "gh_OptimizationProblems",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元4 函數性質的判定",
+      "source_section": "4.函數性質的判定",
+      "source_description": "4習題 進階題16 [source_type=advanced_exercise | dedupe=bb8b8b8bcec2b814]",
+      "source_label": "4習題 進階題16",
+      "problem_type": "advanced_exercise",
+      "problem_text": "如下圖，將邊長為 \\(12\\) 的正方形剪去圖(a)中的白色部分，剩下四個全等的等腰三角形，並用四個全等的等腰三角形作成一個開口的四角錐形容器，如圖(b)所示：\n設等腰三角形的底邊長為y，四角錐的高為x，四角錐的體積為 \\(f\\left ( { x } \\right )\\)。\n(1)\t設 \\(x,\\ y\\) 滿足 \\(ax ^ { 2 } +by ^ { 2 }=144\\)，求實數 \\(a,\\ b\\) 的值。\n(2)\t求x的範圍。\n(3)\t寫出函數 \\(f\\left ( { x } \\right )\\)。\n(4)\t當x為多少時，四角錐的體積 \\(f\\left ( { x } \\right )\\) 會最大？\n（四角錐的體積等於其底面積與高之乘積的三分之一。）",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 54,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_054",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|16|54",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-函數性質的判定.docx",
+          "size_bytes": 2074811,
+          "sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/2bc2714bcb90_單元04-函數性質的判定.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-函數性質的判定.pdf",
+          "size_bytes": 5173147,
+          "sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/b65852274f51_單元04-函數性質的判定.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102336-1.png",
+          "sha256": "662c7c4694c19e47d633da4e51277374e65e6b3cd4de19a571cc94cb6c916710",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/advanced_exercise_4習題_進階題16_source_typeadvanced_exercise_dedupebb8b8b8bcec2b814_general__fig1.png",
+          "source_page": 36,
+          "bbox": [
+            184.0,
+            416.0,
+            308.0,
+            552.0
+          ]
+        },
+        {
+          "file": "2102336-2.png",
+          "sha256": "9f96a2148dd7fd9359f18ad8c2ffce9fda76c197077dfd4a61f6b3e859982c9a",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元4_函數性質的判定/sec_unknown_4函數性質的判定/advanced_exercise_4習題_進階題16_source_typeadvanced_exercise_dedupebb8b8b8bcec2b814_general__fig2.png",
+          "source_page": 36,
+          "bbox": [
+            328.0,
+            409.0,
+            426.0,
+            552.0
+          ]
+        }
+      ]
+    }
+  ]
+}

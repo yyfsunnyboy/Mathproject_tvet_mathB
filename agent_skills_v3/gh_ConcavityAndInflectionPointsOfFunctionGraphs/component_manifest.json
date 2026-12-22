@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2102290",
+      "textbook_example_id": 2102290,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_concavity_intervals",
+      "domain_operation": "elective_a1_u04_concavity_intervals",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102290/generate.py"
+    },
+    {
+      "component_id": "src_2102293",
+      "textbook_example_id": 2102293,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_concavity_intervals",
+      "domain_operation": "elective_a1_u04_concavity_intervals",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102293/generate.py"
+    },
+    {
+      "component_id": "src_2102291",
+      "textbook_example_id": 2102291,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_concavity_and_inflection",
+      "domain_operation": "elective_a1_u04_concavity_and_inflection",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102291/generate.py"
+    },
+    {
+      "component_id": "src_2102294",
+      "textbook_example_id": 2102294,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_concavity_and_inflection",
+      "domain_operation": "elective_a1_u04_concavity_and_inflection",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102294/generate.py"
+    },
+    {
+      "component_id": "src_2102292",
+      "textbook_example_id": 2102292,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_inflection_coefficients",
+      "domain_operation": "elective_a1_u04_inflection_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102292/generate.py"
+    },
+    {
+      "component_id": "src_2102295",
+      "textbook_example_id": 2102295,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_inflection_coefficients",
+      "domain_operation": "elective_a1_u04_inflection_coefficients",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102295/generate.py"
+    },
+    {
+      "component_id": "src_2102287",
+      "textbook_example_id": 2102287,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_tf1",
+      "domain_operation": "elective_a1_u04_tf1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102287/generate.py"
+    },
+    {
+      "component_id": "src_2102298",
+      "textbook_example_id": 2102298,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_basic3",
+      "domain_operation": "elective_a1_u04_basic3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102298/generate.py"
+    }
+  ]
+}

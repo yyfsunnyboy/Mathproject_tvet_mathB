@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2102299",
+      "textbook_example_id": 2102299,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_plot_cubic_with_extrema",
+      "domain_operation": "elective_a1_u04_plot_cubic_with_extrema",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102299/generate.py"
+    },
+    {
+      "component_id": "src_2102302",
+      "textbook_example_id": 2102302,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_plot_cubic_with_extrema",
+      "domain_operation": "elective_a1_u04_plot_cubic_with_extrema",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102302/generate.py"
+    },
+    {
+      "component_id": "src_2102300",
+      "textbook_example_id": 2102300,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_plot_quartic",
+      "domain_operation": "elective_a1_u04_plot_quartic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102300/generate.py"
+    },
+    {
+      "component_id": "src_2102303",
+      "textbook_example_id": 2102303,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_plot_quartic",
+      "domain_operation": "elective_a1_u04_plot_quartic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102303/generate.py"
+    },
+    {
+      "component_id": "src_2102301",
+      "textbook_example_id": 2102301,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_plot_monotone_cubic",
+      "domain_operation": "elective_a1_u04_plot_monotone_cubic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102301/generate.py"
+    },
+    {
+      "component_id": "src_2102304",
+      "textbook_example_id": 2102304,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_plot_monotone_cubic",
+      "domain_operation": "elective_a1_u04_plot_monotone_cubic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102304/generate.py"
+    },
+    {
+      "component_id": "src_2102305",
+      "textbook_example_id": 2102305,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_basic4",
+      "domain_operation": "elective_a1_u04_basic4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102305/generate.py"
+    }
+  ]
+}

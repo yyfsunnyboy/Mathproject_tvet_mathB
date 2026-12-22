@@ -1,0 +1,73 @@
+{
+  "skill_id": "gh_FunctionIncreaseAndDecrease",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 6,
+  "components": [
+    {
+      "component_id": "src_2102283",
+      "textbook_example_id": 2102283,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_cubic_monotonic_intervals",
+      "domain_operation": "elective_a1_u04_cubic_monotonic_intervals",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102283/generate.py"
+    },
+    {
+      "component_id": "src_2102285",
+      "textbook_example_id": 2102285,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_cubic_monotonic_intervals",
+      "domain_operation": "elective_a1_u04_cubic_monotonic_intervals",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102285/generate.py"
+    },
+    {
+      "component_id": "src_2102284",
+      "textbook_example_id": 2102284,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "domain_operation": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102284/generate.py"
+    },
+    {
+      "component_id": "src_2102286",
+      "textbook_example_id": 2102286,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "domain_operation": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102286/generate.py"
+    },
+    {
+      "component_id": "src_2102288",
+      "textbook_example_id": 2102288,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_basic1",
+      "domain_operation": "elective_a1_u04_basic1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102288/generate.py"
+    },
+    {
+      "component_id": "src_2102289",
+      "textbook_example_id": 2102289,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u04_basic2",
+      "domain_operation": "elective_a1_u04_basic2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102289/generate.py"
+    }
+  ]
+}

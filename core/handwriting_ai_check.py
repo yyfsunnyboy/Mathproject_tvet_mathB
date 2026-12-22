@@ -310,9 +310,14 @@ def _multi_part_keys(ctx: HandwritingCheckContext) -> list[str]:
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     parts = contract.get("parts")
     keys: list[str] = []
+    elective_u04 = str(ctx.problem_type_id or "").startswith("elective_a1_u04_") or contract.get("checker_key") in {
+        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker",
+    }
     if isinstance(parts, list):
         for part in parts:
             if isinstance(part, dict):
+                if elective_u04 and part.get("scored", True) is False:
+                    continue
                 key = _clean_text(part.get("key") or part.get("id") or part.get("name"))
                 if key and key not in keys:
                     keys.append(key)
@@ -1495,6 +1500,82 @@ def _elective_a1_u03_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     return mapped if any(mapped.values()) else None
 
 
+def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
+    """Map labelled or line-by-line handwriting onto elective A upper unit 4 fields.
+
+    Interval unions, point lists and relation equations keep their separators and
+    equality signs.  The unscored drawing field is ignored.
+    """
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    elective = (
+        str(ctx.problem_type_id or "").startswith("elective_a1_u04_")
+        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker"}
+    )
+    if not elective or not keys:
+        return None
+    if isinstance(value, str) and value.strip().startswith("{") and value.strip().endswith("}"):
+        import json
+
+        try:
+            decoded = json.loads(value)
+        except ValueError:
+            decoded = None
+        if isinstance(decoded, dict):
+            value = decoded
+    parts = [part for part in contract.get("parts") or [] if isinstance(part, dict)]
+    scored = [str(part.get("key")) for part in parts if part.get("scored", True)]
+    if scored:
+        keys = [key for key in keys if key in scored] or keys
+    if isinstance(value, dict) and set(map(str, value)) & set(keys):
+        return {key: "" if value.get(key) is None else str(value.get(key)).strip() for key in keys}
+    text = _elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value, keys))
+    if not text.strip():
+        return None
+    labels = {str(part.get("key")): str(part.get("label") or "") for part in parts}
+    checkers = {str(part.get("key")): str(part.get("checker") or "") for part in parts}
+    mapped = dict.fromkeys(keys, "")
+
+    def clean(segment: str, key: str) -> str:
+        segment = segment.strip().strip(" ,，、。")
+        if checkers.get(key) in {"relation", "function"}:
+            return segment
+        if "=" in segment and checkers.get(key) not in {"range", "set", "interval", "monotone_interval"} and not re.search(r"[<>≤≥]", segment):
+            segment = segment.rsplit("=", 1)[1].strip()
+        return segment.strip(" ,，、。")
+
+    found = False
+    ordered_labels = sorted(
+        ((key, labels.get(key, "")) for key in keys if labels.get(key)),
+        key=lambda item: len(item[1]),
+        reverse=True,
+    )
+    positions = []
+    for key, label in ordered_labels:
+        for match in re.finditer(re.escape(label), text):
+            if any(start <= match.start() < stop for start, stop, _ in positions):
+                continue
+            positions.append((match.start(), match.end(), key))
+    positions.sort()
+    for index, (start, stop, key) in enumerate(positions):
+        end = positions[index + 1][0] if index + 1 < len(positions) else len(text)
+        segment = text[stop:end]
+        segment = re.sub(r"^\s*(?:為|为|是|[:：])\s*", "", segment)
+        segment = segment.strip().rstrip("\n")
+        if segment:
+            mapped[key] = clean(segment, key)
+            found = True
+    if found:
+        return mapped
+    if len(keys) == 1:
+        value_text = clean(text, keys[0])
+        return {keys[0]: value_text} if value_text else None
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) == len(keys):
+        return {key: clean(line, key) for key, line in zip(keys, lines)}
+    return None
+
+
 def _elective_a1_u02_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
     """Map numbered or labelled handwriting onto elective A upper unit 2 fields."""
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
@@ -1617,6 +1698,9 @@ def normalize_multi_part_handwriting_answer(
     if elective_u03_mapped is not None:
         # Line equations are the answer, so the leading "y=" must stay.
         return dict(elective_u03_mapped)
+    elective_u04_mapped = _elective_a1_u04_handwriting(value, keys, ctx)
+    if elective_u04_mapped is not None:
+        return dict(elective_u04_mapped)
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     is_multi_part = (
         _clean_text(ctx.answer_type).lower() == "multi_part"

@@ -633,6 +633,56 @@ def _elective_a1_u03_fields(out: dict[str, Any], source: dict[str, Any]) -> None
                 part["input_type"] = "select"
 
 
+def _elective_a1_u04_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
+    if not str(source.get("problem_type_id") or "").startswith("elective_a1_u04_"):
+        return
+    from core.elective_a1_u04_candidate_runtime import is_verified_question
+
+    if not is_verified_question(source):
+        return
+    out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
+    out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
+    out["handwriting_allowed"] = True
+    out["keyboard_groups"] = ["elective_a1_u04_function_properties"]
+    out["figure_media"] = [
+        {"url": item["url"], "alt": str(item.get("alt") or "")}
+        for item in source.get("figure_media") or []
+        if isinstance(item, dict) and isinstance(item.get("url"), str)
+    ]
+    if isinstance(source.get("visual_spec"), dict):
+        out["visual_spec"] = dict(source["visual_spec"])
+    if isinstance(source.get("image_base64"), str) and source["image_base64"]:
+        out["image_base64"] = source["image_base64"]
+    for field in ("answer_instruction", "source_anchor_id", "source_anchor_key", "source_kind"):
+        if isinstance(source.get(field), str):
+            out[field] = source[field]
+    for field in ("drawing_question", "drawing_graded"):
+        if isinstance(source.get(field), bool):
+            out[field] = source[field]
+    if source.get("graded") is False:
+        out["graded"] = False
+        out["auto_graded"] = False
+        out["check_mode"] = "ungraded_self_study"
+    for field in ("fixed_original", "variation_available"):
+        if isinstance(source.get(field), bool):
+            out[field] = source[field]
+    parts = [part for part in (out.get("answer_contract") or {}).get("parts") or [] if part.get("scored", True)]
+    if isinstance(out.get("answer_contract"), dict):
+        out["answer_contract"] = dict(out["answer_contract"], parts=parts)
+    if len(parts) == 1 and parts[0].get("checker") in {"true_false", "choice", "single_choice", "multi_choice"} and parts[0].get("choices"):
+        out["choices"] = parts[0]["choices"]
+        if parts[0].get("checker") == "multi_choice":
+            out["presentation_mode"] = "multi_choice"
+            out["answer_type"] = "multi_choice"
+    if len(parts) > 1:
+        for part in parts:
+            if part.get("choices") and part.get("checker") in {
+                "true_false", "single_choice", "status",
+                *(("existence", "differentiability") if str(source.get("problem_type_id") or "").startswith("elective_a1_u04_") else ()),
+            }:
+                part["input_type"] = "select"
+
+
 def _m4a_u10_transform_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m4a_u10_"):
         return
@@ -989,6 +1039,7 @@ def student_question_payload(
     _elective_a1_u01_fields(out, exact_source)
     _elective_a1_u02_fields(out, exact_source)
     _elective_a1_u03_fields(out, exact_source)
+    _elective_a1_u04_fields(out, exact_source)
 
     meta = out.get("metadata")
     if isinstance(meta, dict):

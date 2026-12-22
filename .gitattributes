@@ -73,3 +73,8 @@ core/domain/promoted/elective_a1_u02_function_limits/figures/*.png -text
 core/domain/promoted/elective_a1_u03_differentiation/** text eol=lf
 core/domain/promoted/elective_a1_u03_differentiation/figures/*.png -text
 agent_domains_candidate/elective_a1_u03_differentiation/** text eol=lf
+
+# Elective A upper unit 4 candidate package digests cover exact package bytes.
+core/domain/promoted/elective_a1_u04_function_properties/** text eol=lf
+core/domain/promoted/elective_a1_u04_function_properties/figures/*.png -text
+agent_domains_candidate/elective_a1_u04_function_properties/** text eol=lf

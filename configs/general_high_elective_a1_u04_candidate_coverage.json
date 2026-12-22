@@ -1,0 +1,1617 @@
+{
+  "schema": "elective_a1_u04_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "選修數學甲(上)",
+  "chapter": "單元4 函數性質的判定",
+  "section": "4.函數性質的判定",
+  "stage1_snapshot": {
+    "path": "core/domain/promoted/elective_a1_u04_function_properties/verified-stage1.json",
+    "sha256": "cd4f110e0bc490c4df9586a0069f319ae077d71872c5c68e95447bf873db55f3",
+    "row_count": 54,
+    "figure_count": 11,
+    "solution_figure_count": 0
+  },
+  "source": {
+    "docx_sha256": "2bc2714bcb90f2b42d4f825e04341c3e7b6da56f38d15957c17825c2bf8bd0d8",
+    "pdf_sha256": "b65852274f5154411189e696ac3b60912711c0f280ac9036a43de931697efcf8"
+  },
+  "source_composition": {
+    "textbook_example": 16,
+    "in_class_practice": 17,
+    "chapter_exercise": 5,
+    "basic_exercise": 10,
+    "advanced_exercise": 6
+  },
+  "skill_names": {
+    "gh_FunctionIncreaseAndDecrease": "甲.函數的增減",
+    "gh_ConcavityAndInflectionPointsOfFunctionGraphs": "乙.函數圖形的凹向與反曲點",
+    "gh_PlottingPolynomialFunctionGraphs": "丙.描繪多項式函數的圖形",
+    "gh_ExtremaOfPolynomialFunctions": "丁.多項式函數的極值",
+    "gh_OptimizationProblems": "戊.最佳化問題"
+  },
+  "skills": {
+    "gh_FunctionIncreaseAndDecrease": {
+      "basic": {
+        "elective_a1_u04_cubic_monotonic_intervals": {
+          "examples": [
+            2102283,
+            2102285
+          ],
+          "operation": "elective_a1_u04_cubic_monotonic_intervals",
+          "source_order": 1,
+          "description": "三次函數的嚴格遞增與嚴格遞減區間",
+          "source_keys": [
+            "ex1",
+            "pr1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_001_001",
+            "general_elective_math_a_upper_section_in_class_practice_001_002"
+          ]
+        },
+        "elective_a1_u04_quartic_repeated_root_monotonic_intervals": {
+          "examples": [
+            2102284,
+            2102286
+          ],
+          "operation": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+          "source_order": 3,
+          "description": "導數有重根的四次函數增減區間",
+          "source_keys": [
+            "ex2",
+            "pr2"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_002_003",
+            "general_elective_math_a_upper_section_in_class_practice_002_004"
+          ]
+        }
+      },
+      "advanced": {}
+    },
+    "gh_ConcavityAndInflectionPointsOfFunctionGraphs": {
+      "basic": {
+        "elective_a1_u04_concavity_intervals": {
+          "examples": [
+            2102290,
+            2102293
+          ],
+          "operation": "elective_a1_u04_concavity_intervals",
+          "source_order": 5,
+          "description": "函數圖形的凹向",
+          "source_keys": [
+            "ex3",
+            "pr3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_003_005",
+            "general_elective_math_a_upper_section_in_class_practice_003_006"
+          ]
+        },
+        "elective_a1_u04_concavity_and_inflection": {
+          "examples": [
+            2102291,
+            2102294
+          ],
+          "operation": "elective_a1_u04_concavity_and_inflection",
+          "source_order": 7,
+          "description": "凹向與反曲點",
+          "source_keys": [
+            "ex4",
+            "pr4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_004_007",
+            "general_elective_math_a_upper_section_in_class_practice_004_008"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a1_u04_inflection_coefficients": {
+          "examples": [
+            2102292,
+            2102295
+          ],
+          "operation": "elective_a1_u04_inflection_coefficients",
+          "source_order": 9,
+          "description": "由反曲點反求係數",
+          "source_keys": [
+            "ex5",
+            "pr5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_005_009",
+            "general_elective_math_a_upper_section_in_class_practice_005_010"
+          ]
+        }
+      }
+    },
+    "gh_PlottingPolynomialFunctionGraphs": {
+      "basic": {
+        "elective_a1_u04_plot_cubic_with_extrema": {
+          "examples": [
+            2102299,
+            2102302
+          ],
+          "operation": "elective_a1_u04_plot_cubic_with_extrema",
+          "source_order": 11,
+          "description": "描繪有極值的三次函數圖形",
+          "source_keys": [
+            "ex6",
+            "pr6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_006_011",
+            "general_elective_math_a_upper_section_in_class_practice_006_012"
+          ]
+        },
+        "elective_a1_u04_plot_quartic": {
+          "examples": [
+            2102300,
+            2102303
+          ],
+          "operation": "elective_a1_u04_plot_quartic",
+          "source_order": 13,
+          "description": "描繪四次函數圖形",
+          "source_keys": [
+            "ex7",
+            "pr7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_007_013",
+            "general_elective_math_a_upper_section_in_class_practice_007_014"
+          ]
+        },
+        "elective_a1_u04_plot_monotone_cubic": {
+          "examples": [
+            2102301,
+            2102304
+          ],
+          "operation": "elective_a1_u04_plot_monotone_cubic",
+          "source_order": 15,
+          "description": "描繪單調三次函數圖形",
+          "source_keys": [
+            "ex8",
+            "pr8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_008_015",
+            "general_elective_math_a_upper_section_in_class_practice_008_016"
+          ]
+        }
+      },
+      "advanced": {}
+    },
+    "gh_ExtremaOfPolynomialFunctions": {
+      "basic": {
+        "elective_a1_u04_graph_extrema_on_closed_interval": {
+          "examples": [
+            2102311
+          ],
+          "operation": "elective_a1_u04_graph_extrema_on_closed_interval",
+          "source_order": 17,
+          "description": "由閉區間圖形讀取極值、最大值與最小值",
+          "source_keys": [
+            "pr9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_in_class_practice_009_017"
+          ]
+        },
+        "elective_a1_u04_local_extrema": {
+          "examples": [
+            2102306,
+            2102312,
+            2102308,
+            2102314
+          ],
+          "operation": "elective_a1_u04_local_extrema",
+          "source_order": 18,
+          "description": "多項式函數的極大值與極小值",
+          "source_keys": [
+            "ex9",
+            "pr10",
+            "ex11",
+            "pr12"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_009_018",
+            "general_elective_math_a_upper_section_in_class_practice_010_019",
+            "general_elective_math_a_upper_section_example_011_022",
+            "general_elective_math_a_upper_section_in_class_practice_012_023"
+          ]
+        },
+        "elective_a1_u04_closed_interval_maximum_minimum": {
+          "examples": [
+            2102307,
+            2102313
+          ],
+          "operation": "elective_a1_u04_closed_interval_maximum_minimum",
+          "source_order": 20,
+          "description": "閉區間上的最大值與最小值",
+          "source_keys": [
+            "ex10",
+            "pr11"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_010_020",
+            "general_elective_math_a_upper_section_in_class_practice_011_021"
+          ]
+        },
+        "elective_a1_u04_extrema_with_stationary_non_extremum": {
+          "examples": [
+            2102309,
+            2102315
+          ],
+          "operation": "elective_a1_u04_extrema_with_stationary_non_extremum",
+          "source_order": 24,
+          "description": "導數為零但不是極值的點與極值判定",
+          "source_keys": [
+            "ex12",
+            "pr13"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_012_024",
+            "general_elective_math_a_upper_section_in_class_practice_013_025"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a1_u04_function_from_extrema": {
+          "examples": [
+            2102310,
+            2102316
+          ],
+          "operation": "elective_a1_u04_function_from_extrema",
+          "source_order": 26,
+          "description": "由極值反求函數或係數",
+          "source_keys": [
+            "ex13",
+            "pr14"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_013_026",
+            "general_elective_math_a_upper_section_in_class_practice_014_027"
+          ]
+        }
+      }
+    },
+    "gh_OptimizationProblems": {
+      "basic": {
+        "elective_a1_u04_maximum_box_volume": {
+          "examples": [
+            2102326,
+            2102329
+          ],
+          "operation": "elective_a1_u04_maximum_box_volume",
+          "source_order": 28,
+          "description": "無蓋容器的最大容積",
+          "source_keys": [
+            "ex14",
+            "pr15"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_014_028",
+            "general_elective_math_a_upper_section_in_class_practice_015_029"
+          ]
+        },
+        "elective_a1_u04_maximum_area_under_parabola": {
+          "examples": [
+            2102327,
+            2102330
+          ],
+          "operation": "elective_a1_u04_maximum_area_under_parabola",
+          "source_order": 30,
+          "description": "拋物線內圖形的最大面積",
+          "source_keys": [
+            "ex15",
+            "pr16"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_015_030",
+            "general_elective_math_a_upper_section_in_class_practice_016_031"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a1_u04_flight_path_cubic": {
+          "examples": [
+            2102328,
+            2102331
+          ],
+          "operation": "elective_a1_u04_flight_path_cubic",
+          "source_order": 32,
+          "description": "飛行路徑的三次函數與變化率",
+          "source_keys": [
+            "ex16",
+            "pr17"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_upper_section_example_016_032",
+            "general_elective_math_a_upper_section_in_class_practice_017_033"
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "id": 2102283,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|1|1",
+      "operation": "elective_a1_u04_cubic_monotonic_intervals",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "732a9192f729bd339447c91421501ac77148132baee4b07120c0324ffda28bfb",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_cubic_monotonic_intervals",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr1": {
+      "id": 2102285,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|1|2",
+      "operation": "elective_a1_u04_cubic_monotonic_intervals",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題1",
+      "stem_sha256": "c18d9ef25952a8f865a25a7983400b10b95212356bb9e2788283f823114f94c4",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_cubic_monotonic_intervals",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex2": {
+      "id": 2102284,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_upper_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|2|3",
+      "operation": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "c6bfda3b6ec97f8a60b4d7f8fd688b424a1cd91801f28d0839cab3103ff5373c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr2": {
+      "id": 2102286,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|2|4",
+      "operation": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題2",
+      "stem_sha256": "0f1ba1fb80b5169dae17e585c43268e526493079f28123fb25a1b75c2d51e101",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_quartic_repeated_root_monotonic_intervals",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex3": {
+      "id": 2102290,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_upper_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|3|5",
+      "operation": "elective_a1_u04_concavity_intervals",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "79e6b6099bfba441580c1155ccf7e259d0b4b4a2f6fc434193c91568553091c9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_concavity_intervals",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr3": {
+      "id": 2102293,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|3|6",
+      "operation": "elective_a1_u04_concavity_intervals",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題3",
+      "stem_sha256": "24a30690e96e6b3ffa9cb4849e613e441d8a07191e550331c3b68b8c379143f5",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_concavity_intervals",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex4": {
+      "id": 2102291,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_upper_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|4|7",
+      "operation": "elective_a1_u04_concavity_and_inflection",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "4e34f9790691d6f8600ec777a485ac359c018b67d692d6c4b8e2f092baaf7051",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_concavity_and_inflection",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr4": {
+      "id": 2102294,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|4|8",
+      "operation": "elective_a1_u04_concavity_and_inflection",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題4",
+      "stem_sha256": "7321dfddb530b9c6275f6e8e0b14581a66d251bdf54fb2d9b5362308da9d217c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_concavity_and_inflection",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex5": {
+      "id": 2102292,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_upper_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|5|9",
+      "operation": "elective_a1_u04_inflection_coefficients",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "f64651611b7627cf102f5a558e0203d8e64448f67fc3bae1528d9055ba44477a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u04_inflection_coefficients",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr5": {
+      "id": 2102295,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|5|10",
+      "operation": "elective_a1_u04_inflection_coefficients",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題5",
+      "stem_sha256": "fbc5351e74213bcb03184d888e5e6472d84f44700ce8ad7fe5c3ac00d05aa2b7",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u04_inflection_coefficients",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex6": {
+      "id": 2102299,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_upper_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|6|11",
+      "operation": "elective_a1_u04_plot_cubic_with_extrema",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "65081debfb5df5fd729ec97a9393546d58a6fc52a203db450592c5f50c8a2a3e",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_plot_cubic_with_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "pr6": {
+      "id": 2102302,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|6|12",
+      "operation": "elective_a1_u04_plot_cubic_with_extrema",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題6",
+      "stem_sha256": "59947e40110b8371cf66c883a53a36e5948504f62278944caa1010a4dc97984f",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_plot_cubic_with_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "ex7": {
+      "id": 2102300,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_upper_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|7|13",
+      "operation": "elective_a1_u04_plot_quartic",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "e0b15ce80bdae40e06ba2b841986f331d5601305e2f12befbfea17e94888fa07",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_plot_quartic",
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "pr7": {
+      "id": 2102303,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|7|14",
+      "operation": "elective_a1_u04_plot_quartic",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題7",
+      "stem_sha256": "d8380165efbbf4c55bb1a69236d02f40c1c181b0dfb8ef1bdbb3f825069ab60c",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_plot_quartic",
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "ex8": {
+      "id": 2102301,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_upper_section_example_008_015",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|8|15",
+      "operation": "elective_a1_u04_plot_monotone_cubic",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "3200c65ce4f15ee87b29d7b3c972624f7065287685fa9803cc7cf445d663ebc3",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_plot_monotone_cubic",
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "pr8": {
+      "id": 2102304,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|8|16",
+      "operation": "elective_a1_u04_plot_monotone_cubic",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題8",
+      "stem_sha256": "98108fdb4c8afba77743a96ea0e982fee8999621ad9ad0230604c2f36ec89ca0",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_plot_monotone_cubic",
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "pr9": {
+      "id": 2102311,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_017",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|9|17",
+      "operation": "elective_a1_u04_graph_extrema_on_closed_interval",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "0dc2a018eca326f8cd69477df8a639b59e454f42cd92aebaac0b69b44fd6d1e1",
+      "figure_sha256": [
+        "53c7afb6442eb5e8c1a4377dea43ed9e6f3f3e4f912f5a96f4bb10268de8aaea"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_graph_extrema_on_closed_interval",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex9": {
+      "id": 2102306,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_upper_section_example_009_018",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|9|18",
+      "operation": "elective_a1_u04_local_extrema",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "133fbd864931199894242d518a670090e23d7a7f5c1b8b8d96a605c00de6cd22",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_local_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr10": {
+      "id": 2102312,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_019",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|10|19",
+      "operation": "elective_a1_u04_local_extrema",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題10",
+      "stem_sha256": "d59ab1576330c4846402a27e61ad42c525186cd8219d0af2099925f7f7673397",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_local_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex10": {
+      "id": 2102307,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_upper_section_example_010_020",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|10|20",
+      "operation": "elective_a1_u04_closed_interval_maximum_minimum",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "3b05990d6bf3270f72f45369201739740e8236fe54d4b7a50be34dbf644c77b4",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_closed_interval_maximum_minimum",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr11": {
+      "id": 2102313,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_021",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|11|21",
+      "operation": "elective_a1_u04_closed_interval_maximum_minimum",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題11",
+      "stem_sha256": "8fe348a36b6da363a8d78eb4251112287c33731c4351901f916078c80ab82afd",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_closed_interval_maximum_minimum",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex11": {
+      "id": 2102308,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_upper_section_example_011_022",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|11|22",
+      "operation": "elective_a1_u04_local_extrema",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "5a63a07c3823040b3d3552fcbb48f5c58324440dee3df9f444bbddcf8f616f0c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_local_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr12": {
+      "id": 2102314,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_023",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|12|23",
+      "operation": "elective_a1_u04_local_extrema",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題12",
+      "stem_sha256": "adc7c93a5d7fbb953a2bd4fc1617e602f6c761c8d3565844b78ae357aca2803e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_local_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex12": {
+      "id": 2102309,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_upper_section_example_012_024",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|12|24",
+      "operation": "elective_a1_u04_extrema_with_stationary_non_extremum",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "cf52b441d3f8544ceacefa58b5e8199300d6300658d590c7296d7dc89da9309b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_extrema_with_stationary_non_extremum",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr13": {
+      "id": 2102315,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_025",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|13|25",
+      "operation": "elective_a1_u04_extrema_with_stationary_non_extremum",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題13",
+      "stem_sha256": "116a28e9be41a7aca521f69701c1cfeea71914442bc93ba9458bea8670a2777b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_extrema_with_stationary_non_extremum",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex13": {
+      "id": 2102310,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_upper_section_example_013_026",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|13|26",
+      "operation": "elective_a1_u04_function_from_extrema",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "33e39215257c431dfab452899a9f7a594208cabd71d79bf008638e1b5d925569",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u04_function_from_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr14": {
+      "id": 2102316,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_027",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|14|27",
+      "operation": "elective_a1_u04_function_from_extrema",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題13",
+      "stem_sha256": "770c3c124327febdb3752336fc7f730a7d4728f8ad79a87d07a564240d6673b2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u04_function_from_extrema",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex14": {
+      "id": 2102326,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_upper_section_example_014_028",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|14|28",
+      "operation": "elective_a1_u04_maximum_box_volume",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "bb847a3d88ade6d5b95a89c1769eca750b69a9887e5cf203bdcd6cdb6dccfbad",
+      "figure_sha256": [
+        "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_maximum_box_volume",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr15": {
+      "id": 2102329,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_029",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|15|29",
+      "operation": "elective_a1_u04_maximum_box_volume",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題14",
+      "stem_sha256": "316791b6152ff59b02f257679daf3cae1117b007c06791b2bcf48d2153b1d62d",
+      "figure_sha256": [
+        "a210967056ca655f15f2230ebc5c072fe18fd7338c1dc01935ec8b621021acff"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_maximum_box_volume",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex15": {
+      "id": 2102327,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_upper_section_example_015_030",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|15|30",
+      "operation": "elective_a1_u04_maximum_area_under_parabola",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "ec26438dde0050c798e03bb312a921613abee49781da10d6be9fc8ef26ab5264",
+      "figure_sha256": [
+        "aabd88abbfac29d78cf065f74adf2acc36c35f1054575ea859455fa2365c9ee2"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_maximum_area_under_parabola",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr16": {
+      "id": 2102330,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_031",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|16|31",
+      "operation": "elective_a1_u04_maximum_area_under_parabola",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題15",
+      "stem_sha256": "dcb6e8136570c7d983055f77678f93a3a440b6821386879e5326e565fcde5e36",
+      "figure_sha256": [
+        "4497882a91b154019a797567b10215079a9351b616802b7ee28085f9f4ee3a3e"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a1_u04_maximum_area_under_parabola",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex16": {
+      "id": 2102328,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_upper_section_example_016_032",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|example|16|32",
+      "operation": "elective_a1_u04_flight_path_cubic",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "ed6e17d8365d8338baedca10fbed61a98d534204242587f214c8a32b9842e28a",
+      "figure_sha256": [
+        "30295153bf60d73114bd1099a63ef61de1ab020739efc664f375f35350ed8e00"
+      ],
+      "fixed_original": true,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u04_flight_path_cubic",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr17": {
+      "id": 2102331,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_033",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|in_class_practice|17|33",
+      "operation": "elective_a1_u04_flight_path_cubic",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題16",
+      "stem_sha256": "1f6c31ef4346a8802639c9569aa11c8af48dd132d158debc6cd530a571c4bfc7",
+      "figure_sha256": [
+        "5418c9ed676079233fc7341d9ae1588493d41b99f4ca97a7ad7513c3e8ddaeff"
+      ],
+      "fixed_original": true,
+      "stage": "advanced",
+      "learning_group": "elective_a1_u04_flight_path_cubic",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf1": {
+      "id": 2102287,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_034",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|1|34",
+      "operation": "elective_a1_u04_tf1",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "99e0b9e4d9ff7c3bc6f24c87a1508298330bd01da1bbde2d0a7d250ee59c7450",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf2": {
+      "id": 2102296,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_035",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|2|35",
+      "operation": "elective_a1_u04_tf2",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "a6e42308e971b301832e7229628d436f94d0a9fc71f5e3e9f7df43be972416cf",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf3": {
+      "id": 2102297,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|3|36",
+      "operation": "elective_a1_u04_tf3",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "a52e68daa4989f03903b582933493d6ec500412022b22e87af5720489792db12",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf4": {
+      "id": 2102317,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_037",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|4|37",
+      "operation": "elective_a1_u04_tf4",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "840f0d423954dced3627eba5336067fe3fd8e5371bda5a5002fe2c80031d06a4",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf5": {
+      "id": 2102318,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|5|38",
+      "operation": "elective_a1_u04_tf5",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "2e37ebbd0daf83a695658a4dd507ee6a1d4e42d759177b5de060f49cae739a59",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic1": {
+      "id": 2102288,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_039",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|1|39",
+      "operation": "elective_a1_u04_basic1",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "aeed88d495a40af38cf016c939c26ca9414e98a5f104921a3fc121586bfee32c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic2": {
+      "id": 2102289,
+      "skill_id": "gh_FunctionIncreaseAndDecrease",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_040",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|2|40",
+      "operation": "elective_a1_u04_basic2",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "ebaa3f951854f1111a38a2f0085eda11e20a9402698e6a2d31af6f675425cac2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic3": {
+      "id": 2102298,
+      "skill_id": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_041",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|3|41",
+      "operation": "elective_a1_u04_basic3",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "3588fa21fb5f8750ef9eeccc2496973958f9c04902f9005c575ccadbb990e061",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic4": {
+      "id": 2102305,
+      "skill_id": "gh_PlottingPolynomialFunctionGraphs",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_042",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|4|42",
+      "operation": "elective_a1_u04_basic4",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "1cb4b44539416afd1b6beae37150327da23521642a5680b6b4761044e8cf43ef",
+      "figure_sha256": [],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": true,
+      "formal_id": false
+    },
+    "basic5": {
+      "id": 2102319,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_043",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|5|43",
+      "operation": "elective_a1_u04_basic5",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "d2c00910d27327561e5882e763072db2438e4f717c7bb50a9d627ef01a1a6e48",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic6": {
+      "id": 2102320,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_006_044",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|6|44",
+      "operation": "elective_a1_u04_basic6",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "cc12e8b2308ea75ea6d4ca5c97c91328e9f78a3efef2783a2f02c7982bfd9c07",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic7": {
+      "id": 2102321,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_007_045",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|7|45",
+      "operation": "elective_a1_u04_basic7",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "989f62061d5b5bba767bfbbe88ffeb46dcf3b837098451b0a62371e6b0181550",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic8": {
+      "id": 2102322,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 46,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_008_046",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|8|46",
+      "operation": "elective_a1_u04_basic8",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "4c409b634aa7539acfa2bb40d5e1bea788305c352e7a797ff349d4cdd40bb5da",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic9": {
+      "id": 2102332,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 47,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_009_047",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|9|47",
+      "operation": "elective_a1_u04_basic9",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "780260920e8ec0e0b4feeefdb2df744cbdf8127e7fa643f9c44be362b70de460",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic10": {
+      "id": 2102333,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 48,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_010_048",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|exercise|10|48",
+      "operation": "elective_a1_u04_basic10",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "1b28b2d5c9bce660333a30a0bb14a22b6723f69d8377477b5013e8f66a03331f",
+      "figure_sha256": [
+        "d4d84de991fb7829aeba93b33120b0775ca6bf78516fbdff900706002849e622"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv11": {
+      "id": 2102323,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 49,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_049",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|11|49",
+      "operation": "elective_a1_u04_adv11",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "376472876d9091425872eb4327eea563a8e4f1338ef3ea58a3ae415064b18655",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv12": {
+      "id": 2102324,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 50,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_050",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|12|50",
+      "operation": "elective_a1_u04_adv12",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "82b63b797fe46ae427e034554f085ffab17fbc775845ac012c8f7580b2938301",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv13": {
+      "id": 2102325,
+      "skill_id": "gh_ExtremaOfPolynomialFunctions",
+      "source_order": 51,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_051",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|13|51",
+      "operation": "elective_a1_u04_adv13",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "ad6c100f427af39ddb7848bcc1ccdfc9959c5c8eccd65b46bb916966e7758fc2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv14": {
+      "id": 2102334,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 52,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_052",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|14|52",
+      "operation": "elective_a1_u04_adv14",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "8d666e1f8c7a8d697627493a9f11b18d7a3a9b7ca344050b5669728c54c8f02b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv15": {
+      "id": 2102335,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 53,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_053",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|15|53",
+      "operation": "elective_a1_u04_adv15",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "c12a48a4492bacd3556c27e7c017a7a0b4212e0ae22bab58de64d4059c295201",
+      "figure_sha256": [
+        "76ba15e28bb0465f7d0f3a8cbdab7e91fa5b011b52746cf1b86e6eb447ad7ed8"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv16": {
+      "id": 2102336,
+      "skill_id": "gh_OptimizationProblems",
+      "source_order": 54,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_054",
+      "anchor_key": "general|longteng|elective_math_a_upper|4|section|advanced_exercise|16|54",
+      "operation": "elective_a1_u04_adv16",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "4ced6f2d4b36ccf3742f3bc2fb5ac034ebe80580c284f5c4fff47a50659a3af4",
+      "figure_sha256": [
+        "662c7c4694c19e47d633da4e51277374e65e6b3cd4de19a571cc94cb6c916710",
+        "9f96a2148dd7fd9359f18ad8c2ffce9fda76c197077dfd4a61f6b3e859982c9a"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102287,
+      "skill": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "type": "elective_a1_u04_assessment_tf1",
+      "mastery_type": "elective_a1_u04_assessment_tf1",
+      "records_skill_mastery": false,
+      "source_order": 34,
+      "source_label": "4習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_034",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102296,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_tf2",
+      "mastery_type": "elective_a1_u04_assessment_tf2",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "4習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_035",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102297,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_tf3",
+      "mastery_type": "elective_a1_u04_assessment_tf3",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "4習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102317,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_tf4",
+      "mastery_type": "elective_a1_u04_assessment_tf4",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "4習題 觀念澄清4",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_037",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102318,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_tf5",
+      "mastery_type": "elective_a1_u04_assessment_tf5",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "4習題 觀念澄清5",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102288,
+      "skill": "gh_FunctionIncreaseAndDecrease",
+      "type": "elective_a1_u04_assessment_basic1",
+      "mastery_type": "elective_a1_u04_assessment_basic1",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "4習題 基礎題1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_039",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102289,
+      "skill": "gh_FunctionIncreaseAndDecrease",
+      "type": "elective_a1_u04_assessment_basic2",
+      "mastery_type": "elective_a1_u04_assessment_basic2",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "4習題 基礎題2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_040",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102298,
+      "skill": "gh_ConcavityAndInflectionPointsOfFunctionGraphs",
+      "type": "elective_a1_u04_assessment_basic3",
+      "mastery_type": "elective_a1_u04_assessment_basic3",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "4習題 基礎題3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_041",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102305,
+      "skill": "gh_PlottingPolynomialFunctionGraphs",
+      "type": "elective_a1_u04_assessment_basic4",
+      "mastery_type": "elective_a1_u04_assessment_basic4",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "4習題 基礎題4",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_042",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102319,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_basic5",
+      "mastery_type": "elective_a1_u04_assessment_basic5",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "4習題 基礎題5",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_043",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102320,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_basic6",
+      "mastery_type": "elective_a1_u04_assessment_basic6",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "4習題 基礎題6",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_006_044",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102321,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_basic7",
+      "mastery_type": "elective_a1_u04_assessment_basic7",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "4習題 基礎題7",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_007_045",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102322,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_basic8",
+      "mastery_type": "elective_a1_u04_assessment_basic8",
+      "records_skill_mastery": false,
+      "source_order": 46,
+      "source_label": "4習題 基礎題8",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_008_046",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102332,
+      "skill": "gh_OptimizationProblems",
+      "type": "elective_a1_u04_assessment_basic9",
+      "mastery_type": "elective_a1_u04_assessment_basic9",
+      "records_skill_mastery": false,
+      "source_order": 47,
+      "source_label": "4習題 基礎題9",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_009_047",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102333,
+      "skill": "gh_OptimizationProblems",
+      "type": "elective_a1_u04_assessment_basic10",
+      "mastery_type": "elective_a1_u04_assessment_basic10",
+      "records_skill_mastery": false,
+      "source_order": 48,
+      "source_label": "4習題 基礎題10",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_010_048",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102323,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_adv11",
+      "mastery_type": "elective_a1_u04_assessment_adv11",
+      "records_skill_mastery": false,
+      "source_order": 49,
+      "source_label": "4習題 進階題11",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_049",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102324,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_adv12",
+      "mastery_type": "elective_a1_u04_assessment_adv12",
+      "records_skill_mastery": false,
+      "source_order": 50,
+      "source_label": "4習題 進階題12",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_050",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102325,
+      "skill": "gh_ExtremaOfPolynomialFunctions",
+      "type": "elective_a1_u04_assessment_adv13",
+      "mastery_type": "elective_a1_u04_assessment_adv13",
+      "records_skill_mastery": false,
+      "source_order": 51,
+      "source_label": "4習題 進階題13",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_051",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102334,
+      "skill": "gh_OptimizationProblems",
+      "type": "elective_a1_u04_assessment_adv14",
+      "mastery_type": "elective_a1_u04_assessment_adv14",
+      "records_skill_mastery": false,
+      "source_order": 52,
+      "source_label": "4習題 進階題14",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_052",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102335,
+      "skill": "gh_OptimizationProblems",
+      "type": "elective_a1_u04_assessment_adv15",
+      "mastery_type": "elective_a1_u04_assessment_adv15",
+      "records_skill_mastery": false,
+      "source_order": 53,
+      "source_label": "4習題 進階題15",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_053",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102336,
+      "skill": "gh_OptimizationProblems",
+      "type": "elective_a1_u04_assessment_adv16",
+      "mastery_type": "elective_a1_u04_assessment_adv16",
+      "records_skill_mastery": false,
+      "source_order": 54,
+      "source_label": "4習題 進階題16",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_054",
+      "ungraded_self_study": false
+    }
+  ],
+  "learning_group_count": 16,
+  "learning_source_count": 33,
+  "chapter_position_count": 21,
+  "skill_assessment": "Skill 評量使用章末題源，經正常 Skill 階段指派時記錄掌握；章末自我評量不記錄 Skill 掌握。",
+  "drawing_policy": "徒手描繪圖形題保留教材原題。作圖本身不自動評分；可判分的極值點、反曲點、嚴格遞增與遞減區間、凹口向上與向下區間照常判分。",
+  "identity_note": "此處的 id 是隔離 U4 資料庫的 ID。正式匯入後須依 anchor_id 重綁為正式資料庫 ID，並核對題幹、解答與圖形 hash。"
+}
