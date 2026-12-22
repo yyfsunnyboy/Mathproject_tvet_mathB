@@ -9,9 +9,34 @@ from types import MappingProxyType
 
 from . import source_contracts as src
 
-ROOT = Path(__file__).resolve().parents[2]
-PACKAGE = ROOT / "core/domain/promoted/elective_a1_u05_integration"
-COVERAGE = json.loads((ROOT / "configs/general_high_elective_a1_u05_candidate_coverage.json").read_text(encoding="utf-8"))
+PACKAGE = Path(__file__).resolve().parents[1]
+# The release package carries its pins, so the copy inside the package does not
+# depend on files outside the package.
+COVERAGE = {
+    "stage1_snapshot": {
+        "sha256": json.loads((PACKAGE / "verified_source_pins.json").read_text(encoding="utf-8"))["stage1_snapshot_sha256"]
+    },
+    "source": {
+        "docx_sha256": json.loads((PACKAGE / "verified_source_pins.json").read_text(encoding="utf-8"))["docx_sha256"],
+        "pdf_sha256": json.loads((PACKAGE / "verified_source_pins.json").read_text(encoding="utf-8"))["pdf_sha256"],
+    },
+    "sources": {
+        pin["builder_key"]: {
+            "id": pin["id"],
+            "skill_id": pin["skill_id"],
+            "source_order": pin["source_order"],
+            "anchor_id": pin["anchor_id"],
+            "anchor_key": pin["anchor_key"],
+            "operation": pin["operation"],
+            "problem_type": pin["problem_type"],
+            "linked_example": pin["linked_example"],
+            "stem_sha256": pin["stem_sha256"],
+            "figure_sha256": pin["figure_sha256"],
+            "stage": "assessment" if pin["stage"] == "assessment" else "learning",
+        }
+        for pin in json.loads((PACKAGE / "verified_source_pins.json").read_text(encoding="utf-8"))["sources"].values()
+    },
+}
 SNAPSHOT = PACKAGE / "verified-stage1.json"
 SNAPSHOT_SHA256 = "c462ec0546759b4109d78d3bef69d3bcdcc1c7398c486c7c49724976e31edcf9"
 HIDDEN = frozenset({
