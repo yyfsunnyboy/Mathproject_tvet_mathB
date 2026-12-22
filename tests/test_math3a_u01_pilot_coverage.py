@@ -55,8 +55,15 @@ def test_pilot_covers_each_pinned_source_and_independent_position_without_releas
         "annular_sector", "minor_circular_segment", "rotation_height",
     }
     assert [(d["source_id"], d["requires_source_id"]) for d in p["dependencies"]] == [(2101369, 2101364)]
+    # The pilot plan keeps its original planning status. Commit 8e59bbd1 later
+    # released this unit after human approval recorded in
+    # reports/math3a_u01_gencode_review_20261218.json, so the release configuration
+    # is expected to contain the unit as released.
     released = json.loads((ROOT / "configs/general_high_stage_preview.json").read_text(encoding="utf8"))
-    assert all(x["volume"] != p["volume"] or x["unit"] != p["chapter"] for x in released["units"])
+    matches = [x for x in released["units"] if x["volume"] == p["volume"] and x["unit"] == p["chapter"]]
+    assert len(matches) == 1
+    assert matches[0]["status"] == "released"
+    assert set(matches[0]["skills"]) == set(p["learning"])
 
 
 def test_immutable_source_snapshot_matches_manifest():
@@ -67,8 +74,34 @@ def test_immutable_source_snapshot_matches_manifest():
     scope = tuple(p[k] for k in ("curriculum", "volume", "chapter"))
     with closing(sqlite3.connect(Path(db_name).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         rows = {str(i): dict(source_label=label, skill=owner,
-                             stem_sha256=hashlib.sha256(stem.encode()).hexdigest())
-                for i, label, owner, stem in db.execute(
-                    "select id,source_description,skill_id,problem_text from textbook_examples "
+                             stem_sha256=hashlib.sha256(stem.encode()).hexdigest(), notes=notes)
+                for i, label, owner, stem, notes in db.execute(
+                    "select id,source_description,skill_id,problem_text,notes from textbook_examples "
                     "where source_curriculum=? and source_volume=? and source_chapter=?", scope)}
-    assert p["sources"] == rows
+    catalog = json.loads((ROOT / "configs/stage1_verified_visual_regions.json").read_text(encoding="utf8"))
+    review = next(x for x in catalog["sources"]
+                  if (x.get("curriculum"), x.get("volume"), x.get("chapter")) == scope)
+    repaired = review["verified_stems"]["隨堂練習4"]
+    # Commit 5e5a9e2d restored the reviewed PDF givens in source 2101351.
+    # The stored row now contains that repair, while its review record retains
+    # the original stem hash pinned by the pilot plan.
+    source = rows.get("2101351")
+    assert source is not None
+    notes = json.loads(source.pop("notes") or "{}")
+    manual = notes.get("manual_stem_review") or {}
+    assert p["sources"]["2101351"]["stem_sha256"] == repaired["stem_sha256"]
+    assert manual.get("reviewed_stem_sha256") == repaired["stem_sha256"]
+    assert manual.get("source_pdf_sha256") == review["pdf_sha256"]
+    assert source["stem_sha256"] == hashlib.sha256(repaired["problem_text_repair"].encode()).hexdigest()
+    repairs = [item for item in notes.get("stage1_auto_review") or []
+               if item.get("kind") == "reviewed_exact_problem_text_repair"]
+    assert any(
+        hashlib.sha256(str(item.get("before") or "").encode()).hexdigest() == repaired["stem_sha256"]
+        and item.get("after") == repaired["problem_text_repair"]
+        for item in repairs
+    )
+    expected = {key: dict(value) for key, value in p["sources"].items()}
+    expected["2101351"]["stem_sha256"] = source["stem_sha256"]
+    for value in rows.values():
+        value.pop("notes", None)
+    assert expected == rows

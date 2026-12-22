@@ -9,7 +9,11 @@ from core.textbook_stage1_auto_review import apply_verified_text_review
 def test_verified_math3a_table_repair_preserves_exact_blank_columns(monkeypatch):
     catalog = json.loads((Path(__file__).resolve().parents[1] /
                           "configs/stage1_verified_visual_regions.json").read_text(encoding="utf-8"))
-    review = next(x for x in catalog["sources"] if x.get("volume") == "\u6578\u5b783A")
+    # Later units of the same volume were added ahead of Unit 1 in this catalog.
+    # Select the conversion-table review by volume and chapter.
+    review = next(x for x in catalog["sources"]
+                  if x.get("volume") == "\u6578\u5b783A" and x.get("chapter") == "\u55ae\u51431 \u5f27\u5ea6\u91cf")
+    assert "problem_text_repair" in review["verified_stems"]["\u96a8\u5802\u7df4\u7fd24"]
     label = "\u96a8\u5802\u7df4\u7fd24"
     declared = review["verified_stems"][label]
     text = "source fixture"

@@ -65,3 +65,14 @@ runtime wrapper `check_answer` 在 contract 指向象限 checker 時仍走共用
 - 2026-12-15 **正式站抽測觀察**：進入章末頁時出現 Cannot read properties of null (reading 'addEventListener)。回報的頁面行號會隨部署變更，不當作固定錨點。
 - 目前未阻斷本次出題、判分、跳題及查看解法；根因未確認，列維護待查，不以此宣稱已修復。不為此單獨重啟。若重現功能阻斷，另案記錄畫面、瀏覽器版本與呼叫堆疊後最小修復。
 - 正式站驗收只做 390×844 CSS 視窗模擬；高 DPR 有隔離 Chrome 證據，實體 iPad／Pencil 未驗。普通 Skill 仍需按實際影響面獨立驗證。
+
+## 3A／4A 外部 QA：真實手寫辨識與同名快照
+
+- 來源：2026-12-22 數學 3A、4A 外部 QA 與隔離整合。逐單元驗收依 [普高單元流程 §6](./SOP_General_High_Unit_Workflow.md#6-逐單元驗收-checklist3a4a-外部-qa-反覆問題)。
+- 狀態：open。
+
+| 項目 | 現況 | 處理 |
+| --- | --- | --- |
+| 真實手寫辨識 | 隔離服務啟動時記錄沒有 Gemini API Key。4A U9 的真實 AI 檢查曾回傳 HTTP 503 `ai_timeout_or_error`；另一次手寫診斷回傳辨識不完整。模擬辨識已檢查回填與不確定狀態，不能代替真實模型 | 真實辨識成功前，真實 OCR、錯寫、擦改及回填列 NOT_TESTED。不得把模擬結果寫成 PASS，也不在報告中記錄密鑰 |
+| 3A／4A 同名 Stage 1 快照 | `instance/uNN_verified_source` 的目錄名稱在兩冊相同，內容不同。整合工作樹以 `instance/math3a_stage1`、`instance/math4a_stage1` 分開保存。部分 3A release candidate 測試仍直接讀取共用的 `instance/uNN_verified_source`，執行時須放入該冊快照 | 測試依冊讀取快照；缺少該冊資料時不得改讀另一冊。逐單元核對快照 SHA-256 |
+| 實體裝置 | 390×844 與 1024×768、DPR 3 的結果來自瀏覽器模擬 | 實體手機、iPad 與觸控筆列 NOT_TESTED |
