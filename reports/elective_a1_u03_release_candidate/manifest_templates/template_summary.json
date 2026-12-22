@@ -1,0 +1,48 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_DerivativeAndTangentLine": {
+      "preserved_component_count": 0,
+      "elective_a1_u03_component_count": 11,
+      "merged_component_count": 11,
+      "installed_wrapper_changed": false
+    },
+    "gh_DerivativeFunctionAndDifferentiationFormulas": {
+      "preserved_component_count": 0,
+      "elective_a1_u03_component_count": 24,
+      "merged_component_count": 24,
+      "installed_wrapper_changed": false
+    },
+    "gh_HigherOrderDerivatives": {
+      "preserved_component_count": 0,
+      "elective_a1_u03_component_count": 6,
+      "merged_component_count": 6,
+      "installed_wrapper_changed": false
+    },
+    "gh_ApplicationsOfDerivatives": {
+      "preserved_component_count": 0,
+      "elective_a1_u03_component_count": 20,
+      "merged_component_count": 20,
+      "installed_wrapper_changed": false
+    }
+  },
+  "elective_a1_u03_component_count": 61,
+  "checker_registration_template": {
+    "elective_a1_u03_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "table_fill"
+      ],
+      "equivalence_types": [
+        "elective_a1_u03_verified"
+      ],
+      "module": "core.domain.promoted.elective_a1_u03_differentiation.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

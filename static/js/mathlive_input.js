@@ -337,6 +337,18 @@
             { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
             ...literalKeys('x', 'a', 'b', '/', '-', '(', ')', '[', ']', '{', '}', '^', '+', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
         ],
+        elective_a1_u03_derivative: [
+            { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
+            { label: '| |', latex: '\\left|#0\\right|', plain: '|', plainCaret: 1 },
+            { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
+            { label: "f'", latex: "f'", plain: "f'", title: '一階導數記號' },
+            { label: "f''", latex: "f''", plain: "f''", title: '二階導數記號' },
+            { label: "f'''", latex: "f'''", plain: "f'''", title: '三階導數記號' },
+            { label: 'f⁽⁴⁾', latex: 'f^{(4)}', plain: 'f^{(4)}', title: '四階導數記號' },
+            { label: '∘', latex: '\\circ', plain: 'o' },
+            { label: '或', latex: '\\text{或}', plain: '或' },
+            ...literalKeys('x', 'y', 't', 'n', 'a', 'b', 'k', '/', '-', '(', ')', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
+        ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -400,6 +412,7 @@
         if (Array.isArray(groups) && groups.includes('m4a_u10_transform')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u01_limit')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u02_function')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('elective_a1_u03_derivative')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();

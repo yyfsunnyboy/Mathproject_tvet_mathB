@@ -1356,6 +1356,145 @@ _U02_LABELS = {
 }
 
 
+_U03_LABELS = {
+    "left": r"左導數|左导数|左極限|左极限",
+    "right": r"右導數|右导数|右極限|右极限",
+    "exists": r"導數是否存在|导数是否存在|是否存在",
+    "differentiable": r"是否可微分|是否可微",
+    "value": r"導數的值|f\s*'\s*\(",
+    "d1": r"f\s*'\s*\(\s*x\s*\)|一階",
+    "d2": r"f\s*''\s*\(\s*x\s*\)|二階",
+    "d3": r"f\s*'''\s*\(\s*x\s*\)|三階",
+    "d4": r"f\s*\^?\s*\(?\s*\{\s*\(?\s*4|四階",
+    "a0": r"a_?\s*\{?\s*0\s*\}?|a₀",
+    "a1": r"a_?\s*\{?\s*1\s*\}?|a₁",
+    "a2": r"a_?\s*\{?\s*2\s*\}?|a₂",
+    "a3": r"a_?\s*\{?\s*3\s*\}?|a₃",
+    "form": r"展開式|展开式",
+    "a": r"(?<![A-Za-z_])a(?![A-Za-z_0-9])",
+    "b": r"(?<![A-Za-z_])b(?![A-Za-z_0-9])",
+    "p2_speed": r"瞬時速度|瞬时速度",
+    "p2_acceleration": r"瞬時加速度|瞬时加速度",
+    "speed": r"瞬時速度|瞬时速度",
+    "acceleration": r"瞬時加速度|瞬时加速度",
+    "p3_exact": r"精確值(?!與|与)|精确值(?!与)",
+    "p3_difference": r"相差|差(?=[為为是:：=\s])",
+}
+
+
+def _elective_a1_u03_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
+    """Map numbered or labelled handwriting onto elective A upper unit 3 fields.
+
+    Line equations keep their equality sign, because the equation itself is the answer.
+    """
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    elective = (
+        str(ctx.problem_type_id or "").startswith("elective_a1_u03_")
+        or contract.get("checker_key") in {"elective_a1_u03_source_contract", "elective_a1_u03_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u03_source_contract", "elective_a1_u03_verified_answer_checker"}
+    )
+    if not elective or not keys:
+        return None
+    if isinstance(value, str) and value.strip().startswith("{") and value.strip().endswith("}"):
+        import json
+
+        try:
+            decoded = json.loads(value)
+        except ValueError:
+            decoded = None
+        if isinstance(decoded, dict):
+            value = decoded
+    parts = [part for part in contract.get("parts") or [] if isinstance(part, dict)]
+    checkers = {str(part.get("key")): str(part.get("checker") or "") for part in parts}
+    scored = [str(part.get("key")) for part in parts if part.get("scored", True)]
+    if scored:
+        keys = [key for key in keys if key in scored] or keys
+    if isinstance(value, dict) and set(map(str, value)) & set(keys):
+        # Field names identify the answers; keep each value, including a leading "y=".
+        return {
+            key: "" if value.get(key) is None else str(value.get(key)).strip()
+            for key in keys
+        }
+    text = _elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value, keys))
+    if not text.strip():
+        return None
+    mapped = dict.fromkeys(keys, "")
+
+    def clean(segment: str, key: str) -> str:
+        segment = re.split(r"[\n;；]", segment.strip())[0]
+        segment = segment.strip(" ,，、。.:：")
+        if checkers.get(key) in {"line", "lines"}:
+            segment = re.sub(r"^(?:切線(?:方程式)?|直線\s*L|L|方程式)\s*[:：為是]\s*", "", segment)
+            return segment.strip(" ,，、。")
+        if "=" in segment and checkers.get(key) not in {"points"}:
+            segment = segment.rsplit("=", 1)[1].strip()
+        return segment.strip(" ,，、。")
+
+    labelled = False
+    for key in keys:
+        label = _U03_LABELS.get(key)
+        if not label:
+            continue
+        match = re.search(r"(?:%s)\s*(?:為|为|是|[:：=])?\s*([^\n;；]+)" % label, text)
+        if match:
+            mapped[key] = clean(match.group(1), key)
+            labelled = True
+    if "p3_exact" in keys and "p3_difference" in keys:
+        exact = re.search(r"(?:精確值|精确值)(?!\s*(?:與|与))\s*(?:為|为|是|[:：=])?\s*([-+]?\d+(?:\.\d+)?)", text)
+        difference = re.search(r"(?:相差|差)\s*(?:為|为|是|[:：=])?\s*([-+]?\d+(?:\.\d+)?)", text)
+        if exact:
+            mapped["p3_exact"] = exact.group(1)
+            labelled = True
+        if difference:
+            mapped["p3_difference"] = difference.group(1)
+            labelled = True
+    if "exists" in keys and not mapped["exists"]:
+        if re.search(r"不存在", text):
+            mapped["exists"] = "不存在"
+            labelled = True
+    if "differentiable" in keys and not mapped["differentiable"]:
+        if re.search(r"不可微", text):
+            mapped["differentiable"] = "不可微分"
+            labelled = True
+        elif re.search(r"(?<!不)可微", text):
+            mapped["differentiable"] = "可微分"
+            labelled = True
+
+    groups = _elective_a1_u01_grouped(text)
+    if groups:
+        by_number: dict[int, list[str]] = {}
+        for key in keys:
+            match = re.match(r"p(\d+)(?:_[a-z]+)?$", key)
+            if match:
+                by_number.setdefault(int(match.group(1)), []).append(key)
+        if by_number:
+            for number, segment in groups:
+                targets = by_number.get(number, [])
+                if len(targets) == 1 and not mapped[targets[0]]:
+                    mapped[targets[0]] = clean(segment, targets[0])
+                elif len(targets) > 1 and set(targets) == {"p3_exact", "p3_difference"}:
+                    numbers = re.findall(r"[-+]?\d+(?:\.\d+)?", segment)
+                    if not mapped["p3_exact"] and not mapped["p3_difference"] and len(numbers) == 2:
+                        mapped["p3_exact"], mapped["p3_difference"] = numbers
+                elif len(targets) == 2 and set(targets) == {"p2_speed", "p2_acceleration"}:
+                    pieces = [piece for piece in re.split(r"[，,、]", segment) if piece.strip()]
+                    if len(pieces) == 2 and not mapped["p2_speed"] and not mapped["p2_acceleration"]:
+                        mapped["p2_speed"] = clean(pieces[0], "p2_speed")
+                        mapped["p2_acceleration"] = clean(pieces[1], "p2_acceleration")
+            if any(mapped.values()):
+                return mapped
+    if labelled and any(mapped.values()):
+        return mapped
+    if len(keys) == 1:
+        value_text = clean(text, keys[0])
+        if value_text:
+            return {keys[0]: value_text}
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) == len(keys):
+        return {key: clean(line, key) for key, line in zip(keys, lines)}
+    return mapped if any(mapped.values()) else None
+
+
 def _elective_a1_u02_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
     """Map numbered or labelled handwriting onto elective A upper unit 2 fields."""
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
@@ -1474,6 +1613,10 @@ def normalize_multi_part_handwriting_answer(
     elective_u02_mapped = _elective_a1_u02_handwriting(value, keys, ctx)
     if elective_u02_mapped is not None:
         return _clean_multipart_values(elective_u02_mapped, ctx)
+    elective_u03_mapped = _elective_a1_u03_handwriting(value, keys, ctx)
+    if elective_u03_mapped is not None:
+        # Line equations are the answer, so the leading "y=" must stay.
+        return dict(elective_u03_mapped)
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     is_multi_part = (
         _clean_text(ctx.answer_type).lower() == "multi_part"

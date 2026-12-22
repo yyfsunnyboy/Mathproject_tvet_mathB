@@ -230,6 +230,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["elective_a1_u02_verified"],
         "module": "core.domain.promoted.elective_a1_u02_function_limits.domain",
     },
+    "elective_a1_u03_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part", "short_answer"],
+        "equivalence_types": ["elective_a1_u03_verified"],
+        "module": "core.domain.promoted.elective_a1_u03_differentiation.domain",
+    },
     "math4a_u10_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_part", "short_answer"],
