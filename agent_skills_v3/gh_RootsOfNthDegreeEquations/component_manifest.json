@@ -1,0 +1,183 @@
+{
+  "skill_id": "gh_RootsOfNthDegreeEquations",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 16,
+  "components": [
+    {
+      "component_id": "src_2102516",
+      "textbook_example_id": 2102516,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_cubic_given_real_root",
+      "domain_operation": "elective_a2_u03_cubic_given_real_root",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102516/generate.py"
+    },
+    {
+      "component_id": "src_2102520",
+      "textbook_example_id": 2102520,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_cubic_given_real_root",
+      "domain_operation": "elective_a2_u03_cubic_given_real_root",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102520/generate.py"
+    },
+    {
+      "component_id": "src_2102521",
+      "textbook_example_id": 2102521,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_factored_multiple_roots",
+      "domain_operation": "elective_a2_u03_factored_multiple_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102521/generate.py"
+    },
+    {
+      "component_id": "src_2102517",
+      "textbook_example_id": 2102517,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_quartic_given_complex_root_parameters",
+      "domain_operation": "elective_a2_u03_quartic_given_complex_root_parameters",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102517/generate.py"
+    },
+    {
+      "component_id": "src_2102522",
+      "textbook_example_id": 2102522,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_quartic_given_complex_root",
+      "domain_operation": "elective_a2_u03_quartic_given_complex_root",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102522/generate.py"
+    },
+    {
+      "component_id": "src_2102518",
+      "textbook_example_id": 2102518,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_cubic_conjugate_parameters",
+      "domain_operation": "elective_a2_u03_cubic_conjugate_parameters",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102518/generate.py"
+    },
+    {
+      "component_id": "src_2102523",
+      "textbook_example_id": 2102523,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_cubic_conjugate_roots",
+      "domain_operation": "elective_a2_u03_cubic_conjugate_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102523/generate.py"
+    },
+    {
+      "component_id": "src_2102519",
+      "textbook_example_id": 2102519,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_polynomial_root_properties_cubic",
+      "domain_operation": "elective_a2_u03_polynomial_root_properties_cubic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102519/generate.py"
+    },
+    {
+      "component_id": "src_2102524",
+      "textbook_example_id": 2102524,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_polynomial_root_properties_quintic",
+      "domain_operation": "elective_a2_u03_polynomial_root_properties_quintic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102524/generate.py"
+    },
+    {
+      "component_id": "src_2102525",
+      "textbook_example_id": 2102525,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_tf4",
+      "domain_operation": "elective_a2_u03_tf4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102525/generate.py"
+    },
+    {
+      "component_id": "src_2102526",
+      "textbook_example_id": 2102526,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic6",
+      "domain_operation": "elective_a2_u03_basic6",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102526/generate.py"
+    },
+    {
+      "component_id": "src_2102527",
+      "textbook_example_id": 2102527,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic7",
+      "domain_operation": "elective_a2_u03_basic7",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102527/generate.py"
+    },
+    {
+      "component_id": "src_2102528",
+      "textbook_example_id": 2102528,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic8",
+      "domain_operation": "elective_a2_u03_basic8",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102528/generate.py"
+    },
+    {
+      "component_id": "src_2102529",
+      "textbook_example_id": 2102529,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic11",
+      "domain_operation": "elective_a2_u03_basic11",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102529/generate.py"
+    },
+    {
+      "component_id": "src_2102530",
+      "textbook_example_id": 2102530,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_adv14",
+      "domain_operation": "elective_a2_u03_adv14",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102530/generate.py"
+    },
+    {
+      "component_id": "src_2102531",
+      "textbook_example_id": 2102531,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_adv15",
+      "domain_operation": "elective_a2_u03_adv15",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102531/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "skill_id": "gh_ComplexNumbers",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 17,
+  "components": [
+    {
+      "component_id": "src_2102494",
+      "textbook_example_id": 2102494,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_imaginary_square_root",
+      "domain_operation": "elective_a2_u03_imaginary_square_root",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102494/generate.py"
+    },
+    {
+      "component_id": "src_2102489",
+      "textbook_example_id": 2102489,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_real_imaginary",
+      "domain_operation": "elective_a2_u03_complex_real_imaginary",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102489/generate.py"
+    },
+    {
+      "component_id": "src_2102495",
+      "textbook_example_id": 2102495,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_real_imaginary",
+      "domain_operation": "elective_a2_u03_complex_real_imaginary",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102495/generate.py"
+    },
+    {
+      "component_id": "src_2102490",
+      "textbook_example_id": 2102490,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_equality",
+      "domain_operation": "elective_a2_u03_complex_equality",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102490/generate.py"
+    },
+    {
+      "component_id": "src_2102496",
+      "textbook_example_id": 2102496,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_equality",
+      "domain_operation": "elective_a2_u03_complex_equality",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102496/generate.py"
+    },
+    {
+      "component_id": "src_2102491",
+      "textbook_example_id": 2102491,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_arithmetic",
+      "domain_operation": "elective_a2_u03_complex_arithmetic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102491/generate.py"
+    },
+    {
+      "component_id": "src_2102497",
+      "textbook_example_id": 2102497,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_arithmetic",
+      "domain_operation": "elective_a2_u03_complex_arithmetic",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102497/generate.py"
+    },
+    {
+      "component_id": "src_2102492",
+      "textbook_example_id": 2102492,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_imaginary_power_sequence",
+      "domain_operation": "elective_a2_u03_imaginary_power_sequence",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102492/generate.py"
+    },
+    {
+      "component_id": "src_2102498",
+      "textbook_example_id": 2102498,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_imaginary_power_sum",
+      "domain_operation": "elective_a2_u03_imaginary_power_sum",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102498/generate.py"
+    },
+    {
+      "component_id": "src_2102493",
+      "textbook_example_id": 2102493,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_division",
+      "domain_operation": "elective_a2_u03_complex_division",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102493/generate.py"
+    },
+    {
+      "component_id": "src_2102499",
+      "textbook_example_id": 2102499,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_complex_division",
+      "domain_operation": "elective_a2_u03_complex_division",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102499/generate.py"
+    },
+    {
+      "component_id": "src_2102500",
+      "textbook_example_id": 2102500,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_tf1",
+      "domain_operation": "elective_a2_u03_tf1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102500/generate.py"
+    },
+    {
+      "component_id": "src_2102501",
+      "textbook_example_id": 2102501,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_tf2",
+      "domain_operation": "elective_a2_u03_tf2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102501/generate.py"
+    },
+    {
+      "component_id": "src_2102502",
+      "textbook_example_id": 2102502,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic1",
+      "domain_operation": "elective_a2_u03_basic1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102502/generate.py"
+    },
+    {
+      "component_id": "src_2102503",
+      "textbook_example_id": 2102503,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic2",
+      "domain_operation": "elective_a2_u03_basic2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102503/generate.py"
+    },
+    {
+      "component_id": "src_2102504",
+      "textbook_example_id": 2102504,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_adv12",
+      "domain_operation": "elective_a2_u03_adv12",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102504/generate.py"
+    },
+    {
+      "component_id": "src_2102505",
+      "textbook_example_id": 2102505,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_adv13",
+      "domain_operation": "elective_a2_u03_adv13",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102505/generate.py"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "core/domain/promoted/elective_a2_u03_complex_polynomial_roots"
 COVERAGE = json.loads((ROOT / "configs/general_high_elective_a2_u03_candidate_coverage.json").read_text(encoding="utf-8"))
 SNAPSHOT = PACKAGE / "verified-stage1.json"
-SNAPSHOT_SHA256 = "7714137090cc93f9095e640041d25cdc10d920011cd7bff4dddef28f3433c938"
+SNAPSHOT_SHA256 = "1ffbf63a5f6cee8434039c539965bcdf31d83a775a11d47eae70e31300a77a6d"
 HIDDEN = frozenset({
     "answer", "correct_answer", "display_answer", "parameters", "reference_solution",
     "reference_parts", "detailed_solution", "boundary_notes", "generation_details",

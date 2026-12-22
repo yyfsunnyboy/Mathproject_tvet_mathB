@@ -1,0 +1,29 @@
+{
+  "skill_id": "gh_NewtonsMethod",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 2,
+  "components": [
+    {
+      "component_id": "src_2102541",
+      "textbook_example_id": 2102541,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_newton_cubic_linear",
+      "domain_operation": "elective_a2_u03_newton_cubic_linear",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102541/generate.py"
+    },
+    {
+      "component_id": "src_2102542",
+      "textbook_example_id": 2102542,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_newton_cube_root",
+      "domain_operation": "elective_a2_u03_newton_cube_root",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102542/generate.py"
+    }
+  ]
+}

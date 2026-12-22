@@ -9,7 +9,7 @@
     "pdf_sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c"
   },
   "stage1_commit": "isolated source review on 6109960e",
-  "database_scope": "isolated exact official V3 import, 54 verified sources",
+  "database_scope": "formal exact ID rebind from official V3 import, 54 verified sources",
   "rows": [
     {
       "id": 2102494,
@@ -948,7 +948,7 @@
       "images": []
     },
     {
-      "id": 2102530,
+      "id": 2102532,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -984,7 +984,7 @@
       "images": []
     },
     {
-      "id": 2102533,
+      "id": 2102535,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1020,7 +1020,7 @@
       "images": []
     },
     {
-      "id": 2102531,
+      "id": 2102533,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1056,7 +1056,7 @@
       "images": []
     },
     {
-      "id": 2102534,
+      "id": 2102536,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1092,7 +1092,7 @@
       "images": []
     },
     {
-      "id": 2102532,
+      "id": 2102534,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1128,7 +1128,7 @@
       "images": []
     },
     {
-      "id": 2102535,
+      "id": 2102537,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1380,7 +1380,7 @@
       "images": []
     },
     {
-      "id": 2102536,
+      "id": 2102538,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1704,7 +1704,7 @@
       "images": []
     },
     {
-      "id": 2102537,
+      "id": 2102539,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1740,7 +1740,7 @@
       "images": []
     },
     {
-      "id": 2102538,
+      "id": 2102540,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1776,7 +1776,7 @@
       "images": []
     },
     {
-      "id": 2102539,
+      "id": 2102529,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1884,7 +1884,7 @@
       "images": []
     },
     {
-      "id": 2102529,
+      "id": 2102530,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",
@@ -1920,7 +1920,7 @@
       "images": []
     },
     {
-      "id": 2102540,
+      "id": 2102531,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_curriculum": "general",
       "source_volume": "選修數學甲(下)",

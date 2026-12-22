@@ -10,7 +10,7 @@
   "section": "3.複數與多項式方程式",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a2_u03_complex_polynomial_roots/verified-stage1.json",
-    "sha256": "7714137090cc93f9095e640041d25cdc10d920011cd7bff4dddef28f3433c938",
+    "sha256": "1ffbf63a5f6cee8434039c539965bcdf31d83a775a11d47eae70e31300a77a6d",
     "row_count": 54,
     "figure_count": 0,
     "solution_figure_count": 0
@@ -354,8 +354,8 @@
       "basic": {
         "elective_a2_u03_ivt_integer_brackets": {
           "examples": [
-            2102530,
-            2102533
+            2102532,
+            2102535
           ],
           "operation": "elective_a2_u03_ivt_integer_brackets",
           "source_order": 27,
@@ -373,7 +373,7 @@
       "advanced": {
         "elective_a2_u03_ivt_three_integer_roots": {
           "examples": [
-            2102531
+            2102533
           ],
           "operation": "elective_a2_u03_ivt_three_integer_roots",
           "source_order": 29,
@@ -387,7 +387,7 @@
         },
         "elective_a2_u03_ivt_known_root_integer_roots": {
           "examples": [
-            2102534
+            2102536
           ],
           "operation": "elective_a2_u03_ivt_known_root_integer_roots",
           "source_order": 30,
@@ -401,7 +401,7 @@
         },
         "elective_a2_u03_cubic_three_distinct_real_roots": {
           "examples": [
-            2102532
+            2102534
           ],
           "operation": "elective_a2_u03_cubic_three_distinct_real_roots",
           "source_order": 31,
@@ -415,7 +415,7 @@
         },
         "elective_a2_u03_cubic_distinct_root_count": {
           "examples": [
-            2102535
+            2102537
           ],
           "operation": "elective_a2_u03_cubic_distinct_root_count",
           "source_order": 32,
@@ -481,7 +481,7 @@
       "learning_group": "elective_a2_u03_imaginary_square_root",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex1": {
       "id": 2102489,
@@ -499,7 +499,7 @@
       "learning_group": "elective_a2_u03_complex_real_imaginary",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102495,
@@ -517,7 +517,7 @@
       "learning_group": "elective_a2_u03_complex_real_imaginary",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102490,
@@ -535,7 +535,7 @@
       "learning_group": "elective_a2_u03_complex_equality",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102496,
@@ -553,7 +553,7 @@
       "learning_group": "elective_a2_u03_complex_equality",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102491,
@@ -571,7 +571,7 @@
       "learning_group": "elective_a2_u03_complex_arithmetic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102497,
@@ -589,7 +589,7 @@
       "learning_group": "elective_a2_u03_complex_arithmetic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102492,
@@ -607,7 +607,7 @@
       "learning_group": "elective_a2_u03_imaginary_power_sequence",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102498,
@@ -625,7 +625,7 @@
       "learning_group": "elective_a2_u03_imaginary_power_sum",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102493,
@@ -643,7 +643,7 @@
       "learning_group": "elective_a2_u03_complex_division",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
       "id": 2102499,
@@ -661,7 +661,7 @@
       "learning_group": "elective_a2_u03_complex_division",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
       "id": 2102506,
@@ -679,7 +679,7 @@
       "learning_group": "elective_a2_u03_quadratic_complex_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
       "id": 2102509,
@@ -697,7 +697,7 @@
       "learning_group": "elective_a2_u03_quadratic_complex_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
       "id": 2102507,
@@ -715,7 +715,7 @@
       "learning_group": "elective_a2_u03_quadratic_real_discriminant",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
       "id": 2102510,
@@ -733,7 +733,7 @@
       "learning_group": "elective_a2_u03_quadratic_nonreal_discriminant",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
       "id": 2102508,
@@ -751,7 +751,7 @@
       "learning_group": "elective_a2_u03_vieta_reciprocal",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
       "id": 2102511,
@@ -769,7 +769,7 @@
       "learning_group": "elective_a2_u03_vieta_ratio",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
       "id": 2102516,
@@ -787,7 +787,7 @@
       "learning_group": "elective_a2_u03_cubic_given_real_root",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr10": {
       "id": 2102520,
@@ -805,7 +805,7 @@
       "learning_group": "elective_a2_u03_cubic_given_real_root",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr11": {
       "id": 2102521,
@@ -823,7 +823,7 @@
       "learning_group": "elective_a2_u03_factored_multiple_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex10": {
       "id": 2102517,
@@ -841,7 +841,7 @@
       "learning_group": "elective_a2_u03_quartic_given_complex_root_parameters",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr12": {
       "id": 2102522,
@@ -859,7 +859,7 @@
       "learning_group": "elective_a2_u03_quartic_given_complex_root",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex11": {
       "id": 2102518,
@@ -877,7 +877,7 @@
       "learning_group": "elective_a2_u03_cubic_conjugate_parameters",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr13": {
       "id": 2102523,
@@ -895,7 +895,7 @@
       "learning_group": "elective_a2_u03_cubic_conjugate_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex12": {
       "id": 2102519,
@@ -913,7 +913,7 @@
       "learning_group": "elective_a2_u03_polynomial_root_properties_cubic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr14": {
       "id": 2102524,
@@ -931,10 +931,10 @@
       "learning_group": "elective_a2_u03_polynomial_root_properties_quintic",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex13": {
-      "id": 2102530,
+      "id": 2102532,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 27,
       "anchor_id": "general_elective_math_a_lower_section_example_013_027",
@@ -949,10 +949,10 @@
       "learning_group": "elective_a2_u03_ivt_integer_brackets",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr15": {
-      "id": 2102533,
+      "id": 2102535,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 28,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_015_028",
@@ -967,10 +967,10 @@
       "learning_group": "elective_a2_u03_ivt_integer_brackets",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex14": {
-      "id": 2102531,
+      "id": 2102533,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 29,
       "anchor_id": "general_elective_math_a_lower_section_example_014_029",
@@ -985,10 +985,10 @@
       "learning_group": "elective_a2_u03_ivt_three_integer_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr16": {
-      "id": 2102534,
+      "id": 2102536,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 30,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_016_030",
@@ -1003,10 +1003,10 @@
       "learning_group": "elective_a2_u03_ivt_known_root_integer_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex15": {
-      "id": 2102532,
+      "id": 2102534,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 31,
       "anchor_id": "general_elective_math_a_lower_section_example_015_031",
@@ -1021,10 +1021,10 @@
       "learning_group": "elective_a2_u03_cubic_three_distinct_real_roots",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr17": {
-      "id": 2102535,
+      "id": 2102537,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_017_032",
@@ -1039,7 +1039,7 @@
       "learning_group": "elective_a2_u03_cubic_distinct_root_count",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex16": {
       "id": 2102541,
@@ -1057,7 +1057,7 @@
       "learning_group": "elective_a2_u03_newton_cubic_linear",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr18": {
       "id": 2102542,
@@ -1075,7 +1075,7 @@
       "learning_group": "elective_a2_u03_newton_cube_root",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102500,
@@ -1093,7 +1093,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102501,
@@ -1111,7 +1111,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
       "id": 2102512,
@@ -1129,7 +1129,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf4": {
       "id": 2102525,
@@ -1147,10 +1147,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf5": {
-      "id": 2102536,
+      "id": 2102538,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 39,
       "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
@@ -1165,7 +1165,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102502,
@@ -1183,7 +1183,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102503,
@@ -1201,7 +1201,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
       "id": 2102513,
@@ -1219,7 +1219,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102514,
@@ -1237,7 +1237,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
       "id": 2102515,
@@ -1255,7 +1255,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102526,
@@ -1273,7 +1273,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102527,
@@ -1291,7 +1291,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic8": {
       "id": 2102528,
@@ -1309,10 +1309,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic9": {
-      "id": 2102537,
+      "id": 2102539,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 48,
       "anchor_id": "general_elective_math_a_lower_section_exercise_009_048",
@@ -1327,10 +1327,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic10": {
-      "id": 2102538,
+      "id": 2102540,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 49,
       "anchor_id": "general_elective_math_a_lower_section_exercise_010_049",
@@ -1345,10 +1345,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic11": {
-      "id": 2102539,
+      "id": 2102529,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_order": 50,
       "anchor_id": "general_elective_math_a_lower_section_exercise_011_050",
@@ -1363,7 +1363,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv12": {
       "id": 2102504,
@@ -1381,7 +1381,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv13": {
       "id": 2102505,
@@ -1399,10 +1399,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv14": {
-      "id": 2102529,
+      "id": 2102530,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_order": 53,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_053",
@@ -1417,10 +1417,10 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv15": {
-      "id": 2102540,
+      "id": 2102531,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_order": 54,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_015_054",
@@ -1435,7 +1435,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [
@@ -1492,7 +1492,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102536,
+      "example": 2102538,
       "skill": "gh_IntermediateValueTheoremForRoots",
       "type": "elective_a2_u03_assessment_tf5",
       "mastery_type": "elective_a2_u03_assessment_tf5",
@@ -1609,7 +1609,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102537,
+      "example": 2102539,
       "skill": "gh_IntermediateValueTheoremForRoots",
       "type": "elective_a2_u03_assessment_basic9",
       "mastery_type": "elective_a2_u03_assessment_basic9",
@@ -1622,7 +1622,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102538,
+      "example": 2102540,
       "skill": "gh_IntermediateValueTheoremForRoots",
       "type": "elective_a2_u03_assessment_basic10",
       "mastery_type": "elective_a2_u03_assessment_basic10",
@@ -1635,7 +1635,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102539,
+      "example": 2102529,
       "skill": "gh_RootsOfNthDegreeEquations",
       "type": "elective_a2_u03_assessment_basic11",
       "mastery_type": "elective_a2_u03_assessment_basic11",
@@ -1674,7 +1674,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102529,
+      "example": 2102530,
       "skill": "gh_RootsOfNthDegreeEquations",
       "type": "elective_a2_u03_assessment_adv14",
       "mastery_type": "elective_a2_u03_assessment_adv14",
@@ -1687,7 +1687,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102540,
+      "example": 2102531,
       "skill": "gh_RootsOfNthDegreeEquations",
       "type": "elective_a2_u03_assessment_adv15",
       "mastery_type": "elective_a2_u03_assessment_adv15",

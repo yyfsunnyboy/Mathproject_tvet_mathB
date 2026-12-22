@@ -1,0 +1,388 @@
+{
+  "visual": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex4",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex6",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex7",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "basic10",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null,
+      "table_visible": true,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv13",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv14",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null,
+      "table_visible": null,
+      "choice_count": 4,
+      "all_selected": true,
+      "submit_result": {
+        "text": "答對了！",
+        "source": 2102529
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex16",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex1",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex4",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex6",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex7",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "basic10",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null,
+      "table_visible": true,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv13",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv14",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null,
+      "table_visible": null,
+      "choice_count": 4,
+      "all_selected": true,
+      "submit_result": {
+        "text": "答對了！",
+        "source": 2102529
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex16",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true,
+      "table_visible": null,
+      "choice_count": null,
+      "all_selected": null,
+      "submit_result": null
+    }
+  ],
+  "keyboard": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "first_key": "i",
+      "active_bottom": 279.453125,
+      "drawer_top": 480,
+      "visible_keys": [
+        "逗號 ,",
+        "空白 ␣",
+        "i",
+        "k",
+        "x",
+        "a",
+        "b",
+        "c",
+        "d",
+        "∪",
+        "∞",
+        "[",
+        "]",
+        "<",
+        ">",
+        "≤",
+        "≥"
+      ]
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "first_key": "i",
+      "active_bottom": 277.609375,
+      "drawer_top": 470,
+      "visible_keys": [
+        "逗號 ,",
+        "空白 ␣",
+        "i",
+        "k",
+        "x",
+        "a",
+        "b",
+        "c",
+        "d",
+        "∪",
+        "∞",
+        "[",
+        "]",
+        "<",
+        ">",
+        "≤",
+        "≥"
+      ]
+    }
+  ],
+  "ink": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "ink_test": {
+        "stroke_added": true,
+        "undo_restored": true,
+        "background_preserved": true
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "ink_test": {
+        "stroke_added": true,
+        "undo_restored": true,
+        "background_preserved": true
+      }
+    }
+  ],
+  "retry": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "wrong_result": {
+        "text": "還不對，可以再試一次。",
+        "source": 2102529,
+        "enabled": true,
+        "selected": 1
+      },
+      "correct_result": {
+        "text": "答對了！",
+        "source": 2102529
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "wrong_result": {
+        "text": "還不對，可以再試一次。",
+        "source": 2102529,
+        "enabled": true,
+        "selected": 1
+      },
+      "correct_result": {
+        "text": "答對了！",
+        "source": 2102529
+      }
+    }
+  ]
+}

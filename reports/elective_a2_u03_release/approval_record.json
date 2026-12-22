@@ -1,0 +1,13 @@
+{
+  "status": "human_approved",
+  "approved_by": "admin",
+  "approved_revision": "7c05ee978336339785519181cdaa471c14689f6177cf6ccfe295afd8d67971c2",
+  "reviewed_candidate_commit": "56085e47ce13e76f0196398e65dab41e0ad34a2b",
+  "approved_at": "2026-12-23T05:29:50.318508+08:00",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "authorization_kind": "delegated_release_judgment",
+  "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+  "approved_candidate_bundle_sha256": "6a2d881bd4bb54ffc47b8bc51f59b6b960e1b3dcafad7f2090fbd1aee9416ba6",
+  "approval_scope": "使用者明確委託 Dot 驗收無問題後自主合併上線。此為 Dot 代理驗收，不代表使用者親自逐題審閱。甲下U3 54來源、無題圖、20章末、27學習題型；1080獨立驗算種子4320判分、14學生端及回歸測試，真實Gemini四張合成字型圖，DPR3瀏覽器16畫面含原生多選與表格、i 首鍵及手寫撤銷驗證。非實體iPad、真筆、獨立Antigravity。正式V3及54來源逐題比對完成。",
+  "formal_target_anchor_map_sha256": "196d5a443345cafae9fde94f8c37bcb1b57eca6c8a7ae2ba703e5fe84cc6cab7"
+}

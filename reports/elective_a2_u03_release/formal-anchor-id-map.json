@@ -1,0 +1,542 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_001",
+    "source_key": "pr1",
+    "isolated_id": 2102494,
+    "formal_id": 2102494,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "ec782cb0d30cf41fd880f212311587beb62887c656fa65d5224cb4485273f211",
+    "solution_sha256": "1c4880145f58260fdd57e74db1fdd2541fb96f9f33939099e83e97ff6edbae67",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_001_002",
+    "source_key": "ex1",
+    "isolated_id": 2102489,
+    "formal_id": 2102489,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "4d768de2483b2f4d5c5ad5dda49fac30065e6a680fe9a59fe55361f058ce161d",
+    "solution_sha256": "57848e3deaef2638a8a133bba9b8426333096a5b9acaa7cacbf67e7b6eec3734",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_003",
+    "source_key": "pr2",
+    "isolated_id": 2102495,
+    "formal_id": 2102495,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "a75caa6a14070db519433fe8830966780ff643fb8a1b39302e41e25d96ed222f",
+    "solution_sha256": "28ede0e54c13baee0a375c63aa8addf4686e950cbb2c643ae51e1279ad7f3b44",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_002_004",
+    "source_key": "ex2",
+    "isolated_id": 2102490,
+    "formal_id": 2102490,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "57036a7c1d47c0c780406d378e63c6ac9a4aa2016447cd184e7f57e5afcf45c9",
+    "solution_sha256": "e599ba1586214fbab1ed98462e0637c8a8e73168545fb4bdd4182b4749220d8e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_005",
+    "source_key": "pr3",
+    "isolated_id": 2102496,
+    "formal_id": 2102496,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "80940273c122efc0b9d3ba2cdd3fbdcdf6532cdda2b1e3c3dfdd90f1f2105de1",
+    "solution_sha256": "b34d96725014c70cc85903bc9b37305c71b4f386fe9699e92d8ddf4f6dd02a21",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_003_006",
+    "source_key": "ex3",
+    "isolated_id": 2102491,
+    "formal_id": 2102491,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "b9d92ded9b2e1e0cdcdba9b7bc13036e9007b6569d17c590431608d3b19bd7ca",
+    "solution_sha256": "9ed59f2dd101fe2a601d0868f20c0029c1db2f4285826027f6a1c5ee99db6676",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_007",
+    "source_key": "pr4",
+    "isolated_id": 2102497,
+    "formal_id": 2102497,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "d3db0afab82ac12b3557a94dabb3efdab01f2f84d7118e43060cc2070dc88a37",
+    "solution_sha256": "7de9cef287f6a78ea4f59360bb6e42c6e325cc54cf8d58a0d8838dcc0832f30e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_004_008",
+    "source_key": "ex4",
+    "isolated_id": 2102492,
+    "formal_id": 2102492,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "9fa01ca8230b08c593826f1dce1266126bc907275b239d5887a98b0125cd7306",
+    "solution_sha256": "5b563db0ef980c3a5ee5f619664f7557c178f8467d5c99cb0ff2b45316d9323b",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_009",
+    "source_key": "pr5",
+    "isolated_id": 2102498,
+    "formal_id": 2102498,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "700518135a7d0a211d289f4c217deb5e91db9c8fa1f831cb774ecd18ccbf297f",
+    "solution_sha256": "ad064409e5b2f01a5a18ce7fb35fe434ca23a39b7165256f7162e17813eb6b0d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_005_010",
+    "source_key": "ex5",
+    "isolated_id": 2102493,
+    "formal_id": 2102493,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "1b26d151684becc62a7cba5aca01234a785d0b26fcc0e25f2e7eb0249d79d08a",
+    "solution_sha256": "2d3f7e4fce2f8984542930809fc2ddf8c27fb3588af8b385c433f7514c5b7eb2",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_011",
+    "source_key": "pr6",
+    "isolated_id": 2102499,
+    "formal_id": 2102499,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "66cf9f90b333a5173f5012023deb12726b20463062acbab7f9d184a49c406ec6",
+    "solution_sha256": "f1d4f42c30ac28ea27807a1852369f7f880f488d2e43b184516d7b2dbc4bbcc9",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_006_012",
+    "source_key": "ex6",
+    "isolated_id": 2102506,
+    "formal_id": 2102506,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "c9ae3103202dcaf6448e36822595674804f09ceabf01ad8ed64c3a909bfab47f",
+    "solution_sha256": "c0a5b250bfa9bbf4e8b06d216015161b346acf4ba9ce4d5fee333fe094a19fa0",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_013",
+    "source_key": "pr7",
+    "isolated_id": 2102509,
+    "formal_id": 2102509,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "aa09e2df648a1cfa5bc49f5d96432880d1fde18a7357ad3a42025c88f6e0183a",
+    "solution_sha256": "e3d0e2612358a0e5e397f7beb19c4461add57e73153ac7137c09bd94081177ff",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_007_014",
+    "source_key": "ex7",
+    "isolated_id": 2102507,
+    "formal_id": 2102507,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "3cf64e289a324e9894fdd2862444e257ba7ac2a7f3f067a62e0245522d6cb208",
+    "solution_sha256": "ba331722aeb140dffecd8d22da93f6ed623ca03fb6bed71857d040a8848d98dd",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_015",
+    "source_key": "pr8",
+    "isolated_id": 2102510,
+    "formal_id": 2102510,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "6f12c6fe891458c5cc140f2ee6416c5e05c7f51e5f6fc44b897062fb0446e782",
+    "solution_sha256": "a90ff29cba3709558f61f6a03be711ecda9fd60529265ef3b5fedb74f4e9eb92",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_008_016",
+    "source_key": "ex8",
+    "isolated_id": 2102508,
+    "formal_id": 2102508,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "0bcda321b816fd175c6fa6ecc998894eef6b6642a43379cdfb7fa2facd1e6fdd",
+    "solution_sha256": "50c752e6160549254f3797a31672714c15b28b132c1ddb2d41a0d9fb92df1baf",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_017",
+    "source_key": "pr9",
+    "isolated_id": 2102511,
+    "formal_id": 2102511,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "7e01992d765f585f21526fa13da45ebd7057e708905baa786819088a3729c24a",
+    "solution_sha256": "c1b0a8b9844757b199e6e7db431a00a2c53db70df78e19735fcc03e1e4487095",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_009_018",
+    "source_key": "ex9",
+    "isolated_id": 2102516,
+    "formal_id": 2102516,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "348709535da66150d65ab9c2857538c5ea6b54395cff9dc40bb5d032c32b3b4b",
+    "solution_sha256": "7202537a091eb459247d3259ca28a8266eb65d421f8b1ad2afe77a3fc16a9e07",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_019",
+    "source_key": "pr10",
+    "isolated_id": 2102520,
+    "formal_id": 2102520,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "dbb3e3d22ef869764f900a01bb25d7d91c054a4734b2ec7ea9c4264506b03145",
+    "solution_sha256": "ffb0c9565146a4e40c38b3ad2cf60ed7aedf81afd2bcc286dfe25b44a35d58f2",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_020",
+    "source_key": "pr11",
+    "isolated_id": 2102521,
+    "formal_id": 2102521,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "adb54f1f5a69a82e910bc7a5d2ea5d50d5229fecb9caba413fc012fdcb8a8900",
+    "solution_sha256": "d8dab46cf3c1a90fb414053712e2ccec46667f9e9a4bda9c9e74f3489bbadf5f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_010_021",
+    "source_key": "ex10",
+    "isolated_id": 2102517,
+    "formal_id": 2102517,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "a4a93940ecdfd0eedd540a90b7b6e3ea1ffdfd1c0efc955e7e732e7a50c55f7c",
+    "solution_sha256": "c4ab7003098b581af3fa4608646d77d11fc480d260b6e7dacd508874f302a606",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_012_022",
+    "source_key": "pr12",
+    "isolated_id": 2102522,
+    "formal_id": 2102522,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "e1c3bda4425d8ae5bf833d8618332c2907983028e340c6c63e0502a29ca0d469",
+    "solution_sha256": "f5a70b85d0e6e95cf5bee6585356347de21234288d1338c87337d16ed8923316",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_011_023",
+    "source_key": "ex11",
+    "isolated_id": 2102518,
+    "formal_id": 2102518,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "a0026597968599841b48f50a41ae6f2c3ce1a01b208cc9af3e96af9a4649bb7c",
+    "solution_sha256": "7e8224749f4944a3a3f7736dd2f437ffbaf50e2690af92655ab806ca7ac16753",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_013_024",
+    "source_key": "pr13",
+    "isolated_id": 2102523,
+    "formal_id": 2102523,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "07981c74e287cac0f9f926ff653b5c36a1ca3d23aba40acfc2e230cb63e515d4",
+    "solution_sha256": "0ba6de485e83a3dd4c2b9d1d64646cecc0e77dd03c008adde3423483df63be62",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_012_025",
+    "source_key": "ex12",
+    "isolated_id": 2102519,
+    "formal_id": 2102519,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "6a1a15e252bfb19f0db78df3872c7eca5c2a7726f9ae27c259c9713b9f0c70ba",
+    "solution_sha256": "b624b0a9280daf87b17f2cc19bb7e50bbe4589c01a9d93e96c429a3bfbc77801",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_014_026",
+    "source_key": "pr14",
+    "isolated_id": 2102524,
+    "formal_id": 2102524,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "0f77ef5c71d1179e7688d6668b879fdd247ff0515bb42a114e2133ed38f99569",
+    "solution_sha256": "16257b7e6a20a83cf526608abdf1e5459faad19b43d975d32469a435f1696e6e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_013_027",
+    "source_key": "ex13",
+    "isolated_id": 2102530,
+    "formal_id": 2102532,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "45bc8fa2d5a52fd3a23a73f5ff82b0a43b1180038e00f1ec0f75d57b001a43da",
+    "solution_sha256": "325b66db541b61e17ca968883ff6a613e2cd8265db73f860d1d086a7934290fa",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_015_028",
+    "source_key": "pr15",
+    "isolated_id": 2102533,
+    "formal_id": 2102535,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "dc8b804159275da31f6089352d602d435722a388a19b674cf8d67d4478a8c110",
+    "solution_sha256": "2104127dcf919c7ebe03cc11808b01c9a1ee3069350c24666353c2e97f7d469f",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_014_029",
+    "source_key": "ex14",
+    "isolated_id": 2102531,
+    "formal_id": 2102533,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "6d5aca7edc0ea5ea0ddacba7253af03d428b3e3bb5f4432e42e62298e45bc5c6",
+    "solution_sha256": "02ecfd85361ad43f90e9f8f35202588a0205368141e6e08c7f79cd1a1b7183e5",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_016_030",
+    "source_key": "pr16",
+    "isolated_id": 2102534,
+    "formal_id": 2102536,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "66c4996fae22ac93ae2cc39b1e4a5377c26ef582bca95e49540a4ddd18424eca",
+    "solution_sha256": "d9127c4aa0c9985e7f303c6a47a37318a7948d26826c6d5c12d1b0b443a1b1de",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_015_031",
+    "source_key": "ex15",
+    "isolated_id": 2102532,
+    "formal_id": 2102534,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "aaca24a715361e12e36a3c5457a7d31ec7eb806b1c2d37e7bf0315ebee92201f",
+    "solution_sha256": "f8db268a22de518718d5e51151c56d6d5e15acaae5165a6233a8bfd2940ae194",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_017_032",
+    "source_key": "pr17",
+    "isolated_id": 2102535,
+    "formal_id": 2102537,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "60c7ce0e2438d3b918aeacd6c3dcf702031c8f016c29007fd80a6c9d40310f76",
+    "solution_sha256": "5003740d90c2ea5cd702cb8beae7066d71e18089c0549013e92e68c805703146",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_016_033",
+    "source_key": "ex16",
+    "isolated_id": 2102541,
+    "formal_id": 2102541,
+    "skill_id": "gh_NewtonsMethod",
+    "stem_sha256": "a63ac23ed48b6d584867f05def8e5cbea39c3852b404bce10431242afae6cb65",
+    "solution_sha256": "4ff3a00916cd342fb02cdba99dff0652cea36a7e163808ec13d42f2759cb5e3b",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_018_034",
+    "source_key": "pr18",
+    "isolated_id": 2102542,
+    "formal_id": 2102542,
+    "skill_id": "gh_NewtonsMethod",
+    "stem_sha256": "6ba6ca455b2d9fcc2361bbdef96df5d65eb9ca7ce6874e159697733c8d5f25da",
+    "solution_sha256": "9c2e43a5e9244c925d42505051f366283895c9b235f668bba290188db6ff490c",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_035",
+    "source_key": "tf1",
+    "isolated_id": 2102500,
+    "formal_id": 2102500,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "494b1a9ffc36f927d869d02dd98c3b008b3fad71ffcffc91dcd9f535b6c28ff7",
+    "solution_sha256": "fc3bba6ff2f29a471ce8d0a2eddd5bc64fb7222c64864f5bd2811f3556e9f6ba",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_036",
+    "source_key": "tf2",
+    "isolated_id": 2102501,
+    "formal_id": 2102501,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "dd3d583b55673434353772c65c0289093b5bfacec6c8245d2a0838e603e27575",
+    "solution_sha256": "c5af0ab72a6223a32861ec6cea7f5db6ee11c41defc41bebb6d7d480e882b460",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
+    "source_key": "tf3",
+    "isolated_id": 2102512,
+    "formal_id": 2102512,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "9a074d6858f5a3a12eb9743dd534d8e0480f07aabe19c2e56ac8890c8ffaf1b2",
+    "solution_sha256": "78341c40cb15ee2a7808f56d859585e41f89287cfc83f9900cb1ff36bfb17ae4",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
+    "source_key": "tf4",
+    "isolated_id": 2102525,
+    "formal_id": 2102525,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "ebc73860ad7d0c1826aa3ea393b22b3e738a8c6d25d5badac1ee3e6310bdd815",
+    "solution_sha256": "dcdd0bbb91344ed2bc6781267032985f24151d0613b531e148cb421c1977d032",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
+    "source_key": "tf5",
+    "isolated_id": 2102536,
+    "formal_id": 2102538,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "3a213e02a401aba5e99941b993c1364c1e609db2e8166d75a5bcc5c728fef6e9",
+    "solution_sha256": "a8401ecb6ca964280dcc439fb16411b0624558c78e4224385c7de64a6eb854d3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_040",
+    "source_key": "basic1",
+    "isolated_id": 2102502,
+    "formal_id": 2102502,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "19c799b6ba40acbb6645c6c77ab3fe19036b9187f3752b723fddba791ad33a6a",
+    "solution_sha256": "c3496428e8699b5fe6b739cdb422dea97ef615a7e00170d75eba6130f25f2d72",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_041",
+    "source_key": "basic2",
+    "isolated_id": 2102503,
+    "formal_id": 2102503,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "32a6bdbe10150010d2c721391d56291ff5a8f040d7bde289e574631653da0552",
+    "solution_sha256": "f9684c96c26406024b995b05f883fd3fb7c443682e84e2f06d059b0fe482a8d1",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_042",
+    "source_key": "basic3",
+    "isolated_id": 2102513,
+    "formal_id": 2102513,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "c06c687a4d3c368cd033e2932fd92b5961479b8834a516b099a0f18a09ade11d",
+    "solution_sha256": "b1060144ff8096d83851070b3687ebcbfd1cfc41ddb2991f0f947894a927d695",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_004_043",
+    "source_key": "basic4",
+    "isolated_id": 2102514,
+    "formal_id": 2102514,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "bf8837d61fc1168baf3c0ca3c62fcf9e98e4e8af0d5051a62e68e91d3ec3f199",
+    "solution_sha256": "71fb7ba6f9833596074a2c5bbe6767ea328283e94018fef24582600c510e4fd5",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_005_044",
+    "source_key": "basic5",
+    "isolated_id": 2102515,
+    "formal_id": 2102515,
+    "skill_id": "gh_RootsOfQuadraticEquations",
+    "stem_sha256": "1df8ba11281bdeb8971af12bbdda641c65163efb56b6b7219efac1eebd19bfc5",
+    "solution_sha256": "7b003bb60f58ac702e275772d4df022c6889c32bd84d81506140bbc8cf70865d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_006_045",
+    "source_key": "basic6",
+    "isolated_id": 2102526,
+    "formal_id": 2102526,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "eb54e354490d16afd86e280d32134b34989228048a1bf00c4937b4116779f37e",
+    "solution_sha256": "c023dab1b12b38386f80c2de738e5d2b5bd42eb6a239a28a74b3673184164114",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_007_046",
+    "source_key": "basic7",
+    "isolated_id": 2102527,
+    "formal_id": 2102527,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "65e32bc12942baf67c3986d5fb0c6ecbecf6d36c3f23d6eaf3cb283da6c97542",
+    "solution_sha256": "8084332baded21d371dc2a8f567f7d38afac9f0fc404323ef7c66ba500ee0154",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_008_047",
+    "source_key": "basic8",
+    "isolated_id": 2102528,
+    "formal_id": 2102528,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "2476eeda5a5563b17d5a57a4b174a5222db587a9cca3ff978cd3bdcd8f37f383",
+    "solution_sha256": "0120809ce149fe9d2113c8a88f05bdd305e3f96b0c9a671d078de70ec480502a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_009_048",
+    "source_key": "basic9",
+    "isolated_id": 2102537,
+    "formal_id": 2102539,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "594975fe1742cafb7f3602fcb8d3be2f526dbb51ccc63abafd073741f1182cbb",
+    "solution_sha256": "15ea38bf042aec5d66d85bfcfa6e869675e8378182867c8208cd473eba532db6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_010_049",
+    "source_key": "basic10",
+    "isolated_id": 2102538,
+    "formal_id": 2102540,
+    "skill_id": "gh_IntermediateValueTheoremForRoots",
+    "stem_sha256": "42457d41d75bb41fa5d709bec2fe660aa0092d08ce5785adf3457cf7fb1c7736",
+    "solution_sha256": "2d2c1d23a62ad76470094b2181eff89065d27ed938f68973325975a7710ce775",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_011_050",
+    "source_key": "basic11",
+    "isolated_id": 2102539,
+    "formal_id": 2102529,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "15b47d7fee4ca80fa3e0b1d25c7acc0986f62ebe453a0c4598729be7528f9aa9",
+    "solution_sha256": "f9bf1ac9c5f15d6f7bc2adaf98da741b0f1d926f46e91b6b2fbb86956b641ffe",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_051",
+    "source_key": "adv12",
+    "isolated_id": 2102504,
+    "formal_id": 2102504,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "04afb23b6b0d412c8a36025b0f5eaa98486eaa3c815efb4d1be9e4a6ad1d63e0",
+    "solution_sha256": "43b57eea1e8018dd33689c2f78829f0b89176acb1469bfa5d7e265e8810bfe94",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_052",
+    "source_key": "adv13",
+    "isolated_id": 2102505,
+    "formal_id": 2102505,
+    "skill_id": "gh_ComplexNumbers",
+    "stem_sha256": "7dba3b1e0aa54604afa065f5a051e7ceb460f8d557169467ffc02b59df3917fd",
+    "solution_sha256": "bceeeb491ac66788aba9d977fdf33b22798de0e9b8e097b1d6f743d6516fdaa3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_053",
+    "source_key": "adv14",
+    "isolated_id": 2102529,
+    "formal_id": 2102530,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "61164bb1fed6cab27b465537294c2683841c511f21b657d6265ce58a8517e163",
+    "solution_sha256": "3ab5929207b9bc5cad170288fc75be8898a4f56e140437153ceb901957a01834",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_015_054",
+    "source_key": "adv15",
+    "isolated_id": 2102540,
+    "formal_id": 2102531,
+    "skill_id": "gh_RootsOfNthDegreeEquations",
+    "stem_sha256": "69efc7e51a0e8932b4c9986ecdb0d9d357badee56ea54f255f1ae4894f920775",
+    "solution_sha256": "389866b3e02e7e476f299d584ba2f5148672ef4f808e649c096ea341ea241444",
+    "figure_sha256": []
+  }
+]

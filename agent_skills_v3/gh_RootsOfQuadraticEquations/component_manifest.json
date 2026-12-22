@@ -1,0 +1,117 @@
+{
+  "skill_id": "gh_RootsOfQuadraticEquations",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 10,
+  "components": [
+    {
+      "component_id": "src_2102506",
+      "textbook_example_id": 2102506,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_quadratic_complex_roots",
+      "domain_operation": "elective_a2_u03_quadratic_complex_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102506/generate.py"
+    },
+    {
+      "component_id": "src_2102509",
+      "textbook_example_id": 2102509,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_quadratic_complex_roots",
+      "domain_operation": "elective_a2_u03_quadratic_complex_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102509/generate.py"
+    },
+    {
+      "component_id": "src_2102507",
+      "textbook_example_id": 2102507,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_quadratic_real_discriminant",
+      "domain_operation": "elective_a2_u03_quadratic_real_discriminant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102507/generate.py"
+    },
+    {
+      "component_id": "src_2102510",
+      "textbook_example_id": 2102510,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_quadratic_nonreal_discriminant",
+      "domain_operation": "elective_a2_u03_quadratic_nonreal_discriminant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102510/generate.py"
+    },
+    {
+      "component_id": "src_2102508",
+      "textbook_example_id": 2102508,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_vieta_reciprocal",
+      "domain_operation": "elective_a2_u03_vieta_reciprocal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102508/generate.py"
+    },
+    {
+      "component_id": "src_2102511",
+      "textbook_example_id": 2102511,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_vieta_ratio",
+      "domain_operation": "elective_a2_u03_vieta_ratio",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102511/generate.py"
+    },
+    {
+      "component_id": "src_2102512",
+      "textbook_example_id": 2102512,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_tf3",
+      "domain_operation": "elective_a2_u03_tf3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102512/generate.py"
+    },
+    {
+      "component_id": "src_2102513",
+      "textbook_example_id": 2102513,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic3",
+      "domain_operation": "elective_a2_u03_basic3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102513/generate.py"
+    },
+    {
+      "component_id": "src_2102514",
+      "textbook_example_id": 2102514,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic4",
+      "domain_operation": "elective_a2_u03_basic4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102514/generate.py"
+    },
+    {
+      "component_id": "src_2102515",
+      "textbook_example_id": 2102515,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic5",
+      "domain_operation": "elective_a2_u03_basic5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102515/generate.py"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   "chapter": "單元3 複數與多項式方程式",
   "section": "3.複數與多項式方程式",
   "publisher_key": "longteng",
-  "stage1_snapshot_sha256": "7714137090cc93f9095e640041d25cdc10d920011cd7bff4dddef28f3433c938",
+  "stage1_snapshot_sha256": "1ffbf63a5f6cee8434039c539965bcdf31d83a775a11d47eae70e31300a77a6d",
   "docx_sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
   "pdf_sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
   "stage1_commit": "isolated source review on 6109960e",
@@ -588,8 +588,8 @@
       "solution_sha256": "16257b7e6a20a83cf526608abdf1e5459faad19b43d975d32469a435f1696e6e",
       "database_answer_empty": true
     },
-    "2102530": {
-      "id": 2102530,
+    "2102532": {
+      "id": 2102532,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 27,
       "anchor_id": "general_elective_math_a_lower_section_example_013_027",
@@ -610,8 +610,8 @@
       "solution_sha256": "325b66db541b61e17ca968883ff6a613e2cd8265db73f860d1d086a7934290fa",
       "database_answer_empty": true
     },
-    "2102533": {
-      "id": 2102533,
+    "2102535": {
+      "id": 2102535,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 28,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_015_028",
@@ -632,8 +632,8 @@
       "solution_sha256": "2104127dcf919c7ebe03cc11808b01c9a1ee3069350c24666353c2e97f7d469f",
       "database_answer_empty": true
     },
-    "2102531": {
-      "id": 2102531,
+    "2102533": {
+      "id": 2102533,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 29,
       "anchor_id": "general_elective_math_a_lower_section_example_014_029",
@@ -654,8 +654,8 @@
       "solution_sha256": "02ecfd85361ad43f90e9f8f35202588a0205368141e6e08c7f79cd1a1b7183e5",
       "database_answer_empty": true
     },
-    "2102534": {
-      "id": 2102534,
+    "2102536": {
+      "id": 2102536,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 30,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_016_030",
@@ -676,8 +676,8 @@
       "solution_sha256": "d9127c4aa0c9985e7f303c6a47a37318a7948d26826c6d5c12d1b0b443a1b1de",
       "database_answer_empty": true
     },
-    "2102532": {
-      "id": 2102532,
+    "2102534": {
+      "id": 2102534,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 31,
       "anchor_id": "general_elective_math_a_lower_section_example_015_031",
@@ -698,8 +698,8 @@
       "solution_sha256": "f8db268a22de518718d5e51151c56d6d5e15acaae5165a6233a8bfd2940ae194",
       "database_answer_empty": true
     },
-    "2102535": {
-      "id": 2102535,
+    "2102537": {
+      "id": 2102537,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_lower_section_in_class_practice_017_032",
@@ -852,8 +852,8 @@
       "solution_sha256": "dcdd0bbb91344ed2bc6781267032985f24151d0613b531e148cb421c1977d032",
       "database_answer_empty": true
     },
-    "2102536": {
-      "id": 2102536,
+    "2102538": {
+      "id": 2102538,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 39,
       "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
@@ -1050,8 +1050,8 @@
       "solution_sha256": "0120809ce149fe9d2113c8a88f05bdd305e3f96b0c9a671d078de70ec480502a",
       "database_answer_empty": true
     },
-    "2102537": {
-      "id": 2102537,
+    "2102539": {
+      "id": 2102539,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 48,
       "anchor_id": "general_elective_math_a_lower_section_exercise_009_048",
@@ -1072,8 +1072,8 @@
       "solution_sha256": "15ea38bf042aec5d66d85bfcfa6e869675e8378182867c8208cd473eba532db6",
       "database_answer_empty": true
     },
-    "2102538": {
-      "id": 2102538,
+    "2102540": {
+      "id": 2102540,
       "skill_id": "gh_IntermediateValueTheoremForRoots",
       "source_order": 49,
       "anchor_id": "general_elective_math_a_lower_section_exercise_010_049",
@@ -1094,8 +1094,8 @@
       "solution_sha256": "2d2c1d23a62ad76470094b2181eff89065d27ed938f68973325975a7710ce775",
       "database_answer_empty": true
     },
-    "2102539": {
-      "id": 2102539,
+    "2102529": {
+      "id": 2102529,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_order": 50,
       "anchor_id": "general_elective_math_a_lower_section_exercise_011_050",
@@ -1160,8 +1160,8 @@
       "solution_sha256": "bceeeb491ac66788aba9d977fdf33b22798de0e9b8e097b1d6f743d6516fdaa3",
       "database_answer_empty": true
     },
-    "2102529": {
-      "id": 2102529,
+    "2102530": {
+      "id": 2102530,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_order": 53,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_053",
@@ -1182,8 +1182,8 @@
       "solution_sha256": "3ab5929207b9bc5cad170288fc75be8898a4f56e140437153ceb901957a01834",
       "database_answer_empty": true
     },
-    "2102540": {
-      "id": 2102540,
+    "2102531": {
+      "id": 2102531,
       "skill_id": "gh_RootsOfNthDegreeEquations",
       "source_order": 54,
       "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_015_054",

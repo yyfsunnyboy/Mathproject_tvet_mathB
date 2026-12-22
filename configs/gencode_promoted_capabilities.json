@@ -11312,6 +11312,998 @@
         }
       }
     },
+    "general_high.elective_a2_complex_polynomial_roots": {
+      "approved_by": "admin",
+      "bundle_sha256": "3fbc06522ecf531d3ed10268fe2c995010e3019e952cf51fdd7492ab8eec49d0",
+      "capabilities": [
+        "elective_a2_u03_adv12",
+        "elective_a2_u03_adv13",
+        "elective_a2_u03_adv14",
+        "elective_a2_u03_adv15",
+        "elective_a2_u03_basic1",
+        "elective_a2_u03_basic10",
+        "elective_a2_u03_basic11",
+        "elective_a2_u03_basic2",
+        "elective_a2_u03_basic3",
+        "elective_a2_u03_basic4",
+        "elective_a2_u03_basic5",
+        "elective_a2_u03_basic6",
+        "elective_a2_u03_basic7",
+        "elective_a2_u03_basic8",
+        "elective_a2_u03_basic9",
+        "elective_a2_u03_complex_arithmetic",
+        "elective_a2_u03_complex_division",
+        "elective_a2_u03_complex_equality",
+        "elective_a2_u03_complex_real_imaginary",
+        "elective_a2_u03_cubic_conjugate_parameters",
+        "elective_a2_u03_cubic_conjugate_roots",
+        "elective_a2_u03_cubic_distinct_root_count",
+        "elective_a2_u03_cubic_given_real_root",
+        "elective_a2_u03_cubic_three_distinct_real_roots",
+        "elective_a2_u03_factored_multiple_roots",
+        "elective_a2_u03_imaginary_power_sequence",
+        "elective_a2_u03_imaginary_power_sum",
+        "elective_a2_u03_imaginary_square_root",
+        "elective_a2_u03_ivt_integer_brackets",
+        "elective_a2_u03_ivt_known_root_integer_roots",
+        "elective_a2_u03_ivt_three_integer_roots",
+        "elective_a2_u03_newton_cube_root",
+        "elective_a2_u03_newton_cubic_linear",
+        "elective_a2_u03_polynomial_root_properties_cubic",
+        "elective_a2_u03_polynomial_root_properties_quintic",
+        "elective_a2_u03_quadratic_complex_roots",
+        "elective_a2_u03_quadratic_nonreal_discriminant",
+        "elective_a2_u03_quadratic_real_discriminant",
+        "elective_a2_u03_quartic_given_complex_root",
+        "elective_a2_u03_quartic_given_complex_root_parameters",
+        "elective_a2_u03_tf1",
+        "elective_a2_u03_tf2",
+        "elective_a2_u03_tf3",
+        "elective_a2_u03_tf4",
+        "elective_a2_u03_tf5",
+        "elective_a2_u03_vieta_ratio",
+        "elective_a2_u03_vieta_reciprocal"
+      ],
+      "domain_module": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "elective_a2_u03_adv12": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_adv12"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_adv13": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_adv13"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_adv14": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_adv14"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_adv15": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_adv15"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic1": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic10": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic10"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic11": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic11"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic2": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic3": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic4": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic5": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic6": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic6"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic7": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic7"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic8": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic8"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_basic9": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_basic9"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_complex_arithmetic": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_complex_arithmetic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_complex_division": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_complex_division"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_complex_equality": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_complex_equality"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_complex_real_imaginary": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_complex_real_imaginary"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_cubic_conjugate_parameters": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_cubic_conjugate_parameters"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_cubic_conjugate_roots": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_cubic_conjugate_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_cubic_distinct_root_count": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_cubic_distinct_root_count"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_cubic_given_real_root": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_cubic_given_real_root"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_cubic_three_distinct_real_roots": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_cubic_three_distinct_real_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_factored_multiple_roots": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_factored_multiple_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_imaginary_power_sequence": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_imaginary_power_sequence"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_imaginary_power_sum": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_imaginary_power_sum"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_imaginary_square_root": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_imaginary_square_root"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_ivt_integer_brackets": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_ivt_integer_brackets"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_ivt_known_root_integer_roots": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_ivt_known_root_integer_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_ivt_three_integer_roots": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_ivt_three_integer_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_newton_cube_root": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_newton_cube_root"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_newton_cubic_linear": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_newton_cubic_linear"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_polynomial_root_properties_cubic": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_polynomial_root_properties_cubic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_polynomial_root_properties_quintic": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_polynomial_root_properties_quintic"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_quadratic_complex_roots": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_quadratic_complex_roots"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_quadratic_nonreal_discriminant": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_quadratic_nonreal_discriminant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_quadratic_real_discriminant": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_quadratic_real_discriminant"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_quartic_given_complex_root": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_quartic_given_complex_root"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_quartic_given_complex_root_parameters": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_quartic_given_complex_root_parameters"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_tf1": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_tf1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_tf2": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_tf2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_tf3": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_tf3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_tf4": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_tf4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_tf5": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_tf5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_vieta_ratio": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_vieta_ratio"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u03_vieta_reciprocal": {
+          "checker_keys": [
+            "elective_a2_u03_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u03_vieta_reciprocal"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/binding.py": "646554b91bed164cda8c2db0dac253390b7dcffcc144a80bdb23ff497cb8a453",
+        "candidates/checkers.py": "ea3c358e62853cee12ca64018996ae4206daef906517854f1bce372890ec3a6b",
+        "candidates/source_contracts.py": "b297814a0717ea8421c4b33397ea09420aea78b41cad6f364afa5de3cb8dc8bd",
+        "domain.py": "0729a39067f9efffb5f273c35bfe23e42a3c70d28512d14eab7a8d0aa2964861",
+        "verified-stage1.json": "1ffbf63a5f6cee8434039c539965bcdf31d83a775a11d47eae70e31300a77a6d",
+        "verified_source_pins.json": "e73aa97aac8529d4059a16cad5a57a0907f5ba3d9dcdc7e974341dc95e690bf2"
+      },
+      "package_import": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots",
+      "package_name": "elective_a2_u03_complex_polynomial_roots",
+      "proposal_id": "elective_a2_u03_complex_polynomial_roots",
+      "proposal_revision": "7c05ee978336339785519181cdaa471c14689f6177cf6ccfe295afd8d67971c2",
+      "registry_revision": "promoted-3fbc06522ecf",
+      "skill_bindings": {
+        "gh_ComplexNumbers": {
+          "allowed_operations": [
+            "elective_a2_u03_imaginary_square_root",
+            "elective_a2_u03_complex_real_imaginary",
+            "elective_a2_u03_complex_equality",
+            "elective_a2_u03_complex_arithmetic",
+            "elective_a2_u03_imaginary_power_sequence",
+            "elective_a2_u03_imaginary_power_sum",
+            "elective_a2_u03_complex_division",
+            "elective_a2_u03_tf1",
+            "elective_a2_u03_tf2",
+            "elective_a2_u03_basic1",
+            "elective_a2_u03_basic2",
+            "elective_a2_u03_adv12",
+            "elective_a2_u03_adv13"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_IntermediateValueTheoremForRoots": {
+          "allowed_operations": [
+            "elective_a2_u03_ivt_integer_brackets",
+            "elective_a2_u03_ivt_three_integer_roots",
+            "elective_a2_u03_ivt_known_root_integer_roots",
+            "elective_a2_u03_cubic_three_distinct_real_roots",
+            "elective_a2_u03_cubic_distinct_root_count",
+            "elective_a2_u03_tf5",
+            "elective_a2_u03_basic9",
+            "elective_a2_u03_basic10"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_NewtonsMethod": {
+          "allowed_operations": [
+            "elective_a2_u03_newton_cubic_linear",
+            "elective_a2_u03_newton_cube_root"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_RootsOfNthDegreeEquations": {
+          "allowed_operations": [
+            "elective_a2_u03_cubic_given_real_root",
+            "elective_a2_u03_factored_multiple_roots",
+            "elective_a2_u03_quartic_given_complex_root_parameters",
+            "elective_a2_u03_quartic_given_complex_root",
+            "elective_a2_u03_cubic_conjugate_parameters",
+            "elective_a2_u03_cubic_conjugate_roots",
+            "elective_a2_u03_polynomial_root_properties_cubic",
+            "elective_a2_u03_polynomial_root_properties_quintic",
+            "elective_a2_u03_tf4",
+            "elective_a2_u03_basic6",
+            "elective_a2_u03_basic7",
+            "elective_a2_u03_basic8",
+            "elective_a2_u03_basic11",
+            "elective_a2_u03_adv14",
+            "elective_a2_u03_adv15"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_RootsOfQuadraticEquations": {
+          "allowed_operations": [
+            "elective_a2_u03_quadratic_complex_roots",
+            "elective_a2_u03_quadratic_real_discriminant",
+            "elective_a2_u03_quadratic_nonreal_discriminant",
+            "elective_a2_u03_vieta_reciprocal",
+            "elective_a2_u03_vieta_ratio",
+            "elective_a2_u03_tf3",
+            "elective_a2_u03_basic3",
+            "elective_a2_u03_basic4",
+            "elective_a2_u03_basic5"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.elective_a2_discrete_random_variables": {
       "approved_by": "admin",
       "bundle_sha256": "7a39a025abefdec4b0735265a21a39bee5252e84a36e2d7ecadd2924506870ef",

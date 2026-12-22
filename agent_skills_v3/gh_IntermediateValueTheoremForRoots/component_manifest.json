@@ -1,0 +1,106 @@
+{
+  "skill_id": "gh_IntermediateValueTheoremForRoots",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 9,
+  "components": [
+    {
+      "component_id": "src_2102532",
+      "textbook_example_id": 2102532,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_ivt_integer_brackets",
+      "domain_operation": "elective_a2_u03_ivt_integer_brackets",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102532/generate.py"
+    },
+    {
+      "component_id": "src_2102535",
+      "textbook_example_id": 2102535,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_ivt_integer_brackets",
+      "domain_operation": "elective_a2_u03_ivt_integer_brackets",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102535/generate.py"
+    },
+    {
+      "component_id": "src_2102533",
+      "textbook_example_id": 2102533,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_ivt_three_integer_roots",
+      "domain_operation": "elective_a2_u03_ivt_three_integer_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102533/generate.py"
+    },
+    {
+      "component_id": "src_2102536",
+      "textbook_example_id": 2102536,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_ivt_known_root_integer_roots",
+      "domain_operation": "elective_a2_u03_ivt_known_root_integer_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102536/generate.py"
+    },
+    {
+      "component_id": "src_2102534",
+      "textbook_example_id": 2102534,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_cubic_three_distinct_real_roots",
+      "domain_operation": "elective_a2_u03_cubic_three_distinct_real_roots",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102534/generate.py"
+    },
+    {
+      "component_id": "src_2102537",
+      "textbook_example_id": 2102537,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_cubic_distinct_root_count",
+      "domain_operation": "elective_a2_u03_cubic_distinct_root_count",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102537/generate.py"
+    },
+    {
+      "component_id": "src_2102538",
+      "textbook_example_id": 2102538,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_tf5",
+      "domain_operation": "elective_a2_u03_tf5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102538/generate.py"
+    },
+    {
+      "component_id": "src_2102539",
+      "textbook_example_id": 2102539,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic9",
+      "domain_operation": "elective_a2_u03_basic9",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102539/generate.py"
+    },
+    {
+      "component_id": "src_2102540",
+      "textbook_example_id": 2102540,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u03_basic10",
+      "domain_operation": "elective_a2_u03_basic10",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102540/generate.py"
+    }
+  ]
+}

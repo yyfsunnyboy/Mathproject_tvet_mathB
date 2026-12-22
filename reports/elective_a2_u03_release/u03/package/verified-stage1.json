@@ -1,0 +1,1959 @@
+{
+  "curriculum": "general",
+  "publisher": "longteng",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元3 複數與多項式方程式",
+  "section": "3.複數與多項式方程式",
+  "source": {
+    "docx_sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+    "pdf_sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c"
+  },
+  "stage1_commit": "isolated source review on 6109960e",
+  "database_scope": "formal exact ID rebind from official V3 import, 54 verified sources",
+  "rows": [
+    {
+      "id": 2102494,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | dedupe=f8950dad55a733dd]",
+      "problem_type": "in_class_practice",
+      "problem_text": "以i表示下列各方程式的解。\n(1)\\(x ^ { 2 }=-3\\)。 (2)\\(x ^ { 2 } +4=0\\)。 (3)\\(x ^ { 2 }=-12\\)。",
+      "detailed_solution": "由 x²=-a 得 x=±√a i。(1) ±√3i；(2) ±2i；(3) ±2√3i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習1",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|1|1",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102489,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=fe43c768a48ea1ba]",
+      "problem_type": "textbook_example",
+      "problem_text": "求下列各複數的實部與虛部。\n(1)\\(1-2i\\)。 (2) 4。 (3) 3i。",
+      "detailed_solution": "按 a+bi 比較實部 a、虛部 b：(1)(1,-2)，(2)(4,0)，(3)(0,3)。",
+      "correct_answer": "",
+      "source_label": "例題1",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|1|2",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102495,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題1 | dedupe=c8fb9c63f23c6989]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求下列各複數的實部與虛部。\n(1)\\(\\sqrt[] { 2 }+3i\\)。 (2)\\(-\\sqrt[] { 5 }i\\)。 (3) 0。",
+      "detailed_solution": "按 a+bi 比較：(1)(√2,3)，(2)(0,-√5)，(3)(0,0)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習2",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|2|3",
+      "publisher": "longteng",
+      "linked_example": "例題1",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102490,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=f93f37303c068e16]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知實數 \\(a,\\ b\\) 滿足 \\(\\left ( { a-2 } \\right )+4i=1+2bi\\)，求 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "實部 a-2=1，虛部 4=2b，所以 a=3、b=2。",
+      "correct_answer": "",
+      "source_label": "例題2",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|2|4",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102496,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題2 | dedupe=56c98372482d768f]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知實數 \\(a,\\ b\\) 滿足 \\(\\left ( { a+b+4 } \\right )+\\left ( { a-2 } \\right )i=0\\)，求 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "實部 a+b+4=0，虛部 a-2=0，所以 (a,b)=(2,-6)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習3",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|3|5",
+      "publisher": "longteng",
+      "linked_example": "例題2",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102491,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=4bab2db25e3f49c2]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知複數 \\(z_{ 1 } =3+4i,\\ z_{ 2 } =5-3i\\)，求下列各式的值。\n(1)\\(z_{ 1 } +z_{ 2 }\\)。 (2)\\(z_{ 1 } -z_{ 2 }\\)。 (3)\\(z_{ 1 } z_{ 2 }\\)。",
+      "detailed_solution": "同類實、虛部相加減；乘法利用 i²=-1。(1)8+i；(2)-2+7i；(3)27+11i。",
+      "correct_answer": "",
+      "source_label": "例題3",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|3|6",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102497,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=ce890be58f78e5c9]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知複數 \\(z_{ 1 } =2+\\sqrt[] { 3 }i,\\ z_{ 2 } =2-\\sqrt[] { 3 }i\\)，求下列各式的值。\n(1)\\(z_{ 1 } +z_{ 2 }\\)。 (2)\\(z_{ 1 } -z_{ 2 }\\)。 (3)\\(z_{ 1 } z_{ 2 }\\)。",
+      "detailed_solution": "利用共軛：和4、差2√3i、積4+3=7。",
+      "correct_answer": "",
+      "source_label": "隨堂練習4",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|4|7",
+      "publisher": "longteng",
+      "linked_example": "例題3",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102492,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=25664aae6a309405]",
+      "problem_type": "textbook_example",
+      "problem_text": "(1)\t求 \\(i ^ { 1 } ,\\ i ^ { 2 } ,\\ \\ldots ,\\ i ^ { 8 }\\) 的值。\n(2)\t求 \\(i ^ { 1 } +i ^ { 2 } +\\cdots +i ^ { 8 }\\) 的值。",
+      "detailed_solution": "i 的四次方為1，故 i,-1,-i,1,i,-1,-i,1；每四項和0，八項和0。",
+      "correct_answer": "",
+      "source_label": "例題4",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|4|8",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102498,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=220a143afb61021c]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求下列各式的值。\n(1)\t\\(i ^ { 50 }\\)。\n(2)\t\\(i ^ { 10 } +i ^ { 11 } +i ^ { 12 } +i ^ { 13 } +i ^ { 14 } +i ^ { 15 }\\)。",
+      "detailed_solution": "i 的冪以4為週期。(1)i^50=-1；(2)從 i^10 起四項和0，餘 i^14+i^15=-1-i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習5",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|5|9",
+      "publisher": "longteng",
+      "linked_example": "例題4",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102493,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=76bbb4b1c704db41]",
+      "problem_type": "textbook_example",
+      "problem_text": "將下列各複數表示成 \\(a+bi\\)（其中 \\(a,\\ b\\) 為實數）的形式。\n(1)\\(\\frac { 1 } { 3+4i }\\)。 (2)\\(\\frac { 2+i } { 1-i }\\)。",
+      "detailed_solution": "分母乘共軛：(1)(3-4i)/25；(2)(1+3i)/2。",
+      "correct_answer": "",
+      "source_label": "例題5",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|5|10",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102499,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=2c91fc86a8ef5c1f]",
+      "problem_type": "in_class_practice",
+      "problem_text": "將下列各複數表示成 \\(a+bi\\)（其中 \\(a,\\ b\\) 為實數）的形式。\n(1)\\(\\frac { 1+3i } { -1+3i }\\)。 (2)\\(\\frac { 2+i } { i }\\)。",
+      "detailed_solution": "(1)乘(-1-3i)/(-1-3i) 得(8-6i)/10=4/5-3i/5；(2)除以 i 等於乘 -i，得1-2i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習6",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|6|11",
+      "publisher": "longteng",
+      "linked_example": "例題5",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102506,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=5ee89e0dc16f0c55]",
+      "problem_type": "textbook_example",
+      "problem_text": "解方程式 \\(x ^ { 2 } -2x+5=0\\)。",
+      "detailed_solution": "配方 (x-1)²=-4，故 x=1±2i。",
+      "correct_answer": "",
+      "source_label": "例題6",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|6|12",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102509,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=eed63fac845bdbec]",
+      "problem_type": "in_class_practice",
+      "problem_text": "解下列各方程式。\n(1)\\(x ^ { 2 } +x+1=0\\)。\n(2)\\(2x ^ { 2 } +2x+1=0\\)。",
+      "detailed_solution": "用二次公式：(1)x=(-1±√3i)/2；(2)x=(-1±i)/2。",
+      "correct_answer": "",
+      "source_label": "隨堂練習7",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|7|13",
+      "publisher": "longteng",
+      "linked_example": "例題6",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102507,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=9bc97b7eb368c05d]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知方程式 \\(x ^ { 2 } +kx+9=0\\) 有兩實根，求實數k的範圍。",
+      "detailed_solution": "判別式 k²-36≥0，所以 k≤-6 或 k≥6。",
+      "correct_answer": "",
+      "source_label": "例題7",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|7|14",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102510,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題7 | dedupe=a1dfa1710272d81b]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知方程式 \\(x ^ { 2 } +3x-k=0\\) 有兩共軛虛根，求實數k的範圍。",
+      "detailed_solution": "兩共軛虛根需判別式9+4k<0，故 k<-9/4。",
+      "correct_answer": "",
+      "source_label": "隨堂練習8",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|8|15",
+      "publisher": "longteng",
+      "linked_example": "例題7",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102508,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=3518cae3a0d673d4]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知 \\(\\alpha ,\\ \\beta\\) 為方程式 \\(2x ^ { 2 } +4x+5=0\\) 的兩根，求下列各式的值。\n(1)\\(\\alpha ^ { 2 } +\\beta ^ { 2 }\\)。 (2)\\(\\frac { 1 } { \\alpha }+\\frac { 1 } { \\beta }\\)。 (3)\\(\\alpha ^ { 3 } +\\beta ^ { 3 }\\)。",
+      "detailed_solution": "根和 s=-2、根積 p=5/2。平方和 s²-2p=-1；倒數和 s/p=-4/5；立方和 s³-3ps=7。",
+      "correct_answer": "",
+      "source_label": "例題8",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|8|16",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102511,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=65835ec60e2f81c7]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知 \\(\\alpha ,\\ \\beta\\) 為方程式 \\(x ^ { 2 } -4x+7=0\\) 的兩根，求下列各式的值。\n(1)\\(\\alpha ^ { 2 } +\\beta ^ { 2 }\\)。 (2)\\(\\frac { \\beta } { \\alpha }+\\frac { \\alpha } { \\beta }\\)。 (3)\\(\\alpha ^ { 3 } +\\beta ^ { 3 }\\)。",
+      "detailed_solution": "根和 s=4、根積 p=7。平方和=2；比值和=(s²-2p)/p=2/7；立方和=s³-3ps=-20。",
+      "correct_answer": "",
+      "source_label": "隨堂練習9",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|9|17",
+      "publisher": "longteng",
+      "linked_example": "例題8",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102516,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=ec82045563204a39]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知 \\(1\\) 為實係數方程式 \\(x ^ { 3 } -x ^ { 2 } -2x+a=0\\) 的一個根。\n(1)求a的值。 (2)求所有的根。",
+      "detailed_solution": "代 x=1 得 a=2。因式分解 (x-1)(x²-2)=0，根為 1、±√2。",
+      "correct_answer": "",
+      "source_label": "例題9",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|9|18",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102520,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=fd5c4bc2c94d34a8]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知 \\(-1\\) 為實係數方程式 \\(x ^ { 3 } +x ^ { 2 } +3x+a=0\\) 的一個根。\n(1)求a的值。 (2)求所有的根。",
+      "detailed_solution": "代 x=-1 得 a=3。分解 (x+1)(x²+3)=0，根為 -1、±√3i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習10",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|10|19",
+      "publisher": "longteng",
+      "linked_example": "例題9",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102521,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | dedupe=64084bf20dc36c73]",
+      "problem_type": "in_class_practice",
+      "problem_text": "解方程式 \\(\\left ( { x-1 } \\right )\\left ( { x+1 } \\right ) ^ { 2 } \\left ( { x ^ { 2 } +x-3 } \\right )=0\\)。",
+      "detailed_solution": "零積性質得 x=1、-1（重根）、(-1±√13)/2。相異根4個，按重數計5個。",
+      "correct_answer": "",
+      "source_label": "隨堂練習11",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|11|20",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102517,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=7a90f3274e39900e]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知 \\(1-3i\\) 為實係數方程式 \\(x ^ { 4 } -3x ^ { 3 } +6x ^ { 2 } +ax+b=0\\) 的一個根。\n(1)求a與b的值。 (2)求所有的根。",
+      "detailed_solution": "共軛根1±3i，因式 x²-2x+10；除式得 x²-x-6=(x-3)(x+2)。展開 a=2、b=-60；根1±3i、3、-2。",
+      "correct_answer": "",
+      "source_label": "例題10",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_example_010_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|10|21",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102522,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題10 | dedupe=7557524b8cc9c663]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知 \\(2+i\\) 為方程式 \\(x ^ { 4 } -5x ^ { 3 } +8x ^ { 2 } -x-5=0\\) 的一個根，求所有的根。",
+      "detailed_solution": "由共軛根2±i 可除以 x²-4x+5，商 x²-x-1。根2±i、(1±√5)/2。",
+      "correct_answer": "",
+      "source_label": "隨堂練習12",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_012_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|12|22",
+      "publisher": "longteng",
+      "linked_example": "例題10",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102518,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題11 [source_type=textbook_example | dedupe=8c84885dfa4c1934]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知 \\(a-i\\) 與 \\(1+bi\\)（其中a與b為實數，且 \\(b\\ne 0\\)）為實係數三次方程式\n\\(x ^ { 3 } +x ^ { 2 } +cx+d=0\\)\n的兩個根。\n(1)求a與b的值。 (2)求c與d的值。 (3)求所有的根。",
+      "detailed_solution": "三次實係數一對共軛，a=b=1；韋達根和=-1，第三根-3。展開(x²-2x+2)(x+3)，c=-4、d=6。",
+      "correct_answer": "",
+      "source_label": "例題11",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_example_011_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|11|23",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102523,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題11 | dedupe=e6df9d990e997137]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知 \\(a-i\\) 與 \\(2-bi\\)（其中a與b為實數，且 \\(b\\ne 0\\)）為實係數三次方程式\n\\(x ^ { 3 } -5x ^ { 2 } +9x+k=0\\)\n的兩個根，求所有的根。",
+      "detailed_solution": "一對共軛迫使 a=2,b=-1。根和5，第三根1，所有根2±i、1。",
+      "correct_answer": "",
+      "source_label": "隨堂練習13",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_013_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|13|24",
+      "publisher": "longteng",
+      "linked_example": "例題11",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102519,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題12 [source_type=textbook_example | dedupe=c2566204f158ab8f]",
+      "problem_type": "textbook_example",
+      "problem_text": "設 \\(f\\left ( { x } \\right )=0\\) 為實係數三次方程式，選出所有正確的選項。\n(1)方程式 \\(f\\left ( { x } \\right )=0\\) 一定有實根 (2)方程式 \\(f\\left ( { x } \\right )=0\\) 一定有虛根\n(3)方程式 \\(xf\\left ( { x } \\right )=3\\) 一定有實根　(4)若 \\(f\\left ( { 1+i } \\right )=0\\)，則 \\(f\\left ( { 2+2i } \\right )\\ne 0\\)。",
+      "detailed_solution": "選(1)(4)。奇次必有實根；三實根可能，(2)錯；f(x)=-x³ 時 xf(x)=-x⁴ 不可能=3，(3)錯；(4)若同時兩對共軛將至少四根。",
+      "correct_answer": "",
+      "source_label": "例題12",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_example_012_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|12|25",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102524,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習14 [source_type=in_class_practice | linked_example=例題12 | dedupe=2fabbdca56f5d6b2]",
+      "problem_type": "in_class_practice",
+      "problem_text": "設 \\(f\\left ( { x } \\right )=0\\) 為實係數五次方程式，選出所有正確的選項。\n(1)\t方程式 \\(f\\left ( { x } \\right )=0\\) 一定有實根\n(2)\t方程式 \\(f\\left ( { x } \\right )=0\\) 一定有虛根\n(3)\t方程式 \\(f\\left ( { x } \\right )=0\\) 一定沒有實根\n(4)\t方程式 \\(f\\left ( { x } \\right )=4\\) 一定有實根。",
+      "detailed_solution": "選(1)(4)。實係數奇次多項式與減4後仍為奇次，均必有實根；不必有虛根。",
+      "correct_answer": "",
+      "source_label": "隨堂練習14",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_014_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|14|26",
+      "publisher": "longteng",
+      "linked_example": "例題12",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102532,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題13 [source_type=textbook_example | dedupe=9ced6c8524c17eec]",
+      "problem_type": "textbook_example",
+      "problem_text": "試問方程式 \\(x ^ { 3 } -8x+1=0\\) 在哪些連續整數之間有實根？",
+      "detailed_solution": "代整數檢查符號。f(-3)<0、f(-2)>0；f(0)>0、f(1)<0；f(2)<0、f(3)>0。三實根分別在(-3,-2)、(0,1)、(2,3)。",
+      "correct_answer": "",
+      "source_label": "例題13",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_example_013_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|13|27",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102535,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習15 [source_type=in_class_practice | linked_example=例題13 | dedupe=2b4f5b57b74e9c87]",
+      "problem_type": "in_class_practice",
+      "problem_text": "試問方程式 \\(x ^ { 3 } +x ^ { 2 } -2x-1=0\\) 在哪些連續整數之間有實根？",
+      "detailed_solution": "代入 -2,-1,0,1,2，符號依序 −,+,−,−,+，故根位於(-2,-1)、(-1,0)、(1,2)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習15",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_015_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|15|28",
+      "publisher": "longteng",
+      "linked_example": "例題13",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102533,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題14 [source_type=textbook_example | dedupe=e280959de2e2002a]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知實係數多項式 \\(f\\left ( { x } \\right )=x ^ { 3 } +ax ^ { 2 } +bx+c\\) 滿足\n\\(f\\left ( { 0 } \\right ) < 0,\\ f\\left ( { \\sqrt[] { 2 } } \\right )>0,\\ f\\left ( { \\sqrt[] { 5 } } \\right ) < 0,\\ f\\left ( { \\sqrt[] { 10 } } \\right )>0\\)。\n又方程式 \\(f\\left ( { x } \\right )=0\\) 的三根均為整數，求 \\(a,\\ b,\\ c\\) 的值。",
+      "detailed_solution": "勘根定理及整數根限制，根分別1、2、3。展開(x-1)(x-2)(x-3)=x³-6x²+11x-6，故 a=-6,b=11,c=-6。",
+      "correct_answer": "",
+      "source_label": "例題14",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_example_014_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|14|29",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102536,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習16 [source_type=in_class_practice | linked_example=例題14 | dedupe=15a8056820dbd4e7]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知實係數多項式 \\(f\\left ( { x } \\right )=x ^ { 3 } +ax ^ { 2 } +bx-6\\) 滿足\n\\(f\\left ( { -1 } \\right )=0\\) 與 \\(f\\left ( { \\sqrt[] { 2 } } \\right )f\\left ( { \\sqrt[] { 5 } } \\right ) < 0\\)，\n且方程式 \\(f\\left ( { x } \\right )=0\\) 的三根均為整數，求 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "一根 -1，由 √2、√5 間異號及整數根得另一根2。根積6，第三根-3；根和-2得a=2，成對積和-5得b=-5。",
+      "correct_answer": "",
+      "source_label": "隨堂練習16",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_016_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|16|30",
+      "publisher": "longteng",
+      "linked_example": "例題14",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102534,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題15 [source_type=textbook_example | dedupe=ff8fd6fcc331d734]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知方程式 \\(x ^ { 3 } -3x ^ { 2 } -9x+k=0\\) 有三個相異實根，求實數k的範圍。",
+      "detailed_solution": "導數3(x-3)(x+1)，極大值 k+5（x=-1），極小值 k-27（x=3）；三相異實根須 k+5>0 且 k-27<0，故 -5<k<27。",
+      "correct_answer": "",
+      "source_label": "例題15",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_example_015_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|15|31",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102537,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習17 [source_type=in_class_practice | linked_example=例題15 | dedupe=7edfa7b05d4cc487]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求三次方程式 \\(x ^ { 3 } -6x ^ { 2 } +9x-4=0\\) 的相異實根個數。",
+      "detailed_solution": "分解(x-1)²(x-4)=0。相異實根2個（1與4），按重數計則3個。",
+      "correct_answer": "",
+      "source_label": "隨堂練習17",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_017_032",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|17|32",
+      "publisher": "longteng",
+      "linked_example": "例題15",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102541,
+      "skill_id": "gh_NewtonsMethod",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "例題16 [source_type=textbook_example | dedupe=e679c308b3dc0b4f]",
+      "problem_type": "textbook_example",
+      "problem_text": "試以牛頓法求方程式 \\(x ^ { 3 } +4x-8=0\\) 實根的近似值，並準確到小數點以下第四位（依教材取至指定位數，不四捨五入）。",
+      "detailed_solution": "牛頓法 a_{n+1}=a_n-(a_n³+4a_n-8)/(3a_n²+4)。a1=2 起，收斂至1.364655...；f(1.3646)<0<f(1.3647)，依教材取下界到第四位1.3646。",
+      "correct_answer": "",
+      "source_label": "例題16",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_lower_section_example_016_033",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|16|33",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102542,
+      "skill_id": "gh_NewtonsMethod",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "隨堂練習18 [source_type=in_class_practice | linked_example=例題16 | dedupe=9b1ff25097a53874]",
+      "problem_type": "in_class_practice",
+      "problem_text": "試以牛頓法求方程式 \\(x ^ { 3 } -2=0\\) 實根的近似值，並準確到小數點以下第三位（依教材取至指定位數，不四捨五入）。",
+      "detailed_solution": "牛頓法 a_{n+1}=(2a_n+2/a_n²)/3，收斂到 ∛2=1.259921...。依同例題取下界到第三位1.259。",
+      "correct_answer": "",
+      "source_label": "隨堂練習18",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_018_034",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|18|34",
+      "publisher": "longteng",
+      "linked_example": "例題16",
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102500,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 觀念澄清1 [source_type=chapter_exercise | dedupe=de0bcc70fe6640c5]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n\\(i ^ { 17 }=i\\)。",
+      "detailed_solution": "○。17除以4餘1，所以 i^17=i。",
+      "correct_answer": "",
+      "source_label": "3習題 觀念澄清1",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_035",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|1|35",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102501,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 觀念澄清2 [source_type=chapter_exercise | dedupe=441d26f2de717ac2]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n\\(\\sqrt[] { -3 }\\times \\sqrt[] { -5 }=\\sqrt[] { 15 }\\)。",
+      "detailed_solution": "×。√(-3)√(-5)=√3i√5i=-√15。",
+      "correct_answer": "",
+      "source_label": "3習題 觀念澄清2",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_036",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|2|36",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102512,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 觀念澄清3 [source_type=chapter_exercise | dedupe=a6f1c44a0426447e]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n若 \\(\\alpha ,\\ \\beta\\) 為 \\(x ^ { 2 } +2x+2=0\\) 之兩根，則 \\(\\alpha +\\beta =\\alpha \\beta\\)。",
+      "detailed_solution": "×。根和=-2，根積=2，不相等。",
+      "correct_answer": "",
+      "source_label": "3習題 觀念澄清3",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|3|37",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102525,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 觀念澄清4 [source_type=chapter_exercise | dedupe=d92a20c99f0d8510]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n若實係數多項式方程式有一根為 \\(2+i\\)，則必有另一根為 \\(-2+i\\)。",
+      "detailed_solution": "×。共軛根是2-i，而非-2+i。",
+      "correct_answer": "",
+      "source_label": "3習題 觀念澄清4",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|4|38",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102538,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 觀念澄清5 [source_type=chapter_exercise | dedupe=c6997fd3a2121991]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n若實係數多項式 \\(f\\left ( { x } \\right )\\) 滿足 \\(f\\left ( { 1 } \\right )f\\left ( { 2 } \\right ) < 0\\)，則 \\(f\\left ( { x } \\right )=0\\) 在區間 \\(\\left ( { 1,\\ 2 } \\right )\\) 內恰有一實根。",
+      "detailed_solution": "×。勘根定理只保證至少一根，可能有三根；不能推出恰一根。",
+      "correct_answer": "",
+      "source_label": "3習題 觀念澄清5",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|5|39",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102502,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題1 [source_type=basic_exercise | dedupe=fa9cfdc1df26eb95]",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知實數 \\(a,\\ b\\) 滿足 \\(\\left ( { 3+2i } \\right )a+\\left ( { 2-2i } \\right )b=17-2i\\)，求 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "實部3a+2b=17、虛部2a-2b=-2，解得 a=3,b=4。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題1",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_040",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|1|40",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102503,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題2 [source_type=basic_exercise | dedupe=04272b6ed9ace5b5]",
+      "problem_type": "basic_exercise",
+      "problem_text": "將下列複數化成 \\(a+bi\\)（其中 \\(a,\\ b\\) 為實數）的形式。\n(1)\\(\\left ( { 2-3i } \\right )-\\left ( { -3+5i } \\right )\\)。 (2)\\(\\frac { 2-i } { 1+i }\\)。 (3)\\(\\left ( { i ^ { 3 } +1 } \\right )\\left ( { i ^ { 6 } -i ^ { 3 } +1 } \\right )\\)。",
+      "detailed_solution": "(1)5-8i；(2)乘共軛得(1-3i)/2；(3)i³=-i、i⁶=-1，原式(1-i)i=1+i。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題2",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_041",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|2|41",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102513,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題3 [source_type=basic_exercise | dedupe=3866b57e78b386fd]",
+      "problem_type": "basic_exercise",
+      "problem_text": "解下列各方程式。\n(1)\\(x ^ { 2 } +7=0\\)。 (2)\\(x ^ { 2 } -2x+4=0\\)。",
+      "detailed_solution": "(1)x=±√7i；(2)(x-1)²=-3，x=1±√3i。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題3",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_042",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|3|42",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102514,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題4 [source_type=basic_exercise | dedupe=1856b902369e65e4]",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知方程式 \\(x ^ { 2 } -\\left ( { k-1 } \\right )x+k ^ { 2 } =0\\) 有兩實根，求實數k的範圍。",
+      "detailed_solution": "判別式(k-1)²-4k²=-3k²-2k+1≥0，因式分解得 -1≤k≤1/3。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題4",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_043",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|4|43",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102515,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題5 [source_type=basic_exercise | dedupe=7a377fef1b815d00]",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知 \\(\\alpha ,\\ \\beta\\) 為方程式 \\(x ^ { 2 } +8x+1=0\\) 的兩根，求下列各式的值。\n(1)\\(\\alpha ^ { 2 } +\\beta ^ { 2 }\\)。 (2)\\(\\frac { \\beta ^ { 2 } } { \\alpha }+\\frac { \\alpha ^ { 2 } } { \\beta }\\)。",
+      "detailed_solution": "根和-8、根積1。(1)64-2=62；(2)(α³+β³)/(αβ)=-512+24=-488。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題5",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_044",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|5|44",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102526,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題6 [source_type=basic_exercise | dedupe=412f6beac2066b48]",
+      "problem_type": "basic_exercise",
+      "problem_text": "下列哪些選項是三次方程式 \\(x ^ { 3 } +3x ^ { 2 } +x+3=0\\) 的根？\n(1) 1 (2) −1 (3) i (4) −i。",
+      "detailed_solution": "分解(x+3)(x²+1)=0。選(3)(4)即 i、-i。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題6",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_045",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|6|45",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102527,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題7 [source_type=basic_exercise | dedupe=fa86830e4885e7f6]",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知 \\(1+3i\\) 為方程式 \\(x ^ { 4 } -3x ^ { 3 } +6x ^ { 2 } +2x-60=0\\) 的一個根，求所有的根。",
+      "detailed_solution": "分解(x²-2x+10)(x-3)(x+2)=0，根1±3i、3、-2。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題7",
+      "source_order": 46,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_046",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|7|46",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102528,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題8 [source_type=basic_exercise | dedupe=6004519bcea0d561]",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知 \\(a+i\\) 與 \\(1+bi\\)（其中a與b為實數，且 \\(b\\ne 0\\)）為實係數三次方程式 \\(x ^ { 3 } -8x ^ { 2 } +cx+d=0\\) 的兩個根，求所有的根。",
+      "detailed_solution": "實係數共軛性迫使 a=1,b=-1；根和8，第三根6。根1±i、6。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題8",
+      "source_order": 47,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_008_047",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|8|47",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102539,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題9 [source_type=basic_exercise | dedupe=76b37f1470986c5a]",
+      "problem_type": "basic_exercise",
+      "problem_text": "試問方程式 \\(-x ^ { 3 } +4x+2=0\\) 在哪些連續整數之間有實根？",
+      "detailed_solution": "f(-2)>0、f(-1)<0、f(0)>0、f(2)>0、f(3)<0，根位於(-2,-1)、(-1,0)、(2,3)。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題9",
+      "source_order": 48,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_009_048",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|9|48",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102540,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題10 [source_type=basic_exercise | dedupe=be00d8a74aca2a71]",
+      "problem_type": "basic_exercise",
+      "problem_text": "設 \\(f\\left ( { x } \\right )\\) 為四次實係數多項式，且 \\(f\\left ( { x } \\right )\\) 的一些取值如下表所示。\n\\(\\begin{array}{|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 \\\\ \\hline f\\left ( { x } \\right ) & 2 & -1 & 1 & -3 \\\\ \\hline \\end{array}\\)\n有關方程式 \\(f\\left ( { x } \\right )=0\\) 的四個根，選出正確的選項。\n(1)四實根\t(2)三實根一虛根\n(3)兩實根兩虛根\t(4)一實根三虛根。",
+      "detailed_solution": "三個相鄰區間各至少一實根；四次實係數虛根成對，不能恰一虛根，故四實根，選(1)。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題10",
+      "source_order": 49,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_010_049",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|10|49",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102529,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 基礎題11 [source_type=basic_exercise | dedupe=345b10864cb881fa]",
+      "problem_type": "basic_exercise",
+      "problem_text": "(1)\t求三次方程式 \\(-x ^ { 3 } -2x+3=0\\) 的實根個數。\n(2)\t已知方程式 \\(x ^ { 3 } -12x+k=0\\) 有虛根，求實數k的範圍。",
+      "detailed_solution": "(1)導數 -3x²-2<0，嚴格遞減且奇次，恰一實根。(2)極大 k+16、極小 k-16；有虛根需 k<-16 或 k>16，等號重根皆實。",
+      "correct_answer": "",
+      "source_label": "3習題 基礎題11",
+      "source_order": 50,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_011_050",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|11|50",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102504,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 進階題12 [source_type=advanced_exercise | dedupe=69dbe86f527c355a]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "設 \\(a,\\ b\\) 為實數，且 \\(\\frac { a-3i } { 1+i }\\) 的共軛複數為 \\(6+bi\\)，求 \\(a,\\ b\\) 的值。",
+      "detailed_solution": "共軛複數的實部(a-3)/2=6、虛部(a+3)/2=b，所以 a=15,b=9。",
+      "correct_answer": "",
+      "source_label": "3習題 進階題12",
+      "source_order": 51,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_051",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|12|51",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102505,
+      "skill_id": "gh_ComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 進階題13 [source_type=advanced_exercise | dedupe=f17b36fff113de60]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "已知實數 \\(a,\\ b\\) 滿足 \\(\\left ( { a+bi } \\right ) ^ { 2 } =8+6i\\)，求a與b的值。",
+      "detailed_solution": "實部 a²-b²=8、虛部2ab=6。a,b同號；a²=9,b²=1，故(a,b)=(3,1)或(-3,-1)，不可混搭。",
+      "correct_answer": "",
+      "source_label": "3習題 進階題13",
+      "source_order": 52,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_052",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|13|52",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102530,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 進階題14 [source_type=advanced_exercise | dedupe=e9b01fd8980c8cad]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "設 \\(f\\left ( { x } \\right )\\) 為三次實係數多項式，且 \\(1+i\\) 為方程式 \\(f\\left ( { x } \\right )=0\\) 的一根，選出所有正確的選項。\n(1)\t\\(f\\left ( { 1-i } \\right )=0\\)\n(2)\t\\(f\\left ( { 3+2i } \\right )\\ne 0\\)\n(3)\t函數 \\(f\\left ( { x } \\right )\\) 的圖形與x軸恰有一個交點\n(4)\t多項式 \\(f\\left ( { x } \\right )\\) 可被 \\(x ^ { 2 } -2x+2\\) 整除。",
+      "detailed_solution": "(1)(2)(3)(4)皆正確。1±i成對，剩一實根；因式 x²-2x+2。",
+      "correct_answer": "",
+      "source_label": "3習題 進階題14",
+      "source_order": 53,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_053",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|14|53",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102531,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元3 複數與多項式方程式",
+      "source_section": "3.複數與多項式方程式",
+      "source_description": "3習題 進階題15 [source_type=advanced_exercise | dedupe=28c8f6884c626e3c]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "將長 \\(6\\) 公尺、寬 \\(4\\) 公尺的矩形紙板，四個角各截去一個面積相等的正方形，然後將各邊摺起來，做成一個無蓋的長方體容器，如果此容器的容積為 \\(8\\) 立方公尺（紙板厚度不計），求截去的正方形邊長。",
+      "detailed_solution": "體積 x(6-2x)(4-2x)=8，0<x<2。化為(x-1)(x²-4x+2)=0，根1、2±√2；捨去2+√2，故邊長1或2-√2公尺。",
+      "correct_answer": "",
+      "source_label": "3習題 進階題15",
+      "source_order": 54,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_015_054",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|15|54",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "03-.docx",
+          "original_filename": "單元03-複數與多項式方程式.docx",
+          "size_bytes": 1238367,
+          "sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/20e185ddcda7_單元03-複數與多項式方程式.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "03-.pdf",
+          "original_filename": "單元03-複數與多項式方程式.pdf",
+          "size_bytes": 2474088,
+          "sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/80cb3aa6cb20_單元03-複數與多項式方程式.pdf"
+        }
+      },
+      "images": []
+    }
+  ]
+}
