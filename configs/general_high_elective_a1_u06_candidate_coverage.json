@@ -10,7 +10,7 @@
   "section": "6.積分的應用",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a1_u06_integral_applications/verified-stage1.json",
-    "sha256": "22c81abae663f0aff122c6f5fad34eae5993d510d2600a65635052fc23a573a0",
+    "sha256": "7152c6933b6fa4bf2592ca04ad3cb0c38452e0819ca8e95c50ca71d13b07d8f8",
     "row_count": 36,
     "figure_count": 19,
     "solution_figure_count": 0
@@ -233,7 +233,7 @@
       "learning_group": "elective_a1_u06_given_interval",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102394,
@@ -251,7 +251,7 @@
       "learning_group": "elective_a1_u06_given_interval",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102391,
@@ -269,7 +269,7 @@
       "learning_group": "elective_a1_u06_one_enclosed_region",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102395,
@@ -287,7 +287,7 @@
       "learning_group": "elective_a1_u06_one_enclosed_region",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102392,
@@ -305,7 +305,7 @@
       "learning_group": "elective_a1_u06_two_enclosed_regions",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102396,
@@ -323,7 +323,7 @@
       "learning_group": "elective_a1_u06_two_enclosed_regions",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102393,
@@ -343,7 +343,7 @@
       "learning_group": "elective_a1_u06_colored_area_ratio",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102397,
@@ -363,7 +363,7 @@
       "learning_group": "elective_a1_u06_colored_area_ratio",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102412,
@@ -383,7 +383,7 @@
       "learning_group": "elective_a1_u06_right_triangle_cross_section",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102417,
@@ -403,7 +403,7 @@
       "learning_group": "elective_a1_u06_equilateral_cross_section",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
       "id": 2102418,
@@ -423,7 +423,7 @@
       "learning_group": "elective_a1_u06_octahedron_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
       "id": 2102413,
@@ -441,7 +441,7 @@
       "learning_group": "elective_a1_u06_disk_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
       "id": 2102419,
@@ -459,7 +459,7 @@
       "learning_group": "elective_a1_u06_disk_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
       "id": 2102414,
@@ -479,7 +479,7 @@
       "learning_group": "elective_a1_u06_sphere_cone_proof",
       "ungraded_self_study": true,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
       "id": 2102420,
@@ -499,7 +499,7 @@
       "learning_group": "elective_a1_u06_sphere_cone_proof",
       "ungraded_self_study": true,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
       "id": 2102415,
@@ -517,7 +517,7 @@
       "learning_group": "elective_a1_u06_washer_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
       "id": 2102421,
@@ -535,7 +535,7 @@
       "learning_group": "elective_a1_u06_washer_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
       "id": 2102416,
@@ -553,7 +553,7 @@
       "learning_group": "elective_a1_u06_torus_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr10": {
       "id": 2102422,
@@ -573,7 +573,7 @@
       "learning_group": "elective_a1_u06_semicircle_disk_volume",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102398,
@@ -593,7 +593,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102399,
@@ -613,7 +613,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
       "id": 2102400,
@@ -633,7 +633,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf4": {
       "id": 2102401,
@@ -653,7 +653,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf5": {
       "id": 2102402,
@@ -673,7 +673,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102403,
@@ -691,7 +691,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102404,
@@ -709,7 +709,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
       "id": 2102405,
@@ -727,7 +727,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102406,
@@ -747,7 +747,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
       "id": 2102423,
@@ -765,7 +765,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102424,
@@ -783,7 +783,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102407,
@@ -803,7 +803,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv8": {
       "id": 2102408,
@@ -821,7 +821,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv9": {
       "id": 2102409,
@@ -841,7 +841,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv10": {
       "id": 2102410,
@@ -861,7 +861,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv11": {
       "id": 2102425,
@@ -881,7 +881,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv12": {
       "id": 2102411,
@@ -901,7 +901,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [

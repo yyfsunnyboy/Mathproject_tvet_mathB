@@ -96,3 +96,7 @@ reports/elective_a1_u04_release/u04/package/figures/*.png -text
 # Elective A upper unit 5 exact approved report bundle bytes
 reports/elective_a1_u05_release/u05/** text eol=lf
 reports/elective_a1_u05_release/u05/package/figures/*.png -text
+
+# Elective A upper unit 6 exact approved report bundle bytes
+reports/elective_a1_u06_release/u06/** text eol=lf
+reports/elective_a1_u06_release/u06/package/figures/*.png -text

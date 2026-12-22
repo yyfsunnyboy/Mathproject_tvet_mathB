@@ -1,0 +1,17 @@
+{
+  "passed": 129,
+  "preexisting_failures": [
+    "tests/test_elective_a1_u01_student_entries.py::test_released_bundle_records_human_approval",
+    "tests/test_handwriting_completion_runtime.py::test_wrong_37_then_new_submission_14_regrades_and_advances"
+  ],
+  "new_failures": 0,
+  "same_error_signatures": [
+    "AssertionError: __init__.py",
+    "37bf96409e3dc485cc3325ee6d8f009635490bbca38f498771475390ef75061f",
+    "316662d25b1a781481a2566a5765cb0ddb9ce2bc47365284b15117cc59c161a6",
+    "AssertionError: assert 'showCustomAlert(message, resolve);'"
+  ],
+  "baseline_note": "Compared exact failed test names and assertion signatures against released U5 baseline; no new failure. Final U6-only OCR/keyboard fixes separately fully re-tested.",
+  "log_sha256": "724bacf5469e1a1ba1c35da212a6a0cc0fb572591db9a17baed984eb49e269c2",
+  "baseline_sha256": "a3a965d11e5b9a744198f1ff219f309bf98c58820aa5483c9bf5bad314e64860"
+}

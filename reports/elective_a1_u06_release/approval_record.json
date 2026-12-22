@@ -1,0 +1,13 @@
+{
+  "status": "human_approved",
+  "approved_by": "admin",
+  "approved_revision": "9ed5115abd7a095023837816a900c476e54d6af1c38ca367c258c8fd2b8f2967",
+  "reviewed_candidate_commit": "1c7373122c3f6d684bded21de42d854b065596ea",
+  "approved_at": "2026-12-23T04:16:33.698464+08:00",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "authorization_kind": "delegated_release_judgment",
+  "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+  "approved_candidate_bundle_sha256": "ec1d6d54c0fc6b8b72eef060ae29ad6889e60903312aba7ce9aaf1e35ff01951",
+  "approval_scope": "使用者明確委託 Dot 對選修數學單元驗收無問題後自主合併上線。此為 Dot 代理驗收，不代表使用者親自逐題審閱。U6 36來源、19圖、17章末；36原題、323非零種子獨立驗算、361固定圖驗證、2040判分、26學生端測試與教材測試及既有程式回歸；2證明題自學不自動評分。真模型三張合成字型圖驗收通過，非實體/iPad、真筆 OCR；整冊獨立QA尚未驗收。正式V3完成並已驗證全部36 anchor/Skill/題幹/詳解/圖雜湊後核准實際ID包。",
+  "formal_target_anchor_map_sha256": "cce4275dd36911ff7258299c19df3c163f3feebf74eab5b3fab401f462d2c64a"
+}

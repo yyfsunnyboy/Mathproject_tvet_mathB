@@ -1,0 +1,400 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+    "source_key": "ex1",
+    "isolated_id": 2102390,
+    "formal_id": 2102390,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "d86531e485ff6e8ed0a49fbd4e2461a0e4d5ac45ceb3d6f6a6d52337f251f3b7",
+    "solution_sha256": "6f4109237bbab405e15cb1fe2274b112357cd2dad4cb5a21302bf13a8422b831",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+    "source_key": "pr1",
+    "isolated_id": 2102394,
+    "formal_id": 2102394,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "b2bc90c8819fd5c782b7dad21a12dac6d2ea807dd0693bc1dd226dc252a5455a",
+    "solution_sha256": "be7af294c8c4597ec3512fa91a5216799eb63b79872e14c3a33589ba5ae00969",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_002_003",
+    "source_key": "ex2",
+    "isolated_id": 2102391,
+    "formal_id": 2102391,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "cabb306f600362bb348ce2bf3edb1adb4d0686cc9ea58ab88f58fc34d9601c17",
+    "solution_sha256": "389fcc7448655329cf5c453a2e9cee91d6c1faebe6d961f7c74b28d0d4672857",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_004",
+    "source_key": "pr2",
+    "isolated_id": 2102395,
+    "formal_id": 2102395,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "3a5b4f6dfc201fcd7446b6fdc210776a7331b082ab264ae106b982e99b2f197a",
+    "solution_sha256": "9027a009d0717b25998161c969ca21e303a630ba9ab9a9cb7f49483bb7a00fd6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_003_005",
+    "source_key": "ex3",
+    "isolated_id": 2102392,
+    "formal_id": 2102392,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "c8fe3bf703d29e6b59501dd5b2cd4ee3bc91c99701391e7fb9540bd51f14f36e",
+    "solution_sha256": "d2018644a5febd064f8aee563874d6bd02cfad71b30055646d6e569408c903e6",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_006",
+    "source_key": "pr3",
+    "isolated_id": 2102396,
+    "formal_id": 2102396,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "c0b2535b28e2ba663d90daefda963f02f108a7cc1987c929c248d364fb459e0f",
+    "solution_sha256": "ebb43adebf185feb9c025968fe6c40373405481a3ef3d60aff5806801f06eb3c",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_004_007",
+    "source_key": "ex4",
+    "isolated_id": 2102393,
+    "formal_id": 2102393,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "b87be1dc85fa541cf4b138b965f2d1507f797de8d568d5dda12f92683394db41",
+    "solution_sha256": "c1a138c6457c7ae64d469565130915344f7768ede3f468a7d9dcf5d032f64cf7",
+    "figure_sha256": [
+      "80894a774341a9a1e2412cee64ef74893740c73f86b3b0f426d8f761c972b0d7"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
+    "source_key": "pr4",
+    "isolated_id": 2102397,
+    "formal_id": 2102397,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "1a81f195f335abeea9dfb75f103e76e126f920d975ee06bbc56f518a49d41ed4",
+    "solution_sha256": "75d94676724f15ce62951434f03ade56444fa82aaa239443b02a039b97c957e1",
+    "figure_sha256": [
+      "8ccb1890e4352b6225407223f5b0acdc4dd6807ebff1f2181b2f099d676247ce"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_005_009",
+    "source_key": "ex5",
+    "isolated_id": 2102412,
+    "formal_id": 2102412,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "e5d679b2341acd7e2a3605f021e085a1552899f4526893fd18538adc25567fb2",
+    "solution_sha256": "f14d0a1bbc055fc863d1339a63e3c286d7b9959a16cabc7507aa0f5a21938d7e",
+    "figure_sha256": [
+      "8673e72678a658f7dea4a2af74ad121709c5c4b4cce88b087675089ea581b178"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
+    "source_key": "pr5",
+    "isolated_id": 2102417,
+    "formal_id": 2102417,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "668451c3e9df7dbfe3f67164847255901d66ac6eb9e0152118fb0b6ec028dcaf",
+    "solution_sha256": "864d1e2a79944ec7a4335ba10d500feaddaf51130995929fdd36f9382a5b2762",
+    "figure_sha256": [
+      "25b2db3f887ea3ff2c743157cd4a71dc0847e4de1c55256115297e5469e529cd"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_011",
+    "source_key": "pr6",
+    "isolated_id": 2102418,
+    "formal_id": 2102418,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "860d45d9f29c1f019a9a04ab2396b1bc682844eb47948bc9aced153656897447",
+    "solution_sha256": "96b21058fa4340df5e09cd96afb75f8f96eb60f48adc23ab6ee9505bf8fcd20c",
+    "figure_sha256": [
+      "9ecbfaa7ca8ee9548877840b7a83cfaf4cd6f971970189c91fe05e1045df5cc7"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_006_012",
+    "source_key": "ex6",
+    "isolated_id": 2102413,
+    "formal_id": 2102413,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "60c037bde7b3d682ab3c9d69fe43aa39d72d4b2346a7afdb42910ecdeb53bdbd",
+    "solution_sha256": "823ed436e1e5cd90ac1f222486ecd97d8cb62ab574dc687df165de91b538a8c4",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_013",
+    "source_key": "pr7",
+    "isolated_id": 2102419,
+    "formal_id": 2102419,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "5d71c0e83e8f4dddf6d10bd6d3b8a2f41fa8ed79560208359256328a8b1d1c64",
+    "solution_sha256": "a25479337293c6c02781e99ca44fc8159ae6b46b50699fcb259950f3df2016e3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_007_014",
+    "source_key": "ex7",
+    "isolated_id": 2102414,
+    "formal_id": 2102414,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "3236aefacea4be8b5e18c74ab40cbbfec113c3d9be6cada9b6395b6bd8e67064",
+    "solution_sha256": "232dbf71c591526bd2df23044a51366d73be63c1214dff57f64b770a6a20ddf5",
+    "figure_sha256": [
+      "634e2602a61edceb365176152afa24d266d511a8698e17f81709734f6e289dad"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_015",
+    "source_key": "pr8",
+    "isolated_id": 2102420,
+    "formal_id": 2102420,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "3064b54d5d9d217d05db33aa777e219b4a46e6c34ed786bdf3fda1458c69569a",
+    "solution_sha256": "e31255018510601854cbde98b2da5b57bf4f1d60b73bbdd4d79e2fc8ae84a250",
+    "figure_sha256": [
+      "b3d5855c018974153d914b5e50d77af218520819bec0561e8e9c7c2831b9d535"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_008_016",
+    "source_key": "ex8",
+    "isolated_id": 2102415,
+    "formal_id": 2102415,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "3429f1704c67baf33bb3d8bdf54ffa973a2cc31c7cadf734f3957ccf93ed3043",
+    "solution_sha256": "888b893496b4d1bc9a9ba7849ecd635ce89b08daa66114ec94abb440fb28cbc3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_017",
+    "source_key": "pr9",
+    "isolated_id": 2102421,
+    "formal_id": 2102421,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "7444a6e02733e7ea454472aed709d2dc0977af89d06e788bd6aeddcaf78a7e97",
+    "solution_sha256": "a82d577d7fd8f5993d25a3e1dc6f3bcbeb71a04c959cb78e06d00c336f40d173",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_example_009_018",
+    "source_key": "ex9",
+    "isolated_id": 2102416,
+    "formal_id": 2102416,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "f80fd3d5f15d48b0531ba396b88880d28f6afe8f9b3079b0e25d542e387e8195",
+    "solution_sha256": "6e12513c288447e37d944323861e88bac9d3884b38ab91d835920750d82960a2",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_019",
+    "source_key": "pr10",
+    "isolated_id": 2102422,
+    "formal_id": 2102422,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "f51b88695d08fcda26aacda75834276cb9130b97207077bcf5ec12d950d50286",
+    "solution_sha256": "28a033f9047019a8a9c49085a79492589febc22c691989ddc69163f98a7b5625",
+    "figure_sha256": [
+      "6c531db10ddce7eb8bfb472b5c1577a3da2bf62a94b2ac76c658fd1d12e3281b"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_001_020",
+    "source_key": "tf1",
+    "isolated_id": 2102398,
+    "formal_id": 2102398,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "eeb74df29cc273629c74c4b3e75dc24de180271d0d4cb3f93a5850bed7d65a54",
+    "solution_sha256": "00527ec99471559030e5a043c7fe141703e19952821c70bf051e6179a8f1191d",
+    "figure_sha256": [
+      "556f8e7d68adb1cf9df2df6336b1d50b9695a55e16a390622eed936dc0ab6cbe"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_002_021",
+    "source_key": "tf2",
+    "isolated_id": 2102399,
+    "formal_id": 2102399,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "f6475db249023ba98f54dc47a8746e5093d30d9e846a0e7db79d4f853a73d607",
+    "solution_sha256": "8359ca86157b45fefa13a8858517fb22cdcd68483a9ab13841ec6c38dbb939bb",
+    "figure_sha256": [
+      "556f8e7d68adb1cf9df2df6336b1d50b9695a55e16a390622eed936dc0ab6cbe"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_003_022",
+    "source_key": "tf3",
+    "isolated_id": 2102400,
+    "formal_id": 2102400,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "f9604ca23f30dea358ef4ceafd0590760507af71ed347e7e70438e265915c90e",
+    "solution_sha256": "24d5599381bdaa634fe05e0f940f87e2940cbb312c4d4884318ad74e5b3e99a3",
+    "figure_sha256": [
+      "556f8e7d68adb1cf9df2df6336b1d50b9695a55e16a390622eed936dc0ab6cbe"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_004_023",
+    "source_key": "tf4",
+    "isolated_id": 2102401,
+    "formal_id": 2102401,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "9e26afa902b0096aa62e38432f94bde43f4694ab23df40e2d562374975545421",
+    "solution_sha256": "7e9a664a897e19b438498897e0bf01aa3f124e91a6ebbcf66c1e9744da07c9a9",
+    "figure_sha256": [
+      "556f8e7d68adb1cf9df2df6336b1d50b9695a55e16a390622eed936dc0ab6cbe"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_005_024",
+    "source_key": "tf5",
+    "isolated_id": 2102402,
+    "formal_id": 2102402,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "a2a61c207b7abeabdd7cea515c49937ed3eacc1522c5e2df851facd805447d1c",
+    "solution_sha256": "e1045953631125e1c8734e09014f1117e1cf27e5cebba3379cd4ac07030148f1",
+    "figure_sha256": [
+      "556f8e7d68adb1cf9df2df6336b1d50b9695a55e16a390622eed936dc0ab6cbe"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_001_025",
+    "source_key": "basic1",
+    "isolated_id": 2102403,
+    "formal_id": 2102403,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "8e6b98d5ea584abe1bc87c7657924e738117fa84964c84753bb64a430db2f81b",
+    "solution_sha256": "7bdd5486eb2bfeb21b2e3ed4a853a0e61295b0d99cd425c12b67fc85490a904e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_002_026",
+    "source_key": "basic2",
+    "isolated_id": 2102404,
+    "formal_id": 2102404,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "d5d2c0b638e8c08553f53fd6d8e63d314d5da770237af8f5409e579d17909812",
+    "solution_sha256": "fea4833e9d435e63bdf274ef2d85ee7c9a49f4bac389371dd7b1052f56eba161",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_003_027",
+    "source_key": "basic3",
+    "isolated_id": 2102405,
+    "formal_id": 2102405,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "2c32c5bbc1e4bb343853912f32ac8d15a2af2f5af5a60bb3afbaefe644e65c8c",
+    "solution_sha256": "f9d7fa7389382bb94b50bb5edeb6fcadbf814a6b59ec7ba0058532b34fc5b1d5",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_004_028",
+    "source_key": "basic4",
+    "isolated_id": 2102406,
+    "formal_id": 2102406,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "702fb2395fff696f260ee2c312f4fe55343a3ac54fc10ff253b54a1ed8e91313",
+    "solution_sha256": "f0c1bcaaa3f4c8933c1f3441de4840a4261f3fc7aee976beb652c34b36fc6249",
+    "figure_sha256": [
+      "9c395314ce660c92fe2c57201fc51a0f54fc121277a27f34f4f84c47965ea98d"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_005_029",
+    "source_key": "basic5",
+    "isolated_id": 2102423,
+    "formal_id": 2102423,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "43680997ecb432ab486c73593fd0aa38e419d7a207d50fcf227c00404111a884",
+    "solution_sha256": "acc9aca57f7fcb612064b0b305b07537eb19bc3d4dc8ae10cf22881255b4239b",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_006_030",
+    "source_key": "basic6",
+    "isolated_id": 2102424,
+    "formal_id": 2102424,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "369b26bc469840b178c37e1abebb7fb7b10767a28571cf7f18ecb95b2581e6a6",
+    "solution_sha256": "a87842a23305ab56d1280df4a09f91649bb78000724e229975162a9effefbee1",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_exercise_007_031",
+    "source_key": "basic7",
+    "isolated_id": 2102407,
+    "formal_id": 2102407,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "3cdbd0bc3bf48fb208c74917554930d2b402a47dd8db1a045a94d229a49f8f5e",
+    "solution_sha256": "69a4e57bc718894ba6023afc38388709e6a580c6cdf02c99b180af9d8acddd77",
+    "figure_sha256": [
+      "8c988584bb3585dc0d566516f8feb26e29a129456c633fee0040a175cf4f357e"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_008_032",
+    "source_key": "adv8",
+    "isolated_id": 2102408,
+    "formal_id": 2102408,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "f98a5fc9d39dc9b2c9c8b4d4b10d650f93efaab09b6c8ff078dad5f537ba4b83",
+    "solution_sha256": "6fe71bf5600e89708502618bb93920bed0c6f1fbd22fe3f590c0aefeec9c24fd",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_009_033",
+    "source_key": "adv9",
+    "isolated_id": 2102409,
+    "formal_id": 2102409,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "d361e9ef24cdba90db9947689c8b860558ba3a14463eb0ef89cc54e7be337348",
+    "solution_sha256": "ebca2b50adc804cd6a85f138c63d4253d973d778e2c3ee93a20d1ea0d63a0f09",
+    "figure_sha256": [
+      "2cba48583b838311158add6b62acdfca450e40d34026bdb2694b95b7ea64e287"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_010_034",
+    "source_key": "adv10",
+    "isolated_id": 2102410,
+    "formal_id": 2102410,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "2fe4d18fc7fb3e9e04b1ec0fc425f3a56f33742d6921f79ca0e4235f09764856",
+    "solution_sha256": "75b518c9c79fb135d950c4311f6d79b54d53133ace53fe74ff79a5eb5d50b4fc",
+    "figure_sha256": [
+      "9d8f636eb5cf05e7b4ff2fe854389c56549db4d612150985f5e7f0209ae8bd33"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_035",
+    "source_key": "adv11",
+    "isolated_id": 2102425,
+    "formal_id": 2102425,
+    "skill_id": "gh_VolumeOfSolids",
+    "stem_sha256": "47e5cdbc7d3a9a475ba54c866cd98c328e5693e6b64dbb5bef71bae0aafc0b66",
+    "solution_sha256": "b39e974ae57b7b822a7c45f7ec4b031f28ac449d6af8e4bdbf352e8777777f4b",
+    "figure_sha256": [
+      "c27e5025006aa322cf5646100d9d110cc255b9745cd6ca8a09bde514e96b7c48"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_036",
+    "source_key": "adv12",
+    "isolated_id": 2102411,
+    "formal_id": 2102411,
+    "skill_id": "gh_AreaBetweenCurves",
+    "stem_sha256": "44a2474bd1deb200008a66a4d379f7f49fdaaf5920b3689a4e7a9b09ff69a1c6",
+    "solution_sha256": "7201cdb1ec7571ea5f0fdcee87c1528034026aa60925f49f59348164acd63b85",
+    "figure_sha256": [
+      "b4f59706f13721e643ded5835897045882b90cb79c7bd8bd0e3a20d080d3f5c3"
+    ]
+  }
+]
