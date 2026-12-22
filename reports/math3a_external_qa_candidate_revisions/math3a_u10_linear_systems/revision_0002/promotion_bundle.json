@@ -14,10 +14,10 @@
     "verified_source_pins.json": "e2b9d203bc26eb7e9a26dfaa976714e68b4fe4d70154667d3d250f32ab3f6736"
   },
   "review": {
-    "status": "ready_for_human_review",
-    "approved_by": "",
-    "approved_revision": null,
-    "approval_scope": "revision 2 candidate for Math3A U10: exclusion-set checker accepts \\neq and trailing excluded values such as k≠-1,2. Source display places later numbered subquestions on separate lines. Pending human review. Not approved and not promoted."
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": 2,
+    "approval_scope": "revision 2 candidate for Math3A U10: exclusion-set checker accepts \\neq and trailing excluded values such as k≠-1,2. Source display places later numbered subquestions on separate lines. 使用者於 2026-12-22 14:58:44 核准「核准，合併並重啟」，並於 14:59 確認「修完的部分 都合併並重啟」。核准範圍包含本 revision_0002，candidate_content_revision 06ed516a1f024ae161ea53a18295536c4471774914b615982309d41827e71e47。"
   },
   "domain_key": "general_high.math3a_linear_systems",
   "package_name": "math3a_u10_linear_systems",
@@ -596,250 +596,554 @@
   "smoke_cases": {
     "m3a_u10_assessment_cramer_two_systems": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101729,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101729,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_assessment_determinant_coefficient_system": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101719,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101719,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_assessment_donkey_mule_weights": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101704,
+          "skill_id": "gh_EliminationMethod"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101704,
+          "skill_id": "gh_EliminationMethod"
+        }
       }
     ],
     "m3a_u10_assessment_parallel_and_coincident": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101703,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101703,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       }
     ],
     "m3a_u10_assessment_symbolic_solution_exclusions": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101730,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101730,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       }
     ],
     "m3a_u10_assessment_three_solution_types": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101702,
+          "skill_id": "gh_EliminationMethod"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101702,
+          "skill_id": "gh_EliminationMethod"
+        }
       }
     ],
     "m3a_u10_assessment_transformed_determinant": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101718,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101718,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_assessment_transformed_parallelogram_area": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101720,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101720,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       }
     ],
     "m3a_u10_assessment_triangle_and_region": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101716,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101716,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       }
     ],
     "m3a_u10_assessment_two_signed_determinants": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101717,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101717,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_column_transformation_determinant": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101724,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101724,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101728,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101728,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_cramer_negative_coefficient_determinant": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101705,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101705,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_cramer_unique_solution": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101709,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101709,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_elimination_scale_both_equations": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101698,
+          "skill_id": "gh_EliminationMethod"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101698,
+          "skill_id": "gh_EliminationMethod"
+        }
       }
     ],
     "m3a_u10_elimination_unique_solution": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101696,
+          "skill_id": "gh_EliminationMethod"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101696,
+          "skill_id": "gh_EliminationMethod"
+        }
       }
     ],
     "m3a_u10_helmet_count_application": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101706,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101706,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_inconsistent_and_dependent_parametric_family": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101697,
+          "skill_id": "gh_EliminationMethod"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101697,
+          "skill_id": "gh_EliminationMethod"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101699,
+          "skill_id": "gh_EliminationMethod"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101699,
+          "skill_id": "gh_EliminationMethod"
+        }
       }
     ],
     "m3a_u10_parallel_excluding_coincident": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101721,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101721,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       }
     ],
     "m3a_u10_parallelogram_area_forward": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101707,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101707,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       }
     ],
     "m3a_u10_parallelogram_area_unknown_coefficient": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101711,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101711,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       }
     ],
     "m3a_u10_parameter_no_solution_and_infinite": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101725,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101725,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       }
     ],
     "m3a_u10_rectangle_arrangement_figure": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101710,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101710,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_signed_determinant_adjacent_columns": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101727,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101727,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_signed_determinant_by_properties": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101723,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101723,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_tf_area_absolute_value": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101715,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101715,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       }
     ],
     "m3a_u10_tf_column_addition": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101714,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101714,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_tf_cramer_constant_sign": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101700,
+          "skill_id": "gh_CramersRule"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101700,
+          "skill_id": "gh_CramersRule"
+        }
       }
     ],
     "m3a_u10_tf_determinant_factor": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101713,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101713,
+          "skill_id": "gh_PropertiesOfSecondOrderDeterminants"
+        }
       }
     ],
     "m3a_u10_tf_infinite_solution_classification": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101701,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101701,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       }
     ],
     "m3a_u10_triangle_and_linear_combination_region": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101708,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101708,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101712,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101712,
+          "skill_id": "gh_AreaAndDeterminants"
+        }
       }
     ],
     "m3a_u10_unique_solution_parameter_range_symbolic": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101722,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101722,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101726,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101726,
+          "skill_id": "gh_GeometricMeaningOfLinearEquations"
+        }
       }
     ]
   },

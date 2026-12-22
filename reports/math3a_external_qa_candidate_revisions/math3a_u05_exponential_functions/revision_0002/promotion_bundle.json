@@ -14,10 +14,10 @@
     "verified_source_pins.json": "5fd788285ba759da776e61121e931283d823cd5da505e0b99d872cdf8ce213d0"
   },
   "review": {
-    "status": "ready_for_human_review",
-    "approved_by": "",
-    "approved_revision": null,
-    "approval_scope": "revision 2 candidate for Math3A U05: checker accepts equivalent exponential functions whose exponents are linear, including 2^(3x) for 8^x, and nested powers. Source display omits zero-coefficient terms and unit coefficients, and removes literal tab/newline escapes. Pending human review. Not approved and not promoted."
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": 2,
+    "approval_scope": "revision 2 candidate for Math3A U05: checker accepts equivalent exponential functions whose exponents are linear, including 2^(3x) for 8^x, and nested powers. Source display omits zero-coefficient terms and unit coefficients, and removes literal tab/newline escapes. 使用者於 2026-12-22 14:58:44 核准「核准，合併並重啟」，並於 14:59 確認「修完的部分 都合併並重啟」。核准範圍包含本 revision_0002，candidate_content_revision eafda75d1ae6d299d83af314f21152760ee1ec14b11d1d50af38b6647c91ebca。"
   },
   "domain_key": "general_high.math3a_exponential_functions",
   "package_name": "math3a_u05_exponential_functions",
@@ -542,226 +542,450 @@
   "smoke_cases": {
     "m3a_u05_compare_radicals_with_common_base": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101511,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101511,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_compare_rounded_interest_difference": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101514,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101514,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_compare_values_decreasing_base": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101506,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101506,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_derive_strict_decay_threshold": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101513,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101513,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_estimate_strict_decay_age": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101508,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101508,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_identify_exponential_curves": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101493,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101493,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_reflect_and_compare_exponential_curves": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101497,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101497,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_reflect_exponential_in_y_axis": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101496,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101496,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_simple_and_compound_interest": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101509,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101509,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_solve_common_base_and_positive_substitution": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101505,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101505,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_solve_mixed_endpoint_exponential_inequalities": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101512,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101512,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_solve_quadratic_exponent_and_two_positive_roots": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101510,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101510,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_solve_strict_exponential_inequality": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101507,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101507,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_01_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101498,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101498,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_02_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101499,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101499,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_03_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101500,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101500,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_04_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101501,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101501,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_05_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101502,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101502,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_06_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101503,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101503,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_07_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101504,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101504,
+          "skill_id": "gh_ExponentialFunctionsAndTheirGraphs"
+        }
       }
     ],
     "m3a_u05_worksheet_08_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101515,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101515,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_09_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101516,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101516,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_10_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101517,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101517,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_11_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101518,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101518,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_12_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101519,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101519,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_13_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101520,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101520,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_14_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101521,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101521,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ],
     "m3a_u05_worksheet_15_task": [
       {
-        "seed": 0
+        "seed": 0,
+        "constraints": {
+          "source_id": 2101522,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       },
       {
-        "seed": 7
+        "seed": 7,
+        "constraints": {
+          "source_id": 2101522,
+          "skill_id": "gh_ApplicationsOfExponentialFunctions"
+        }
       }
     ]
   },

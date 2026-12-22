@@ -65,7 +65,7 @@ def test_u10_missing_or_extra_exclusions_are_rejected(submitted):
     assert not accepted
 
 
-def test_promoted_math3a_packages_keep_catalog_hashes_and_candidates_match_pending_bundles():
+def test_promoted_math3a_packages_keep_catalog_hashes_and_candidates_match_approved_bundles():
     import hashlib
 
     catalog = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
@@ -86,14 +86,15 @@ def test_promoted_math3a_packages_keep_catalog_hashes_and_candidates_match_pendi
     for package in ("math3a_u05_exponential_functions", "math3a_u10_linear_systems"):
         folder = revision_root / package / "revision_0002"
         bundle = json.loads((folder / "promotion_bundle.json").read_text(encoding="utf-8"))
-        assert bundle["review"]["status"] == "ready_for_human_review"
-        assert bundle["review"]["approved_by"] == ""
-        assert bundle["review"]["approved_revision"] is None
+        assert bundle["review"]["status"] == "human_approved"
+        assert bundle["review"]["approved_by"] == "admin"
+        assert bundle["review"]["approved_revision"] == 2
         for relative, digest in bundle["files"].items():
             assert hashlib.sha256((folder / "package" / relative).read_bytes()).hexdigest() == digest
+            assert hashlib.sha256((ROOT / "core/domain/promoted" / package / relative).read_bytes()).hexdigest() == digest
         result = preflight_reviewed_bundle(folder)
-        assert result["passed"] is False
-        assert "human_review_not_approved" in result["blockers"]
+        assert result["passed"] is True
+        assert result["blockers"] == []
 
 
 def test_u03_student_display_requests_both_angles():

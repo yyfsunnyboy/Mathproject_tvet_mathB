@@ -100,9 +100,18 @@ def test_u10_shorthand_exclusion_uses_candidate_only_when_explicitly_enabled(mon
 
 
 @pytest.mark.parametrize("unit", ["u05", "u10"])
-def test_pending_bundles_remain_unapproved(unit):
+def test_revision_bundles_record_human_approval(unit):
     package = adapter._CANDIDATE_PACKAGES[unit]
     bundle = json.loads((REVISION_ROOT / package / "revision_0002" / "promotion_bundle.json").read_text(encoding="utf-8"))
-    assert bundle["review"]["status"] == "ready_for_human_review"
-    assert bundle["review"]["approved_by"] == ""
-    assert bundle["promotion_status"] == "not_promoted"
+    assert bundle["proposal_revision"] == 2
+    assert bundle["review"]["status"] == "human_approved"
+    assert bundle["review"]["approved_by"] == "admin"
+    assert bundle["review"]["approved_revision"] == 2
+    catalog = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
+    entry = next(item for item in catalog["domains"].values() if item.get("package_name") == package)
+    assert entry["proposal_revision"] == 2
+    assert entry["approved_by"] == "admin"
+    for relative, digest in bundle["files"].items():
+        promoted = ROOT / "core/domain/promoted" / package / relative
+        import hashlib
+        assert hashlib.sha256(promoted.read_bytes()).hexdigest() == digest, (package, relative)

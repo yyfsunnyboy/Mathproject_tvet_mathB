@@ -217,5 +217,12 @@ def test_promoted_math4a_packages_are_unchanged_from_base():
         ["git", "diff", "--name-only", "734ca233", "--", "core/domain/promoted"],
         cwd=ROOT,
         text=True,
-    ).strip()
-    assert changed == ""
+    ).strip().splitlines()
+    approved_math3a_revision_2 = {
+        "core/domain/promoted/math3a_u05_exponential_functions/candidates/checkers.py",
+        "core/domain/promoted/math3a_u05_exponential_functions/candidates/source_contracts.py",
+        "core/domain/promoted/math3a_u10_linear_systems/candidates/checkers.py",
+        "core/domain/promoted/math3a_u10_linear_systems/candidates/source_contracts.py",
+    }
+    assert set(changed) <= approved_math3a_revision_2
+    assert not any(name.startswith("core/domain/promoted/math4a_") for name in changed)

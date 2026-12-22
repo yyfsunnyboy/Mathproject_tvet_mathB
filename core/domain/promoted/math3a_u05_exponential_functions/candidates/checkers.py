@@ -739,23 +739,95 @@ def parse_exponential_function(text: str, variable_name="x"):
     if not base.rational or base.coefficient <= 0 or base.coefficient == 1:
         raise ParseError("invalid base")
     exponent_text = exponent_text.replace("*", "")
-    sign = 1
-    exp = exponent_text
-    if exp.startswith("-"):
-        sign = -1
-        exp = exp[1:]
-    elif exp.startswith("+"):
-        exp = exp[1:]
-    if exp != variable_name:
-        raise ParseError("exponent must be the variable or its negative")
-    base_value = base.coefficient
-    if sign < 0:
-        base_value = 1 / base_value
-    return base_value
+    exponent_text = re.sub(r"frac\(?(\d+)\)?\(?(\d+)\)?", r"(\1/\2)", exponent_text)
+    exponent_text = re.sub(r"\((\d+(?:/\d+)?)\)", r"\1", exponent_text)
+    linear = re.fullmatch(
+        rf"([+-]?)(?:(\d+(?:/\d+)?)|(?:(\d+(?:/\d+)?))?({re.escape(variable_name)}))(?:/(\d+))?",
+        exponent_text,
+    )
+    if not linear:
+        # Nested powers such as (2^3)^x keep the same exponential function.
+        nested = re.fullmatch(r"(.+)\^(.+)", base_text)
+        if nested and exponent_text in {variable_name, "-" + variable_name, "+" + variable_name}:
+            inner_base = parse_number(nested.group(1).strip("()"))
+            inner_power = parse_number(nested.group(2).strip("()"))
+            if not inner_base.rational or not inner_power.rational or inner_base.coefficient <= 0:
+                raise ParseError("invalid base")
+            if inner_power.coefficient.denominator != 1 and inner_base.coefficient.denominator != 1:
+                pass
+            try:
+                value = Fraction(inner_base.coefficient) ** inner_power.coefficient
+            except (ZeroDivisionError, ValueError, OverflowError, TypeError):
+                raise ParseError("invalid base")
+            if not isinstance(value, Fraction):
+                raise ParseError("invalid base")
+            if exponent_text.startswith("-"):
+                value = 1 / value
+            if value <= 0 or value == 1:
+                raise ParseError("invalid base")
+            return value
+        raise ParseError("exponent must be linear in the variable")
+    sign = -1 if linear.group(1) == "-" else 1
+    if linear.group(2) is not None:
+        raise ParseError("exponent must depend on the variable")
+    coefficient = Fraction(1)
+    if linear.group(3):
+        coefficient = Fraction(linear.group(3))
+    if linear.group(5):
+        coefficient /= int(linear.group(5))
+    coefficient *= sign
+    if coefficient == 0:
+        raise ParseError("constant exponent")
+    base_value = Fraction(base.coefficient)
+    # base ** (k x) = (base ** k) ** x. Require a positive base other than 1
+    # so the expression is defined for every real x and is exponential.
+    if base_value <= 0 or base_value == 1:
+        raise ParseError("invalid base")
+    if coefficient.denominator == 1:
+        effective = base_value ** coefficient.numerator
+    else:
+        root = _integer_root(base_value, coefficient.denominator)
+        if root is None:
+            from sympy import Rational, Pow, simplify
+            effective = simplify(Pow(Rational(base_value.numerator, base_value.denominator), coefficient))
+        else:
+            effective = root ** coefficient.numerator
+    if effective == 1:
+        raise ParseError("constant function")
+    return effective
+
+
+def _integer_root(value: Fraction, index: int):
+    if index == 1:
+        return value
+    num = _nth_root_int(value.numerator, index)
+    den = _nth_root_int(value.denominator, index)
+    if num is None or den is None:
+        return None
+    return Fraction(num, den)
+
+
+def _nth_root_int(value: int, index: int):
+    if value < 0:
+        return None
+    guess = round(value ** (1 / index))
+    for candidate in range(max(0, guess - 2), guess + 3):
+        if candidate ** index == value:
+            return candidate
+    return None
 
 
 def exponential_function_equal(submitted, expected_base: str) -> bool:
-    return parse_exponential_function(submitted) == Fraction(expected_base)
+    from sympy import simplify, sympify
+    actual = parse_exponential_function(submitted)
+    try:
+        expected = Fraction(expected_base)
+    except (ValueError, TypeError, ZeroDivisionError):
+        expected = sympify(str(expected_base))
+    try:
+        return bool(simplify(sympify(actual) - sympify(expected)) == 0)
+    except (TypeError, ValueError):
+        return actual == expected
 
 
 def scalar_equal(submitted, expected: str, *, unit=None) -> bool:

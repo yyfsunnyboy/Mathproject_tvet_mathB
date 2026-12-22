@@ -6221,8 +6221,8 @@
       }
     },
     "general_high.math3a_exponential_functions": {
-      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; this revision independently verified)",
-      "bundle_sha256": "0cc750a98dd9dd7b47922d6e066f2e3ed7e43e3af0e6159dae4b6e5c0e8505df",
+      "approved_by": "admin",
+      "bundle_sha256": "5b6c605c8c1293f3a0c83396f488246798bdf1a69315f7caab6d0a18807a8f4d",
       "capabilities": [
         "m3a_u05_compare_radicals_with_common_base",
         "m3a_u05_compare_rounded_interest_difference",
@@ -6764,17 +6764,17 @@
       "package_files": {
         "__init__.py": "ce1f9de7337fcce9c84d48a67966ca33b7b815426758b79ecb00eb6ccaa2987f",
         "candidates/__init__.py": "cc039821e7ebed9399cb650be0f22112163cdf4a9a7fc63912d885c1fd534a63",
-        "candidates/checkers.py": "a35f448171e2b0b4cfb07c808d8944ac9da450d1ab073c399d89157247fb3cf7",
+        "candidates/checkers.py": "0ce542a2e2b64e8551c66f4dd4cd44d0af8dee35bbba61d30018dceae45f2a7a",
         "candidates/domain.py": "d5860a9753b5861bcb9d1d649b4f7d5504ed5f217891e00bd3a8610ea8597019",
-        "candidates/source_contracts.py": "e7f326f82be6cb6a85845ca5e9fb9b80ed0223a6eaa834f3659d1b7839d1919a",
+        "candidates/source_contracts.py": "eaeeb9d8fb7eae444b01caac032463d92187838d41954cbacf67c7c66e8247f8",
         "domain.py": "f60f49c2753f51d09b9a232871e15257ef831697bc8e2e52cba11f4a94580465",
         "verified_source_pins.json": "5fd788285ba759da776e61121e931283d823cd5da505e0b99d872cdf8ce213d0"
       },
       "package_import": "core.domain.promoted.math3a_u05_exponential_functions",
       "package_name": "math3a_u05_exponential_functions",
       "proposal_id": "math3a_u05_exponential_functions",
-      "proposal_revision": "ab0833694f5f52b8ef4e3a2dc881da64bae23b31f01ec7a396861e91884c5f43",
-      "registry_revision": "promoted-0cc750a98dd9",
+      "proposal_revision": 2,
+      "registry_revision": "promoted-5b6c605c8c12",
       "skill_bindings": {
         "gh_ApplicationsOfExponentialFunctions": {
           "allowed_operations": [
@@ -6817,8 +6817,8 @@
       }
     },
     "general_high.math3a_linear_systems": {
-      "approved_by": "admin (owner workflow approval conditioned on QA; 2026-12-21T10:06:20+08:00; independent math and package verified; final native QA before formal deployment)",
-      "bundle_sha256": "3c618d09195c0d2b7b7d089ffe0231c477501e7433bd64d4fe11faef6b6a895b",
+      "approved_by": "admin",
+      "bundle_sha256": "e1aa6c959e9ada74e231ce17f371f470e273a2a4f36c4760b2b975686495ad76",
       "capabilities": [
         "m3a_u10_assessment_cramer_two_systems",
         "m3a_u10_assessment_determinant_coefficient_system",
@@ -7417,17 +7417,17 @@
       "package_files": {
         "__init__.py": "ae4e649bbd81eb883882fd569b75e2d0028da2cededa226168c5a0f1efb6bba3",
         "candidates/__init__.py": "b286a8d19a28c6e364bf3165da39cdca045bc045786d2e16a7d1c9c839151eb9",
-        "candidates/checkers.py": "020aea167a93086cc22648c9df134018199355d189c567e58bf5d6555682e3c9",
+        "candidates/checkers.py": "f617a1ba56c0dbdac1a44b9c9043f32b609b3515941849d3943e52f51176c622",
         "candidates/domain.py": "84372f3dfbfbb30575445d1d26e17a6c6d84ff699ce17e04aec7126b81e48dc1",
-        "candidates/source_contracts.py": "016d57f73a73f383e31f1e0cc19ea0446542627d4b9b4535bd18862deea2882a",
+        "candidates/source_contracts.py": "a9d015bf8238909160ce5067b694691f5f3cc19130e9d27e97daca0c2a0f0ec6",
         "domain.py": "cfc8dc236b797e6f9528274cde921e0d1323fd337c558f21f0331c4f173da0f6",
         "verified_source_pins.json": "e2b9d203bc26eb7e9a26dfaa976714e68b4fe4d70154667d3d250f32ab3f6736"
       },
       "package_import": "core.domain.promoted.math3a_u10_linear_systems",
       "package_name": "math3a_u10_linear_systems",
       "proposal_id": "math3a_u10_linear_systems",
-      "proposal_revision": "5e7177e1a052ac837a689e7d96367d8dba0eed9a70bd8dfeb1d1aff7602fb6d7",
-      "registry_revision": "promoted-3c618d09195c",
+      "proposal_revision": 2,
+      "registry_revision": "promoted-e1aa6c959e9a",
       "skill_bindings": {
         "gh_AreaAndDeterminants": {
           "allowed_operations": [
