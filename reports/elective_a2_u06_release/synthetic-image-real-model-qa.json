@@ -1,0 +1,32 @@
+[
+  {
+    "key": "ex8",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "ex8",
+    "expected_correct": false,
+    "status": 200,
+    "observed_correct": false
+  },
+  {
+    "key": "ex5",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "ex11",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  },
+  {
+    "key": "ex3",
+    "expected_correct": true,
+    "status": 200,
+    "observed_correct": true
+  }
+]

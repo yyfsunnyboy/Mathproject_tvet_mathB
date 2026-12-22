@@ -1,0 +1,139 @@
+{
+  "skill_id": "gh_GeometricApplicationsOfEllipse",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 12,
+  "components": [
+    {
+      "component_id": "src_2102647",
+      "textbook_example_id": 2102647,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_param_circle_ellipse_shifted",
+      "domain_operation": "elective_a2_u06_param_circle_ellipse_shifted",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102647/generate.py"
+    },
+    {
+      "component_id": "src_2102651",
+      "textbook_example_id": 2102651,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_param_translated",
+      "domain_operation": "elective_a2_u06_param_translated",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102651/generate.py"
+    },
+    {
+      "component_id": "src_2102648",
+      "textbook_example_id": 2102648,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_distance_extrema_to_line",
+      "domain_operation": "elective_a2_u06_distance_extrema_to_line",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102648/generate.py"
+    },
+    {
+      "component_id": "src_2102652",
+      "textbook_example_id": 2102652,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_triangle_area_extrema",
+      "domain_operation": "elective_a2_u06_triangle_area_extrema",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102652/generate.py"
+    },
+    {
+      "component_id": "src_2102649",
+      "textbook_example_id": 2102649,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_scale_preimage_and_equation",
+      "domain_operation": "elective_a2_u06_scale_preimage_and_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102649/generate.py"
+    },
+    {
+      "component_id": "src_2102653",
+      "textbook_example_id": 2102653,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_scale_equation",
+      "domain_operation": "elective_a2_u06_scale_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102653/generate.py"
+    },
+    {
+      "component_id": "src_2102650",
+      "textbook_example_id": 2102650,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_rotation_infer_angle",
+      "domain_operation": "elective_a2_u06_rotation_infer_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102650/generate.py"
+    },
+    {
+      "component_id": "src_2102654",
+      "textbook_example_id": 2102654,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_rotation_given_angle",
+      "domain_operation": "elective_a2_u06_rotation_given_angle",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102654/generate.py"
+    },
+    {
+      "component_id": "src_2102655",
+      "textbook_example_id": 2102655,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_tf3",
+      "domain_operation": "elective_a2_u06_tf3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102655/generate.py"
+    },
+    {
+      "component_id": "src_2102656",
+      "textbook_example_id": 2102656,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_basic8",
+      "domain_operation": "elective_a2_u06_basic8",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102656/generate.py"
+    },
+    {
+      "component_id": "src_2102657",
+      "textbook_example_id": 2102657,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_basic9",
+      "domain_operation": "elective_a2_u06_basic9",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102657/generate.py"
+    },
+    {
+      "component_id": "src_2102639",
+      "textbook_example_id": 2102639,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_adv12",
+      "domain_operation": "elective_a2_u06_adv12",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102639/generate.py"
+    }
+  ]
+}

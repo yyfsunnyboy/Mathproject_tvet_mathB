@@ -1,0 +1,13 @@
+{
+  "status": "human_approved",
+  "approved_by": "admin",
+  "approved_revision": "6be82e1d67943d0ce23dd686f6cea439e3e6b104f70b133e23d605741f20d279",
+  "reviewed_candidate_commit": "8fa91125de8f4369b8ab497d97d2c67115c2dbbc",
+  "approved_at": "2026-12-23T06:22:33.457071+08:00",
+  "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+  "authorization_kind": "delegated_release_judgment",
+  "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+  "approved_candidate_bundle_sha256": "27c726a705752ffd8271eb5ccc246a5b36505158517e837d589e20f17c9959c0",
+  "approval_scope": "使用者委託 Dot 完成驗收後合併上線；代理驗收，非本人逐題審閱。甲下U6 37來源、8圖、15章末、20課內組、5固定原題；740獨立抽題/2960判分、13學生測試、5 Gemini 合成、24 DPR3版面、2多選/θ首鍵/畫筆。真機及獨立Antigravity未測。正式V3 ID核對。",
+  "formal_target_anchor_map_sha256": "76db1b4224b2d6ae981391a29c316de2cb053a442f42bf249c85029f772b67f7"
+}

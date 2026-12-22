@@ -1,0 +1,84 @@
+{
+  "skill_id": "gh_StandardFormOfEllipse",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 7,
+  "components": [
+    {
+      "component_id": "src_2102640",
+      "textbook_example_id": 2102640,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_shifted_foci_major_equation",
+      "domain_operation": "elective_a2_u06_shifted_foci_major_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102640/generate.py"
+    },
+    {
+      "component_id": "src_2102642",
+      "textbook_example_id": 2102642,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_shifted_vertices_focus_equation",
+      "domain_operation": "elective_a2_u06_shifted_vertices_focus_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102642/generate.py"
+    },
+    {
+      "component_id": "src_2102641",
+      "textbook_example_id": 2102641,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_complete_square_elements",
+      "domain_operation": "elective_a2_u06_complete_square_elements",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102641/generate.py"
+    },
+    {
+      "component_id": "src_2102643",
+      "textbook_example_id": 2102643,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_complete_square_elements",
+      "domain_operation": "elective_a2_u06_complete_square_elements",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102643/generate.py"
+    },
+    {
+      "component_id": "src_2102644",
+      "textbook_example_id": 2102644,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_tf2",
+      "domain_operation": "elective_a2_u06_tf2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102644/generate.py"
+    },
+    {
+      "component_id": "src_2102645",
+      "textbook_example_id": 2102645,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_basic5",
+      "domain_operation": "elective_a2_u06_basic5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102645/generate.py"
+    },
+    {
+      "component_id": "src_2102646",
+      "textbook_example_id": 2102646,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u06_basic6",
+      "domain_operation": "elective_a2_u06_basic6",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102646/generate.py"
+    }
+  ]
+}

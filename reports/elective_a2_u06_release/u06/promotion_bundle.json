@@ -1,0 +1,1287 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a2_u06_ellipse",
+  "proposal_revision": "6be82e1d67943d0ce23dd686f6cea439e3e6b104f70b133e23d605741f20d279",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "6be82e1d67943d0ce23dd686f6cea439e3e6b104f70b133e23d605741f20d279",
+    "reviewed_candidate_commit": "8fa91125de8f4369b8ab497d97d2c67115c2dbbc",
+    "approved_at": "2026-12-23T06:22:33.457071+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "27c726a705752ffd8271eb5ccc246a5b36505158517e837d589e20f17c9959c0",
+    "approval_scope": "使用者委託 Dot 完成驗收後合併上線；代理驗收，非本人逐題審閱。甲下U6 37來源、8圖、15章末、20課內組、5固定原題；740獨立抽題/2960判分、13學生測試、5 Gemini 合成、24 DPR3版面、2多選/θ首鍵/畫筆。真機及獨立Antigravity未測。正式V3 ID核對。",
+    "formal_target_anchor_map_sha256": "76db1b4224b2d6ae981391a29c316de2cb053a442f42bf249c85029f772b67f7"
+  },
+  "domain_key": "general_high.elective_a2_ellipse",
+  "package_name": "elective_a2_u06_ellipse",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/binding.py": "13a7a99040fb4bbf318841e83cbee54e3207592e70ac812e6d83099940ab8ecb",
+    "candidates/checkers.py": "51e4846e7ef6a210503deda288026df696c7369f92ae21b059022509de6de42b",
+    "candidates/source_contracts.py": "1aeab112ab5a8addae444aafca80f3ac5290cd1a1c713fbd6d7da1152161e48c",
+    "domain.py": "6acac1f7a5be01bc8250f735dc61c621bfc8480b00864f016adb7f983ea4d559",
+    "figures/2102622-1.png": "ccaab84597a21b8335f544bd992d579e10c53074313537ac91cc5e290c4fbe18",
+    "figures/2102623-1.png": "32b619d62f2763b60a68f7c564f8d0eeb5af440112348549638ca42d6596512c",
+    "figures/2102624-1.png": "b71c5a467d7048fc1d667b2b56c8b7fc25746ac09f8947e47f176ccde6d14d4e",
+    "figures/2102625-1.png": "27b6559bfe523568258382005daf1ef8057041527efaaf060478cde5918e0d14",
+    "figures/2102626-1.png": "bc67140dc80f5a5dc4c51697e5e1b15dec9d311a5f721a850beaf03f8a96b308",
+    "figures/2102627-1.png": "f3022a9459ec9c8ef7cf5d35690fe77f77cff1aeee16a78e15d6c6498bce3f4a",
+    "figures/2102628-1.png": "9ee8e6850c4e9480f61263ff299ecf93d1f227d1ecbf98fff27992418fc36412",
+    "figures/2102630-1.png": "7534ea798d556b6499ccdb7235b5ba1182a71fd8b62d2775363bb66ec259f60b",
+    "verified-stage1.json": "65be51e9d0d4cc6093e5291d5d0f315bbdc7e59da8c995a3ae84ede6d1b5acde",
+    "verified_source_pins.json": "1daa8d987200c2f7af139ca3d45938a084fa24090cba3c95e1d8a2cc56cbd6e0"
+  },
+  "operations": {
+    "elective_a2_u06_point_membership_coordinates": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_point_membership_coordinates"
+      ]
+    },
+    "elective_a2_u06_point_membership_graph": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_point_membership_graph"
+      ]
+    },
+    "elective_a2_u06_read_axes_focus_distance": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_read_axes_focus_distance"
+      ]
+    },
+    "elective_a2_u06_orbit_focal_distances_expression": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_orbit_focal_distances_expression"
+      ]
+    },
+    "elective_a2_u06_orbit_focal_distance_inverse": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_orbit_focal_distance_inverse"
+      ]
+    },
+    "elective_a2_u06_origin_foci_axis_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_origin_foci_axis_equation"
+      ]
+    },
+    "elective_a2_u06_origin_vertices_foci_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_origin_vertices_foci_equation"
+      ]
+    },
+    "elective_a2_u06_origin_horizontal_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_origin_horizontal_elements"
+      ]
+    },
+    "elective_a2_u06_origin_vertical_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_origin_vertical_elements"
+      ]
+    },
+    "elective_a2_u06_shifted_foci_major_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_shifted_foci_major_equation"
+      ]
+    },
+    "elective_a2_u06_shifted_vertices_focus_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_shifted_vertices_focus_equation"
+      ]
+    },
+    "elective_a2_u06_complete_square_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_complete_square_elements"
+      ]
+    },
+    "elective_a2_u06_param_circle_ellipse_shifted": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_param_circle_ellipse_shifted"
+      ]
+    },
+    "elective_a2_u06_param_translated": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_param_translated"
+      ]
+    },
+    "elective_a2_u06_distance_extrema_to_line": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_distance_extrema_to_line"
+      ]
+    },
+    "elective_a2_u06_triangle_area_extrema": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_triangle_area_extrema"
+      ]
+    },
+    "elective_a2_u06_scale_preimage_and_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_scale_preimage_and_equation"
+      ]
+    },
+    "elective_a2_u06_scale_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_scale_equation"
+      ]
+    },
+    "elective_a2_u06_rotation_infer_angle": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_rotation_infer_angle"
+      ]
+    },
+    "elective_a2_u06_rotation_given_angle": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_rotation_given_angle"
+      ]
+    },
+    "elective_a2_u06_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_tf1"
+      ]
+    },
+    "elective_a2_u06_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_tf2"
+      ]
+    },
+    "elective_a2_u06_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_tf3"
+      ]
+    },
+    "elective_a2_u06_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic1"
+      ]
+    },
+    "elective_a2_u06_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic2"
+      ]
+    },
+    "elective_a2_u06_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic3"
+      ]
+    },
+    "elective_a2_u06_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic4"
+      ]
+    },
+    "elective_a2_u06_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic5"
+      ]
+    },
+    "elective_a2_u06_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic6"
+      ]
+    },
+    "elective_a2_u06_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic7"
+      ]
+    },
+    "elective_a2_u06_basic8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic8"
+      ]
+    },
+    "elective_a2_u06_basic9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_basic9"
+      ]
+    },
+    "elective_a2_u06_adv10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_adv10"
+      ]
+    },
+    "elective_a2_u06_adv11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_adv11"
+      ]
+    },
+    "elective_a2_u06_adv12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u06_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u06_adv12"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a2_u06_point_membership_coordinates": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102621,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102621,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_point_membership_graph": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102624,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102624,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_read_axes_focus_distance": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102622,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102622,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102625,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102625,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_orbit_focal_distances_expression": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102623,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102623,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_orbit_focal_distance_inverse": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102626,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102626,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_origin_foci_axis_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102631,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102631,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_origin_vertices_foci_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102633,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102633,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_origin_horizontal_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102632,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102632,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_origin_vertical_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102634,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102634,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_shifted_foci_major_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102640,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102640,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_shifted_vertices_focus_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102642,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102642,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_complete_square_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102641,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102641,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102643,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102643,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_param_circle_ellipse_shifted": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102647,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102647,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_param_translated": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102651,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102651,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_distance_extrema_to_line": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102648,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102648,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_triangle_area_extrema": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102652,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102652,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_scale_preimage_and_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102649,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102649,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_scale_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102653,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102653,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_rotation_infer_angle": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102650,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102650,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_rotation_given_angle": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102654,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102654,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102635,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102635,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102644,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102644,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102655,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102655,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102627,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102627,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102628,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102628,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102636,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102636,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102637,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102637,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102645,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102645,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102646,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102646,
+          "skill_id": "gh_StandardFormOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102629,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102629,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102656,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102656,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_basic9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102657,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102657,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_adv10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102630,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102630,
+          "skill_id": "gh_GeometricDefinitionOfEllipse"
+        }
+      }
+    ],
+    "elective_a2_u06_adv11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102638,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102638,
+          "skill_id": "gh_EllipseEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u06_adv12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102639,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102639,
+          "skill_id": "gh_GeometricApplicationsOfEllipse"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a2_u06_point_membership_coordinates",
+    "elective_a2_u06_point_membership_graph",
+    "elective_a2_u06_read_axes_focus_distance",
+    "elective_a2_u06_orbit_focal_distances_expression",
+    "elective_a2_u06_orbit_focal_distance_inverse",
+    "elective_a2_u06_origin_foci_axis_equation",
+    "elective_a2_u06_origin_vertices_foci_equation",
+    "elective_a2_u06_origin_horizontal_elements",
+    "elective_a2_u06_origin_vertical_elements",
+    "elective_a2_u06_shifted_foci_major_equation",
+    "elective_a2_u06_shifted_vertices_focus_equation",
+    "elective_a2_u06_complete_square_elements",
+    "elective_a2_u06_param_circle_ellipse_shifted",
+    "elective_a2_u06_param_translated",
+    "elective_a2_u06_distance_extrema_to_line",
+    "elective_a2_u06_triangle_area_extrema",
+    "elective_a2_u06_scale_preimage_and_equation",
+    "elective_a2_u06_scale_equation",
+    "elective_a2_u06_rotation_infer_angle",
+    "elective_a2_u06_rotation_given_angle",
+    "elective_a2_u06_tf1",
+    "elective_a2_u06_tf2",
+    "elective_a2_u06_tf3",
+    "elective_a2_u06_basic1",
+    "elective_a2_u06_basic2",
+    "elective_a2_u06_basic3",
+    "elective_a2_u06_basic4",
+    "elective_a2_u06_basic5",
+    "elective_a2_u06_basic6",
+    "elective_a2_u06_basic7",
+    "elective_a2_u06_basic8",
+    "elective_a2_u06_basic9",
+    "elective_a2_u06_adv10",
+    "elective_a2_u06_adv11",
+    "elective_a2_u06_adv12"
+  ],
+  "skill_bindings": {
+    "gh_GeometricDefinitionOfEllipse": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u06_point_membership_coordinates",
+        "elective_a2_u06_point_membership_graph",
+        "elective_a2_u06_read_axes_focus_distance",
+        "elective_a2_u06_orbit_focal_distances_expression",
+        "elective_a2_u06_orbit_focal_distance_inverse",
+        "elective_a2_u06_basic1",
+        "elective_a2_u06_basic2",
+        "elective_a2_u06_basic7",
+        "elective_a2_u06_adv10"
+      ]
+    },
+    "gh_EllipseEquationCenteredAtOrigin": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u06_origin_foci_axis_equation",
+        "elective_a2_u06_origin_vertices_foci_equation",
+        "elective_a2_u06_origin_horizontal_elements",
+        "elective_a2_u06_origin_vertical_elements",
+        "elective_a2_u06_tf1",
+        "elective_a2_u06_basic3",
+        "elective_a2_u06_basic4",
+        "elective_a2_u06_adv11"
+      ]
+    },
+    "gh_StandardFormOfEllipse": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u06_shifted_foci_major_equation",
+        "elective_a2_u06_shifted_vertices_focus_equation",
+        "elective_a2_u06_complete_square_elements",
+        "elective_a2_u06_tf2",
+        "elective_a2_u06_basic5",
+        "elective_a2_u06_basic6"
+      ]
+    },
+    "gh_GeometricApplicationsOfEllipse": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u06_param_circle_ellipse_shifted",
+        "elective_a2_u06_param_translated",
+        "elective_a2_u06_distance_extrema_to_line",
+        "elective_a2_u06_triangle_area_extrema",
+        "elective_a2_u06_scale_preimage_and_equation",
+        "elective_a2_u06_scale_equation",
+        "elective_a2_u06_rotation_infer_angle",
+        "elective_a2_u06_rotation_given_angle",
+        "elective_a2_u06_tf3",
+        "elective_a2_u06_basic8",
+        "elective_a2_u06_basic9",
+        "elective_a2_u06_adv12"
+      ]
+    }
+  }
+}
