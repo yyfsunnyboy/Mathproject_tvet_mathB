@@ -188,13 +188,24 @@ def generate(skill,component,seed,*,operation=None):
 
         _,result=dispatch_registered_operation(DOMAIN,expected["operation"],seed=seed,
                                  constraints={"source_id":sid,"skill_id":skill})
-        return result
+        return _display_question(result)
     result=binding.build_local(key,0 if seed is None else seed)
     result.update(source_kind="gencode_isolated_candidate",graded=True,reuse_textbook_image=False)
     contract=result["answer_contract"]
     result["answer_type"]=contract["answer_type"]
     result["correct_answer"]=result["answer"]
-    return result
+    return _display_question(result)
+
+
+def _display_question(result):
+    """Omit a coefficient of 1 or -1 before a vector in the delivered stem."""
+    from core.gencode.resources.rational_display import sanitize_trivial_vector_coefficients
+
+    displayed = dict(result)
+    for field in ("question_text", "new_question_text"):
+        if isinstance(displayed.get(field), str):
+            displayed[field] = sanitize_trivial_vector_coefficients(displayed[field])
+    return displayed
 
 
 def is_question(question):

@@ -292,7 +292,8 @@
             { label: 'log\u2090(\u3000)', latex: '\\log_{#0}\\left(\\right)', plain: 'log_()', plainCaret: 4 }],
         logarithm_interval: [trigKey('log'), symbolKey('x'), ...inequalityKeys,
             namedKey('\u221e', '\\infty', 'inf'), namedKey('\u222a', '\\cup', '\u222a')],
-        vector_pair: [...literalKeys('(', ')', ',', '-', '/'), { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }].filter(Boolean),
+        vector_pair: [{ label: '(', latex: '\\left(#0\\right)', plain: '()', plainCaret: 1 },
+            ...literalKeys(')', ',', '-', '/'), { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }].filter(Boolean),
         vector_degrees: [namedKey('\u00b0', '^{\\circ}', '\u00b0'), ...literalKeys(',', '-', '/'),
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }],
         vector_inverse_degrees: [trigKey('arccos'), namedKey('\u00b0', '^{\\circ}', '\u00b0'),
@@ -301,16 +302,25 @@
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }, ...literalKeys('/', '-', '(', ')', ',')],
         vector_equation: [...literalKeys('x', 'y', '=', '+', '-'), powerKey('x', 2), powerKey('y', 2)],
         plane_equation: [...literalKeys('x', 'y', 'z', '=', '+', '-', '(', ')', '/', 'k', 'c', 'd'), { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 }],
-        linear_system: literalKeys('x', 'y', 't', 's', '=', '-', '/', '+', ','),
+        linear_u10_first: [
+            { label: '(', latex: '\\left(#0\\right)', plain: '()', plainCaret: 1 },
+            ...literalKeys(')', 't'),
+            namedKey('∅', '\\emptyset', '∅'),
+            ...literalKeys('/', '-', ','),
+        ],
+        linear_system: [...literalKeys('x', 'y', 't', 's', '=', '-', '/', '+', ','),
+            namedKey('∅', '\\emptyset', '∅')],
         m4a_u08_system: literalKeys('x', 'y', 'z', 't', '/', '-', '=', '+'),
         m4a_u09_matrix: literalKeys('-', '/', 'I', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '^', '(', ')', '+', '[', ']', ','),
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
         ],
-        linear_param: literalKeys('k', 'x', 'y', '+', '-', '/', '(', ')'),
+        linear_param: [...literalKeys('k', 'x', 'y', '+', '-', '/', '(', ')', 't'),
+            namedKey('∅', '\\emptyset', '∅')],
         linear_exclusion: [namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'),
-            namedKey('\u2260', '\\ne', '!='), ...literalKeys('k', ',', '-', '/')],
+            namedKey('\u2260', '\\ne', '!='), ...literalKeys('k', ',', '-', '/', 't'),
+            namedKey('∅', '\\emptyset', '∅')],
         vector_basis: literalKeys('a', 'b', 'c', ':', '+', '-', '/', ','),
         vector_interval: [...literalKeys('[', ']', 'x', 'y'), ...inequalityKeys],
         vector_points: [namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'), ...literalKeys('(', ')', ',', '-', '/')],
@@ -925,7 +935,7 @@
         // MathLive moves focus to its keyboard sink asynchronously. Until
         // then, a genuine click-then-type can dispatch to the previous target.
         STATE.pendingKeyboardFocus = {
-            field, previous: document.activeElement, expires: performance.now() + 180,
+            field, previous: document.activeElement, expires: performance.now() + 1000,
         };
     }
 

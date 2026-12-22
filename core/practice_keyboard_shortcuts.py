@@ -349,13 +349,14 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if not parts:
             return []
         kinds = " ".join(str(p.get("checker") or "") for p in parts)
+        # Keep parameter t, the empty set, and parentheses on the first shortcut row.
         if any(kind in kinds for kind in ("system", "family", "param", "line")):
-            return ["linear_system", "vector_pair"]
+            return ["linear_u10_first", "linear_system", "vector_pair"]
         if "set" in kinds or "unordered" in kinds or "excluded" in kinds:
-            return ["linear_exclusion", "vector_pair"]
+            return ["linear_u10_first", "linear_exclusion", "vector_pair"]
         if any(kind in kinds for kind in ("rational", "expression", "equation", "symbolic")):
-            return ["linear_param", "vector_pair"]
-        return ["vector_pair", "linear_param"]
+            return ["linear_u10_first", "linear_param", "vector_pair"]
+        return ["linear_u10_first", "vector_pair", "linear_param"]
     if not math3a_u01 and not _VOCATIONAL.match(skill):
         return None
     contract = question.get("answer_contract")

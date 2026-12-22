@@ -928,6 +928,14 @@
             display: block;
             text-align: left;
         }
+        /* Math3A U10 numbered subquestions each occupy their own line. */
+        body[data-practice-skill-id="gh_EliminationMethod"] .multipart-glue,
+        body[data-practice-skill-id="gh_CramersRule"] .multipart-glue,
+        body[data-practice-skill-id="gh_AreaAndDeterminants"] .multipart-glue,
+        body[data-practice-skill-id="gh_GeometricMeaningOfLinearEquations"] .multipart-glue,
+        body[data-practice-skill-id="gh_PropertiesOfSecondOrderDeterminants"] .multipart-glue {
+            display: block;
+        }
         .multipart-stem-marker {
             font-weight: 600;
             margin-right: 0.25rem;
@@ -6644,9 +6652,18 @@ span[style*="粗細"],
 
         function isMath3AU08WritableGivenFigure(payload) {
             const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
-            return Boolean(isVerifiedMath3AU08Payload(payload) && !isChoiceQuestionPayload(payload)
-                && (spec?.placement === 'stem_with_handwriting'
-                    || (isMath3AU08Partial(payload) && Number(payload.textbook_example_id) === 2101629)));
+            // U8-1 basic Q1 is a choice question whose only figure is the
+            // given triangle. Its choices are written vector expressions,
+            // so the triangle can be the annotation background.
+            const givenChoiceFigure = isChoiceQuestionPayload(payload)
+                && Number(payload.textbook_example_id) === 2101594
+                && spec?.kind === 'image' && spec?.placement === 'stem'
+                && spec?.usage === 'question_figure'
+                && !window.VisualSpecRuntime?.isMultiFigureSpec?.(spec);
+            return Boolean(isVerifiedMath3AU08Payload(payload)
+                && (givenChoiceFigure || (!isChoiceQuestionPayload(payload)
+                    && (spec?.placement === 'stem_with_handwriting'
+                        || (isMath3AU08Partial(payload) && Number(payload.textbook_example_id) === 2101629)))));
         }
 
         function isVerifiedMath3AU09Payload(payload) {

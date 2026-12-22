@@ -1,6 +1,7 @@
 """Source identities, original wording, and isolated Unit 10 generators."""
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 
 from . import domain as dm
@@ -204,7 +205,13 @@ def exclusions_display(values):
     return "且".join(rf"\(k\ne {dm.format_fraction(v)}\)" for v in ordered)
 
 
+def display_question_text(text):
+    """Keep numbered subquestions on separate lines."""
+    return re.sub(r"(?<=。)[ \t]+(?=\([2-9]\d*\))", "\n", text)
+
+
 def base_question(key, seed, text, answer, parts, solution, display, hint, **extra):
+    text = display_question_text(text)
     payload = {
         "candidate_source_key": key,
         "source_label": LABELS[key],

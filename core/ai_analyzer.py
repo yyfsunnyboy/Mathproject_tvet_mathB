@@ -765,6 +765,12 @@ def _handwriting_transcription_value(data):
         "normalized_answer",
     ):
         value = data.get(key)
+        if isinstance(value, dict) and len(value) == 1:
+            # A single answer field, such as {"dot": "10"}, is the same
+            # transcription as "10". Keep multi-field answers intact.
+            only = next(iter(value.values()))
+            if isinstance(only, (str, int, float)) and not isinstance(only, bool) and str(only).strip():
+                return str(only).strip()
         if value not in (None, ""):
             return str(value).strip()
     return ""
