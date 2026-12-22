@@ -510,3 +510,14 @@ def test_handwriting_labels(student,key):
     ctx=HandwritingCheckContext(question_uid=str(question["question_uid"]),skill_id=question["skill_id"],question_text=question["question_text"],problem_type_id=question["problem_type_id"],answer_contract=question["answer_contract"],checker=question.get("checker_key",""))
     mapped=normalize_multi_part_handwriting_answer(recognized,ctx)
     assert grade_details(question,mapped)[0] is True,(key,recognized,mapped)
+
+def test_reference_all_sources_original_and_variant(student):
+    app,client,uid=student
+    for key in COVERAGE["sources"]:
+        for seed in (0,7):
+            q=_direct(client,key,seed)
+            response=_submit(client,q,{},reference_only=True)
+            assert response.get("graded") is False,(key,seed,response)
+            text="\n".join(response["reference_solution"])
+            assert text.count("參考答案：")==1 and "\t" not in text and "MATH_PARSE_FAILED" not in text,(key,seed,text)
+    assert _mastery(app,uid)=={}

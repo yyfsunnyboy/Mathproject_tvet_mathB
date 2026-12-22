@@ -34,7 +34,7 @@ def _read(path, expected, limit):
 
 
 def _reference_with_answer(question):
-    solution = str(question.get("detailed_solution") or "").strip()
+    solution = str(question.get("detailed_solution") or "").replace("\t", " ").strip()
     if "參考答案：" in solution:
         return solution
     parts = [
