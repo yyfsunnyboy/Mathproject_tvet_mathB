@@ -11958,6 +11958,779 @@
           }
         }
       }
+    },
+    {
+      "id": "elective_a_lower_u04_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+      "pdf_sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(下)",
+      "chapter": "單元4 複數的幾何意涵",
+      "verified_by": "dot_elective_a_lower_u04_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "隨堂練習1": [
+          {
+            "page": 3,
+            "bbox": [
+              314.182,
+              162.982,
+              494.182,
+              343.636
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "隨堂練習8": [
+          {
+            "page": 12,
+            "bbox": [
+              367.855,
+              600.873,
+              510.545,
+              722.618
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "例題8": [
+          {
+            "page": 13,
+            "bbox": [
+              392.727,
+              141.382,
+              511.855,
+              255.273
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "隨堂練習9": [
+          {
+            "page": 13,
+            "bbox": [
+              391.418,
+              537.382,
+              515.782,
+              634.909
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "例題9": [
+          {
+            "page": 14,
+            "bbox": [
+              373.091,
+              460.8,
+              513.164,
+              578.618
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "例題10": [
+          {
+            "page": 16,
+            "bbox": [
+              413.018,
+              154.473,
+              515.127,
+              266.4
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "隨堂練習11": [
+          {
+            "page": 17,
+            "bbox": [
+              419.564,
+              200.945,
+              510.545,
+              283.418
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "4習題 基礎題1": [
+          {
+            "page": 26,
+            "bbox": [
+              377.018,
+              384.873,
+              528.218,
+              490.909
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "4習題 基礎題6": [
+          {
+            "page": 27,
+            "bbox": [
+              410.4,
+              583.855,
+              528.873,
+              706.909
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "4習題 進階題12": [
+          {
+            "page": 29,
+            "bbox": [
+              362.618,
+              428.073,
+              504.655,
+              547.855
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "4習題 進階題13": [
+          {
+            "page": 30,
+            "bbox": [
+              394.036,
+              140.073,
+              529.527,
+              255.927
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ],
+        "4習題 進階題14": [
+          {
+            "page": 30,
+            "bbox": [
+              407.782,
+              453.6,
+              531.491,
+              628.364
+            ],
+            "why": "核對110dpi源PDF可見真題圖；不含解題區、後題或整題掃描。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 2,
+          "stem_sha256": "f0f8114676b3efaf2d209ff3ed6977a8442084c931f28b46553b99d58c4d5951",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "在複數平面標示 A(3,2)、B(3,-2)、C(0,-3)、D(-4,0)。實部為橫坐標，虛部為縱坐標。此為作圖題，自行比對。",
+            "previous_sha256": "10f19b593ee5bedc88832dbff393ba205622a711de61c7d153018cc692d039cb",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習1": {
+          "page": 3,
+          "stem_sha256": "abb828626b3b99c3ab188c4dbe0476514e8dd7c3a031181b1e267d8a33b361d4",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "讀取每格一單位的座標圖：A=(-5,2)、B=(-2,-5)、C=(0,1)、D=(-2,0)。故依序 -5+2i、-2-5i、i、-2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1"
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "6dc979c5894d75f60eb1124d2fdd1fbe6c51be99b97158387537cf179f3efcdf",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "模長公式 |x+yi|=√(x²+y²)。|z1|=√13，|z2|=3，|z1-z2|=√10；兩點距離同為√10。",
+            "previous_sha256": "6e676dc30926b0d83bd4c3432a2553c40b2734f968c1007ab6a721a81ab0d633",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習2": {
+          "page": 4,
+          "stem_sha256": "349f92ab14bad7f44c18b4f5ed2fdde8ede375aff7515212b2d36bf84dc271ec",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "共軛複數為3-4i；|z|=5、|共軛z|=5、|z-共軛z|=|8i|=8。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題2"
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "cee50c5ac9bc010c8335db17edb86a1fc87e2fcf37ef039993e0abc29e627897",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "到 i 與 -1 的距離相等，軌跡為兩點連線的中垂線。平方化簡得 x+y=0，是直線。",
+            "previous_sha256": "e7b722c9958dcf91d2d7a3599a53c29575f8599ba03c1eb02633ab8989932281",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習3": {
+          "page": 5,
+          "stem_sha256": "9270c0f5aae44492fc502263e3be1de3431a0f9f53fa1525ddb806dbe792a277",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "|z-(1+i)|=2，表示到點(1,1)的距離固定2，故為圓心(1,1)、半徑2的圓。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3"
+        },
+        "例題4": {
+          "page": 7,
+          "stem_sha256": "05d77d362c7b3fa3d65fae0a3c19f9a3d5bcc991cbb3f2c5608a1372d694b76a",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "各模長與主輻角依序為 (2,120°)、(√2,225°)、(1,90°)。代入極式 r(cosθ+i sinθ)，角度可等價換算為弧度。",
+            "previous_sha256": "7cce5b104abbc8e605cebd8b6de466ba19ae6c6d74a445411ab424561344c4dd",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 8,
+          "stem_sha256": "f090cbfaf5a7b92d23308dccbd57f5537d92bb1da0b5f03b0acd1ddc385b4e3a",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "極式的模長、主輻角依序 (2,210°)、(2√2,315°)、(4,0°)，代入 r(cosθ+i sinθ)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4"
+        },
+        "例題5": {
+          "page": 9,
+          "stem_sha256": "c6e26518b41d1ee3706ac161c6611f0718402828189212b1bc1889f97355493b",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "sin80°=cos10°、cos80°=sin10°；cos50°-i sin50°=cos310°+i sin310°。極式 (2,10°)、(3,310°)。",
+            "previous_sha256": "58842ff646a09ec2da4426ed9dd183964676661639cbcf3c592add2f1cc1a7e8",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "將下列各複數表為極式（輻角取主輻角）。\n(1)\t\\(2\\left ( { \\sin 80{}^\\circ +i\\cos 80{}^\\circ } \\right )\\)。\n(2)\t\\(3\\left ( { \\cos 50{}^\\circ -i\\sin 50{}^\\circ } \\right )\\)。"
+        },
+        "隨堂練習5": {
+          "page": 9,
+          "stem_sha256": "5d6f00a2a901797c8312a957f0dcb3ffc02a0bc6c58ce9e2aef02b3bc7fd7c50",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "交換 sin、cos 相當於輻角90°−原角；共軛使輻角取負。主輻角340°、160°，模長2、3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題5",
+          "problem_text_repair": "將下列各複數表為極式（輻角取主輻角）。\n(1)\t\\(2\\left ( { \\sin 110{}^\\circ +i\\cos 110{}^\\circ } \\right )\\)。\n(2)\t\\(3\\left ( { \\cos 200{}^\\circ -i\\sin 200{}^\\circ } \\right )\\)。"
+        },
+        "例題6": {
+          "page": 11,
+          "stem_sha256": "d42bd7b47d80fdd804bda622960491222dd17baf33e041b5dda95092730f9d4f",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "依極式乘除，模長4×3/(6×1)=2；輻角80+50−35−5=90°，所以2i。",
+            "previous_sha256": "01487924e806fe956cfdb4ad56d996ff056d58a23f8a3897d02841f0b58dd4cf",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "求 \\(\\frac { 4\\left ( { \\cos 80{}^\\circ +i\\sin 80{}^\\circ } \\right )\\times 3\\left ( { \\cos 50{}^\\circ +i\\sin 50{}^\\circ } \\right ) } { 6\\left ( { \\cos 35{}^\\circ +i\\sin 35{}^\\circ } \\right )\\times \\left ( { \\cos 5{}^\\circ +i\\sin 5{}^\\circ } \\right ) }\\) 的值。"
+        },
+        "隨堂練習6": {
+          "page": 11,
+          "stem_sha256": "2fb14f7abb08ac2cd1f0b1b502131d10f7b576e4322114fe6b2ecc248eb9714e",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "模長3×6/9=2；輻角55+25−20=60°，結果1+√3i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6",
+          "problem_text_repair": "求 \\(\\frac { 3\\left ( { \\cos 55{}^\\circ +i\\sin 55{}^\\circ } \\right )\\times 6\\left ( { \\cos 25{}^\\circ +i\\sin 25{}^\\circ } \\right ) } { 9\\left ( { \\cos 20{}^\\circ +i\\sin 20{}^\\circ } \\right ) }\\) 的值。"
+        },
+        "例題7": {
+          "page": 11,
+          "stem_sha256": "1b5c8f9cca61a2cd594bbbf0ba288bc3fc90b96ee6d94ab016f01003f227e2ee",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "將 z2 正規化為2(cos20°+i sin20°)。乘積模長12，角30°，結果6√3+6i。",
+            "previous_sha256": "0f762b2c915f10df019d7d8a2646e340b38de0d79ad48c2038b138cd2a31cb8f",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "已知 \\(z_{ 1 } =6\\left ( { \\cos 10{}^\\circ +i\\sin 10{}^\\circ } \\right ),\\ z_{ 2 } =2\\left ( { \\sin 70{}^\\circ +i\\cos 70{}^\\circ } \\right )\\)，求 \\(z_{ 1 } z_{ 2 }\\) 的值。"
+        },
+        "隨堂練習7": {
+          "page": 12,
+          "stem_sha256": "9d942c1f06979aaa75de7c455ed43dbc64a967e2c696ada03f10cd70ec4d9004",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "分子模長15、輻角40°；分母模長5、輻角−50°。商的模長3、輻角90°，結果3i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7",
+          "problem_text_repair": "求 \\(\\frac { 15\\left ( { \\sin 50{}^\\circ +i\\cos 50{}^\\circ } \\right ) } { 5\\left ( { \\cos 50{}^\\circ -i\\sin 50{}^\\circ } \\right ) }\\) 的值。"
+        },
+        "隨堂練習8": {
+          "page": 12,
+          "stem_sha256": "d40efc752a1ffa603fc78fa89d09cca80a238cd3717a042f06b70e91d3d39eba",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "z1 先伸縮2倍，乘 z2 逆時針轉40°到B；乘共軛z2 順時針轉40°到D。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": null,
+          "problem_text_repair": "如右圖，複數 \\(z_{ 1 }\\) 為單位圓上的一點，且\n\\(z_{ 2 } =2\\left ( { \\cos 40{}^\\circ +i\\sin 40{}^\\circ } \\right )\\)。且 \\({\\overline{ z }}\\) 表示z的共軛複數，試問下列各複數對應的點分別是 \\(A,\\ B,\\ C,\\ D,\\ E\\) 的哪一點？\n(1)\t\\(z_{ 1 } z_{ 2 }\\)。\n(2)\t\\(z_{ 1 } {\\overline{ z }} _{ 2 }\\)。"
+        },
+        "例題8": {
+          "page": 13,
+          "stem_sha256": "07f3b682ed54a1c5d903facccf666411c63570fac1ae5ed31f58556058818a43",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "OA 對應2−3i，逆時針轉90°再伸長3倍，C=9+6i；B=OA+OC=11+3i。坐標C(9,6)、B(11,3)。",
+            "previous_sha256": "d9e5ffb86d27dfb41efb3a08f3e43863e1c37778c67b1ec88010a0bb2fe9821f",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習9": {
+          "page": 13,
+          "stem_sha256": "21ad2ad47d5e7420405921dd67515211adbad75b57e46b47d3adfe3562f3910a",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "由圖 OB=OA/2、逆時針旋轉60°；(8√3+4i)×(cos60°+i sin60°)/2=√3+7i。B(√3,7)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8"
+        },
+        "例題9": {
+          "page": 14,
+          "stem_sha256": "a395aae910ace5f72ecdac598a86d10f0629b520e846af4e6dd15c8a19f1b124",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "AB、CD等長反向，商−1；AC是AB逆時針45°、長度√2倍，商1+i。",
+            "previous_sha256": "bf291073df3ec08631c0013f134ba3c33bdd23a877931bd37dc7b798243774e9",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習10": {
+          "page": 15,
+          "stem_sha256": "1668a8978905f24d34cffd8f6cc1ae57e4f3d4265743eb1ec990da156af5bacc",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "正方形的兩對角線中點相同，因此 z1−z2+z3−z4=0；BD是AC逆時針90°且等長，AC/BD=−i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題9",
+          "stem_repair_resolves_dependency": true,
+          "problem_text_repair": "已知複數平面上的相異四點 A(z₁)、B(z₂)、C(z₃)、D(z₄)，且 ABCD 依逆時針方向連成一個正方形。求下列各式的值。\n(1) \\(z_1-z_2+z_3-z_4\\)。\n(2) \\(\\frac{z_3-z_1}{z_4-z_2}\\)。"
+        },
+        "例題10": {
+          "page": 16,
+          "stem_sha256": "0c9214e9281fb2ce87e2a09f2ada7a8daac45d700a983495ee4a8f90d1b54480",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "SE=√(2²+(8√3)²)=14，選3。L1=(6/7)E=(12/7,48√3/7)。E依逆、順時針60°旋轉得 L4(-11,5√3)、L5(13,3√3)。",
+            "previous_sha256": "8b3012f69fb895c117235a2aa91e64ab19b1ca672f7a8b2ad42643db4fc361e8",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習11": {
+          "page": 17,
+          "stem_sha256": "f1b8233889add44c6ad85c00ee15dfc902dab8fe405b455773677bbe6373330e",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "正六邊形相鄰中心角±60°；(4√3+10i)分別乘 cos60°±i sin60°，得 -3√3+11i、7√3-i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題10"
+        },
+        "例題11": {
+          "page": 19,
+          "stem_sha256": "7db73725998c1862fce8a5ba7df2f435400715ef05bc1846d064b6a0ce7f6805",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_DeMoivresTheorem",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "1−√3i 模長2，輻角300°，五次方模長32、角1500°同界於60°，結果16+16√3i。",
+            "previous_sha256": "512481553be61da1a981e52c0094037e10303acb01194000fcf7c3732da1e364",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習12": {
+          "page": 19,
+          "stem_sha256": "a69b96971eb0f7ac2459d732beebe0401c2914b5a0b5b1c92148a5aebc041f26",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_DeMoivresTheorem",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "(1) cis18° 的十次方為cis180°=-1；(2) 2−2i 模長2√2、角−45°，八次方模長4096、角−360°，故4096。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題11",
+          "problem_text_repair": "求下列各複數的值。\n(1)\t\\(\\left ( { \\cos 18{}^\\circ +i\\sin 18{}^\\circ } \\right ) ^ { 10 }\\)。\n(2)\t\\(\\left ( { 2-2i } \\right ) ^ { 8 }\\)。"
+        },
+        "例題12": {
+          "page": 20,
+          "stem_sha256": "36c2fcda051e763a011e24ebc5d2e7138fc2b884bb3678770c3b651d0095f814",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_DeMoivresTheorem",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "−1+i 模長√2、角135°，負四次方模長1/4、角−540°同界180°，故−1/4。",
+            "previous_sha256": "c585a46ff7e0d67017590b51918344ff1ee0f791cc515ecc5a1e66ceecbee18a",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習13": {
+          "page": 20,
+          "stem_sha256": "7a09ecff55180c636d75948274fb6deaf1828d033633d4428e1a717ae1f124c7",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_DeMoivresTheorem",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "√3+i 模長2、角30°，負九次方模長1/512、角−270°同界90°，故 i/512。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題12"
+        },
+        "例題13": {
+          "page": 22,
+          "stem_sha256": "5b18b5c5f8ece179b1d3d48acf3b636671dc55eb7186860325d10d439814cf1f",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "z^5=1 ⇒ r=1，5θ=360°k；五根輻角0°、72°、144°、216°、288°，在單位圓上等間隔正五邊形。作圖自行檢核。",
+            "previous_sha256": "fa207d7ef1dfc57e09a21a9d9c5aa533a55a197eb15fe4dc872f4b4859e4710b",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習14": {
+          "page": 24,
+          "stem_sha256": "ecec680a1442ba414eefd800d325dd5c38ee46bd0bd91eca6d96d299eed905c3",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "(1) z^6=1：r=1，角0、60、120、180、240、300度。(2) z^5+⋯+1=(z^6−1)/(z−1)，排除z=1；r=1，角60、120、180、240、300度。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題13"
+        },
+        "例題14": {
+          "page": 24,
+          "stem_sha256": "c5204f5da38d8ecc1d86202d206d5b699394de649a50cb53fc381ca36e39ffd6",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "−8+8√3i=16cis120°，四次方根模長2，輻角(120+360k)/4：30、120、210、300度；半徑2的內接正方形，作圖自行比對。",
+            "previous_sha256": "67f1531146a9ea1f69f8c1d054016730bb0f7ed6e03f9bb6573bf0f59b7b5089",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習15": {
+          "page": 25,
+          "stem_sha256": "6523969d2c3f20479d6a29a5f73c0d5269ecac41b5fb54156650765873c23080",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "−4+4√3i 的模長8、角120°；三次根模長2，主輻角40、160、280度。等邊三角形邊長2√3，面積3√3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題14"
+        },
+        "4習題 觀念澄清1": {
+          "page": 26,
+          "stem_sha256": "b90bd3d1341a7520c6b5dcc402e96bb981f025cdbafd7f38591199baf1c0aee6",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "○。兩模長皆5。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 觀念澄清2": {
+          "page": 26,
+          "stem_sha256": "63b6f7fb5ec1ec54bbe868de9cd3297fb6e198f027a211ad407e119a3a6a15a1",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "○。乘積模長等於模長乘積3×5=15。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 觀念澄清3": {
+          "page": 26,
+          "stem_sha256": "d4fab63e14d4149c68ca82e02e0bd22547ccac4a763817087510548a34020903",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "○。輻角70+110=180°，乘積在實軸上。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 觀念澄清4": {
+          "page": 26,
+          "stem_sha256": "c3e4584ee9f99d9554136bd42f159344097b389b776b9c5b872ee24d5510fd69",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_DeMoivresTheorem",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "○。sin4°+i cos4° 是cis86°；五次方為cis430°=cis70°，亦等於sin20°+i cos20°。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「╳」。\n\\(\\left ( { \\sin 4{}^\\circ +i\\cos 4{}^\\circ } \\right ) ^ { 5 } =\\sin 20{}^\\circ +i\\cos 20{}^\\circ\\)。"
+        },
+        "4習題 觀念澄清5": {
+          "page": 26,
+          "stem_sha256": "b3ea777a6449e1ab5566138e745b576905a76be9c191ccf7d2cd6390330657d1",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "○。1的九次根均為單位圓上間隔40°的9個頂點。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 基礎題1": {
+          "page": 26,
+          "stem_sha256": "3af6b3baea9c7f7cfc39d1738e36ff73a0beca06fce8287051edd002f6f4d1aa",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "矩形中心在原點、邊平行坐標軸；依圖B=-12+5i、C=-12-5i，OA=√(12²+5²)=13。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 基礎題2": {
+          "page": 26,
+          "stem_sha256": "7e49ffe68d3c76b1f3228ac262853a37f9c957a3227b2c6af2f50e79f0400ed8",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "交叉相乘 z−2=i(z+2)，得z=2i（分母非零），|z|=2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 基礎題3": {
+          "page": 27,
+          "stem_sha256": "569fa689c174d3f61d5cd45e0772f0bbe1876b7865eed8a94b909db125182bb6",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "模長及主輻角依序 (5√2,45°)、(6,240°)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 基礎題4": {
+          "page": 27,
+          "stem_sha256": "af7e680862d75ff1fe30a32aefc5d117231645aae4d4efd20b510e78ac1aa0e3",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "第一式 = -sin20°+i cos20°，模長1、角110°；第二式先交換sin/cos得角70°，負倍數等同旋轉180°，模長3、角250°。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "將下列各複數表為極式（輻角取主輻角）。\n(1)\t\\(\\sin 200{}^\\circ -i\\cos 160{}^\\circ\\)。\n(2)\t\\(-3\\left ( { \\sin 20{}^\\circ +i\\cos 20{}^\\circ } \\right )\\)。"
+        },
+        "4習題 基礎題5": {
+          "page": 27,
+          "stem_sha256": "b4b7876c86ab39f16746e057d76cfc5c9759990d61df86903617b8e4cd70aa11",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。原PDF該題無圖，Word鄰題/裝飾圖片誤掛，依精確SHA排除。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "(1) 模長2，角10+55−15−5=45°，結果√2+√2i。(2) 分母是cis20°，商模長1、角60°，結果1/2+√3i/2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "21421142b842e27aaba057889c40eb10fe979249fd60a8f89bc3be78722a3765"
+          ],
+          "problem_text_repair": "求下列各式的值。\n(1)\t\\(\\frac { \\left ( { \\cos 10{}^\\circ +i\\sin 10{}^\\circ } \\right )\\times 6\\left ( { \\cos 55{}^\\circ +i\\sin 55{}^\\circ } \\right ) } { 3\\left ( { \\cos 15{}^\\circ +i\\sin 15{}^\\circ } \\right )\\left ( { \\cos 5{}^\\circ +i\\sin 5{}^\\circ } \\right ) }\\)。\n(2)\t\\(\\frac { \\left ( { \\cos 57{}^\\circ +i\\sin 57{}^\\circ } \\right )\\left ( { \\cos 23{}^\\circ +i\\sin 23{}^\\circ } \\right ) } { \\sin 70{}^\\circ +i\\cos 70{}^\\circ }\\)。"
+        },
+        "4習題 基礎題6": {
+          "page": 27,
+          "stem_sha256": "aaac333748dcc2d924118937b4657b586dec5b31eee9eb84b3fd68fed4231294",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "OA=(2,1)，逆時針90°得OC=(-1,2)，故 C(-1,2)、B(1,3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 基礎題7": {
+          "page": 28,
+          "stem_sha256": "d2969f0be8f5cbdb1d23a4a7e40866f76b3ad98129fef6d9703cf921a1ffe6c0",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "A、B分別距M為2，所以圓C通過兩點。AB為直徑；|z|=2表示O亦在圓上且與A、B不同，圓周角∠AOB=90°。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 基礎題8": {
+          "page": 28,
+          "stem_sha256": "51dd7dfdfbac777566096203b43d75421ed41fcd1b04944161c21cdc7ce0ad55",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_DeMoivresTheorem",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "(1) 模長2^10=1024、角1200°同界120°，結果-512+512√3i。(2) 角4×10+5×8−2×10=60°，結果1/2+√3i/2。(3) 兩共軛複數各負六次方為1/64，和1/32。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "求下列各式的值。\n(1)\t\\(\\left ( { -1+\\sqrt[] { 3 }i } \\right ) ^ { 10 }\\)。\n(2)\t\\(\\frac { \\left ( { \\cos 4{}^\\circ +i\\sin 4{}^\\circ } \\right ) ^ { 10 } \\left ( { \\cos 5{}^\\circ +i\\sin 5{}^\\circ } \\right ) ^ { 8 } } { \\left ( { \\cos 2{}^\\circ +i\\sin 2{}^\\circ } \\right ) ^ { 10 } }\\)。\n(3)\t\\(\\left ( { 1+\\sqrt[] { 3 }i } \\right ) ^ { -6 } +\\left ( { 1-\\sqrt[] { 3 }i } \\right ) ^ { -6 }\\)。"
+        },
+        "4習題 基礎題9": {
+          "page": 28,
+          "stem_sha256": "acf0954876131428c8ae78ba256915fb6a36a6529f42d6baa70a4173b170e7f9",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "選(1)(2)(4)。起點1且根皆在單位圓；第2點、6點在y軸；20除8餘4，落在x軸。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "設複數平面上的點 \\(A_{ k }\\) 分別對應到 \\(1\\) 的8個八次方根\n\\(z_{ k } =\\cos \\frac { 2k\\pi } { 8 }+i\\sin \\frac { 2k\\pi } { 8 },\\ k=0,\\ 1,\\ 2,\\ \\ldots ,\\ 7\\)。\n一隻兔子從 \\(A_{ 0 }\\) 開始，依序跳到下列各點：\n\\(A_{ 1 } ,\\ A_{ 2 } ,\\ \\ldots ,\\ A_{ 6 } ,\\ A_{ 7 } ,\\ A_{ 0 } ,\\ A_{ 1 } ,\\ A_{ 2 } ,\\ \\ldots\\)。\n選出所有正確的選項。\n(1)\t兔子的起點 \\(A_{ 0 }\\) 之複數坐標為 \\(z_{ 0 }=1\\)\n(2)\t不論兔子怎麼跳，都會落在單位圓上\n(3)\t不論兔子怎麼跳，都不會落在y軸上\n(4)\t兔子跳 \\(20\\) 次後的位置會落在x軸上。"
+        },
+        "4習題 基礎題10": {
+          "page": 28,
+          "stem_sha256": "cb85b6e5fbef94f6ecaabc842ca95f6abd9aad444d1ab920d12d92485d9edcd7",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "i 的模長1、角90°，三次根半徑1、主輻角30、150、270度；等邊三角形邊長√3、面積3√3/4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 進階題11": {
+          "page": 29,
+          "stem_sha256": "1845c023e3b1c890e8c48e4eaa5624292a5e6862e0aeac2a11ecce1b3ae9bf3c",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。原PDF該題無圖，Word鄰題/裝飾圖片誤掛，依精確SHA排除。",
+          "skill_id": "gh_ComplexPlane",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "令z=x+yi，平方得4((x−4)²+y²)=9((x+1)²+y²)；二次係數同且不為0，整理為圓，選(3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "6b9c83ba732e7f0900b98919be0f373f8f40ae41683353d8ff088badf816546a"
+          ]
+        },
+        "4習題 進階題12": {
+          "page": 29,
+          "stem_sha256": "9f26d2cbffd33be7af71080479a19ce2501b4a91383c0659456f31b4333ecf69",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "依圖，已示範 z→A；共軛z 對實軸對稱到D，1/z縮至單位圓內且共軛方向到E，z²模長平方、角加倍到B，iz逆時針90°到C。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "在複數平面上，複數 z 所對應的 A 點在單位圓 O 外，如下圖所示。已示範 z 對應 A。請將以下四個複數配對到圖中的點。\n(1) \\(\\overline{z}\\)；(2) \\(\\frac{1}{z}\\)；(3) \\(z^2\\)；(4) \\(iz\\)。"
+        },
+        "4習題 進階題13": {
+          "page": 30,
+          "stem_sha256": "9ae9afbae2951f151e564fbe9550bb2e3990e03d3ecfceaa9dbb1bd50f4c4198",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_PolarFormOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "選(1)(2)(3)。平行四邊形P為和；|z1−z2|²=1²+2²−2·1·2 cos60°=3；乘積模長2。圖中z2角大於z1角60°，商主輻角300°，第(4)錯。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "4習題 進階題14": {
+          "page": 30,
+          "stem_sha256": "3f93f51df2be4a8d9e9f1a012c9bc1edbefd703135942875c9cbf8a1f9c6ab2a",
+          "why": "同一DOCX/PDF逐題核對來源、公式、圖形位置與計算詳解。",
+          "skill_id": "gh_NthRootsOfComplexNumbers",
+          "classification_reason": "複數平面模長與軌跡、極式與旋轉、棣美弗整數次方、n次方根及正多邊形各歸實際求解之Skill。",
+          "detailed_solution_repair": {
+            "text": "十二邊形相鄰中心角30°，由紅珠至紅羽頂端沿順時針三格90°： (7−i)(−i)=−1−7i。羽毛再垂直向下2，A=−1−9i；距離|(7−i)−(−1−9i)|=8√2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        }
+      }
     }
   ]
 }

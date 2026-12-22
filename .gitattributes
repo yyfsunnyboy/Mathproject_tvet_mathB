@@ -123,3 +123,11 @@ agent_domains_candidate/elective_a2_u03_complex_polynomial_roots/** text eol=lf
 
 # Elective A lower unit 3 approved report bundle exact bytes
 reports/elective_a2_u03_release/u03/** text eol=lf
+
+# Elective A lower unit 3 package exact bytes
+core/domain/promoted/elective_a2_u04_complex_geometry/** text eol=lf
+agent_domains_candidate/elective_a2_u04_complex_geometry/** text eol=lf
+
+core/domain/promoted/elective_a2_u04_complex_geometry/figures/*.png -text
+
+reports/elective_a2_u04_release/package/figures/*.png -text

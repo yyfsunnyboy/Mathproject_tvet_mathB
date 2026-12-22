@@ -1,0 +1,1899 @@
+{
+  "curriculum": "general",
+  "publisher": "longteng",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元4 複數的幾何意涵",
+  "section": "4.複數的幾何意涵",
+  "source": {
+    "docx_sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+    "pdf_sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537"
+  },
+  "stage1_commit": "isolated source review on 2f3de61d",
+  "database_scope": "isolated exact official V3 import, 48 verified sources",
+  "rows": [
+    {
+      "id": 2102543,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=589899242d17e386]",
+      "problem_type": "textbook_example",
+      "problem_text": "在複數平面上標出下列複數所代表的點：\n\\(A\\left ( { 3+2i } \\right ),\\ B\\left ( { 3-2i } \\right ),\\ C\\left ( { -3i } \\right ),\\ D\\left ( { -4 } \\right )\\)。",
+      "detailed_solution": "在複數平面標示 A(3,2)、B(3,-2)、C(0,-3)、D(-4,0)。實部為橫坐標，虛部為縱坐標。此為作圖題，自行比對。",
+      "correct_answer": "",
+      "source_label": "例題1",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|1|1",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102546,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=ce4adde6fefa5244]",
+      "problem_type": "in_class_practice",
+      "problem_text": "如右圖，分別寫出複數平面上\n\\(A,\\ B,\\ C,\\ D\\) 所代表的複數。",
+      "detailed_solution": "讀取每格一單位的座標圖：A=(-5,2)、B=(-2,-5)、C=(0,1)、D=(-2,0)。故依序 -5+2i、-2-5i、i、-2。",
+      "correct_answer": "",
+      "source_label": "隨堂練習1",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|1|2",
+      "publisher": "longteng",
+      "linked_example": "例題1",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102546-1.png",
+          "sha256": "27c388c167d50a49f36b29ce62516f0e2bbf34115a5c237bdf3841c112b05f0e",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習1_source_typein_class_practice_linked_example例題1_dedupece4adde6fefa5244_general__fig1.png",
+          "source_page": 3,
+          "bbox": [
+            314.182,
+            162.982,
+            494.182,
+            343.636
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102544,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=38c989efd41f6bf1]",
+      "problem_type": "textbook_example",
+      "problem_text": "在複數平面上，設 \\(z_{ 1 } =3-2i,\\ z_{ 2 } =-3i\\)。\n(1)\t求 \\(\\left | { z_{ 1 } } \\right |,\\ \\left | { z_{ 2 } } \\right |,\\ \\left | { z_{ 1 } -z_{ 2 } } \\right |\\) 的值。\n(2)\t求 \\(z_{ 1 }\\) 與 \\(z_{ 2 }\\) 兩點的距離。",
+      "detailed_solution": "模長公式 |x+yi|=√(x²+y²)。|z1|=√13，|z2|=3，|z1-z2|=√10；兩點距離同為√10。",
+      "correct_answer": "",
+      "source_label": "例題2",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|2|3",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102547,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=043d88f123c1a561]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知 \\(z=3+4i\\)，且 \\({\\overline{ z }}\\) 表複數z的共軛複數，求下列各絕對值。\n(1)\t\\(\\left | { z } \\right |\\)。\n(2)\t\\(\\left | { {\\overline{ z }} } \\right |\\)。\n(3)\t\\(\\left | { z- {\\overline{ z }} } \\right |\\)。",
+      "detailed_solution": "共軛複數為3-4i；|z|=5、|共軛z|=5、|z-共軛z|=|8i|=8。",
+      "correct_answer": "",
+      "source_label": "隨堂練習2",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|2|4",
+      "publisher": "longteng",
+      "linked_example": "例題2",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102545,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=ab0065121a77ecce]",
+      "problem_type": "textbook_example",
+      "problem_text": "在複數平面上，所有滿足方程式 \\(\\left | { z-i } \\right |=\\left | { z+1 } \\right |\\) 的複數z形成什麼圖形？",
+      "detailed_solution": "到 i 與 -1 的距離相等，軌跡為兩點連線的中垂線。平方化簡得 x+y=0，是直線。",
+      "correct_answer": "",
+      "source_label": "例題3",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|3|5",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102548,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=825b4dda48ee86ce]",
+      "problem_type": "in_class_practice",
+      "problem_text": "在複數平面上，所有滿足方程式 \\(\\left | { z-1-i } \\right |=2\\) 的複數z形成什麼圖形？",
+      "detailed_solution": "|z-(1+i)|=2，表示到點(1,1)的距離固定2，故為圓心(1,1)、半徑2的圓。",
+      "correct_answer": "",
+      "source_label": "隨堂練習3",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|3|6",
+      "publisher": "longteng",
+      "linked_example": "例題3",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102554,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=f821b3ae7463f4b9]",
+      "problem_type": "textbook_example",
+      "problem_text": "將下列各複數表為極式（輻角取主輻角）。\n(1)\\(z_{ 1 } =-1+\\sqrt[] { 3 }i\\)。 (2)\\(z_{ 2 }=-1-i\\)。 (3)\\(z_{ 3 }=i\\)。",
+      "detailed_solution": "各模長與主輻角依序為 (2,120°)、(√2,225°)、(1,90°)。代入極式 r(cosθ+i sinθ)，角度可等價換算為弧度。",
+      "correct_answer": "",
+      "source_label": "例題4",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|4|7",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102561,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=1b98b428cc08e3d7]",
+      "problem_type": "in_class_practice",
+      "problem_text": "將下列各複數表為極式（輻角取主輻角）。\n(1)\\(z_{ 1 } =-\\sqrt[] { 3 }-i\\)。 (2)\\(z_{ 2 }=2-2i\\)。 (3)\\(z_{ 3 }=4\\)。",
+      "detailed_solution": "極式的模長、主輻角依序 (2,210°)、(2√2,315°)、(4,0°)，代入 r(cosθ+i sinθ)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習4",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|4|8",
+      "publisher": "longteng",
+      "linked_example": "例題4",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102555,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=459fdec324637b5d]",
+      "problem_type": "textbook_example",
+      "problem_text": "將下列各複數表為極式（輻角取主輻角）。\n(1)\t\\(2\\left ( { \\sin 80{}^\\circ +i\\cos 80{}^\\circ } \\right )\\)。\n(2)\t\\(3\\left ( { \\cos 50{}^\\circ -i\\sin 50{}^\\circ } \\right )\\)。",
+      "detailed_solution": "sin80°=cos10°、cos80°=sin10°；cos50°-i sin50°=cos310°+i sin310°。極式 (2,10°)、(3,310°)。",
+      "correct_answer": "",
+      "source_label": "例題5",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|5|9",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102562,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=20d95110d9921958]",
+      "problem_type": "in_class_practice",
+      "problem_text": "將下列各複數表為極式（輻角取主輻角）。\n(1)\t\\(2\\left ( { \\sin 110{}^\\circ +i\\cos 110{}^\\circ } \\right )\\)。\n(2)\t\\(3\\left ( { \\cos 200{}^\\circ -i\\sin 200{}^\\circ } \\right )\\)。",
+      "detailed_solution": "交換 sin、cos 相當於輻角90°−原角；共軛使輻角取負。主輻角340°、160°，模長2、3。",
+      "correct_answer": "",
+      "source_label": "隨堂練習5",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|5|10",
+      "publisher": "longteng",
+      "linked_example": "例題5",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102556,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=55610a1d144349d2]",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(\\frac { 4\\left ( { \\cos 80{}^\\circ +i\\sin 80{}^\\circ } \\right )\\times 3\\left ( { \\cos 50{}^\\circ +i\\sin 50{}^\\circ } \\right ) } { 6\\left ( { \\cos 35{}^\\circ +i\\sin 35{}^\\circ } \\right )\\times \\left ( { \\cos 5{}^\\circ +i\\sin 5{}^\\circ } \\right ) }\\) 的值。",
+      "detailed_solution": "依極式乘除，模長4×3/(6×1)=2；輻角80+50−35−5=90°，所以2i。",
+      "correct_answer": "",
+      "source_label": "例題6",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|6|11",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102563,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=6bf33303785afe70]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(\\frac { 3\\left ( { \\cos 55{}^\\circ +i\\sin 55{}^\\circ } \\right )\\times 6\\left ( { \\cos 25{}^\\circ +i\\sin 25{}^\\circ } \\right ) } { 9\\left ( { \\cos 20{}^\\circ +i\\sin 20{}^\\circ } \\right ) }\\) 的值。",
+      "detailed_solution": "模長3×6/9=2；輻角55+25−20=60°，結果1+√3i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習6",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|6|12",
+      "publisher": "longteng",
+      "linked_example": "例題6",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102557,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=ded1cc94633c3c6a]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知 \\(z_{ 1 } =6\\left ( { \\cos 10{}^\\circ +i\\sin 10{}^\\circ } \\right ),\\ z_{ 2 } =2\\left ( { \\sin 70{}^\\circ +i\\cos 70{}^\\circ } \\right )\\)，求 \\(z_{ 1 } z_{ 2 }\\) 的值。",
+      "detailed_solution": "將 z2 正規化為2(cos20°+i sin20°)。乘積模長12，角30°，結果6√3+6i。",
+      "correct_answer": "",
+      "source_label": "例題7",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|7|13",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102564,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=ae57f6a2019e166b]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(\\frac { 15\\left ( { \\sin 50{}^\\circ +i\\cos 50{}^\\circ } \\right ) } { 5\\left ( { \\cos 50{}^\\circ -i\\sin 50{}^\\circ } \\right ) }\\) 的值。",
+      "detailed_solution": "分子模長15、輻角40°；分母模長5、輻角−50°。商的模長3、輻角90°，結果3i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習7",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|7|14",
+      "publisher": "longteng",
+      "linked_example": "例題7",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102565,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | dedupe=bc1bf5099d3ae978]",
+      "problem_type": "in_class_practice",
+      "problem_text": "如右圖，複數 \\(z_{ 1 }\\) 為單位圓上的一點，且\n\\(z_{ 2 } =2\\left ( { \\cos 40{}^\\circ +i\\sin 40{}^\\circ } \\right )\\)。且 \\({\\overline{ z }}\\) 表示z的共軛複數，試問下列各複數對應的點分別是 \\(A,\\ B,\\ C,\\ D,\\ E\\) 的哪一點？\n(1)\t\\(z_{ 1 } z_{ 2 }\\)。\n(2)\t\\(z_{ 1 } {\\overline{ z }} _{ 2 }\\)。",
+      "detailed_solution": "z1 先伸縮2倍，乘 z2 逆時針轉40°到B；乘共軛z2 順時針轉40°到D。",
+      "correct_answer": "",
+      "source_label": "隨堂練習8",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|8|15",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102565-1.png",
+          "sha256": "e164524bbb43716f54093d77e3cdaabc51e74b43986f9a7221be311dbf933f49",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習8_source_typein_class_practice_linked_example例題8_dedupebc1bf5099d3ae978_general__fig1.png",
+          "source_page": 12,
+          "bbox": [
+            367.855,
+            600.873,
+            510.545,
+            722.618
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102558,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=bdb7dcd896be19e9]",
+      "problem_type": "textbook_example",
+      "problem_text": "在坐標平面上，設矩形OABC滿足 \\(O\\left ( { 0,\\ 0 } \\right ),\\ A\\left ( { 2,\\ -3 } \\right ),\\)\\({\\overline{ OA }} \\,\\ :\\ \\, {\\overline{ OC }} =1\\,\\ :\\ \\,3\\)，且B與C均在第一象限。\n(1)求C點的坐標。 (2)求B點的坐標。",
+      "detailed_solution": "OA 對應2−3i，逆時針轉90°再伸長3倍，C=9+6i；B=OA+OC=11+3i。坐標C(9,6)、B(11,3)。",
+      "correct_answer": "",
+      "source_label": "例題8",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|8|16",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102558-1.png",
+          "sha256": "0c77e2f727615a7bef0c88f19b5aefdb08de55c3bdf3916286d7c2aa8a2072a4",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/textbook_example_例8_source_typetextbook_example_dedupebdb7dcd896be19e9_general__fig1.png",
+          "source_page": 13,
+          "bbox": [
+            392.727,
+            141.382,
+            511.855,
+            255.273
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102566,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題8 | dedupe=8d923e44f8bca07b]",
+      "problem_type": "in_class_practice",
+      "problem_text": "如右圖，將30°-60°-90°的三角板放置在坐標平面上。已知A點的坐標為 \\(\\left ( { 8\\sqrt[] { 3 },\\ 4 } \\right )\\)，求B點的坐標。",
+      "detailed_solution": "由圖 OB=OA/2、逆時針旋轉60°；(8√3+4i)×(cos60°+i sin60°)/2=√3+7i。B(√3,7)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習9",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|9|17",
+      "publisher": "longteng",
+      "linked_example": "例題8",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102566-1.png",
+          "sha256": "d02fff3268c80fd220e5d5af00bbd3aeaff2c67e6b3b8f8d6691dad5289cbb34",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習9_source_typein_class_practice_linked_example例題9_dedupe8d923e44f8bca07b_general__fig1.png",
+          "source_page": 13,
+          "bbox": [
+            391.418,
+            537.382,
+            515.782,
+            634.909
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102559,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=edd184ef00aa56ad]",
+      "problem_type": "textbook_example",
+      "problem_text": "已知複數平面上的相異四點 \\(A\\left ( { z_{ 1 } } \\right ),\\ B\\left ( { z_{ 2 } } \\right ),\\ C\\left ( { z_{ 3 } } \\right ),\\\\)\\(D\\left ( { z_{ 4 } } \\right )\\)，且ABCD依逆時針方向可連成一個正方形，如右圖所示，求下列各式的值。\n(1)\\(\\frac { z_{ 2 } -z_{ 1 } } { z_{ 4 } -z_{ 3 } }\\)。 (2)\\(\\frac { z_{ 3 } -z_{ 1 } } { z_{ 2 } -z_{ 1 } }\\)。",
+      "detailed_solution": "AB、CD等長反向，商−1；AC是AB逆時針45°、長度√2倍，商1+i。",
+      "correct_answer": "",
+      "source_label": "例題9",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|9|18",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102559-1.png",
+          "sha256": "5280cd0ec123d8510b194d94cb20c56de3eada1e225a9bcbfc42de64e439c42b",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/textbook_example_例9_source_typetextbook_example_dedupeedd184ef00aa56ad_general__fig1.png",
+          "source_page": 14,
+          "bbox": [
+            373.091,
+            460.8,
+            513.164,
+            578.618
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102567,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | linked_example=例題9 | dedupe=aaa372e6239f0f66]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知複數平面上的相異四點 A(z₁)、B(z₂)、C(z₃)、D(z₄)，且 ABCD 依逆時針方向連成一個正方形。求下列各式的值。\n(1) \\(z_1-z_2+z_3-z_4\\)。\n(2) \\(\\frac{z_3-z_1}{z_4-z_2}\\)。",
+      "detailed_solution": "正方形的兩對角線中點相同，因此 z1−z2+z3−z4=0；BD是AC逆時針90°且等長，AC/BD=−i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習10",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|10|19",
+      "publisher": "longteng",
+      "linked_example": "例題9",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102560,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=ff1d1aeaaaad56a1]",
+      "problem_type": "textbook_example",
+      "problem_text": "如右圖，假設行星E以圓形軌道環繞恆星S，在此軌道平面上，當物體被放在 \\(L _ { 1 }\\)、\\(L _ { 2 }\\)、\\(L _ { 3 }\\)、\\(L _ { 4 }\\)、\\(L _ { 5 }\\) 這五點的任何一點時，兩星球作用在此物體上的引力剛好會互相抵銷，並使得物體與這兩星球的相對位置保持不變，這五個點稱為拉格朗日點。今將S置於坐標平面的原點且已知E點坐標為 \\(\\left ( { 2,\\ 8\\sqrt[] { 3 } } \\right )\\)，試回答下列各問題。\n(1)\t選出行星E軌道半徑的長度。（單選）\n①7　②\\(7\\sqrt[] { 3 }\\)　③14　④\\(14\\sqrt[] { 2 }\\)　⑤\\(14\\sqrt[] { 3 }\\)。\n(2)\t已知 \\(L _ { 1 }\\) 在 \\({\\overline{ SE }}\\) 上，且 \\({\\overline{ L_{ 1 } E }} =2\\)，試求 \\(L _ { 1 }\\) 的坐標。\n(3)\t已知 \\(ESL _ { 4 }\\) 與 \\(ESL _ { 5 }\\) 皆為正三角形，試求 \\(L _ { 4 }\\) 與 \\(L _ { 5 }\\) 的坐標。",
+      "detailed_solution": "SE=√(2²+(8√3)²)=14，選3。L1=(6/7)E=(12/7,48√3/7)。E依逆、順時針60°旋轉得 L4(-11,5√3)、L5(13,3√3)。",
+      "correct_answer": "",
+      "source_label": "例題10",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_example_010_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|10|20",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102560-1.png",
+          "sha256": "ac0df5674f6519a1012a245d81569ad6ad654f86c20b009e59f390b02cccbd75",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/textbook_example_例10_source_typetextbook_example_dedupeff1d1aeaaaad56a1_general__fig1.png",
+          "source_page": 16,
+          "bbox": [
+            413.018,
+            154.473,
+            515.127,
+            266.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102568,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題10 | dedupe=c4ecc1e4a9b22188]",
+      "problem_type": "in_class_practice",
+      "problem_text": "雪花是自然界中冰的一種結晶，其六個雪柱的頂點構成正六邊形，如右圖所示。將此雪花的中心點貼合在複數平面的原點，並已知其中一雪柱的頂點所對應之複數為 \\(z=4\\sqrt[] { 3 }+10i\\)，求與z相鄰的兩個雪柱頂點所對應之複數。",
+      "detailed_solution": "正六邊形相鄰中心角±60°；(4√3+10i)分別乘 cos60°±i sin60°，得 -3√3+11i、7√3-i。",
+      "correct_answer": "",
+      "source_label": "隨堂練習11",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|11|21",
+      "publisher": "longteng",
+      "linked_example": "例題10",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102568-1.png",
+          "sha256": "6ae41caafdf42c6ac34341ca0f6e40f2d7fd92c9a0e22e6fc42abc0f2e1b48ae",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/in_class_practice_隨堂練習11_source_typein_class_practice_linked_example例題10_needs_reviewtrue_dedupec4_general__fig1.png",
+          "source_page": 17,
+          "bbox": [
+            419.564,
+            200.945,
+            510.545,
+            283.418
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102577,
+      "skill_id": "gh_DeMoivresTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題11 [source_type=textbook_example | dedupe=b29dcd74793ae80e]",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(\\left ( { 1-\\sqrt[] { 3 }i } \\right ) ^ { 5 }\\) 的值。",
+      "detailed_solution": "1−√3i 模長2，輻角300°，五次方模長32、角1500°同界於60°，結果16+16√3i。",
+      "correct_answer": "",
+      "source_label": "例題11",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_example_011_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|11|22",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102579,
+      "skill_id": "gh_DeMoivresTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題11 | dedupe=6e530e650da5a086]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求下列各複數的值。\n(1)\t\\(\\left ( { \\cos 18{}^\\circ +i\\sin 18{}^\\circ } \\right ) ^ { 10 }\\)。\n(2)\t\\(\\left ( { 2-2i } \\right ) ^ { 8 }\\)。",
+      "detailed_solution": "(1) cis18° 的十次方為cis180°=-1；(2) 2−2i 模長2√2、角−45°，八次方模長4096、角−360°，故4096。",
+      "correct_answer": "",
+      "source_label": "隨堂練習12",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_012_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|12|23",
+      "publisher": "longteng",
+      "linked_example": "例題11",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102578,
+      "skill_id": "gh_DeMoivresTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題12 [source_type=textbook_example | dedupe=b62d12c5698f29e8]",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(\\left ( { -1+i } \\right ) ^ { -4 }\\) 的值。",
+      "detailed_solution": "−1+i 模長√2、角135°，負四次方模長1/4、角−540°同界180°，故−1/4。",
+      "correct_answer": "",
+      "source_label": "例題12",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_example_012_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|12|24",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102580,
+      "skill_id": "gh_DeMoivresTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題12 | dedupe=45a5dc1901e01398]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(\\left ( { \\sqrt[] { 3 }+i } \\right ) ^ { -9 }\\) 的值。",
+      "detailed_solution": "√3+i 模長2、角30°，負九次方模長1/512、角−270°同界90°，故 i/512。",
+      "correct_answer": "",
+      "source_label": "隨堂練習13",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_013_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|13|25",
+      "publisher": "longteng",
+      "linked_example": "例題12",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102583,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題13 [source_type=textbook_example | dedupe=1aa4aeacf7865394]",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(1\\) 的五次方根，並將它們描繪在複數平面上。",
+      "detailed_solution": "z^5=1 ⇒ r=1，5θ=360°k；五根輻角0°、72°、144°、216°、288°，在單位圓上等間隔正五邊形。作圖自行檢核。",
+      "correct_answer": "",
+      "source_label": "例題13",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_example_013_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|13|26",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102585,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習14 [source_type=in_class_practice | linked_example=例題13 | dedupe=f88f223b4f73ed60]",
+      "problem_type": "in_class_practice",
+      "problem_text": "解下列各方程式。\n(1)\t\\(z ^ { 6 }=1\\)。\n(2)\t\\(z ^ { 5 } +z ^ { 4 } +z ^ { 3 } +z ^ { 2 } +z+1=0\\)。",
+      "detailed_solution": "(1) z^6=1：r=1，角0、60、120、180、240、300度。(2) z^5+⋯+1=(z^6−1)/(z−1)，排除z=1；r=1，角60、120、180、240、300度。",
+      "correct_answer": "",
+      "source_label": "隨堂練習14",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_014_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|14|27",
+      "publisher": "longteng",
+      "linked_example": "例題13",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102584,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "例題14 [source_type=textbook_example | dedupe=29c559965c121f45]",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(-8+8\\sqrt[] { 3 }i\\) 的四次方根，並將它們描繪在複數平面上。",
+      "detailed_solution": "−8+8√3i=16cis120°，四次方根模長2，輻角(120+360k)/4：30、120、210、300度；半徑2的內接正方形，作圖自行比對。",
+      "correct_answer": "",
+      "source_label": "例題14",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_example_014_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|example|14|28",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102586,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "隨堂練習15 [source_type=in_class_practice | linked_example=例題14 | dedupe=f6e4979e05b4423e]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(-4+4\\sqrt[] { 3 }i\\) 的三次方根，並求這三個根在複數平面上所圍的三角形面積。",
+      "detailed_solution": "−4+4√3i 的模長8、角120°；三次根模長2，主輻角40、160、280度。等邊三角形邊長2√3，面積3√3。",
+      "correct_answer": "",
+      "source_label": "隨堂練習15",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_015_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|in_class_practice|15|29",
+      "publisher": "longteng",
+      "linked_example": "例題14",
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102549,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 觀念澄清1 [source_type=chapter_exercise | dedupe=b9108e0d629ad5b9]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n\\(\\left | { 3+4i } \\right |=\\left | { -5i } \\right |\\)。",
+      "detailed_solution": "○。兩模長皆5。",
+      "correct_answer": "",
+      "source_label": "4習題 觀念澄清1",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|1|30",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102550,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 觀念澄清2 [source_type=chapter_exercise | dedupe=68ca9081d51a8d7b]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n若複數 \\(z_{ 1 }=3i\\) 與 \\(\\left | { z_{ 2 } } \\right |=5\\)，則 \\(\\left | { z_{ 1 } \\ \\,．\\,\\ z_{ 2 } } \\right |=15\\)。",
+      "detailed_solution": "○。乘積模長等於模長乘積3×5=15。",
+      "correct_answer": "",
+      "source_label": "4習題 觀念澄清2",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|2|31",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102569,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 觀念澄清3 [source_type=chapter_exercise | dedupe=f7093c4ef5723f7d]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n若複數 \\(z_{ 1 }\\) 與 \\(z_{ 2 }\\) 的主輻角分別為70°與110°，則 \\(z_{ 1 } \\ \\,．\\,\\ z_{ 2 }\\) 為實數。",
+      "detailed_solution": "○。輻角70+110=180°，乘積在實軸上。",
+      "correct_answer": "",
+      "source_label": "4習題 觀念澄清3",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_032",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|3|32",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102581,
+      "skill_id": "gh_DeMoivresTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 觀念澄清4 [source_type=chapter_exercise | dedupe=e0a71e38d4c58767]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n\\(\\left ( { \\sin 4{}^\\circ +i\\cos 4{}^\\circ } \\right ) ^ { 5 } =\\sin 20{}^\\circ +i\\cos 20{}^\\circ\\)。",
+      "detailed_solution": "○。sin4°+i cos4° 是cis86°；五次方為cis430°=cis70°，亦等於sin20°+i cos20°。",
+      "correct_answer": "",
+      "source_label": "4習題 觀念澄清4",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_033",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|4|33",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102587,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 觀念澄清5 [source_type=chapter_exercise | dedupe=813fc46f0e4fe850]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n在複數平面上，1的九次方根恰為正九邊形之 \\(9\\) 個頂點。",
+      "detailed_solution": "○。1的九次根均為單位圓上間隔40°的9個頂點。",
+      "correct_answer": "",
+      "source_label": "4習題 觀念澄清5",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_034",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|5|34",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102551,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題1 [source_type=basic_exercise | dedupe=d2c9301f2bbeaca5]",
+      "problem_type": "basic_exercise",
+      "problem_text": "如右圖，矩形ABCD的四邊平行坐標軸，中心在原點O。設A點所對應的複數為 \\(z=12+5i\\)。\n(1)\t求B, C兩點所對應的複數。\n(2)\t求 \\({\\overline{ OA }}\\) 的長度。",
+      "detailed_solution": "矩形中心在原點、邊平行坐標軸；依圖B=-12+5i、C=-12-5i，OA=√(12²+5²)=13。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題1",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_035",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|1|35",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102551-1.png",
+          "sha256": "73708d883e916fcc01c63438583c304bf5da69c3e322c86d95258b3e9e047cf6",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/basic_exercise_4習題_基礎題1_source_typebasic_exercise_deduped2c9301f2bbeaca5_general__fig1.png",
+          "source_page": 26,
+          "bbox": [
+            377.018,
+            384.873,
+            528.218,
+            490.909
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102552,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題2 [source_type=basic_exercise | dedupe=e258a840211524ac]",
+      "problem_type": "basic_exercise",
+      "problem_text": "已知複數z滿足 \\(\\frac { z-2 } { z+2 }=i\\)，求 \\(\\left | { z } \\right |\\) 的值。",
+      "detailed_solution": "交叉相乘 z−2=i(z+2)，得z=2i（分母非零），|z|=2。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題2",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_036",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|2|36",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102570,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題3 [source_type=basic_exercise | dedupe=082eea91ff3e7820]",
+      "problem_type": "basic_exercise",
+      "problem_text": "將下列各複數表為極式（輻角取主輻角）。\n(1)\\(z_{ 1 }=5+5i\\)。 (2)\\(z_{ 2 } =-3-3\\sqrt[] { 3 }i\\)。",
+      "detailed_solution": "模長及主輻角依序 (5√2,45°)、(6,240°)。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題3",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|3|37",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102571,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題4 [source_type=basic_exercise | dedupe=67ca6f37a691aa42]",
+      "problem_type": "basic_exercise",
+      "problem_text": "將下列各複數表為極式（輻角取主輻角）。\n(1)\t\\(\\sin 200{}^\\circ -i\\cos 160{}^\\circ\\)。\n(2)\t\\(-3\\left ( { \\sin 20{}^\\circ +i\\cos 20{}^\\circ } \\right )\\)。",
+      "detailed_solution": "第一式 = -sin20°+i cos20°，模長1、角110°；第二式先交換sin/cos得角70°，負倍數等同旋轉180°，模長3、角250°。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題4",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|4|38",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102572,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題5 [source_type=basic_exercise | dedupe=585e2c3aa108fd1c]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求下列各式的值。\n(1)\t\\(\\frac { \\left ( { \\cos 10{}^\\circ +i\\sin 10{}^\\circ } \\right )\\times 6\\left ( { \\cos 55{}^\\circ +i\\sin 55{}^\\circ } \\right ) } { 3\\left ( { \\cos 15{}^\\circ +i\\sin 15{}^\\circ } \\right )\\left ( { \\cos 5{}^\\circ +i\\sin 5{}^\\circ } \\right ) }\\)。\n(2)\t\\(\\frac { \\left ( { \\cos 57{}^\\circ +i\\sin 57{}^\\circ } \\right )\\left ( { \\cos 23{}^\\circ +i\\sin 23{}^\\circ } \\right ) } { \\sin 70{}^\\circ +i\\cos 70{}^\\circ }\\)。",
+      "detailed_solution": "(1) 模長2，角10+55−15−5=45°，結果√2+√2i。(2) 分母是cis20°，商模長1、角60°，結果1/2+√3i/2。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題5",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|5|39",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102573,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題6 [source_type=basic_exercise | dedupe=adb01f860904ae26]",
+      "problem_type": "basic_exercise",
+      "problem_text": "如圖，在坐標平面上，已知正方形OABC滿足 \\(O\\left ( { 0,\\ 0 } \\right ),\\ A\\left ( { 2,\\ 1 } \\right )\\)，求B點與C點的坐標。",
+      "detailed_solution": "OA=(2,1)，逆時針90°得OC=(-1,2)，故 C(-1,2)、B(1,3)。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題6",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_040",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|6|40",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102573-1.png",
+          "sha256": "dcf2210b107eda3be4394e383c523ce2af9fadaaba681b49b92e32af2d06badf",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/basic_exercise_4習題_基礎題6_source_typebasic_exercise_dedupeadb01f860904ae26_general__fig1.png",
+          "source_page": 27,
+          "bbox": [
+            410.4,
+            583.855,
+            528.873,
+            706.909
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102574,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題7 [source_type=basic_exercise | dedupe=3241c62810375c6a]",
+      "problem_type": "basic_exercise",
+      "problem_text": "設複數平面上四點 \\(O\\left ( { 0 } \\right ),\\ M\\left ( { z } \\right ),\\ A\\left ( { z-2 } \\right ),\\ B\\left ( { z+2 } \\right )\\)，其中M點不在實軸上。已知 \\(\\left | { z } \\right |=2\\)，且圓C是以M點為圓心、半徑為 \\(2\\) 的圓。\n(1)\t試問圓C是否通過 \\(A,\\ B\\) 兩點？\n(2)\t求 \\(\\angle AOB\\) 的角度。",
+      "detailed_solution": "A、B分別距M為2，所以圓C通過兩點。AB為直徑；|z|=2表示O亦在圓上且與A、B不同，圓周角∠AOB=90°。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題7",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_041",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|7|41",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102582,
+      "skill_id": "gh_DeMoivresTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題8 [source_type=basic_exercise | dedupe=9ecb5dc8ef7c9ebe]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求下列各式的值。\n(1)\t\\(\\left ( { -1+\\sqrt[] { 3 }i } \\right ) ^ { 10 }\\)。\n(2)\t\\(\\frac { \\left ( { \\cos 4{}^\\circ +i\\sin 4{}^\\circ } \\right ) ^ { 10 } \\left ( { \\cos 5{}^\\circ +i\\sin 5{}^\\circ } \\right ) ^ { 8 } } { \\left ( { \\cos 2{}^\\circ +i\\sin 2{}^\\circ } \\right ) ^ { 10 } }\\)。\n(3)\t\\(\\left ( { 1+\\sqrt[] { 3 }i } \\right ) ^ { -6 } +\\left ( { 1-\\sqrt[] { 3 }i } \\right ) ^ { -6 }\\)。",
+      "detailed_solution": "(1) 模長2^10=1024、角1200°同界120°，結果-512+512√3i。(2) 角4×10+5×8−2×10=60°，結果1/2+√3i/2。(3) 兩共軛複數各負六次方為1/64，和1/32。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題8",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_008_042",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|8|42",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102588,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題9 [source_type=basic_exercise | dedupe=528b972986f5d7da]",
+      "problem_type": "basic_exercise",
+      "problem_text": "設複數平面上的點 \\(A_{ k }\\) 分別對應到 \\(1\\) 的8個八次方根\n\\(z_{ k } =\\cos \\frac { 2k\\pi } { 8 }+i\\sin \\frac { 2k\\pi } { 8 },\\ k=0,\\ 1,\\ 2,\\ \\ldots ,\\ 7\\)。\n一隻兔子從 \\(A_{ 0 }\\) 開始，依序跳到下列各點：\n\\(A_{ 1 } ,\\ A_{ 2 } ,\\ \\ldots ,\\ A_{ 6 } ,\\ A_{ 7 } ,\\ A_{ 0 } ,\\ A_{ 1 } ,\\ A_{ 2 } ,\\ \\ldots\\)。\n選出所有正確的選項。\n(1)\t兔子的起點 \\(A_{ 0 }\\) 之複數坐標為 \\(z_{ 0 }=1\\)\n(2)\t不論兔子怎麼跳，都會落在單位圓上\n(3)\t不論兔子怎麼跳，都不會落在y軸上\n(4)\t兔子跳 \\(20\\) 次後的位置會落在x軸上。",
+      "detailed_solution": "選(1)(2)(4)。起點1且根皆在單位圓；第2點、6點在y軸；20除8餘4，落在x軸。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題9",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_009_043",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|9|43",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102589,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 基礎題10 [source_type=basic_exercise | dedupe=482c317cf749e8dc]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求i的三次方根，並求這三個根在複數平面上所圍的三角形面積。",
+      "detailed_solution": "i 的模長1、角90°，三次根半徑1、主輻角30、150、270度；等邊三角形邊長√3、面積3√3/4。",
+      "correct_answer": "",
+      "source_label": "4習題 基礎題10",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_010_044",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|exercise|10|44",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102553,
+      "skill_id": "gh_ComplexPlane",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 進階題11 [source_type=advanced_exercise | dedupe=3eaadc3ba0906a71]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "在複數平面上，所有滿足方程式 \\(\\left | { z-4 } \\right |\\,\\ :\\ \\,\\left | { z+1 } \\right |=3\\,\\ :\\ \\,2\\) 的複數z形成什麼圖形？\n(1) 點 (2)直線 (3)圓 (4)拋物線。",
+      "detailed_solution": "令z=x+yi，平方得4((x−4)²+y²)=9((x+1)²+y²)；二次係數同且不為0，整理為圓，選(3)。",
+      "correct_answer": "",
+      "source_label": "4習題 進階題11",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_045",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|advanced_exercise|11|45",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102575,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 進階題12 [source_type=advanced_exercise | dedupe=cfe548e551b27563]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "在複數平面上，複數 z 所對應的 A 點在單位圓 O 外，如下圖所示。已示範 z 對應 A。請將以下四個複數配對到圖中的點。\n(1) \\(\\overline{z}\\)；(2) \\(\\frac{1}{z}\\)；(3) \\(z^2\\)；(4) \\(iz\\)。",
+      "detailed_solution": "依圖，已示範 z→A；共軛z 對實軸對稱到D，1/z縮至單位圓內且共軛方向到E，z²模長平方、角加倍到B，iz逆時針90°到C。",
+      "correct_answer": "",
+      "source_label": "4習題 進階題12",
+      "source_order": 46,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_046",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|advanced_exercise|12|46",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102575-1.png",
+          "sha256": "6c3fa1872aed8211370b22880c1499dc64bac19c027d8a93591eb139787b7478",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/advanced_exercise_4習題_進階題12_source_typeadvanced_exercise_dedupecfe548e551b27563_general__fig1.png",
+          "source_page": 29,
+          "bbox": [
+            362.618,
+            428.073,
+            504.655,
+            547.855
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102576,
+      "skill_id": "gh_PolarFormOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 進階題13 [source_type=advanced_exercise | dedupe=47e953b08cafbe26]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "在複數平面上，設複數 \\(z_{ 1 }\\) 與 \\(z_{ 2 }\\) 的對應點分別為A與B，如右圖所示，且OAPB為平行四邊形，其中 \\({\\overline{ OA }} =1,\\ {\\overline{ OB }} =2,\\ \\angle AOB=60{}^\\circ\\)。選出所有正確的選項。\n(1)\tP點的複數坐標為 \\(z_{ 1 } +z_{ 2 }\\)\n(2)\t\\(\\left | { z_{ 1 } -z_{ 2 } } \\right |=\\sqrt[] { 3 }\\)\n(3)\t\\(\\left | { z_{ 1 } z_{ 2 } } \\right |=2\\)\n(4)\t複數 \\(\\frac { z_{ 1 } } { z_{ 2 } }\\) 的主輻角為60°。",
+      "detailed_solution": "選(1)(2)(3)。平行四邊形P為和；|z1−z2|²=1²+2²−2·1·2 cos60°=3；乘積模長2。圖中z2角大於z1角60°，商主輻角300°，第(4)錯。",
+      "correct_answer": "",
+      "source_label": "4習題 進階題13",
+      "source_order": 47,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_047",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|advanced_exercise|13|47",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102576-1.png",
+          "sha256": "0026ac43776714a353c6c305e8a65907e5e2b4f2aa3ac8691221acd34cce2a81",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/advanced_exercise_4習題_進階題13_source_typeadvanced_exercise_dedupe47e953b08cafbe26_general__fig1.png",
+          "source_page": 30,
+          "bbox": [
+            394.036,
+            140.073,
+            529.527,
+            255.927
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102590,
+      "skill_id": "gh_NthRootsOfComplexNumbers",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元4 複數的幾何意涵",
+      "source_section": "4.複數的幾何意涵",
+      "source_description": "4習題 進階題14 [source_type=advanced_exercise | dedupe=ecb4a360ac1e4e43]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "右圖的捕夢網為北美文化中常見的手工藝品，圓上的十二個珠子構成正十二邊形，圓形下方垂掛四根羽毛作為裝飾。將此捕夢網的圓心貼合在複數平面的原點，且設紅色羽毛末端為A點。已知紅色珠子所對應的複數為 \\(7-i\\)，且每根羽毛的長度均為2。\n(1)\t求A點所對應的複數。\n(2)\t求紅色珠子與紅色羽毛末端A點的距離。",
+      "detailed_solution": "十二邊形相鄰中心角30°，由紅珠至紅羽頂端沿順時針三格90°： (7−i)(−i)=−1−7i。羽毛再垂直向下2，A=−1−9i；距離|(7−i)−(−1−9i)|=8√2。",
+      "correct_answer": "",
+      "source_label": "4習題 進階題14",
+      "source_order": 48,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_048",
+      "anchor_key": "general|longteng|elective_math_a_lower|4|section|advanced_exercise|14|48",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "04-.docx",
+          "original_filename": "單元04-複數的幾何意涵.docx",
+          "size_bytes": 1873008,
+          "sha256": "872aeaed8965f57398a3dacd4a72e7db67cd2d6977ae2d6ac7ee6a4b1dd78a9f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/872aeaed8965_單元04-複數的幾何意涵.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "04-.pdf",
+          "original_filename": "單元04-複數的幾何意涵.pdf",
+          "size_bytes": 4121315,
+          "sha256": "bb26ce1454373f9add0badf32c291bf6651539d8f778bf6e2f046d6efbbba537",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bb26ce145437_單元04-複數的幾何意涵.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102590-1.png",
+          "sha256": "3842ef3562634885efe41267f59ab960a947eb30eacd69e133e3202f4eae2296",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元4_複數的幾何意涵/sec_unknown_4複數的幾何意涵/advanced_exercise_4習題_進階題14_source_typeadvanced_exercise_dedupeecb4a360ac1e4e43_general__fig1.png",
+          "source_page": 30,
+          "bbox": [
+            407.782,
+            453.6,
+            531.491,
+            628.364
+          ]
+        }
+      ]
+    }
+  ]
+}
