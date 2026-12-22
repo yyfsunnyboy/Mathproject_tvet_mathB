@@ -1,0 +1,197 @@
+{
+  "code_commit": "601e36e18c0f5aca4b5b089c3dc3732e84da8e4b",
+  "home": 200,
+  "dashboard": 200,
+  "units": {
+    "u06": {
+      "pages": 2,
+      "normal_rotations": 2,
+      "direct_sources": 36,
+      "chapter_positions": 17,
+      "figures": 19,
+      "failures": 0,
+      "stage_delivery": {
+        "basic": [
+          10,
+          10
+        ],
+        "advanced": [
+          9,
+          9
+        ],
+        "assessment": [
+          17,
+          17
+        ]
+      }
+    },
+    "u01": {
+      "pages": 4,
+      "normal_rotations": 4,
+      "direct_sources": 45,
+      "chapter_positions": 15,
+      "figures": 5,
+      "failures": 0,
+      "stage_delivery": {
+        "basic": [
+          19,
+          19
+        ],
+        "advanced": [
+          11,
+          11
+        ],
+        "assessment": [
+          15,
+          15
+        ]
+      }
+    },
+    "u02": {
+      "pages": 5,
+      "normal_rotations": 5,
+      "direct_sources": 55,
+      "chapter_positions": 20,
+      "figures": 2,
+      "failures": 0,
+      "stage_delivery": {
+        "basic": [
+          20,
+          20
+        ],
+        "advanced": [
+          15,
+          15
+        ],
+        "assessment": [
+          20,
+          20
+        ]
+      }
+    },
+    "u03": {
+      "pages": 4,
+      "normal_rotations": 4,
+      "direct_sources": 61,
+      "chapter_positions": 21,
+      "figures": 2,
+      "failures": 0,
+      "stage_delivery": {
+        "basic": [
+          20,
+          20
+        ],
+        "advanced": [
+          20,
+          20
+        ],
+        "assessment": [
+          21,
+          21
+        ]
+      }
+    },
+    "u04": {
+      "pages": 5,
+      "normal_rotations": 5,
+      "direct_sources": 54,
+      "chapter_positions": 21,
+      "figures": 11,
+      "failures": 0,
+      "stage_delivery": {
+        "basic": [
+          27,
+          27
+        ],
+        "advanced": [
+          6,
+          6
+        ],
+        "assessment": [
+          21,
+          21
+        ]
+      }
+    },
+    "u05": {
+      "pages": 6,
+      "normal_rotations": 6,
+      "direct_sources": 53,
+      "chapter_positions": 22,
+      "figures": 11,
+      "failures": 0,
+      "stage_delivery": {
+        "basic": [
+          20,
+          20
+        ],
+        "advanced": [
+          11,
+          11
+        ],
+        "assessment": [
+          22,
+          22
+        ]
+      }
+    }
+  },
+  "total_direct_sources": 304,
+  "total_chapter_positions": 116,
+  "cross_volume_representative": [
+    {
+      "chapter_page": "單元10 矩陣的應用",
+      "status": 200,
+      "source": 2102103,
+      "problem_type": "m4a_u10_assessment_rotation_matrix_statement"
+    },
+    {
+      "skill": "gh_ImportantLinearTransformations",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m4a_u10_scaling_square_vertices_and_area",
+      "source": 2102094,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元10 二元一次聯立方程式",
+      "status": 200,
+      "source": 2101700,
+      "problem_type": "m3a_u10_tf_cramer_constant_sign"
+    },
+    {
+      "skill": "gh_AreaAndDeterminants",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m3a_u10_tf_area_absolute_value",
+      "source": 2101715,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元2 函數與函數的極限",
+      "status": 200,
+      "source": 2102174,
+      "problem_type": "elective_a1_u02_assessment_tf1"
+    },
+    {
+      "skill": "gh_FunctionConcept",
+      "page": 200,
+      "question": 200,
+      "problem_type": "elective_a1_u02_domain_range_absolute_value",
+      "source": 2102167,
+      "has_text": true,
+      "error": null
+    }
+  ],
+  "student_tables_unchanged": {
+    "practice_attempts": true,
+    "mistake_logs": true,
+    "student_problem_type_mastery": true,
+    "mistake_notebook_entries": true,
+    "units": true,
+    "integrity": true
+  },
+  "mode": "public authenticated test account GET-only; actual answer grading in isolated formal database copy; physical iPad/pen and standalone Antigravity not tested"
+}
