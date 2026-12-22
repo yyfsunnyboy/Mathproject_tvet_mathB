@@ -24,6 +24,9 @@ def set_current(skill: str, data: dict[str, Any]) -> None:
     saved_data = dict(data)
     saved_data["skill"] = str(skill).strip()
     saved_data["skill_id"] = str(skill).strip()
+    from core.math3a_external_qa_runtime_adapter import adapt_question
+
+    saved_data = adapt_question(saved_data)
     if "question_text" in saved_data:
         saved_data["question"] = saved_data["question_text"]
     if "inequality_string" in saved_data:

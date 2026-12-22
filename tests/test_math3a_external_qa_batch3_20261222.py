@@ -8,7 +8,9 @@ import pytest
 
 from core.ai_analyzer import _handwriting_transcription_value
 from core.domain.promoted.math3a_u10_linear_systems.candidates import source_contracts as u10
-from core.domain.promoted.math3a_u10_linear_systems.candidates.checkers import check_exclusion_set
+from core.math3a_external_qa_runtime_adapter import _candidate_checker, adapt_question
+
+check_exclusion_set = _candidate_checker("u10").check_exclusion_set
 from core.gencode.resources.rational_display import sanitize_trivial_vector_coefficients
 from core.practice_keyboard_shortcuts import keyboard_shortcut_groups
 from core.practice_type_mastery import normalize_type_id
@@ -63,9 +65,56 @@ def test_u10_missing_or_extra_exclusions_are_rejected(submitted):
     assert not accepted
 
 
+def test_promoted_math3a_packages_keep_catalog_hashes_and_candidates_match_pending_bundles():
+    import hashlib
+
+    catalog = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
+    checked = 0
+    for entry in catalog["domains"].values():
+        name = str(entry.get("package_name") or "")
+        if not name.startswith("math3a_"):
+            continue
+        for relative, digest in (entry.get("package_files") or {}).items():
+            path = ROOT / "core/domain/promoted" / name / relative
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, (name, relative)
+            checked += 1
+    assert checked > 0
+
+    from core.gencode.reviewed_capability_promotion import preflight_reviewed_bundle
+
+    revision_root = ROOT / "reports/math3a_external_qa_candidate_revisions"
+    for package in ("math3a_u05_exponential_functions", "math3a_u10_linear_systems"):
+        folder = revision_root / package / "revision_0002"
+        bundle = json.loads((folder / "promotion_bundle.json").read_text(encoding="utf-8"))
+        assert bundle["review"]["status"] == "ready_for_human_review"
+        assert bundle["review"]["approved_by"] == ""
+        assert bundle["review"]["approved_revision"] is None
+        for relative, digest in bundle["files"].items():
+            assert hashlib.sha256((folder / "package" / relative).read_bytes()).hexdigest() == digest
+        result = preflight_reviewed_bundle(folder)
+        assert result["passed"] is False
+        assert "human_review_not_approved" in result["blockers"]
+
+
+def test_u03_student_display_requests_both_angles():
+    from core.math3a_external_qa_runtime_adapter import adapt_question
+
+    question = adapt_question({
+        "skill_id": "gh_TangentSumAndDifferenceFormulas",
+        "component_id": "src_2101441",
+        "question_text": "求兩直線的夾角。",
+        "answer_contract": {"parts": [{"key": "angles", "label": "(2) 兩直線的夾角"}]},
+    })
+    assert question["question_text"].endswith("（請寫出兩個夾角，並用逗號分隔）")
+    assert question["answer_contract"]["parts"][0]["label"] == "(2) 兩直線的夾角（兩個夾角，用逗號分隔）"
+
+
 def test_u10_subquestions_and_terminal_period_are_laid_out():
     for key in ("ex2", "pr2", "q1", "q2"):
-        text = u10.display_question_text(u10.ORIGINAL[key])
+        text = adapt_question({
+            "problem_type_id": "m3a_u10_display",
+            "question_text": u10.ORIGINAL[key],
+        })["question_text"]
         assert "\n(2)" in text, (key, text)
 
 

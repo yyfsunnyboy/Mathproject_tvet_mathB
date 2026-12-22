@@ -219,5 +219,7 @@ def grade(question,submitted):
             return None
     else:
         verdict,parts=checkers.grade_details(question,submitted)
-    return {"correct":verdict,"per_part_results":parts,
-            "result":"答對了！" if verdict else "還不對，可以再試一次。"}
+    from core.math3a_external_qa_runtime_adapter import adapt_grade
+
+    return adapt_grade("u05", question, submitted, {"correct":verdict,"per_part_results":parts,
+            "result":"答對了！" if verdict else "還不對，可以再試一次。"})

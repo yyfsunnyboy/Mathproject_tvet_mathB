@@ -6,10 +6,12 @@ import pytest
 
 from core.domain.promoted.math3a_u04_superposition.candidates import source_contracts as u04
 from core.domain.promoted.math3a_u05_exponential_functions.candidates import source_contracts as u05
-from core.domain.promoted.math3a_u05_exponential_functions.candidates.checkers import (
-    ParseError,
-    exponential_function_equal,
-)
+from core.math3a_external_qa_runtime_adapter import _candidate_checker, adapt_question
+from core.practice_student_payload import student_question_payload
+
+_u05_candidate = _candidate_checker("u05")
+ParseError = _u05_candidate.ParseError
+exponential_function_equal = _u05_candidate.exponential_function_equal
 from core.domain.promoted.math3a_u06_logarithms.candidates import source_contracts as u06
 from core.gencode.answer_grading import build_correct_answer_display
 from core.practice_type_mastery import normalize_type_id
@@ -32,7 +34,22 @@ def test_generated_variant_suffix_is_still_normalized():
 
 def test_u01_radian_blanks_accept_math_expressions():
     source = (ROOT / "core/domain/promoted/math3a_u01_radians/candidates/math3a_u01_angles/source_contracts.py").read_text(encoding="utf-8")
-    assert '"input_type": "number" if is_deg else "math_expression"' in source
+    assert '"input_type": "number" if is_deg else "math_expression"' not in source
+    question = {
+        "skill_id": "gh_DefinitionOfRadianMeasure",
+        "component_id": "src_2101351",
+        "question_text": "換算表",
+        "table_data": {
+            "rows": [["度", ""], ["弧度", ""]],
+            "blank_cells": [
+                {"row": 0, "col": 1, "label": "a", "input_type": "number"},
+                {"row": 1, "col": 1, "label": "e", "input_type": "number"},
+            ]
+        },
+    }
+    cells = student_question_payload(question)["table_data"]["blank_cells"]
+    assert cells[0].get("input_type", "number") == "number"
+    assert cells[1]["input_type"] == "math_expression"
 
 
 def _display(skill, checker, value, key="p1"):
@@ -74,7 +91,8 @@ def test_u03_angle_feedback_lists_both_angles():
 
 @pytest.mark.parametrize("key", ["ex4", "pr4", "b3"])
 def test_u04_single_extrema_labels_do_not_repeat_item_number(key):
-    labels = [part["label"] for part in u04.build(key, 0)["answer_contract"]["parts"]]
+    question = adapt_question({**u04.build(key, 0), "problem_type_id": "m3a_u04_extrema"})
+    labels = [part["label"] for part in question["answer_contract"]["parts"]]
     assert labels == ["最大值", "最小值"]
 
 
@@ -107,7 +125,8 @@ def test_generated_stems_have_no_literal_escapes_or_unsimplified_coefficients(mo
     for key in module.ORDER:
         for seed in range(4):
             try:
-                text = module.build(key, seed)["question_text"]
+                unit = "m3a_u05_display" if module is u05 else "m3a_u06_display"
+                text = adapt_question({**module.build(key, seed), "problem_type_id": unit})["question_text"]
             except Exception:
                 continue
             checked += 1

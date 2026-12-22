@@ -484,7 +484,7 @@ def ex6(row, rng, seed):
     q = _parts(stem, [
         ("tan_alpha", r"(1) \(\tan\alpha\)", T(m1), "expression_equivalence_checker"),
         ("tan_beta", r"(1) \(\tan\beta\)", T(m2), "expression_equivalence_checker"),
-        ("angles", "(2) 兩直線的夾角（兩個夾角，用逗號分隔）", angles, "angle_set_checker"),
+        ("angles", "(2) 兩直線的夾角", angles, "angle_set_checker"),
     ], ["斜角的正切等於斜率。", "用正切差角公式求一個夾角，另一個夾角與它互補。"])
     q["figure_facts"] = {"slopes": [T(m1), T(m2)], "angles": angles}
     return _finish(q, row, seed, "line", image=image)
@@ -504,7 +504,7 @@ def pr6(row, rng, seed):
     q = _parts(stem, [
         ("tan_alpha", r"(1) \(\tan\alpha\)", T(m1), "expression_equivalence_checker"),
         ("tan_beta", r"(1) \(\tan\beta\)", T(m2), "expression_equivalence_checker"),
-        ("angles", "(2) 兩直線的夾角（兩個夾角，用逗號分隔）", angles, "angle_set_checker"),
+        ("angles", "(2) 兩直線的夾角", angles, "angle_set_checker"),
     ], ["平移不改變斜角，斜率仍等於斜角的正切。", "以正切差角公式求夾角及其補角。"])
     return _finish(q, row, seed, "line")
 
@@ -809,7 +809,6 @@ def b4(row, rng, seed):
                                     (-2, Rational(-1, 3))], (-3, Rational(-1, 2)))
         stem = rf"求坐標平面上兩直線 \(y={T(m1)}x\) 與 \(y={T(m2)}x+1\) 的夾角。"
     angles = _line_answers(m1, m2)
-    stem = stem + "（請寫出兩個夾角，並用逗號分隔）"
     q = _short(stem, angles, ["由兩斜率使用夾角的正切公式，列出一個夾角與它的補角。"], checker="angle_set_checker")
     return _finish(q, row, seed, "line")
 

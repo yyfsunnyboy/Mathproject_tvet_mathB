@@ -9,7 +9,6 @@ from __future__ import annotations
 from base64 import b64encode
 from fractions import Fraction
 from hashlib import sha256
-import re
 
 from . import domain
 
@@ -188,25 +187,6 @@ def _tex_frac(value: Fraction) -> str:
     return rf"{sign}\frac{{{abs(value.numerator)}}}{{{value.denominator}}}"
 
 
-def _linear_coefficient(value: Fraction) -> str:
-    value = Fraction(value)
-    if value == 1:
-        return ""
-    if value == -1:
-        return "-"
-    return _tex_frac(value)
-
-
-def _middle_power_term(coefficient: Fraction, power: str) -> str:
-    """Render ``- c × power``; omit a zero term and a unit coefficient."""
-    coefficient = Fraction(coefficient)
-    if coefficient == 0:
-        return ""
-    magnitude = abs(coefficient)
-    factor = "" if magnitude == 1 else rf"{_tex_frac(magnitude)}\times "
-    return rf" {'-' if coefficient > 0 else '+'} {factor}{power}"
-
-
 def _radical(base, exponent):
     exponent = Fraction(exponent)
     radicand = int(base) ** exponent.numerator
@@ -350,7 +330,7 @@ def _content(key: str, seed: int):
                 "解下列各方程式：\n"
                 rf"(1)\({base} ^ {{ x }} ={base} ^ {{ {_tex_frac(first)} }}\)。 "
                 rf"(2)\(\left ( {{ \sqrt[] {{ {base} }} }} \right ) ^ {{ 2x }} ={base} ^ {{ {second} }}\)。 "
-                rf"(3)\({base ** 2} ^ {{ x }}{_middle_power_term(-Fraction(coefficient), f'{base} ^ {{ x }}')} "
+                rf"(3)\({base ** 2} ^ {{ x }} {'+' if coefficient >= 0 else '-'}{abs(coefficient)}\times {base} ^ {{ x }} "
                 rf"{'+' if constant >= 0 else '-'}{abs(constant)}=0\)。"
             )
             answers = (_plain(first), str(second), str(root))
@@ -396,8 +376,8 @@ def _content(key: str, seed: int):
             stem = (
                 "解下列各方程式：\n"
                 rf"(1)\(2 ^ {{ \frac {{ x }} {{ {divisor} }} }} ={2 ** power}\)。 "
-                rf"(2)\(2 ^ {{ {A}x ^ {{ 2 }} }} =2 ^ {{ {_linear_coefficient(B)}x {'+' if C >= 0 else '-'} {_tex_frac(abs(C))} }}\)。 "
-                rf"(3)\(4 ^ {{ x }}{_middle_power_term(sum_t, '2 ^ { x }')} + {_tex_frac(prod_t)}=0\)。"
+                rf"(2)\(2 ^ {{ {A}x ^ {{ 2 }} }} =2 ^ {{ {_tex_frac(B)}x {'+' if C >= 0 else '-'} {_tex_frac(abs(C))} }}\)。 "
+                rf"(3)\(4 ^ {{ x }} - {_tex_frac(sum_t)}\times 2 ^ {{ x }} + {_tex_frac(prod_t)}=0\)。"
             )
             answers = (str(first), [_plain(r1), _plain(r2)], [str(s1), str(s2)])
             solution = [
@@ -437,7 +417,7 @@ def _content(key: str, seed: int):
             stem = (
                 "解下列各方程式：\n"
                 rf"(1)\t\(25 ^ {{ x-1 }} =5 ^ {{ {_tex_frac(exponent)} }}\)。\n"
-                rf"(2)\t\(4 ^ {{ x }}{_middle_power_term(-Fraction(coefficient), '2 ^ { x }')} "
+                rf"(2)\t\(4 ^ {{ x }} {'+' if coefficient >= 0 else '-'}{abs(coefficient)}\times 2 ^ {{ x }} "
                 rf"{'+' if constant >= 0 else '-'}{abs(constant)}=0\)。"
             )
             answers = (_plain(answer1), str(root))
@@ -563,8 +543,8 @@ def _inequality(key, variant, pick):
             constant = cut * rejected
             stem = (
                 "解下列各不等式：\n"
-                rf"(1)\(\left ( {{ {_plain(base)} }} \right ) ^ {{ x ^ {{ 2 }} }} >\left ( {{ {_plain(base)} }} \right ) ^ {{ {_linear_coefficient(Fraction(upper))}x }}\)。 "
-                rf"(2)\(4 ^ {{ x }}{_middle_power_term(-Fraction(linear), '2 ^ { x }')} {'+' if constant >= 0 else '-'}{abs(constant)}>0\)。"
+                rf"(1)\(\left ( {{ {_plain(base)} }} \right ) ^ {{ x ^ {{ 2 }} }} >\left ( {{ {_plain(base)} }} \right ) ^ {{ {upper}x }}\)。 "
+                rf"(2)\(4 ^ {{ x }} {'+' if linear >= 0 else '-'}{abs(linear)}\times 2 ^ {{ x }} {'+' if constant >= 0 else '-'}{abs(constant)}>0\)。"
             )
             solution = [
                 rf"(1) 底數介於 0 與 1，不等號反向，得 \({first}\)。",
@@ -603,7 +583,7 @@ def _inequality(key, variant, pick):
             stem = (
                 "解下列各不等式：\n"
                 rf"(1)\(3 ^ {{ x-{boundary} }} >1\)。" + "\n"
-                rf"(2)\(2 ^ {{ -2x }}{_middle_power_term(sum_t, '2 ^ { -x }')} + {_tex_frac(prod_t)}\le 0\)。"
+                rf"(2)\(2 ^ {{ -2x }} - {_tex_frac(sum_t)}\times 2 ^ {{ -x }} + {_tex_frac(prod_t)}\le 0\)。"
             )
             solution = [
                 rf"(1) 底數大於 1，得 \({first}\)。",
@@ -641,7 +621,7 @@ def _inequality(key, variant, pick):
             stem = (
                 "解下列各不等式：\n"
                 rf"(1)\t\(\left ( {{ \frac {{ 4 }} {{ 5 }} }} \right ) ^ {{ x+{shift} }} >1\)。\n"
-                rf"(2)\t\(4 ^ {{ x }}{_middle_power_term(sum_t, '2 ^ { x }')} + {_tex_frac(prod_t)} < 0\)。"
+                rf"(2)\t\(4 ^ {{ x }} - {_tex_frac(sum_t)}\times 2 ^ {{ x }} + {_tex_frac(prod_t)} < 0\)。"
             )
             solution = [
                 rf"(1) 底數小於 1，不等號反向，得 \({first}\)。",
@@ -678,7 +658,7 @@ def _inequality(key, variant, pick):
         prod_r = low * high
         stem = (
             rf"解不等式 \(\left ( {{ {_plain(base)} }} \right ) ^ {{ x ^ {{ 2 }} }} >"
-            rf"\left ( {{ {_plain(base)} }} \right ) ^ {{ {_linear_coefficient(Fraction(sum_r))}x {'+' if -prod_r >= 0 else '-'} {_tex_frac(Fraction(abs(prod_r)))} }}\)。"
+            rf"\left ( {{ {_plain(base)} }} \right ) ^ {{ {_tex_frac(Fraction(sum_r))}x {'+' if -prod_r >= 0 else '-'} {_tex_frac(Fraction(abs(prod_r)))} }}\)。"
         )
         solution = [rf"底數介於 0 與 1，比較指數時不等號反向，解二次不等式得 \({answer}\)。"]
     part = _part("solution", "解", answer, "solution_set", variable="x", answer_format_example="例如：用區間或不等式表示")
@@ -963,8 +943,7 @@ def build(key, seed, *, reviewed_source=None, figure_loader=None):
         "operation": OPERATIONS[key],
         "stage": STAGES[key],
         "seed": seed,
-        "question_text": re.sub(r"\\([tn])(?![A-Za-z])", lambda m: " " if m.group(1) == "t" else "\n",
-                                stem.replace("\t", " ")),
+        "question_text": stem,
         "answer": answer,
         "answer_contract": {
             "answer_type": "manual_drawing" if manual else ("multi_part" if len(parts) > 1 else parts[0]["checker"]),

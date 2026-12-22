@@ -221,5 +221,7 @@ def grade(question,submitted):
         from core.math3a_u10_candidate_binding import grade_local
 
         verdict,parts=grade_local(question,submitted)
-    return {"correct":verdict,"per_part_results":parts,
-            "result":"答對了！" if verdict else "還不對，可以再試一次。"}
+    from core.math3a_external_qa_runtime_adapter import adapt_grade
+
+    return adapt_grade("u10", question, submitted, {"correct":verdict,"per_part_results":parts,
+            "result":"答對了！" if verdict else "還不對，可以再試一次。"})

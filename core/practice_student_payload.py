@@ -711,4 +711,14 @@ def student_question_payload(
     groups = keyboard_shortcut_groups({**source, **(keyboard_source or {}), 'skill_id': source.get('skill_id')})
     if groups is not None:
         out['keyboard_groups'] = groups
-    return out
+    from core.math3a_external_qa_runtime_adapter import adapt_question
+
+    identity = {
+        key: source.get(key) or out.get(key)
+        for key in ("skill_id", "problem_type_id", "component_id", "textbook_example_id")
+    }
+    adapted = adapt_question({**out, **{key: value for key, value in identity.items() if value is not None}})
+    for key in identity:
+        if key not in out:
+            adapted.pop(key, None)
+    return adapted

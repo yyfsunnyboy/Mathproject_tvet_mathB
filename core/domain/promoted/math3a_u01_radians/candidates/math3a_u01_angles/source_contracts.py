@@ -118,8 +118,7 @@ def build(source, seed):
             if is_deg or is_rad:
                 row_index = 0 if is_deg else 1
                 blanks.append({"row":row_index,"col":i,"field_key":key,
-                               "label":f"第 {i} 欄" + ("度數" if is_deg else "弧度"),
-                               "input_type": "number" if is_deg else "math_expression"})
+                               "label":f"第 {i} 欄" + ("度數" if is_deg else "弧度")})
             if is_deg or is_rad:
                 parts.append((f"第 {i} 欄的" + ("度數" if is_deg else "弧度"),
                               str(value) if is_deg else rad,

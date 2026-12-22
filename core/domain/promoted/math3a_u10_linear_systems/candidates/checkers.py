@@ -96,7 +96,7 @@ def _parse_excluded_values(response):
         raise dm.ParseError("range must be text")
     text = response.strip().replace(r"\(", "").replace(r"\)", "").replace("$", "")
     text = text.replace(r"\left", "").replace(r"\right", "")
-    text = text.replace("≠", r"\ne").replace("!=", r"\ne").replace(r"\neq", r"\ne")
+    text = text.replace("≠", r"\ne").replace("!=", r"\ne")
     text = text.replace("∉", r"\notin").replace("∈", r"\in")
     text = text.replace("且", ",").replace("及", ",").replace("和", ",").replace("並且", ",")
 
@@ -113,14 +113,11 @@ def _parse_excluded_values(response):
     inequalities = re.findall(r"k\s*\\ne\s*([^,，;；]+)", text)
     if inequalities:
         remainder = re.sub(r"k\s*\\ne\s*([^,，;；]+)", "", text)
-        remainder = remainder.replace(r"\(", "").replace(r"\)", "").replace("$", "").strip()
-        # ``k≠-1,2`` lists the second excluded value without repeating ``k≠``.
-        trailing = [piece.strip() for piece in re.split(r"[,，;；]", remainder) if piece.strip()]
-        if any(re.search(r"[A-Za-z\\]", piece) for piece in trailing):
+        remainder = remainder.replace(",", "").replace("，", "").replace(r"\(", "").replace(r"\)", "")
+        remainder = remainder.replace("$", "").strip()
+        if remainder:
             raise dm.ParseError("unrecognized range text")
-        values = [dm.parse_number(piece.strip().strip("$").replace(r"\)", "")) for piece in inequalities]
-        values.extend(dm.parse_number(piece) for piece in trailing)
-        return values
+        return [dm.parse_number(piece.strip().strip("$").replace(r"\)", "")) for piece in inequalities]
 
     if re.fullmatch(r"\s*k\s*\\in\s*.+", text):
         raise dm.ParseError("membership does not state exclusions")
