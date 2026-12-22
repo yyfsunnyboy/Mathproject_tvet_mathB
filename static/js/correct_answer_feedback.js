@@ -80,7 +80,7 @@
   function appendDisplay(root, display) {
     if (!display || typeof display !== "object") return false;
     appendText(root, "div", "正確答案：", "correct-answer-title");
-    if (display.answer_type === "single_choice") {
+    if (display.answer_type === "single_choice" && !Array.isArray(display.items)) {
       appendText(
         root,
         "div",

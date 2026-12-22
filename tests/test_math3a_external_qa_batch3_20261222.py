@@ -1,4 +1,7 @@
 """Regression checks for the third Math3A external QA batch, U8–U10."""
+import json
+import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -170,3 +173,69 @@ def test_u10_written_questions_prioritize_first_page_symbols(skill, type_id):
     })
     if groups:
         assert groups[0] == "linear_u10_first"
+
+
+def _feedback_texts(display):
+    node = shutil.which("node")
+    if not node:
+        candidates = sorted(
+            (Path.home() / ".cache" / "codex-runtimes").glob("*/dependencies/node/bin/node.exe")
+        )
+        node = str(candidates[0]) if candidates else None
+    if not node:
+        pytest.skip("Node.js runtime is required to render correct-answer feedback")
+    script = r"""
+function El(tag){this.tagName=tag.toUpperCase();this.children=[];this.dataset={};this.textContent='';}
+El.prototype.appendChild=function(c){this.children.push(c);return c;};
+El.prototype.setAttribute=function(){};
+global.document={createElement:(t)=>new El(t)};
+global.window=global;
+require(process.argv[1]);
+const root=new El('div');
+window.CorrectAnswerFeedback.appendDisplay(root, JSON.parse(process.argv[2]));
+const texts=[];
+const walk=(n)=>{if(n.textContent)texts.push(n.textContent);for(const c of n.children)walk(c);};
+walk(root);
+process.stdout.write(JSON.stringify(texts));
+"""
+    completed = subprocess.run(
+        [node, "-e", script, str(ROOT / "static/js/correct_answer_feedback.js"),
+         json.dumps(display, ensure_ascii=False)],
+        check=True, capture_output=True, text=True, encoding="utf-8",
+    )
+    return json.loads(completed.stdout)
+
+
+def test_u04_true_false_wrong_feedback_shows_the_correct_choice():
+    from core.gencode.answer_grading import build_correct_answer_display
+
+    question = {
+        "skill_id": "gh_SineAndCosineFunctionSuperposition",
+        "problem_type_id": "m3a_u04_tf2",
+        "answer_type": "single_choice",
+        "answer_contract": {
+            "answer_type": "single_choice",
+            "choices": [{"label": "A", "text": "○"}, {"label": "B", "text": "×"}],
+            "parts": [{
+                "key": "choice",
+                "label": "判斷",
+                "checker": "single_choice",
+                "canonical_answer": "A",
+                "choices": [{"label": "A", "text": "○"}, {"label": "B", "text": "×"}],
+            }],
+        },
+    }
+    display = build_correct_answer_display(question)
+    texts = _feedback_texts(display)
+    assert "正確答案：" in texts
+    assert any(text.strip() in {"A", "(A) ○", "A ○"} for text in texts), texts
+    assert "正確選項：" not in texts
+
+
+def test_single_choice_feedback_without_items_keeps_option_text():
+    texts = _feedback_texts({
+        "answer_type": "single_choice",
+        "label": "正確選項",
+        "option_text": "(B) ×",
+    })
+    assert "正確選項：(B) ×" in texts
