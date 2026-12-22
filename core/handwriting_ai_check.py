@@ -1342,6 +1342,118 @@ def _elective_a1_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     return None
 
 
+_U02_LABELS = {
+    "domain": r"定義域|定义域",
+    "range": r"值域",
+    "right": r"右極限|右极限",
+    "left": r"左極限|左极限",
+    "exists": r"是否存在|存在性|反函數(?:是否)?存在|反函数(?:是否)?存在",
+    "inverse": r"反函數|反函数",
+    "a": r"(?<![A-Za-z])a",
+    "b": r"(?<![A-Za-z])b",
+    "f": r"(?<![A-Za-z])f\s*\(\s*x\s*\)",
+    "limit": r"極限|极限|lim",
+}
+
+
+def _elective_a1_u02_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
+    """Map numbered or labelled handwriting onto elective A upper unit 2 fields."""
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    elective = (
+        str(ctx.problem_type_id or "").startswith("elective_a1_u02_")
+        or contract.get("checker_key") in {"elective_a1_u02_source_contract", "elective_a1_u02_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u02_source_contract", "elective_a1_u02_verified_answer_checker"}
+    )
+    if not elective or not keys:
+        return None
+    if isinstance(value, dict) and set(map(str, value)) & set(keys):
+        return None
+    text = _elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value, keys))
+    text = re.sub(r"\\(?:mathbb|mathrm)\s*\{\s*([RZ])\s*\}", r"\1", text)
+    if not text.strip():
+        return None
+    parts = [part for part in contract.get("parts") or [] if isinstance(part, dict)]
+    scored = [str(part.get("key")) for part in parts if part.get("scored", True)]
+    if scored:
+        keys = [key for key in keys if key in scored] or keys
+    mapped = dict.fromkeys(keys, "")
+
+    def clean(segment: str) -> str:
+        segment = re.split(r"[\n;；]", segment.strip())[0]
+        segment = segment.strip(" ,，、。.:：")
+        if "=" in segment and not re.search(r"[<>≤≥]|<=|>=", segment):
+            segment = segment.rsplit("=", 1)[1].strip()
+        return segment.strip(" ,，、。")
+
+    groups = _elective_a1_u01_grouped(text)
+    if groups:
+        by_number: dict[int, list[str]] = {}
+        for key in keys:
+            match = re.match(r"p(\d+)(?:_(expr|domain|range))?$", key)
+            if match:
+                by_number.setdefault(int(match.group(1)), []).append(key)
+        if by_number:
+            for number, segment in groups:
+                targets = by_number.get(number, [])
+                if not targets:
+                    continue
+                if len(targets) == 1:
+                    mapped[targets[0]] = clean(segment)
+                    continue
+                expr_key = next((key for key in targets if key.endswith("_expr")), None)
+                domain_key = next((key for key in targets if key.endswith("_domain")), None)
+                range_key = next((key for key in targets if key.endswith("_range")), None)
+                if domain_key and range_key:
+                    domain_match = re.search(r"(?:定義域|定义域)\s*(?:為|为|是|[:：=])?\s*(.+?)(?=(?:[，,;；\n]\s*)?(?:值域)|$)", segment, re.S)
+                    range_match = re.search(r"值域\s*(?:為|为|是|[:：=])?\s*(.+)$", segment, re.S)
+                    if domain_match:
+                        mapped[domain_key] = clean(domain_match.group(1))
+                    if range_match:
+                        mapped[range_key] = clean(range_match.group(1))
+                elif expr_key and domain_key:
+                    domain_match = re.search(r"(?:定義域|定义域)\s*(?:為|为|是|[:：=])?\s*(.+)$", segment, re.S)
+                    if domain_match:
+                        mapped[domain_key] = clean(domain_match.group(1))
+                        expression = segment[:domain_match.start()]
+                    else:
+                        pieces = [piece for piece in re.split(r"[，,;；]", segment) if piece.strip()]
+                        expression = pieces[0] if pieces else ""
+                        if len(pieces) > 1:
+                            mapped[domain_key] = clean(pieces[-1])
+                    expression = re.sub(r"^.*?(?:=)", "", expression, count=1) if "=" in expression else expression
+                    mapped[expr_key] = expression.strip(" ,，、。;；\n")
+            if any(mapped.values()):
+                return mapped
+
+    found_label = False
+    for key in keys:
+        label = _U02_LABELS.get(key)
+        if not label:
+            continue
+        match = re.search(rf"(?:{label})\s*(?:為|为|是|[:：=])?\s*([^\n;；]+)", text)
+        if match:
+            mapped[key] = clean(match.group(1))
+            found_label = True
+    if found_label:
+        if "exists" in keys and not mapped["exists"]:
+            if re.search(r"不存在|沒有|没有", text):
+                mapped["exists"] = "不存在"
+            elif re.search(r"(?<!不)存在|(?<!沒)有", text):
+                mapped["exists"] = "有"
+        return mapped
+
+    if len(keys) == 1:
+        value_text = clean(text)
+        if len(keys) == 1 and "=" in text:
+            value_text = clean(text.rsplit("=", 1)[1])
+        if value_text:
+            return {keys[0]: value_text}
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(lines) == len(keys):
+        return {key: clean(line) for key, line in zip(keys, lines)}
+    return None
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -1359,6 +1471,9 @@ def normalize_multi_part_handwriting_answer(
     elective_mapped = _elective_a1_u01_handwriting(value, keys, ctx)
     if elective_mapped is not None:
         return _clean_multipart_values(elective_mapped, ctx)
+    elective_u02_mapped = _elective_a1_u02_handwriting(value, keys, ctx)
+    if elective_u02_mapped is not None:
+        return _clean_multipart_values(elective_u02_mapped, ctx)
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     is_multi_part = (
         _clean_text(ctx.answer_type).lower() == "multi_part"

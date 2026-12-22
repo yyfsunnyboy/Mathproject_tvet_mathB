@@ -1452,7 +1452,8 @@ def _general_high_chapter_worksheet(unit):
     isolated_m4a_u09 = unit.get("isolated_math4a_u09_candidate") is True
     isolated_m4a_u10 = unit.get("isolated_math4a_u10_candidate") is True
     isolated_elective_a1_u01 = unit.get("isolated_elective_a1_u01_candidate") is True
-    module = None if (isolated_u02 or isolated_u03 or isolated_u04 or isolated_u05 or isolated_u06 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05 or isolated_m4a_u06 or isolated_m4a_u07 or isolated_m4a_u08 or isolated_m4a_u09 or isolated_m4a_u10 or isolated_elective_a1_u01) else import_module(f"skills.{generator_skill}")
+    isolated_elective_a1_u02 = unit.get("isolated_elective_a1_u02_candidate") is True
+    module = None if (isolated_u02 or isolated_u03 or isolated_u04 or isolated_u05 or isolated_u06 or isolated_u07 or isolated_u08 or isolated_u09 or isolated_u10 or isolated_m4a_u01 or isolated_m4a_u02 or isolated_m4a_u03 or isolated_m4a_u04 or isolated_m4a_u05 or isolated_m4a_u06 or isolated_m4a_u07 or isolated_m4a_u08 or isolated_m4a_u09 or isolated_m4a_u10 or isolated_elective_a1_u01 or isolated_elective_a1_u02) else import_module(f"skills.{generator_skill}")
 
     def generate(revision):
         token = f"{rounds[key]}:{key}:{pos}:{revision}".encode()
@@ -1493,6 +1494,9 @@ def _general_high_chapter_worksheet(unit):
         if isolated_elective_a1_u01:
             from core.elective_a1_u01_candidate_runtime import generate as generate_elective_a1_u01
             return skill, generate_elective_a1_u01(skill, component, seed, operation=slot["type"])
+        if isolated_elective_a1_u02:
+            from core.elective_a1_u02_candidate_runtime import generate as generate_elective_a1_u02
+            return skill, generate_elective_a1_u02(skill, component, seed, operation=slot["type"])
         if isolated_u10:
             from core.math3a_u10_candidate_runtime import generate as generate_u10
             return skill, generate_u10(skill, component, seed, operation=slot["type"])
@@ -1697,6 +1701,26 @@ def _grade_chapter_practice(current, student_answer, reference_only):
     options = current.get("choices") or []
     display = _choice_display_label_and_text(answer, options)
     general_question = current["skill_id"].startswith("gh_")
+    if str(current.get("problem_type_id") or "").startswith("elective_a1_u02_") and current.get("graded") is False:
+        from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_u02_chapter
+
+        if is_verified_elective_u02_chapter(current):
+            reference = current.get("reference_solution") or current.get("chapter_reference_solution") or ""
+            steps = list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()]
+            completed = session.get("elective_a1_u02_self_study_completed")
+            completed = list(completed) if isinstance(completed, list) else []
+            problem_type = str(current.get("mastery_problem_type_id") or current.get("problem_type_id") or "")
+            if problem_type and problem_type not in completed:
+                completed.append(problem_type)
+                session["elective_a1_u02_self_study_completed"] = completed
+                session.modified = True
+            return jsonify(
+                graded=False,
+                correct=None,
+                check_mode=UNGRADED_SELF_STUDY_MODE,
+                result="本題不自動評分，請查看參考解法自行比對，再按「下一題」繼續。",
+                reference_solution=steps,
+            )
     if general_question and (current.get("check_mode") or current.get("grading_mode")) == UNGRADED_SELF_STUDY_MODE:
         return jsonify(graded=False, correct=None, result="教材原題，不自動評分。",
                        reference_solution=solution if reference_only else [])
@@ -1735,10 +1759,11 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         from core.math4a_u09_candidate_runtime import is_verified_question as is_verified_m4a_u09
         from core.math4a_u10_candidate_runtime import is_verified_question as is_verified_m4a_u10
         from core.elective_a1_u01_candidate_runtime import is_verified_question as is_verified_elective_a1_u01
+        from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_a1_u02
 
-        if (is_verified_m4a_u04(current) or is_verified_m4a_u05(current) or is_verified_m4a_u06(current) or is_verified_m4a_u07(current) or is_verified_m4a_u08(current) or is_verified_m4a_u09(current) or is_verified_m4a_u10(current) or is_verified_elective_a1_u01(current)) and current.get("display_answer"):
+        if (is_verified_m4a_u04(current) or is_verified_m4a_u05(current) or is_verified_m4a_u06(current) or is_verified_m4a_u07(current) or is_verified_m4a_u08(current) or is_verified_m4a_u09(current) or is_verified_m4a_u10(current) or is_verified_elective_a1_u01(current) or is_verified_elective_a1_u02(current)) and current.get("display_answer"):
             display = str(current["display_answer"])
-        if is_verified_m4a_u03(current) or is_verified_m4a_u04(current) or is_verified_m4a_u05(current) or is_verified_m4a_u06(current) or is_verified_m4a_u07(current) or is_verified_m4a_u08(current) or is_verified_m4a_u09(current) or is_verified_m4a_u10(current) or is_verified_elective_a1_u01(current):
+        if is_verified_m4a_u03(current) or is_verified_m4a_u04(current) or is_verified_m4a_u05(current) or is_verified_m4a_u06(current) or is_verified_m4a_u07(current) or is_verified_m4a_u08(current) or is_verified_m4a_u09(current) or is_verified_m4a_u10(current) or is_verified_elective_a1_u01(current) or is_verified_elective_a1_u02(current):
             steps = list(solution)
             if not steps and current.get("reference_solution"):
                 reference = current["reference_solution"]
@@ -1802,8 +1827,27 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         from core.math4a_u09_candidate_runtime import grade as grade_m4a_u09, is_question as is_m4a_u09
         from core.math4a_u10_candidate_runtime import grade as grade_m4a_u10, is_question as is_m4a_u10
         from core.elective_a1_u01_candidate_runtime import grade as grade_elective_a1_u01, is_question as is_elective_a1_u01
+        from core.elective_a1_u02_candidate_runtime import grade as grade_elective_a1_u02, is_question as is_elective_a1_u02
 
-        if is_elective_a1_u01(current):
+        if is_elective_a1_u02(current):
+            if reference_only:
+                reference = current.get("reference_solution") or current.get("chapter_reference_solution") or ""
+                steps = list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()]
+                payload = {"graded": False, "correct": None, "result": "參考解法", "reference_solution": steps}
+                if isinstance(current.get("reference_image"), str) and current["reference_image"].startswith("data:image/png;base64,"):
+                    payload["reference_image"] = current["reference_image"]
+                return jsonify(payload)
+            verdict = grade_elective_a1_u02(current, student_answer)
+            if verdict is None:
+                return jsonify(correct=False, graded=False, error_code="ELECTIVE_A1_U02_CANDIDATE_NOT_AVAILABLE"), 409
+            if verdict.get("graded") is False:
+                payload = {"correct": None, "graded": False, "result": verdict["result"]}
+                reference = current.get("reference_solution") or ""
+                payload["reference_solution"] = list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()]
+                if isinstance(current.get("reference_image"), str) and current["reference_image"].startswith("data:image/png;base64,"):
+                    payload["reference_image"] = current["reference_image"]
+                return jsonify(payload)
+        elif is_elective_a1_u01(current):
             verdict = grade_elective_a1_u01(current, student_answer)
             if verdict is None:
                 return jsonify(correct=False, graded=False, error_code="ELECTIVE_A1_U01_CANDIDATE_NOT_AVAILABLE"), 409
@@ -1902,7 +1946,7 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             for row in verdict.get("per_part_results") or []
         ]
         message=(_math3a_u10_part_feedback(verdict) if is_u10(current)
-                 else verdict.get("result") if (is_m4a_u01(current) or is_m4a_u02(current) or is_m4a_u03(current) or is_m4a_u04(current) or is_m4a_u05(current) or is_m4a_u06(current) or is_m4a_u07(current) or is_m4a_u08(current) or is_m4a_u09(current) or is_m4a_u10(current) or is_elective_a1_u01(current)) and verdict.get("result")
+                 else verdict.get("result") if (is_m4a_u01(current) or is_m4a_u02(current) or is_m4a_u03(current) or is_m4a_u04(current) or is_m4a_u05(current) or is_m4a_u06(current) or is_m4a_u07(current) or is_m4a_u08(current) or is_m4a_u09(current) or is_m4a_u10(current) or is_elective_a1_u01(current) or is_elective_a1_u02(current)) and verdict.get("result")
                  else "答對了！" if okay else "還不對，可以再試一次。")
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=per_part, result=message)
@@ -2525,7 +2569,7 @@ def _emit_check_result(
                     b1_mastery_write_attempted = True
                     if (bool(out.get("correct", False)) and assisted
                             and str(cq.get("problem_type_id") or "").startswith(
-                                ("m4a_u05_", "m4a_u06_", "m4a_u07_", "m4a_u08_", "elective_a1_u01_"))):
+                                ("m4a_u05_", "m4a_u06_", "m4a_u07_", "m4a_u08_", "elective_a1_u01_", "elective_a1_u02_"))):
                         assisted_correct_without_mastery = True
                     if bool(out.get("correct", False)) and not assisted:
                         clear_question_assisted(session, uid)
@@ -4092,6 +4136,35 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
+    from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_a1_u02
+
+    if is_verified_elective_a1_u02(generated):
+        data["source_kind"] = generated["source_kind"]
+        data["figure_media"] = [
+            {"url": f["url"], "alt": str(f.get("alt") or "")}
+            for f in generated.get("figure_media") or [] if isinstance(f, dict) and isinstance(f.get("url"), str)
+        ]
+        if isinstance(generated.get("visual_spec"), dict):
+            data["visual_spec"] = dict(generated["visual_spec"])
+        if isinstance(generated.get("image_base64"), str):
+            data["image_base64"] = generated["image_base64"]
+        data["tutor_hints"] = list(generated.get("tutor_hints") or [])[:3]
+        data["handwriting_hints"] = list(generated.get("handwriting_hints") or [])[:3]
+        data["handwriting_allowed"] = True
+        for field in ("generator_mode", "part_hints", "answer_instruction", "chapter_assessment",
+                      "assessment_total_score", "records_skill_mastery", "keyboard_groups",
+                      "source_anchor_id", "drawing_question", "drawing_graded"):
+            if field in generated:
+                data[field] = generated[field]
+        if generated.get("graded") is False:
+            data["graded"] = False
+            data["auto_graded"] = False
+            data["check_mode"] = "ungraded_self_study"
+        if generated.get("fixed_original"):
+            data["fixed_original"] = True
+            data["variation_available"] = False
+            data["original_retention_reason"] = generated.get("original_retention_reason", "")
+
     if is_verified_m4a_u09(generated):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = []
@@ -4463,9 +4536,11 @@ def next_question():
     from core.math4a_u09_candidate_runtime import SKILLS as M4A_U09_SKILLS, catalog as m4a_u09_catalog, generate as generate_m4a_u09
     from core.math4a_u10_candidate_runtime import SKILLS as M4A_U10_SKILLS, catalog as m4a_u10_catalog, generate as generate_m4a_u10
     from core.elective_a1_u01_candidate_runtime import SKILLS as ELECTIVE_A1_U01_SKILLS, catalog as elective_a1_u01_catalog, generate as generate_elective_a1_u01
+    from core.elective_a1_u02_candidate_runtime import SKILLS as ELECTIVE_A1_U02_SKILLS, catalog as elective_a1_u02_catalog, generate as generate_elective_a1_u02
     from core.general_high_practice_policy import math4a_u09_request_scope
     from core.general_high_practice_policy import math4a_u10_request_scope
     from core.general_high_practice_policy import elective_a1_u01_request_scope
+    from core.general_high_practice_policy import elective_a1_u02_request_scope
     from core.math3a_u09_candidate_runtime import SKILLS as U09_SKILLS, catalog as u09_catalog, generate as generate_u09
     from core.math3a_u08_candidate_runtime import SKILLS as U08_SKILLS, catalog as u08_catalog, generate as generate_u08
 
@@ -4488,6 +4563,7 @@ def next_question():
         else generate_m4a_u09 if skill_id in M4A_U09_SKILLS and m4a_u09_catalog() and math4a_u09_request_scope() is not False
         else generate_m4a_u10 if skill_id in M4A_U10_SKILLS and m4a_u10_catalog() and math4a_u10_request_scope() is not False
         else generate_elective_a1_u01 if skill_id in ELECTIVE_A1_U01_SKILLS and elective_a1_u01_catalog() and elective_a1_u01_request_scope() is not False
+        else generate_elective_a1_u02 if skill_id in ELECTIVE_A1_U02_SKILLS and elective_a1_u02_catalog() and elective_a1_u02_request_scope() is not False
         else generate_u09 if skill_id in U09_SKILLS and u09_catalog()
         else generate_u08 if skill_id in U08_SKILLS and u08_catalog()
         else None
@@ -5571,7 +5647,7 @@ def check_answer():
         str(current.get("mastery_problem_type_id") or "").startswith(
             (
                 "m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_",
-                "m4a_u09_assessment_", "m4a_u10_assessment_", "elective_a1_u01_assessment_",
+                "m4a_u09_assessment_", "m4a_u10_assessment_", "elective_a1_u01_assessment_", "elective_a1_u02_assessment_",
             )
         )
         and not current.get("practice_stage_review")
@@ -5579,7 +5655,7 @@ def check_answer():
         and str(current.get("problem_type_id") or "").startswith(
             (
                 "m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_",
-                "m4a_u09_assessment_", "m4a_u10_assessment_", "elective_a1_u01_assessment_",
+                "m4a_u09_assessment_", "m4a_u10_assessment_", "elective_a1_u01_assessment_", "elective_a1_u02_assessment_",
             )
         )
         and body.get("reference_only") is not True
@@ -5588,6 +5664,16 @@ def check_answer():
         from core.elective_a1_u01_candidate_runtime import is_verified_question as is_verified_elective_reference
 
         if is_verified_elective_reference(current):
+            reference = current.get("reference_solution") or current.get("chapter_reference_solution") or ""
+            steps = list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()]
+            payload = {"graded": False, "correct": None, "result": "參考解法", "reference_solution": steps}
+            if isinstance(current.get("reference_image"), str) and current["reference_image"].startswith("data:image/png;base64,"):
+                payload["reference_image"] = current["reference_image"]
+            return jsonify(payload)
+    if body.get("reference_only") is True and str(current.get("problem_type_id") or "").startswith("elective_a1_u02_"):
+        from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_u02_reference
+
+        if is_verified_elective_u02_reference(current):
             reference = current.get("reference_solution") or current.get("chapter_reference_solution") or ""
             steps = list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()]
             payload = {"graded": False, "correct": None, "result": "參考解法", "reference_solution": steps}
@@ -5661,6 +5747,29 @@ def check_answer():
             return jsonify(graded=False, result="本題目前沒有參考解法。", reference_solution=[])
         return jsonify(graded=False, result="不列入自動評分。", reference_solution=steps)
 
+    if check_mode == UNGRADED_SELF_STUDY_MODE and str(current.get("problem_type_id") or "").startswith("elective_a1_u02_"):
+        from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_u02_ungraded
+
+        if is_verified_elective_u02_ungraded(current):
+            reference = current.get("reference_solution") or current.get("chapter_reference_solution") or ""
+            steps = list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()]
+            payload = {
+                "correct": None,
+                "graded": False,
+                "check_mode": check_mode,
+                "result": "本題不自動評分，請查看參考解法自行比對，再按「下一題」繼續。",
+                "reference_solution": steps,
+            }
+            completed = session.get("elective_a1_u02_self_study_completed")
+            completed = list(completed) if isinstance(completed, list) else []
+            problem_type = str(current.get("mastery_problem_type_id") or current.get("problem_type_id") or "")
+            if problem_type and problem_type not in completed:
+                completed.append(problem_type)
+                session["elective_a1_u02_self_study_completed"] = completed
+                session.modified = True
+            if isinstance(current.get("reference_image"), str) and current["reference_image"].startswith("data:image/png;base64,"):
+                payload["reference_image"] = current["reference_image"]
+            return jsonify(payload)
     if check_mode == UNGRADED_SELF_STUDY_MODE:
         # Nothing reliable to grade against: no verdict, no attempt record (emits before any progress / mistake bookkeeping).
         reference_steps: list[str] = []
@@ -5785,11 +5894,27 @@ def check_answer():
     from core.math4a_u09_candidate_runtime import grade as grade_m4a_u09, is_question as is_m4a_u09
     from core.math4a_u10_candidate_runtime import grade as grade_m4a_u10, is_question as is_m4a_u10
     from core.elective_a1_u01_candidate_runtime import grade as grade_elective_a1_u01, is_question as is_elective_a1_u01
+    from core.elective_a1_u02_candidate_runtime import grade as grade_elective_a1_u02, is_question as is_elective_a1_u02
 
     if is_elective_a1_u01(current):
         verdict = grade_elective_a1_u01(current, raw_choice_submission)
         if verdict is None:
             return jsonify(correct=False, graded=False, error_code="ELECTIVE_A1_U01_CANDIDATE_NOT_AVAILABLE"), 409
+        return _emit_check_result(question_uid, skill_id, verdict, attempt_context=attempt_ctx,
+                                  reveal_incorrect_answer=False)
+    if is_elective_a1_u02(current):
+        verdict = grade_elective_a1_u02(current, raw_choice_submission)
+        if verdict is None:
+            return jsonify(correct=False, graded=False, error_code="ELECTIVE_A1_U02_CANDIDATE_NOT_AVAILABLE"), 409
+        if verdict.get("graded") is False:
+            reference = current.get("reference_solution") or ""
+            payload = {
+                "correct": None, "graded": False, "result": verdict["result"],
+                "reference_solution": list(reference) if isinstance(reference, list) else [line for line in str(reference).splitlines() if line.strip()],
+            }
+            if isinstance(current.get("reference_image"), str) and current["reference_image"].startswith("data:image/png;base64,"):
+                payload["reference_image"] = current["reference_image"]
+            return jsonify(payload)
         return _emit_check_result(question_uid, skill_id, verdict, attempt_context=attempt_ctx,
                                   reveal_incorrect_answer=False)
     if is_m4a_u01(current):

@@ -271,9 +271,13 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
     unlocked = True
     for key, label in LABELS.items():
         types = grouped[key]
-        mastered = [pt for pt in types if states[pt]["status"] == STATUS_MASTERED]
+        mastered = [
+            pt for pt in types
+            if states[pt].get("navigation_status", states[pt]["status"]) == STATUS_MASTERED
+        ]
+        actual_mastered = [pt for pt in types if states[pt]["status"] == STATUS_MASTERED]
         result.append({
-            "id": key, "label": label, "mastered": len(mastered), "total": len(types),
+            "id": key, "label": label, "mastered": len(actual_mastered), "total": len(types),
             "complete": bool(types) and len(mastered) == len(types), "unlocked": bool(types) and unlocked,
             "types": types, "pending": [pt for pt in types if pt not in mastered],
         })

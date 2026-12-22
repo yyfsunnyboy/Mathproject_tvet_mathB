@@ -1,0 +1,54 @@
+{
+  "status": "manifest_template_not_installed",
+  "human_review": "not_approved",
+  "skills": {
+    "gh_FunctionConcept": {
+      "preserved_component_count": 0,
+      "elective_a1_u02_component_count": 9,
+      "merged_component_count": 9,
+      "installed_wrapper_changed": false
+    },
+    "gh_FunctionOperations": {
+      "preserved_component_count": 0,
+      "elective_a1_u02_component_count": 11,
+      "merged_component_count": 11,
+      "installed_wrapper_changed": false
+    },
+    "gh_FunctionLimits": {
+      "preserved_component_count": 0,
+      "elective_a1_u02_component_count": 8,
+      "merged_component_count": 8,
+      "installed_wrapper_changed": false
+    },
+    "gh_PropertiesOfLimits": {
+      "preserved_component_count": 0,
+      "elective_a1_u02_component_count": 20,
+      "merged_component_count": 20,
+      "installed_wrapper_changed": false
+    },
+    "gh_ContinuousFunctions": {
+      "preserved_component_count": 0,
+      "elective_a1_u02_component_count": 7,
+      "merged_component_count": 7,
+      "installed_wrapper_changed": false
+    }
+  },
+  "elective_a1_u02_component_count": 55,
+  "checker_registration_template": {
+    "elective_a1_u02_verified_answer_checker": {
+      "runtime_available": true,
+      "answer_types": [
+        "single_choice",
+        "multi_choice",
+        "multi_part",
+        "short_answer",
+        "table_fill"
+      ],
+      "equivalence_types": [
+        "elective_a1_u02_verified"
+      ],
+      "module": "core.domain.promoted.elective_a1_u02_function_limits.domain"
+    }
+  },
+  "promoted_capabilities_registry": "unchanged"
+}

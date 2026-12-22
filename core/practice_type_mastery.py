@@ -666,6 +666,17 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
             # Table not yet migrated in this process — treat as empty progress.
             rows_by_type = {}
 
+    self_study_done = set()
+    if str(skill_id) in {"gh_FunctionConcept", "gh_ContinuousFunctions"}:
+        from flask import has_request_context, session
+
+        from core.elective_a1_u02_candidate_runtime import enabled as elective_u02_enabled
+
+        if has_request_context() and elective_u02_enabled():
+            stored_done = session.get("elective_a1_u02_self_study_completed")
+            if isinstance(stored_done, list):
+                self_study_done = {str(item) for item in stored_done}
+
     type_states: list[dict[str, Any]] = []
     mastered = 0
     for pt in required:
@@ -673,10 +684,18 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
         status = str(getattr(row, "status", STATUS_NOT_STARTED) or STATUS_NOT_STARTED)
         if status == STATUS_MASTERED:
             mastered += 1
+        # Self-study completion only opens the next stage. It is not mastery.
+        navigation_status = STATUS_MASTERED if (
+            pt in self_study_done and pt in {
+                "elective_a1_u02_intermediate_value_proof",
+                "elective_a1_u02_assessment_basic12",
+            }
+        ) else status
         type_states.append(
             {
                 "problem_type_id": pt,
                 "status": status,
+                "navigation_status": navigation_status,
                 "consecutive_wrong": int(getattr(row, "consecutive_wrong", 0) or 0),
                 "needs_independent_verify": bool(getattr(row, "needs_independent_verify", False)),
                 "mastered_at": getattr(row, "mastered_at", None),

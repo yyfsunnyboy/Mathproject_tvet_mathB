@@ -1,0 +1,88 @@
+{
+  "skill_id": "gh_ContinuousFunctions",
+  "publish_status": "candidate_manifest_template_not_installed",
+  "human_review": "not_approved",
+  "component_count": 7,
+  "preserved_component_count": 0,
+  "elective_a1_u02_component_count": 7,
+  "preserved_source": null,
+  "components": [
+    {
+      "component_id": "src_2102215",
+      "textbook_example_id": 2102215,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_ex16",
+      "domain_operation": "elective_a1_u02_ex16",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102215/generate.py"
+    },
+    {
+      "component_id": "src_2102217",
+      "textbook_example_id": 2102217,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_pr17",
+      "domain_operation": "elective_a1_u02_pr17",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102217/generate.py"
+    },
+    {
+      "component_id": "src_2102216",
+      "textbook_example_id": 2102216,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_ex17",
+      "domain_operation": "elective_a1_u02_ex17",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102216/generate.py"
+    },
+    {
+      "component_id": "src_2102218",
+      "textbook_example_id": 2102218,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_pr18",
+      "domain_operation": "elective_a1_u02_pr18",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102218/generate.py"
+    },
+    {
+      "component_id": "src_2102219",
+      "textbook_example_id": 2102219,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_tf4",
+      "domain_operation": "elective_a1_u02_tf4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102219/generate.py"
+    },
+    {
+      "component_id": "src_2102220",
+      "textbook_example_id": 2102220,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_basic11",
+      "domain_operation": "elective_a1_u02_basic11",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102220/generate.py"
+    },
+    {
+      "component_id": "src_2102221",
+      "textbook_example_id": 2102221,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u02_basic12",
+      "domain_operation": "elective_a1_u02_basic12",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102221/generate.py"
+    }
+  ]
+}
