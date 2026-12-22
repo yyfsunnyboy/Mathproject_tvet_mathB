@@ -1,0 +1,330 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+    "source_key": "ex1",
+    "isolated_id": 2102658,
+    "formal_id": 2102658,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "8def13199677c377e1361d33d6328a0d5e51dd611a759c969c9413c29d2f0934",
+    "solution_sha256": "f9e78b9ce87377d8ced7cf147f739b3c83e7e617ca674dc2f3b5dc725925c881",
+    "figure_sha256": [
+      "2628db0867cb77cddb4f18be77f535a00e78f561154e9d05f4c21c5afafd8a92"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+    "source_key": "pr1",
+    "isolated_id": 2102660,
+    "formal_id": 2102660,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "12c89261a480c17ea21a5f7e584bad303a23a38d06a8c10288ee7b7b3503d2c1",
+    "solution_sha256": "0f7beb8055ad70e4b5f0f82be57c52a5893e88de6e50d38ffc931a9ab299459a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+    "source_key": "ex2",
+    "isolated_id": 2102659,
+    "formal_id": 2102659,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "85cbab309150e380debd97366cdd459c1561698267f1449b679110838e86fda4",
+    "solution_sha256": "e4b9f1e3715b5d831e2bd5263e8c913e3491d572d0f4b9f760b084b0287f12d1",
+    "figure_sha256": [
+      "e8a72d764fadebaf87414c537e0b31208a224ab6d1ad15204dacb5771481d5e8"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+    "source_key": "pr2",
+    "isolated_id": 2102661,
+    "formal_id": 2102661,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "d70607a14cb598007995de079fd2185916ea5767df0c7ab9d6a0ab84be94ab6e",
+    "solution_sha256": "927a5cdbf0c226872d7b956bbab47b44bcd170411bb8c22d920dd1bf9082cb7a",
+    "figure_sha256": [
+      "f5503b102bea7681a34e67807f31ffa32704fb6b00e40f77b7c2c71e0954ee25"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+    "source_key": "ex3",
+    "isolated_id": 2102665,
+    "formal_id": 2102665,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "6e63b63a00511edd49eaf640ae4f9aff7b440cfb73e89f8daab842020f1deb21",
+    "solution_sha256": "5fe5c280dbd1e5943c972d6246a9537dcf5302435f5a3842b110f61d4e1a5b70",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+    "source_key": "pr3",
+    "isolated_id": 2102669,
+    "formal_id": 2102669,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "c94a4557a551c32f3ba55e581ef208d38c30042b529fcf8919391684de4c7823",
+    "solution_sha256": "d377e03e1c2540b7ffc096da1afd87d681a974a2970656e0a8488706fb0b21be",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+    "source_key": "ex4",
+    "isolated_id": 2102666,
+    "formal_id": 2102666,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "0d6155f31d8752eda9d747a9105d10b5246228a9c94fe3c631ba0417a2cf4d40",
+    "solution_sha256": "a1ffb3827f1b0205f9ed2a69a2facaba76b9e4492b2cc1a0b6f01831d5d328c3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+    "source_key": "pr4",
+    "isolated_id": 2102670,
+    "formal_id": 2102670,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "106e09b5d3b04c77567ba16f844ca3fee8ed850bc8e2318c2b059f3a90eff1db",
+    "solution_sha256": "26757b980c816356d6e4c815e819b851c2e63f47b722a7100cfd9cf17eb8c59a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+    "source_key": "ex5",
+    "isolated_id": 2102667,
+    "formal_id": 2102667,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "8bd39f3502ae3720e914dee349d3c7575a31268a1983fc7d20f8c23deca84bbf",
+    "solution_sha256": "51fc8b087a6c97de6fa453cba8a149cdb8962ba4d8b0f043a56787f1de307773",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+    "source_key": "pr5",
+    "isolated_id": 2102671,
+    "formal_id": 2102671,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "9ee99c4b73570ec272102f5494bf00c21f6d53fe5d4fcf98b234b6318e1bfcad",
+    "solution_sha256": "ffa68557384e88d525e775c0fead315fee31f6035ccdcbf8592c1e62a6dd5c6d",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+    "source_key": "ex6",
+    "isolated_id": 2102668,
+    "formal_id": 2102668,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "9779e2eda7a9eb85bfac3dcc024611422a753ea6a8c1974495e6a8ea07aecdef",
+    "solution_sha256": "449430468e521f927553329d7d2eda92f13a1bf2e0c8c3f291a4249b52b4f6aa",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+    "source_key": "pr6",
+    "isolated_id": 2102672,
+    "formal_id": 2102672,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "198bfa4b2f5e0cce6da921a5fa089c55165c006029ad639b14e800b200730186",
+    "solution_sha256": "8aaaff535384b314d85bc9d585a8cb7f0f81375d526022938911088702c224a7",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+    "source_key": "ex7",
+    "isolated_id": 2102679,
+    "formal_id": 2102679,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "97d75e806987f2884b14f287829f83bc277ea8303bd2216170dc4f630ffadaf8",
+    "solution_sha256": "c5411a5f04ef47bf3c802b81266681c4da8afe967ae28581e2bc0cc6ae757dcc",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+    "source_key": "pr7",
+    "isolated_id": 2102682,
+    "formal_id": 2102682,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "f65769a756efa74b81a7ad9727c4f95f9bf7d08afaefd0682ba83e98b48ee9ad",
+    "solution_sha256": "ef0b9fc7160b18d76d5be8609af71a172df7af389b979bc26f7fbc55aa18f2d9",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+    "source_key": "ex8",
+    "isolated_id": 2102680,
+    "formal_id": 2102680,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "eabe870467cabfb0c252a4d814014b437255b12096a06791735194faf6e8975e",
+    "solution_sha256": "d889b7efdbf2f4176d513c86707e9d89e0be549b412ff211dea7ca25c04e5dba",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+    "source_key": "pr8",
+    "isolated_id": 2102683,
+    "formal_id": 2102683,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "b2f6dc6d8a77436a41c1a956ae2383e27f8abe67d61f24af2589d5f656885205",
+    "solution_sha256": "f7e14207edaceedf6ff2e94123b8e8477c7a2eebdbe178ead00469a123fc78f4",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_009_017",
+    "source_key": "ex9",
+    "isolated_id": 2102681,
+    "formal_id": 2102681,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "ba46a03153f64a23d35eac5b2ff4f8e6a7e26811a170ab12f6b0f45a030ef4e6",
+    "solution_sha256": "351abdf80e54343373428b29ba36fa46cd550f85da5c3e49d73f28fe04b0ad2e",
+    "figure_sha256": [
+      "3f2422496d4e938f049ad798eb22dd9bb9038d80ec15dcddd7bedda3e63b8091"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_018",
+    "source_key": "pr9",
+    "isolated_id": 2102684,
+    "formal_id": 2102684,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "684b48a13f809e1c7d5741906cf44038abc4f22fa760c1bf11989b9f85f89ed6",
+    "solution_sha256": "c00d70cd8178c363942a4b250d4ee80e5cdec6834e8438bf2e773f116ec377b3",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+    "source_key": "tf1",
+    "isolated_id": 2102673,
+    "formal_id": 2102673,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "571f8fd2dcf070d10ec493e7167281566ab0b9bda301688905f376e27a56a0c9",
+    "solution_sha256": "580f8d0e96a64509fbeb771e79c3c66eee9073e24c7d1938dd48f1f531769b00",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+    "source_key": "tf2",
+    "isolated_id": 2102685,
+    "formal_id": 2102685,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "197a8d9e3b0482e7bade2fda2b07d767ef1bd40f21fb6cd3fbb771b47446f960",
+    "solution_sha256": "6d6149804e75e235c7acaf40fc7959f4814265bf0317f51b9f0184187a959bc4",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+    "source_key": "tf3",
+    "isolated_id": 2102686,
+    "formal_id": 2102686,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "02dbbd66f7e2a599e883ba7b137cc98c5765499a4f2459eb51c8c5f1e5d1f894",
+    "solution_sha256": "6bca0235d24172a3bb29eeb2cfcd8593b6bb0bf70da7da52a16df2d24f6a6ddb",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+    "source_key": "basic1",
+    "isolated_id": 2102662,
+    "formal_id": 2102662,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "8c880f2842c7ce546f511777807408ba6c38e075eb6df68d9fd45c4d201e631d",
+    "solution_sha256": "a393d8a067fa0cea0a71b2aa46515b6d36ca5c3168fdf7d0f71713ea6871ad75",
+    "figure_sha256": [
+      "f5d95fc5f7739cdf5bfb43821cde8f53cde462fa8f82ba16d1cad027000d4742"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+    "source_key": "basic2",
+    "isolated_id": 2102663,
+    "formal_id": 2102663,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "cf92df44e65e4bd9ce756c332bce76dcc904f8088fb7f3de5eedfea61ecf30bc",
+    "solution_sha256": "d97262b2791d0ca112a94bf8a5b52d9b0e78ead72cdc1436ae2ae704e8192034",
+    "figure_sha256": [
+      "70c00a6694ce021f6c77783afcdb0cbe551775bd44342994ab8a7e3629feef09"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+    "source_key": "basic3",
+    "isolated_id": 2102674,
+    "formal_id": 2102674,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "a8739795b4df4fb60ca77f17f4183c92b92740e9989f955123865a4f890279af",
+    "solution_sha256": "c68d030ecb88eb586be53b32061e94ed63e0efca03c2264456f0502a4a303bd8",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+    "source_key": "basic4",
+    "isolated_id": 2102675,
+    "formal_id": 2102675,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "12a4a00d0cf30322fd2ffcc668f217bfc1ace7d2f310c4933df7b1ec8f7fa1a9",
+    "solution_sha256": "1fb7b3469fb2269ab77bf43a5448b57e695e175e9d8c97437d870705cb67f7dc",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+    "source_key": "basic5",
+    "isolated_id": 2102676,
+    "formal_id": 2102676,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "7cad180a1996c95296238a42ff11077af2af27c656609b0cc1495d89c096bab2",
+    "solution_sha256": "2a1671e175b371b85a837e76a192c5cb88705a2fa8dac3c8dde0cde1acb0f1bb",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+    "source_key": "basic6",
+    "isolated_id": 2102687,
+    "formal_id": 2102687,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "bdc85cb518d1907a01327a822eed9c50e62f25fc72c21c76bf4662427c14dfeb",
+    "solution_sha256": "d7396ba553bf12976c51dceb71d87f52dc8670a693f2ef6491fcd87f13921d89",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+    "source_key": "basic7",
+    "isolated_id": 2102688,
+    "formal_id": 2102688,
+    "skill_id": "gh_StandardFormOfHyperbola",
+    "stem_sha256": "cbdac7d16aeeae9cdeb75dcae13ad5acbc26ed77441c4ccea896c75fedb8afc6",
+    "solution_sha256": "f6976ff682f6384e4daa2804ba78e20dfcbec64cc7f54fe516e44f6b9ad92a28",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+    "source_key": "adv8",
+    "isolated_id": 2102677,
+    "formal_id": 2102677,
+    "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+    "stem_sha256": "669b88c2f6adc0a384a01fbec0fa167a33577a371f5524b72451c50bc316f97c",
+    "solution_sha256": "540a927f0ab9c5cb24d941922289532264377203854a4d51bfe9b451c1eff88b",
+    "figure_sha256": [
+      "28b957283062d4e5bd7ec63b84238410b0ea2cf5de913b0f3bd96c291c139da4"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+    "source_key": "adv9",
+    "isolated_id": 2102678,
+    "formal_id": 2102678,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "30ca1e84ffafb777d05b188b016c276c5836026731cb18c5a267da5744622826",
+    "solution_sha256": "af63b85788fa5cb2d1d549286ba7a6ae3a67687c8c35114016d207383390735a",
+    "figure_sha256": [
+      "8f59c7adac8c522a5d6aafeb64491245092a41948b2e392e30b79ef176c9926a"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+    "source_key": "adv10",
+    "isolated_id": 2102664,
+    "formal_id": 2102664,
+    "skill_id": "gh_GeometricDefinitionOfHyperbola",
+    "stem_sha256": "5c55998fe0413abf2110c7312c93200d53596f1c0a90efd5efb6877920f31d96",
+    "solution_sha256": "4ac22bab3a045d626518ef37b80eb9c7608e4a4d25aa225b76b1acc9ade4ea56",
+    "figure_sha256": [
+      "6e81413a1fa979060dc3c08a8bc80fcc1531a1d9d81420cc235959de11312cf1"
+    ]
+  }
+]

@@ -161,3 +161,7 @@ core/domain/promoted/elective_a2_u07_hyperbola/** text eol=lf
 agent_domains_candidate/elective_a2_u07_hyperbola/** text eol=lf
 
 core/domain/promoted/elective_a2_u07_hyperbola/figures/*.png -text
+
+# Elective A lower unit 7 approved report bundle exact bytes
+reports/elective_a2_u07_release/u07/** text eol=lf
+reports/elective_a2_u07_release/u07/package/figures/*.png -text

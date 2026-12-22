@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "pages": 3,
+    "normal": 3,
+    "direct": 31,
+    "wrong": 31,
+    "correct": 31,
+    "chapter": 13,
+    "self_study": 0
+  },
+  "failures": [],
+  "mode": "production runtime, isolated copy of formal database; no real student records changed"
+}

@@ -1,0 +1,1099 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a2_u07_hyperbola",
+  "proposal_revision": "6e442f44da64e6df3932cd181f5f76b8f42b5b547695e81c317b5ad49babbc8f",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "6e442f44da64e6df3932cd181f5f76b8f42b5b547695e81c317b5ad49babbc8f",
+    "reviewed_candidate_commit": "00f7414396bedc5a5d0015e9eb06b60ff89ece42",
+    "approved_at": "2026-12-23T06:38:17.232706+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "authorization_kind": "delegated_release_judgment",
+    "delegated_authorization_at": "2026-12-23T00:13:36+08:00",
+    "approved_candidate_bundle_sha256": "20076617ca9bcf12b79a43eca45af07a151495d200b600975a003a8abd01c267",
+    "approval_scope": "使用者委託 Dot 完成驗收後合併上線；代理驗收，非本人逐題審閱。甲下U7 31來源、9圖、13章末、17課內組、5固定原題；620獨立抽題/2480判分、11學生測試、5 Gemini 合成、24 DPR3版面、2多選/θ首鍵/畫筆。真機及獨立Antigravity未測。正式V3 ID核對。",
+    "formal_target_anchor_map_sha256": "ca8d23be0180f9002746e1c790ad981c1287418b7b7b84aabe069d7d4cbf48b4"
+  },
+  "domain_key": "general_high.elective_a2_hyperbola",
+  "package_name": "elective_a2_u07_hyperbola",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidates/binding.py": "6f6e672244d4fc40eaa07bbc34c0041a1760373efbded832108bba024a1db63e",
+    "candidates/checkers.py": "5f1ebac2e268adf1c68c5bbc69627ead6895671b56e0ec7f8864f4fb42864b9d",
+    "candidates/source_contracts.py": "bf907b12d39fe8ab4c8ff2b8103d679106f0c7c1b306bdecacc76793271ffb85",
+    "domain.py": "369b66dc66cd60b6ebacb5f10b980ced1b8a0dcd5698798ebe5185a17acdd639",
+    "figures/2102658-1.png": "2628db0867cb77cddb4f18be77f535a00e78f561154e9d05f4c21c5afafd8a92",
+    "figures/2102659-1.png": "e8a72d764fadebaf87414c537e0b31208a224ab6d1ad15204dacb5771481d5e8",
+    "figures/2102661-1.png": "f5503b102bea7681a34e67807f31ffa32704fb6b00e40f77b7c2c71e0954ee25",
+    "figures/2102662-1.png": "f5d95fc5f7739cdf5bfb43821cde8f53cde462fa8f82ba16d1cad027000d4742",
+    "figures/2102663-1.png": "70c00a6694ce021f6c77783afcdb0cbe551775bd44342994ab8a7e3629feef09",
+    "figures/2102664-1.png": "6e81413a1fa979060dc3c08a8bc80fcc1531a1d9d81420cc235959de11312cf1",
+    "figures/2102677-1.png": "28b957283062d4e5bd7ec63b84238410b0ea2cf5de913b0f3bd96c291c139da4",
+    "figures/2102678-1.png": "8f59c7adac8c522a5d6aafeb64491245092a41948b2e392e30b79ef176c9926a",
+    "figures/2102681-1.png": "3f2422496d4e938f049ad798eb22dd9bb9038d80ec15dcddd7bedda3e63b8091",
+    "verified-stage1.json": "ddb69d195ec6a14289bf04f0e3216b911160b9d0a39dd0a8a65df12e353f830f",
+    "verified_source_pins.json": "d2ad086e753cc33c997e0a38c008c100f3a86af8d1308f170b9b0bbd30b493a6"
+  },
+  "operations": {
+    "elective_a2_u07_point_membership_graph": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_point_membership_graph"
+      ]
+    },
+    "elective_a2_u07_point_membership_coordinates": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_point_membership_coordinates"
+      ]
+    },
+    "elective_a2_u07_read_axes_minor": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_read_axes_minor"
+      ]
+    },
+    "elective_a2_u07_origin_foci_axis_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_origin_foci_axis_equation"
+      ]
+    },
+    "elective_a2_u07_origin_vertices_axis_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_origin_vertices_axis_equation"
+      ]
+    },
+    "elective_a2_u07_origin_horizontal_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_origin_horizontal_elements"
+      ]
+    },
+    "elective_a2_u07_origin_vertical_elements": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_origin_vertical_elements"
+      ]
+    },
+    "elective_a2_u07_horizontal_asymptotes": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_horizontal_asymptotes"
+      ]
+    },
+    "elective_a2_u07_vertical_asymptotes": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_vertical_asymptotes"
+      ]
+    },
+    "elective_a2_u07_asymptote_focus_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_asymptote_focus_equation"
+      ]
+    },
+    "elective_a2_u07_asymptote_point_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_asymptote_point_equation"
+      ]
+    },
+    "elective_a2_u07_shifted_foci_transverse_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_shifted_foci_transverse_equation"
+      ]
+    },
+    "elective_a2_u07_shifted_vertices_focus_equation": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_shifted_vertices_focus_equation"
+      ]
+    },
+    "elective_a2_u07_complete_square_vertical": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_complete_square_vertical"
+      ]
+    },
+    "elective_a2_u07_complete_square_horizontal": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_complete_square_horizontal"
+      ]
+    },
+    "elective_a2_u07_cooling_tower": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_cooling_tower"
+      ]
+    },
+    "elective_a2_u07_intersection_first_quadrant": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_intersection_first_quadrant"
+      ]
+    },
+    "elective_a2_u07_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_tf1"
+      ]
+    },
+    "elective_a2_u07_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_tf2"
+      ]
+    },
+    "elective_a2_u07_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_tf3"
+      ]
+    },
+    "elective_a2_u07_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic1"
+      ]
+    },
+    "elective_a2_u07_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic2"
+      ]
+    },
+    "elective_a2_u07_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic3"
+      ]
+    },
+    "elective_a2_u07_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic4"
+      ]
+    },
+    "elective_a2_u07_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic5"
+      ]
+    },
+    "elective_a2_u07_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic6"
+      ]
+    },
+    "elective_a2_u07_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_basic7"
+      ]
+    },
+    "elective_a2_u07_adv8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_adv8"
+      ]
+    },
+    "elective_a2_u07_adv9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_adv9"
+      ]
+    },
+    "elective_a2_u07_adv10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a2_u07_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a2_u07_adv10"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a2_u07_point_membership_graph": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102658,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102658,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_point_membership_coordinates": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102660,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102660,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_read_axes_minor": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102659,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102659,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102661,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102661,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_origin_foci_axis_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102665,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102665,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_origin_vertices_axis_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102669,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102669,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_origin_horizontal_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102666,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102666,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_origin_vertical_elements": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102670,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102670,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_horizontal_asymptotes": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102667,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102667,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_vertical_asymptotes": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102671,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102671,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_asymptote_focus_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102668,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102668,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_asymptote_point_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102672,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102672,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_shifted_foci_transverse_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102679,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102679,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_shifted_vertices_focus_equation": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102682,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102682,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_complete_square_vertical": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102680,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102680,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_complete_square_horizontal": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102683,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102683,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_cooling_tower": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102681,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102681,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_intersection_first_quadrant": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102684,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102684,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102673,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102673,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102685,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102685,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102686,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102686,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102662,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102662,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102663,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102663,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102674,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102674,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102675,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102675,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102676,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102676,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102687,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102687,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102688,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102688,
+          "skill_id": "gh_StandardFormOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_adv8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102677,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102677,
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin"
+        }
+      }
+    ],
+    "elective_a2_u07_adv9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102678,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102678,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ],
+    "elective_a2_u07_adv10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102664,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102664,
+          "skill_id": "gh_GeometricDefinitionOfHyperbola"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a2_u07_point_membership_graph",
+    "elective_a2_u07_point_membership_coordinates",
+    "elective_a2_u07_read_axes_minor",
+    "elective_a2_u07_origin_foci_axis_equation",
+    "elective_a2_u07_origin_vertices_axis_equation",
+    "elective_a2_u07_origin_horizontal_elements",
+    "elective_a2_u07_origin_vertical_elements",
+    "elective_a2_u07_horizontal_asymptotes",
+    "elective_a2_u07_vertical_asymptotes",
+    "elective_a2_u07_asymptote_focus_equation",
+    "elective_a2_u07_asymptote_point_equation",
+    "elective_a2_u07_shifted_foci_transverse_equation",
+    "elective_a2_u07_shifted_vertices_focus_equation",
+    "elective_a2_u07_complete_square_vertical",
+    "elective_a2_u07_complete_square_horizontal",
+    "elective_a2_u07_cooling_tower",
+    "elective_a2_u07_intersection_first_quadrant",
+    "elective_a2_u07_tf1",
+    "elective_a2_u07_tf2",
+    "elective_a2_u07_tf3",
+    "elective_a2_u07_basic1",
+    "elective_a2_u07_basic2",
+    "elective_a2_u07_basic3",
+    "elective_a2_u07_basic4",
+    "elective_a2_u07_basic5",
+    "elective_a2_u07_basic6",
+    "elective_a2_u07_basic7",
+    "elective_a2_u07_adv8",
+    "elective_a2_u07_adv9",
+    "elective_a2_u07_adv10"
+  ],
+  "skill_bindings": {
+    "gh_GeometricDefinitionOfHyperbola": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u07_point_membership_graph",
+        "elective_a2_u07_point_membership_coordinates",
+        "elective_a2_u07_read_axes_minor",
+        "elective_a2_u07_basic1",
+        "elective_a2_u07_basic2",
+        "elective_a2_u07_adv9",
+        "elective_a2_u07_adv10"
+      ]
+    },
+    "gh_HyperbolaEquationCenteredAtOrigin": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u07_origin_foci_axis_equation",
+        "elective_a2_u07_origin_vertices_axis_equation",
+        "elective_a2_u07_origin_horizontal_elements",
+        "elective_a2_u07_origin_vertical_elements",
+        "elective_a2_u07_horizontal_asymptotes",
+        "elective_a2_u07_vertical_asymptotes",
+        "elective_a2_u07_asymptote_focus_equation",
+        "elective_a2_u07_asymptote_point_equation",
+        "elective_a2_u07_tf1",
+        "elective_a2_u07_basic3",
+        "elective_a2_u07_basic4",
+        "elective_a2_u07_basic5",
+        "elective_a2_u07_adv8"
+      ]
+    },
+    "gh_StandardFormOfHyperbola": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a2_u07_shifted_foci_transverse_equation",
+        "elective_a2_u07_shifted_vertices_focus_equation",
+        "elective_a2_u07_complete_square_vertical",
+        "elective_a2_u07_complete_square_horizontal",
+        "elective_a2_u07_cooling_tower",
+        "elective_a2_u07_intersection_first_quadrant",
+        "elective_a2_u07_tf2",
+        "elective_a2_u07_tf3",
+        "elective_a2_u07_basic6",
+        "elective_a2_u07_basic7"
+      ]
+    }
+  }
+}

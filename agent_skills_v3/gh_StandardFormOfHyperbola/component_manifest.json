@@ -1,0 +1,117 @@
+{
+  "skill_id": "gh_StandardFormOfHyperbola",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 10,
+  "components": [
+    {
+      "component_id": "src_2102679",
+      "textbook_example_id": 2102679,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_shifted_foci_transverse_equation",
+      "domain_operation": "elective_a2_u07_shifted_foci_transverse_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102679/generate.py"
+    },
+    {
+      "component_id": "src_2102682",
+      "textbook_example_id": 2102682,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_shifted_vertices_focus_equation",
+      "domain_operation": "elective_a2_u07_shifted_vertices_focus_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102682/generate.py"
+    },
+    {
+      "component_id": "src_2102680",
+      "textbook_example_id": 2102680,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_complete_square_vertical",
+      "domain_operation": "elective_a2_u07_complete_square_vertical",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102680/generate.py"
+    },
+    {
+      "component_id": "src_2102683",
+      "textbook_example_id": 2102683,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_complete_square_horizontal",
+      "domain_operation": "elective_a2_u07_complete_square_horizontal",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102683/generate.py"
+    },
+    {
+      "component_id": "src_2102681",
+      "textbook_example_id": 2102681,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_cooling_tower",
+      "domain_operation": "elective_a2_u07_cooling_tower",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102681/generate.py"
+    },
+    {
+      "component_id": "src_2102684",
+      "textbook_example_id": 2102684,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_intersection_first_quadrant",
+      "domain_operation": "elective_a2_u07_intersection_first_quadrant",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102684/generate.py"
+    },
+    {
+      "component_id": "src_2102685",
+      "textbook_example_id": 2102685,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_tf2",
+      "domain_operation": "elective_a2_u07_tf2",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102685/generate.py"
+    },
+    {
+      "component_id": "src_2102686",
+      "textbook_example_id": 2102686,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_tf3",
+      "domain_operation": "elective_a2_u07_tf3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102686/generate.py"
+    },
+    {
+      "component_id": "src_2102687",
+      "textbook_example_id": 2102687,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_basic6",
+      "domain_operation": "elective_a2_u07_basic6",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102687/generate.py"
+    },
+    {
+      "component_id": "src_2102688",
+      "textbook_example_id": 2102688,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_basic7",
+      "domain_operation": "elective_a2_u07_basic7",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102688/generate.py"
+    }
+  ]
+}

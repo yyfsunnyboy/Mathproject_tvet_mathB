@@ -1,0 +1,150 @@
+{
+  "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 13,
+  "components": [
+    {
+      "component_id": "src_2102665",
+      "textbook_example_id": 2102665,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_origin_foci_axis_equation",
+      "domain_operation": "elective_a2_u07_origin_foci_axis_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102665/generate.py"
+    },
+    {
+      "component_id": "src_2102669",
+      "textbook_example_id": 2102669,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_origin_vertices_axis_equation",
+      "domain_operation": "elective_a2_u07_origin_vertices_axis_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102669/generate.py"
+    },
+    {
+      "component_id": "src_2102666",
+      "textbook_example_id": 2102666,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_origin_horizontal_elements",
+      "domain_operation": "elective_a2_u07_origin_horizontal_elements",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102666/generate.py"
+    },
+    {
+      "component_id": "src_2102670",
+      "textbook_example_id": 2102670,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_origin_vertical_elements",
+      "domain_operation": "elective_a2_u07_origin_vertical_elements",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102670/generate.py"
+    },
+    {
+      "component_id": "src_2102667",
+      "textbook_example_id": 2102667,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_horizontal_asymptotes",
+      "domain_operation": "elective_a2_u07_horizontal_asymptotes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102667/generate.py"
+    },
+    {
+      "component_id": "src_2102671",
+      "textbook_example_id": 2102671,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_vertical_asymptotes",
+      "domain_operation": "elective_a2_u07_vertical_asymptotes",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102671/generate.py"
+    },
+    {
+      "component_id": "src_2102668",
+      "textbook_example_id": 2102668,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_asymptote_focus_equation",
+      "domain_operation": "elective_a2_u07_asymptote_focus_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102668/generate.py"
+    },
+    {
+      "component_id": "src_2102672",
+      "textbook_example_id": 2102672,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_asymptote_point_equation",
+      "domain_operation": "elective_a2_u07_asymptote_point_equation",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102672/generate.py"
+    },
+    {
+      "component_id": "src_2102673",
+      "textbook_example_id": 2102673,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_tf1",
+      "domain_operation": "elective_a2_u07_tf1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102673/generate.py"
+    },
+    {
+      "component_id": "src_2102674",
+      "textbook_example_id": 2102674,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_basic3",
+      "domain_operation": "elective_a2_u07_basic3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102674/generate.py"
+    },
+    {
+      "component_id": "src_2102675",
+      "textbook_example_id": 2102675,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_basic4",
+      "domain_operation": "elective_a2_u07_basic4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102675/generate.py"
+    },
+    {
+      "component_id": "src_2102676",
+      "textbook_example_id": 2102676,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_basic5",
+      "domain_operation": "elective_a2_u07_basic5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102676/generate.py"
+    },
+    {
+      "component_id": "src_2102677",
+      "textbook_example_id": 2102677,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u07_adv8",
+      "domain_operation": "elective_a2_u07_adv8",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102677/generate.py"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   "section": "7.雙曲線",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a2_u07_hyperbola/verified-stage1.json",
-    "sha256": "910c4b757ee48d04d3f429db7ebd9826e50a9f3465c411f0e902eff0ea55f203",
+    "sha256": "ddb69d195ec6a14289bf04f0e3216b911160b9d0a39dd0a8a65df12e353f830f",
     "row_count": 31,
     "figure_count": 9,
     "solution_figure_count": 0
@@ -311,7 +311,7 @@
       "learning_group": "elective_a2_u07_point_membership_graph",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102660,
@@ -329,7 +329,7 @@
       "learning_group": "elective_a2_u07_point_membership_coordinates",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102659,
@@ -349,7 +349,7 @@
       "learning_group": "elective_a2_u07_read_axes_minor",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102661,
@@ -369,7 +369,7 @@
       "learning_group": "elective_a2_u07_read_axes_minor",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102665,
@@ -387,7 +387,7 @@
       "learning_group": "elective_a2_u07_origin_foci_axis_equation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102669,
@@ -405,7 +405,7 @@
       "learning_group": "elective_a2_u07_origin_vertices_axis_equation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102666,
@@ -423,7 +423,7 @@
       "learning_group": "elective_a2_u07_origin_horizontal_elements",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102670,
@@ -441,7 +441,7 @@
       "learning_group": "elective_a2_u07_origin_vertical_elements",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102667,
@@ -459,7 +459,7 @@
       "learning_group": "elective_a2_u07_horizontal_asymptotes",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102671,
@@ -477,7 +477,7 @@
       "learning_group": "elective_a2_u07_vertical_asymptotes",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
       "id": 2102668,
@@ -495,7 +495,7 @@
       "learning_group": "elective_a2_u07_asymptote_focus_equation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
       "id": 2102672,
@@ -513,7 +513,7 @@
       "learning_group": "elective_a2_u07_asymptote_point_equation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
       "id": 2102679,
@@ -531,7 +531,7 @@
       "learning_group": "elective_a2_u07_shifted_foci_transverse_equation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
       "id": 2102682,
@@ -549,7 +549,7 @@
       "learning_group": "elective_a2_u07_shifted_vertices_focus_equation",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
       "id": 2102680,
@@ -567,7 +567,7 @@
       "learning_group": "elective_a2_u07_complete_square_vertical",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
       "id": 2102683,
@@ -585,7 +585,7 @@
       "learning_group": "elective_a2_u07_complete_square_horizontal",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
       "id": 2102681,
@@ -605,7 +605,7 @@
       "learning_group": "elective_a2_u07_cooling_tower",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
       "id": 2102684,
@@ -623,7 +623,7 @@
       "learning_group": "elective_a2_u07_intersection_first_quadrant",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102673,
@@ -641,7 +641,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102685,
@@ -659,7 +659,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
       "id": 2102686,
@@ -677,7 +677,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102662,
@@ -697,7 +697,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102663,
@@ -717,7 +717,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
       "id": 2102674,
@@ -735,7 +735,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102675,
@@ -753,7 +753,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
       "id": 2102676,
@@ -771,7 +771,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102687,
@@ -789,7 +789,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102688,
@@ -807,7 +807,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv8": {
       "id": 2102677,
@@ -827,7 +827,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv9": {
       "id": 2102678,
@@ -847,7 +847,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv10": {
       "id": 2102664,
@@ -867,7 +867,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [
