@@ -1,0 +1,62 @@
+{
+  "skill_id": "gh_PropertiesOfGeometricDistribution",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 5,
+  "components": [
+    {
+      "component_id": "src_2102480",
+      "textbook_example_id": 2102480,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_geometric_two_ball_moments",
+      "domain_operation": "elective_a2_u02_geometric_two_ball_moments",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102480/generate.py"
+    },
+    {
+      "component_id": "src_2102482",
+      "textbook_example_id": 2102482,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_geometric_single_moments",
+      "domain_operation": "elective_a2_u02_geometric_single_moments",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102482/generate.py"
+    },
+    {
+      "component_id": "src_2102481",
+      "textbook_example_id": 2102481,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_mixed_binomial_geometric",
+      "domain_operation": "elective_a2_u02_mixed_binomial_geometric",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102481/generate.py"
+    },
+    {
+      "component_id": "src_2102484",
+      "textbook_example_id": 2102484,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_basic7",
+      "domain_operation": "elective_a2_u02_basic7",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102484/generate.py"
+    },
+    {
+      "component_id": "src_2102485",
+      "textbook_example_id": 2102485,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_adv11",
+      "domain_operation": "elective_a2_u02_adv11",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102485/generate.py"
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   "section": "2.二項分布與幾何分布",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a2_u02_binomial_geometric/verified-stage1.json",
-    "sha256": "431914916e7e1b1b46c0a989da8dfbdf04762c8082a5e784819cd5adc31df0a9",
+    "sha256": "5edd1a414a230d32824d2ead88bb6011297808afe67bcf479ad2df95589fb6c6",
     "row_count": 33,
     "figure_count": 4,
     "solution_figure_count": 0
@@ -312,7 +312,7 @@
       "learning_group": "elective_a2_u02_exact_binomial_events",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr1": {
       "id": 2102459,
@@ -330,7 +330,7 @@
       "learning_group": "elective_a2_u02_exact_binomial_events",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex2": {
       "id": 2102457,
@@ -348,7 +348,7 @@
       "learning_group": "elective_a2_u02_binomial_distribution_table",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr2": {
       "id": 2102460,
@@ -366,7 +366,7 @@
       "learning_group": "elective_a2_u02_binomial_upper_tail",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex3": {
       "id": 2102458,
@@ -386,7 +386,7 @@
       "learning_group": "elective_a2_u02_galton_board",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr3": {
       "id": 2102461,
@@ -404,7 +404,7 @@
       "learning_group": "elective_a2_u02_inheritance_binomial",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex4": {
       "id": 2102469,
@@ -422,7 +422,7 @@
       "learning_group": "elective_a2_u02_single_trial_binomial_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr4": {
       "id": 2102471,
@@ -440,7 +440,7 @@
       "learning_group": "elective_a2_u02_single_trial_binomial_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex5": {
       "id": 2102470,
@@ -458,7 +458,7 @@
       "learning_group": "elective_a2_u02_two_coin_joint_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr5": {
       "id": 2102472,
@@ -476,7 +476,7 @@
       "learning_group": "elective_a2_u02_two_dice_equal_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex6": {
       "id": 2102476,
@@ -494,7 +494,7 @@
       "learning_group": "elective_a2_u02_geometric_first_success",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr6": {
       "id": 2102477,
@@ -512,7 +512,7 @@
       "learning_group": "elective_a2_u02_geometric_coin_joint_event",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex7": {
       "id": 2102480,
@@ -530,7 +530,7 @@
       "learning_group": "elective_a2_u02_geometric_two_ball_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr7": {
       "id": 2102482,
@@ -548,7 +548,7 @@
       "learning_group": "elective_a2_u02_geometric_single_moments",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex8": {
       "id": 2102481,
@@ -568,7 +568,7 @@
       "learning_group": "elective_a2_u02_mixed_binomial_geometric",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr8": {
       "id": 2102483,
@@ -586,7 +586,7 @@
       "learning_group": "elective_a2_u02_inverse_trial_count",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "ex9": {
       "id": 2102486,
@@ -604,7 +604,7 @@
       "learning_group": "elective_a2_u02_hypothesis_lower_tail",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "pr9": {
       "id": 2102487,
@@ -622,7 +622,7 @@
       "learning_group": "elective_a2_u02_hypothesis_upper_tail",
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf1": {
       "id": 2102462,
@@ -640,7 +640,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf2": {
       "id": 2102463,
@@ -658,7 +658,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "tf3": {
       "id": 2102478,
@@ -676,7 +676,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic1": {
       "id": 2102464,
@@ -694,7 +694,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic2": {
       "id": 2102465,
@@ -712,7 +712,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic3": {
       "id": 2102466,
@@ -732,7 +732,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic4": {
       "id": 2102473,
@@ -750,7 +750,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic5": {
       "id": 2102474,
@@ -768,7 +768,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic6": {
       "id": 2102479,
@@ -786,7 +786,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "basic7": {
       "id": 2102484,
@@ -804,7 +804,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv8": {
       "id": 2102467,
@@ -822,7 +822,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv9": {
       "id": 2102468,
@@ -842,7 +842,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv10": {
       "id": 2102475,
@@ -860,7 +860,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv11": {
       "id": 2102485,
@@ -878,7 +878,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     },
     "adv12": {
       "id": 2102488,
@@ -896,7 +896,7 @@
       "learning_group": null,
       "ungraded_self_study": false,
       "drawing_question": false,
-      "formal_id": false
+      "formal_id": true
     }
   },
   "worksheet": [

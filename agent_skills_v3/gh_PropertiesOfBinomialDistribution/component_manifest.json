@@ -1,0 +1,95 @@
+{
+  "skill_id": "gh_PropertiesOfBinomialDistribution",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 8,
+  "components": [
+    {
+      "component_id": "src_2102469",
+      "textbook_example_id": 2102469,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_single_trial_binomial_moments",
+      "domain_operation": "elective_a2_u02_single_trial_binomial_moments",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102469/generate.py"
+    },
+    {
+      "component_id": "src_2102471",
+      "textbook_example_id": 2102471,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_single_trial_binomial_moments",
+      "domain_operation": "elective_a2_u02_single_trial_binomial_moments",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102471/generate.py"
+    },
+    {
+      "component_id": "src_2102470",
+      "textbook_example_id": 2102470,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_two_coin_joint_moments",
+      "domain_operation": "elective_a2_u02_two_coin_joint_moments",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102470/generate.py"
+    },
+    {
+      "component_id": "src_2102472",
+      "textbook_example_id": 2102472,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_two_dice_equal_moments",
+      "domain_operation": "elective_a2_u02_two_dice_equal_moments",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102472/generate.py"
+    },
+    {
+      "component_id": "src_2102483",
+      "textbook_example_id": 2102483,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_inverse_trial_count",
+      "domain_operation": "elective_a2_u02_inverse_trial_count",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102483/generate.py"
+    },
+    {
+      "component_id": "src_2102473",
+      "textbook_example_id": 2102473,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_basic4",
+      "domain_operation": "elective_a2_u02_basic4",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102473/generate.py"
+    },
+    {
+      "component_id": "src_2102474",
+      "textbook_example_id": 2102474,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_basic5",
+      "domain_operation": "elective_a2_u02_basic5",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102474/generate.py"
+    },
+    {
+      "component_id": "src_2102475",
+      "textbook_example_id": 2102475,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_adv10",
+      "domain_operation": "elective_a2_u02_adv10",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102475/generate.py"
+    }
+  ]
+}

@@ -9,7 +9,7 @@
     "pdf_sha256": "f96fab68520d546ebe53969b793cc0399f31d2c8bab1972207cd113733c09461"
   },
   "stage1_commit": "isolated source review on 4ac4ae7e",
-  "database_scope": "isolated exact official V3 import, 33 verified sources",
+  "database_scope": "formal exact ID rebind from official V3 import, 33 verified sources",
   "rows": [
     {
       "id": 2102456,

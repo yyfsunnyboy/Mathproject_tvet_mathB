@@ -10636,6 +10636,682 @@
         }
       }
     },
+    "general_high.elective_a2_binomial_geometric": {
+      "approved_by": "admin",
+      "bundle_sha256": "93a7de972d7e671fa297b863078400932f7edb16c63555a7f4b14ff385091dfa",
+      "capabilities": [
+        "elective_a2_u02_adv10",
+        "elective_a2_u02_adv11",
+        "elective_a2_u02_adv12",
+        "elective_a2_u02_adv8",
+        "elective_a2_u02_adv9",
+        "elective_a2_u02_basic1",
+        "elective_a2_u02_basic2",
+        "elective_a2_u02_basic3",
+        "elective_a2_u02_basic4",
+        "elective_a2_u02_basic5",
+        "elective_a2_u02_basic6",
+        "elective_a2_u02_basic7",
+        "elective_a2_u02_binomial_distribution_table",
+        "elective_a2_u02_binomial_upper_tail",
+        "elective_a2_u02_exact_binomial_events",
+        "elective_a2_u02_galton_board",
+        "elective_a2_u02_geometric_coin_joint_event",
+        "elective_a2_u02_geometric_first_success",
+        "elective_a2_u02_geometric_single_moments",
+        "elective_a2_u02_geometric_two_ball_moments",
+        "elective_a2_u02_hypothesis_lower_tail",
+        "elective_a2_u02_hypothesis_upper_tail",
+        "elective_a2_u02_inheritance_binomial",
+        "elective_a2_u02_inverse_trial_count",
+        "elective_a2_u02_mixed_binomial_geometric",
+        "elective_a2_u02_single_trial_binomial_moments",
+        "elective_a2_u02_tf1",
+        "elective_a2_u02_tf2",
+        "elective_a2_u02_tf3",
+        "elective_a2_u02_two_coin_joint_moments",
+        "elective_a2_u02_two_dice_equal_moments"
+      ],
+      "domain_module": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain",
+      "entrypoint": "build_source",
+      "operations": {
+        "elective_a2_u02_adv10": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_adv10"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_adv11": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_adv11"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_adv12": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_adv12"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_adv8": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_adv8"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_adv9": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_adv9"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic1": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic2": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic3": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic4": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic5": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic5"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic6": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic6"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_basic7": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_basic7"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_binomial_distribution_table": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_binomial_distribution_table"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_binomial_upper_tail": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_binomial_upper_tail"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_exact_binomial_events": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_exact_binomial_events"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_galton_board": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_galton_board"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_geometric_coin_joint_event": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_geometric_coin_joint_event"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_geometric_first_success": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_geometric_first_success"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_geometric_single_moments": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_geometric_single_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_geometric_two_ball_moments": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_geometric_two_ball_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_hypothesis_lower_tail": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_hypothesis_lower_tail"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_hypothesis_upper_tail": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_hypothesis_upper_tail"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_inheritance_binomial": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_inheritance_binomial"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_inverse_trial_count": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_inverse_trial_count"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_mixed_binomial_geometric": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_mixed_binomial_geometric"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_single_trial_binomial_moments": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_single_trial_binomial_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_tf1": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_tf1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_tf2": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_tf2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_tf3": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_tf3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_two_coin_joint_moments": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_two_coin_joint_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        },
+        "elective_a2_u02_two_dice_equal_moments": {
+          "checker_keys": [
+            "elective_a2_u02_verified_answer_checker"
+          ],
+          "handler": "build_source",
+          "payload_adapter": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain.adapt_source",
+          "provided_capabilities": [
+            "elective_a2_u02_two_dice_equal_moments"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multi_part"
+          ],
+          "validator": null
+        }
+      },
+      "package_files": {
+        "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidates/binding.py": "ebf9ada8d2565c2fabe54c8ae412fbccbcbb1208d9007c1b0728567874d397ff",
+        "candidates/checkers.py": "0d161ae1d2d3f14bbd7f467e84ebde48c12df120939f4eba9df4165d13d2a5eb",
+        "candidates/source_contracts.py": "88e925bdebb55957e302bfa9d0a86c04a70760ecf569821d34147a7fdc0bb82c",
+        "domain.py": "93e1ff4d2167d00ff5a49b32352ea2b1b9e57d944e3de851a872852697bb08ce",
+        "figures/2102458-1.png": "fcf898467b65dd5507d59b02a227611286d74cb3e45efe36cf62e3aef54cbd11",
+        "figures/2102466-1.png": "229a2956015303cf896bf7ee7bfe5db318c0b566255672466ad839f822ae452b",
+        "figures/2102468-1.png": "1cdd87dbfedfdb742b15abaa06ec7e6b617b113059092c8707de6b803a18f537",
+        "figures/2102481-1.png": "b684526a01df178d60320c8fd171d323eb8bdb07cc0c8e1c1859f949d266e854",
+        "verified-stage1.json": "5edd1a414a230d32824d2ead88bb6011297808afe67bcf479ad2df95589fb6c6",
+        "verified_source_pins.json": "ee561a86f278350bf2f87a538751188bfc750b8ea2bb8662a5ebdb97c2cac333"
+      },
+      "package_import": "core.domain.promoted.elective_a2_u02_binomial_geometric",
+      "package_name": "elective_a2_u02_binomial_geometric",
+      "proposal_id": "elective_a2_u02_binomial_geometric",
+      "proposal_revision": "0b0b6717b7d570bbb2172e0809b03a95411dc4aaa1e8b069cfc4e221a6df7ef9",
+      "registry_revision": "promoted-93a7de972d7e",
+      "skill_bindings": {
+        "gh_BinomialDistribution": {
+          "allowed_operations": [
+            "elective_a2_u02_exact_binomial_events",
+            "elective_a2_u02_binomial_distribution_table",
+            "elective_a2_u02_binomial_upper_tail",
+            "elective_a2_u02_galton_board",
+            "elective_a2_u02_inheritance_binomial",
+            "elective_a2_u02_tf1",
+            "elective_a2_u02_tf2",
+            "elective_a2_u02_basic1",
+            "elective_a2_u02_basic2",
+            "elective_a2_u02_basic3",
+            "elective_a2_u02_adv8",
+            "elective_a2_u02_adv9"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_GeometricDistribution": {
+          "allowed_operations": [
+            "elective_a2_u02_geometric_first_success",
+            "elective_a2_u02_geometric_coin_joint_event",
+            "elective_a2_u02_tf3",
+            "elective_a2_u02_basic6"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_HypothesisTesting": {
+          "allowed_operations": [
+            "elective_a2_u02_hypothesis_lower_tail",
+            "elective_a2_u02_hypothesis_upper_tail",
+            "elective_a2_u02_adv12"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PropertiesOfBinomialDistribution": {
+          "allowed_operations": [
+            "elective_a2_u02_single_trial_binomial_moments",
+            "elective_a2_u02_two_coin_joint_moments",
+            "elective_a2_u02_two_dice_equal_moments",
+            "elective_a2_u02_inverse_trial_count",
+            "elective_a2_u02_basic4",
+            "elective_a2_u02_basic5",
+            "elective_a2_u02_adv10"
+          ],
+          "default_curriculum_profile": "general_high"
+        },
+        "gh_PropertiesOfGeometricDistribution": {
+          "allowed_operations": [
+            "elective_a2_u02_geometric_two_ball_moments",
+            "elective_a2_u02_geometric_single_moments",
+            "elective_a2_u02_mixed_binomial_geometric",
+            "elective_a2_u02_basic7",
+            "elective_a2_u02_adv11"
+          ],
+          "default_curriculum_profile": "general_high"
+        }
+      }
+    },
     "general_high.elective_a2_discrete_random_variables": {
       "approved_by": "admin",
       "bundle_sha256": "7a39a025abefdec4b0735265a21a39bee5252e84a36e2d7ecadd2924506870ef",

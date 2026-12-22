@@ -1,0 +1,340 @@
+[
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+    "source_key": "ex1",
+    "isolated_id": 2102456,
+    "formal_id": 2102456,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "2ac3dc5ac49a79d46d86a04e5290a56f44d4a31dabcd020be316756f8de72833",
+    "solution_sha256": "afa5eac180e9f9441ffa63c6ca17856cc367693c0322458128961726bb82dd74",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+    "source_key": "pr1",
+    "isolated_id": 2102459,
+    "formal_id": 2102459,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "416e0da002dedbb73fda7a54575cb7c17e0acd892af1df56fc73098a0fffe817",
+    "solution_sha256": "3d119fe6f2cd2c7cb09738479fe988dc388761a4d8990359f6760115512a1eaa",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+    "source_key": "ex2",
+    "isolated_id": 2102457,
+    "formal_id": 2102457,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "2414d681079d04cb54b230bd86d6b01abca44e1bbcae6b81ef6d0a7972d4b34b",
+    "solution_sha256": "11ce603f403f4c010f152306c4f1ba9bcb3286d1fdee2ba6f889a9d0762620f7",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+    "source_key": "pr2",
+    "isolated_id": 2102460,
+    "formal_id": 2102460,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "aa20671dcc562dc68a35fa690c0af3bd738b829f0b28b7559213098753fdc1f2",
+    "solution_sha256": "f2222cf3e02b877c4ac67f1b87f178a2c36a21eb229b3e43146a2ec6f8842301",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+    "source_key": "ex3",
+    "isolated_id": 2102458,
+    "formal_id": 2102458,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "7287f5bc6374d8dec1507767185a672e21e8c62cef3989718133805a01121ed3",
+    "solution_sha256": "1ebdcd99320ff247504aa70b97699a3f4b0caa86ff57498e46956bdf19a9a887",
+    "figure_sha256": [
+      "fcf898467b65dd5507d59b02a227611286d74cb3e45efe36cf62e3aef54cbd11"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+    "source_key": "pr3",
+    "isolated_id": 2102461,
+    "formal_id": 2102461,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "70b47abb464037149fd3fd80edf10f85cf568cc26a23b0130e22b17993f2016a",
+    "solution_sha256": "358e2e4f8d0d882bea6dc46e9676ba234a8dbbb11fd259cd64bc187f81a74074",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+    "source_key": "ex4",
+    "isolated_id": 2102469,
+    "formal_id": 2102469,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "3691c6543f1ba7f8551f0b4a21f9a445a0fd94039b5ed44226ed5017a2d295bf",
+    "solution_sha256": "d18cb1e7b5529064465e8d182f1038444211b1351f8df4f4a1e17c1661616d80",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+    "source_key": "pr4",
+    "isolated_id": 2102471,
+    "formal_id": 2102471,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "efc5258b3bff680104484bfe105e390edf4ae1e19f86744dbbaad027f641c1de",
+    "solution_sha256": "b3bc9fb0dd39fefa017dc4fc9f11cae886a9e17ae200f87cd76758fa327f2675",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+    "source_key": "ex5",
+    "isolated_id": 2102470,
+    "formal_id": 2102470,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "f2bb50b4136e33d593e9103251fd2845dcc1efecee32ab245b9ecd4f0a91b0d0",
+    "solution_sha256": "3f16aefa4e9b9a47093d81f1e186d7053481c9be9439f8ee57b1f95d0ca8a1f0",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+    "source_key": "pr5",
+    "isolated_id": 2102472,
+    "formal_id": 2102472,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "7452dceea3802997342dfbc177de53c3aba220917dad76041cc31c96bc029da6",
+    "solution_sha256": "2266a12d788e4c2a9893512139d239234cc86f9c9ad0c89f8ea2294aaf9f1559",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+    "source_key": "ex6",
+    "isolated_id": 2102476,
+    "formal_id": 2102476,
+    "skill_id": "gh_GeometricDistribution",
+    "stem_sha256": "598c4b62c0b1ed518fb736c72ca310c5daebb9b8da2f9fb4893ee9263cb2172b",
+    "solution_sha256": "8579fa21443afcb59ef62884b4f710a64194d32e467c84b39c4e97f9d9d217ce",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+    "source_key": "pr6",
+    "isolated_id": 2102477,
+    "formal_id": 2102477,
+    "skill_id": "gh_GeometricDistribution",
+    "stem_sha256": "edd96fd93e054fd2eaf0ed4bdf9d7697939ae2c72abb6bd0fd7eaf2b9f996ca6",
+    "solution_sha256": "f8748fdad2e289dffa84f5ddcd0f95cd091ff491c40f27586ee2538832f7075c",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+    "source_key": "ex7",
+    "isolated_id": 2102480,
+    "formal_id": 2102480,
+    "skill_id": "gh_PropertiesOfGeometricDistribution",
+    "stem_sha256": "449cf94c0e020f16f3c5b508e0d61c8504d90d937b9353369cc5ac9e6d41f46e",
+    "solution_sha256": "61728e19b3d1a65a6be35c80774ca67ae07616c4f33ce77fe7935719472676de",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+    "source_key": "pr7",
+    "isolated_id": 2102482,
+    "formal_id": 2102482,
+    "skill_id": "gh_PropertiesOfGeometricDistribution",
+    "stem_sha256": "692784a83f3156bdee2914bd3e10dda5a26a8f6507d69cc8a38522641b069e5a",
+    "solution_sha256": "b7b76530468ce764e6675427d2fe701404b42cfe5c3618db4162c4b5c0b39d25",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+    "source_key": "ex8",
+    "isolated_id": 2102481,
+    "formal_id": 2102481,
+    "skill_id": "gh_PropertiesOfGeometricDistribution",
+    "stem_sha256": "f1e2dfec93c912fcbfaa061e2f500200fc4601ef38ce83e7bd63c96d18131d6a",
+    "solution_sha256": "9729e039bdebe0b94460bb571d608038c6ebe6a2d6c16a48656dad7f1776ab58",
+    "figure_sha256": [
+      "b684526a01df178d60320c8fd171d323eb8bdb07cc0c8e1c1859f949d266e854"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+    "source_key": "pr8",
+    "isolated_id": 2102483,
+    "formal_id": 2102483,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "fd9e47dff0d88227d3f6900006dc955eaed7eae588036de5ebe0d927fba2d04f",
+    "solution_sha256": "f74dd47b47e7fbc0f4dae70794a1bdbd04e1d2b066dde0ac46b2a9f565a4f9be",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_example_009_017",
+    "source_key": "ex9",
+    "isolated_id": 2102486,
+    "formal_id": 2102486,
+    "skill_id": "gh_HypothesisTesting",
+    "stem_sha256": "519f2fb57861e4c713d1900a0d9369c393ccd889baafd876dd1d9325a677b5ea",
+    "solution_sha256": "62838a1409d677d1a3f006277a3da66dcfee7af5a106e981207e97707d661dae",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_018",
+    "source_key": "pr9",
+    "isolated_id": 2102487,
+    "formal_id": 2102487,
+    "skill_id": "gh_HypothesisTesting",
+    "stem_sha256": "4ad4cb19234e992da5ae796f974fb284e142b239ca0fe30f6394d8f617742e7d",
+    "solution_sha256": "e0b4a136dd573a3eea7c9cd9b467874cbd292d2ed5fbb1e5a181472780bb47b5",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+    "source_key": "tf1",
+    "isolated_id": 2102462,
+    "formal_id": 2102462,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "1517a5b23a1510c69a4f86e16bef97ff62b19c46db128236eefe237b00f6bef2",
+    "solution_sha256": "bc4fcb39d2f183f39c92e4752cf2057a0ebdab1dbc0abfa5ae2735ce0b09a64a",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+    "source_key": "tf2",
+    "isolated_id": 2102463,
+    "formal_id": 2102463,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "2fea443e276d31c3c9069a3610535d33027751ffa62b17b0409c7bf8d63b7040",
+    "solution_sha256": "65e2575629c7c49457f25eabdcef5f7901c81631144c2b30ada51c1017100a4e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+    "source_key": "tf3",
+    "isolated_id": 2102478,
+    "formal_id": 2102478,
+    "skill_id": "gh_GeometricDistribution",
+    "stem_sha256": "bcd67e605479f74d0f5ac0f76a8e11637cbc8b162c1871f5d297246f2ebc4035",
+    "solution_sha256": "610d22ba71f58032073b50d8a602c97ce21511905ebc41df18c0c0596ca66849",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+    "source_key": "basic1",
+    "isolated_id": 2102464,
+    "formal_id": 2102464,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "2f93bc1023a377b202bc0e84cd3532222cc59666b06dcc2401806f4b0b01d106",
+    "solution_sha256": "c6b1cfebba9c795849d2a2eda324a203bc3ccc78ca9c53559ce3a34d1545c3e4",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+    "source_key": "basic2",
+    "isolated_id": 2102465,
+    "formal_id": 2102465,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "33bec7feaf66ea79f41b5efb4db0478989ac909c8f8701a74de51617cf575d96",
+    "solution_sha256": "d8108b69089a408d4612a299ab22a41caa6d0eee0ad544d8669671bd50122f52",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+    "source_key": "basic3",
+    "isolated_id": 2102466,
+    "formal_id": 2102466,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "de8fd278781472416749d8095045cc6760526b33d8d0585d107d9ee1cd7331a4",
+    "solution_sha256": "b934824a25012dddaabc271aef94f14568c4e2b2c66136053e07c00d8028b2c0",
+    "figure_sha256": [
+      "229a2956015303cf896bf7ee7bfe5db318c0b566255672466ad839f822ae452b"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+    "source_key": "basic4",
+    "isolated_id": 2102473,
+    "formal_id": 2102473,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "55b10f71aa0470fba2c351cd1294142a64aa5bf56b0ae6c4de9a1be2bdfcc1db",
+    "solution_sha256": "0435c87c2610d9aab7abac8981c68f93c296746e6f109960eb0e8d773a49e1b5",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+    "source_key": "basic5",
+    "isolated_id": 2102474,
+    "formal_id": 2102474,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "378f08e04b3cbf39b9d2fa69f0236d67875fd2019c4fa0d89d4c4ae5347bc013",
+    "solution_sha256": "6f526e2972cbce022cd3d6684fe29fecd5550b1613bcaa893d66d8742087f40c",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+    "source_key": "basic6",
+    "isolated_id": 2102479,
+    "formal_id": 2102479,
+    "skill_id": "gh_GeometricDistribution",
+    "stem_sha256": "15d0ce81f488f10624993e6a00a878873ab650cf22ddfd97aedf359624a355b9",
+    "solution_sha256": "9c1101eaa17d2494f4f843be2882ebc99f7c5c002d5135eaa99d38c81b735d66",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+    "source_key": "basic7",
+    "isolated_id": 2102484,
+    "formal_id": 2102484,
+    "skill_id": "gh_PropertiesOfGeometricDistribution",
+    "stem_sha256": "5f8508945d79f3ce0c403c65d0ef70698eb320dd0f7d882a69b2eda4a38da6d3",
+    "solution_sha256": "820eaad1f1762c96de6a02038762ff89eb9c903c27f671f7328b114e9aaba431",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+    "source_key": "adv8",
+    "isolated_id": 2102467,
+    "formal_id": 2102467,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "f58fb25c88c888d21ce25412579bdbf262b0ae572946030c18e86068635d9ecf",
+    "solution_sha256": "0113755000b85c18a9bb0a221e88450951f3d52d4c9c5eee7da0215be260ad3c",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+    "source_key": "adv9",
+    "isolated_id": 2102468,
+    "formal_id": 2102468,
+    "skill_id": "gh_BinomialDistribution",
+    "stem_sha256": "c8431c545c93cc012f7e04b313893b10e315d6baaf3b65de13f34d2fc25df132",
+    "solution_sha256": "440fc90f12a5d18ba1f7e01441a4fe8e1784b4e8c4703b43452f754e45737919",
+    "figure_sha256": [
+      "1cdd87dbfedfdb742b15abaa06ec7e6b617b113059092c8707de6b803a18f537"
+    ]
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+    "source_key": "adv10",
+    "isolated_id": 2102475,
+    "formal_id": 2102475,
+    "skill_id": "gh_PropertiesOfBinomialDistribution",
+    "stem_sha256": "e46e107b50a52ded5c8b6d619bede4de7851f867009909d16a5a3ae34dfead28",
+    "solution_sha256": "d1a47455887594df361f89a61adbf8279ed6295003c17721883da9917be88c41",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_032",
+    "source_key": "adv11",
+    "isolated_id": 2102485,
+    "formal_id": 2102485,
+    "skill_id": "gh_PropertiesOfGeometricDistribution",
+    "stem_sha256": "a6db8c02ad0b2344c9c4f65b0ce3da884e7619712dca339be5ffec4d06c97232",
+    "solution_sha256": "52d1b5302260db6970fc9c14644a9716924f2d28c55461da6a5abd1ef3030f8e",
+    "figure_sha256": []
+  },
+  {
+    "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_033",
+    "source_key": "adv12",
+    "isolated_id": 2102488,
+    "formal_id": 2102488,
+    "skill_id": "gh_HypothesisTesting",
+    "stem_sha256": "08175fcd0834ce36682f0d1322d88e49b2fae60997dd086aa3de9feaf26c7c08",
+    "solution_sha256": "96d012eac7f8260fe166f549acad73e72fa964590267904ef8a1c6ec2afe3c76",
+    "figure_sha256": []
+  }
+]

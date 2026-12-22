@@ -1,0 +1,40 @@
+{
+  "skill_id": "gh_HypothesisTesting",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 3,
+  "components": [
+    {
+      "component_id": "src_2102486",
+      "textbook_example_id": 2102486,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_hypothesis_lower_tail",
+      "domain_operation": "elective_a2_u02_hypothesis_lower_tail",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102486/generate.py"
+    },
+    {
+      "component_id": "src_2102487",
+      "textbook_example_id": 2102487,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_hypothesis_upper_tail",
+      "domain_operation": "elective_a2_u02_hypothesis_upper_tail",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102487/generate.py"
+    },
+    {
+      "component_id": "src_2102488",
+      "textbook_example_id": 2102488,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_adv12",
+      "domain_operation": "elective_a2_u02_adv12",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102488/generate.py"
+    }
+  ]
+}

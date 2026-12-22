@@ -1,0 +1,51 @@
+{
+  "skill_id": "gh_GeometricDistribution",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 4,
+  "components": [
+    {
+      "component_id": "src_2102476",
+      "textbook_example_id": 2102476,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_geometric_first_success",
+      "domain_operation": "elective_a2_u02_geometric_first_success",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102476/generate.py"
+    },
+    {
+      "component_id": "src_2102477",
+      "textbook_example_id": 2102477,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_geometric_coin_joint_event",
+      "domain_operation": "elective_a2_u02_geometric_coin_joint_event",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102477/generate.py"
+    },
+    {
+      "component_id": "src_2102478",
+      "textbook_example_id": 2102478,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_tf3",
+      "domain_operation": "elective_a2_u02_tf3",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102478/generate.py"
+    },
+    {
+      "component_id": "src_2102479",
+      "textbook_example_id": 2102479,
+      "status": "verified",
+      "problem_type_id": "elective_a2_u02_basic6",
+      "domain_operation": "elective_a2_u02_basic6",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102479/generate.py"
+    }
+  ]
+}

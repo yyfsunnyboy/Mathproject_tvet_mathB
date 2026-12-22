@@ -1,0 +1,196 @@
+{
+  "visual": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex2",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex3",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "ex8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "basic3",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv9",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null
+    },
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "key": "adv12",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex2",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex3",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "ex8",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "basic3",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv9",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": null
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "key": "adv12",
+      "source": true,
+      "formula": true,
+      "no_horizontal_overflow": true,
+      "field_count_ok": true
+    }
+  ],
+  "keyboard": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "first_key": "1",
+      "active_bottom": 368.515625,
+      "drawer_top": 379.8125
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "first_key": "1",
+      "active_bottom": 378.96875,
+      "drawer_top": 390
+    }
+  ],
+  "ink": [
+    {
+      "viewport": [
+        390,
+        844,
+        3
+      ],
+      "ink_test": {
+        "stroke_added": true,
+        "undo_restored": true,
+        "background_preserved": true
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768,
+        3
+      ],
+      "ink_test": {
+        "stroke_added": true,
+        "undo_restored": true,
+        "background_preserved": true
+      }
+    }
+  ]
+}
