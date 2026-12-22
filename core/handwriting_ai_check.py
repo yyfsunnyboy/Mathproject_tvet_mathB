@@ -938,6 +938,193 @@ def _map_single_matrix_handwriting(value: Any, ctx: HandwritingCheckContext) -> 
     return mapped
 
 
+_SCALING_SQUARE_KEYS = (
+    "Pp_x", "Pp_y", "Qp_x", "Qp_y", "Rp_x", "Rp_y", "Sp_x", "Sp_y", "area",
+)
+_SCALING_PRIME = r"(?:'\s*|′|’|＇|\\prime|\^\s*\{\s*\\prime\s*\}|\^\s*\\prime)"
+_SCALING_NUMBER = (
+    r"(?:[+-]?\s*\\(?:d|t)?frac\s*\{\s*[+-]?\d+\s*\}\s*\{\s*[+-]?\d+\s*\}"
+    r"|[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*/\s*[+-]?\d+)?"
+    r"|[A-Za-z]+)"
+)
+_SCALING_POINT = re.compile(
+    rf"(?<![A-Za-z\\])(?P<name>[PQRS])\s*{_SCALING_PRIME}"
+    rf"(?:\s*_?\s*\{{\s*(?P<axis_braced>[xy])\s*\}}|\s*_\s*(?P<axis>[xy])|"
+    rf"\s*的\s*(?P<axis_zh>[xy])\s*(?:坐標|座標))?"
+    rf"\s*(?P<assign>=|＝|:|：|為|是)?"
+)
+_SCALING_AREA = re.compile(
+    r"(?:四邊形\s*(?:[PQRS]\s*" + _SCALING_PRIME + r"\s*){4}\s*的\s*)?"
+    r"(?P<label>面積|(?<![A-Za-z])area(?![A-Za-z]))"
+    r"\s*(?P<assign>=|＝|:|：|為|是)?",
+    re.IGNORECASE,
+)
+_SCALING_PAIR = re.compile(
+    rf"^\s*(?:\\left)?\s*[（(]\s*(?P<x>{_SCALING_NUMBER})\s*[,，]\s*"
+    rf"(?P<y>{_SCALING_NUMBER})\s*(?:\\right)?\s*[）)]"
+)
+_SCALING_SCALAR = re.compile(rf"^\s*(?P<value>{_SCALING_NUMBER})(?![\d.])")
+_SCALING_SECTION = re.compile(r"[（(]\s*[12]\s*[）)]")
+
+
+def _is_scaling_square_handwriting(ctx: HandwritingCheckContext) -> bool:
+    return (
+        str(ctx.problem_type_id or "") == "m4a_u10_scaling_square_vertices_and_area"
+        and tuple(_multi_part_keys(ctx)) == _SCALING_SQUARE_KEYS
+    )
+
+
+def _scaling_square_text(value: Any) -> str:
+    if isinstance(value, dict):
+        return "\n".join(f"{key} = {item}" for key, item in value.items())
+    if isinstance(value, (list, tuple)):
+        return "\n".join(_scaling_square_text(item) for item in value)
+    text = str(value or "")
+    text = text.translate(str.maketrans({
+        "０": "0", "１": "1", "２": "2", "３": "3", "４": "4",
+        "５": "5", "６": "6", "７": "7", "８": "8", "９": "9",
+        "−": "-", "－": "-", "＋": "+",
+    }))
+    text = re.sub(r"\\text\s*\{\s*([^{}]*)\s*\}", r"\1", text)
+    text = re.sub(r"\\(?:left|right|,|;|!|quad|qquad)", " ", text)
+    text = text.replace(r"\(", " ").replace(r"\)", " ").replace(r"\[", " ").replace(r"\]", " ")
+    text = text.replace("$", " ")
+    return text
+
+
+def _scaling_square_value_key(value: str) -> str:
+    return re.sub(r"\s+", "", value).lstrip("+")
+
+
+def _map_scaling_square_handwriting(value: Any) -> tuple[dict[str, str], str]:
+    """Map labelled P′, Q′, R′, S′ coordinates and the area onto nine fields.
+
+    Returns the mapping and a status: complete, incomplete, or ambiguous.
+    Values come only from the transcription. Conflicting or unreadable labels
+    leave their fields blank so they are not graded.
+    """
+    keys = list(_SCALING_SQUARE_KEYS)
+    mapped = {key: "" for key in keys}
+    if isinstance(value, dict) and set(map(str, value)) <= set(keys) and value:
+        seen_conflict = False
+        for key, item in value.items():
+            text = _scaling_square_text(item).strip()
+            scalar = _SCALING_SCALAR.match(text)
+            if scalar and scalar.end() == len(text):
+                mapped[str(key)] = scalar.group("value").replace(" ", "")
+            elif text:
+                seen_conflict = True
+        if seen_conflict:
+            return {key: "" for key in keys}, "ambiguous"
+        if all(mapped.values()):
+            return mapped, "complete"
+        return mapped, "incomplete"
+
+    text = _scaling_square_text(value)
+    if not text.strip():
+        return mapped, "incomplete"
+
+    found: dict[str, list[str]] = {key: [] for key in keys}
+    consumed: list[tuple[int, int]] = []
+    ambiguous = False
+
+    area_matches = list(_SCALING_AREA.finditer(text))
+    area_spans = [(match.start(), match.end()) for match in area_matches]
+
+    def inside_area_label(position: int) -> bool:
+        return any(start <= position < end for start, end in area_spans)
+
+    events: list[tuple[int, int, str, Any]] = []
+    for match in _SCALING_POINT.finditer(text):
+        if inside_area_label(match.start()):
+            continue
+        events.append((match.start(), match.end(), "point", match))
+    for match in area_matches:
+        events.append((match.start(), match.end(), "area", match))
+    events.sort(key=lambda item: item[0])
+
+    for index, (start, end, kind, match) in enumerate(events):
+        next_start = events[index + 1][0] if index + 1 < len(events) else len(text)
+        segment = text[end:next_start]
+        section = _SCALING_SECTION.search(segment)
+        if section:
+            segment = segment[:section.start()]
+        segment_end = end + len(segment)
+        if not match.group("assign"):
+            # A label without an assignment does not identify a written value.
+            if kind == "point" and re.match(r"\s*(?:\\left)?\s*[（(]", segment):
+                pass
+            else:
+                ambiguous = True
+                consumed.append((start, segment_end))
+                continue
+        if kind == "area":
+            scalar = _SCALING_SCALAR.match(segment)
+            if not scalar:
+                ambiguous = True
+                consumed.append((start, segment_end))
+                continue
+            tail = segment[scalar.end():]
+            if tail.strip(" \t\r\n,，;；。."):
+                ambiguous = True
+            found["area"].append(scalar.group("value").replace(" ", ""))
+            consumed.append((start, end + scalar.end()))
+            continue
+
+        axis = match.group("axis_braced") or match.group("axis") or match.group("axis_zh")
+        prefix = match.group("name") + "p"
+        if axis:
+            scalar = _SCALING_SCALAR.match(segment)
+            if not scalar:
+                ambiguous = True
+                consumed.append((start, segment_end))
+                continue
+            if segment[scalar.end():].strip(" \t\r\n,，;；。."):
+                ambiguous = True
+            found[f"{prefix}_{axis}"].append(scalar.group("value").replace(" ", ""))
+            consumed.append((start, end + scalar.end()))
+            continue
+        pair = _SCALING_PAIR.match(segment)
+        if not pair:
+            ambiguous = True
+            consumed.append((start, segment_end))
+            continue
+        if segment[pair.end():].strip(" \t\r\n,，;；。."):
+            ambiguous = True
+        found[f"{prefix}_x"].append(pair.group("x").replace(" ", ""))
+        found[f"{prefix}_y"].append(pair.group("y").replace(" ", ""))
+        consumed.append((start, end + pair.end()))
+
+    # Point names without a prime can refer to the original vertices.
+    bare = re.compile(r"(?<![A-Za-z\\'])\b[PQRS]\b(?!\s*(?:'|′|’|＇|\\prime|\^))")
+    for match in bare.finditer(text):
+        if inside_area_label(match.start()):
+            continue
+        if any(start <= match.start() < end for start, end in consumed):
+            continue
+        following = text[match.end():match.end() + 12]
+        if re.match(r"\s*(?:=|＝|:|：)", following):
+            ambiguous = True
+
+    other_point = re.compile(rf"(?<![A-Za-z\\])[A-OTto-z]\s*{_SCALING_PRIME}\s*(?:=|＝)")
+    if other_point.search(text):
+        ambiguous = True
+
+    for key, values in found.items():
+        distinct = {_scaling_square_value_key(item) for item in values}
+        if len(distinct) > 1:
+            ambiguous = True
+            continue
+        if values:
+            mapped[key] = values[0]
+
+    if ambiguous:
+        return {key: "" for key in keys}, "ambiguous"
+    if all(mapped[key] for key in keys):
+        return mapped, "complete"
+    return mapped, "incomplete"
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -945,6 +1132,9 @@ def normalize_multi_part_handwriting_answer(
     allow_unmarked_lines: bool = True,
 ) -> Any:
     """Map a fresh numbered transcription onto the current contract's part keys."""
+    if _is_scaling_square_handwriting(ctx):
+        mapped, _status = _map_scaling_square_handwriting(value)
+        return mapped
     matrix_mapped = _map_single_matrix_handwriting(value, ctx)
     if matrix_mapped is not None:
         return matrix_mapped
@@ -1260,9 +1450,41 @@ def build_handwriting_check_response(
     normalized["normalized_answer"] = normalize_multi_part_handwriting_answer(
         normalized.get("recognized_answer"), ctx
     )
+    scaling_square = _is_scaling_square_handwriting(ctx)
+    scaling_status = ""
+    if scaling_square:
+        sources = [normalized.get("recognized_answer")]
+        latex_source = _clean_text(normalized.get("recognized_latex"))
+        steps_source = "\n".join(
+            _clean_text(step) for step in (normalized.get("recognized_steps") or []) if _clean_text(step)
+        )
+        sources.extend(source for source in (latex_source, steps_source) if source)
+        readings = [_map_scaling_square_handwriting(source) for source in sources if _scaling_square_text(source).strip()]
+        if any(status == "ambiguous" for _reading, status in readings):
+            scaling_status = "ambiguous"
+            normalized["normalized_answer"] = {key: "" for key in _SCALING_SQUARE_KEYS}
+        else:
+            combined = {key: "" for key in _SCALING_SQUARE_KEYS}
+            conflict = False
+            for reading, _status in readings:
+                for key, value in reading.items():
+                    if not value:
+                        continue
+                    if combined[key] and _scaling_square_value_key(combined[key]) != _scaling_square_value_key(value):
+                        conflict = True
+                    elif not combined[key]:
+                        combined[key] = value
+            if conflict:
+                scaling_status = "ambiguous"
+                normalized["normalized_answer"] = {key: "" for key in _SCALING_SQUARE_KEYS}
+            else:
+                normalized["normalized_answer"] = combined
+                scaling_status = "complete" if all(combined.values()) else "incomplete"
+        if scaling_status == "complete" and normalized.get("mode") == "process_only":
+            normalized["mode"] = "solution_with_steps"
     # Multi-part fallback: when VLM puts only the last item in recognized_answer (e.g. "b=3")
     # while recognized_latex ("a=-1, b=3") or recognized_steps has all parts, recover full mapping.
-    if len(multi_part_keys) > 1 and not _is_complete_multipart_dict(
+    if len(multi_part_keys) > 1 and not scaling_square and not _is_complete_multipart_dict(
         normalized.get("normalized_answer"), multi_part_keys
     ):
         candidates: list[str] = []
@@ -1456,6 +1678,49 @@ def build_handwriting_check_response(
                 normalized["first_error_step"] = verified_arithmetic_error
                 normalized["error_type"] = "arithmetic"
     is_qr_question = _has_quotient_remainder_parts(ctx)
+    if (
+        scaling_square
+        and scaling_status in {"ambiguous", "incomplete"}
+        and confidence >= LOW_CONFIDENCE_THRESHOLD
+        and completion_state != "blank"
+    ):
+        if scaling_status == "ambiguous":
+            feedback = (
+                "已辨識到手寫內容，但 P′、Q′、R′、S′ 或面積的標示有重複、矛盾或無法確認的內容。"
+                "請把四個點的坐標與面積各自標清楚，再按一次「AI檢查」。這次尚未判分。"
+            )
+            state = "recognition_uncertain"
+            error_type = "recognition_uncertain"
+        else:
+            missing = [
+                label for key, label in (
+                    ("Pp_x", "P′ 的 x 坐標"), ("Pp_y", "P′ 的 y 坐標"),
+                    ("Qp_x", "Q′ 的 x 坐標"), ("Qp_y", "Q′ 的 y 坐標"),
+                    ("Rp_x", "R′ 的 x 坐標"), ("Rp_y", "R′ 的 y 坐標"),
+                    ("Sp_x", "S′ 的 x 坐標"), ("Sp_y", "S′ 的 y 坐標"),
+                    ("area", "面積"),
+                )
+                if not _clean_text((normalized.get("normalized_answer") or {}).get(key))
+            ]
+            feedback = (
+                "還沒辨識到" + "、".join(missing) + "。請以 P′、Q′、R′、S′ 標示坐標，並寫出面積，再按一次「AI檢查」。這次尚未判分。"
+            )
+            state = "in_progress"
+            error_type = "multipart_mapping_unclear"
+        return {
+            **normalized,
+            "completion_state": state,
+            "is_correct": False,
+            "final_answer_correct": None,
+            "process_correct": None,
+            "error_type": error_type,
+            "feedback": feedback,
+            "completion_feedback_only": True,
+            "should_record_attempt": False,
+            "is_blank": False,
+            "vision_invoked": True,
+        }
+
     if completion_state == "in_progress" or confidence < LOW_CONFIDENCE_THRESHOLD:
         if confidence < LOW_CONFIDENCE_THRESHOLD and is_math2_handwriting_component(ctx.skill_id, ctx.component_id) and normalized.get("recognized_answer"):
             return {
