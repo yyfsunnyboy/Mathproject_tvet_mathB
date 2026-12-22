@@ -1,0 +1,38 @@
+{
+  "code_commit": "2f3de61d8cc86a77aa14194c939331811eccec44",
+  "checked_at": "2026-12-23T05:33:20.8906233+08:00",
+  "home": 200,
+  "dashboard": 200,
+  "direct_total": 54,
+  "chapter_total": 20,
+  "figures": 0,
+  "skill_pages": 5,
+  "rotation": 5,
+  "stage_delivery": {
+    "basic": [
+      15,
+      15
+    ],
+    "advanced": [
+      19,
+      19
+    ],
+    "assessment": [
+      20,
+      20
+    ]
+  },
+  "failures": 0,
+  "cross_volume_count": 6,
+  "student_tables_unchanged": {
+    "practice_attempts": true,
+    "mistake_logs": true,
+    "student_problem_type_mastery": true,
+    "mistake_notebook_entries": true,
+    "units": true,
+    "integrity": true
+  },
+  "mode": "read-only public; no real student answer submitted",
+  "physical_device": "not tested",
+  "independent_antigravity": "not yet tested"
+}
