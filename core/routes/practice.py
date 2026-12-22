@@ -1696,7 +1696,11 @@ def _grade_chapter_practice(current, student_answer, reference_only):
     if general_question and (current.get("check_mode") or current.get("grading_mode")) == UNGRADED_SELF_STUDY_MODE:
         return jsonify(graded=False, correct=None, result="教材原題，不自動評分。",
                        reference_solution=solution if reference_only else [])
-    if general_question and not options:
+    if (general_question and isinstance(answer, dict) and len(answer) == 1
+            and str(current.get("problem_type_id") or "").startswith(("m4a_u01_", "m4a_u02_", "m4a_u03_", "m4a_u04_"))):
+        only = next(iter(answer.values()))
+        display = "、".join(map(str, only)) if isinstance(only, (list, tuple)) else str(only)
+    elif general_question and not options:
         if isinstance(answer, dict):
             display = "；".join(f"{field}：{value}" for field, value in answer.items())
         elif isinstance(answer, list):

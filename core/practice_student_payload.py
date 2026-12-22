@@ -296,7 +296,22 @@ def _m4a_u04_determinant_fields(out: dict[str, Any], source: dict[str, Any]) -> 
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
     out["handwriting_allowed"] = True
+    _m4a_circled_option_text(out)
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            # A line-break command immediately before the closing delimiter is invalid inline LaTeX.
+            out[key] = out[key].replace(r",\\)", r",\)")
     parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") == "classification":
+        choices = [
+            {"label": name, "value": name, "text": name}
+            for name in ("等腰三角形", "直角三角形", "正三角形", "鈍角三角形")
+        ]
+        parts[0]["choices"] = choices
+        parts[0]["input_type"] = "single_choice"
+        out["choices"] = choices
+        out["answer_type"] = "single_choice"
+        out["presentation_mode"] = "single_choice"
     if len(parts) == 1 and parts[0].get("checker") in {"true_false", "choice", "multi_choice"} and parts[0].get("choices"):
         out["choices"] = parts[0]["choices"]
         if parts[0].get("checker") == "multi_choice":
@@ -531,6 +546,15 @@ def _m4a_u09_matrix_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
                 part["input_type"] = "select"
 
 
+def _m4a_circled_option_text(out: dict[str, Any]) -> None:
+    """Render Word's circled-number overlay as the textbook's circled numeral."""
+    circled = "①②③④⑤⑥⑦⑧⑨"
+    pattern = re.compile(r"\\\(\s*\\o\\ac\(\s*[○◯〇]\s*,\s*([1-9])\s*\)\s*\\\)")
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            out[key] = pattern.sub(lambda match: circled[int(match.group(1)) - 1], out[key])
+
+
 def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m4a_u03_"):
         return
@@ -551,6 +575,7 @@ def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if source.get("graded") is False:
         out["graded"] = False
         out["check_mode"] = "ungraded_self_study"
+    _m4a_circled_option_text(out)
     parts = (out.get("answer_contract") or {}).get("parts") or []
     if len(parts) > 1:
         for part in parts:
@@ -558,6 +583,32 @@ def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
                 part["input_type"] = "select"
         out.pop("choices", None)
         out.pop("choices_display", None)
+    _m4a_angle_rounding_instruction(out, parts, str(source.get("problem_type_id") or ""))
+
+
+def _m4a_angle_rounding_instruction(out: dict[str, Any], parts: list[Any], source_type: str = "") -> None:
+    """State the calculator and rounding requirement used by the textbook solution."""
+    approximate = any(
+        isinstance(part, dict)
+        and "四捨五入" in str(part.get("label") or "")
+        and "度" in str(part.get("label") or "")
+        for part in parts
+    ) or any(
+        isinstance(part, dict) and part.get("checker") == "degree"
+        and str(source_type).startswith("m4a_u01_")
+        for part in parts
+    )
+    if not approximate:
+        return
+    notice = "角度可使用計算機計算，並請四捨五入到整數位。"
+    for key in ("question_text", "new_question_text"):
+        text = out.get(key)
+        if not isinstance(text, str) or not text.strip() or notice in text or "計算機" in text:
+            continue
+        if "四捨五入" in text:
+            out[key] = text.rstrip() + "\n角度可使用計算機計算。"
+        else:
+            out[key] = text.rstrip() + "\n" + notice
 
 
 def _m4a_u02_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -615,6 +666,7 @@ def _m4a_u01_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
                 part["input_type"] = "select"
         out.pop("choices", None)
         out.pop("choices_display", None)
+    _m4a_angle_rounding_instruction(out, parts, str(source.get("problem_type_id") or ""))
 
 
 def _u10_linear_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
