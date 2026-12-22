@@ -278,6 +278,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["elective_a2_u04_verified"],
         "module": "core.domain.promoted.elective_a2_u04_complex_geometry.domain",
     },
+    "elective_a2_u05_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part", "short_answer"],
+        "equivalence_types": ["elective_a2_u05_verified"],
+        "module": "core.domain.promoted.elective_a2_u05_parabola.domain",
+    },
     "math4a_u10_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_part", "short_answer"],

@@ -12731,6 +12731,503 @@
           }
         }
       }
+    },
+    {
+      "id": "elective_a_lower_u05_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "e03a8bac763bf08c597e8fb0aa89842e8454800d8283f53b797e74449b50863d",
+      "pdf_sha256": "0077e5c254cd944c2bbed354e16c62c5a4dca483019ae11ff446d31f6540e2b4",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(下)",
+      "chapter": "單元5 拋物線",
+      "verified_by": "dot_elective_a_lower_u05_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題1": [
+          {
+            "page": 3,
+            "bbox": [
+              436.667,
+              307.333,
+              516.667,
+              427.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "隨堂練習1": [
+          {
+            "page": 3,
+            "bbox": [
+              390.0,
+              596.0,
+              513.333,
+              700.0
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "例題2": [
+          {
+            "page": 4,
+            "bbox": [
+              430.0,
+              302.0,
+              516.667,
+              420.0
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 4,
+            "bbox": [
+              428.667,
+              633.333,
+              517.333,
+              750.667
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "例題8": [
+          {
+            "page": 13,
+            "bbox": [
+              115.333,
+              440.667,
+              508.0,
+              565.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "隨堂練習8": [
+          {
+            "page": 14,
+            "bbox": [
+              392.667,
+              472.667,
+              513.333,
+              622.667
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "5習題 基礎題1": [
+          {
+            "page": 16,
+            "bbox": [
+              393.333,
+              340.0,
+              526.0,
+              489.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "5習題 基礎題7": [
+          {
+            "page": 17,
+            "bbox": [
+              203.333,
+              554.0,
+              406.0,
+              648.667
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ],
+        "5習題 進階題9": [
+          {
+            "page": 18,
+            "bbox": [
+              415.333,
+              294.0,
+              528.0,
+              413.333
+            ],
+            "why": "原PDF 1.5倍預覽逐題核對圖形，不取解答區。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "04325013fef20a2799d09d60170a826d28ed0741b454a40a6c6e816c42cf5ec3",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "依拋物線定義，點到焦點的距離等於到準線的距離。圖中距準線由大到小是 A、B、C，故 AF>BF>CF。",
+            "previous_sha256": "efb7ec28c95ab6d200d63d70fa024d5551b40cfa331e2bf3cea1aa3df8945be9",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習1": {
+          "page": 3,
+          "stem_sha256": "132e9dcc42ac9b0fa965ffbd357820a0604c251201d8d0c2a0128d1bcc3e6d66",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "頂點 V 是焦點與準線交軸點的中點。F在V上方1格，準線在V下方1格的水平灰線，作圖自行比對。A在V上方2格，距準線3單位，故 AF=3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1"
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "87e3e259c16044e85a9df5d05b4656fac02aa66192faffbaf3dd1b23a8d51001",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "PF=PM=9，QF=QN=4，PQ=13。過Q作平行準線L的直線，交PM於R。PR=9−4=5，MN=QR=√(13²−5²)=12。",
+            "previous_sha256": "22957c1e5ac9d886717440f354b2b747f9604e21222433492ed719f5ea53201f",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習2": {
+          "page": 4,
+          "stem_sha256": "ab2f8906b7234fab2337f6b64eda6d037e8a11fbc01dd46bd1b0eb69a69da50d",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "設頂點(0,0)，焦點(c,0)，準線x=−c。PQ=13且P、Q距準線差5，故 F到P 的水平投影為9×5/13=45/13。PM=2c+45/13=9，解得 c=36/13。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題2",
+          "problem_text_repair": "如圖，直線 L 與點 F 分別為拋物線的準線與焦點，P、Q 在拋物線上且 F 在線段 PQ 上。P、Q 到準線的距離分別為 PM=9、QN=4，V 為頂點。求焦距 VF 的長度。",
+          "stem_repair_resolves_dependency": true
+        },
+        "例題3": {
+          "page": 7,
+          "stem_sha256": "290a9ec804c1ad915f61747c732b5a76fe178b78d1ca3865e1c35be5e736c64d",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "頂點為原點。(1)焦點(0,1)，x²=4y。(2)焦點(−3,0)，y²=−12x。",
+            "previous_sha256": "d665057c820975a31f8da77c23c3451a46a0119ed6f0689973624bb03d22988b",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習3": {
+          "page": 7,
+          "stem_sha256": "7adfef423f1836ac8f95026d2dd49effd1165ae0af3151e75531319febf06302",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) 準線y=3，焦點(0,−3)，x²=−12y。(2) 頂點為原點，焦點(2,0)，y²=8x。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3"
+        },
+        "例題4": {
+          "page": 8,
+          "stem_sha256": "07cb524c4f0df89cf231f9cfbcfe9f95b7207e85634b8484363e28ce380625ea",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "y²=4(−3)x，c=−3。頂點(0,0)，焦點(−3,0)，準線x=3。",
+            "previous_sha256": "5e462834de972545d7cd9a05e3f08fa8a878449837c42b999231ed7408f443af",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 8,
+          "stem_sha256": "eccd11d652c99393073050790e5f233f17b346a47ce7b186b3c6f8b6e50f79ab",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "x²=4(−2)y，c=−2。頂點(0,0)，焦點(0,−2)，準線y=2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4"
+        },
+        "例題5": {
+          "page": 10,
+          "stem_sha256": "48cd144b412102fc3ff09b91e29dd6882f4346529e8cb9bc238a9e637caf0f3a",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) 頂點(−1,1)，c=−3，故(x+1)²=−12(y−1)。(2)焦點與準線交軸點(−2,3)中點為(2,3)，c=4，故(y−3)²=16(x−2)。",
+            "previous_sha256": "0381348f1af7232f6eee5a65fb1605a5320010b7ae0588e4a797d8f7dd6f678c",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習5": {
+          "page": 10,
+          "stem_sha256": "166b62dbe9e5c4b3a9fe3c56c393835f2042a67d511e221f3f1d3fc010d517c7",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) V(3,1),c=1，故(x−3)²=4(y−1)。(2) V(3,1),c=−2，故(y−1)²=−8(x−3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題5"
+        },
+        "例題6": {
+          "page": 11,
+          "stem_sha256": "41701c68741583e41cdc5090cce2fa6c85c3ee88322035f8d3a35d61c618d7ec",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) (y−2)²=8(x+1)，c=2，V(−1,2)、F(1,2)、x=−3。(2) 配方(x+1)²=−4(y−2)，c=−1，V(−1,2)、F(−1,1)、y=3。",
+            "previous_sha256": "289f5d05eb9e2f3954783be3c12882d6b56cb4627071beef3c40081f188d0f55",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習6": {
+          "page": 11,
+          "stem_sha256": "9ff45e905cd28480bdb83130112c7609926b42be8ee348ab69981a2a9842975a",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) (x+1)²=−12(y−2)，c=−3，V(−1,2)、F(−1,−1)、y=5。(2) 配方(y+2)²=8(x−1)，c=2，V(1,−2)、F(3,−2)、x=−1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6"
+        },
+        "例題7": {
+          "page": 12,
+          "stem_sha256": "cb0ed1c6f8515cb91b28e8451e5d5095c8a5792680b487a5339959ff430f0bd2",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "設y=ax²+bx+c。代入(0,1)得c=1；其餘兩點給a+b=−1、a−b=5，故a=2,b=−3，y=2x²−3x+1。",
+            "previous_sha256": "049608aca60a473d51a4a433bfcb7199d042aec09a7a91fdf145116f943e4713",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習7": {
+          "page": 13,
+          "stem_sha256": "65b609e619713e0a9439341582ad5a92684330cec306ac9ae4b42540970a4e18",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "設x=ay²+by+c。代入(1,0)得c=1；(0,1)給a+b=−1，(3,2)給4a+2b=2，得a=2,b=−3，x=2y²−3y+1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7"
+        },
+        "例題8": {
+          "page": 13,
+          "stem_sha256": "9476f24ffafad27d21cba10d9ec3ab335052a5c556f98b6b9220a2ebf7c4f576",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) f=0.4×20=8公尺，選3。(2) 頂點原點、開口向上，x²=4fy=32y。(3) 半直徑10，深度y=100/32=25/8公尺。",
+            "previous_sha256": "3aaa0b448038d17f190019b719407056a68d0d783291d17551290449d630f91a",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習8": {
+          "page": 14,
+          "stem_sha256": "e1e9fb2605f0f484a434980273093a5dcb515ecc9e70658c0487c06bab4bc41f",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "以頂點原點、對稱軸方向為x軸，y²=4cx。半徑10、深度8給100=32c，故焦距c=25/8公分。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8"
+        },
+        "5習題 觀念澄清1": {
+          "page": 16,
+          "stem_sha256": "ff69f1a1d1268f02ea26ee65050e9c7137f848f2eed4a5b87d75f833fca26e37",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "○。拋物線定義即到定點與定直線等距。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 觀念澄清2": {
+          "page": 16,
+          "stem_sha256": "50fd35c705341b7ba8cd410bab5990017344346ad5ad273c37b1a3851c03e550",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "○。頂點是拋物線到準線最近的點，依等距定義亦離焦點最近。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 觀念澄清3": {
+          "page": 16,
+          "stem_sha256": "c9d6ab707b2be585e65997b18398f1db16760d0144d2859f789848ec41b78c67",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "×。x=y²+4y+3=(y+2)²−1，對稱軸水平且向右開口。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題1": {
+          "page": 16,
+          "stem_sha256": "6945bf11f19803f83b3c606c57cfa78a938737e49f95c93cca802afb8912d005",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "C點在半徑3的圓上且離準線3格，滿足定義；故選3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題2": {
+          "page": 16,
+          "stem_sha256": "a38994a53b659c6160cb93b7ba03d247c568f05a97e42642bf9ed27ca65ededa",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) c=−2，x²=−8y。(2) c=3，y²=12x。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題3": {
+          "page": 16,
+          "stem_sha256": "708272010bcd48414bc0a436eb1ea7df665c235534750a1665de1388a3ecdd87",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) c=1/4，V(0,0)、F(0,1/4)、準線y=−1/4。(2) c=−4，V(0,0)、F(−4,0)、準線x=4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題4": {
+          "page": 17,
+          "stem_sha256": "0fdf82dcf7f372a56c0ff782bb5d082010c17006374e39efd146a98acb163951",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) V(2,−3), c=2，(x−2)²=8(y+3)。(2) V(−1,1), c=−2，(y−1)²=−8(x+1)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題5": {
+          "page": 17,
+          "stem_sha256": "75feda22b82d533b5c96cd41b83359f02c505fe2dacb569ae0311f2eba507a45",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) x²=−8(y+1)，V(0,−1)、F(0,−3)、準線y=1。(2) 配方(y−2)²=−2(x−4)，V(4,2)、F(7/2,2)、準線x=9/2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題6": {
+          "page": 17,
+          "stem_sha256": "80e83b50659a484065e3051312d5abfd532947c1fbaf5d91654490469108af51",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "設x=ay²+by+c。代入(2,0)得c=2；其餘兩點給a+b=1、a−b=7，得x=4y²−3y+2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 基礎題7": {
+          "page": 17,
+          "stem_sha256": "f3ebae0ec35f4d4f4d954251ac9746f7ca94a89b4683e3b206dd189b7187737f",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "以中心地面為原點，頂點(0,20)，端點(±40,0)，故y=20−x²/80。代入x=30，得高度35/4公尺。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 進階題8": {
+          "page": 18,
+          "stem_sha256": "e862a9b05dbeefb7af1dd6daab17b2484d213c77b5e9834d8407e9a9c4d6c41d",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。PDF本題純公式多選，無圖，依精確SHA排除Word誤掛。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "平方整理得x²=−4y，或直接讀出焦點(0,−1)與準線y=1。頂點(0,0)，開口向下。選1、2、3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "99c979af191391bf46dfa99de70bda42bbc84e61f8666ad94bfb1bfa645fc7ae"
+          ]
+        },
+        "5習題 進階題9": {
+          "page": 18,
+          "stem_sha256": "a641eeec219a54d444803c6cec0de6d82abb6947355a4a4407bdf42d1415ef42",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_GeometricDefinitionOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "以頂點為原點、開口向右，太陽在(c,0)，彗星橫坐標c+400cos60°=c+200。到準線x=−c的距離2c+200=400，故c=100萬公里。頂點處最近。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 進階題10": {
+          "page": 18,
+          "stem_sha256": "c1fbf24d1a675c1464d63214c28834935eb45a1bae68a05e88ef90e05b12f196",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_ParabolaEquationWithVertexAtOrigin",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) y²=8x的c=2，準線x=−2。(2) 入射平行x軸，反射點(9/8,3)。入射距7−9/8=47/8；反射點到焦點距等於到準線距9/8+2=25/8。合計9。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "5習題 進階題11": {
+          "page": 18,
+          "stem_sha256": "a44b279c3b6d49158086fd95ee8f1b2e816043fa478144496f740a5e97bc7e8b",
+          "why": "同一DOCX/PDF逐題核對題幹、公式、圖形和獨立驗算。",
+          "skill_id": "gh_StandardFormOfParabola",
+          "classification_reason": "依定義/等距焦弦、原點標準式或一般平移/三點反求/應用實際解題歸屬。",
+          "detailed_solution_repair": {
+            "text": "兩式(x+2)²=8y，(x−2)²=−8(y−2)。相加得2x²+8=16，所以x=±2，分別代入得交點(−2,0)、(2,2)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        }
+      }
     }
   ]
 }
