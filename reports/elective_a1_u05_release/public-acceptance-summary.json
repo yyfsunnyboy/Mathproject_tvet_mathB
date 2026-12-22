@@ -1,0 +1,100 @@
+{
+  "units": {
+    "u05": {
+      "direct": 53,
+      "chapter": 22,
+      "pages": 6,
+      "rotation": 6,
+      "figures": 11,
+      "failures": 0
+    },
+    "u01": {
+      "direct": 45,
+      "chapter": 15,
+      "pages": 4,
+      "rotation": 4,
+      "figures": 5,
+      "failures": 0
+    },
+    "u02": {
+      "direct": 55,
+      "chapter": 20,
+      "pages": 5,
+      "rotation": 5,
+      "figures": 2,
+      "failures": 0
+    },
+    "u03": {
+      "direct": 61,
+      "chapter": 21,
+      "pages": 4,
+      "rotation": 4,
+      "figures": 2,
+      "failures": 0
+    },
+    "u04": {
+      "direct": 54,
+      "chapter": 21,
+      "pages": 5,
+      "rotation": 5,
+      "figures": 11,
+      "failures": 0
+    }
+  },
+  "student_tables_unchanged": {
+    "practice_attempts": true,
+    "mistake_logs": true,
+    "student_problem_type_mastery": true,
+    "mistake_notebook_entries": true,
+    "units": true,
+    "integrity": true
+  },
+  "cross_volume": [
+    {
+      "chapter_page": "單元10 矩陣的應用",
+      "status": 200,
+      "source": 2102103,
+      "problem_type": "m4a_u10_assessment_rotation_matrix_statement"
+    },
+    {
+      "skill": "gh_ImportantLinearTransformations",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m4a_u10_scaling_square_vertices_and_area",
+      "source": 2102094,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元10 二元一次聯立方程式",
+      "status": 200,
+      "source": 2101700,
+      "problem_type": "m3a_u10_tf_cramer_constant_sign"
+    },
+    {
+      "skill": "gh_AreaAndDeterminants",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m3a_u10_tf_area_absolute_value",
+      "source": 2101715,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元2 函數與函數的極限",
+      "status": 200,
+      "source": 2102174,
+      "problem_type": "elective_a1_u02_assessment_tf1"
+    },
+    {
+      "skill": "gh_FunctionConcept",
+      "page": 200,
+      "question": 200,
+      "problem_type": "elective_a1_u02_domain_range_absolute_value",
+      "source": 2102170,
+      "has_text": true,
+      "error": null
+    }
+  ],
+  "mode": "test student actual public login GET-only"
+}
