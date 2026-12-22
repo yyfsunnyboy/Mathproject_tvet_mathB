@@ -987,6 +987,8 @@ def _scaling_square_text(value: Any) -> str:
     }))
     text = re.sub(r"\\text\s*\{\s*([^{}]*)\s*\}", r"\1", text)
     text = re.sub(r"\\(?:left|right|,|;|!|quad|qquad)", " ", text)
+    # LaTeX control space, as in "(1)\ P'=(6, 2)". It is spacing, not part of a label.
+    text = re.sub(r"\\(?=\s)", " ", text)
     text = text.replace(r"\(", " ").replace(r"\)", " ").replace(r"\[", " ").replace(r"\]", " ")
     text = text.replace("$", " ")
     return text
@@ -1041,6 +1043,23 @@ def _map_scaling_square_handwriting(value: Any) -> tuple[dict[str, str], str]:
         events.append((match.start(), match.end(), "point", match))
     for match in area_matches:
         events.append((match.start(), match.end(), "area", match))
+
+    # Subquestion (2) is the area question in this contract. A scalar written
+    # directly after "(2)" identifies the area even when the word 面積 is absent.
+    section_number = (
+        r"(?:[+-]?\s*\\(?:d|t)?frac\s*\{\s*[+-]?\d+\s*\}\s*\{\s*[+-]?\d+\s*\}"
+        r"|[+-]?(?:\d+(?:\.\d+)?|\.\d+)(?:\s*/\s*[+-]?\d+)?)"
+    )
+    section_area = re.compile(
+        rf"[（(]\s*2\s*[）)]\s*(?:=|＝|:|：|為|是)?\s*(?P<value>{section_number})(?![\d.])"
+    )
+    for match in section_area.finditer(text):
+        if any(start <= match.start("value") < end for start, end in area_spans):
+            continue
+        prefix = text[match.start():match.start("value")]
+        if re.search(r"面積|(?<![A-Za-z])area(?![A-Za-z])", prefix, re.IGNORECASE):
+            continue
+        events.append((match.start(), match.end(), "section_area", match))
     events.sort(key=lambda item: item[0])
 
     for index, (start, end, kind, match) in enumerate(events):
@@ -1050,6 +1069,16 @@ def _map_scaling_square_handwriting(value: Any) -> tuple[dict[str, str], str]:
         if section:
             segment = segment[:section.start()]
         segment_end = end + len(segment)
+        if kind == "section_area":
+            tail = text[end:next_start]
+            next_section = _SCALING_SECTION.search(tail)
+            if next_section:
+                tail = tail[:next_section.start()]
+            if tail.strip(" \t\r\n,，;；。."):
+                ambiguous = True
+            found["area"].append(match.group("value").replace(" ", ""))
+            consumed.append((start, end))
+            continue
         if not match.group("assign"):
             # A label without an assignment does not identify a written value.
             if kind == "point" and re.match(r"\s*(?:\\left)?\s*[（(]", segment):

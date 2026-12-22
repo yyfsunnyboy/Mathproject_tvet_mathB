@@ -216,6 +216,66 @@ def test_fill_back_can_replace_previous_handwriting_fill_for_scaling_square():
     assert "if (field.value && !replacesPreviousFill) return;" in snippet
 
 
+LIVE_LATEX = r"(1)\ P'=(6, 2),\ Q'=(-6, 2),\ R'=(-6, -2),\ S'=(6, -2);\ (2)\ \text{area}=49"
+LIVE_FIELDS = {
+    "Pp_x": "6", "Pp_y": "2",
+    "Qp_x": "-6", "Qp_y": "2",
+    "Rp_x": "-6", "Rp_y": "-2",
+    "Sp_x": "6", "Sp_y": "-2",
+    "area": "49",
+}
+
+
+def test_live_latex_spacing_does_not_clear_the_recognized_answer():
+    response = _response({
+        "recognized_answer": "(1) P'=(6, 2), Q'=(-6, 2), R'=(-6, -2), S'=(6, -2); (2) area=49",
+        "recognized_latex": LIVE_LATEX,
+        "recognized_steps": ["(1)", "P' = (6, 2)", "Q' = (-6, 2)", "R' = (-6, -2)", "S' = (6, -2)", "(2)", "area = 49"],
+        "mode": "solution_with_steps",
+    })
+    assert normalize_multi_part_handwriting_answer(LIVE_LATEX, _context()) == LIVE_FIELDS
+    assert response["normalized_answer"] == LIVE_FIELDS
+    assert response["completion_state"] == "completed"
+    assert response["is_correct"] is False
+
+
+@pytest.mark.parametrize("transcription", [
+    "(1) P' = (6, 2), Q' = (-6, 2), R' = (-6, -2), S' = (6, -2); (2) 48",
+    r"(1)\ P'=(6, 2),\ Q'=(-6, 2),\ R'=(-6, -2),\ S'=(6, -2);\ (2)\ 48",
+    "(2) 48\n(1) S' = (6, -2), R' = (-6, -2), Q' = (-6, 2), P' = (6, 2)",
+])
+def test_subquestion_two_identifies_the_area_value(transcription):
+    assert normalize_multi_part_handwriting_answer(transcription, _context()) == {**LIVE_FIELDS, "area": "48"}
+
+
+def test_subquestion_two_conflicting_with_area_label_is_not_graded():
+    response = _response({
+        "recognized_answer": "(1) P' = (6, 2), Q' = (-6, 2), R' = (-6, -2), S' = (6, -2); (2) 48, area = 49",
+    })
+    assert response["completion_state"] == "recognition_uncertain"
+    assert all(value == "" for value in response["normalized_answer"].values())
+
+
+def test_unreadable_area_label_is_not_inferred():
+    response = _response({
+        "recognized_answer": "P' = (6, 2), Q' = (-6, 2), R' = (-6, -2), S' = (6, -2), □□ = 48",
+    })
+    assert response["completion_state"] == "recognition_uncertain"
+    assert all(value == "" for value in response["normalized_answer"].values())
+    assert response["should_record_attempt"] is False
+
+
+def test_unfinished_and_uncertain_checks_clear_only_previous_handwriting_fills():
+    source = (ROOT / "templates/index.html").read_text(encoding="utf-8")
+    start = source.index("A new check replaces values that an earlier handwriting check")
+    snippet = source[start - 400:start + 2200]
+    assert "m4a_u10_scaling_square_vertices_and_area" in snippet
+    assert "state === 'in_progress'" in snippet
+    assert "syncScalingSquareUnfinishedFields(cq, recognition);" in source
+    assert "field.value === previousFill" in snippet
+    assert "delete field.dataset.handwritingFill" in snippet
+
+
 def test_u09_matrix_mapping_is_unchanged():
     parts = [
         {

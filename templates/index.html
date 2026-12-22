@@ -9992,6 +9992,7 @@ span[style*="粗細"],
                 previousStateReused: submissionAudit.previous_handwriting_state_reused === true,
                 structuredAnalysisFresh: submissionAudit.structured_analysis_from_current_request === true,
             });
+            syncScalingSquareUnfinishedFields(cq, recognition);
             if (recognition.completion_state === 'blank' || recognition.is_blank === true) {
                 resultDisplay.textContent = recognition.feedback || '請先在白板作答。';
                 resultDisplay.className = '';
@@ -10325,6 +10326,42 @@ span[style*="粗細"],
                     if (scalingSquareFill) {
                         field.dataset.handwritingFill = field.value;
                         if (mathField && mathField.dataset) mathField.dataset.handwritingFill = field.value;
+                    }
+                });
+            }
+            function syncScalingSquareUnfinishedFields(question, recognition) {
+                if (String(question.problem_type_id || '') !== 'm4a_u10_scaling_square_vertices_and_area') return;
+                const state = String(recognition.completion_state || '');
+                const unfinished = recognition.is_blank === true
+                    || ['blank', 'recognition_uncertain', 'needs_process_revision', 'in_progress'].includes(state);
+                if (!unfinished) return;
+                // A new check replaces values that an earlier handwriting check
+                // placed in these fields, including fields the new check no longer has.
+                // A value the student typed or changed stays as entered.
+                const currentFields = recognition.normalized_answer;
+                const currentValues = currentFields && typeof currentFields === 'object' && !Array.isArray(currentFields)
+                    && state === 'in_progress'
+                    ? currentFields : {};
+                ['Pp_x', 'Pp_y', 'Qp_x', 'Qp_y', 'Rp_x', 'Rp_y', 'Sp_x', 'Sp_y', 'area'].forEach((key) => {
+                    const field = document.getElementById('multi-part-input-' + key);
+                    if (!field || field.disabled) return;
+                    const mathField = field.closest('.ml-field-wrap')?.querySelector('math-field')
+                        || document.querySelector(`math-field[data-field-key="${key}"]`);
+                    const raw = currentValues[key];
+                    const text = raw == null || typeof raw === 'object' ? '' : String(raw).trim();
+                    const previousFill = field.dataset.handwritingFill;
+                    const unchangedPreviousFill = previousFill !== undefined && field.value === previousFill;
+                    if (field.value && !unchangedPreviousFill) return;
+                    if (!text && !unchangedPreviousFill) return;
+                    field.value = text;
+                    if (mathField && typeof mathField.setValue === 'function') mathField.setValue(text);
+                    field.dispatchEvent(new Event('input', { bubbles: true }));
+                    if (text) {
+                        field.dataset.handwritingFill = field.value;
+                        if (mathField && mathField.dataset) mathField.dataset.handwritingFill = field.value;
+                    } else {
+                        delete field.dataset.handwritingFill;
+                        if (mathField && mathField.dataset) delete mathField.dataset.handwritingFill;
                     }
                 });
             }
