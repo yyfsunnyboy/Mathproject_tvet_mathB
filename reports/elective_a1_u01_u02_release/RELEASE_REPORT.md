@@ -22,6 +22,8 @@
 - 匯入連帶更新 U2 技能中繼資料：`gh_ContinuousFunctions.order_index` 1→5；`gh_FunctionConcept` 的 `skill_ch_name` 為「函數的概念」，category 為「2.函數與函數的極限」。
 - 正式資料庫總題數 6027→6032，integrity ok。U2 以外的 textbook_examples 內容雜湊不變。
 - 學生資料表在匯入前後相同：practice_attempts 4822（`1868b6ab…c567`）、mistake_logs 0、student_problem_type_mastery 924（`87672b57…0825`）、mistake_notebook_entries 713（`73fb3db7…e1c2`）。
+- 公開站驗收後，以發布前備份 `kumon_math_before_elective_a1_u01_u02_release.db` 與正式資料庫用同一序列化方式重新比對四張學生資料表，筆數與 SHA-256 全部相同：practice_attempts 4822（`aab97244b3d450795add8b048a77a9f40f8e604f933be042b421631a4c1eb04f`）、mistake_logs 0（`4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945`）、student_problem_type_mastery 924（`b608d928daac7cb05335d10b54836db5c94fa071b82fbb8c0e10832fd01e5e8a`）、mistake_notebook_entries 713（`4526e5b70f8d0931d66f0bdda9b74d97c07be3c1251da95982c2c8f32b59d2f2`）。上一項雜湊使用另一種序列化方式，因此數值不同。證據：`public-acceptance/baseline-and-student-evidence.json`，SHA-256 `80D63303522F5BDFE193F9E59C2D1B725EB6D36D5A5209BBAECB334710472030`。
+- U2 正式資料庫引用的兩張題圖原本沒有複製到正式 `uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元2_函數與函數的極限/`。驗收時已從 U2 隔離候選複製基礎題2 圖（SHA-256 `37975F32EF238EC6C7A259C48E4F688A66A2E728DC21646386CD3934E21A0FCC`）與基礎題6 圖（SHA-256 `267F5EC67F4EBEC720E44F3EB59A51BD99181D4EB5EC3701106795FF4F653BEC`），兩者與晉級套件 `figures/2102176-1.png`、`figures/2102194-1.png` 相同。此目錄被 git 忽略。
 - 可還原備份：`C:/Users/yehiv/AppData/Local/Temp/mathb-elective-a1-release-20261222/backup/kumon_math_before_elective_a1_u01_u02_release.db`，SHA-256 `B6C3E6A1F0CA86497DC0F128C0813D3E89B331D9D24D7E42CF1E4070C694CAED`，以 SQLite backup API 建立並包含 WAL 內容，integrity ok。晉級前登錄檔備份 SHA-256 `AE47AAF9F1FDCE83449BF35B8F3EEFDD1AC02B41F23B7ADD2B028B1C4130312C`。
 - U2 永久來源檔已放入正式 `textbook_import/uploaded_sources/general/選修數學甲(上)/`：DOCX SHA-256 `27B21210F1872B3C59143F8A41B52A73397D2351C823A757E64EBABE218360CA`，PDF SHA-256 `FF2E7181905585CD69629712EDB2F986435ADA7A6177211730455CE5ABAC2202`，來源紀錄 JSON SHA-256 `BAE766BEDE10574A29D42FC11113D2881503D84077CA5212C2E0DC4B754350EB`。
 
@@ -48,8 +50,50 @@
 
 - 範圍：U1、U2 候選與學生端測試、晉級測試、共用助教、手寫、練習版面、Math3A 外部 QA、Math4A U10、跨冊候選 Gate。
 - 結果：2516 passed，18 skipped，2 failed。
-- `tests/test_ai_tutor_latex_rendering.py::test_practice_page_rounds_and_suggestions_share_tutor_renderer`：測試期待 `math_display_normalizer.js` 的版本參數 `tutor-math-1`，main `c8c94508` 的 `templates/index.html` 已是 `math2-reference-2`，屬於既有失敗。
-- `tests/test_math4a_u10_release_candidate.py::test_checker_and_exact_reviewed_domain_are_registered`：測試要求晉級登錄檔與 HEAD 無差異；本次晉級在提交前修改了登錄檔。
+- `tests/test_ai_tutor_latex_rendering.py::test_practice_page_rounds_and_suggestions_share_tutor_renderer`：在 main `688cbd10` 以 Python 3.11.15 重跑仍失敗，測試期待 `math_display_normalizer.js') }}?v=tutor-math-1`。既有基準證據：
+  - 發布前 main `c8c94508` 的 `templates/index.html` 已載入 `{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2`；`688cbd10` 的同一行相同。
+  - 兩個 revision 的測試都期待 `?v=tutor-math-1`。
+  - `?v=math2-reference-2` 由 commit `e478ae5d9e9083ff961626bf18a0ecaff72f2ffe`（2026-12-16 21:34:25 +0800，「Expose Math 2 classroom originals and fix reference math and tablet spacing」）引入，該 commit 是 `c8c94508` 的祖先。
+  - `c8c94508..688cbd10` 對 `templates/index.html` 有 U1、U2 整合變更，但沒有修改這一行的版本參數。
+  - 此失敗屬於發布前既有的測試期待與模板版本差異，本次不修改共用模板或測試期待。
+- `tests/test_math4a_u10_release_candidate.py::test_checker_and_exact_reviewed_domain_are_registered`：測試要求 `git diff --quiet HEAD -- configs/gencode_promoted_capabilities.json` 成功。提交前晉級尚未提交，登錄檔與當時 HEAD 不同，因此失敗。發布提交後，在 main `688cbd10` 重跑通過；工作區登錄檔與 HEAD 的差異為空。此項目前通過。
+- 提交後重跑這兩項的輸出：1 passed，1 failed（上述模板版本測試）。
+
+## Git 與正式服務
+
+- 發布 commit：`688cbd10d14fca9ae237f5c84f5e61f561224074`，訊息「Release approved elective mathematics A upper units 1 and 2」，時間 2026-12-22 20:56:15 +0800。
+- 正式 checkout `main` 以 fast-forward 併入，並推送 `c8c94508..688cbd10  main -> main`。驗收時 `HEAD` 與 `origin/main` 都是 `688cbd10d14fca9ae237f5c84f5e61f561224074`。
+- 正式 checkout 原有的數學4A U06–U08 未提交修改，以及 `reports/import_debug/數學3A_unknown_title_inventory_report.md`、`reports/import_debug/數學4A_unknown_title_inventory_report.md` 均保留，未納入發布提交。
+- 第一次以 `run_production.bat` 重啟：2026-12-22 20:56:52，監聽埠 5000 的程序為 PID 47028。該次公開站的 U1、U2 章末 `/chapter-self-practice` 全部回傳 404「找不到本章」。同一時間，指定正式資料庫的行程內請求對相同章末回傳 200，U1、U2 的章末各為 15、20 題。當時啟動環境可能沿用了指向 QA 資料庫副本的 `MATHPROJECT_DATABASE_URI`；QA 副本中的甲上 U1、U2 仍是舊的 32、50 題。
+- 清除該環境變數後，於 2026-12-22 21:01:06 再次以 `run_production.bat` 重啟。程序為 cmd PID 17592、`.venv` python PID 49020、實際 Python PID 12324；埠 5000 由 PID 12324 監聽，啟動日誌為 `MathProject production application initialized debug=False database=sqlite` 與 `Serving on http://127.0.0.1:5000`。cloudflared PID 5020 持續執行。重啟後，相同的 U1 章末請求回傳 200。
+
+## 公開站驗收
+
+- 網站：`https://mathb.math-adaptive.org`。使用核准測試學生帳號（user id 2806）的登入工作階段，只送出 GET 請求，沒有提交答案。
+- 證據：`C:/Users/yehiv/AppData/Local/Temp/mathb-elective-a1-release-20261222/public-acceptance/public-acceptance.json`，SHA-256 `76846BB55750ED9C6E40BB1E90104EEEC8F1BA01FD8D0B9A329B5B8E4F62C185`。
+- 首頁 200，dashboard 200。
+
+| 項目 | U1 | U2 |
+|---|---|---|
+| 技能頁 | 4/4 HTTP 200，皆含基礎、進階、評量標示 | 5/5 HTTP 200，皆含基礎、進階、評量標示 |
+| 基礎直接取題 | 19/19 | 20/20 |
+| 進階直接取題 | 11/11 | 15/15 |
+| 評量直接取題 | 15/15 | 20/20 |
+| 一般輪替 | 4/4 HTTP 200，題型前綴 `elective_a1_u01_` | 5/5 HTTP 200，題型前綴 `elective_a1_u02_` |
+| 章末 | 15/15 HTTP 200，來源 ID 與順序相符，題型前綴 `elective_a1_u01_assessment` | 20/20 HTTP 200，來源 ID 與順序相符，題型前綴 `elective_a1_u02_assessment` |
+| 私有答案欄位 | 0 | 0 |
+| 驗收失敗 | 0 | 0 |
+
+- 題圖：學生端題目以內嵌 PNG 傳送。U1 直接取題有 5 題含圖（2102145、2102146、2102152、2102153、2102157），章末第 10 題含圖（2102157）。U2 直接取題有 2 題含圖（2102176、2102194），章末第 6、10 題含相同兩張圖。10 個內嵌圖的 SHA-256 都與晉級套件圖檔相同。證據：`public-acceptance/public-embedded-figures.json`，SHA-256 `C4B0448675BACE0D03AE273AF9B30BEF6B45EF577B86A524458C512FB6ECEBA8`。
+- U2 兩張圖的靜態網址在補檔前曾由 Cloudflare 快取 404（`cf-cache-status: HIT`）。補檔後，公開站對這兩個網址回傳 200 `image/png`，快取狀態為 `REVALIDATED`。學生端題目使用內嵌圖，不依賴這兩個靜態網址。
+- 跨冊回歸：數學4A `gh_ImportantLinearTransformations` 技能頁與題目 200，來源 2102094；章末「單元10 矩陣的應用」200，來源 2102103，題型 `m4a_u10_assessment_rotation_matrix_statement`。數學3A `gh_AreaAndDeterminants` 技能頁與題目 200，來源 2101715；章末「單元10 二元一次聯立方程式」200，來源 2101700，題型 `m3a_u10_tf_cramer_constant_sign`。
+- 驗收前後，四張學生資料表相同。正式資料庫 integrity ok，總題數 6032。甲上 U1 為 45 題（2102122–2102166），U2 為 55 題（2102167–2102221）。U3 至 U6 仍為原有題數：45、28、7、34。
+- 重啟後的服務日誌沒有 `Traceback`、`ownership mismatch`、`failed delivery` 或 `provenance check failed`。
+- 公開站驗收結果：U1、U2 的技能頁、基礎、進階、評量、章末與題圖通過；跨冊回歸通過。
+
+## 待審核事項
+
+- 發布套件包含第 2 項 seed 中繼資料修正與第 3 項 Python 3.11 相容修正，兩項都超出 ID 映射，並使 proposal_revision 改變。出題內容比對顯示，除 seed 欄位外沒有差異。此兩項是否需要另行審核，由專案擁有者判定。
 - 原候選測試中要求「候選未核准」及「正式資料庫仍為舊 50 題」的四項斷言，已改為核對正式核准紀錄、正式 ID 對應與正式 U2 的 55 題。
 
 ## 範圍
