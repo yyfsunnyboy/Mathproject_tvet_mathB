@@ -1389,6 +1389,25 @@
         STATE.drawerEl.classList.add('ml-drawer-open');
         syncDrawerSpace();
         updateToolbarState();
+        // Classic scripts may hold currentQuestion as a global lexical
+        // binding (not a property of window). Scope this offset correction
+        // to the verified lower U1 table, and use the actual scroll ancestor.
+        const lowerType = getCurrentQuestionPayload()?.problem_type_id
+            || (typeof currentQuestion !== 'undefined' ? currentQuestion?.problem_type_id : '');
+        if (String(lowerType || '').startsWith('elective_a2_u01_')) {
+            setTimeout(() => {
+                if (!STATE.drawerOpen) return;
+                const control = STATE.activeMathField || STATE.activeInput;
+                if (!control?.isConnected) return;
+                const limit = STATE.drawerEl.getBoundingClientRect().top - 12;
+                const delta = control.getBoundingClientRect().bottom - limit;
+                if (delta <= 0) return;
+                let scroller = control.parentElement;
+                while (scroller && !(scroller.scrollHeight > scroller.clientHeight + 5 &&
+                    /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+                (scroller || document.scrollingElement).scrollTop += Math.ceil(delta);
+            }, 350);
+        }
     }
 
     function closeDrawer() {
