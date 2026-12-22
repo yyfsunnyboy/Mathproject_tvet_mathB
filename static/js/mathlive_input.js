@@ -362,6 +362,20 @@
             { label: '沒有', latex: '\\text{沒有}', plain: '沒有' },
             ...literalKeys('x', 'y', 'k', 'a', 'b', 'c', 'd', '/', '-', '(', ')', '[', ']', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', ';', '='),
         ],
+        elective_a1_u05_integration: [
+            { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
+            { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
+            { label: 'π', latex: '\\pi', plain: 'π' },
+            { label: '∞', latex: '\\infty', plain: '∞' },
+            { label: '∪', latex: '\\cup', plain: '∪' },
+            { label: '<', latex: '<', plain: '<' },
+            { label: '>', latex: '>', plain: '>' },
+            { label: '≤', latex: '\\le', plain: '≤' },
+            { label: '≥', latex: '\\ge', plain: '≥' },
+            { label: '或', latex: '\\text{或}', plain: '或' },
+            { label: '沒有', latex: '\\text{沒有}', plain: '沒有' },
+            ...literalKeys('x', 'n', 'b', 'C', 'a', 'k', 't', 'y', 'c', 'd', '/', '-', '(', ')', '[', ']', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', ';', '='),
+        ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -427,6 +441,7 @@
         if (Array.isArray(groups) && groups.includes('elective_a1_u02_function')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u03_derivative')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u04_function_properties')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('elective_a1_u05_integration')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();

@@ -8687,6 +8687,887 @@
           "problem_text_repair": "如下圖，將邊長為 \\(12\\) 的正方形剪去圖(a)中的白色部分，剩下四個全等的等腰三角形，並用四個全等的等腰三角形作成一個開口的四角錐形容器，如圖(b)所示：\n設等腰三角形的底邊長為y，四角錐的高為x，四角錐的體積為 \\(f\\left ( { x } \\right )\\)。\n(1)\t設 \\(x,\\ y\\) 滿足 \\(ax ^ { 2 } +by ^ { 2 }=144\\)，求實數 \\(a,\\ b\\) 的值。\n(2)\t求x的範圍。\n(3)\t寫出函數 \\(f\\left ( { x } \\right )\\)。\n(4)\t當x為多少時，四角錐的體積 \\(f\\left ( { x } \\right )\\) 會最大？\n（四角錐的體積等於其底面積與高之乘積的三分之一。）"
         }
       }
+    },
+    {
+      "id": "elective_a_upper_u05_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "6459262a23022404d27c8ae3e4040c816670fcada2be050e12addd590bea9b62",
+      "pdf_sha256": "8711f222f7ebbfb2a194f8b91e05ad523c5ae69e0aa6a619ebc44102287ed0ce",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(上)",
+      "chapter": "單元5 積分",
+      "verified_by": "dot_elective_a_upper_u05_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題10": [
+          {
+            "page": 23,
+            "bbox": [
+              395,
+              310,
+              515,
+              430
+            ],
+            "why": "原題陰影拋物線與 x=-2，保留標示。"
+          }
+        ],
+        "隨堂練習10": [
+          {
+            "page": 24,
+            "bbox": [
+              390,
+              108,
+              520,
+              222
+            ],
+            "why": "原題陰影拋物線與 x=-1，保留標示。"
+          }
+        ],
+        "例題12": [
+          {
+            "page": 25,
+            "bbox": [
+              395,
+              406,
+              515,
+              538
+            ],
+            "why": "原題 R1、R2 與 0、4、a。"
+          }
+        ],
+        "隨堂練習12": [
+          {
+            "page": 26,
+            "bbox": [
+              390,
+              97,
+              520,
+              200
+            ],
+            "why": "原題 R1、R2 與 0、3。"
+          }
+        ],
+        "5習題 觀念澄清1": [
+          {
+            "page": 33,
+            "bbox": [
+              325,
+              237,
+              445,
+              315
+            ],
+            "why": "共同原圖 R1、R2、1、4、6，單一是非敘述各自保留相同圖。"
+          }
+        ],
+        "5習題 觀念澄清2": [
+          {
+            "page": 33,
+            "bbox": [
+              325,
+              237,
+              445,
+              315
+            ],
+            "why": "共同原圖 R1、R2、1、4、6，單一是非敘述各自保留相同圖。"
+          }
+        ],
+        "5習題 觀念澄清3": [
+          {
+            "page": 33,
+            "bbox": [
+              325,
+              237,
+              445,
+              315
+            ],
+            "why": "共同原圖 R1、R2、1、4、6，單一是非敘述各自保留相同圖。"
+          }
+        ],
+        "5習題 觀念澄清4": [
+          {
+            "page": 33,
+            "bbox": [
+              325,
+              237,
+              445,
+              315
+            ],
+            "why": "共同原圖 R1、R2、1、4、6，單一是非敘述各自保留相同圖。"
+          }
+        ],
+        "5習題 觀念澄清5": [
+          {
+            "page": 33,
+            "bbox": [
+              325,
+              237,
+              445,
+              315
+            ],
+            "why": "共同原圖 R1、R2、1、4、6，單一是非敘述各自保留相同圖。"
+          }
+        ],
+        "5習題 基礎題7": [
+          {
+            "page": 34,
+            "bbox": [
+              405,
+              505,
+              535,
+              605
+            ],
+            "why": "陰影含 x=0 到右零點，原題需圖確認區域。"
+          }
+        ],
+        "5習題 基礎題9": [
+          {
+            "page": 35,
+            "bbox": [
+              405,
+              133,
+              535,
+              239
+            ],
+            "why": "原題 R1 在軸下，R2 在軸上，界線 -3、0、5。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 6,
+          "stem_sha256": "ad67a0c2176d961e7ae30c0f54f6c3ea5c5eea271a7e9a12ed70a8146d570ae0",
+          "why": "逐題對照同一 DOCX 與 PDF 第 6 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "skill_id": "gh_AreaUnderFunctionGraph",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習1": {
+          "page": 7,
+          "stem_sha256": "eb3bce7ca29b7be04139e76bd4d71bff40cc9d93bb88e834081dc4cd6375c034",
+          "why": "逐題對照同一 DOCX 與 PDF 第 7 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。 PDF 原題區無題圖；Word 鄰題或背景圖誤掛，題幹資訊完整可獨立解題。",
+          "detailed_solution_repair": {
+            "text": "(1)每段寬度 \\(\\frac1n\\)，函數遞增。右端點得上和 \\(U_n=\\frac{n+1}{2n}\\)；左端點得下和 \\(L_n=\\frac{n-1}{2n}\\)。\n(2)兩式極限皆為 \\(\\frac12\\)，由夾擠定理得面積 \\(\\frac12\\)。\n(3)三角形底、高皆為 1，面積 \\(\\frac12\\cdot1\\cdot1=\\frac12\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1",
+          "misattributed_pictures": [
+            "d3f0ecb2c8b3c7e0b1d719d01c76157d03802077fce94d7f77d9c45e5f1174f7"
+          ],
+          "skill_id": "gh_AreaUnderFunctionGraph",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題2": {
+          "page": 10,
+          "stem_sha256": "409d995d77015d8f0be581fe9e0cd62ba4f158969cd1ba21f6d7045d1a4237d1",
+          "why": "逐題對照同一 DOCX 與 PDF 第 10 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 \\(b>0\\)，且R為函數 \\(f\\left ( { x } \\right )=x ^ { 3 }\\) 的圖形與x軸、\\(x=0\\) 及 \\(x=b\\) 所圍成的區域，回答下列問題。\n(1)\t將區間 \\(\\left[ 0,\\ b \\right]\\) 平分成n等分，分割點為 \\(0=x_{ 0 } < x_{ 1 } < x_{ 2 } < \\ldots < x_{ n } =b\\)。\n令 \\(\\Delta x=\\frac { b } { n }\\)，在區間 \\(\\left[ x_{ i-1 } ,\\ x_{ i } \\right]\\) 中取 \\(t_{ i } =x_{ i } =\\frac { ib } { n }\\)（右端點），\n\\(i=1,\\ 2,\\ \\ldots ,\\ n\\)，得黎曼和 \\(\\sum_{i=1}^{n}f(t_i)\\Delta x=\\) ____。\n(2)\t求R的面積。",
+          "detailed_solution_repair": {
+            "text": "(1)將右端點 \\(t_i=\\frac{ib}{n}\\) 代入，得到 \\(\\sum_{i=1}^{n}f(t_i)\\Delta x=\\frac{b^{4}}{n^{4}}\\sum_{i=1}^{n}i^3=\\frac{b^4(n+1)^2}{4n^2}\\)。\n(2)取 \\(n\\to\\infty\\) 的極限，面積為 \\(\\frac{b^4}{4}\\)。",
+            "previous_sha256": "7db498e23c111b5f53eca695a68d2f8e1d41ce549f5bd3478138203b343de1e4",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_AreaUnderFunctionGraph",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習2": {
+          "page": 10,
+          "stem_sha256": "989fcd80e20278ab0716caf37515419133cfb27c19b2bf474d83d210bcb41e6e",
+          "why": "逐題對照同一 DOCX 與 PDF 第 10 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 \\(b>0\\)，且R為函數 \\(f\\left ( { x } \\right )=x ^ { 2 }\\) 的圖形與x軸、\\(x=0\\) 及 \\(x=b\\) 所圍成的區域，回答下列問題。\n(1)\t將區間 \\(\\left[ 0,\\ b \\right]\\) 平分成n等分，分割點為 \\(0=x_{ 0 } < x_{ 1 } < x_{ 2 } < \\ldots < x_{ n } =b\\)。\n令 \\(\\Delta x=\\frac { b } { n }\\)，在區間 \\(\\left[ x_{ i-1 } ,\\ x_{ i } \\right]\\) 中取 \\(t_{ i } =x_{ i } =\\frac { ib } { n }\\)（右端點），\n\\(i=1,\\ 2,\\ \\ldots ,\\ n\\)，得黎曼和 \\(\\sum_{i=1}^{n}f(t_i)\\Delta x=\\) ____。\n(2)\t求R的面積。",
+          "detailed_solution_repair": {
+            "text": "(1)將右端點 \\(t_i=\\frac{ib}{n}\\) 代入，得到 \\(\\sum_{i=1}^{n}f(t_i)\\Delta x=\\frac{b^{3}}{n^{3}}\\sum_{i=1}^{n}i^2=\\frac{b^3(n+1)(2n+1)}{6n^2}\\)。\n(2)取 \\(n\\to\\infty\\) 的極限，面積為 \\(\\frac{b^3}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題2",
+          "skill_id": "gh_AreaUnderFunctionGraph",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題3": {
+          "page": 12,
+          "stem_sha256": "f879f021082975937eb1a43b650d25c848a09565a3213fd82c60ab7b50c854b6",
+          "why": "逐題對照同一 DOCX 與 PDF 第 12 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{0}^{2}(-x^2+1)\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "將區間平分 n 等份，取右端點 \\(t_i=\\frac{2i}{n}\\)，\\(\\Delta x=\\frac2n\\)。黎曼和為 \\(-\\frac8{n^3}\\sum_{i=1}^ni^2+2=-\\frac43\\frac{2n^2+3n+1}{n^2}+2\\)。取極限得 \\(-\\frac23\\)。",
+            "previous_sha256": "c3cb62201c2ae3de908d96ba075c880622b23efa40e5be770c831758bc132700",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegral",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習3": {
+          "page": 12,
+          "stem_sha256": "756f466cc0039675335ea812398a7bdc2e309a59ef6c16cea07fbf3143c765c8",
+          "why": "逐題對照同一 DOCX 與 PDF 第 12 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{0}^{1}(x^2-x)\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "取右端點 \\(t_i=\\frac{i}{n}\\)，\\(\\Delta x=\\frac1n\\)。黎曼和 \\(\\frac1{n^3}\\sum_{i=1}^ni^2-\\frac1{n^2}\\sum_{i=1}^ni=\\frac{(n+1)(2n+1)}{6n^2}-\\frac{n+1}{2n}\\)，取極限為 \\(\\frac13-\\frac12=-\\frac16\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3",
+          "skill_id": "gh_DefiniteIntegral",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題10": {
+          "page": 35,
+          "stem_sha256": "a8cf3cc5bb74795ba18ce93c42707666a3314d124287df8412a1043b7fbefdef",
+          "why": "逐題對照同一 DOCX 與 PDF 第 35 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{-3}^{0}(\\sqrt{9-x^2}+5)\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "根號項是半徑 3 的四分之一圓，另一項為寬 3、高 5 的矩形，故積分為 \\(\\frac{9\\pi}{4}+15\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題4": {
+          "page": 14,
+          "stem_sha256": "5bc86ffb8d55d3cef0bc68c0df6b2b5a6a6fbf07964ee69540d6625982fd3500",
+          "why": "逐題對照同一 DOCX 與 PDF 第 14 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習4": {
+          "page": 14,
+          "stem_sha256": "2075ab7c7498079f177eb4d856a5748d14f02bcae1da2e5395095061c4623f11",
+          "why": "逐題對照同一 DOCX 與 PDF 第 14 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "反導函數 \\(F(x)=x^3-x^2+x+C\\)，代入 \\(F(2)=4\\) 得 \\(6+C=4\\)，故 \\(F(x)=x^3-x^2+x-2\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4",
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題1": {
+          "page": 33,
+          "stem_sha256": "5df687eeac60654080c012faf2c0c2761e23ae717ad28ead6e3047cf35eb74bc",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "反導函數 \\(F(x)=-x^3+2x^2+C\\)，代入 \\(F(-1)=2\\) 得 \\(3+C=2\\)，故 \\(F(x)=-x^3+2x^2-1\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題11": {
+          "page": 35,
+          "stem_sha256": "0b3827f8ad348859aa8a403c8995f9e7b6ea672c36651c599ccc586e8dd53dd7",
+          "why": "逐題對照同一 DOCX 與 PDF 第 35 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知函數 \\(f(x)\\) 的導函數為 \\(f'(x)=2x-4\\)，且 \\(\\int_{-1}^{2}f(x)\\,dx=6\\)，求 \\(f(x)\\)。",
+          "detailed_solution_repair": {
+            "text": "由導函數得 \\(f(x)=x^2-4x+C\\)，代入定積分 \\(-3+3C=6\\) 得 \\(C=3\\)，故 \\(f(x)=x^2-4x+3\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_AntiderivativeOfPolynomialFunctions",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題5": {
+          "page": 16,
+          "stem_sha256": "808b20d2b0515f7bde6145dd30a3b147f07cb923b22d030226e5ceab391913f8",
+          "why": "逐題對照同一 DOCX 與 PDF 第 16 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求下列各式的值。\n(1)\\(\\int_{-2}^{3}(4x^3-2x)\\,dx\\)。\n(2)\\(\\int_{2}^{4}(3x^2+2x+1)\\,dx\\)。",
+          "detailed_solution_repair": {
+            "text": "(1)反導函數 \\(x^4-x^2\\)，端點相減 \\(72-12=60\\)。\n(2)反導函數 \\(x^3+x^2+x\\)，端點相減 \\(84-14=70\\)。",
+            "previous_sha256": "e093a8506fb17a271430a9327cbeeeb3a6527a845e96c7d38a07389ff123f8c1",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習5": {
+          "page": 16,
+          "stem_sha256": "c104dcdf1b4c70d5009bc3dcdbb204c75e5ad9a1e88adf320ab316698f99d99e",
+          "why": "逐題對照同一 DOCX 與 PDF 第 16 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求下列各式的值。\n(1)\\(\\int_{1}^{3}(-3x^2+5)\\,dx\\)。\n(2)\\(\\int_{-3}^{3}(x^3+6x-1)\\,dx\\)。",
+          "detailed_solution_repair": {
+            "text": "(1)反導函數 \\(-x^3+5x\\)，端點相減 \\(-12-4=-16\\)。\n(2)奇函數部分在對稱區間相消，常數項積分為 \\(-6\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題5",
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題6": {
+          "page": 17,
+          "stem_sha256": "38d3bab6b3fc3e50d90d55574efdc080326a727c9e5ef8d2806a1f427027cdee",
+          "why": "逐題對照同一 DOCX 與 PDF 第 17 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 \\(\\int_{-1}^{2}(ax^2+2x-1)\\,dx=b\\) 且 \\(\\int_{1}^{3}(ax^2+b)\\,dx=44\\)，求實數 \\(a,b\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "第一個積分得 \\(3a=b\\)，第二個得 \\(\\frac{26}3a+2b=44\\)。代入得 \\(a=3,b=9\\)。",
+            "previous_sha256": "bbca45b265a5cd86621d00a9193374f7b11d83f22792d3ce5c28d51426237dfc",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習6": {
+          "page": 17,
+          "stem_sha256": "d23bac2a72d9c1b24bf1da954f3b703ab1750f1329df14e89d4ae3300d7ca425",
+          "why": "逐題對照同一 DOCX 與 PDF 第 17 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 \\(\\int_{-3}^{1}(ax+b)\\,dx=-4\\) 且 \\(\\int_{2}^{6}(ax+b)\\,dx=56\\)，求實數 \\(a,b\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "兩個定積分分別得 \\(-4a+4b=-4\\)、\\(16a+4b=56\\)；相減得 \\(20a=60\\)，因此 \\(a=3,b=2\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6",
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題7": {
+          "page": 19,
+          "stem_sha256": "9a3f64e0688779240f103539a2d8356c8aa0f0ea5037e5277834b1d7f1fa6dab",
+          "why": "逐題對照同一 DOCX 與 PDF 第 19 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知函數 \\(f(x)\\) 滿足 \\(\\int_{1}^{3}f(x)\\,dx=2\\) 且 \\(\\int_{3}^{5}f(x)\\,dx=6\\)，求下列各式的值。\n(1)\\(\\int_{1}^{5}f(x)\\,dx\\)。\n(2)\\(\\int_{1}^{5}4f(x)\\,dx\\)。\n(3)\\(\\int_{1}^{5}(5f(x)-2x)\\,dx\\)。",
+          "detailed_solution_repair": {
+            "text": "(1)區間相加 \\(2+6=8\\)。\n(2)係數提出 \\(4\\cdot8=32\\)。\n(3)線性性質 \\(5\\cdot8-(25-1)=16\\)。",
+            "previous_sha256": "96b66e2fc2b8b325ec65bc939301fa3fa7b146da3527ef65445c8cc4138d25d7",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習7": {
+          "page": 19,
+          "stem_sha256": "58d2fa42a791e84b07e628ee6d5e16dc8aa21adfe70e5d0da3d54aacf86be50c",
+          "why": "逐題對照同一 DOCX 與 PDF 第 19 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知函數 \\(f(x)\\) 滿足 \\(\\int_{1}^{4}f(x)\\,dx=8\\) 且 \\(\\int_{3}^{4}f(x)\\,dx=5\\)，求下列各式的值。\n(1)\\(\\int_{1}^{3}f(x)\\,dx\\)。\n(2)\\(\\int_{1}^{3}2f(x)\\,dx\\)。\n(3)\\(\\int_{1}^{3}(4f(x)+5)\\,dx\\)。",
+          "detailed_solution_repair": {
+            "text": "(1)區間相減 \\(8-5=3\\)。\n(2)係數提出 \\(2\\cdot3=6\\)。\n(3)線性性質 \\(4\\cdot3+5\\cdot2=22\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7",
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題8": {
+          "page": 20,
+          "stem_sha256": "5c24843d25de66a4a05cba4300b13114a73882681c4d8313e85cc9f5749c28c6",
+          "why": "逐題對照同一 DOCX 與 PDF 第 20 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 a 為實數，且函數 \\(f(x)\\) 滿足 \\(\\int_{a}^{x}f(t)\\,dt=x^2-3x-10\\)。\n(1)求 \\(f(x)\\)。\n(2)求 a 的值。",
+          "detailed_solution_repair": {
+            "text": "(1)對 x 微分，得 \\(f(x)=2x-3\\)。\n(2)令 x=a，左式積分為零，解右式為零，得 \\(a=-2,5\\)。",
+            "previous_sha256": "dfc932123310d928edfd50483f8cc4f5970883371ff80195483de459046b6880",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習8": {
+          "page": 20,
+          "stem_sha256": "0dd4bf268635c7addf418f5ef3f297be5f14a24c26c828906b51b3c4aa7f7541",
+          "why": "逐題對照同一 DOCX 與 PDF 第 20 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 a 為實數，且函數 \\(f(x)\\) 滿足 \\(\\int_{a}^{x}f(t)\\,dt=3x+2\\)。\n(1)求 \\(f(x)\\)。\n(2)求 a 的值。",
+          "detailed_solution_repair": {
+            "text": "(1)對 x 微分，得 \\(f(x)=3\\)。\n(2)令 x=a，左式積分為零，解右式為零，得 \\(a=-\\frac23\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8",
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題2": {
+          "page": 33,
+          "stem_sha256": "35635dfdf9816c1d12c45e2a02237d09d34d46f8fa1da30a3fe2a566f10586b0",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求下列各式的值。\n(1)\\(\\int_{1}^{3}(3x^2-x+5)\\,dx\\)。\n(2)\\(\\int_{-1}^{2}(2x^3-3x+4)\\,dx\\)。",
+          "detailed_solution_repair": {
+            "text": "(1)反導函數 \\(x^3-\\frac{x^2}{2}+5x\\)，代入上下限相減得 32。\n(2)反導函數 \\(\\frac{x^4}{2}-\\frac{3x^2}{2}+4x\\)，端點相減 \\(10-(-5)=15\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題3": {
+          "page": 34,
+          "stem_sha256": "7c1a4e87e6ec18c14ecade308083d603ab065994e501b74db6955b49abecafa2",
+          "why": "逐題對照同一 DOCX 與 PDF 第 34 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 \\(\\int_{1}^{2}(3x^2+ax+1)\\,dx=2\\)，求實數 a 的值。",
+          "detailed_solution_repair": {
+            "text": "積分計算得 \\(8+\\frac32a=2\\)，所以 \\(a=-4\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題4": {
+          "page": 34,
+          "stem_sha256": "24a7df239a3669c455f6a17c69eb801f808af31378fa5741170359b4620dd609",
+          "why": "逐題對照同一 DOCX 與 PDF 第 34 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知函數 \\(f(x)\\) 滿足 \\(\\int_{1}^{2}f(x)\\,dx=-3\\) 且 \\(\\int_{1}^{6}f(x)\\,dx=10\\)，求下列各式的值。\n(1)\\(\\int_{2}^{2}f(x)\\,dx\\)。\n(2)\\(\\int_{2}^{6}f(x)\\,dx\\)。\n(3)\\(\\int_{1}^{6}(2x-f(x))\\,dx\\)。",
+          "detailed_solution_repair": {
+            "text": "(1)同上下限，積分為 0。\n(2)區間相減 \\(10-(-3)=13\\)。\n(3)線性性質 \\((36-1)-10=25\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題12": {
+          "page": 35,
+          "stem_sha256": "661227ebdba43a1c20c08cedd0979b460b36a984fdb1ba40bb866f2b3153370d",
+          "why": "逐題對照同一 DOCX 與 PDF 第 35 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 a 為實數，且函數 \\(f(x)=x(x-1)(x^3-8)\\) 滿足 \\(\\int_{0}^{a}f'(x)\\,dx=0\\)，求實數 a 的值。",
+          "detailed_solution_repair": {
+            "text": "由微積分基本定理，\\(f(a)-f(0)=0\\)。因 \\(f(0)=0\\)，求 \\(a(a-1)(a^3-8)=0\\) 的實根，得 \\(a=0,1,2\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 進階題13": {
+          "page": 35,
+          "stem_sha256": "4248feadcffe92b79559e1d1ca7c2ca682438b36e81604f9e0b9e968e248d2ad",
+          "why": "逐題對照同一 DOCX 與 PDF 第 35 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "設函數 \\(f(x)=-x^2+99\\) 且 \\(a=\\int_{0}^{6}f(x)\\,dx,\\ b=\\sum_{n=0}^{5}f(n),\\ c=\\sum_{n=1}^{6}f(n)\\)。選出所有正確的選項。\n(1)a 表示 \\(f(x)\\) 的圖形與 x 軸、\\(x=0\\) 及 \\(x=6\\) 所圍成的區域面積。\n(2)\\(b<c\\)。\n(3)\\(b>522\\)。\n(4)\\(c<522\\)。",
+          "detailed_solution_repair": {
+            "text": "在 [0,6] 函數為正且遞減。定積分 \\(a=522\\)，左端點和 \\(b=539\\)，右端點和 \\(c=503\\)。所以正確選項為 (1)(3)(4)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_AreaUnderFunctionGraph",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 進階題15": {
+          "page": 36,
+          "stem_sha256": "243c6a45751d4ac0341ac1e76bc6011e46111919d71e8b551c484c60af53a71a",
+          "why": "逐題對照同一 DOCX 與 PDF 第 36 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "設函數 \\(f(x)=x(2-x)(1+x^2)\\)。試選取區間 \\([a,b]\\) 使得定積分 \\(\\int_{a}^{b}f(x)\\,dx\\) 的值達到最大值，並求此最大值。",
+          "detailed_solution_repair": {
+            "text": "只有在 0<x<2 時函數為正，區間外非正，故取 \\(a=0,b=2\\)。展開後反導函數 \\(x^2-\\frac{x^3}{3}+\\frac{x^4}{2}-\\frac{x^5}{5}\\)，最大值 \\(\\frac{44}{15}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 進階題16": {
+          "page": 36,
+          "stem_sha256": "0bc3305307394628e85d094a54f93edcb812bbe8c428e22f4c6ca0f9aa276c6f",
+          "why": "逐題對照同一 DOCX 與 PDF 第 36 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "設 \\(a,b\\) 為實數，且 \\(f(x)\\) 為首項係數為 a 的三次多項式。已知 \\(\\int_{b}^{x}f(t)\\,dt=\\frac52(x^2-6x+10)^2-\\frac52\\)，求 \\(a,b\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "對 x 微分，得 \\(f(x)=5(x^2-6x+10)(2x-6)\\)，首項為 \\(10x^3\\)，所以 a=10。令 x=b 使積分為零，\\(((b-3)^2+1)^2=1\\)，故 b=3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題9": {
+          "page": 22,
+          "stem_sha256": "5d58c7f3e38f3501c3cf438cbebac63538ef2c12f199b2c43f2bc1ff57556525",
+          "why": "逐題對照同一 DOCX 與 PDF 第 22 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "(1)區間內 \\(x^2-16\\) 皆負，面積 \\(-\\int_{-2}^{3}(x^2-16)\\,dx=\\frac{205}{3}\\)。\n(2)在 x=1 分段，面積 \\(-\\int_{-2}^{1}(x^3-1)\\,dx+\\int_{1}^{3}(x^3-1)\\,dx=\\frac{99}{4}\\)。",
+            "previous_sha256": "1c5ef962c345d01f3c572124e6fea0668b56f23c4e06a65fd29c2a55a44bda5b",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習9": {
+          "page": 23,
+          "stem_sha256": "32e19b79d7e9a9d55d744dbb86ac69ac0ceefb2950cd2284539a1e9c3fcb6fe7",
+          "why": "逐題對照同一 DOCX 與 PDF 第 23 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。 PDF 原題區無題圖；Word 鄰題或背景圖誤掛，題幹資訊完整可獨立解題。",
+          "detailed_solution_repair": {
+            "text": "(1)面積 \\(\\int_{-2}^{1}x^2\\,dx=3\\)。\n(2)在 x=0 分段，面積 \\(-\\int_{-2}^{0}x^3\\,dx+\\int_{0}^{1}x^3\\,dx=\\frac{17}{4}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題9",
+          "misattributed_pictures": [
+            "4e84508ade9f1c401fa605a27a3d157abcf9fd390f76c6a7f7e66044ff88a9b1"
+          ],
+          "misattributed_pdf_assets": [
+            "0a616b1fa903b46015b56e1e1f059fd4f30af092b90c696b3c54ac805bf30015"
+          ],
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題10": {
+          "page": 23,
+          "stem_sha256": "cde3de01ede9615a140cd5e6fd4d9413157363e370d1283a1920833ca06b1116",
+          "why": "逐題對照同一 DOCX 與 PDF 第 23 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "零點 -1、3；在 [-2,-1] 為正、[-1,3] 為負。面積 \\(\\int_{-2}^{-1}(x^2-2x-3)\\,dx-\\int_{-1}^{3}(x^2-2x-3)\\,dx=13\\)。",
+            "previous_sha256": "32242dd4c9d0f19bcc819d6255f9d435acfcd9caf073a80302a45abc190df148",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習10": {
+          "page": 24,
+          "stem_sha256": "713d8b77fd1de384856a0d189d03dff452fc4a9dbf613729e11dbb5e36a5b91e",
+          "why": "逐題對照同一 DOCX 與 PDF 第 24 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "零點 0、3；在 [-1,0] 為負、[0,3] 為正。面積 \\(-\\int_{-1}^{0}(-x^2+3x)\\,dx+\\int_{0}^{3}(-x^2+3x)\\,dx=\\frac{19}{3}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題10",
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題11": {
+          "page": 24,
+          "stem_sha256": "d07fb14d73d16de661cde2d8fc1a243843c76cf55587f0d3921ad274c4ffdbf6",
+          "why": "逐題對照同一 DOCX 與 PDF 第 24 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "零點 -2、0、1。函數在 [-2,0] 為正、[0,1] 為負，面積 \\(\\int_{-2}^{0}(x^3+x^2-2x)\\,dx-\\int_{0}^{1}(x^3+x^2-2x)\\,dx=\\frac{37}{12}\\)。",
+            "previous_sha256": "e93017cc50478f4814174ca80d67dcf7aed49809bc54beec4f8602e4f8433a23",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習11": {
+          "page": 24,
+          "stem_sha256": "f4afc1c5c53c7f94ca8f762339d5daa3684646505b05fbf04bf6a32888400401",
+          "why": "逐題對照同一 DOCX 與 PDF 第 24 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。 PDF 原題區無題圖；Word 鄰題或背景圖誤掛，題幹資訊完整可獨立解題。",
+          "detailed_solution_repair": {
+            "text": "零點 -1、0、1。在 [-1,0] 為負、[0,1] 為正，面積 \\(-\\int_{-1}^{0}(-x^3+x)\\,dx+\\int_{0}^{1}(-x^3+x)\\,dx=\\frac12\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題11",
+          "misattributed_pictures": [
+            "4b49e45f9b29799b37ef10ba64e6a6b61cf7cad152784432dca8d6e3acbf92d8"
+          ],
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題12": {
+          "page": 25,
+          "stem_sha256": "720d3d7b35395e7abaac15bd24f81153a71bb95191c0b4497c68a710905ab762",
+          "why": "逐題對照同一 DOCX 與 PDF 第 25 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "面積相等表示帶符號積分為零：\\(\\int_{0}^{a}(-x^2+4x)\\,dx=-\\frac{a^3}{3}+2a^2=0\\)。因 a>4，故 a=6。",
+            "previous_sha256": "9c5d1abc4006e5d9de449b392efb80995e105c59e9409db835b9785488f14b79",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習12": {
+          "page": 26,
+          "stem_sha256": "159868ff183b61b1ce8460c58904b24e2481e2cd15cf8ef38694b2134a1b5d5c",
+          "why": "逐題對照同一 DOCX 與 PDF 第 26 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "依兩區域面積相等及 0<a<3，\\(\\int_{0}^{3}(x^2-ax)\\,dx=9-\\frac92a=0\\)，得 a=2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題12",
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題13": {
+          "page": 26,
+          "stem_sha256": "b56d48ee59e6c2b24ab8cc15841fc44e72a42c768df1428d3e0402e7a035cc66",
+          "why": "逐題對照同一 DOCX 與 PDF 第 26 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知 \\(f(x)=|x-1|+|x-3|\\)，求 \\(\\int_{0}^{5}f(x)\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "以 1、3 為分點，三段函數依次為 \\(-2x+4,2,2x-4\\)。三段積分依次為 3、4、8，合計 15。",
+            "previous_sha256": "d4de9f27310c7a1bbad0005726a0a3a3a485be8c766321cb7b4c9adff060d2d4",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習13": {
+          "page": 27,
+          "stem_sha256": "abbf305106d4ec520e1d6a467209cf3921417d18907cc64e51e0ee2e06e24a14",
+          "why": "逐題對照同一 DOCX 與 PDF 第 27 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{-1}^{2}|x|\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "在 0 分段，\\(-\\int_{-1}^{0}x\\,dx+\\int_{0}^{2}x\\,dx=\\frac12+2=\\frac52\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題13",
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題14": {
+          "page": 28,
+          "stem_sha256": "cf9297316dc70f6dfc22db114426e22f5214fdda7329b07c795a12ea2b8a3638",
+          "why": "逐題對照同一 DOCX 與 PDF 第 28 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{0}^{5}\\sqrt{25-x^2}\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "根號函數為半徑 5 的上半圓，從 0 到 5 為四分之一圓，面積 \\(\\frac{25\\pi}{4}\\)。",
+            "previous_sha256": "ff3b4b8a139ad80163a531426daafd7b4e4c028c0a35fe7dabd7b2f698dc9672",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習14": {
+          "page": 28,
+          "stem_sha256": "b7cfab1a83b3d1f81389bc6f1cf64eb1ae5b9144183e781e23f6eb8077f2a251",
+          "why": "逐題對照同一 DOCX 與 PDF 第 28 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{2}^{4}\\sqrt{16-x^2}\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "半徑 4，x=2 對應圓心角 60°；扇形減直角三角形面積 \\(\\frac12(4)^2\\frac{\\pi}{3}-\\frac12(2)(2\\sqrt3)=\\frac{8\\pi}{3}-2\\sqrt3\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題14",
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 觀念澄清1": {
+          "page": 33,
+          "stem_sha256": "879f7f848461bfcfe3c669e6f87c3784db5d9b2c3afac5f7413de55121de5e7a",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "在右圖中，\\(R_1\\) 與 \\(R_2\\) 是函數 \\(f(x)\\) 的圖形與 x 軸所圍成的區域，其中 \\(R_1\\) 的面積為 7，\\(R_2\\) 的面積為 2。下列敘述對的打「○」，錯的打「×」。\n\\(\\int_{1}^{4}f(x)\\,dx=7\\)。",
+          "detailed_solution_repair": {
+            "text": "○。R1 在 x 軸上方，帶符號面積為 7。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 觀念澄清2": {
+          "page": 33,
+          "stem_sha256": "97220b3ce89a7cd319bdfe419bc3533316643ca63f7815c6b5f39b9ff3f77003",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "在右圖中，\\(R_1\\) 與 \\(R_2\\) 是函數 \\(f(x)\\) 的圖形與 x 軸所圍成的區域，其中 \\(R_1\\) 的面積為 7，\\(R_2\\) 的面積為 2。下列敘述對的打「○」，錯的打「×」。\n\\(\\int_{1}^{6}f(x)\\,dx=9\\)。",
+          "detailed_solution_repair": {
+            "text": "×。帶符號面積為 7−2=5。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 觀念澄清3": {
+          "page": 33,
+          "stem_sha256": "ea63d85cdc3db32bdad19733fa296c3a7241474a3024fccab93dc080612fe3b1",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "在右圖中，\\(R_1\\) 與 \\(R_2\\) 是函數 \\(f(x)\\) 的圖形與 x 軸所圍成的區域，其中 \\(R_1\\) 的面積為 7，\\(R_2\\) 的面積為 2。下列敘述對的打「○」，錯的打「×」。\n\\(\\int_{1}^{6}3f(x)\\,dx=15\\)。",
+          "detailed_solution_repair": {
+            "text": "○。積分為 3(7−2)=15。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 觀念澄清4": {
+          "page": 33,
+          "stem_sha256": "9696af2fb5b512bfb8ed38abebe5f03979d8e4e025238b73cd53fdfebfbfc955",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "在右圖中，\\(R_1\\) 與 \\(R_2\\) 是函數 \\(f(x)\\) 的圖形與 x 軸所圍成的區域，其中 \\(R_1\\) 的面積為 7，\\(R_2\\) 的面積為 2。下列敘述對的打「○」，錯的打「×」。\n\\(\\int_{1}^{6}|f(x)|\\,dx=5\\)。",
+          "detailed_solution_repair": {
+            "text": "×。絕對值後面積為 7+2=9。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 觀念澄清5": {
+          "page": 33,
+          "stem_sha256": "2410bc1dfeaa03f077570fa6ee80ba1ea68007d89dddced3577d03d2038ceaff",
+          "why": "逐題對照同一 DOCX 與 PDF 第 33 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "在右圖中，\\(R_1\\) 與 \\(R_2\\) 是函數 \\(f(x)\\) 的圖形與 x 軸所圍成的區域，其中 \\(R_1\\) 的面積為 7，\\(R_2\\) 的面積為 2。下列敘述對的打「○」，錯的打「×」。\n\\(\\left|\\int_{1}^{6}f(x)\\,dx\\right|=9\\)。",
+          "detailed_solution_repair": {
+            "text": "×。先積分再取絕對值為 |7−2|=5。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題5": {
+          "page": 34,
+          "stem_sha256": "01c73a36119d83eb9741ab1fce3cb90da9d7ee9f6240c3f79fc60f4199a721c9",
+          "why": "逐題對照同一 DOCX 與 PDF 第 34 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "求\\(\\int_{-3}^{2}|-x^2-2x+3|\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "零點 -3、1；在 [-3,1] 為正、[1,2] 為負，兩段絕對面積 \\(\\frac{32}{3}+\\frac73=13\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題6": {
+          "page": 34,
+          "stem_sha256": "a3a982f21e72cacb602c39a28a70e02cc232b01f73bb0d8edf9f3eee2dc45e3d",
+          "why": "逐題對照同一 DOCX 與 PDF 第 34 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。 PDF 原題區無題圖；Word 鄰題或背景圖誤掛，題幹資訊完整可獨立解題。",
+          "detailed_solution_repair": {
+            "text": "在 x=0 分段，[-2,0] 為正、[0,1] 為負，面積 \\(\\int_{-2}^{0}(x^3-9x)\\,dx-\\int_{0}^{1}(x^3-9x)\\,dx=14+\\frac{17}{4}=\\frac{73}{4}\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "796340cca463cf5b058b03c7444fb3d89799b8750a11cfe06e01af2faf522c2d"
+          ],
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題7": {
+          "page": 34,
+          "stem_sha256": "96b67c2a78316845c3abd1b62e2480ee1dafbb8420a88e7db59a4f65db93967e",
+          "why": "逐題對照同一 DOCX 與 PDF 第 34 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "圖形標示 x=0 至正根 x=3，於 x=1 變號，面積 \\(-\\int_{0}^{1}(-x^2+4x-3)\\,dx+\\int_{1}^{3}(-x^2+4x-3)\\,dx=\\frac83\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題8": {
+          "page": 34,
+          "stem_sha256": "621832c23a0b8dae2ca31415926f2bb40b1837a8624f16b74eb669cca7bed3ee",
+          "why": "逐題對照同一 DOCX 與 PDF 第 34 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。 PDF 原題區無題圖；Word 鄰題或背景圖誤掛，題幹資訊完整可獨立解題。",
+          "detailed_solution_repair": {
+            "text": "零點 0、1、2。兩個封閉區域各為 \\(\\frac14\\)，總面積 \\(\\frac12\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "328e0a9e29cfa5792244ab81f6c47ec0ab79ce0eb0c3edc3397a02945af0d81a"
+          ],
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 基礎題9": {
+          "page": 35,
+          "stem_sha256": "96823d5f9569715a4d4bb7beab8316eb3333061272529c921dfe4cb66b9a44d7",
+          "why": "逐題對照同一 DOCX 與 PDF 第 35 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "右圖為函數 \\(f(x)\\) 的圖形與 x 軸、\\(x=-3\\) 及 \\(x=5\\) 所圍成的區域。已知 \\(R_1\\) 與 \\(R_2\\) 的面積比為 1：3，且 \\(\\int_{-3}^{5}f(x)\\,dx=6\\)，求 \\(\\int_{-3}^{0}f(x)\\,dx\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "設 R1 面積為 S，R2 面積為 3S，因 R1 在 x 軸下方，\\(-S+3S=6\\) 得 S=3，故所求積分為 −3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 進階題14": {
+          "page": 36,
+          "stem_sha256": "072702d44e6e1817b919f739e2e0a76adbb39c624310572a71bd012d3ae15f58",
+          "why": "逐題對照同一 DOCX 與 PDF 第 36 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "坐標平面上，設二次函數 \\(f\\left ( { x } \\right )=-kx ^ { 2 } +k\\)（\\(k>0\\)）的圖形與 x 軸交於 \\(A,B\\) 兩點，其中 \\(A\\) 點的 \\(x\\) 坐標為正，\\(B\\) 點的 \\(x\\) 坐標為負。已知 \\(C\\left ( { 0,-\\frac { { \\rm{ 3 } } } { k } } \\right )\\) 為 \\(y\\) 軸上一點，且 \\(R\\) 為函數 \\(f\\left ( { x } \\right )\\) 的圖形與 \\({\\overline{ AC }}\\) 及 \\({\\overline{ BC }}\\) 所圍成的區域，回答下列問題。\n(1)\t求 \\(A,B\\) 兩點的坐標。\n(2)\t求 \\(R\\) 的面積（以 \\(k\\) 表示）。\n(3)\t當 \\(k\\) 的值為何時，\\(R\\) 的面積最小？又最小值為何？",
+          "detailed_solution_repair": {
+            "text": "(1)令 \\(-kx^2+k=0\\) 得 \\(A=(1,0),B=(-1,0)\\)。\n(2)拋物線下方面積 \\(\\int_{-1}^{1}(-kx^2+k)\\,dx=\\frac{4k}{3}\\)，下方三角形面積 \\(\\frac3k\\)，故總面積 \\(\\frac{4k}{3}+\\frac3k\\)。\n(3)兩正項乘積為 4，算幾不等式得面積至少 4，等號於 \\(\\frac{4k}{3}=\\frac3k\\)，即 \\(k=\\frac32\\) 時成立。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_DefiniteIntegralAndArea",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題15": {
+          "page": 31,
+          "stem_sha256": "1ad2ed0aa57c961997399047e9641f848d08f05aab8877f671cd11e16b071081",
+          "why": "逐題對照同一 DOCX 與 PDF 第 31 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "(1)平均 \\(\\frac16\\int_{2}^{8}(-x^2+8x)\\,dx=12\\)。\n(2)令 \\(-c^2+8c=12\\)，得 \\(c=2,6\\)，皆在區間內。",
+            "previous_sha256": "864c1179d8762dccb97ef202404ecdeae473d91af1a939d55446ca30745052e3",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_AverageValueOfContinuousFunction",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "隨堂練習15": {
+          "page": 31,
+          "stem_sha256": "e8133f2cd8295e56c1e32d9e2ee97f02d1c75a3aa1deeb82328f26999d12bf36",
+          "why": "逐題對照同一 DOCX 與 PDF 第 31 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "(1)配方 \\(f(x)=(x-3)^2+1\\)，平均 \\(\\frac13\\int_{1}^{4}((x-3)^2+1)\\,dx=2\\)。\n(2)令 \\((c-3)^2+1=2\\)，解得 \\(c=2,4\\)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題15",
+          "skill_id": "gh_AverageValueOfContinuousFunction",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "例題16": {
+          "page": 32,
+          "stem_sha256": "2c3e2b967e12fe59c5c4702efbd0ba83b49e6ab3906a5e5f29ad53c0eeedfdf1",
+          "why": "逐題對照同一 DOCX 與 PDF 第 32 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "detailed_solution_repair": {
+            "text": "(1)由速度積分得位移 \\(\\int_{0}^{9}(-\\frac{t^2}{27}-\\frac{2t}{9}+12)\\,dt=90\\) 公尺，速度全程為正，故距離 90 公尺。\n(2)乙車等速，速度 \\(\\frac{90}{9}=10\\) 公尺/秒。",
+            "previous_sha256": "10846ee8fd6aa5a5ccbcb0c7957dee0c3f43e94e89a2b94d425a110a8923b7e5",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_AverageValueOfContinuousFunction",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        },
+        "5習題 進階題17": {
+          "page": 36,
+          "stem_sha256": "8deda34e86b5688361a1a0a5ead4362f889eafa702e92141b0721e616422dfc6",
+          "why": "逐題對照同一 DOCX 與 PDF 第 36 頁，校對積分上下限、題意、圖形及小題；解答依原例解法或獨立驗算重建。",
+          "problem_text_repair": "已知函數 \\(f(x)=\\frac a3x^3+\\frac b3x+c\\) 滿足 \\(f(0)=0,f(1)=1,2\\int_{0}^{1}(x-f(x))\\,dx=\\frac13\\)，求實數 \\(a,b,c\\) 的值。",
+          "detailed_solution_repair": {
+            "text": "由 f(0)=0 得 c=0，由 f(1)=1 得 a+b=3。第三條件得 \\(\\int_{0}^{1}f(x)\\,dx=\\frac13\\)，即 \\(\\frac a{12}+\\frac b6=\\frac13\\)。聯立得 a=2,b=1,c=0。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "skill_id": "gh_FundamentalTheoremOfCalculus",
+          "classification_reason": "已依 PDF 原題與對應課內方法逐題確認 Skill；鎖定審核分類，避免 AI 在正式匯入時重新隨機歸類。"
+        }
+      }
     }
   ]
 }

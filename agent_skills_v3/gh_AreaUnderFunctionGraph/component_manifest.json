@@ -1,0 +1,62 @@
+{
+  "skill_id": "gh_AreaUnderFunctionGraph",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 5,
+  "components": [
+    {
+      "component_id": "src_2102337",
+      "textbook_example_id": 2102337,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_upper_lower_sums",
+      "domain_operation": "elective_a1_u05_upper_lower_sums",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102337/generate.py"
+    },
+    {
+      "component_id": "src_2102339",
+      "textbook_example_id": 2102339,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_upper_lower_sums",
+      "domain_operation": "elective_a1_u05_upper_lower_sums",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102339/generate.py"
+    },
+    {
+      "component_id": "src_2102338",
+      "textbook_example_id": 2102338,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_riemann_sum_cube",
+      "domain_operation": "elective_a1_u05_riemann_sum_cube",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102338/generate.py"
+    },
+    {
+      "component_id": "src_2102340",
+      "textbook_example_id": 2102340,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_riemann_sum_square",
+      "domain_operation": "elective_a1_u05_riemann_sum_square",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102340/generate.py"
+    },
+    {
+      "component_id": "src_2102361",
+      "textbook_example_id": 2102361,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_adv13",
+      "domain_operation": "elective_a1_u05_adv13",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102361/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "gh_DefiniteIntegral",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 2,
+  "components": [
+    {
+      "component_id": "src_2102341",
+      "textbook_example_id": 2102341,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_riemann_signed_integral",
+      "domain_operation": "elective_a1_u05_riemann_signed_integral",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102341/generate.py"
+    },
+    {
+      "component_id": "src_2102342",
+      "textbook_example_id": 2102342,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_riemann_signed_integral",
+      "domain_operation": "elective_a1_u05_riemann_signed_integral",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102342/generate.py"
+    }
+  ]
+}

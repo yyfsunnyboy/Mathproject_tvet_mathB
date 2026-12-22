@@ -1,0 +1,40 @@
+{
+  "skill_id": "gh_AverageValueOfContinuousFunction",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 3,
+  "components": [
+    {
+      "component_id": "src_2102387",
+      "textbook_example_id": 2102387,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_average_value_and_points",
+      "domain_operation": "elective_a1_u05_average_value_and_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102387/generate.py"
+    },
+    {
+      "component_id": "src_2102389",
+      "textbook_example_id": 2102389,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_average_value_and_points",
+      "domain_operation": "elective_a1_u05_average_value_and_points",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102389/generate.py"
+    },
+    {
+      "component_id": "src_2102388",
+      "textbook_example_id": 2102388,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u05_velocity_average",
+      "domain_operation": "elective_a1_u05_velocity_average",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102388/generate.py"
+    }
+  ]
+}

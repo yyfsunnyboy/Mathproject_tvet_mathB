@@ -310,8 +310,8 @@ def _multi_part_keys(ctx: HandwritingCheckContext) -> list[str]:
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     parts = contract.get("parts")
     keys: list[str] = []
-    elective_u04 = str(ctx.problem_type_id or "").startswith("elective_a1_u04_") or contract.get("checker_key") in {
-        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker",
+    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_")) or contract.get("checker_key") in {
+        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker",
     }
     if isinstance(parts, list):
         for part in parts:
@@ -1508,9 +1508,9 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     """
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     elective = (
-        str(ctx.problem_type_id or "").startswith("elective_a1_u04_")
-        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker"}
-        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker"}
+        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_"))
+        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker"}
     )
     if not elective or not keys:
         return None

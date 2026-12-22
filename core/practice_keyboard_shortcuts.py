@@ -270,6 +270,18 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if not parts:
             return []
         return ["elective_a1_u04_function_properties"]
+    if str(question.get("problem_type_id") or "").startswith("elective_a1_u05_"):
+        from core.elective_a1_u05_candidate_runtime import is_verified_question
+
+        chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u05_assessment_")
+        if not chapter_item and not is_verified_question(question):
+            return []
+        parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
+                 if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
+                 {"single_choice", "multi_choice", "true_false", "yes_no", "choice", "classification", "status"}]
+        if not parts:
+            return []
+        return ["elective_a1_u05_integration"]
     if str(question.get("problem_type_id") or "").startswith("m4a_u10_"):
         from core.math4a_u10_candidate_runtime import is_verified_question
 
