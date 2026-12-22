@@ -1546,6 +1546,22 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
             segment = segment.rsplit("=", 1)[1].strip()
         return segment.strip(" ,，、。")
 
+    # U6 Gini exercise: real OCR often returns numbered LaTeX rather
+    # than the complete localized labels, e.g. (1)\ 10.4\%, (2)\ k=2.
+    # Match unique subquestion numbers, never infer absent values.
+    if str(ctx.problem_type_id or "").startswith("elective_a1_u06_") and set(keys) == {"percent", "k", "gini"}:
+        numbered = re.sub(r"\\\s", " ", text.replace(r"\\", "\n"))
+        matches = list(re.finditer(r"(?:^|[\s,，;；])\s*[\(（]([123])[\)）]", numbered))
+        order = [int(m.group(1)) for m in matches]
+        if matches and order == sorted(set(order)):
+            names = {1: "percent", 2: "k", 3: "gini"}
+            for i, match in enumerate(matches):
+                end = matches[i+1].start() if i+1 < len(matches) else len(numbered)
+                segment = numbered[match.end():end].strip(" \r\n\t,，;；:：")
+                mapped[names[order[i]]] = clean(segment, names[order[i]])
+            if any(mapped.values()):
+                return mapped
+
     found = False
     ordered_labels = sorted(
         ((key, labels.get(key, "")) for key in keys if labels.get(key)),

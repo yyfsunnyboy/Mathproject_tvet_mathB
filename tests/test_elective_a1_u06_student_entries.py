@@ -560,3 +560,18 @@ def test_ratio_cube_root_percent_choice(student):
     assert _submit(client,q,{"arc":"2","volume":"24*pi^2"})["correct"] is False
     q=_direct(client,"ex9")
     assert _submit(client,q,{"arc":"1","volume":"24*pi^2"})["correct"] is True
+
+@pytest.mark.parametrize("recognized,expected",[
+    (r"(1)\ 10.4\%,\ (2)\ k = 2,\ (3)\ \text{Gini} = \frac{14}{45}", True),
+    (r"(1)\ 10.5% \\ (2)\ k = 2 \\ (3)\ \text{Gini} = \frac{14}{45}", False),
+    (r"(1)\ 10.4\% \\ (3)\ \text{Gini} = \frac{14}{45}", False),
+])
+def test_real_ocr_numbered_gini_mapping(student,recognized,expected):
+    from core.handwriting_ai_check import HandwritingCheckContext, normalize_multi_part_handwriting_answer
+    from agent_domains_candidate.elective_a1_u06_integral_applications.checkers import grade_details
+    _app,client,_uid=student
+    question=_stored(_direct(client,"adv12"))
+    ctx=HandwritingCheckContext(question_uid=str(question["question_uid"]),skill_id=question["skill_id"],question_text=question["question_text"],problem_type_id=question["problem_type_id"],answer_contract=question["answer_contract"],checker=question.get("checker_key",""))
+    mapped=normalize_multi_part_handwriting_answer(recognized,ctx)
+    assert grade_details(question,mapped)[0] is expected,(recognized,mapped)
+    if "(2)" not in recognized: assert not mapped.get("k")
