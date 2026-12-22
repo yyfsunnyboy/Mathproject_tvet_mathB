@@ -10,7 +10,7 @@ from core.ai_analyzer import _handwriting_transcription_value
 from core.domain.promoted.math3a_u10_linear_systems.candidates import source_contracts as u10
 from core.math3a_external_qa_runtime_adapter import _candidate_checker, adapt_question
 
-check_exclusion_set = _candidate_checker("u10").check_exclusion_set
+check_exclusion_set = _candidate_checker("u10", inspection=True).check_exclusion_set
 from core.gencode.resources.rational_display import sanitize_trivial_vector_coefficients
 from core.practice_keyboard_shortcuts import keyboard_shortcut_groups
 from core.practice_type_mastery import normalize_type_id

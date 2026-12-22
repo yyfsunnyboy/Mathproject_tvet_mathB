@@ -9,7 +9,7 @@ from core.domain.promoted.math3a_u05_exponential_functions.candidates import sou
 from core.math3a_external_qa_runtime_adapter import _candidate_checker, adapt_question
 from core.practice_student_payload import student_question_payload
 
-_u05_candidate = _candidate_checker("u05")
+_u05_candidate = _candidate_checker("u05", inspection=True)
 ParseError = _u05_candidate.ParseError
 exponential_function_equal = _u05_candidate.exponential_function_equal
 from core.domain.promoted.math3a_u06_logarithms.candidates import source_contracts as u06
