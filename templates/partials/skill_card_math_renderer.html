@@ -19,6 +19,12 @@
         padding: 0.2em 0;
         vertical-align: middle;
     }
+    .skill-card[data-skill-id="gh_CrossProductOfSpaceVectors"] .skill-card-description mjx-container[display="true"] {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        margin: 0.25em 0;
+    }
 </style>
 <script>
     (function () {
@@ -95,6 +101,19 @@
                         return false;
                     }
                     var formatted = formatDescription(original);
+                    if (element.closest('.skill-card[data-skill-id="gh_CrossProductOfSpaceVectors"]')) {
+                        // Put the long cross-product definition on separate lines so every component stays visible.
+                        formatted = formatted.replace(
+                            /(?:\\\(|\$)\s*((?:\\vec|\\overrightarrow)\s*\{?\s*a\s*\}?\s*\\times\s*(?:\\vec|\\overrightarrow)\s*\{?\s*b\s*\}?\s*=\s*)\(([^()]*)\)\s*(?:\\\)|\$)/,
+                            function (_match, prefix, components) {
+                                var parts = components.split(',');
+                                if (parts.length !== 3) return _match;
+                                return '\\[\\begin{aligned}' + prefix + '(& ' + parts[0].trim()
+                                    + ',\\\\& ' + parts[1].trim() + ',\\\\& ' + parts[2].trim()
+                                    + ')\\end{aligned}\\]';
+                            }
+                        );
+                    }
                     if (element.querySelector('mjx-container') && window.MathJax && window.MathJax.typesetClear) {
                         try { window.MathJax.typesetClear([element]); } catch (e) { /* ignore */ }
                     }

@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u10-linear-keys-22"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-m4a-batch3-23"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -2315,7 +2315,7 @@
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=math2-readable-polar-3"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-11-m4a-u09-status-first"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-13-m4a-batch3-labels"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-b1-steps-20261217"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
@@ -4183,7 +4183,9 @@ span[style*="粗細"],
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)
                     || (isMath3AU03ScratchpadFigure(payload)
                         && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
-                        && (payload.answer_contract?.parts || []).some(part => part.checker === 'angle_set_checker'))));
+                        && (payload.answer_contract?.parts || []).some(part => part.checker === 'angle_set_checker'))
+                    || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload)
+                    || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload)));
             }
             const polar = layer.polarReadingVisual?.(payload);
             const u08Panels = (isMath3AU08WritableGivenFigure(payload) || isMath4AU01WritableGivenFigure(payload) || isMath4AU02WritableGivenFigure(payload) || isMath4AU03WritableGivenFigure(payload) || isMath4AU04WritableGivenFigure(payload) || isMath4AU05WritableGivenFigure(payload) || isMath4AU06WritableGivenFigure(payload) || isMath4AU07WritableGivenFigure(payload) || isMath4AU08WritableGivenFigure(payload) || isMath4AU10WritableGivenFigure(payload)) && Array.isArray(payload.figure_media)
@@ -5638,6 +5640,10 @@ span[style*="粗細"],
                 } else if (celebrationKind === 'chapter') {
                     titleEl.textContent = '太棒了！你完成這一章了！🎉';
                     bodyEl.textContent = '你已經完成本章所有需要練習的技能，每一次努力都讓你更進步！';
+                } else if (String(PAGE_SKILL_ID || '').startsWith('gh_')
+                        || String(data.skill_id || '').startsWith('gh_')) {
+                    titleEl.textContent = '太棒了！你完成這個技能了！🎉';
+                    bodyEl.textContent = '你已成功掌握這個技能的所有題型，每一次努力都讓你更進步！';
                 } else {
                     titleEl.textContent = '太棒了！你完成這個單元了！🎉';
                     bodyEl.textContent = '你已成功掌握本單元所有題型，每一次努力都讓你更進步！';
@@ -6943,10 +6949,12 @@ span[style*="粗細"],
         function math3ALiteralNativeChoicePart(payload) {
             if ((!isMath3AU04NativeChoice(payload) && !isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
                     && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload) && !isVerifiedMath3AU09Payload(payload)
-                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload))
+                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU01Payload(payload) && !isVerifiedMath4AU02Payload(payload) && !isVerifiedMath4AU03Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
-            return parts?.length === 1 && ['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
+            return parts?.length === 1 && (['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
+                || (isVerifiedMath4AU04Payload(payload) && parts[0]?.checker === 'classification'
+                    && Array.isArray(parts[0].choices) && parts[0].choices.length > 0))
                 ? parts[0] : null;
         }
 
@@ -7122,7 +7130,10 @@ span[style*="粗細"],
                 if (!input) return;
                 const cell = input.closest('td') || input.closest('.table-fill-fallback-row');
                 const canCorrectFrequency = getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction';
-                input.disabled = !canCorrectFrequency || row.correct === true;
+                const canCorrectMath4ATable = ['m4a_u05_coordinate_plane_table', 'm4a_u08_equations_and_augmented_matrix_conversion']
+                    .includes(String((currentQuestion || {}).problem_type_id || ''));
+                // Keep correct cells unchanged and leave incorrect or missing cells editable.
+                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable) || row.correct === true;
                 input.classList.remove('table-fill-correct', 'table-fill-incorrect', 'table-fill-missing');
                 if (cell) {
                     cell.classList.remove('table-fill-cell-correct', 'table-fill-cell-incorrect', 'table-fill-cell-missing');
@@ -7223,7 +7234,9 @@ span[style*="粗細"],
             });
             const named = Array.from(byPart.entries()).filter(([label]) => label);
             if (named.length > 1 || (named.length === 1 && named[0][1].length > 1)) {
-                return named.map(([label, fields]) => ({ label, fields }));
+                // Fields without a group label, such as the area of the scaled square,
+                // still belong to the answer and must keep their own input.
+                return Array.from(byPart.entries()).map(([label, fields]) => ({ label, fields }));
             }
             return [{ label: '', fields: subqs }];
         }
@@ -7257,6 +7270,11 @@ span[style*="粗細"],
             let input;
             if (useSelect) {
                 input = document.createElement('select');
+                if (choices.some((item) => item && typeof item === 'object'
+                    && /^[①②③④⑤⑥⑦⑧⑨⑩]$/.test(String(item.label || '')))) {
+                    // Keep numbered option text, including fractions, as plain text.
+                    input.classList.add('tex2jax_ignore');
+                }
                 const blank = document.createElement('option');
                 blank.value = '';
                 blank.textContent = '請選擇';
@@ -8995,6 +9013,12 @@ span[style*="粗細"],
                 button.className = 'choice-option';
                 if (multiSelect) button.setAttribute('aria-pressed', 'false');
                 if (literalPart?.checker === 'true_false') button.textContent = rawText;
+                else if (literalPart && /^[1-9]$/.test(label) && rawText.replace(/\s/g, '') === `(${label})`) {
+                    button.innerHTML = `<span class="choice-text">${escapeHtml(rawText)}</span>`;
+                }
+                else if (literalPart?.checker === 'classification' && label === rawText) {
+                    button.innerHTML = `<span class="choice-text">${escapeHtml(rawText)}</span>`;
+                }
                 else if (literalPart && /^[1-9]$/.test(label)) {
                     button.innerHTML = `<span class="choice-label">(${label})</span><span class="choice-text">${escapeHtml(rawText)}</span>`;
                 } else button.innerHTML = renderChoiceText(`(${label}) ${rawText}`, idx, skillId);
@@ -10274,6 +10298,23 @@ span[style*="粗細"],
             resultDisplay.textContent = gradeMessage;
             resultDisplay.className = grade.correct ? 'correct' : 'incorrect';
             updateStreak(grade.correct === true, grade.consecutive_correct, grade.pass_target, grade.progress_mode);
+            if (/^m4a_u(?:09|10)_/.test(String(cq.problem_type_id || ''))
+                && handwritingAnswer && typeof handwritingAnswer === 'object' && !Array.isArray(handwritingAnswer)
+                && recognition.process_correct !== false
+                && recognition.completion_state !== 'needs_process_revision') {
+                // Fill only after the existing checker and the process check have run.
+                Object.entries(handwritingAnswer).forEach(([key, value]) => {
+                    const field = document.getElementById('multi-part-input-' + key);
+                    if (!field || field.disabled || field.value || value == null || typeof value === 'object') return;
+                    const text = String(value).trim();
+                    if (!text) return;
+                    field.value = text;
+                    const mathField = field.closest('.ml-field-wrap')?.querySelector('math-field')
+                        || document.querySelector(`math-field[data-field-key="${key}"]`);
+                    if (mathField && typeof mathField.setValue === 'function') mathField.setValue(text);
+                    field.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+            }
             if (grade.correct === true) {
                 consecutiveWrongs = 0;
                 clearTutorPromptSuggestions();
@@ -10988,6 +11029,39 @@ span[style*="粗細"],
     }, true);
 </script>
 {% endif %}
+<script>
+(() => {
+    const isMath4AQuestion = () => {
+        const question = typeof currentQuestion !== 'undefined' ? currentQuestion : window.currentQuestion;
+        return /^m4a_u0[1-4]_/.test(String(question?.problem_type_id || ''));
+    };
+    const closeKeyboardForDropdownOnlyQuestion = () => {
+        if (!isMath4AQuestion() || !window.PracticeMathLive?.closeDrawer) return;
+        const container = document.getElementById('subquestions-container');
+        const selects = [...(container?.querySelectorAll('select.multi-part-input') || [])]
+            .filter(select => !select.disabled && select.getClientRects().length > 0);
+        const mathInputs = [...(container?.querySelectorAll('input.multi-part-input, input.table-fill-input') || [])]
+            .filter(input => !input.disabled && input.type !== 'hidden');
+        const single = document.getElementById('answer-input');
+        const singleVisible = single && !single.disabled && single.style.display !== 'none'
+            && !single.classList.contains('ml-source-hidden') && single.getClientRects().length > 0
+            && container && container.style.display === 'none';
+        if (selects.length > 0 && mathInputs.length === 0 && !singleVisible) window.PracticeMathLive.closeDrawer();
+    };
+    const closeWhenDropdownUsed = event => {
+        if (isMath4AQuestion() && event.target?.closest?.('select.multi-part-input')) {
+            window.PracticeMathLive?.closeDrawer?.();
+        }
+    };
+    document.addEventListener('focusin', closeWhenDropdownUsed, true);
+    document.addEventListener('pointerdown', closeWhenDropdownUsed, true);
+    const container = document.getElementById('subquestions-container');
+    if (container) {
+        new MutationObserver(() => requestAnimationFrame(closeKeyboardForDropdownOnlyQuestion))
+            .observe(container, { childList: true, subtree: true });
+    }
+})();
+</script>
 </body>
 
 </html>

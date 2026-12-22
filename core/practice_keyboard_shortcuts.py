@@ -224,19 +224,26 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     if str(question.get("problem_type_id") or "").startswith("m4a_u10_"):
         from core.math4a_u10_candidate_runtime import is_verified_question
 
-        if not is_verified_question(question):
+        chapter_item = str(question.get("problem_type_id") or "").startswith("m4a_u10_assessment_")
+        if not chapter_item and not is_verified_question(question):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if not p.get("choices") and p.get("checker") not in
                  {"single_choice", "multi_choice", "true_false", "yes_no", "choice", "classification"}]
         if not parts:
             return []
-        # First keypad page: radical, fraction slash, minus, parentheses and angle.
-        return ["m4a_u10_transform"]
+        # First keypad page: radical, fraction slash, minus, parentheses, angle, x and y.
+        groups = ["m4a_u10_transform"]
+        if any(p.get("role") != "matrix_cell" and not p.get("role") == "coordinate" for p in parts) and any(
+            "矩陣" in str(p.get("label") or "") for p in parts
+        ):
+            groups.insert(0, "m4a_matrix_template")
+        return groups
     if str(question.get("problem_type_id") or "").startswith("m4a_u09_"):
         from core.math4a_u09_candidate_runtime import is_verified_question
 
-        if not is_verified_question(question):
+        chapter_item = str(question.get("problem_type_id") or "").startswith("m4a_u09_assessment_")
+        if not chapter_item and not is_verified_question(question):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if not p.get("choices") and p.get("checker") not in
@@ -244,7 +251,14 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if not parts:
             return []
         # First keypad page: digits, minus, fraction slash, identity I, power and parentheses.
-        return ["m4a_u09_matrix"]
+        groups = ["m4a_u09_matrix"]
+        # Matrix answers entered as separate cells do not need a matrix template key.
+        if not any(p.get("role") == "matrix_cell" for p in parts) and any(
+            re.search(r"A\s*(?:\^|\u2074|\u00b2|\u00b3|\u207b)|矩陣", str(p.get("label") or ""))
+            for p in parts
+        ):
+            groups.insert(0, "m4a_matrix_template")
+        return groups
     if str(question.get("problem_type_id") or "").startswith("m4a_u07_"):
         from core.math4a_u07_candidate_runtime import is_verified_question
 

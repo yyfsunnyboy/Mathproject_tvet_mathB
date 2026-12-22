@@ -116,6 +116,7 @@ def normalize_suggested_questions(
 
     for item in proposed if isinstance(proposed, list) else []:
         value = re.sub(r"\s+", " ", str(item or "")).strip()[:120]
+        value = value.replace("「「", "「").replace("」」", "」").replace("」可以」", "」可以")
         generic = value.startswith(("問題1", "問題2", "問題3")) or any(
             marker in value for marker in ("【觀察】", "【聯想】", "【執行】")
         )
@@ -137,7 +138,7 @@ def normalize_suggested_questions(
     work_lines = lines_of(student_work)
     latest_work = work_lines[-1][:32] if work_lines else ""
     reply_lines = lines_of(ai_reply)
-    hint = reply_lines[-1][:32] if reply_lines else ""
+    hint = reply_lines[-1][:32].strip("「」 ") if reply_lines else ""
     if latest_work and not contains_answer(latest_work):
         check_question = f"我寫的「{latest_work}」對嗎？下一步要算什麼？"
     else:

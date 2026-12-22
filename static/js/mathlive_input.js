@@ -311,7 +311,10 @@
         linear_system: [...literalKeys('x', 'y', 't', 's', '=', '-', '/', '+', ','),
             namedKey('∅', '\\emptyset', '∅')],
         m4a_u08_system: literalKeys('x', 'y', 'z', 't', '/', '-', '=', '+'),
-        m4a_u09_matrix: literalKeys('-', '/', 'I', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '^', '(', ')', '+', '[', ']', ','),
+        m4a_matrix_template: [
+            { label: '2×2 矩陣', latex: '\\begin{bmatrix}#0&#?\\\\#?&#?\\end{bmatrix}', plain: '[[,],[]]', plainCaret: 2, title: '插入 2×2 矩陣' },
+        ],
+        m4a_u09_matrix: literalKeys('-', '/', 'I', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '^', '(', ')', '+', '[', ']', ',', 'x', 'y'),
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -373,6 +376,7 @@
         }
         if (Array.isArray(groups) && groups.includes('m4a_u09_matrix')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_u10_transform')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();
         for (const group of groups) {
@@ -859,6 +863,20 @@
                 paneBounds?.bottom ?? window.innerHeight) - 12;
             if (bottom <= top || !field.height) return;
             let visibleField = field;
+            const matrix = control.closest?.('.m4a-u09-matrix');
+            if (matrix) {
+                const bounds = matrix.getBoundingClientRect();
+                if (bounds.height && bounds.height <= bottom - top) {
+                    visibleField = { top: bounds.top, bottom: bounds.bottom };
+                }
+                const submit = pane?.querySelector('#submit-button')?.getBoundingClientRect();
+                if (submit?.height && submit.bottom > visibleField.bottom) {
+                    const combinedTop = Math.min(visibleField.top, submit.top);
+                    if (submit.bottom - combinedTop <= bottom - top) {
+                        visibleField = { top: combinedTop, bottom: submit.bottom };
+                    }
+                }
+            }
             if (pane?.classList.contains('math2-chapter-layout')) {
                 const submit = pane.querySelector('#submit-button')?.getBoundingClientRect();
                 if (submit?.height) {

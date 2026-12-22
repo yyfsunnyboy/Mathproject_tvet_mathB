@@ -100,7 +100,9 @@
         });
         const named = Array.from(byPart.entries()).filter(([label]) => label);
         if (named.length > 1 || (named.length === 1 && named[0][1].length > 1)) {
-            return named.map(([label, fields]) => ({ label, fields }));
+            // Fields without a group label, such as the area of the scaled square,
+            // still belong to the answer and must keep their own input.
+            return Array.from(byPart.entries()).map(([label, fields]) => ({ label, fields }));
         }
         return [{ label: "", fields: subqs }];
     }
@@ -315,6 +317,11 @@
         let input;
         if (useSelect) {
             input = document.createElement("select");
+            if (choices.some((item) => item && typeof item === "object"
+                && /^[①②③④⑤⑥⑦⑧⑨⑩]$/.test(String(item.label || "")))) {
+                // Keep numbered option text, including fractions, as plain text.
+                input.classList.add("tex2jax_ignore");
+            }
             const blank = document.createElement("option");
             blank.value = "";
             blank.textContent = "請選擇";
@@ -482,6 +489,7 @@
             const grid = document.createElement("div");
             grid.className = "m4a-u09-matrix-grid";
             grid.style.gridTemplateColumns = `repeat(${cols}, minmax(3.4rem, 1fr))`;
+            grid.style.setProperty("--m4a-matrix-cols", String(cols));
             const ordered = cells.slice().sort((a, b) => (a.matrix_row - b.matrix_row) || (a.matrix_col - b.matrix_col));
             ordered.forEach((cell) => {
                 const input = inputs[cells.indexOf(cell)];
@@ -500,6 +508,22 @@
             wrap.append(caption, frame);
             firstRow.parentNode.insertBefore(wrap, firstRow);
             inputRows.forEach(row => row?.remove());
+            const groupLabel = wrap.closest(".multi-part-group")?.querySelector(":scope > .multi-part-group-label");
+            if (groupLabel) {
+                const text = groupLabel.textContent.trim();
+                const marker = text.match(/^\(\d+\)/)?.[0] || "";
+                const name = text.replace(/^\(\d+\)\s*/, "").trim();
+                // The matrix caption already names the matrix, so the group keeps only its subquestion number.
+                if (name && (name === label || name === group)) {
+                    groupLabel.textContent = marker;
+                    if (!marker) groupLabel.hidden = true;
+                }
+                const captionMarker = label.match(/^\(\d+\)/)?.[0] || "";
+                if (marker && captionMarker === marker) {
+                    // The group label already shows the subquestion number.
+                    caption.textContent = `${label.slice(captionMarker.length).trim()} =（${rows}×${cols}）`;
+                }
+            }
         });
         parts.filter((part) => part.role === "status" && part.availability_group).forEach((part) => {
             const select = container.querySelector(`select.multi-part-input[data-field-key="${part.key}"]`);

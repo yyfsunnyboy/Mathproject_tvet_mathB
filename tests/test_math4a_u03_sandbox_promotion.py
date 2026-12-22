@@ -17,7 +17,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT = ROOT / "instance/u03_verified_source/verified-stage1.json"
-U09_SNAPSHOT = ROOT / "instance/u09_verified_source/verified-stage1.json"
+U09_SNAPSHOT = ROOT / "instance/math3a_stage1/u09_verified_source/verified-stage1.json"
 REGISTRY = ROOT / "configs/gencode_promoted_capabilities.json"
 DOMAIN = "general_high.math4a_space_vector_operations"
 U09_DOMAIN = "general_high.math3a_vector_operations"

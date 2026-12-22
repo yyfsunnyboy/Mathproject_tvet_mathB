@@ -859,6 +859,85 @@ def _math2_sequence_grouped_answers(value, keys, ctx):
     return mapped
 
 
+def _matrix_cell_groups(ctx: HandwritingCheckContext) -> list[list[dict[str, Any]]]:
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    parts = contract.get("parts") if isinstance(contract.get("parts"), list) else []
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for part in parts:
+        if isinstance(part, dict) and part.get("role") == "matrix_cell" and part.get("matrix_group"):
+            groups.setdefault(str(part["matrix_group"]), []).append(part)
+    return list(groups.values())
+
+
+def _parse_matrix_transcription(text: str) -> list[list[list[str]]]:
+    """Return every matrix written as nested brackets or a LaTeX matrix environment."""
+    matrices: list[list[list[str]]] = []
+    latex = re.compile(
+        r"\\begin\{(?:bmatrix|pmatrix|matrix|array|vmatrix)\}(?:\{[^{}]*\})?(.*?)\\end\{(?:bmatrix|pmatrix|matrix|array|vmatrix)\}",
+        re.DOTALL,
+    )
+    for match in latex.finditer(text):
+        body = match.group(1).replace(r"\hline", "")
+        rows = [row for row in re.split(r"\\\\", body) if row.strip()]
+        matrices.append([[cell.strip() for cell in row.split("&")] for row in rows])
+    if matrices:
+        return matrices
+    nested = re.compile(r"\[\s*(\[[^\[\]]*\](?:\s*,\s*\[[^\[\]]*\])*)\s*\]")
+    for match in nested.finditer(text):
+        rows = re.findall(r"\[([^\[\]]*)\]", match.group(1))
+        matrices.append([[cell.strip() for cell in row.split(",")] for row in rows])
+    return matrices
+
+
+def _map_single_matrix_handwriting(value: Any, ctx: HandwritingCheckContext) -> dict[str, str] | None:
+    """Map one written matrix onto its cells without requiring (1), (2) labels."""
+    if not str(ctx.problem_type_id or "").startswith(("m4a_u09_", "m4a_u10_")):
+        return None
+    groups = _matrix_cell_groups(ctx)
+    if len(groups) != 1:
+        return None
+    cells = groups[0]
+    contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
+    parts = [p for p in contract.get("parts") or [] if isinstance(p, dict)]
+    if len(parts) != len(cells):
+        # Other answer fields need their own labels; do not guess them.
+        return None
+    try:
+        rows = int(cells[0].get("matrix_rows"))
+        cols = int(cells[0].get("matrix_cols"))
+    except (TypeError, ValueError):
+        return None
+    if rows * cols != len(cells):
+        return None
+
+    matrix: list[list[Any]] | None = None
+    if isinstance(value, (list, tuple)) and value and all(isinstance(row, (list, tuple)) for row in value):
+        matrix = [list(row) for row in value]
+    elif isinstance(value, dict):
+        keys = [str(cell.get("key") or "") for cell in cells]
+        if all(key in value for key in keys):
+            return {key: _clean_text(value[key]) for key in keys}
+        return None
+    else:
+        found = _parse_matrix_transcription(_clean_text(value))
+        if len(found) == 1:
+            matrix = found[0]
+        elif len(found) > 1:
+            # Several matrices can be intermediate calculations. Only the last
+            # one is a candidate final answer when it has the required shape.
+            matrix = found[-1]
+    if matrix is None:
+        return None
+    if len(matrix) != rows or any(len(row) != cols for row in matrix):
+        return {str(cell.get("key")): "" for cell in cells}
+    by_position = {(int(cell["matrix_row"]), int(cell["matrix_col"])): str(cell["key"]) for cell in cells}
+    mapped = {}
+    for r, row in enumerate(matrix, start=1):
+        for c, cell_value in enumerate(row, start=1):
+            mapped[by_position[(r, c)]] = _clean_text(cell_value)
+    return mapped
+
+
 def normalize_multi_part_handwriting_answer(
     value: Any,
     ctx: HandwritingCheckContext,
@@ -866,6 +945,9 @@ def normalize_multi_part_handwriting_answer(
     allow_unmarked_lines: bool = True,
 ) -> Any:
     """Map a fresh numbered transcription onto the current contract's part keys."""
+    matrix_mapped = _map_single_matrix_handwriting(value, ctx)
+    if matrix_mapped is not None:
+        return matrix_mapped
     keys = _multi_part_keys(ctx)
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     is_multi_part = (
@@ -1348,6 +1430,7 @@ def build_handwriting_check_response(
         or ctx.verified_math3a_u04_grader is not None or ctx.verified_math3a_u05_grader is not None
         or ctx.verified_math3a_u06_grader is not None or ctx.verified_math3a_u07_grader is not None
         or ctx.verified_math3a_u08_grader is not None or ctx.verified_math3a_u09_grader is not None or ctx.verified_math3a_u10_grader is not None
+        or str(ctx.problem_type_id or "").startswith(("m4a_u09_", "m4a_u10_"))
     )
     if (
         str(ctx.skill_id).startswith("vh_數學B4_") or math3a_process_guard
@@ -1423,6 +1506,24 @@ def build_handwriting_check_response(
             if is_qr_question
             else "已辨識到你的作答，但無法自動對應到各小題；請在畫布上標註 (1)、(2) 題號後再按一次「AI檢查」。"
         )
+        if (
+            len(_matrix_cell_groups(ctx)) == 1
+            and str(ctx.problem_type_id or "").startswith(("m4a_u09_", "m4a_u10_"))
+            and len(_matrix_cell_groups(ctx)[0]) == len(multi_part_keys)
+        ):
+            unmapped_feedback = "已辨識到手寫內容，但矩陣的列數、行數或元素還無法完整對應到答案格。請把完整矩陣寫清楚，再按一次「AI檢查」。這次尚未判分。"
+            return {
+                **normalized,
+                "completion_state": "recognition_uncertain",
+                "is_correct": False,
+                "final_answer_correct": None,
+                "process_correct": None,
+                "error_type": "recognition_uncertain",
+                "feedback": unmapped_feedback,
+                "should_record_attempt": False,
+                "is_blank": False,
+                "vision_invoked": True,
+            }
         return {
             **normalized,
             "completion_state": "in_progress",

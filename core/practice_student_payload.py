@@ -296,7 +296,22 @@ def _m4a_u04_determinant_fields(out: dict[str, Any], source: dict[str, Any]) -> 
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
     out["handwriting_allowed"] = True
+    _m4a_circled_option_text(out)
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            # A line-break command immediately before the closing delimiter is invalid inline LaTeX.
+            out[key] = out[key].replace(r",\\)", r",\)")
     parts = (out.get("answer_contract") or {}).get("parts") or []
+    if len(parts) == 1 and parts[0].get("checker") == "classification":
+        choices = [
+            {"label": name, "value": name, "text": name}
+            for name in ("等腰三角形", "直角三角形", "正三角形", "鈍角三角形")
+        ]
+        parts[0]["choices"] = choices
+        parts[0]["input_type"] = "single_choice"
+        out["choices"] = choices
+        out["answer_type"] = "single_choice"
+        out["presentation_mode"] = "single_choice"
     if len(parts) == 1 and parts[0].get("checker") in {"true_false", "choice", "multi_choice"} and parts[0].get("choices"):
         out["choices"] = parts[0]["choices"]
         if parts[0].get("checker") == "multi_choice":
@@ -337,6 +352,11 @@ def _m4a_u05_plane_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     parts = (out.get("answer_contract") or {}).get("parts") or []
     if len(parts) == 1 and parts[0].get("checker") == "true_false" and parts[0].get("choices"):
         out["choices"] = parts[0]["choices"]
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            # Word spacing commands between inline formulas are not rendered as math.
+            out[key] = re.sub(r"\\\)\s*,\s*\\\s+(?=\\\()", r"\\), ", out[key])
+    _m4a_angle_rounding_instruction(out, parts, str(source.get("problem_type_id") or ""))
 
 
 def _m4a_u06_plane_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -381,6 +401,23 @@ def _m4a_u07_probability_fields(out: dict[str, Any], source: dict[str, Any]) -> 
 
     if not is_verified_question(source):
         return
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str) and "人兩者都會" in out[key]:
+            text = out[key]
+            # Match the verb used by each activity; ability questions keep 「兩者都會」.
+            phrase = "兩者都會"
+            for marker, replacement in (
+                ("訂購", "兩者都訂購"),
+                ("購買", "兩者都購買"),
+                ("參加", "兩者都參加"),
+                ("選修", "兩者都選修"),
+                ("搭公車", "兩者都搭乘"),
+                ("喜歡", "兩者都喜歡"),
+            ):
+                if marker in text:
+                    phrase = replacement
+                    break
+            out[key] = text.replace("人兩者都會", "人" + phrase)
     figures = source.get("figure_media")
     if isinstance(figures, list):
         out["figure_media"] = [
@@ -457,6 +494,13 @@ def _m4a_u08_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
         for part in parts:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
                 part["input_type"] = "select"
+            if part.get("checker") == "case_text" and part.get("key") == "other":
+                # Chinese solution cases are selected from a menu instead of typed in a math field.
+                part["choices"] = [
+                    {"label": name, "value": name, "text": name}
+                    for name in ("無解", "沒有解", "恰有一組解", "無限多組解")
+                ]
+                part["input_type"] = "select"
 
 def _m4a_u10_transform_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if not str(source.get("problem_type_id") or "").startswith("m4a_u10_"):
@@ -495,6 +539,7 @@ def _m4a_u10_transform_fields(out: dict[str, Any], source: dict[str, Any]) -> No
         for part in parts:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
                 part["input_type"] = "select"
+    _m4a_matrix_display(out)
 
 
 def _m4a_u09_matrix_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -529,6 +574,94 @@ def _m4a_u09_matrix_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
         for part in parts:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
                 part["input_type"] = "select"
+    _m4a_matrix_display(out)
+
+
+def _m4a_unwrap_nested_math(text: str) -> str:
+    """Drop inline math delimiters that occur inside another inline math span."""
+    result: list[str] = []
+    depth = 0
+    index = 0
+    while index < len(text):
+        if text.startswith(r"\(", index):
+            if depth == 0:
+                result.append(r"\(")
+            depth += 1
+            index += 2
+            continue
+        if text.startswith(r"\)", index) and depth > 0:
+            depth -= 1
+            if depth == 0:
+                result.append(r"\)")
+            index += 2
+            continue
+        result.append(text[index])
+        index += 1
+    return "".join(result)
+
+
+def _m4a_matrix_display(out: dict[str, Any]) -> None:
+    """Student-facing text and labels for Math4A matrix questions. Grading keys stay unchanged."""
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            text = _m4a_unwrap_nested_math(out[key])
+            # A coefficient of 1 is written implicitly, as in the textbook.
+            text = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", text)
+            out[key] = text
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    for part in parts:
+        if not isinstance(part, dict):
+            continue
+        group = str(part.get("group_label") or "").strip()
+        label = str(part.get("label") or "")
+        if group and label:
+            group_name = re.sub(r"^\(\d+\)\s*", "", group).strip()
+            marker = re.match(r"^\((\d+)\)\s*", group)
+            label_marker = re.match(r"^\((\d+)\)\s*", label)
+            if marker and label_marker and marker.group(1) == label_marker.group(1):
+                label = label[label_marker.end():]
+            if group_name and label.startswith(group_name):
+                rest = label[len(group_name):]
+                if rest == "" or rest[0].isspace() or rest.lstrip().startswith(("的", "=")):
+                    label = rest.lstrip()
+            if group:
+                # "u 的 x 坐標" under the group "u" reads as "x 坐標".
+                label = re.sub(r"^的\s*", "", label)
+            part["label"] = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", label)
+        choices = part.get("choices")
+        if isinstance(choices, list):
+            numbered = []
+            for choice in choices:
+                if isinstance(choice, dict) and re.fullmatch(r"[①②③④⑤⑥⑦⑧⑨⑩]", str(choice.get("label") or "")):
+                    choice = dict(choice)
+                    text = str(choice.get("text") or choice.get("value") or "")
+                    # Native dropdown options cannot display rendered math, so
+                    # fractions must remain readable as plain text.
+                    text = re.sub(r"\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", lambda m: f"{m.group(1)}\u2215{m.group(2)}", text)
+                    text = text.replace(r"\(", "").replace(r"\)", "")
+                    text = re.sub(r"\\(?:left|right)\s*", "", text)
+                    text = re.sub(r"\\[,;:! ]", " ", text)
+                    text = text.replace("{", "").replace("}", "")
+                    text = re.sub(r"\s+", " ", text).strip()
+                    if not text.startswith(str(choice["label"])):
+                        text = f"{choice['label']} {text}"
+                    choice["text"] = text
+                numbered.append(choice)
+            part["choices"] = numbered
+    for part in parts:
+        if isinstance(part, dict) and part.get("matrix_label"):
+            part["matrix_label"] = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", str(part["matrix_label"]))
+        if isinstance(part, dict) and part.get("group_label"):
+            part["group_label"] = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", str(part["group_label"]))
+
+
+def _m4a_circled_option_text(out: dict[str, Any]) -> None:
+    """Render Word's circled-number overlay as the textbook's circled numeral."""
+    circled = "①②③④⑤⑥⑦⑧⑨"
+    pattern = re.compile(r"\\\(\s*\\o\\ac\(\s*[○◯〇]\s*,\s*([1-9])\s*\)\s*\\\)")
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            out[key] = pattern.sub(lambda match: circled[int(match.group(1)) - 1], out[key])
 
 
 def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -551,6 +684,7 @@ def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
     if source.get("graded") is False:
         out["graded"] = False
         out["check_mode"] = "ungraded_self_study"
+    _m4a_circled_option_text(out)
     parts = (out.get("answer_contract") or {}).get("parts") or []
     if len(parts) > 1:
         for part in parts:
@@ -558,6 +692,32 @@ def _m4a_u03_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
                 part["input_type"] = "select"
         out.pop("choices", None)
         out.pop("choices_display", None)
+    _m4a_angle_rounding_instruction(out, parts, str(source.get("problem_type_id") or ""))
+
+
+def _m4a_angle_rounding_instruction(out: dict[str, Any], parts: list[Any], source_type: str = "") -> None:
+    """State the calculator and rounding requirement used by the textbook solution."""
+    approximate = any(
+        isinstance(part, dict)
+        and "四捨五入" in str(part.get("label") or "")
+        and "度" in str(part.get("label") or "")
+        for part in parts
+    ) or any(
+        isinstance(part, dict) and part.get("checker") == "degree"
+        and str(source_type).startswith("m4a_u01_")
+        for part in parts
+    )
+    if not approximate:
+        return
+    notice = "角度可使用計算機計算，並請四捨五入到整數位。"
+    for key in ("question_text", "new_question_text"):
+        text = out.get(key)
+        if not isinstance(text, str) or not text.strip() or notice in text or "計算機" in text:
+            continue
+        if "四捨五入" in text:
+            out[key] = text.rstrip() + "\n角度可使用計算機計算。"
+        else:
+            out[key] = text.rstrip() + "\n" + notice
 
 
 def _m4a_u02_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -615,6 +775,7 @@ def _m4a_u01_space_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
                 part["input_type"] = "select"
         out.pop("choices", None)
         out.pop("choices_display", None)
+    _m4a_angle_rounding_instruction(out, parts, str(source.get("problem_type_id") or ""))
 
 
 def _u10_linear_system_fields(out: dict[str, Any], source: dict[str, Any]) -> None:

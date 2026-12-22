@@ -56,3 +56,11 @@ core/domain/promoted/math4a_u09_matrix_operations/** text eol=lf
 # The pattern includes files directly in the package root and in its subdirectories.
 core/domain/promoted/math4a_u10_matrix_applications/** text eol=lf
 agent_domains_candidate/math4a_u10_matrix_applications/** text eol=lf
+
+# Pending Math3A candidate revisions are checked against the exact bytes in their bundles.
+reports/math3a_external_qa_candidate_revisions/** text eol=lf
+
+# Math4A candidate sources are checked for LF bytes.
+agent_domains_candidate/math4a_u06_lines_in_space/** text eol=lf
+agent_domains_candidate/math4a_u07_conditional_probability/** text eol=lf
+agent_domains_candidate/math4a_u08_linear_systems/** text eol=lf

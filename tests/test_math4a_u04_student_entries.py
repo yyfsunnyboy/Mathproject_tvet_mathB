@@ -158,7 +158,7 @@ def _keyboard_symbols(groups):
     source = (ROOT / "static/js/mathlive_input.js").read_text(encoding="utf-8")
     symbols = set()
     for group in groups:
-        match = re.search(rf"^\s*{re.escape(group)}: (.*)$", source, re.MULTILINE)
+        match = re.search(rf"^\s*{re.escape(group)}: (.*(?:\n\s+\.\.\..*)?)", source, re.MULTILINE)
         if match:
             symbols.update(re.findall(r"'(.)'", match.group(1)))
             symbols.update(re.findall(r"label: '\\u([0-9a-fA-F]{4})'", match.group(1)))
