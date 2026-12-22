@@ -2358,12 +2358,12 @@
         ]
       },
       "verified_stems": {
-          "隨堂練習6": {
-            "page": 11,
-            "stem_sha256": "c8364e28800ec013367ac65853fe8beef20cecef3566dd0acae554c0935250fa",
+        "隨堂練習6": {
+          "page": 11,
+          "stem_sha256": "c8364e28800ec013367ac65853fe8beef20cecef3566dd0acae554c0935250fa",
           "reviewed_linked_example": "例題4",
-            "why": "The DOCX question and PDF page 11 (printed 156) agree on the midpoint D, both ordered directed vectors, and all three requested vectors. The question's own triangle is in the existing reviewed PDF region."
-          },
+          "why": "The DOCX question and PDF page 11 (printed 156) agree on the midpoint D, both ordered directed vectors, and all three requested vectors. The question's own triangle is in the existing reviewed PDF region."
+        },
         "隨堂練習16": {
           "page": 24,
           "stem_sha256": "08fa4053dd928b9a8ba883519d644fff378962626df87e551820fddeea04f995",
@@ -6830,6 +6830,401 @@
           "stem_sha256": "f70e630c9cc3afdd861073c40393a3f82fe79ea202ac5815f2ebfd5c818ba47c",
           "why": "已知比例、向量端點及矩陣皆一併保留，無需抽換原圖；對應例題9。",
           "reviewed_linked_example": "例題9"
+        }
+      }
+    },
+    {
+      "id": "elective_a_upper_u01_exact_docx_pdf_source_review_2026_12_22",
+      "pdf_sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+      "docx_sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(上)",
+      "chapter": "單元1 數列的極限與無窮等比級數",
+      "verified_by": "elective_a_upper_u01_docx_pdf_source_audit_2026_12_22",
+      "verified_on": "2026-12-22",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題10": [
+          {
+            "page": 23,
+            "bbox": [
+              165,
+              204,
+              460,
+              310
+            ],
+            "why": "題面圖(a)與圖(b)完整，含頂點、邊長與分圖標示；不含下方解答圖。"
+          }
+        ],
+        "隨堂練習13": [
+          {
+            "page": 24,
+            "bbox": [
+              135,
+              568,
+              505,
+              650
+            ],
+            "why": "題面圖①、圖②、圖③三個分枝線段圖及圖號完整。"
+          }
+        ],
+        "例題11": [
+          {
+            "page": 25,
+            "bbox": [
+              358,
+              434,
+              515,
+              654
+            ],
+            "why": "題面右圖完整，含第一層至第四層標示與省略記號。"
+          }
+        ],
+        "隨堂練習14": [
+          {
+            "page": 27,
+            "bbox": [
+              168,
+              134,
+              452,
+              274
+            ],
+            "why": "題面圖(a)艾薛爾作品與圖(b)幾何模型及分圖標示、頂點標示完整。"
+          }
+        ],
+        "1習題 基礎題7": [
+          {
+            "page": 37,
+            "bbox": [
+              124,
+              358,
+              486,
+              473
+            ],
+            "why": "基礎題7的圖①、圖②、圖③三個塗黑正三角形及圖號完整。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 5,
+          "stem_sha256": "99b060059abb4345d6d02583585871e39ea6978461ddee2a3e296c6d0e208ea2",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 5 頁的題號、題幹、公式與小題。"
+        },
+        "例題2": {
+          "page": 8,
+          "stem_sha256": "37681152918dbe216342a46e24b3ffd1501a61d58c660477626b1b63eee7d2ed",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 8 頁的題號、題幹、公式與小題。"
+        },
+        "隨堂練習1": {
+          "page": 6,
+          "stem_sha256": "e5c2db3c144ddb91cb13d7fa19308869ee2899aa0e9ec59f6b1bbdf3a66d3e3a",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 6 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題1"
+        },
+        "隨堂練習2": {
+          "page": 6,
+          "stem_sha256": "e6e7b8d734414818ed09f622243ffee79fef7a57e681e45972a6f3bcde6f35db",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 6 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": null
+        },
+        "隨堂練習3": {
+          "page": 9,
+          "stem_sha256": "c974f3cfa47ea1ac4fb5579b922e0646c08c50c69a683a8155a490a9f75fc6aa",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 9 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題2"
+        },
+        "1習題 觀念澄清1": {
+          "page": 36,
+          "stem_sha256": "916cfd405747328e416d38eb707dad9b2953aac91b8b983d4bf1632e00b8007c",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n無窮數列 \\(\\left \\langle { -1 } \\right \\rangle\\) 為發散數列。",
+          "skill_id": "gh_LimitOfInfiniteSequences",
+          "classification_reason": "判斷常數數列是否發散，屬於無窮數列的極限。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "1習題 基礎題1": {
+          "page": 36,
+          "stem_sha256": "002faf211485eb574f4b56110ae15a0067be6288022cc37d2a7c2e9993688b78",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_LimitOfInfiniteSequences",
+          "classification_reason": "判斷無窮數列收斂或發散並求極限。"
+        },
+        "例題3": {
+          "page": 10,
+          "stem_sha256": "94c6992af2ba6d3be64354fdaf04a80a5f943bb2b41660815a60b4eb22b77267",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 10 頁的題號、題幹、公式與小題。"
+        },
+        "例題4": {
+          "page": 12,
+          "stem_sha256": "e4020da0698759ccba555e5e3fabd6f40e00c1f5be15a58669a0bbe0cb62f828",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 12 頁的題號、題幹、公式與小題。"
+        },
+        "例題5": {
+          "page": 13,
+          "stem_sha256": "e585becd980e9af7f78b32d5edd53f0ee8fa8a73ec8b0eaf00cfdc8bd279e100",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 13 頁的題號、題幹、公式與小題。"
+        },
+        "例題6": {
+          "page": 14,
+          "stem_sha256": "1b3825ce4b91bc22376d6fde1cdbbe2fb731e1ceeecff591177ac63a669ef181",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 14 頁的題號、題幹、公式與小題。",
+          "detailed_solution_repair": {
+            "text": "因為\\(1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } =\\frac { n\\left ( { n+1 } \\right )\\left ( { 2n+1 } \\right ) } { 6 }\\)，所以\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } } { n ^ { 3 } }=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { n\\left ( { n+1 } \\right )\\left ( { 2n+1 } \\right ) } { 6n ^ { 3 } }\\)\n\\(=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { \\left ( { 1+\\frac { 1 } { n } } \\right )\\left ( { 2+\\frac { 1 } { n } } \\right ) } { 6 }\\)\n\\(=\\frac { 1\\times 2 } { 6 }\\)\\(=\\frac { 1 } { 3 }\\)。\n在例題6中，雖然\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } } { n ^ { 3 } } } \\right )\\)可化成\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 1 ^ { 2 } } { n ^ { 3 } }+\\frac { 2 ^ { 2 } } { n ^ { 3 } }+\\frac { 3 ^ { 2 } } { n ^ { 3 } }+\\cdots +\\frac { n ^ { 2 } } { n ^ { 3 } } } \\right )\\)，\n但是接下來並不能直接使用性質\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { a_{ n } +b_{ n } } \\right )=\\mathop { lim } \\limits_{ n\\to \\infty } a_{ n } +\\mathop { lim } \\limits_{ n\\to \\infty } b_{ n }\\)將其逐一拆開取極限再相加，這是因為隨著n趨向無限大，括號內相加的個數也會趨向無限多個所致。",
+            "previous_sha256": "7178023b2c0d4b400b1709a50bafed3526099831e5fab7c8eff5ac29e7fb9e5c",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 11,
+          "stem_sha256": "3032f6ff0382f7f88cfcc5dd09758dfdf57f385edb9f4c1981371225067ee24f",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 11 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題3"
+        },
+        "隨堂練習5": {
+          "page": 12,
+          "stem_sha256": "1729673e4271786721cdfb5fc52fb0d022af1d63191c31a100b613ceeb077735",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 12 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題4"
+        },
+        "隨堂練習6": {
+          "page": 14,
+          "stem_sha256": "0d940f66b4d73e38cbb2b417d03da7e4cbf4b2f134fecc8f3e03f08f4e71140c",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 14 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題5"
+        },
+        "隨堂練習7": {
+          "page": 15,
+          "stem_sha256": "7d6313d4ff7fc6333f8813de509f5a51d2e3216079744640e406367168edf20f",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 15 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題6"
+        },
+        "1習題 觀念澄清2": {
+          "page": 36,
+          "stem_sha256": "332583edfc5b062e66d739ead6846d48be1e1e508da98b043dc33ed59dfa2cbc",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n無窮數列 \\(\\left \\langle { \\frac { \\left ( { -1 } \\right ) ^ { n } } { n ^ { 2 } } } \\right \\rangle\\) 的極限為0。",
+          "skill_id": "gh_LimitOfInfiniteSequences",
+          "classification_reason": "判斷交錯數列除以 n² 的極限是否為 0，屬於無窮數列的收斂與極限。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "1習題 基礎題2": {
+          "page": 36,
+          "stem_sha256": "4929397b3471e857f07d624fa8cc265b8975898deb1bd7372d817384c350dd72",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+          "classification_reason": "使用極限的和與積運算。"
+        },
+        "1習題 基礎題3": {
+          "page": 36,
+          "stem_sha256": "6cfa5bc6fde13373f88e2714d6fa2054df18992daec162e41d6d798ab558c17e",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+          "classification_reason": "求多項式與指數分式的極限。"
+        },
+        "1習題 基礎題4": {
+          "page": 36,
+          "stem_sha256": "091c31d9334c4965df3566af396c163fd305ab493c23ff6f6103d1fecc46f86e",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+          "classification_reason": "通分合併後求兩個分式差的極限。"
+        },
+        "1習題 進階題9": {
+          "page": 38,
+          "stem_sha256": "c6066fb4c5e8ce3c0188032d010b81879b09a736ae85a0b2a82e8bb1c6e10de2",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 38 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+          "classification_reason": "求和後求分式極限。"
+        },
+        "例題7": {
+          "page": 17,
+          "stem_sha256": "6da1d58019c1451e200de21c0f98412ae4af4a94410a2e5846d87ba69b841385",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 17 頁的題號、題幹、公式與小題。",
+          "detailed_solution_repair": {
+            "text": "利用\\(\\sum\\)的運算性質與級數的和公式，得\n\\(\\sum \\limits_{ k=1 } ^ 10 { k\\left ( { k+2 } \\right ) }=\\sum \\limits_{ k=1 } ^ 10 { \\left ( { k ^ { 2 } +2k } \\right ) }=\\sum \\limits_{ k=1 } ^ 10 { k ^ { 2 } }+2\\sum \\limits_{ k=1 } ^ 10 { k }\\)\n\\(=\\frac { 10\\left ( { 10+1 } \\right )\\left ( { 2\\times 10+1 } \\right ) } { 6 }+2\\times \\frac { 10\\left ( { 10+1 } \\right ) } { 2 }=495\\)。",
+            "previous_sha256": "6598d5c50286ea8efdd9036f7e583bccacd9419bbb7ce0e3c68defda31eac694",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題8": {
+          "page": 21,
+          "stem_sha256": "b9c42373cf8f627900c26890459407c74489730d4b80c2e9e05edaaa29697b6a",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 21 頁的題號、題幹、公式與小題。"
+        },
+        "例題9": {
+          "page": 22,
+          "stem_sha256": "b675604e4f93b0b97fe9d7e51307f7dfe7a5aaa130cbfcdd9187178d0179effb",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 22 頁的題號、題幹、公式與小題。"
+        },
+        "例題10": {
+          "page": 23,
+          "stem_sha256": "b7bfa7fdec9caa285eb1712c8f7c210617662ca5a4d988241650138ee4345fe7",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 23 頁的題號、題幹、公式與小題。",
+          "detailed_solution_repair": {
+            "text": "(1)\t將矩形①, ②, ③, ④各邊邊長標示如右圖。可得\n矩形①的對角線長度為\\(\\sqrt[] { 2 ^ { 2 } +\\left ( { \\sqrt[] { 2 } } \\right ) ^ { 2 } }=\\sqrt[] { 4+2 }=\\sqrt[] { 6 }\\)，\n矩形②的對角線長度為\\(\\sqrt[] { \\left ( { \\sqrt[] { 2 } } \\right ) ^ { 2 } +1 ^ { 2 } }=\\sqrt[] { 2+1 }=\\sqrt[] { 3 }\\)，\n矩形③的對角線長度為\\(\\sqrt[] { 1 ^ { 2 } +\\left ( { \\frac { \\sqrt[] { 2 } } { 2 } } \\right ) ^ { 2 } }=\\sqrt[] { 1+\\frac { 2 } { 4 } }=\\frac { \\sqrt[] { 6 } } { 2 }\\)，\n矩形④的對角線長度為\\(\\sqrt[] { \\left ( { \\frac { \\sqrt[] { 2 } } { 2 } } \\right ) ^ { 2 } +\\left ( { \\frac { 1 } { 2 } } \\right ) ^ { 2 } }=\\frac { \\sqrt[] { 3 } } { 2 }\\)。\n(2)\t解法一\n由(1)可得，這些無窮多個矩形對角線長度的總和為\n\\(\\sqrt[] { 6 }+\\sqrt[] { 3 }+\\frac { \\sqrt[] { 6 } } { 2 }+\\frac { \\sqrt[] { 3 } } { 2 }+\\cdots\\)。\n觀察矩形①, ②, ③, ④的邊長可得矩形ⓝ的邊長皆為矩形ⓝ−1的邊長之\\(\\frac { \\sqrt[] { 2 } } { 2 }\\)倍，因此矩形ⓝ的對角線亦為矩形ⓝ−1的對角線之\\(\\frac { \\sqrt[] { 2 } } { 2 }\\)倍。故此總和為首項\\(a=\\sqrt[] { 6 }\\)，公比\\(r=\\frac { \\sqrt[] { 2 } } { 2 }\\)的無窮等比級數。因為公比r滿足\\(-1 < r < 1\\)，所以其和為\n\\(S=\\frac { a } { 1-r }=\\frac { \\sqrt[] { 6 } } { 1-\\frac { \\sqrt[] { 2 } } { 2 } }=\\frac { 2\\sqrt[] { 3 } } { \\sqrt[] { 2 }-1 }=2\\sqrt[] { 3 }\\left ( { \\sqrt[] { 2 }+1 } \\right )=2\\sqrt[] { 6 }+2\\sqrt[] { 3 }\\)。\n故這些無窮多個矩形對角線長度的總和為\\(2\\sqrt[] { 6 }+2\\sqrt[] { 3 }\\)。\n解法二\n分別觀察編號為奇數與偶數的矩形發現，這些無窮多個編號為奇數與偶數的矩形之對角線長度各自構成一個公比為\\(\\frac { 1 } { 2 }\\)的等比數列。故這些無窮多個矩形對角線長度的總和為\n\\(\\frac { \\sqrt[] { 6 } } { 1-\\frac { 1 } { 2 } }+\\frac { \\sqrt[] { 3 } } { 1-\\frac { 1 } { 2 } }=2\\sqrt[] { 6 }+2\\sqrt[] { 3 }\\)。",
+            "previous_sha256": "af547094389deb0988b29e9a8e27bad2f730a9cae4bbdd149ac3045488e6049a",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題11": {
+          "page": 25,
+          "stem_sha256": "37b86048bf9875d63ed3d6d48ce5477d564c5b9b177b0f0ba051794918b31d92",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 25 頁的題號、題幹、公式與小題。"
+        },
+        "隨堂練習8": {
+          "page": 15,
+          "stem_sha256": "3c87e34617742b0b1bab559cfe469141c6ec7f53e269a6e9a5414ddc697e7eb0",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 15 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": null
+        },
+        "隨堂練習9": {
+          "page": 17,
+          "stem_sha256": "dc35d14402a54e516ce06af21551e7296bc46b26283c58ae7eb701d74e3b9c08",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 17 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題7"
+        },
+        "隨堂練習10": {
+          "page": 18,
+          "stem_sha256": "5e6c1492fd4ca03a247b11348a5ff0452b9a2aef6cae124a1056c820e5b239f7",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 18 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": null
+        },
+        "隨堂練習11": {
+          "page": 21,
+          "stem_sha256": "169f52817c0f7d752ae03ee4c043c22204733dcfd8a90031ed358efadaa36f96",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 21 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題8"
+        },
+        "隨堂練習12": {
+          "page": 22,
+          "stem_sha256": "a789158c2a979087b82bdedf93094ffa27e09fc69989a274b236bf5398903867",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 22 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題9"
+        },
+        "隨堂練習13": {
+          "page": 24,
+          "stem_sha256": "e304a71b52fbd1e2db5d164c31d162339346efda5ee7a3051e0481c1673978c0",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 24 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "取一線段AB，由B點延伸出兩線段 \\(BC_{ 1 }\\) 與 \\(BC_{ 2 }\\)，其長度為 \\({\\overline{ AB }}\\) 的 \\(\\frac { 1 } { 3 }\\)，得到圖①。接著，由圖①的 \\(C_{ 1 }\\) 點與 \\(C_{ 2 }\\) 點分別延伸出兩線段，其長度分別是 \\({\\overline{ BC_{ 1 } }}\\) 與 \\({\\overline{ BC_{ 2 } }}\\) 的 \\(\\frac { 1 } { 3 }\\)，得到圖②。\n重複以上步驟如此繼續下去，可得到圖③, …。設 \\(S_{ n }\\) 為圖 ⓝ 中所有線段長度的總和（例如：\\(S_{ 1 } = {\\overline{ AB }} + {\\overline{ BC_{ 1 } }} + {\\overline{ BC_{ 2 } }}\\)），且 \\({\\overline{ AB }} =1\\)。\n(1)求 \\(S_{ 1 } ,\\ S_{ 2 }\\) 與 \\(S_{ 3 }\\) 的值。\n(2)寫出圖 ⓝ 中所有線段長度的總和，並求當n趨向無限大時其極限。",
+          "reviewed_linked_example": "例題10"
+        },
+        "隨堂練習14": {
+          "page": 27,
+          "stem_sha256": "bc5fc810fb2a9c64df0c8c2e627c0df4c05417b6b149b602dcf284cdcd894b0e",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 27 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題11"
+        },
+        "1習題 觀念澄清3": {
+          "page": 36,
+          "stem_sha256": "7095be2042dd6d7127dc874477dc5842d40f761a31de1fa45ad81ebdb7aa6767",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n無窮等比級數 \\(1+\\left ( { -1 } \\right )+1+\\left ( { -1 } \\right )+\\cdots\\) 的和為 \\(\\frac { 1 } { 1-\\left ( { -1 } \\right ) }=\\frac { 1 } { 2 }\\)。",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "判斷公比為 -1 的無窮等比級數能否套用求和公式。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "1習題 基礎題5": {
+          "page": 37,
+          "stem_sha256": "0a4a8b2c3f04e57dc40ab0a787ad0985be13d06587bb5aabbfe7bdd940fa553d",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 37 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "判斷無窮等比級數收斂或發散並求和。"
+        },
+        "1習題 基礎題6": {
+          "page": 37,
+          "stem_sha256": "61d2f135132c699806e9836288c81b751b7b2a383e1ed2a57eba8e555a399a82",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 37 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "有一無窮等比級數，其第一項為4，第三項為 \\({ \\rm{ 0 } }{ \\rm{ . } } \\bar { \\rm{ 4 } }\\)，求此級數的和。\n（有兩解）",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "由第一項與第三項反求無窮等比級數的和，題目註明有兩解。"
+        },
+        "1習題 基礎題7": {
+          "page": 37,
+          "stem_sha256": "48f1e15942ad59d1ad00d5386c2893068dee375a72a448489ade77781c5564ff",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 37 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "取一個面積為 \\(1\\) 的正三角形，將其等分成四個小的全等正三角形，並將中間的三角形塗黑，得到圖①。接著，再將剩下三個未塗色的小正三角形，分別等分成四個更小的全等正三角形，並將中間的三角形塗黑，得到圖②。\n重複以上步驟如此繼續下去，可得到圖③, …。設 \\(S_{ n }\\) 為圖 ⓝ 中所有塗黑三角形面積的總和。\n(1)\t求 \\(S_{ 1 }\\) 與 \\(S_{ 2 }\\) 的值。\n(2)\t寫出圖 ⓝ 中所有塗黑三角形面積的總和，並求當n趨向無限大時其極限。",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "塗黑正三角形面積構成無窮等比級數。"
+        },
+        "1習題 基礎題8": {
+          "page": 37,
+          "stem_sha256": "f84eb738b37d5a9416e7181f77ec33393fc21386d4f18b09d6f5945a17ff6292",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 37 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "比特幣是以區塊鏈作為技術的加密貨幣，其發行數量的規則為「下一個週期的發行數量為上一個週期的一半」，舉例如下。\n(1)\t第 \\(1\\) 個週期發行 \\(1050\\) 萬顆。\n(2)\t第 \\(2\\) 個週期發行 \\(525\\) 萬顆。\n(3)\t第 \\(3\\) 個週期發行262.5萬顆。\n如果依照以上的規則（無窮地）繼續下去，試求比特幣發行的總數量。",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "比特幣逐期減半的發行總量是無窮等比級數。"
+        },
+        "1習題 進階題10": {
+          "page": 38,
+          "stem_sha256": "038ab93c73813d3b1f098c869afbd3536e26a09df27253165412983e2a3d532b",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 38 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "拆成無窮等比級數求和。"
+        },
+        "1習題 進階題11": {
+          "page": 38,
+          "stem_sha256": "15547be7c1017d15c4cbd63297e7dfe9b8c7a9573566c4e714623d3af7d33ea4",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 38 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+          "classification_reason": "輪流擲骰的獲勝機率形成無窮等比級數。"
+        },
+        "例題12": {
+          "page": 30,
+          "stem_sha256": "76330c5439b778d65a06a8fa533108eff66e0653d56d216fb0db7782c073c0d5",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 30 頁的題號、題幹、公式與小題。"
+        },
+        "例題13": {
+          "page": 31,
+          "stem_sha256": "8745324a7be2ef4bbbb15bcc901278f25f786a11387de8cc2f4d4048c0e522c4",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 31 頁的題號、題幹、公式與小題。"
+        },
+        "隨堂練習15": {
+          "page": 30,
+          "stem_sha256": "5c6876a9c83008c7abb39830be7ce4f3dc0e5d19aa9b0d0db1795ccd78d934b0",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 30 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題12"
+        },
+        "隨堂練習16": {
+          "page": 31,
+          "stem_sha256": "6695299d3fd60d63c69333594d7405ed2049c08eb10986cbf417487bdbf80e5a",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 31 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知對任意正整數n，不等式\n\\(-1\\le \\sin n\\le 1\\)\n恆成立，求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { \\sin n } { n }\\) 的值。",
+          "reviewed_linked_example": "例題13"
+        },
+        "隨堂練習17": {
+          "page": 34,
+          "stem_sha256": "06d37c259e73268993ea78c6df17a2bb7e0cc8094aeb54ce8b15b591c97ce360",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 34 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": null
+        },
+        "1習題 進階題12": {
+          "page": 38,
+          "stem_sha256": "0aa21afe5e6fd35c43841421a2509f9168d038c5aa746b08627b4f331c5b6ce5",
+          "why": "已逐題對照選修數學甲(上)單元1成對 DOCX 與 PDF 第 38 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_SqueezeTheorem",
+          "classification_reason": "由不等式與已知極限求另一數列的極限，使用夾擠。"
         }
       }
     }

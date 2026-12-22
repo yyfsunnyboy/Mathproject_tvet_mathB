@@ -46,6 +46,12 @@ def volume_slug(volume: str) -> str:
     mapped = VOLUME_DIRECTORY_MAP.get(raw)
     if mapped:
         return mapped
+    elective = {
+        "選修數學甲(上)": "elective_math_a_upper",
+        "選修數學甲(下)": "elective_math_a_lower",
+    }.get(raw)
+    if elective:
+        return elective
     m = re.search(r"數學\s*B\s*(\d+)", raw, flags=re.IGNORECASE)
     if m:
         return f"math_B{int(m.group(1))}"
