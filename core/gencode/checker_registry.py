@@ -260,6 +260,12 @@ CHECKER_CAPABILITIES: dict[str, dict[str, Any]] = {
         "equivalence_types": ["elective_a2_u01_verified"],
         "module": "core.domain.promoted.elective_a2_u01_discrete_random_variables.domain",
     },
+    "elective_a2_u02_verified_answer_checker": {
+        "runtime_available": True,
+        "answer_types": ["single_choice", "multi_choice", "multi_part", "short_answer"],
+        "equivalence_types": ["elective_a2_u02_verified"],
+        "module": "core.domain.promoted.elective_a2_u02_binomial_geometric.domain",
+    },
     "math4a_u10_verified_answer_checker": {
         "runtime_available": True,
         "answer_types": ["single_choice", "multi_part", "short_answer"],

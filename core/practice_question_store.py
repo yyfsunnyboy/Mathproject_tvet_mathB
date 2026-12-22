@@ -448,6 +448,22 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
             if data.get("chapter_assessment") and data.get("reference_solution"):
                 solution = data["reference_solution"]
                 stored["chapter_reference_solution"] = list(solution) if isinstance(solution, list) else [str(solution)]
+    if stored["problem_type_id"].startswith("elective_a2_u02_"):
+        from core.elective_a2_u02_candidate_runtime import is_verified_question as is_verified_elective_a2_u02
+
+        if is_verified_elective_a2_u02(data):
+            for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
+                          "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
+                          "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
+                          "part_hints", "generator_mode", "assessment_total_score", "chapter_assessment",
+                          "answer_instruction", "image_base64", "keyboard_groups", "display_answer", "reference_image",
+                          "check_mode", "grading_mode", "drawing_question", "drawing_graded", "source_anchor_id",
+                          "source_anchor_key", "reference_image_origin"):
+                if field in data:
+                    stored[field] = data[field]
+            if data.get("chapter_assessment") and data.get("reference_solution"):
+                solution = data["reference_solution"]
+                stored["chapter_reference_solution"] = list(solution) if isinstance(solution, list) else [str(solution)]
     if stored["problem_type_id"].startswith("m4a_u09_"):
         from core.math4a_u09_candidate_runtime import is_verified_question as is_verified_m4a_u09
 
@@ -730,6 +746,10 @@ def _sync_session_pointers(*, skill_id: str, question_uid: str, stored: dict[str
         from core.elective_a2_u01_candidate_runtime import is_question as is_elective_a2_u01
 
         u10_protected = u10_protected or is_elective_a2_u01(stored)
+    if str(stored.get("problem_type_id") or "").startswith("elective_a2_u02_"):
+        from core.elective_a2_u02_candidate_runtime import is_question as is_elective_a2_u02
+
+        u10_protected = u10_protected or is_elective_a2_u02(stored)
     if (is_u02(stored) or is_u03(stored) or is_u04(stored) or is_u05(stored) or u05_manual
             or is_u06(stored) or is_u07(stored) or u07_manual or u08_scored or u08_manual or u09_protected or u10_protected):
         # The signed Flask cookie is visible to its holder, not encrypted.

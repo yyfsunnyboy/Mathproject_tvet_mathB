@@ -1,0 +1,1105 @@
+{
+  "schema": "elective_a2_u02_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元2 二項分布與幾何分布",
+  "section": "2.二項分布與幾何分布",
+  "stage1_snapshot": {
+    "path": "core/domain/promoted/elective_a2_u02_binomial_geometric/verified-stage1.json",
+    "sha256": "431914916e7e1b1b46c0a989da8dfbdf04762c8082a5e784819cd5adc31df0a9",
+    "row_count": 33,
+    "figure_count": 4,
+    "solution_figure_count": 0
+  },
+  "source": {
+    "docx_sha256": "2c6022da3b6fb8a82f7bd41698a727e4beba817957d290d20f04ddeb43bef5c3",
+    "pdf_sha256": "f96fab68520d546ebe53969b793cc0399f31d2c8bab1972207cd113733c09461"
+  },
+  "source_composition": {
+    "textbook_example": 9,
+    "in_class_practice": 9,
+    "chapter_exercise": 3,
+    "basic_exercise": 7,
+    "advanced_exercise": 5
+  },
+  "skill_names": {
+    "gh_BinomialDistribution": "甲.二項分布",
+    "gh_PropertiesOfBinomialDistribution": "乙.二項分布的性質",
+    "gh_GeometricDistribution": "丙.幾何分布",
+    "gh_PropertiesOfGeometricDistribution": "丁.幾何分布的性質",
+    "gh_HypothesisTesting": "戊.合理性的檢定"
+  },
+  "skills": {
+    "gh_BinomialDistribution": {
+      "basic": {
+        "elective_a2_u02_exact_binomial_events": {
+          "examples": [
+            2102456,
+            2102459
+          ],
+          "operation": "elective_a2_u02_exact_binomial_events",
+          "source_order": 1,
+          "description": "指定次數與全中/全不中機率",
+          "source_keys": [
+            "ex1",
+            "pr1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_001_001",
+            "general_elective_math_a_lower_section_in_class_practice_001_002"
+          ]
+        },
+        "elective_a2_u02_binomial_distribution_table": {
+          "examples": [
+            2102457
+          ],
+          "operation": "elective_a2_u02_binomial_distribution_table",
+          "source_order": 3,
+          "description": "放回抽球分布表與累積機率",
+          "source_keys": [
+            "ex2"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_002_003"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u02_binomial_upper_tail": {
+          "examples": [
+            2102460
+          ],
+          "operation": "elective_a2_u02_binomial_upper_tail",
+          "source_order": 4,
+          "description": "公正骰子恰幾次與至少幾次",
+          "source_keys": [
+            "pr2"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_002_004"
+          ]
+        },
+        "elective_a2_u02_galton_board": {
+          "examples": [
+            2102458
+          ],
+          "operation": "elective_a2_u02_galton_board",
+          "source_order": 5,
+          "description": "彈珠台分布及眾數",
+          "source_keys": [
+            "ex3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_003_005"
+          ]
+        },
+        "elective_a2_u02_inheritance_binomial": {
+          "examples": [
+            2102461
+          ],
+          "operation": "elective_a2_u02_inheritance_binomial",
+          "source_order": 6,
+          "description": "基因條件與二項機率",
+          "source_keys": [
+            "pr3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_003_006"
+          ]
+        }
+      }
+    },
+    "gh_PropertiesOfBinomialDistribution": {
+      "basic": {
+        "elective_a2_u02_single_trial_binomial_moments": {
+          "examples": [
+            2102469,
+            2102471
+          ],
+          "operation": "elective_a2_u02_single_trial_binomial_moments",
+          "source_order": 7,
+          "description": "單顆硬幣/骰子期望與標準差",
+          "source_keys": [
+            "ex4",
+            "pr4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_004_007",
+            "general_elective_math_a_lower_section_in_class_practice_004_008"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u02_two_coin_joint_moments": {
+          "examples": [
+            2102470
+          ],
+          "operation": "elective_a2_u02_two_coin_joint_moments",
+          "source_order": 9,
+          "description": "兩硬幣同面指定事件的期望標準差",
+          "source_keys": [
+            "ex5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_005_009"
+          ]
+        },
+        "elective_a2_u02_two_dice_equal_moments": {
+          "examples": [
+            2102472
+          ],
+          "operation": "elective_a2_u02_two_dice_equal_moments",
+          "source_order": 10,
+          "description": "兩骰同點期望標準差",
+          "source_keys": [
+            "pr5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_005_010"
+          ]
+        },
+        "elective_a2_u02_inverse_trial_count": {
+          "examples": [
+            2102483
+          ],
+          "operation": "elective_a2_u02_inverse_trial_count",
+          "source_order": 16,
+          "description": "由期望反求有效回合數",
+          "source_keys": [
+            "pr8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_008_016"
+          ]
+        }
+      }
+    },
+    "gh_GeometricDistribution": {
+      "basic": {
+        "elective_a2_u02_geometric_first_success": {
+          "examples": [
+            2102476
+          ],
+          "operation": "elective_a2_u02_geometric_first_success",
+          "source_order": 11,
+          "description": "猜拳第一次分出勝負機率",
+          "source_keys": [
+            "ex6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_006_011"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u02_geometric_coin_joint_event": {
+          "examples": [
+            2102477
+          ],
+          "operation": "elective_a2_u02_geometric_coin_joint_event",
+          "source_order": 12,
+          "description": "同面聯合事件首次發生機率",
+          "source_keys": [
+            "pr6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_006_012"
+          ]
+        }
+      }
+    },
+    "gh_PropertiesOfGeometricDistribution": {
+      "basic": {
+        "elective_a2_u02_geometric_single_moments": {
+          "examples": [
+            2102482
+          ],
+          "operation": "elective_a2_u02_geometric_single_moments",
+          "source_order": 14,
+          "description": "骰子首次成功所需期望標準差",
+          "source_keys": [
+            "pr7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_007_014"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u02_geometric_two_ball_moments": {
+          "examples": [
+            2102480
+          ],
+          "operation": "elective_a2_u02_geometric_two_ball_moments",
+          "source_order": 13,
+          "description": "兩球取出成功機率與首次成功期望標準差",
+          "source_keys": [
+            "ex7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_007_013"
+          ]
+        },
+        "elective_a2_u02_mixed_binomial_geometric": {
+          "examples": [
+            2102481
+          ],
+          "operation": "elective_a2_u02_mixed_binomial_geometric",
+          "source_order": 15,
+          "description": "單選補事件、二項期望與幾何期望",
+          "source_keys": [
+            "ex8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_008_015"
+          ]
+        }
+      }
+    },
+    "gh_HypothesisTesting": {
+      "basic": {
+        "elective_a2_u02_hypothesis_lower_tail": {
+          "examples": [
+            2102486
+          ],
+          "operation": "elective_a2_u02_hypothesis_lower_tail",
+          "source_order": 17,
+          "description": "下尾檢定拒絕域及決策",
+          "source_keys": [
+            "ex9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_009_017"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u02_hypothesis_upper_tail": {
+          "examples": [
+            2102487
+          ],
+          "operation": "elective_a2_u02_hypothesis_upper_tail",
+          "source_order": 18,
+          "description": "上尾檢定拒絕域及決策",
+          "source_keys": [
+            "pr9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_009_018"
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "id": 2102456,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|1|1",
+      "operation": "elective_a2_u02_exact_binomial_events",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "2ac3dc5ac49a79d46d86a04e5290a56f44d4a31dabcd020be316756f8de72833",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_exact_binomial_events",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr1": {
+      "id": 2102459,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|1|2",
+      "operation": "elective_a2_u02_exact_binomial_events",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題1",
+      "stem_sha256": "416e0da002dedbb73fda7a54575cb7c17e0acd892af1df56fc73098a0fffe817",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_exact_binomial_events",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex2": {
+      "id": 2102457,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|2|3",
+      "operation": "elective_a2_u02_binomial_distribution_table",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "2414d681079d04cb54b230bd86d6b01abca44e1bbcae6b81ef6d0a7972d4b34b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_binomial_distribution_table",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr2": {
+      "id": 2102460,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|2|4",
+      "operation": "elective_a2_u02_binomial_upper_tail",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題2",
+      "stem_sha256": "aa20671dcc562dc68a35fa690c0af3bd738b829f0b28b7559213098753fdc1f2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_binomial_upper_tail",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex3": {
+      "id": 2102458,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|3|5",
+      "operation": "elective_a2_u02_galton_board",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "7287f5bc6374d8dec1507767185a672e21e8c62cef3989718133805a01121ed3",
+      "figure_sha256": [
+        "fcf898467b65dd5507d59b02a227611286d74cb3e45efe36cf62e3aef54cbd11"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_galton_board",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr3": {
+      "id": 2102461,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|3|6",
+      "operation": "elective_a2_u02_inheritance_binomial",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題3",
+      "stem_sha256": "70b47abb464037149fd3fd80edf10f85cf568cc26a23b0130e22b17993f2016a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_inheritance_binomial",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex4": {
+      "id": 2102469,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|4|7",
+      "operation": "elective_a2_u02_single_trial_binomial_moments",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "3691c6543f1ba7f8551f0b4a21f9a445a0fd94039b5ed44226ed5017a2d295bf",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_single_trial_binomial_moments",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr4": {
+      "id": 2102471,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|4|8",
+      "operation": "elective_a2_u02_single_trial_binomial_moments",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題4",
+      "stem_sha256": "efc5258b3bff680104484bfe105e390edf4ae1e19f86744dbbaad027f641c1de",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_single_trial_binomial_moments",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex5": {
+      "id": 2102470,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|5|9",
+      "operation": "elective_a2_u02_two_coin_joint_moments",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "f2bb50b4136e33d593e9103251fd2845dcc1efecee32ab245b9ecd4f0a91b0d0",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_two_coin_joint_moments",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr5": {
+      "id": 2102472,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|5|10",
+      "operation": "elective_a2_u02_two_dice_equal_moments",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題5",
+      "stem_sha256": "7452dceea3802997342dfbc177de53c3aba220917dad76041cc31c96bc029da6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_two_dice_equal_moments",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex6": {
+      "id": 2102476,
+      "skill_id": "gh_GeometricDistribution",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|6|11",
+      "operation": "elective_a2_u02_geometric_first_success",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "598c4b62c0b1ed518fb736c72ca310c5daebb9b8da2f9fb4893ee9263cb2172b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_geometric_first_success",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr6": {
+      "id": 2102477,
+      "skill_id": "gh_GeometricDistribution",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|6|12",
+      "operation": "elective_a2_u02_geometric_coin_joint_event",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題6",
+      "stem_sha256": "edd96fd93e054fd2eaf0ed4bdf9d7697939ae2c72abb6bd0fd7eaf2b9f996ca6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_geometric_coin_joint_event",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex7": {
+      "id": 2102480,
+      "skill_id": "gh_PropertiesOfGeometricDistribution",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|7|13",
+      "operation": "elective_a2_u02_geometric_two_ball_moments",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "449cf94c0e020f16f3c5b508e0d61c8504d90d937b9353369cc5ac9e6d41f46e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_geometric_two_ball_moments",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr7": {
+      "id": 2102482,
+      "skill_id": "gh_PropertiesOfGeometricDistribution",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|7|14",
+      "operation": "elective_a2_u02_geometric_single_moments",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題7",
+      "stem_sha256": "692784a83f3156bdee2914bd3e10dda5a26a8f6507d69cc8a38522641b069e5a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_geometric_single_moments",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex8": {
+      "id": 2102481,
+      "skill_id": "gh_PropertiesOfGeometricDistribution",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|8|15",
+      "operation": "elective_a2_u02_mixed_binomial_geometric",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "f1e2dfec93c912fcbfaa061e2f500200fc4601ef38ce83e7bd63c96d18131d6a",
+      "figure_sha256": [
+        "b684526a01df178d60320c8fd171d323eb8bdb07cc0c8e1c1859f949d266e854"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_mixed_binomial_geometric",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr8": {
+      "id": 2102483,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|8|16",
+      "operation": "elective_a2_u02_inverse_trial_count",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題8",
+      "stem_sha256": "fd9e47dff0d88227d3f6900006dc955eaed7eae588036de5ebe0d927fba2d04f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_inverse_trial_count",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex9": {
+      "id": 2102486,
+      "skill_id": "gh_HypothesisTesting",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|example|9|17",
+      "operation": "elective_a2_u02_hypothesis_lower_tail",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "519f2fb57861e4c713d1900a0d9369c393ccd889baafd876dd1d9325a677b5ea",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u02_hypothesis_lower_tail",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr9": {
+      "id": 2102487,
+      "skill_id": "gh_HypothesisTesting",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|in_class_practice|9|18",
+      "operation": "elective_a2_u02_hypothesis_upper_tail",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題9",
+      "stem_sha256": "4ad4cb19234e992da5ae796f974fb284e142b239ca0fe30f6394d8f617742e7d",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u02_hypothesis_upper_tail",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf1": {
+      "id": 2102462,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|1|19",
+      "operation": "elective_a2_u02_tf1",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "1517a5b23a1510c69a4f86e16bef97ff62b19c46db128236eefe237b00f6bef2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf2": {
+      "id": 2102463,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|2|20",
+      "operation": "elective_a2_u02_tf2",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "2fea443e276d31c3c9069a3610535d33027751ffa62b17b0409c7bf8d63b7040",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf3": {
+      "id": 2102478,
+      "skill_id": "gh_GeometricDistribution",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|3|21",
+      "operation": "elective_a2_u02_tf3",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "bcd67e605479f74d0f5ac0f76a8e11637cbc8b162c1871f5d297246f2ebc4035",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic1": {
+      "id": 2102464,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|1|22",
+      "operation": "elective_a2_u02_basic1",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "2f93bc1023a377b202bc0e84cd3532222cc59666b06dcc2401806f4b0b01d106",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic2": {
+      "id": 2102465,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|2|23",
+      "operation": "elective_a2_u02_basic2",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "33bec7feaf66ea79f41b5efb4db0478989ac909c8f8701a74de51617cf575d96",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic3": {
+      "id": 2102466,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|3|24",
+      "operation": "elective_a2_u02_basic3",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "de8fd278781472416749d8095045cc6760526b33d8d0585d107d9ee1cd7331a4",
+      "figure_sha256": [
+        "229a2956015303cf896bf7ee7bfe5db318c0b566255672466ad839f822ae452b"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic4": {
+      "id": 2102473,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|4|25",
+      "operation": "elective_a2_u02_basic4",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "55b10f71aa0470fba2c351cd1294142a64aa5bf56b0ae6c4de9a1be2bdfcc1db",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic5": {
+      "id": 2102474,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|5|26",
+      "operation": "elective_a2_u02_basic5",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "378f08e04b3cbf39b9d2fa69f0236d67875fd2019c4fa0d89d4c4ae5347bc013",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic6": {
+      "id": 2102479,
+      "skill_id": "gh_GeometricDistribution",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|6|27",
+      "operation": "elective_a2_u02_basic6",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "15d0ce81f488f10624993e6a00a878873ab650cf22ddfd97aedf359624a355b9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic7": {
+      "id": 2102484,
+      "skill_id": "gh_PropertiesOfGeometricDistribution",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|exercise|7|28",
+      "operation": "elective_a2_u02_basic7",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "5f8508945d79f3ce0c403c65d0ef70698eb320dd0f7d882a69b2eda4a38da6d3",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv8": {
+      "id": 2102467,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|advanced_exercise|8|29",
+      "operation": "elective_a2_u02_adv8",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "f58fb25c88c888d21ce25412579bdbf262b0ae572946030c18e86068635d9ecf",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv9": {
+      "id": 2102468,
+      "skill_id": "gh_BinomialDistribution",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|advanced_exercise|9|30",
+      "operation": "elective_a2_u02_adv9",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "c8431c545c93cc012f7e04b313893b10e315d6baaf3b65de13f34d2fc25df132",
+      "figure_sha256": [
+        "1cdd87dbfedfdb742b15abaa06ec7e6b617b113059092c8707de6b803a18f537"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv10": {
+      "id": 2102475,
+      "skill_id": "gh_PropertiesOfBinomialDistribution",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|advanced_exercise|10|31",
+      "operation": "elective_a2_u02_adv10",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "e46e107b50a52ded5c8b6d619bede4de7851f867009909d16a5a3ae34dfead28",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv11": {
+      "id": 2102485,
+      "skill_id": "gh_PropertiesOfGeometricDistribution",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_032",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|advanced_exercise|11|32",
+      "operation": "elective_a2_u02_adv11",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "a6db8c02ad0b2344c9c4f65b0ce3da884e7619712dca339be5ffec4d06c97232",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv12": {
+      "id": 2102488,
+      "skill_id": "gh_HypothesisTesting",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_033",
+      "anchor_key": "general|longteng|elective_math_a_lower|2|section|advanced_exercise|12|33",
+      "operation": "elective_a2_u02_adv12",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "08175fcd0834ce36682f0d1322d88e49b2fae60997dd086aa3de9feaf26c7c08",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102462,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_tf1",
+      "mastery_type": "elective_a2_u02_assessment_tf1",
+      "records_skill_mastery": false,
+      "source_order": 19,
+      "source_label": "2習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102463,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_tf2",
+      "mastery_type": "elective_a2_u02_assessment_tf2",
+      "records_skill_mastery": false,
+      "source_order": 20,
+      "source_label": "2習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102478,
+      "skill": "gh_GeometricDistribution",
+      "type": "elective_a2_u02_assessment_tf3",
+      "mastery_type": "elective_a2_u02_assessment_tf3",
+      "records_skill_mastery": false,
+      "source_order": 21,
+      "source_label": "2習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102464,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_basic1",
+      "mastery_type": "elective_a2_u02_assessment_basic1",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "2習題 基礎題1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102465,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_basic2",
+      "mastery_type": "elective_a2_u02_assessment_basic2",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "2習題 基礎題2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102466,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_basic3",
+      "mastery_type": "elective_a2_u02_assessment_basic3",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "2習題 基礎題3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102473,
+      "skill": "gh_PropertiesOfBinomialDistribution",
+      "type": "elective_a2_u02_assessment_basic4",
+      "mastery_type": "elective_a2_u02_assessment_basic4",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "2習題 基礎題4",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102474,
+      "skill": "gh_PropertiesOfBinomialDistribution",
+      "type": "elective_a2_u02_assessment_basic5",
+      "mastery_type": "elective_a2_u02_assessment_basic5",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "2習題 基礎題5",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102479,
+      "skill": "gh_GeometricDistribution",
+      "type": "elective_a2_u02_assessment_basic6",
+      "mastery_type": "elective_a2_u02_assessment_basic6",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "2習題 基礎題6",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102484,
+      "skill": "gh_PropertiesOfGeometricDistribution",
+      "type": "elective_a2_u02_assessment_basic7",
+      "mastery_type": "elective_a2_u02_assessment_basic7",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "2習題 基礎題7",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102467,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_adv8",
+      "mastery_type": "elective_a2_u02_assessment_adv8",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "2習題 進階題8",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102468,
+      "skill": "gh_BinomialDistribution",
+      "type": "elective_a2_u02_assessment_adv9",
+      "mastery_type": "elective_a2_u02_assessment_adv9",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "2習題 進階題9",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102475,
+      "skill": "gh_PropertiesOfBinomialDistribution",
+      "type": "elective_a2_u02_assessment_adv10",
+      "mastery_type": "elective_a2_u02_assessment_adv10",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "2習題 進階題10",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102485,
+      "skill": "gh_PropertiesOfGeometricDistribution",
+      "type": "elective_a2_u02_assessment_adv11",
+      "mastery_type": "elective_a2_u02_assessment_adv11",
+      "records_skill_mastery": false,
+      "source_order": 32,
+      "source_label": "2習題 進階題11",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_011_032",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102488,
+      "skill": "gh_HypothesisTesting",
+      "type": "elective_a2_u02_assessment_adv12",
+      "mastery_type": "elective_a2_u02_assessment_adv12",
+      "records_skill_mastery": false,
+      "source_order": 33,
+      "source_label": "2習題 進階題12",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_033",
+      "ungraded_self_study": false
+    }
+  ],
+  "self_study": [],
+  "learning_group_count": 16,
+  "learning_source_count": 18,
+  "chapter_position_count": 15,
+  "skill_assessment": "Skill 評量依章末題源，正常 Skill 階段計掌握；章末自我評量不計掌握；證明原題自學不計分母。",
+  "identity_note": "隔離 ID；正式匯入後依 anchor及題幹、詳解、Skill、圖形 hash 重綁。"
+}

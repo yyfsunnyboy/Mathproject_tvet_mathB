@@ -310,8 +310,8 @@ def _multi_part_keys(ctx: HandwritingCheckContext) -> list[str]:
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     parts = contract.get("parts")
     keys: list[str] = []
-    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_")) or contract.get("checker_key") in {
-        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker",
+    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_")) or contract.get("checker_key") in {
+        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker",
     }
     if isinstance(parts, list):
         for part in parts:
@@ -1506,7 +1506,7 @@ def _elective_a2_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     Never infer a missing cell or borrow an answer from the expected solution.
     """
     import json
-    if not str(ctx.problem_type_id or "").startswith("elective_a2_u01_") or not keys:
+    if not str(ctx.problem_type_id or "").startswith(("elective_a2_u01_", "elective_a2_u02_")) or not keys:
         return None
     if isinstance(value, str) and value.strip().startswith("{"):
         try:
@@ -1528,6 +1528,33 @@ def _elective_a2_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     def assign(key, answer):
         if key in mapped and not mapped[key]:
             mapped[key] = trim(answer)
+    # Lower unit 2: exact discrete rejection region then independently
+    # stated decision; the word "不" must never be dropped or guessed.
+    lower_u02 = str(ctx.problem_type_id or "").startswith("elective_a2_u02_")
+    if lower_u02 and {"region", "decision"} <= set(keys):
+        reg = re.search(r"(?:拒絕域|拒绝域|rejection\s*region)\s*(?:為|为|是|[:=])?\s*(.*?)(?=(?:[;\n]|\(\s*2\s*\)|檢定結果|检定结果|不拒絕|不拒绝|拒絕假設|拒绝假设|do not reject|reject the hypothesis)|$)",text,re.I|re.S)
+        if reg: assign("region", re.sub(r"^\s*[Xx]\s*=\s*", "", reg[1]))
+        # Match only explicit "reject / not reject" decision; reject region
+        # itself is not a decision.
+        dec = re.search(r"(?:檢定結果|检定结果|\(\s*2\s*\))\s*[:=]?\s*(不拒絕|不拒绝|拒絕|拒绝|do not reject|reject)",text,re.I)
+        if not dec:
+            dec=re.search(r"(?:^|[;\n,，])\s*(不拒絕|不拒绝|拒絕假設|拒绝假设|do not reject|reject the hypothesis)",text,re.I)
+        if dec: assign("decision","不拒絕" if dec[1].lower().startswith(("不","do not")) else "拒絕")
+        return mapped
+    if lower_u02 and {"prob","mode","p0","p1","p2","p3","p4"} <= set(keys):
+        # Galton board table is explicitly ordered from 0 to 4. Accept the
+        # probabilities only when a labeled row has exactly five entries.
+        ph=re.search(r"(?i)(?<![A-Za-z])P(?:\s*\(\s*X\s*=\s*x\s*\))?\s*[:=]\s*",text)
+        if ph:
+            after=text[ph.end():];after=re.split(r";|\n|\(\s*3\s*\)",after,maxsplit=1)[0]
+            vals=[trim(v) for v in after.split(",") if trim(v)]
+            if len(vals)==5:
+                for i,v in enumerate(vals):assign(f"p{i}",v)
+        pr=re.search(r"(?i)P\s*\(\s*X\s*=\s*\d+\s*\)\s*[:=]\s*([^,;\n]+)",text)
+        if pr:assign("prob",pr[1])
+        mo=re.search(r"(?:機率最大(?:的格號)?|眾數|mode|\(\s*3\s*\))\s*[:=]?\s*(\d+(?:\s*,\s*\d+)*)",text,re.I)
+        if mo:assign("mode",mo[1])
+        return mapped
     # Table OCR commonly transcribes two explicitly labelled rows, x and P,
     # followed by numbered probability/expectation. Respect their paired order.
     nx = len([key for key in keys if re.fullmatch(r"x\d+", key)])
@@ -1566,6 +1593,9 @@ def _elective_a2_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
         raw=re.split(r"[,;\n]\s*(?:[abnk]\s*[:=]|[yY]\s*=)|\(\s*[123]\s*\)",raw,maxsplit=1)[0]
         assign(key,raw)
     if hits:
+        if lower_u02 and "choice" in mapped:
+            opt=re.search(r"\(\s*1\s*\)\s*(?:選|選項\s*[:=]?)?\s*([①②③④⑤1-5])(?=\s*[,;\n(]|\s*$)",text)
+            if opt:assign("choice",str("①②③④⑤".index(opt[1])+1) if opt[1] in "①②③④⑤" else opt[1])
         for match in re.finditer(r"(?i)(?<![A-Za-z])([abnk])\s*[:=]\s*([^,;\n]+)",text):
             assign(match[1].lower(),re.split(r"\(\s*[123]\s*\)",match[2],maxsplit=1)[0])
         relation=re.search(r"(?i)(?<![A-Za-z])Y\s*=\s*([^,;\n]+)",text)
@@ -1582,9 +1612,9 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     """
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     elective = (
-        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_"))
-        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker"}
-        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker"}
+        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_"))
+        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker"}
     )
     if not elective or not keys:
         return None
@@ -1607,7 +1637,7 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     if not text.strip():
         return None
     labels = {str(part.get("key")): str(part.get("label") or "") for part in parts}
-    if str(ctx.problem_type_id or "").startswith(("elective_a1_u06_", "elective_a2_u01_")):
+    if str(ctx.problem_type_id or "").startswith(("elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_")):
         labels = {key: _elective_a1_u01_plain(label) for key, label in labels.items()}
     checkers = {str(part.get("key")): str(part.get("checker") or "") for part in parts}
     mapped = dict.fromkeys(keys, "")
