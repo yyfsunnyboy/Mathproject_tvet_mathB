@@ -1,0 +1,1248 @@
+{
+  "curriculum": "general",
+  "publisher": "longteng",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元7 雙曲線",
+  "section": "7.雙曲線",
+  "source": {
+    "docx_sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+    "pdf_sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719"
+  },
+  "stage1_commit": "isolated source review on e0e83d76",
+  "database_scope": "isolated exact official V3 import, 31 verified sources",
+  "rows": [
+    {
+      "id": 2102658,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=99b14f0b9ea9eeac]",
+      "problem_type": "textbook_example",
+      "problem_text": "右圖是每個方格邊長為 \\(1\\) 的方格紙。已知一雙曲線以 \\(F_{ 1 } ,\\ F_{ 2 }\\) 為焦點且通過P點，試問 \\(A,\\ B,\\ C\\) 哪個點也在此雙曲線上？",
+      "detailed_solution": "由圖PF1=√40、PF2=2，差絕對值2√10−2；A差√34−√10，B差2√10−2，C差2，故B。",
+      "correct_answer": "",
+      "source_label": "例題1",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|1|1",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102658-1.png",
+          "sha256": "2628db0867cb77cddb4f18be77f535a00e78f561154e9d05f4c21c5afafd8a92",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/textbook_example_例1_source_typetextbook_example_dedupe99b14f0b9ea9eeac_general__fig1.png",
+          "source_page": 3,
+          "bbox": [
+            363.333,
+            152.667,
+            512.0,
+            272.667
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102660,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=6734f0c03a7b2fc4]",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知一雙曲線以 \\(F_{ 1 } \\left ( { 4,\\ 0 } \\right ),\\ F_{ 2 } \\left ( { -4,\\ 0 } \\right )\\) 為焦點且通過 \\(P\\left ( { 2,\\ 0 } \\right )\\)，試問\n\\(A\\left ( { -4,\\ 6 } \\right ),\\ B\\left ( { 3,\\ -3 } \\right ),\\ C\\left ( { -1,\\ 0 } \\right )\\) 哪個點也在此雙曲線上？",
+      "detailed_solution": "P距兩焦點2、6，差4。A距10、6差4；B距√10、√58差不為4；C距5、3差2，故A。",
+      "correct_answer": "",
+      "source_label": "隨堂練習1",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|1|2",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102659,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=9c318973d87750d6]",
+      "problem_type": "textbook_example",
+      "problem_text": "將市售的雙曲線板置於方格紙上，如右圖所示。已知每個方格的邊長為 \\(1\\) 單位，求該雙曲線的共軛軸長。",
+      "detailed_solution": "圖中2a=2、2c=4，b=√(4−1)=√3，共軛軸2√3。",
+      "correct_answer": "",
+      "source_label": "例題2",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|2|3",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102659-1.png",
+          "sha256": "e8a72d764fadebaf87414c537e0b31208a224ab6d1ad15204dacb5771481d5e8",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/textbook_example_例2_source_typetextbook_example_dedupe9c318973d87750d6_general__fig1.png",
+          "source_page": 5,
+          "bbox": [
+            390.667,
+            174.0,
+            511.333,
+            294.667
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102661,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | linked_example=例題2 | dedupe=2f4533f4597eccbd]",
+      "problem_type": "in_class_practice",
+      "problem_text": "右圖是方格紙上的一個雙曲線，\\(F_{ 1 } ,\\ F_{ 2 }\\) 是雙曲線的兩焦點。已知每個方格的邊長為 \\(1\\) 單位，求該雙曲線的共軛軸長。",
+      "detailed_solution": "圖中兩焦點距6、兩頂點距4，c=3,a=2,b=√5，共軛軸2√5。",
+      "correct_answer": "",
+      "source_label": "隨堂練習2",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|2|4",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102661-1.png",
+          "sha256": "f5503b102bea7681a34e67807f31ffa32704fb6b00e40f77b7c2c71e0954ee25",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/in_class_practice_隨堂練習2_source_typein_class_practice_linked_example例題2_dedupe2f4533f4597eccbd_general__fig1.png",
+          "source_page": 5,
+          "bbox": [
+            334.667,
+            526.667,
+            512.0,
+            647.333
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102665,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=34c5360158a5fb9c]",
+      "problem_type": "textbook_example",
+      "problem_text": "求滿足下列各條件的雙曲線方程式。\n(1)\t焦點為 \\(F_{ 1 } \\left ( { 5,\\ 0 } \\right )\\) 與 \\(F_{ 2 } \\left ( { -5,\\ 0 } \\right )\\)，貫軸長為6。\n(2)\t焦點為 \\(F_{ 1 } \\left ( { 0,\\ 4 } \\right )\\) 與 \\(F_{ 2 } \\left ( { 0,\\ -4 } \\right )\\)，共軛軸長為6。",
+      "detailed_solution": "(1)a=3,c=5,b=4，x²/9−y²/16=1。(2)b=3,c=4,a²=7，y²/7−x²/9=1。",
+      "correct_answer": "",
+      "source_label": "例題3",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|3|5",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102669,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題3 | dedupe=0b04fa8aa654a9b7]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求滿足下列各條件的雙曲線方程式。\n(1)\t頂點為 \\(A\\left ( { 0,\\ 4 } \\right )\\) 與 \\(B\\left ( { 0,\\ -4 } \\right )\\)，共軛軸長為8。\n(2)\t頂點為 \\(A\\left ( { 2,\\ 0 } \\right )\\) 與 \\(B\\left ( { -2,\\ 0 } \\right )\\)，焦點為 \\(F_{ 1 } \\left ( { 3,\\ 0 } \\right )\\) 與 \\(F_{ 2 } \\left ( { -3,\\ 0 } \\right )\\)。",
+      "detailed_solution": "(1)a=4,b=4，y²/16−x²/16=1。(2)a=2,c=3,b²=5，x²/4−y²/5=1。",
+      "correct_answer": "",
+      "source_label": "隨堂練習3",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|3|6",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102666,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=3f480f90794f45a9]",
+      "problem_type": "textbook_example",
+      "problem_text": "求雙曲線 \\(\\frac { x ^ { 2 } } { 16 }-\\frac { y ^ { 2 } } { 9 }=1\\) 的頂點與焦點坐標。",
+      "detailed_solution": "a=4,b=3,c=5，頂點(±4,0)、焦點(±5,0)。",
+      "correct_answer": "",
+      "source_label": "例題4",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|4|7",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102670,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題4 | dedupe=b3e35e7ed5bea029]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求雙曲線 \\(-\\frac { x ^ { 2 } } { 5 }+\\frac { y ^ { 2 } } { 4 }=1\\) 的頂點與焦點坐標。",
+      "detailed_solution": "a=2,b=√5,c=3，頂點(0,±2)、焦點(0,±3)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習4",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|4|8",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102667,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=fce5d6d0253a43b1]",
+      "problem_type": "textbook_example",
+      "problem_text": "求雙曲線 \\(\\frac { x ^ { 2 } } { 9 }-\\frac { y ^ { 2 } } { 16 }=1\\) 的兩條漸近線方程式。",
+      "detailed_solution": "a=3,b=4，漸近線y=±4x/3，即4x−3y=0與4x+3y=0。",
+      "correct_answer": "",
+      "source_label": "例題5",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|5|9",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102671,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題5 | dedupe=996e60cfc2ff5991]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求雙曲線 \\(-\\frac { x ^ { 2 } } { 4 }+\\frac { y ^ { 2 } } { 9 }=1\\) 的兩條漸近線方程式。",
+      "detailed_solution": "垂直貫軸a=3,b=2，漸近線y=±3x/2，即3x−2y=0與3x+2y=0。",
+      "correct_answer": "",
+      "source_label": "隨堂練習5",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|5|10",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102668,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=4cebc62261ca401f]",
+      "problem_type": "textbook_example",
+      "problem_text": "求漸近線方程式為 \\(4x-3y=0\\) 與 \\(4x+3y=0\\)，且其中一個焦點為 \\(\\left ( { 0,\\ 5 } \\right )\\) 的雙曲線方程式。",
+      "detailed_solution": "焦點(0,5) ⇒垂直貫軸，c=5。漸近線斜率±4/3⇒a:b=4:3，故a=4,b=3，y²/16−x²/9=1。",
+      "correct_answer": "",
+      "source_label": "例題6",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|6|11",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102672,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題6 | dedupe=b5abb65b091c9b35]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求漸近線方程式為 \\(3x-4y=0\\) 與 \\(3x+4y=0\\)，且通過點 \\(\\left ( { 8,\\ 3 } \\right )\\) 的雙曲線方程式。",
+      "detailed_solution": "漸近線±3/4。令x²/(16k²)−y²/(9k²)=1，代入(8,3)得k²=3，x²/48−y²/27=1。",
+      "correct_answer": "",
+      "source_label": "隨堂練習6",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|6|12",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102679,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=d8d8b727397db57c]",
+      "problem_type": "textbook_example",
+      "problem_text": "求兩焦點為 \\(F_{ 1 } \\left ( { 5,\\ 1 } \\right ),\\ F_{ 2 } \\left ( { -1,\\ 1 } \\right )\\)，貫軸長為 \\(2\\sqrt[] { 5 }\\) 的雙曲線方程式。",
+      "detailed_solution": "中心(2,1)，c=3,a=√5,b²=4，(x−2)²/5−(y−1)²/4=1。",
+      "correct_answer": "",
+      "source_label": "例題7",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|7|13",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102682,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題7 | dedupe=7940e1a8b40f338b]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求兩個頂點為 \\(\\left ( { -2,\\ -1 } \\right )\\) 與 \\(\\left ( { -2,\\ 5 } \\right )\\)，其中一個焦點為 \\(\\left ( { -2,\\ 7 } \\right )\\) 的雙曲線方程式。",
+      "detailed_solution": "中心(−2,2)，a=3,c=5,b=4，(y−2)²/9−(x+2)²/16=1。",
+      "correct_answer": "",
+      "source_label": "隨堂練習7",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|7|14",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102680,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=3937dc62beddbab8]",
+      "problem_type": "textbook_example",
+      "problem_text": "求雙曲線 \\(4x ^ { 2 } -9y ^ { 2 } -8x+36y+4=0\\) 的頂點、焦點坐標與漸近線方程式。",
+      "detailed_solution": "4(x−1)²−9(y−2)²=−36，垂直貫軸a=2,b=3,c=√13。頂點(1,4),(1,0)，焦點(1,2±√13)，漸近線2x−3y+4=0、2x+3y−8=0。",
+      "correct_answer": "",
+      "source_label": "例題8",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|8|15",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102683,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | linked_example=例題8 | dedupe=f3a1fa7b669484ca]",
+      "problem_type": "in_class_practice",
+      "problem_text": "求雙曲線 \\(4x ^ { 2 } -y ^ { 2 } -8x-2y-1=0\\) 的頂點、焦點坐標與漸近線方程式。",
+      "detailed_solution": "4(x−1)²−(y+1)²=4，a=1,b=2,c=√5，頂點(0,−1),(2,−1)，焦點(1±√5,−1)，漸近線 y+1=±2(x−1)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習8",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|8|16",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102681,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=67c8129dd6875ac7]",
+      "problem_type": "textbook_example",
+      "problem_text": "圖(a)為發電廠的冷卻塔，其側面的截面圖為雙曲線，如圖(b)所示。其中頸部 \\({\\overline{ AB }}\\) 為雙曲線的貫軸，且與 \\({\\overline{ ST }} ,\\ {\\overline{ PQ }}\\) 互相平行。\n(a)\t(b)\n已知 \\({\\overline{ AB }} =4,\\ {\\overline{ ST }} =6,\\ {\\overline{ PQ }} =14\\)，且 \\({\\overline{ AB }}\\) 與 \\({\\overline{ ST }}\\) 的距離為5。今將圖(b)放置於坐標平面上，雙曲線的中心為原點且貫軸在x軸上，試回答下列各問題。\n(1)\t選出正確的選項。（多選）\n①貫軸長度為2　②貫軸長度為4　③雙曲線的共軛軸在y軸上\n④B點坐標為 \\(\\left ( { 2,\\ 0 } \\right )\\)　⑤T點坐標為 \\(\\left ( { 3,\\ 5 } \\right )\\)。\n(2)\t求此雙曲線的方程式。\n(3)\t求 \\({\\overline{ AB }}\\) 與 \\({\\overline{ PQ }}\\) 的距離。",
+      "detailed_solution": "(1) 選2、3、4、5；a=2，T(3,5)。(2) 9/4−25/b²=1得b²=20，x²/4−y²/20=1。(3) Q(7,−k)，49/4−k²/20=1，k=15。",
+      "correct_answer": "",
+      "source_label": "例題9",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|9|17",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102681-1.png",
+          "sha256": "3f2422496d4e938f049ad798eb22dd9bb9038d80ec15dcddd7bedda3e63b8091",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/textbook_example_例9_source_typetextbook_example_dedupe67c8129dd6875ac7_general__fig1.png",
+          "source_page": 17,
+          "bbox": [
+            169.333,
+            372.667,
+            453.333,
+            500.667
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102684,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題9 | dedupe=844032098102aa20]",
+      "problem_type": "in_class_practice",
+      "problem_text": "在海面上發現一船位於兩雙曲線 \\(x ^ { 2 } -y ^ { 2 }=1\\) 與 \\(y ^ { 2 } -\\frac { x ^ { 2 } } { 2 }=1\\) 的交點上。已知該船在第一象限，求該船位置的坐標。",
+      "detailed_solution": "聯立x²−y²=1、y²−x²/2=1，相加得x²/2=2，x²=4，y²=3；第一象限取(2,√3)。",
+      "correct_answer": "",
+      "source_label": "隨堂練習9",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|9|18",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102673,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 觀念澄清1 [source_type=chapter_exercise | dedupe=d013d80dd9381158]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n雙曲線 \\(\\frac { x ^ { 2 } } { 25 }-\\frac { y ^ { 2 } } { 9 }=1\\) 上任一點到兩焦點距離差的絕對值為5。",
+      "detailed_solution": "×。兩焦點距離差絕對值為2a=10。",
+      "correct_answer": "",
+      "source_label": "7習題 觀念澄清1",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|1|19",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102685,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 觀念澄清2 [source_type=chapter_exercise | dedupe=e33c13eeabd90dba]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n雙曲線 \\(\\frac { \\left ( { x-1 } \\right ) ^ { 2 } } { 3 }-\\frac { \\left ( { y+1 } \\right ) ^ { 2 } } { 4 }=1\\) 的貫軸平行y軸。",
+      "detailed_solution": "×。x項係數正，貫軸平行x軸。",
+      "correct_answer": "",
+      "source_label": "7習題 觀念澄清2",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|2|20",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102686,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 觀念澄清3 [source_type=chapter_exercise | dedupe=41531951bde5744f]",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「╳」。\n雙曲線 \\(\\frac { \\left ( { x-2 } \\right ) ^ { 2 } } { 4 }-\\frac { y ^ { 2 } } { 9 }=1\\) 的兩漸近線交於 \\(\\left ( { 2,\\ 0 } \\right )\\)。",
+      "detailed_solution": "○。漸近線交點為中心(2,0)。",
+      "correct_answer": "",
+      "source_label": "7習題 觀念澄清3",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|3|21",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102662,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題1 [source_type=basic_exercise | dedupe=e14a9becd1e5d98f]",
+      "problem_type": "basic_exercise",
+      "problem_text": "右圖是以 \\(F_{ 1 } ,\\ F_{ 2 }\\) 為焦點的雙曲線，P為雙曲線上的一點。已知 \\({\\overline{ AF_{ 1 } }} =2,\\ {\\overline{ AF_{ 2 } }} =6\\)，且 \\({\\overline{ PF_{ 1 } }} + {\\overline{ PF_{ 2 } }} =10\\)，求 \\({\\overline{ PF_{ 1 } }}\\) 與 \\({\\overline{ PF_{ 2 } }}\\) 的值。",
+      "detailed_solution": "AF2−AF1=6−2=4。P在右支，PF2−PF1=4且和10，解得PF1=3、PF2=7。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題1",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|1|22",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102662-1.png",
+          "sha256": "f5d95fc5f7739cdf5bfb43821cde8f53cde462fa8f82ba16d1cad027000d4742",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/basic_exercise_7習題_基礎題1_source_typebasic_exercise_dedupee14a9becd1e5d98f_general__fig1.png",
+          "source_page": 20,
+          "bbox": [
+            450.0,
+            395.333,
+            529.333,
+            515.333
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102663,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題2 [source_type=basic_exercise | dedupe=42f4dca1f8b1eac8]",
+      "problem_type": "basic_exercise",
+      "problem_text": "右圖是以 \\(F_{ 1 } ,\\ F_{ 2 }\\) 為焦點的雙曲線，P為雙曲線上的一點。已知△\\(PF _ { 1 }\\)\\(F _ { 2 }\\) 為直角三角形，且 \\({\\overline{ PF_{ 1 } }} =6,\\ {\\overline{ F_{ 1 } F_{ 2 } }} =8\\)，求此雙曲線的共軛軸長。",
+      "detailed_solution": "PF2=√(6²+8²)=10，2a=10−6=4，c=4，b=√12=2√3，共軛軸長4√3。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題2",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|2|23",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102663-1.png",
+          "sha256": "70c00a6694ce021f6c77783afcdb0cbe551775bd44342994ab8a7e3629feef09",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/basic_exercise_7習題_基礎題2_source_typebasic_exercise_dedupe42f4dca1f8b1eac8_general__fig1.png",
+          "source_page": 20,
+          "bbox": [
+            452.0,
+            553.333,
+            530.0,
+            670.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102674,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題3 [source_type=basic_exercise | dedupe=715cf5d65fed8980]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求中心在原點，一焦點為 \\(\\left ( { 4,\\ 0 } \\right )\\)，一頂點為 \\(\\left ( { -3,\\ 0 } \\right )\\) 的雙曲線方程式。",
+      "detailed_solution": "c=4,a=3,b²=7，x²/9−y²/7=1。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題3",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|3|24",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102675,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題4 [source_type=basic_exercise | dedupe=8c7f13a3916ffcc4]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求雙曲線 \\(-\\frac { x ^ { 2 } } { 40 }+\\frac { y ^ { 2 } } { 9 }=1\\) 的頂點、焦點坐標與漸近線方程式。",
+      "detailed_solution": "a=3,b=√40,c=7。兩頂點(0,±3)，兩焦點(0,±7)，漸近線y=±3x/√40。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題4",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|4|25",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102676,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題5 [source_type=basic_exercise | dedupe=054533b019dd3b9f]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求漸近線方程式為 \\(y=2x\\) 與 \\(y=-2x\\)，且貫軸長為 \\(8\\) 的雙曲線方程式。（有兩解）",
+      "detailed_solution": "貫軸長8即a=4。水平貫軸b/a=2⇒b=8，x²/16−y²/64=1；鉛直貫軸a/b=2⇒b=2，y²/16−x²/4=1。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題5",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|5|26",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102687,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題6 [source_type=basic_exercise | dedupe=712c629cfaba6c4f]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求其中一焦點為 \\(\\left ( { 3,\\ 8 } \\right )\\)，共軛軸在 \\(y=3\\) 上，且共軛軸長為 \\(8\\) 的雙曲線方程式。",
+      "detailed_solution": "中心(3,3)，c=5,b=4,a=3，(y−3)²/9−(x−3)²/16=1。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題6",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|6|27",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102688,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 基礎題7 [source_type=basic_exercise | dedupe=5064c4e55bf989e8]",
+      "problem_type": "basic_exercise",
+      "problem_text": "求雙曲線 \\(4x ^ { 2 } -y ^ { 2 } -16x-10y-25=0\\) 的頂點、焦點坐標與漸近線方程式。",
+      "detailed_solution": "配方4(x−2)²−(y+5)²=16，a=2,b=4,c=2√5。頂點(0,−5),(4,−5)，焦點(2±2√5,−5)，漸近線y+5=±2(x−2)。",
+      "correct_answer": "",
+      "source_label": "7習題 基礎題7",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|7|28",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102677,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 進階題8 [source_type=advanced_exercise | dedupe=261628f0cbb141e0]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "有一個花瓶如圖(a)，側面是由雙曲線的一部分繞其共軛軸PQ旋轉所得的曲面，如圖(b)所示。已知花瓶的瓶口半徑 \\({\\overline{ PA }} =14\\)，瓶底半徑 \\({\\overline{ QB }} =6\\)，瓶高 \\({\\overline{ PQ }} =40\\) 且頸部的高度 \\({\\overline{ OQ }} =10\\)，求瓶頸半徑 \\({\\overline{ OC }}\\) 的長度。\n(a)\t(b)",
+      "detailed_solution": "以瓶頸O為原點，OC=a；A(14,30)、B(6,−10)滿足x²/a²−y²/b²=1。兩式相減得b²=5a²；代入36/a²−20/a²=1得a=4。",
+      "correct_answer": "",
+      "source_label": "7習題 進階題8",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|advanced_exercise|8|29",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102677-1.png",
+          "sha256": "28b957283062d4e5bd7ec63b84238410b0ea2cf5de913b0f3bd96c291c139da4",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/advanced_exercise_7習題_進階題8_source_typeadvanced_exercise_dedupe261628f0cbb141e0_general__fig1.png",
+          "source_page": 22,
+          "bbox": [
+            182.667,
+            242.667,
+            430.667,
+            372.667
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102678,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 進階題9 [source_type=advanced_exercise | dedupe=9b8df75eccb5338f]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "右圖中，橢圓 \\(\\frac { x ^ { 2 } } { m }+\\frac { y ^ { 2 } } { n }=1\\)（\\(m,\\ n>0\\)）與雙曲線 \\(\\frac { x ^ { 2 } } { l }-\\frac { y ^ { 2 } } { k }=1\\)（\\(l,\\ k>0\\)）有共同的焦點 \\(F_{ 1 } ,\\ F_{ 2 }\\)，且P點是橢圓與雙曲線的交點；橢圓的中心為O，且短軸上的兩個頂點為 \\(A,\\ B\\)。已知 \\({\\overline{ AF_{ 1 } }} + {\\overline{ AF_{ 2 } }} =10,\\)\\({\\overline{ F_{ 1 } F_{ 2 } }} =6,\\ {\\overline{ PF_{ 1 } }} =3\\)。\n(1)\t求橢圓的長軸長與短軸長。\n(2)\t求雙曲線的貫軸長與共軛軸長。",
+      "detailed_solution": "橢圓2a=10,c=3，b=4，長短軸10、8。P到兩焦點距離和10，一為3另一7，雙曲線2a=7−3=4，c=3，b=√5，貫軸4、共軛軸2√5。",
+      "correct_answer": "",
+      "source_label": "7習題 進階題9",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|advanced_exercise|9|30",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102678-1.png",
+          "sha256": "8f59c7adac8c522a5d6aafeb64491245092a41948b2e392e30b79ef176c9926a",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/advanced_exercise_7習題_進階題9_source_typeadvanced_exercise_dedupe9b8df75eccb5338f_general__fig1.png",
+          "source_page": 22,
+          "bbox": [
+            418.0,
+            402.667,
+            528.0,
+            520.667
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2102664,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(下)",
+      "source_chapter": "單元7 雙曲線",
+      "source_section": "7.雙曲線",
+      "source_description": "7習題 進階題10 [source_type=advanced_exercise | dedupe=00ff5e9b60bf8998]",
+      "problem_type": "advanced_exercise",
+      "problem_text": "右圖是長邊為28、短邊為 \\(15\\) 的長方形ABCD，且P為 \\({\\overline{ AB }}\\) 上的一點。已知線段 \\({\\overline{ CP }}\\) 的長度比線段 \\({\\overline{ DP }}\\) 的長度多8，求線段 \\({\\overline{ AP }}\\) 的長度。",
+      "detailed_solution": "設AP=x，0≤x≤28。CP=√((28−x)²+225)，DP=√(x²+225)，CP=DP+8。第一次平方化簡得90−7x=2√(x²+225)，再平方得x²−28x+160=0，根8、20。20使左側為負而不合，故x=8，驗算25−17=8。",
+      "correct_answer": "",
+      "source_label": "7習題 進階題10",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|advanced_exercise|10|31",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "07-.docx",
+          "original_filename": "單元07-雙曲線.docx",
+          "size_bytes": 1536430,
+          "sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/651c001356d6_單元07-雙曲線.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "07-.pdf",
+          "original_filename": "單元07-雙曲線.pdf",
+          "size_bytes": 3651997,
+          "sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(下)/bf18f5ef711a_單元07-雙曲線.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102664-1.png",
+          "sha256": "6e81413a1fa979060dc3c08a8bc80fcc1531a1d9d81420cc235959de11312cf1",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲下/ch_unknown_單元7_雙曲線/sec_unknown_7雙曲線/advanced_exercise_7習題_進階題10_source_typeadvanced_exercise_dedupe00ff5e9b60bf8998_general__fig1.png",
+          "source_page": 22,
+          "bbox": [
+            416.0,
+            624.0,
+            528.667,
+            699.333
+          ]
+        }
+      ]
+    }
+  ]
+}

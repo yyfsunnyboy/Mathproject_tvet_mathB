@@ -1,0 +1,1050 @@
+{
+  "schema": "elective_a2_u07_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元7 雙曲線",
+  "section": "7.雙曲線",
+  "stage1_snapshot": {
+    "path": "core/domain/promoted/elective_a2_u07_hyperbola/verified-stage1.json",
+    "sha256": "910c4b757ee48d04d3f429db7ebd9826e50a9f3465c411f0e902eff0ea55f203",
+    "row_count": 31,
+    "figure_count": 9,
+    "solution_figure_count": 0
+  },
+  "source": {
+    "docx_sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+    "pdf_sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719"
+  },
+  "source_composition": {
+    "textbook_example": 9,
+    "in_class_practice": 9,
+    "chapter_exercise": 3,
+    "basic_exercise": 7,
+    "advanced_exercise": 3
+  },
+  "skill_names": {
+    "gh_GeometricDefinitionOfHyperbola": "雙曲線的幾何定義",
+    "gh_HyperbolaEquationCenteredAtOrigin": "中心為原點的雙曲線方程式",
+    "gh_StandardFormOfHyperbola": "雙曲線的標準式"
+  },
+  "skills": {
+    "gh_GeometricDefinitionOfHyperbola": {
+      "basic": {
+        "elective_a2_u07_point_membership_graph": {
+          "examples": [
+            2102658
+          ],
+          "operation": "elective_a2_u07_point_membership_graph",
+          "source_order": 1,
+          "description": "讀圖判定雙曲線上的點",
+          "source_keys": [
+            "ex1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_001_001"
+          ]
+        },
+        "elective_a2_u07_point_membership_coordinates": {
+          "examples": [
+            2102660
+          ],
+          "operation": "elective_a2_u07_point_membership_coordinates",
+          "source_order": 2,
+          "description": "坐標焦距差判定點",
+          "source_keys": [
+            "pr1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_001_002"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u07_read_axes_minor": {
+          "examples": [
+            2102659,
+            2102661
+          ],
+          "operation": "elective_a2_u07_read_axes_minor",
+          "source_order": 3,
+          "description": "由方格圖求共軛軸長",
+          "source_keys": [
+            "ex2",
+            "pr2"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_002_003",
+            "general_elective_math_a_lower_section_in_class_practice_002_004"
+          ]
+        }
+      }
+    },
+    "gh_HyperbolaEquationCenteredAtOrigin": {
+      "basic": {
+        "elective_a2_u07_origin_foci_axis_equation": {
+          "examples": [
+            2102665
+          ],
+          "operation": "elective_a2_u07_origin_foci_axis_equation",
+          "source_order": 5,
+          "description": "給焦點及軸長求方程",
+          "source_keys": [
+            "ex3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_003_005"
+          ]
+        },
+        "elective_a2_u07_origin_vertices_axis_equation": {
+          "examples": [
+            2102669
+          ],
+          "operation": "elective_a2_u07_origin_vertices_axis_equation",
+          "source_order": 6,
+          "description": "給頂點及軸長求方程",
+          "source_keys": [
+            "pr3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_003_006"
+          ]
+        },
+        "elective_a2_u07_origin_horizontal_elements": {
+          "examples": [
+            2102666
+          ],
+          "operation": "elective_a2_u07_origin_horizontal_elements",
+          "source_order": 7,
+          "description": "水平貫軸求頂點焦點",
+          "source_keys": [
+            "ex4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_004_007"
+          ]
+        },
+        "elective_a2_u07_origin_vertical_elements": {
+          "examples": [
+            2102670
+          ],
+          "operation": "elective_a2_u07_origin_vertical_elements",
+          "source_order": 8,
+          "description": "鉛直貫軸求頂點焦點",
+          "source_keys": [
+            "pr4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_004_008"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u07_horizontal_asymptotes": {
+          "examples": [
+            2102667
+          ],
+          "operation": "elective_a2_u07_horizontal_asymptotes",
+          "source_order": 9,
+          "description": "水平貫軸求漸近線",
+          "source_keys": [
+            "ex5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_005_009"
+          ]
+        },
+        "elective_a2_u07_vertical_asymptotes": {
+          "examples": [
+            2102671
+          ],
+          "operation": "elective_a2_u07_vertical_asymptotes",
+          "source_order": 10,
+          "description": "鉛直貫軸求漸近線",
+          "source_keys": [
+            "pr5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_005_010"
+          ]
+        },
+        "elective_a2_u07_asymptote_focus_equation": {
+          "examples": [
+            2102668
+          ],
+          "operation": "elective_a2_u07_asymptote_focus_equation",
+          "source_order": 11,
+          "description": "漸近線與焦點求方程",
+          "source_keys": [
+            "ex6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_006_011"
+          ]
+        },
+        "elective_a2_u07_asymptote_point_equation": {
+          "examples": [
+            2102672
+          ],
+          "operation": "elective_a2_u07_asymptote_point_equation",
+          "source_order": 12,
+          "description": "漸近線與通過點求方程",
+          "source_keys": [
+            "pr6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_006_012"
+          ]
+        }
+      }
+    },
+    "gh_StandardFormOfHyperbola": {
+      "basic": {
+        "elective_a2_u07_shifted_foci_transverse_equation": {
+          "examples": [
+            2102679
+          ],
+          "operation": "elective_a2_u07_shifted_foci_transverse_equation",
+          "source_order": 13,
+          "description": "給焦點與貫軸求平移方程",
+          "source_keys": [
+            "ex7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_007_013"
+          ]
+        },
+        "elective_a2_u07_shifted_vertices_focus_equation": {
+          "examples": [
+            2102682
+          ],
+          "operation": "elective_a2_u07_shifted_vertices_focus_equation",
+          "source_order": 14,
+          "description": "給頂點與焦點求平移方程",
+          "source_keys": [
+            "pr7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_007_014"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u07_complete_square_vertical": {
+          "examples": [
+            2102680
+          ],
+          "operation": "elective_a2_u07_complete_square_vertical",
+          "source_order": 15,
+          "description": "配方後鉛直貫軸求元素",
+          "source_keys": [
+            "ex8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_008_015"
+          ]
+        },
+        "elective_a2_u07_complete_square_horizontal": {
+          "examples": [
+            2102683
+          ],
+          "operation": "elective_a2_u07_complete_square_horizontal",
+          "source_order": 16,
+          "description": "配方後水平貫軸求元素",
+          "source_keys": [
+            "pr8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_008_016"
+          ]
+        },
+        "elective_a2_u07_cooling_tower": {
+          "examples": [
+            2102681
+          ],
+          "operation": "elective_a2_u07_cooling_tower",
+          "source_order": 17,
+          "description": "冷卻塔雙曲線多小題應用",
+          "source_keys": [
+            "ex9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_009_017"
+          ]
+        },
+        "elective_a2_u07_intersection_first_quadrant": {
+          "examples": [
+            2102684
+          ],
+          "operation": "elective_a2_u07_intersection_first_quadrant",
+          "source_order": 18,
+          "description": "聯立兩雙曲線求交點",
+          "source_keys": [
+            "pr9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_009_018"
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "ex1": {
+      "id": 2102658,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|1|1",
+      "operation": "elective_a2_u07_point_membership_graph",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "8def13199677c377e1361d33d6328a0d5e51dd611a759c969c9413c29d2f0934",
+      "figure_sha256": [
+        "2628db0867cb77cddb4f18be77f535a00e78f561154e9d05f4c21c5afafd8a92"
+      ],
+      "fixed_original": true,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_point_membership_graph",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr1": {
+      "id": 2102660,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|1|2",
+      "operation": "elective_a2_u07_point_membership_coordinates",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "12c89261a480c17ea21a5f7e584bad303a23a38d06a8c10288ee7b7b3503d2c1",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_point_membership_coordinates",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex2": {
+      "id": 2102659,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|2|3",
+      "operation": "elective_a2_u07_read_axes_minor",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "85cbab309150e380debd97366cdd459c1561698267f1449b679110838e86fda4",
+      "figure_sha256": [
+        "e8a72d764fadebaf87414c537e0b31208a224ab6d1ad15204dacb5771481d5e8"
+      ],
+      "fixed_original": true,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_read_axes_minor",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr2": {
+      "id": 2102661,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|2|4",
+      "operation": "elective_a2_u07_read_axes_minor",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "d70607a14cb598007995de079fd2185916ea5767df0c7ab9d6a0ab84be94ab6e",
+      "figure_sha256": [
+        "f5503b102bea7681a34e67807f31ffa32704fb6b00e40f77b7c2c71e0954ee25"
+      ],
+      "fixed_original": true,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_read_axes_minor",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex3": {
+      "id": 2102665,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|3|5",
+      "operation": "elective_a2_u07_origin_foci_axis_equation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "6e63b63a00511edd49eaf640ae4f9aff7b440cfb73e89f8daab842020f1deb21",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_origin_foci_axis_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr3": {
+      "id": 2102669,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|3|6",
+      "operation": "elective_a2_u07_origin_vertices_axis_equation",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "c94a4557a551c32f3ba55e581ef208d38c30042b529fcf8919391684de4c7823",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_origin_vertices_axis_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex4": {
+      "id": 2102666,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|4|7",
+      "operation": "elective_a2_u07_origin_horizontal_elements",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "0d6155f31d8752eda9d747a9105d10b5246228a9c94fe3c631ba0417a2cf4d40",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_origin_horizontal_elements",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr4": {
+      "id": 2102670,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|4|8",
+      "operation": "elective_a2_u07_origin_vertical_elements",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "106e09b5d3b04c77567ba16f844ca3fee8ed850bc8e2318c2b059f3a90eff1db",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_origin_vertical_elements",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex5": {
+      "id": 2102667,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|5|9",
+      "operation": "elective_a2_u07_horizontal_asymptotes",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "8bd39f3502ae3720e914dee349d3c7575a31268a1983fc7d20f8c23deca84bbf",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_horizontal_asymptotes",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr5": {
+      "id": 2102671,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|5|10",
+      "operation": "elective_a2_u07_vertical_asymptotes",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "9ee99c4b73570ec272102f5494bf00c21f6d53fe5d4fcf98b234b6318e1bfcad",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_vertical_asymptotes",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex6": {
+      "id": 2102668,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|6|11",
+      "operation": "elective_a2_u07_asymptote_focus_equation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "9779e2eda7a9eb85bfac3dcc024611422a753ea6a8c1974495e6a8ea07aecdef",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_asymptote_focus_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr6": {
+      "id": 2102672,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|6|12",
+      "operation": "elective_a2_u07_asymptote_point_equation",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "198bfa4b2f5e0cce6da921a5fa089c55165c006029ad639b14e800b200730186",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_asymptote_point_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex7": {
+      "id": 2102679,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|7|13",
+      "operation": "elective_a2_u07_shifted_foci_transverse_equation",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "97d75e806987f2884b14f287829f83bc277ea8303bd2216170dc4f630ffadaf8",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_shifted_foci_transverse_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr7": {
+      "id": 2102682,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|7|14",
+      "operation": "elective_a2_u07_shifted_vertices_focus_equation",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "f65769a756efa74b81a7ad9727c4f95f9bf7d08afaefd0682ba83e98b48ee9ad",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u07_shifted_vertices_focus_equation",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex8": {
+      "id": 2102680,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|8|15",
+      "operation": "elective_a2_u07_complete_square_vertical",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "eabe870467cabfb0c252a4d814014b437255b12096a06791735194faf6e8975e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_complete_square_vertical",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr8": {
+      "id": 2102683,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|8|16",
+      "operation": "elective_a2_u07_complete_square_horizontal",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "b2f6dc6d8a77436a41c1a956ae2383e27f8abe67d61f24af2589d5f656885205",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_complete_square_horizontal",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex9": {
+      "id": 2102681,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|example|9|17",
+      "operation": "elective_a2_u07_cooling_tower",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "ba46a03153f64a23d35eac5b2ff4f8e6a7e26811a170ab12f6b0f45a030ef4e6",
+      "figure_sha256": [
+        "3f2422496d4e938f049ad798eb22dd9bb9038d80ec15dcddd7bedda3e63b8091"
+      ],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_cooling_tower",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr9": {
+      "id": 2102684,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|in_class_practice|9|18",
+      "operation": "elective_a2_u07_intersection_first_quadrant",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "684b48a13f809e1c7d5741906cf44038abc4f22fa760c1bf11989b9f85f89ed6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u07_intersection_first_quadrant",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf1": {
+      "id": 2102673,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|1|19",
+      "operation": "elective_a2_u07_tf1",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "571f8fd2dcf070d10ec493e7167281566ab0b9bda301688905f376e27a56a0c9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf2": {
+      "id": 2102685,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|2|20",
+      "operation": "elective_a2_u07_tf2",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "197a8d9e3b0482e7bade2fda2b07d767ef1bd40f21fb6cd3fbb771b47446f960",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf3": {
+      "id": 2102686,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|3|21",
+      "operation": "elective_a2_u07_tf3",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "02dbbd66f7e2a599e883ba7b137cc98c5765499a4f2459eb51c8c5f1e5d1f894",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic1": {
+      "id": 2102662,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|1|22",
+      "operation": "elective_a2_u07_basic1",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "8c880f2842c7ce546f511777807408ba6c38e075eb6df68d9fd45c4d201e631d",
+      "figure_sha256": [
+        "f5d95fc5f7739cdf5bfb43821cde8f53cde462fa8f82ba16d1cad027000d4742"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic2": {
+      "id": 2102663,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|2|23",
+      "operation": "elective_a2_u07_basic2",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "cf92df44e65e4bd9ce756c332bce76dcc904f8088fb7f3de5eedfea61ecf30bc",
+      "figure_sha256": [
+        "70c00a6694ce021f6c77783afcdb0cbe551775bd44342994ab8a7e3629feef09"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic3": {
+      "id": 2102674,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|3|24",
+      "operation": "elective_a2_u07_basic3",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "a8739795b4df4fb60ca77f17f4183c92b92740e9989f955123865a4f890279af",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic4": {
+      "id": 2102675,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|4|25",
+      "operation": "elective_a2_u07_basic4",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "12a4a00d0cf30322fd2ffcc668f217bfc1ace7d2f310c4933df7b1ec8f7fa1a9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic5": {
+      "id": 2102676,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|5|26",
+      "operation": "elective_a2_u07_basic5",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "7cad180a1996c95296238a42ff11077af2af27c656609b0cc1495d89c096bab2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic6": {
+      "id": 2102687,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|6|27",
+      "operation": "elective_a2_u07_basic6",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "bdc85cb518d1907a01327a822eed9c50e62f25fc72c21c76bf4662427c14dfeb",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic7": {
+      "id": 2102688,
+      "skill_id": "gh_StandardFormOfHyperbola",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|exercise|7|28",
+      "operation": "elective_a2_u07_basic7",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "cbdac7d16aeeae9cdeb75dcae13ad5acbc26ed77441c4ccea896c75fedb8afc6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv8": {
+      "id": 2102677,
+      "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|advanced_exercise|8|29",
+      "operation": "elective_a2_u07_adv8",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "669b88c2f6adc0a384a01fbec0fa167a33577a371f5524b72451c50bc316f97c",
+      "figure_sha256": [
+        "28b957283062d4e5bd7ec63b84238410b0ea2cf5de913b0f3bd96c291c139da4"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv9": {
+      "id": 2102678,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|advanced_exercise|9|30",
+      "operation": "elective_a2_u07_adv9",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "30ca1e84ffafb777d05b188b016c276c5836026731cb18c5a267da5744622826",
+      "figure_sha256": [
+        "8f59c7adac8c522a5d6aafeb64491245092a41948b2e392e30b79ef176c9926a"
+      ],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv10": {
+      "id": 2102664,
+      "skill_id": "gh_GeometricDefinitionOfHyperbola",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|7|section|advanced_exercise|10|31",
+      "operation": "elective_a2_u07_adv10",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "5c55998fe0413abf2110c7312c93200d53596f1c0a90efd5efb6877920f31d96",
+      "figure_sha256": [
+        "6e81413a1fa979060dc3c08a8bc80fcc1531a1d9d81420cc235959de11312cf1"
+      ],
+      "fixed_original": true,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102673,
+      "skill": "gh_HyperbolaEquationCenteredAtOrigin",
+      "type": "elective_a2_u07_assessment_tf1",
+      "mastery_type": "elective_a2_u07_assessment_tf1",
+      "records_skill_mastery": false,
+      "source_order": 19,
+      "source_label": "7習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_019",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102685,
+      "skill": "gh_StandardFormOfHyperbola",
+      "type": "elective_a2_u07_assessment_tf2",
+      "mastery_type": "elective_a2_u07_assessment_tf2",
+      "records_skill_mastery": false,
+      "source_order": 20,
+      "source_label": "7習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_020",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102686,
+      "skill": "gh_StandardFormOfHyperbola",
+      "type": "elective_a2_u07_assessment_tf3",
+      "mastery_type": "elective_a2_u07_assessment_tf3",
+      "records_skill_mastery": false,
+      "source_order": 21,
+      "source_label": "7習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_021",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102662,
+      "skill": "gh_GeometricDefinitionOfHyperbola",
+      "type": "elective_a2_u07_assessment_basic1",
+      "mastery_type": "elective_a2_u07_assessment_basic1",
+      "records_skill_mastery": false,
+      "source_order": 22,
+      "source_label": "7習題 基礎題1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_022",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102663,
+      "skill": "gh_GeometricDefinitionOfHyperbola",
+      "type": "elective_a2_u07_assessment_basic2",
+      "mastery_type": "elective_a2_u07_assessment_basic2",
+      "records_skill_mastery": false,
+      "source_order": 23,
+      "source_label": "7習題 基礎題2",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_023",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102674,
+      "skill": "gh_HyperbolaEquationCenteredAtOrigin",
+      "type": "elective_a2_u07_assessment_basic3",
+      "mastery_type": "elective_a2_u07_assessment_basic3",
+      "records_skill_mastery": false,
+      "source_order": 24,
+      "source_label": "7習題 基礎題3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_024",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102675,
+      "skill": "gh_HyperbolaEquationCenteredAtOrigin",
+      "type": "elective_a2_u07_assessment_basic4",
+      "mastery_type": "elective_a2_u07_assessment_basic4",
+      "records_skill_mastery": false,
+      "source_order": 25,
+      "source_label": "7習題 基礎題4",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_025",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102676,
+      "skill": "gh_HyperbolaEquationCenteredAtOrigin",
+      "type": "elective_a2_u07_assessment_basic5",
+      "mastery_type": "elective_a2_u07_assessment_basic5",
+      "records_skill_mastery": false,
+      "source_order": 26,
+      "source_label": "7習題 基礎題5",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_026",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102687,
+      "skill": "gh_StandardFormOfHyperbola",
+      "type": "elective_a2_u07_assessment_basic6",
+      "mastery_type": "elective_a2_u07_assessment_basic6",
+      "records_skill_mastery": false,
+      "source_order": 27,
+      "source_label": "7習題 基礎題6",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_027",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102688,
+      "skill": "gh_StandardFormOfHyperbola",
+      "type": "elective_a2_u07_assessment_basic7",
+      "mastery_type": "elective_a2_u07_assessment_basic7",
+      "records_skill_mastery": false,
+      "source_order": 28,
+      "source_label": "7習題 基礎題7",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_028",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102677,
+      "skill": "gh_HyperbolaEquationCenteredAtOrigin",
+      "type": "elective_a2_u07_assessment_adv8",
+      "mastery_type": "elective_a2_u07_assessment_adv8",
+      "records_skill_mastery": false,
+      "source_order": 29,
+      "source_label": "7習題 進階題8",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_008_029",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102678,
+      "skill": "gh_GeometricDefinitionOfHyperbola",
+      "type": "elective_a2_u07_assessment_adv9",
+      "mastery_type": "elective_a2_u07_assessment_adv9",
+      "records_skill_mastery": false,
+      "source_order": 30,
+      "source_label": "7習題 進階題9",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_009_030",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102664,
+      "skill": "gh_GeometricDefinitionOfHyperbola",
+      "type": "elective_a2_u07_assessment_adv10",
+      "mastery_type": "elective_a2_u07_assessment_adv10",
+      "records_skill_mastery": false,
+      "source_order": 31,
+      "source_label": "7習題 進階題10",
+      "category": "chapter_exercise",
+      "fixed_original": true,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_010_031",
+      "ungraded_self_study": false
+    }
+  ],
+  "self_study": [],
+  "learning_group_count": 17,
+  "learning_source_count": 18,
+  "chapter_position_count": 13,
+  "skill_assessment": "Skill 評量依章末題源，正常 Skill 階段計掌握；章末自我評量不計掌握；部分作圖不自動評分，僅評數字欄。",
+  "identity_note": "隔離 ID；正式匯入後依 anchor及題幹、詳解、Skill、圖形 hash 重綁。"
+}

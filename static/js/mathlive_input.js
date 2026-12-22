@@ -422,6 +422,14 @@
             { label: 'π', latex: '\\pi', plain: 'pi' },
             ...literalKeys('(', ')', '[', ']', '<', '>', '\u2264', '\u2265'),
         ],
+        elective_a2_u07_hyperbola: [
+            ...literalKeys('x', 'y', '=', 't', 'a', 'b', 'c'),
+            { label: 'θ', latex: '\\theta', plain: 'theta' },
+            { label: 'sin', latex: '\\sin(#0)', plain: 'sin(' },
+            { label: 'cos', latex: '\\cos(#0)', plain: 'cos(' },
+            { label: 'π', latex: '\\pi', plain: 'pi' },
+            ...literalKeys('(', ')', '[', ']', '<', '>', '\u2264', '\u2265'),
+        ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -495,6 +503,7 @@
         if (Array.isArray(groups) && groups.includes('elective_a2_u04_complex_geometry')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a2_u05_parabola')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a2_u06_ellipse')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('elective_a2_u07_hyperbola')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();
@@ -1431,7 +1440,7 @@
         // to the verified lower U1 table, and use the actual scroll ancestor.
         const lowerType = getCurrentQuestionPayload()?.problem_type_id
             || (typeof currentQuestion !== 'undefined' ? currentQuestion?.problem_type_id : '');
-        if (/^(?:elective_a2_u01_|elective_a2_u02_|elective_a2_u03_|elective_a2_u04_|elective_a2_u05_|elective_a2_u06_)/.test(String(lowerType || ''))) {
+        if (/^(?:elective_a2_u01_|elective_a2_u02_|elective_a2_u03_|elective_a2_u04_|elective_a2_u05_|elective_a2_u06_|elective_a2_u07_)/.test(String(lowerType || ''))) {
             setTimeout(() => {
                 if (!STATE.drawerOpen) return;
                 const control = STATE.activeMathField || STATE.activeInput;

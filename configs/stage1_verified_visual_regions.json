@@ -13802,6 +13802,512 @@
           }
         }
       }
+    },
+    {
+      "id": "elective_a_lower_u07_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "651c001356d6c2f45ee4831eb0c5e9b73e833fa398392a6cfeb8ced398237850",
+      "pdf_sha256": "bf18f5ef711af41d12397ef000d65633d28f27928ad1ee688fd9e7ba444fe719",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(下)",
+      "chapter": "單元7 雙曲線",
+      "verified_by": "dot_elective_a_lower_u07_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "例題1": [
+          {
+            "page": 3,
+            "bbox": [
+              363.333,
+              152.667,
+              512.0,
+              272.667
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "例題2": [
+          {
+            "page": 5,
+            "bbox": [
+              390.667,
+              174.0,
+              511.333,
+              294.667
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "隨堂練習2": [
+          {
+            "page": 5,
+            "bbox": [
+              334.667,
+              526.667,
+              512.0,
+              647.333
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "例題9": [
+          {
+            "page": 17,
+            "bbox": [
+              169.333,
+              372.667,
+              453.333,
+              500.667
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "7習題 基礎題1": [
+          {
+            "page": 20,
+            "bbox": [
+              450.0,
+              395.333,
+              529.333,
+              515.333
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "7習題 基礎題2": [
+          {
+            "page": 20,
+            "bbox": [
+              452.0,
+              553.333,
+              530.0,
+              670.0
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "7習題 進階題8": [
+          {
+            "page": 22,
+            "bbox": [
+              182.667,
+              242.667,
+              430.667,
+              372.667
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "7習題 進階題9": [
+          {
+            "page": 22,
+            "bbox": [
+              418.0,
+              402.667,
+              528.0,
+              520.667
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ],
+        "7習題 進階題10": [
+          {
+            "page": 22,
+            "bbox": [
+              416.0,
+              624.0,
+              528.667,
+              699.333
+            ],
+            "why": "原PDF逐題目視確認真圖，不包含解題或整題掃描。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "8def13199677c377e1361d33d6328a0d5e51dd611a759c969c9413c29d2f0934",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "由圖PF1=√40、PF2=2，差絕對值2√10−2；A差√34−√10，B差2√10−2，C差2，故B。",
+            "previous_sha256": "7056c980b81cd34791c2ef414fc26a41f904b61c7f2976ad462e238b9a69c0db",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習1": {
+          "page": 3,
+          "stem_sha256": "12c89261a480c17ea21a5f7e584bad303a23a38d06a8c10288ee7b7b3503d2c1",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "P距兩焦點2、6，差4。A距10、6差4；B距√10、√58差不為4；C距5、3差2，故A。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "39a0efb561a0866d0cbe6dd566cb25e755ac01b6c54e1ee933026ad0b7b1636a",
+            "ca8be555032703894a3e56196324d3f620536c682baba49b468d75a310bd5392"
+          ]
+        },
+        "例題2": {
+          "page": 5,
+          "stem_sha256": "85cbab309150e380debd97366cdd459c1561698267f1449b679110838e86fda4",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "圖中2a=2、2c=4，b=√(4−1)=√3，共軛軸2√3。",
+            "previous_sha256": "ec1029b0ff22e23fd1273073d434e4226605b703482ac05b79b2867d3aef8a07",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習2": {
+          "page": 5,
+          "stem_sha256": "d70607a14cb598007995de079fd2185916ea5767df0c7ab9d6a0ab84be94ab6e",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "圖中兩焦點距6、兩頂點距4，c=3,a=2,b=√5，共軛軸2√5。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題3": {
+          "page": 8,
+          "stem_sha256": "6e63b63a00511edd49eaf640ae4f9aff7b440cfb73e89f8daab842020f1deb21",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1)a=3,c=5,b=4，x²/9−y²/16=1。(2)b=3,c=4,a²=7，y²/7−x²/9=1。",
+            "previous_sha256": "84a96fe146bb35cd8d96297609c78b28b7ea3752385a3fcff0588f5842a6cbf1",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習3": {
+          "page": 9,
+          "stem_sha256": "c94a4557a551c32f3ba55e581ef208d38c30042b529fcf8919391684de4c7823",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1)a=4,b=4，y²/16−x²/16=1。(2)a=2,c=3,b²=5，x²/4−y²/5=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題4": {
+          "page": 9,
+          "stem_sha256": "0d6155f31d8752eda9d747a9105d10b5246228a9c94fe3c631ba0417a2cf4d40",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "a=4,b=3,c=5，頂點(±4,0)、焦點(±5,0)。",
+            "previous_sha256": "fd52ce31bd93a80806793df0e74b9ffc206ebb54c49866ef5928024015e6b01c",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 9,
+          "stem_sha256": "106e09b5d3b04c77567ba16f844ca3fee8ed850bc8e2318c2b059f3a90eff1db",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "a=2,b=√5,c=3，頂點(0,±2)、焦點(0,±3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題5": {
+          "page": 12,
+          "stem_sha256": "8bd39f3502ae3720e914dee349d3c7575a31268a1983fc7d20f8c23deca84bbf",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "a=3,b=4，漸近線y=±4x/3，即4x−3y=0與4x+3y=0。",
+            "previous_sha256": "e2619edeb36c01506fee7004633069996d2c39993be01816a125f11534fdb164",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習5": {
+          "page": 12,
+          "stem_sha256": "9ee99c4b73570ec272102f5494bf00c21f6d53fe5d4fcf98b234b6318e1bfcad",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "垂直貫軸a=3,b=2，漸近線y=±3x/2，即3x−2y=0與3x+2y=0。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題6": {
+          "page": 13,
+          "stem_sha256": "9779e2eda7a9eb85bfac3dcc024611422a753ea6a8c1974495e6a8ea07aecdef",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "焦點(0,5) ⇒垂直貫軸，c=5。漸近線斜率±4/3⇒a:b=4:3，故a=4,b=3，y²/16−x²/9=1。",
+            "previous_sha256": "3dd0e92ccdd0c9e41b8c00455152755581b2260749018e06ce92255299137e66",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習6": {
+          "page": 13,
+          "stem_sha256": "198bfa4b2f5e0cce6da921a5fa089c55165c006029ad639b14e800b200730186",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "漸近線±3/4。令x²/(16k²)−y²/(9k²)=1，代入(8,3)得k²=3，x²/48−y²/27=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題7": {
+          "page": 15,
+          "stem_sha256": "97d75e806987f2884b14f287829f83bc277ea8303bd2216170dc4f630ffadaf8",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "中心(2,1)，c=3,a=√5,b²=4，(x−2)²/5−(y−1)²/4=1。",
+            "previous_sha256": "be7ea7594f63853cfad936851c091f9a3fa49c48450aef5c15cdc58bd511123c",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習7": {
+          "page": 15,
+          "stem_sha256": "f65769a756efa74b81a7ad9727c4f95f9bf7d08afaefd0682ba83e98b48ee9ad",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "中心(−2,2)，a=3,c=5,b=4，(y−2)²/9−(x+2)²/16=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題8": {
+          "page": 16,
+          "stem_sha256": "eabe870467cabfb0c252a4d814014b437255b12096a06791735194faf6e8975e",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "4(x−1)²−9(y−2)²=−36，垂直貫軸a=2,b=3,c=√13。頂點(1,4),(1,0)，焦點(1,2±√13)，漸近線2x−3y+4=0、2x+3y−8=0。",
+            "previous_sha256": "84216018b5f8497fd1aa2b1bc33d21b5598c1ae06a42f7efd5ef690e53226920",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習8": {
+          "page": 16,
+          "stem_sha256": "b2f6dc6d8a77436a41c1a956ae2383e27f8abe67d61f24af2589d5f656885205",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "4(x−1)²−(y+1)²=4，a=1,b=2,c=√5，頂點(0,−1),(2,−1)，焦點(1±√5,−1)，漸近線 y+1=±2(x−1)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題9": {
+          "page": 17,
+          "stem_sha256": "ba46a03153f64a23d35eac5b2ff4f8e6a7e26811a170ab12f6b0f45a030ef4e6",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "(1) 選2、3、4、5；a=2，T(3,5)。(2) 9/4−25/b²=1得b²=20，x²/4−y²/20=1。(3) Q(7,−k)，49/4−k²/20=1，k=15。",
+            "previous_sha256": "cbf24a1f76b96a399768a8e02093de921511b2317b7f4c1f38307993ed0ca2e2",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習9": {
+          "page": 19,
+          "stem_sha256": "684b48a13f809e1c7d5741906cf44038abc4f22fa760c1bf11989b9f85f89ed6",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "聯立x²−y²=1、y²−x²/2=1，相加得x²/2=2，x²=4，y²=3；第一象限取(2,√3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "misattributed_pictures": [
+            "de21e793ded656da251872244b8b9608abfbb1ac9f40e6941c502a0226529d99"
+          ],
+          "misattributed_pdf_assets": [
+            "ff1fe406116174746748884f9f49f795da8349c364e0b72964f4ba3c8e976b6f"
+          ]
+        },
+        "7習題 觀念澄清1": {
+          "page": 20,
+          "stem_sha256": "571f8fd2dcf070d10ec493e7167281566ab0b9bda301688905f376e27a56a0c9",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "×。兩焦點距離差絕對值為2a=10。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 觀念澄清2": {
+          "page": 20,
+          "stem_sha256": "197a8d9e3b0482e7bade2fda2b07d767ef1bd40f21fb6cd3fbb771b47446f960",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "×。x項係數正，貫軸平行x軸。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 觀念澄清3": {
+          "page": 20,
+          "stem_sha256": "02dbbd66f7e2a599e883ba7b137cc98c5765499a4f2459eb51c8c5f1e5d1f894",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "○。漸近線交點為中心(2,0)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題1": {
+          "page": 20,
+          "stem_sha256": "8c880f2842c7ce546f511777807408ba6c38e075eb6df68d9fd45c4d201e631d",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "AF2−AF1=6−2=4。P在右支，PF2−PF1=4且和10，解得PF1=3、PF2=7。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題2": {
+          "page": 20,
+          "stem_sha256": "cf92df44e65e4bd9ce756c332bce76dcc904f8088fb7f3de5eedfea61ecf30bc",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "PF2=√(6²+8²)=10，2a=10−6=4，c=4，b=√12=2√3，共軛軸長4√3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題3": {
+          "page": 21,
+          "stem_sha256": "a8739795b4df4fb60ca77f17f4183c92b92740e9989f955123865a4f890279af",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "c=4,a=3,b²=7，x²/9−y²/7=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題4": {
+          "page": 21,
+          "stem_sha256": "12a4a00d0cf30322fd2ffcc668f217bfc1ace7d2f310c4933df7b1ec8f7fa1a9",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "a=3,b=√40,c=7。兩頂點(0,±3)，兩焦點(0,±7)，漸近線y=±3x/√40。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題5": {
+          "page": 21,
+          "stem_sha256": "7cad180a1996c95296238a42ff11077af2af27c656609b0cc1495d89c096bab2",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "貫軸長8即a=4。水平貫軸b/a=2⇒b=8，x²/16−y²/64=1；鉛直貫軸a/b=2⇒b=2，y²/16−x²/4=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題6": {
+          "page": 21,
+          "stem_sha256": "bdc85cb518d1907a01327a822eed9c50e62f25fc72c21c76bf4662427c14dfeb",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "中心(3,3)，c=5,b=4,a=3，(y−3)²/9−(x−3)²/16=1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 基礎題7": {
+          "page": 21,
+          "stem_sha256": "cbdac7d16aeeae9cdeb75dcae13ad5acbc26ed77441c4ccea896c75fedb8afc6",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_StandardFormOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "配方4(x−2)²−(y+5)²=16，a=2,b=4,c=2√5。頂點(0,−5),(4,−5)，焦點(2±2√5,−5)，漸近線y+5=±2(x−2)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 進階題8": {
+          "page": 22,
+          "stem_sha256": "669b88c2f6adc0a384a01fbec0fa167a33577a371f5524b72451c50bc316f97c",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_HyperbolaEquationCenteredAtOrigin",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "以瓶頸O為原點，OC=a；A(14,30)、B(6,−10)滿足x²/a²−y²/b²=1。兩式相減得b²=5a²；代入36/a²−20/a²=1得a=4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 進階題9": {
+          "page": 22,
+          "stem_sha256": "30ca1e84ffafb777d05b188b016c276c5836026731cb18c5a267da5744622826",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "橢圓2a=10,c=3，b=4，長短軸10、8。P到兩焦點距離和10，一為3另一7，雙曲線2a=7−3=4，c=3，b=√5，貫軸4、共軛軸2√5。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "7習題 進階題10": {
+          "page": 22,
+          "stem_sha256": "5c55998fe0413abf2110c7312c93200d53596f1c0a90efd5efb6877920f31d96",
+          "why": "同一DOCX/PDF逐題核對題幹、數學公式、圖形位置及獨立詳解。",
+          "skill_id": "gh_GeometricDefinitionOfHyperbola",
+          "classification_reason": "雙曲線幾何定義、中心原點方程、平移標準式依實際解題技能歸屬。",
+          "detailed_solution_repair": {
+            "text": "設AP=x，0≤x≤28。CP=√((28−x)²+225)，DP=√(x²+225)，CP=DP+8。第一次平方化簡得90−7x=2√(x²+225)，再平方得x²−28x+160=0，根8、20。20使左側為負而不合，故x=8，驗算25−17=8。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        }
+      }
     }
   ]
 }
