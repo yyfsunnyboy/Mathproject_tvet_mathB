@@ -1,0 +1,154 @@
+{
+  "home": 200,
+  "dashboard": 200,
+  "units": {
+    "u05": {
+      "pages": {
+        "gh_GeometricDefinitionOfParabola": 200,
+        "gh_ParabolaEquationWithVertexAtOrigin": 200,
+        "gh_StandardFormOfParabola": 200
+      },
+      "pages_with_stage_labels": 3,
+      "stage_delivery": {
+        "basic": [
+          6,
+          6
+        ],
+        "advanced": [
+          10,
+          10
+        ],
+        "assessment": [
+          14,
+          14
+        ]
+      },
+      "rotation": [
+        [
+          "gh_GeometricDefinitionOfParabola",
+          200,
+          2102591,
+          "elective_a2_u05_distance_rank"
+        ],
+        [
+          "gh_ParabolaEquationWithVertexAtOrigin",
+          200,
+          2102600,
+          "elective_a2_u05_origin_from_vertex_focus"
+        ],
+        [
+          "gh_StandardFormOfParabola",
+          200,
+          2102607,
+          "elective_a2_u05_shifted_from_vertex_directrix"
+        ]
+      ],
+      "chapter_ok": 14,
+      "chapter_total": 14,
+      "failures": 0,
+      "failure_sample": [],
+      "verified_figure_count": 9
+    }
+  },
+  "cross_volume": [
+    {
+      "chapter_page": "單元10 矩陣的應用",
+      "status": 200,
+      "source": 2102103,
+      "problem_type": "m4a_u10_assessment_rotation_matrix_statement"
+    },
+    {
+      "skill": "gh_ImportantLinearTransformations",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m4a_u10_scaling_square_vertices_and_area",
+      "source": 2102094,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元10 二元一次聯立方程式",
+      "status": 200,
+      "source": 2101700,
+      "problem_type": "m3a_u10_tf_cramer_constant_sign"
+    },
+    {
+      "skill": "gh_AreaAndDeterminants",
+      "page": 200,
+      "question": 200,
+      "problem_type": "m3a_u10_tf_area_absolute_value",
+      "source": 2101715,
+      "has_text": true,
+      "error": null
+    },
+    {
+      "chapter_page": "單元2 函數與函數的極限",
+      "status": 200,
+      "source": 2102174,
+      "problem_type": "elective_a1_u02_assessment_tf1"
+    },
+    {
+      "skill": "gh_FunctionConcept",
+      "page": 200,
+      "question": 200,
+      "problem_type": "elective_a1_u02_domain_range_absolute_value",
+      "source": 2102170,
+      "has_text": true,
+      "error": null
+    }
+  ],
+  "student_tables_unchanged": {
+    "practice_attempts": true,
+    "mistake_logs": true,
+    "student_problem_type_mastery": true,
+    "mistake_notebook_entries": true,
+    "units": true,
+    "integrity": true
+  },
+  "units_in_db": [
+    [
+      "單元1 離散型隨機變數",
+      30,
+      2102426,
+      2102455
+    ],
+    [
+      "單元2 二項分布與幾何分布",
+      33,
+      2102456,
+      2102488
+    ],
+    [
+      "單元3 複數與多項式方程式",
+      54,
+      2102489,
+      2102542
+    ],
+    [
+      "單元4 複數的幾何意涵",
+      48,
+      2102543,
+      2102590
+    ],
+    [
+      "單元5 拋物線",
+      30,
+      2102591,
+      2102620
+    ],
+    [
+      "單元6 橢圓",
+      30,
+      3241,
+      3270
+    ],
+    [
+      "單元7 雙曲線",
+      28,
+      3271,
+      3298
+    ]
+  ],
+  "integrity": "ok",
+  "mode": "public read-only test student; no live submissions"
+}
