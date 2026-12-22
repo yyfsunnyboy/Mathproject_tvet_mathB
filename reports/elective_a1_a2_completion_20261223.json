@@ -1,0 +1,163 @@
+{
+  "volumes": [
+    {
+      "volume": "選修數學甲(上)",
+      "totals": {
+        "sources": 304,
+        "chapter_assessment": 116,
+        "figures": 50,
+        "learning_groups": 108,
+        "skill_cards": 26,
+        "fixed_sources": 70
+      },
+      "units": [
+        {
+          "chapter": "單元1 數列的極限與無窮等比級數",
+          "volume": "選修數學甲(上)",
+          "sources": 45,
+          "chapter_assessment": 15,
+          "figures": 5,
+          "learning_groups": 17,
+          "skill_cards": 4,
+          "fixed_sources": 1
+        },
+        {
+          "chapter": "單元2 函數與函數的極限",
+          "volume": "選修數學甲(上)",
+          "sources": 55,
+          "chapter_assessment": 20,
+          "figures": 2,
+          "learning_groups": 18,
+          "skill_cards": 5,
+          "fixed_sources": 11
+        },
+        {
+          "chapter": "單元3 微分",
+          "volume": "選修數學甲(上)",
+          "sources": 61,
+          "chapter_assessment": 21,
+          "figures": 2,
+          "learning_groups": 23,
+          "skill_cards": 4,
+          "fixed_sources": 6
+        },
+        {
+          "chapter": "單元4 函數性質的判定",
+          "volume": "選修數學甲(上)",
+          "sources": 54,
+          "chapter_assessment": 21,
+          "figures": 11,
+          "learning_groups": 16,
+          "skill_cards": 5,
+          "fixed_sources": 22
+        },
+        {
+          "chapter": "單元5 積分",
+          "volume": "選修數學甲(上)",
+          "sources": 53,
+          "chapter_assessment": 22,
+          "figures": 11,
+          "learning_groups": 23,
+          "skill_cards": 6,
+          "fixed_sources": 11
+        },
+        {
+          "chapter": "單元6 積分的應用",
+          "volume": "選修數學甲(上)",
+          "sources": 36,
+          "chapter_assessment": 17,
+          "figures": 19,
+          "learning_groups": 11,
+          "skill_cards": 2,
+          "fixed_sources": 19
+        }
+      ]
+    },
+    {
+      "volume": "選修數學甲(下)",
+      "totals": {
+        "sources": 263,
+        "chapter_assessment": 110,
+        "figures": 42,
+        "learning_groups": 132,
+        "skill_cards": 26,
+        "fixed_sources": 25
+      },
+      "units": [
+        {
+          "chapter": "單元1 離散型隨機變數",
+          "volume": "選修數學甲(下)",
+          "sources": 30,
+          "chapter_assessment": 14,
+          "figures": 0,
+          "learning_groups": 15,
+          "skill_cards": 2,
+          "fixed_sources": 0
+        },
+        {
+          "chapter": "單元2 二項分布與幾何分布",
+          "volume": "選修數學甲(下)",
+          "sources": 33,
+          "chapter_assessment": 15,
+          "figures": 4,
+          "learning_groups": 16,
+          "skill_cards": 5,
+          "fixed_sources": 0
+        },
+        {
+          "chapter": "單元3 複數與多項式方程式",
+          "volume": "選修數學甲(下)",
+          "sources": 54,
+          "chapter_assessment": 20,
+          "figures": 0,
+          "learning_groups": 27,
+          "skill_cards": 5,
+          "fixed_sources": 0
+        },
+        {
+          "chapter": "單元4 複數的幾何意涵",
+          "volume": "選修數學甲(下)",
+          "sources": 48,
+          "chapter_assessment": 19,
+          "figures": 12,
+          "learning_groups": 23,
+          "skill_cards": 4,
+          "fixed_sources": 9
+        },
+        {
+          "chapter": "單元5 拋物線",
+          "volume": "選修數學甲(下)",
+          "sources": 30,
+          "chapter_assessment": 14,
+          "figures": 9,
+          "learning_groups": 14,
+          "skill_cards": 3,
+          "fixed_sources": 6
+        },
+        {
+          "chapter": "單元6 橢圓",
+          "volume": "選修數學甲(下)",
+          "sources": 37,
+          "chapter_assessment": 15,
+          "figures": 8,
+          "learning_groups": 20,
+          "skill_cards": 4,
+          "fixed_sources": 5
+        },
+        {
+          "chapter": "單元7 雙曲線",
+          "volume": "選修數學甲(下)",
+          "sources": 31,
+          "chapter_assessment": 13,
+          "figures": 9,
+          "learning_groups": 17,
+          "skill_cards": 3,
+          "fixed_sources": 5
+        }
+      ]
+    }
+  ],
+  "production_code": "e7d7ec1332f53c356af6200895b6a6f1da51ba34",
+  "independent_antigravity": "blocked by app access timeout",
+  "physical_ipad_pencil": "not tested"
+}
