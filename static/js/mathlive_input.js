@@ -381,7 +381,9 @@
             { label: '∛', latex: '\\sqrt[3]{#0}', plain: '()^(1/3)', plainCaret: 1 },
             { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
             { label: 'π', latex: '\\pi', plain: 'π' },
-            ...literalKeys('x', 't', 'a', 'b', 'c', 'r', 'h', 'k', ':', '%', '/', '-', '(', ')', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
+            namedKey(':', '\\colon', ':'),
+            namedKey('%', '\\%', '%'),
+            ...literalKeys('x', 't', 'a', 'b', 'c', 'r', 'h', 'k', '/', '-', '(', ')', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
         ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },

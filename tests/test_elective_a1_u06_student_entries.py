@@ -393,6 +393,7 @@ def test_u06_keyboard_and_html_contract():
     for token in ("'t'","'a'","'b'","'x'","'k'","π","∛","分數","'^'","','","'='","'%'","' : '".replace(" ","")):
         assert token in block,token
     assert "groups.includes('elective_a1_u06_integral_applications')" in js
+    assert r"namedKey('%', '\\%', '%')" in block and r"namedKey(':', '\\colon', ':')" in block
 
 
 def test_tutor_hints_do_not_reveal_answers_and_assisted_answer_does_not_master(student):

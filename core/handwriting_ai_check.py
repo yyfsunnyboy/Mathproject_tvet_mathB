@@ -1558,7 +1558,14 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
             for i, match in enumerate(matches):
                 end = matches[i+1].start() if i+1 < len(matches) else len(numbered)
                 segment = numbered[match.end():end].strip(" \r\n\t,，;；:：")
-                mapped[names[order[i]]] = clean(segment, names[order[i]])
+                key = names[order[i]]
+                # OCR may include either the full localized label or only
+                # the unique subpart number. Remove an actual known label,
+                # not arbitrary text or a guessed answer.
+                label_tail = re.sub(r"^\s*[\(（]\d+[\)）]\s*", "", labels.get(key, ""))
+                if label_tail and segment.startswith(label_tail):
+                    segment = segment[len(label_tail):].lstrip(" \t:：=")
+                mapped[key] = clean(segment, key)
             if any(mapped.values()):
                 return mapped
 
