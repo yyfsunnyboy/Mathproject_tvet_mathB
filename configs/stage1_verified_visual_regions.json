@@ -7227,6 +7227,450 @@
           "classification_reason": "由不等式與已知極限求另一數列的極限，使用夾擠。"
         }
       }
+    },
+    {
+      "id": "elective_a_upper_u02_exact_docx_pdf_source_review_2026_12_22",
+      "pdf_sha256": "ff2e7181905585cd69629712edb2f986435ada7a6177211730455ce5abac2202",
+      "docx_sha256": "27b21210f1872b3c59143f8a41b52a73397d2351c823a757e64ebabe218360ca",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(上)",
+      "chapter": "單元2 函數與函數的極限",
+      "verified_by": "elective_a_upper_u02_docx_pdf_source_audit_2026_12_22",
+      "verified_on": "2026-12-22",
+      "require_exact_visual_stem": true,
+      "regions": {
+        "2習題 基礎題2": [
+          {
+            "page": 32,
+            "bbox": [
+              348.0,
+              586.0,
+              531.0,
+              656.0
+            ],
+            "why": "基礎題2題幹右側的五個電池能量示意圖，由滿格到低電量，含最後一個電池的提示線。"
+          }
+        ],
+        "2習題 基礎題6": [
+          {
+            "page": 33,
+            "bbox": [
+              238.70291137695312,
+              478.1648254394531,
+              370.7698974609375,
+              577.21484375
+            ],
+            "why": "基礎題6的函數圖形，含坐標軸、刻度、實心點與空心點。"
+          }
+        ]
+      },
+      "verified_stems": {
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "b5adbf53507deb7253b51450ffe3b6a903bbe6d974d7ed6cc0b7b61cc07a7cea",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 3 頁的題號、題幹、公式與小題。"
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "8171aab9d49567e8d4c83b9bed8d829fca3192410939e69a820d9177d1071154",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 4 頁的題號、題幹、公式與小題。"
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "c02f2a381bada5ca197201243ab3da24bf9913268b3f718f88ac071a86e7b3e9",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 5 頁的題號、題幹、公式與小題。"
+        },
+        "隨堂練習1": {
+          "page": 4,
+          "stem_sha256": "cfe889d0850d8637bf899353cbbcc1501c99eb9b2acc8eb804799d675207b3e3",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 4 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題1"
+        },
+        "隨堂練習2": {
+          "page": 5,
+          "stem_sha256": "85b95bf2314b6f87bbc17c7c01a8f7aa411b38d68731ceed6745bba399db7b72",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 5 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題2"
+        },
+        "隨堂練習3": {
+          "page": 6,
+          "stem_sha256": "f531e77d047022183e5f763267709083cf85ea83ed568082567b413e765db3e3",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 6 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題3"
+        },
+        "隨堂練習4": {
+          "page": 8,
+          "stem_sha256": "83853c36df68de064578c682d77ce2e50a468bbb2a25e69480f3a1bbd89f2033",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 8 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數 \\(f\\left ( { x } \\right )=5x ^ { 4 } +3,\\ g\\left ( { x } \\right )=\\sin x,\\ h\\left ( { x } \\right )=x ^ { 3 } +2\\)，選出所有正確的選項。\n(1)\\(f\\left ( { x } \\right )\\) 為偶函數\t(2)\\(f\\left ( { x } \\right )\\) 的圖形對稱於y軸\n(3)\\(g\\left ( { x } \\right )\\) 的圖形對稱於原點\t(4)\\(h\\left ( { x } \\right )\\) 為偶函數\n(5)\\(h\\left ( { x } \\right )\\) 為奇函數。",
+          "reviewed_linked_example": null
+        },
+        "2習題 觀念澄清1": {
+          "page": 32,
+          "stem_sha256": "75552498b03d22664c76ed4d68864cac3c9244181f9b84cc3c0cdd94f7e957fc",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 32 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n若函數 \\(f\\left ( { x } \\right )=x ^ { 2 } +3,\\ g\\left ( { x } \\right )=x ^ { 3 } +2\\)，則 \\(\\left ( { g\\circ f } \\right )\\left ( { x } \\right )\\) 為五次多項式函數。",
+          "skill_id": "gh_FunctionOperations",
+          "classification_reason": "判斷兩個多項式合成後的次數，屬於函數的運算中的合成函數。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "2習題 觀念澄清2": {
+          "page": 32,
+          "stem_sha256": "39dbe7d8e1147610a43a9b018ddbf1145b9e2894d1ffd1590b561b6d5d17b18a",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 32 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n函數 \\(f\\left ( { x } \\right )=x+1\\) 的反函數為 \\(g\\left ( { x } \\right )=x-1\\)。",
+          "skill_id": "gh_FunctionOperations",
+          "classification_reason": "判斷一次函數的反函數，屬於函數的運算中的反函數。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "2習題 基礎題1": {
+          "page": 32,
+          "stem_sha256": "82851345c8d7e673e0c054f93ecc8e60df5d96bece26ba614d042c211505c2a8",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 32 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "求下列函數的定義域與值域。\n(1)\t\\(f\\left ( { x } \\right )=\\sin x\\)。\n(2)\t\\(f\\left ( { x } \\right )=x ^ { 2 } +2x+4\\)。\n(3)\t\\(f\\left ( { x } \\right )=\\sqrt[] { 9-x ^ { 2 } }\\)。",
+          "skill_id": "gh_FunctionConcept",
+          "classification_reason": "求三個函數的定義域與值域。"
+        },
+        "2習題 基礎題2": {
+          "page": 32,
+          "stem_sha256": "9a63302f800508c32603c23d407a605446a44408e02f847bfe6ae677cba7a4fa",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 32 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_FunctionConcept",
+          "classification_reason": "以含高斯符號的函數計算能量顯示格數。"
+        },
+        "例題4": {
+          "page": 9,
+          "stem_sha256": "9fcbb679d880e66057f78e05d40f7f27ac2d9560ce392f4030f3579dfc73c1a3",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 9 頁的題號、題幹、公式與小題。"
+        },
+        "例題5": {
+          "page": 11,
+          "stem_sha256": "d50717bccc788457f73b68efb837e7fe51b7cb734b3b402fe0d5a95f8176860c",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 11 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數 \\(f\\left ( { x } \\right )=3x+2\\) 與 \\(g\\left ( { x } \\right )=\\frac { 1 } { 3 }x-\\frac { 2 } { 3 }\\)，求下列合成函數。\n(1)\\(\\left ( { g\\circ f } \\right )\\left ( { x } \\right )\\)。 (2)\\(\\left ( { f\\circ g } \\right )\\left ( { x } \\right )\\)。",
+          "detailed_solution_repair": {
+            "text": "根據合成函數的定義，得下列函數。\n(1)\t\\(\\left ( { g\\circ f } \\right )\\left ( { x } \\right )=g\\left ( { f\\left ( { x } \\right ) } \\right )=g\\left ( { 3x+2 } \\right )=\\frac { 1 } { 3 }\\left ( { 3x+2 } \\right )-\\frac { 2 } { 3 }=x\\)。\n(2)\t\\(\\left ( { f\\circ g } \\right )\\left ( { x } \\right )=f\\left ( { g\\left ( { x } \\right ) } \\right )=f\\left ( { \\frac { 1 } { 3 }x-\\frac { 2 } { 3 } } \\right )=3\\left ( { \\frac { 1 } { 3 }x-\\frac { 2 } { 3 } } \\right )+2=x\\)。",
+            "previous_sha256": "0b60b79532e2c09d5b649a30b363486d3784fe072c57c04e39192caf0d085e0c",
+            "require_pdf_sha256": true
+          }
+        },
+        "例題6": {
+          "page": 13,
+          "stem_sha256": "e4b2d7f04aad80167a62c3c9622353b88ed1162cd0cd06c2da6f40ebd818a6f6",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 13 頁的題號、題幹、公式與小題。"
+        },
+        "隨堂練習5": {
+          "page": 9,
+          "stem_sha256": "8015eb59fa85077bfa1ae0564b1fca704557ac156cc22983b34c886a548511cb",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 9 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題4"
+        },
+        "隨堂練習6": {
+          "page": 11,
+          "stem_sha256": "dfcb96750f6bc2983f27331a9fd2ec51a3d7fb0ad8d4d6e1b481f12027c91b56",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 11 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數 \\(f\\left ( { x } \\right )=x ^ { 2 } +x+1\\) 與 \\(g\\left ( { x } \\right )=x-3\\)，求下列合成函數。\n(1)\\(\\left ( { g\\circ f } \\right )\\left ( { x } \\right )\\)。 (2)\\(\\left ( { f\\circ g } \\right )\\left ( { x } \\right )\\)。",
+          "reviewed_linked_example": "例題5"
+        },
+        "隨堂練習7": {
+          "page": 13,
+          "stem_sha256": "cc7e28ad2083ee2638b3cd68619278cd242c06605bb2a210216fbc66aab8e15d",
+          "why": "PDF 第 13 頁的隨堂練習要求學生自行畫出反函數、原函數與 y=x 的圖形，題面沒有提供圖。Word 歸到此題題幹的圖片是前面極限概念說明的 y=f(x) 趨近圖，不屬於本題。",
+          "reviewed_linked_example": "例題6",
+          "misattributed_pictures": [
+            "6633f216883b1bdd44bebc4ce8c10b263767227b888e02551b1d20104e68723d"
+          ]
+        },
+        "2習題 基礎題3": {
+          "page": 33,
+          "stem_sha256": "3a4d0796f813e334a12aa8383ece0de8c55f6ae359811a9d6cd605dbbc8aeabd",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 33 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_FunctionOperations",
+          "classification_reason": "求兩個函數的差與商及其定義域。"
+        },
+        "2習題 基礎題4": {
+          "page": 33,
+          "stem_sha256": "d3e647c86b59b461d18880e3a3c6a8fab96c581a2b7f012d3cd68e0bb62eeb1a",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 33 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數 \\(f\\left ( { x } \\right )=2x+3\\) 與 \\(g\\left ( { x } \\right )=x ^ { 2 } +1\\)，求下列各合成函數。\n(1)\t\\(\\left ( { g\\circ f } \\right )\\left ( { x } \\right )\\)。\n(2)\t\\(\\left ( { f\\circ g } \\right )\\left ( { x } \\right )\\)。",
+          "skill_id": "gh_FunctionOperations",
+          "classification_reason": "求兩個合成函數。"
+        },
+        "2習題 基礎題5": {
+          "page": 33,
+          "stem_sha256": "8e29eaa487e93a2de49e8b60c60573d253fac385b6600ecff5d8030606053f20",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 33 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_FunctionOperations",
+          "classification_reason": "判斷函數是否有反函數並求反函數。"
+        },
+        "例題7": {
+          "page": 16,
+          "stem_sha256": "cc3d5636f9e2fb48b9fb6bc2c4198a54086339f29fd073f2cfebab8b7241ad7b",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 16 頁的題號、題幹、公式與小題。"
+        },
+        "例題8": {
+          "page": 17,
+          "stem_sha256": "7de40affa583e747ae3cd68c9e508e8c7b7aa5c1a03734a8861d0fdc66e9515d",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 17 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "設函數\\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} 2x+2\\ \\,，\\,\\ 當\\ x>0 \\\\ \\ \\ 1\\ \\,，\\,\\ 當\\ x=0 \\\\ -x+2\\ \\,，\\,\\ 當\\ x < 0 \\end{array} \\right.\\)。\n(1)求 \\(\\mathop { lim } \\limits_{ x\\to 0 } f\\left ( { x } \\right )\\)。\n(2)極限 \\(\\mathop { lim } \\limits_{ x\\to 0 } f\\left ( { x } \\right )\\) 與函數值 \\(f\\left ( { 0 } \\right )\\) 是否相等？"
+        },
+        "例題9": {
+          "page": 18,
+          "stem_sha256": "fa7050aa24fe026728b431fdb759cf624aa8708c48f1cb0184fabc5805d3614b",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 18 頁的題號、題幹、公式與小題。",
+          "detailed_solution_repair": {
+            "text": "由例題1得知，函數\\(y=f\\left ( { x } \\right )\\)的圖形如圖所示。\n根據函數極限的定義，討論如下。\n①當x從右邊趨近0時，\\(f\\left ( { x } \\right )\\)會趨近1。\n②當x從左邊趨近0時，\\(f\\left ( { x } \\right )\\)會趨近\\(-1\\)。\n因此，當x趨近0時，對應的函數值\\(f\\left ( { x } \\right )\\)不會趨近某一定值。\n故\\(f\\left ( { x } \\right )\\)在\\(x=0\\)的極限不存在。\n從上例知道：當x分別從左、右兩邊趨近某一數時，函數\\(f\\left ( { x } \\right )\\)可能趨近不同的實數。為了方便討論，我們引進下列符號。\n(1)\t符號\\(x\\to a ^ { + }\\)表x從右邊趨近a，即\\(x>a\\)且\\(x\\to a\\)。\n(2)\t符號\\(x\\to a ^ { - }\\)表x從左邊趨近a，即\\(x < a\\)且\\(x\\to a\\)。\n(3)\t設函數\\(f\\left ( { x } \\right )\\)在某一個以a為左端點的區間\\(\\left ( { a,\\ b } \\right )\\)有定義。當x從右邊趨近a時，若\\(f\\left ( { x } \\right )\\)趨近定值L，則稱L為\\(f\\left ( { x } \\right )\\)在\\(x=a\\)的右極限，記作\\(\\mathop { lim } \\limits_{ x\\to a ^ { + } } f\\left ( { x } \\right )=L\\)。\n(4)\t設函數\\(f\\left ( { x } \\right )\\)在某一個以a為右端點的區間\\(\\left ( { c,\\ a } \\right )\\)有定義。當x從左邊趨近a時，若\\(f\\left ( { x } \\right )\\)趨近定值M，則稱M為\\(f\\left ( { x } \\right )\\)在\\(x=a\\)的左極限，記作\\(\\mathop { lim } \\limits_{ x\\to a ^ { - } } f\\left ( { x } \\right )=M\\)。\n要注意的是：右極限若存在，則只會有一個（左極限亦同）。\n根據極限的定義，有以下的結論。\n極限與左右極限的關係\n設函數\\(f\\left ( { x } \\right )\\)在某個包含a的開區間中除了a以外之任意實數x都有定義。\n若\\(\\mathop { lim } \\limits_{ x\\to a } f\\left ( { x } \\right )=L\\)，則\\(\\mathop { lim } \\limits_{ x\\to a ^ { + } } f\\left ( { x } \\right )=\\mathop { lim } \\limits_{ x\\to a ^ { - } } f\\left ( { x } \\right )=L\\)；反之亦成立。\n值得注意的是：當左右極限不相等時，極限不存在。例如：在例題9中，將\\(f\\left ( { x } \\right )\\)改寫成分段定義函數的形式，即\n\\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} \\ \\ 1\\ \\,，\\,\\ 當\\ x>0 \\\\ -1\\ \\,，\\,\\ 當\\ x < 0 \\end{array} \\right.\\)。\n因為右極限\\(\\mathop { lim } \\limits_{ x\\to { \\rm{ 0 } } ^ { + } } f\\left ( { x } \\right )=1\\)，而左極限\\(\\mathop { lim } \\limits_{ x\\to { \\rm{ 0 } } ^ { - } } f\\left ( { x } \\right )=-1\\)，所以\n\\(\\mathop { lim } \\limits_{ x\\to { \\rm{ 0 } } ^ { + } } f\\left ( { x } \\right )\\ne \\mathop { lim } \\limits_{ x\\to { \\rm{ 0 } } ^ { - } } f\\left ( { x } \\right )\\)。\n故極限\\(\\mathop { lim } \\limits_{ x\\to 0 } f\\left ( { x } \\right )\\)不存在。",
+            "previous_sha256": "b49b9e723cf172bd5bdbc2980a4f7c1dadbd2d83d15f5e2d09ba046166bcbf43",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習8": {
+          "page": 16,
+          "stem_sha256": "81fc77834505d3f5f00cbd844c1f22c7b158d7c03087dca1882412cfc807e827",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 16 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題7"
+        },
+        "隨堂練習9": {
+          "page": 17,
+          "stem_sha256": "056242b58b5e0853bd7300144ce9e59a6c7e4e1a0cb1a88f66de29badc189f6f",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 17 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "設函數\\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} -x ^ { 2 } +2\\ \\,，\\,\\ 當\\ x>0 \\\\ \\ \\ 2\\ \\,，\\,\\ 當\\ x=0 \\\\ \\ \\ x+2\\ \\,，\\,\\ 當\\ x < 0 \\end{array} \\right.\\)。\n(1)求 \\(\\mathop { lim } \\limits_{ x\\to 0 } f\\left ( { x } \\right )\\)。 (2)極限 \\(\\mathop { lim } \\limits_{ x\\to 0 } f\\left ( { x } \\right )\\) 與函數值 \\(f\\left ( { 0 } \\right )\\) 是否相等？",
+          "reviewed_linked_example": "例題8"
+        },
+        "隨堂練習10": {
+          "page": 19,
+          "stem_sha256": "46ede559f577d87c860b2b7d6df3ce053da5e6161832b5b6e228388fa4bafb04",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 19 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "設函數 \\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} \\ \\ x+1\\ \\,，\\,\\ 當\\ x>1 \\\\ -2x+3\\ \\,，\\,\\ 當\\ x < 1 \\end{array} \\right.\\)。\n(1)求右極限 \\(\\mathop { lim } \\limits_{ x\\to 1 ^ { + } } f\\left ( { x } \\right )\\)。\n(2)求左極限 \\(\\mathop { lim } \\limits_{ x\\to 1 ^ { - } } f\\left ( { x } \\right )\\)。\n(3)極限 \\(\\mathop { lim } \\limits_{ x\\to 1 } f\\left ( { x } \\right )\\) 是否存在？",
+          "reviewed_linked_example": "例題9"
+        },
+        "2習題 觀念澄清3": {
+          "page": 32,
+          "stem_sha256": "61b6e93e411924ab5eb1d69341fd4e9e1b53625b9d3124b90c71a34910abc932",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 32 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n極限 \\(\\mathop { lim } \\limits_{ x\\to 1 } \\frac { x ^ { 2 } -1 } { x-1 }\\) 不存在。",
+          "skill_id": "gh_FunctionLimits",
+          "classification_reason": "判斷分式在 x 趨近 1 時的極限是否存在，屬於函數的極限。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "2習題 基礎題6": {
+          "page": 33,
+          "stem_sha256": "c9e73d1a2d84d4aa4c4bd048ecea6db13d2943b37399e2b4806f450c00f5639c",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 33 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_FunctionLimits",
+          "classification_reason": "由函數圖形判斷各點的極限與單側極限，可複選。"
+        },
+        "例題10": {
+          "page": 21,
+          "stem_sha256": "63925fb9e7744213291c6ee3ec16eb0e3cd1db487218547d0664794d66940fd2",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 21 頁的題號、題幹、公式與小題。"
+        },
+        "例題11": {
+          "page": 22,
+          "stem_sha256": "eb5cf5bb9e2b568670eed06aa8d254df94a0106b4df72582692e181e52d6de43",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 22 頁的題號、題幹、公式與小題。"
+        },
+        "例題12": {
+          "page": 24,
+          "stem_sha256": "e0d1bd14d1270294060aa7fa4a24058f080234de948790ae32480bb337b94cd3",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 24 頁的題號、題幹、公式與小題。"
+        },
+        "例題13": {
+          "page": 25,
+          "stem_sha256": "6d54628701ba62553c8c3d76b9216ff5acb661e850f166bd77c410a7f64aa46b",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 25 頁的題號、題幹、公式與小題。"
+        },
+        "例題14": {
+          "page": 26,
+          "stem_sha256": "863c2a31bdb1ccd326089a0a652deed681c44722b3a2bd1f5948fb8e0bfb9dc9",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 26 頁的題號、題幹、公式與小題。"
+        },
+        "例題15": {
+          "page": 28,
+          "stem_sha256": "df01fb605ac000bc2a214e8722a43416d7c911bb09821c7f156436165279800d",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 28 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知 \\(x\\ne 0\\)，不等式 \\(-1\\le \\sin \\frac { 1 } { x }\\le 1\\) 恆成立，求 \\(\\mathop { lim } \\limits_{ x\\to 0 } x\\sin\\frac { 1 } { x }\\)。",
+          "detailed_solution_repair": {
+            "text": "將不等式\\(-1\\le \\sin \\frac { 1 } { x }\\le 1\\)乘以x，討論如下。\n①\t當\\(x>0\\)時，得\n\\(-x\\le x\\sin\\frac { 1 } { x }\\le x\\)。\n②\t當\\(x < 0\\)時，得\n\\(x\\le x\\sin\\frac { 1 } { x }\\le -x\\)。\n綜合①與②，得\n\\(-\\left | { x } \\right |\\le x\\sin\\frac { 1 } { x }\\le \\left | { x } \\right |\\)。\n因為\n\\(\\mathop { lim } \\limits_{ x\\to 0 } \\left ( { -\\left | { x } \\right | } \\right )=0\\)且\\(\\mathop { lim } \\limits_{ x\\to 0 } \\left | { x } \\right |=0\\)，\n所以由函數的夾擠定理，得\\(\\mathop { lim } \\limits_{ x\\to 0 } x\\sin\\frac { 1 } { x }=0\\)。",
+            "previous_sha256": "c99b26b5f7045eea8f13ae5115cb451539997081240acc56bc0d2393facd5766",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習11": {
+          "page": 21,
+          "stem_sha256": "c4f26790cb2d8cd243a21a9952ca1dce6d6760dc00b1732f2442fbe558390484",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 21 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題10"
+        },
+        "隨堂練習12": {
+          "page": 23,
+          "stem_sha256": "1b8dfcd760fdb71a54d7ca0070bd5dd2fb336f87d8732495a97ec3925bf65830",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 23 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題11"
+        },
+        "隨堂練習13": {
+          "page": 24,
+          "stem_sha256": "e52392aa55b4cd8471f431955742c3da4ab784adf874d904efc28f75d5dc9c8b",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 24 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題12"
+        },
+        "隨堂練習14": {
+          "page": 25,
+          "stem_sha256": "23464d05711c0a4608a1590e251ca3e77fe25ecb6d9c571cc726b177d37c1363",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 25 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題13"
+        },
+        "隨堂練習15": {
+          "page": 26,
+          "stem_sha256": "d4b1c2d7310808700d813ace2b56ab9cf99565bf466d96ffd8690a5571702395",
+          "why": "PDF 第 26 頁的隨堂練習15只有分式極限與參數，題面沒有圖。Word 歸到此題題幹的圖片是後面夾擠定理說明的 f、g、h 圖形，不屬於本題。",
+          "reviewed_linked_example": "例題14",
+          "misattributed_pictures": [
+            "5594e3c56ddfd0e100c347d6f06e8543bc9a5b7d133e9475a93bf0ee27ac4141"
+          ]
+        },
+        "隨堂練習16": {
+          "page": 28,
+          "stem_sha256": "420edbd7caa15656388827c0632a5222c560316c9e459d72468b598828529d6b",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 28 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知 \\(x\\ne 0\\)，不等式 \\(-1\\le \\cos \\frac { 1 } { x }\\le 1\\) 恆成立，求 \\(\\mathop { lim } \\limits_{ x\\to 0 } x ^ { 2 } \\cos \\frac { 1 } { x }\\)。",
+          "reviewed_linked_example": "例題15"
+        },
+        "2習題 基礎題7": {
+          "page": 34,
+          "stem_sha256": "5a963b7c51a80ec776fcdaa0b10d40e70df56b2b0c9259b53750dab0b054cfea",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 34 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "利用多項式與有理函數的極限性質求極限。"
+        },
+        "2習題 基礎題8": {
+          "page": 34,
+          "stem_sha256": "31534c394c54faf5181a89526114a2660781d649445cfbac28403eabb2924600",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 34 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "約分或合併分式後求有理函數的極限。"
+        },
+        "2習題 基礎題9": {
+          "page": 34,
+          "stem_sha256": "df4cc26ae23d0d23d63c432500e6004b9fb8a44efd7ab013122d877fe15c5d07",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 34 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "由極限存在反求參數並求極限。"
+        },
+        "2習題 基礎題10": {
+          "page": 35,
+          "stem_sha256": "0760fb52939d9e4f9d868e747cdb4f5f0cbfd83fc037a3e657a3da7d4e634f69",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 35 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知 \\(x\\ne 0\\)，不等式 \\(-1\\le \\sin \\frac { 1 } { x }\\le 1\\) 恆成立，求 \\(\\mathop { lim } \\limits_{ x\\to 0 } \\left ( { x ^ { 2 } \\sin \\frac { 1 } { x } } \\right )\\)。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "利用夾擠定理求極限。"
+        },
+        "2習題 進階題13": {
+          "page": 35,
+          "stem_sha256": "f3b4ebebfb502806a10381f363316c8a1452da735ea2054e451da740569c3cdb",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 35 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "由多項式的極限判斷相關極限敘述，可複選。"
+        },
+        "2習題 進階題14": {
+          "page": 36,
+          "stem_sha256": "adbfb7be4100d9e8f16897c27ac7ebb7bc0ab4d6b267412e80cd49e0ecfe624a",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "由分式極限反求兩個參數。"
+        },
+        "2習題 進階題15": {
+          "page": 36,
+          "stem_sha256": "b59b7a690b13e36fcf8ea30e7e9705ea023075bd8969b3e76e3aea613c86c58a",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "由兩個分式極限反求三次多項式。"
+        },
+        "2習題 進階題16": {
+          "page": 36,
+          "stem_sha256": "90f64d808e3d14afc66fd6e6bf6382919407f24606d2c5ed61713f7194a507b4",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 36 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_PropertiesOfLimits",
+          "classification_reason": "含絕對值的分式極限，需比較左右極限。"
+        },
+        "例題16": {
+          "page": 30,
+          "stem_sha256": "a28be264c7663f2a39ba073213d21e155814c29be44fcaaa8875932488a697ee",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 30 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數\\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} x ^ { 2 } -4x+6\\ \\,，\\,\\ 當\\ x\\ge 1 \\\\ \\ \\ x+a\\ \\,，\\,\\ 當\\ x < 1 \\end{array} \\right.\\)為連續函數，求實數a的值。"
+        },
+        "例題17": {
+          "page": 31,
+          "stem_sha256": "122818533f76f065bd5d7b95b6e447ca31eeb34f7c105137da1786a793c91ea6",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 31 頁的題號、題幹、公式與小題。"
+        },
+        "隨堂練習17": {
+          "page": 30,
+          "stem_sha256": "99d704206d45501aa728b32bed0d469ea7c24fbb89913fe2d73bc35594853088",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 30 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數\\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} x ^ { 2 } +2x+3\\ \\,，\\,\\ 當\\ x\\ge 0 \\\\ \\ \\ -2x+a\\ \\,，\\,\\ 當\\ x < 0 \\end{array} \\right.\\)在 \\(x=0\\) 處連續，求實數a的值。",
+          "reviewed_linked_example": "例題16"
+        },
+        "隨堂練習18": {
+          "page": 31,
+          "stem_sha256": "33781673348aaf4c544d827feea297d9f49040fedbadcae818f97f8a0ee16eab",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 31 頁的題號、題幹、公式與小題。",
+          "reviewed_linked_example": "例題17"
+        },
+        "2習題 觀念澄清4": {
+          "page": 32,
+          "stem_sha256": "a3793e8a31cd719ba3a703e503340d7070c3213f8c1c3998db8cc46a496dd7a3",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 32 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "下列敘述對的打「○」，錯的打「×」。\n若多項式函數 \\(f\\left ( { x } \\right )\\) 滿足 \\(f\\left ( { 1 } \\right )=3\\)，則 \\(\\mathop { lim } \\limits_{ x\\to 1 } f\\left ( { x } \\right )=3\\)。",
+          "skill_id": "gh_ContinuousFunctions",
+          "classification_reason": "由多項式函數在一點的函數值判斷該點的極限，依據多項式函數的連續性。",
+          "response_contract": {
+            "kind": "true_false",
+            "options": [
+              "○",
+              "×"
+            ],
+            "one_statement_per_position": true
+          }
+        },
+        "2習題 基礎題11": {
+          "page": 35,
+          "stem_sha256": "45cc025e143fc2360424bc3903a55395efae937e45de54fd3562fc6f7fae27f2",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 35 頁的題號、題幹、公式與小題。",
+          "problem_text_repair": "已知函數\\(f\\left ( { x } \\right )=\\left \\{ \\begin{array}{l} x ^ { 2 } +5\\ \\,，\\,\\ 當\\ x\\ge 1 \\\\ ax-2\\ \\,，\\,\\ 當\\ x < 1 \\end{array} \\right.\\)在 \\(x=1\\) 處連續，求實數a的值。",
+          "skill_id": "gh_ContinuousFunctions",
+          "classification_reason": "由分段函數在指定點連續求參數。"
+        },
+        "2習題 基礎題12": {
+          "page": 35,
+          "stem_sha256": "4142eba94caa5d1a99be1a0f8da42214d76e77364c30caf6b8ee2faffdf3dbaf",
+          "why": "已逐題對照選修數學甲(上)單元2成對 DOCX 與 PDF 第 35 頁的題號、題幹、公式與小題。",
+          "skill_id": "gh_ContinuousFunctions",
+          "classification_reason": "利用介值定理證明存在性。"
+        }
+      }
     }
   ]
 }
