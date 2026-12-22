@@ -5533,12 +5533,18 @@ def check_answer():
     # requests and chapter self-assessment do not receive that stage assignment.
     skill_assessment_stage = (
         str(current.get("mastery_problem_type_id") or "").startswith(
-            ("m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_")
+            (
+                "m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_",
+                "m4a_u09_assessment_", "m4a_u10_assessment_",
+            )
         )
         and not current.get("practice_stage_review")
         and not current.get("chapter_review_run_id")
         and str(current.get("problem_type_id") or "").startswith(
-            ("m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_")
+            (
+                "m4a_u06_assessment_", "m4a_u07_assessment_", "m4a_u08_assessment_",
+                "m4a_u09_assessment_", "m4a_u10_assessment_",
+            )
         )
         and body.get("reference_only") is not True
     )
@@ -5579,6 +5585,7 @@ def check_answer():
                 user_ans,
                 HandwritingCheckContext(
                     skill_id=skill_id,
+                    problem_type_id=str(current.get("problem_type_id") or ""),
                     answer_type=answer_type or "multi_part",
                     correct_answer=current.get("correct_answer", current.get("answer")),
                     answer_contract=contract,

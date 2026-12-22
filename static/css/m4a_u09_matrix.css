@@ -39,3 +39,39 @@
     .m4a-u09-matrix-grid { gap: 4px; }
     .m4a-u09-matrix-cell .multi-part-input { min-width: 3rem; min-height: 2.4rem; }
 }
+@media (max-width: 480px) {
+    .m4a-u09-matrix {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .m4a-u09-matrix-frame {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 4px;
+    }
+    .m4a-u09-matrix-grid {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        grid-template-columns: repeat(var(--m4a-matrix-cols, 3), minmax(0, 1fr)) !important;
+        gap: 4px;
+    }
+    .m4a-u09-matrix-cell {
+        min-width: 0;
+    }
+    .m4a-u09-matrix-cell .multi-part-input,
+    .m4a-u09-matrix-cell math-field,
+    .m4a-u09-matrix-cell .ml-field-wrap,
+    .m4a-u09-matrix-cell math-field.ml-practice-field {
+        width: 100%;
+        min-width: 0 !important;
+        max-width: 100%;
+        min-height: 2.4rem;
+        box-sizing: border-box;
+    }
+    .multi-part-list:has(.m4a-u09-matrix) {
+        overflow-x: visible;
+    }
+}

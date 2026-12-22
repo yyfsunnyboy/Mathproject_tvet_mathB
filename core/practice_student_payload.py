@@ -539,6 +539,7 @@ def _m4a_u10_transform_fields(out: dict[str, Any], source: dict[str, Any]) -> No
         for part in parts:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
                 part["input_type"] = "select"
+    _m4a_matrix_display(out)
 
 
 def _m4a_u09_matrix_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
@@ -573,6 +574,85 @@ def _m4a_u09_matrix_fields(out: dict[str, Any], source: dict[str, Any]) -> None:
         for part in parts:
             if part.get("choices") and part.get("checker") in {"true_false", "single_choice", "yes_no", "choice"}:
                 part["input_type"] = "select"
+    _m4a_matrix_display(out)
+
+
+def _m4a_unwrap_nested_math(text: str) -> str:
+    """Drop inline math delimiters that occur inside another inline math span."""
+    result: list[str] = []
+    depth = 0
+    index = 0
+    while index < len(text):
+        if text.startswith(r"\(", index):
+            if depth == 0:
+                result.append(r"\(")
+            depth += 1
+            index += 2
+            continue
+        if text.startswith(r"\)", index) and depth > 0:
+            depth -= 1
+            if depth == 0:
+                result.append(r"\)")
+            index += 2
+            continue
+        result.append(text[index])
+        index += 1
+    return "".join(result)
+
+
+def _m4a_matrix_display(out: dict[str, Any]) -> None:
+    """Student-facing text and labels for Math4A matrix questions. Grading keys stay unchanged."""
+    for key in ("question_text", "new_question_text"):
+        if isinstance(out.get(key), str):
+            text = _m4a_unwrap_nested_math(out[key])
+            # A coefficient of 1 is written implicitly, as in the textbook.
+            text = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", text)
+            out[key] = text
+    parts = (out.get("answer_contract") or {}).get("parts") or []
+    for part in parts:
+        if not isinstance(part, dict):
+            continue
+        group = str(part.get("group_label") or "").strip()
+        label = str(part.get("label") or "")
+        if group and label:
+            group_name = re.sub(r"^\(\d+\)\s*", "", group).strip()
+            marker = re.match(r"^\((\d+)\)\s*", group)
+            label_marker = re.match(r"^\((\d+)\)\s*", label)
+            if marker and label_marker and marker.group(1) == label_marker.group(1):
+                label = label[label_marker.end():]
+            if group_name and label.startswith(group_name):
+                rest = label[len(group_name):]
+                if rest == "" or rest[0].isspace() or rest.lstrip().startswith(("的", "=")):
+                    label = rest.lstrip()
+            if group:
+                # "u 的 x 坐標" under the group "u" reads as "x 坐標".
+                label = re.sub(r"^的\s*", "", label)
+            part["label"] = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", label)
+        choices = part.get("choices")
+        if isinstance(choices, list):
+            numbered = []
+            for choice in choices:
+                if isinstance(choice, dict) and re.fullmatch(r"[①②③④⑤⑥⑦⑧⑨⑩]", str(choice.get("label") or "")):
+                    choice = dict(choice)
+                    text = str(choice.get("text") or choice.get("value") or "")
+                    # Native dropdown options cannot display rendered math, so
+                    # fractions must remain readable as plain text.
+                    text = re.sub(r"\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", lambda m: f"{m.group(1)}\u2215{m.group(2)}", text)
+                    text = text.replace(r"\(", "").replace(r"\)", "")
+                    text = re.sub(r"\\(?:left|right)\s*", "", text)
+                    text = re.sub(r"\\[,;:! ]", " ", text)
+                    text = text.replace("{", "").replace("}", "")
+                    text = re.sub(r"\s+", " ", text).strip()
+                    if not text.startswith(str(choice["label"])):
+                        text = f"{choice['label']} {text}"
+                    choice["text"] = text
+                numbered.append(choice)
+            part["choices"] = numbered
+    for part in parts:
+        if isinstance(part, dict) and part.get("matrix_label"):
+            part["matrix_label"] = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", str(part["matrix_label"]))
+        if isinstance(part, dict) and part.get("group_label"):
+            part["group_label"] = re.sub(r"(?<![\d.])1(?=[A-Z](?![a-zA-Z]))", "", str(part["group_label"]))
 
 
 def _m4a_circled_option_text(out: dict[str, Any]) -> None:

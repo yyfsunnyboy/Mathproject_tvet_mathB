@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-u10-linear-keys-22"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-m4a-batch3-23"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -2307,7 +2307,7 @@
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=math2-readable-polar-3"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-11-m4a-u09-status-first"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-13-m4a-batch3-labels"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-b1-steps-20261217"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
@@ -7217,7 +7217,9 @@ span[style*="粗細"],
             });
             const named = Array.from(byPart.entries()).filter(([label]) => label);
             if (named.length > 1 || (named.length === 1 && named[0][1].length > 1)) {
-                return named.map(([label, fields]) => ({ label, fields }));
+                // Fields without a group label, such as the area of the scaled square,
+                // still belong to the answer and must keep their own input.
+                return Array.from(byPart.entries()).map(([label, fields]) => ({ label, fields }));
             }
             return [{ label: '', fields: subqs }];
         }
@@ -7251,6 +7253,11 @@ span[style*="粗細"],
             let input;
             if (useSelect) {
                 input = document.createElement('select');
+                if (choices.some((item) => item && typeof item === 'object'
+                    && /^[①②③④⑤⑥⑦⑧⑨⑩]$/.test(String(item.label || '')))) {
+                    // Keep numbered option text, including fractions, as plain text.
+                    input.classList.add('tex2jax_ignore');
+                }
                 const blank = document.createElement('option');
                 blank.value = '';
                 blank.textContent = '請選擇';
@@ -10274,6 +10281,23 @@ span[style*="粗細"],
             resultDisplay.textContent = gradeMessage;
             resultDisplay.className = grade.correct ? 'correct' : 'incorrect';
             updateStreak(grade.correct === true, grade.consecutive_correct, grade.pass_target, grade.progress_mode);
+            if (/^m4a_u(?:09|10)_/.test(String(cq.problem_type_id || ''))
+                && handwritingAnswer && typeof handwritingAnswer === 'object' && !Array.isArray(handwritingAnswer)
+                && recognition.process_correct !== false
+                && recognition.completion_state !== 'needs_process_revision') {
+                // Fill only after the existing checker and the process check have run.
+                Object.entries(handwritingAnswer).forEach(([key, value]) => {
+                    const field = document.getElementById('multi-part-input-' + key);
+                    if (!field || field.disabled || field.value || value == null || typeof value === 'object') return;
+                    const text = String(value).trim();
+                    if (!text) return;
+                    field.value = text;
+                    const mathField = field.closest('.ml-field-wrap')?.querySelector('math-field')
+                        || document.querySelector(`math-field[data-field-key="${key}"]`);
+                    if (mathField && typeof mathField.setValue === 'function') mathField.setValue(text);
+                    field.dispatchEvent(new Event('input', { bubbles: true }));
+                });
+            }
             if (grade.correct === true) {
                 consecutiveWrongs = 0;
                 clearTutorPromptSuggestions();
