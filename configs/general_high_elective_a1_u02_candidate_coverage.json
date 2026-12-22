@@ -10,7 +10,7 @@
   "section": "2.函數與函數的極限",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a1_u02_function_limits/verified-stage1.json",
-    "sha256": "22bee2bcec03e9983d2b16cacdafa495abe6388ff09ac5aac3c826cc8565e43b",
+    "sha256": "5a9c5e656eb4c37f44f09e02be2797f7ad11f6f5267ef41a74a2d98141a682b7",
     "row_count": 55,
     "figure_count": 2,
     "solution_figure_count": 8
@@ -110,8 +110,8 @@
       "basic": {
         "elective_a1_u02_function_arithmetic_domain": {
           "examples": [
-            2102178,
-            2102181
+            2102177,
+            2102180
           ],
           "operation": "elective_a1_u02_function_arithmetic_domain",
           "source_order": 8,
@@ -127,8 +127,8 @@
         },
         "elective_a1_u02_composition": {
           "examples": [
-            2102179,
-            2102182
+            2102178,
+            2102181
           ],
           "operation": "elective_a1_u02_composition",
           "source_order": 10,
@@ -146,8 +146,8 @@
       "advanced": {
         "elective_a1_u02_inverse_function_graph": {
           "examples": [
-            2102180,
-            2102183
+            2102179,
+            2102182
           ],
           "operation": "elective_a1_u02_inverse_function_graph",
           "source_order": 12,
@@ -224,8 +224,8 @@
       "basic": {
         "elective_a1_u02_limit_arithmetic": {
           "examples": [
-            2102195,
-            2102201
+            2102196,
+            2102202
           ],
           "operation": "elective_a1_u02_limit_arithmetic",
           "source_order": 20,
@@ -241,8 +241,8 @@
         },
         "elective_a1_u02_limit_existence_rational": {
           "examples": [
-            2102196,
-            2102202
+            2102197,
+            2102203
           ],
           "operation": "elective_a1_u02_limit_existence_rational",
           "source_order": 22,
@@ -258,8 +258,8 @@
         },
         "elective_a1_u02_combine_fractions_limit": {
           "examples": [
-            2102197,
-            2102203
+            2102198,
+            2102204
           ],
           "operation": "elective_a1_u02_combine_fractions_limit",
           "source_order": 24,
@@ -277,8 +277,8 @@
       "advanced": {
         "elective_a1_u02_parameter_for_existing_limit": {
           "examples": [
-            2102198,
-            2102204
+            2102199,
+            2102205
           ],
           "operation": "elective_a1_u02_parameter_for_existing_limit",
           "source_order": 26,
@@ -294,8 +294,8 @@
         },
         "elective_a1_u02_two_parameters_from_limit": {
           "examples": [
-            2102199,
-            2102205
+            2102200,
+            2102206
           ],
           "operation": "elective_a1_u02_two_parameters_from_limit",
           "source_order": 28,
@@ -311,8 +311,8 @@
         },
         "elective_a1_u02_squeeze_oscillation": {
           "examples": [
-            2102200,
-            2102206
+            2102201,
+            2102207
           ],
           "operation": "elective_a1_u02_squeeze_oscillation",
           "source_order": 30,
@@ -385,7 +385,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_domain_range_absolute_value",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr1": {
       "id": 2102170,
@@ -402,7 +402,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_domain_range_absolute_value",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex2": {
       "id": 2102168,
@@ -419,7 +419,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_step_function_graph",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr2": {
       "id": 2102171,
@@ -436,7 +436,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_step_function_graph",
       "ungraded_self_study": true,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex3": {
       "id": 2102169,
@@ -453,7 +453,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_floor_pricing",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr3": {
       "id": 2102172,
@@ -470,7 +470,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_floor_pricing",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr4": {
       "id": 2102173,
@@ -487,10 +487,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_even_odd_symmetry",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex4": {
-      "id": 2102178,
+      "id": 2102177,
       "skill_id": "gh_FunctionOperations",
       "source_order": 8,
       "anchor_id": "general_elective_math_a_upper_section_example_004_008",
@@ -504,10 +504,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_function_arithmetic_domain",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr5": {
-      "id": 2102181,
+      "id": 2102180,
       "skill_id": "gh_FunctionOperations",
       "source_order": 9,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_009",
@@ -521,10 +521,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_function_arithmetic_domain",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex5": {
-      "id": 2102179,
+      "id": 2102178,
       "skill_id": "gh_FunctionOperations",
       "source_order": 10,
       "anchor_id": "general_elective_math_a_upper_section_example_005_010",
@@ -538,10 +538,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_composition",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr6": {
-      "id": 2102182,
+      "id": 2102181,
       "skill_id": "gh_FunctionOperations",
       "source_order": 11,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_011",
@@ -555,10 +555,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_composition",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex6": {
-      "id": 2102180,
+      "id": 2102179,
       "skill_id": "gh_FunctionOperations",
       "source_order": 12,
       "anchor_id": "general_elective_math_a_upper_section_example_006_012",
@@ -572,10 +572,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_inverse_function_graph",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr7": {
-      "id": 2102183,
+      "id": 2102182,
       "skill_id": "gh_FunctionOperations",
       "source_order": 13,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_013",
@@ -589,7 +589,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_inverse_function_graph",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex7": {
       "id": 2102187,
@@ -606,7 +606,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_function_limit_value",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr8": {
       "id": 2102190,
@@ -623,7 +623,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_function_limit_value",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex8": {
       "id": 2102188,
@@ -640,7 +640,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_limit_and_function_value",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr9": {
       "id": 2102191,
@@ -657,7 +657,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_limit_and_function_value",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex9": {
       "id": 2102189,
@@ -674,7 +674,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_one_sided_limits_existence",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr10": {
       "id": 2102192,
@@ -691,10 +691,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_one_sided_limits_existence",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex10": {
-      "id": 2102195,
+      "id": 2102196,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 20,
       "anchor_id": "general_elective_math_a_upper_section_example_010_020",
@@ -708,10 +708,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_limit_arithmetic",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr11": {
-      "id": 2102201,
+      "id": 2102202,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 21,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_021",
@@ -725,10 +725,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_limit_arithmetic",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex11": {
-      "id": 2102196,
+      "id": 2102197,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 22,
       "anchor_id": "general_elective_math_a_upper_section_example_011_022",
@@ -742,10 +742,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_limit_existence_rational",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr12": {
-      "id": 2102202,
+      "id": 2102203,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 23,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_023",
@@ -759,10 +759,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_limit_existence_rational",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex12": {
-      "id": 2102197,
+      "id": 2102198,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 24,
       "anchor_id": "general_elective_math_a_upper_section_example_012_024",
@@ -776,10 +776,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_combine_fractions_limit",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr13": {
-      "id": 2102203,
+      "id": 2102204,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 25,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_025",
@@ -793,10 +793,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_combine_fractions_limit",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex13": {
-      "id": 2102198,
+      "id": 2102199,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 26,
       "anchor_id": "general_elective_math_a_upper_section_example_013_026",
@@ -810,10 +810,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_parameter_for_existing_limit",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr14": {
-      "id": 2102204,
+      "id": 2102205,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 27,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_027",
@@ -827,10 +827,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_parameter_for_existing_limit",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex14": {
-      "id": 2102199,
+      "id": 2102200,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 28,
       "anchor_id": "general_elective_math_a_upper_section_example_014_028",
@@ -844,10 +844,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_two_parameters_from_limit",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr15": {
-      "id": 2102205,
+      "id": 2102206,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 29,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_029",
@@ -861,10 +861,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_two_parameters_from_limit",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex15": {
-      "id": 2102200,
+      "id": 2102201,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 30,
       "anchor_id": "general_elective_math_a_upper_section_example_015_030",
@@ -878,10 +878,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_squeeze_oscillation",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr16": {
-      "id": 2102206,
+      "id": 2102207,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 31,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_031",
@@ -895,7 +895,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_squeeze_oscillation",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex16": {
       "id": 2102215,
@@ -912,7 +912,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_continuity_parameter",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr17": {
       "id": 2102217,
@@ -929,7 +929,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u02_continuity_parameter",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex17": {
       "id": 2102216,
@@ -946,7 +946,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_intermediate_value_proof",
       "ungraded_self_study": true,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr18": {
       "id": 2102218,
@@ -963,7 +963,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u02_intermediate_value_proof",
       "ungraded_self_study": true,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf1": {
       "id": 2102174,
@@ -980,10 +980,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf2": {
-      "id": 2102175,
+      "id": 2102183,
       "skill_id": "gh_FunctionOperations",
       "source_order": 37,
       "anchor_id": "general_elective_math_a_upper_section_exercise_002_037",
@@ -997,7 +997,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf3": {
       "id": 2102193,
@@ -1014,7 +1014,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf4": {
       "id": 2102219,
@@ -1031,10 +1031,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic1": {
-      "id": 2102176,
+      "id": 2102175,
       "skill_id": "gh_FunctionConcept",
       "source_order": 40,
       "anchor_id": "general_elective_math_a_upper_section_exercise_001_040",
@@ -1048,10 +1048,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic2": {
-      "id": 2102177,
+      "id": 2102176,
       "skill_id": "gh_FunctionConcept",
       "source_order": 41,
       "anchor_id": "general_elective_math_a_upper_section_exercise_002_041",
@@ -1067,7 +1067,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic3": {
       "id": 2102184,
@@ -1084,7 +1084,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic4": {
       "id": 2102185,
@@ -1101,7 +1101,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic5": {
       "id": 2102186,
@@ -1118,7 +1118,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic6": {
       "id": 2102194,
@@ -1137,10 +1137,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic7": {
-      "id": 2102207,
+      "id": 2102208,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 46,
       "anchor_id": "general_elective_math_a_upper_section_exercise_007_046",
@@ -1154,10 +1154,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic8": {
-      "id": 2102208,
+      "id": 2102209,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 47,
       "anchor_id": "general_elective_math_a_upper_section_exercise_008_047",
@@ -1171,10 +1171,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic9": {
-      "id": 2102209,
+      "id": 2102210,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 48,
       "anchor_id": "general_elective_math_a_upper_section_exercise_009_048",
@@ -1188,10 +1188,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic10": {
-      "id": 2102210,
+      "id": 2102211,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 49,
       "anchor_id": "general_elective_math_a_upper_section_exercise_010_049",
@@ -1205,7 +1205,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic11": {
       "id": 2102220,
@@ -1222,7 +1222,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic12": {
       "id": 2102221,
@@ -1239,10 +1239,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": true,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv13": {
-      "id": 2102211,
+      "id": 2102212,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 52,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_052",
@@ -1256,10 +1256,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv14": {
-      "id": 2102212,
+      "id": 2102213,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 53,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_053",
@@ -1273,10 +1273,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv15": {
-      "id": 2102213,
+      "id": 2102214,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 54,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_015_054",
@@ -1290,10 +1290,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv16": {
-      "id": 2102214,
+      "id": 2102195,
       "skill_id": "gh_PropertiesOfLimits",
       "source_order": 55,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_016_055",
@@ -1307,7 +1307,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     }
   },
   "worksheet": [
@@ -1325,7 +1325,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102175,
+      "example": 2102183,
       "skill": "gh_FunctionOperations",
       "type": "elective_a1_u02_assessment_tf2",
       "mastery_type": "elective_a1_u02_assessment_tf2",
@@ -1364,7 +1364,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102176,
+      "example": 2102175,
       "skill": "gh_FunctionConcept",
       "type": "elective_a1_u02_assessment_basic1",
       "mastery_type": "elective_a1_u02_assessment_basic1",
@@ -1377,7 +1377,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102177,
+      "example": 2102176,
       "skill": "gh_FunctionConcept",
       "type": "elective_a1_u02_assessment_basic2",
       "mastery_type": "elective_a1_u02_assessment_basic2",
@@ -1442,7 +1442,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102207,
+      "example": 2102208,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_basic7",
       "mastery_type": "elective_a1_u02_assessment_basic7",
@@ -1455,7 +1455,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102208,
+      "example": 2102209,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_basic8",
       "mastery_type": "elective_a1_u02_assessment_basic8",
@@ -1468,7 +1468,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102209,
+      "example": 2102210,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_basic9",
       "mastery_type": "elective_a1_u02_assessment_basic9",
@@ -1481,7 +1481,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102210,
+      "example": 2102211,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_basic10",
       "mastery_type": "elective_a1_u02_assessment_basic10",
@@ -1520,7 +1520,7 @@
       "ungraded_self_study": true
     },
     {
-      "example": 2102211,
+      "example": 2102212,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_adv13",
       "mastery_type": "elective_a1_u02_assessment_adv13",
@@ -1533,7 +1533,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102212,
+      "example": 2102213,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_adv14",
       "mastery_type": "elective_a1_u02_assessment_adv14",
@@ -1546,7 +1546,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102213,
+      "example": 2102214,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_adv15",
       "mastery_type": "elective_a1_u02_assessment_adv15",
@@ -1559,7 +1559,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102214,
+      "example": 2102195,
       "skill": "gh_PropertiesOfLimits",
       "type": "elective_a1_u02_assessment_adv16",
       "mastery_type": "elective_a1_u02_assessment_adv16",
@@ -1582,5 +1582,5 @@
   "learning_source_count": 35,
   "chapter_position_count": 20,
   "skill_assessment": "Skill 評量使用章末題源，經正常 Skill 階段指派時記錄掌握；章末自我評量不記錄 Skill 掌握。",
-  "identity_note": "來源以 anchor_id 為穩定識別。此處的 id 是 U2 隔離資料庫的 ID；正式匯入後必須依 anchor_id 重新核對正式 ID 與內容 hash，並重建正式 bundle。"
+  "identity_note": "ID 已依 anchor_id 重綁為正式資料庫 ID；數學內容與已驗候選相同。"
 }

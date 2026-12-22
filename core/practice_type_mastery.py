@@ -670,7 +670,7 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
     if str(skill_id) in {"gh_FunctionConcept", "gh_ContinuousFunctions"}:
         from flask import has_request_context, session
 
-        from core.elective_a1_u02_candidate_runtime import enabled as elective_u02_enabled
+        from core.elective_a1_u02_candidate_runtime import active as elective_u02_enabled
 
         if has_request_context() and elective_u02_enabled():
             stored_done = session.get("elective_a1_u02_self_study_completed")

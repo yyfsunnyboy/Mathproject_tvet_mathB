@@ -64,3 +64,7 @@ reports/math3a_external_qa_candidate_revisions/** text eol=lf
 agent_domains_candidate/math4a_u06_lines_in_space/** text eol=lf
 agent_domains_candidate/math4a_u07_conditional_probability/** text eol=lf
 agent_domains_candidate/math4a_u08_linear_systems/** text eol=lf
+core/domain/promoted/elective_a1_u01_sequence_limits/** text eol=lf
+core/domain/promoted/elective_a1_u02_function_limits/** text eol=lf
+core/domain/promoted/elective_a1_u01_sequence_limits/figures/*.png -text
+core/domain/promoted/elective_a1_u02_function_limits/figures/*.png -text

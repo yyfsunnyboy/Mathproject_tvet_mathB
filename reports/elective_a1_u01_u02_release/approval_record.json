@@ -1,0 +1,80 @@
+{
+  "approver": "admin",
+  "approved_by_person": "專案擁有者葉士瑋",
+  "approved_at": "2026-12-22T20:19:00+08:00",
+  "approval_message_id": "Sentinel_be491b9aec208191a750027f119e8477",
+  "approval_text": "正式上線核准",
+  "units": {
+    "u01": {
+      "approved_candidate_bundle": "C:\\Users\\yehiv\\AppData\\Local\\Temp\\mathb-elective-a1-u01-formal-20261222\\release-bundle-student-candidate-r3\\promotion_bundle.json",
+      "approved_candidate_bundle_file_sha256": "9e52c976b8afa69ee9e5e157c048db246895ef05a8c5c7bb7695be00f261f4ec",
+      "candidate_commit": "f6b986f11cad724ad59e4d74df9739f5a134f63a",
+      "candidate_revision_label": "r3 rebuilt with promotion-gate seed metadata correction",
+      "proposal_revision": "8dbd5ef994d3480411e66219a51cfbe317d06d89a2c7d285861337e8466ba7f5",
+      "approved_bundle": "C:\\Users\\yehiv\\AppData\\Local\\Temp\\mathb-elective-a1-release-20261222\\approved-bundle-u01\\promotion_bundle.json",
+      "approved_bundle_file_sha256": "d767d7e4e9f60fed8e061f664231ede0d4a1fb77530d5b673493d162f5c76bca",
+      "review_before": {
+        "status": "not_approved",
+        "approved_by": "",
+        "approved_revision": "",
+        "reviewed_candidate_commit": "f6b986f11cad724ad59e4d74df9739f5a134f63a"
+      },
+      "review_after": {
+        "status": "human_approved",
+        "approved_by": "admin",
+        "approved_revision": "8dbd5ef994d3480411e66219a51cfbe317d06d89a2c7d285861337e8466ba7f5",
+        "reviewed_candidate_commit": "f6b986f11cad724ad59e4d74df9739f5a134f63a",
+        "approved_at": "2026-12-22T20:19:00+08:00",
+        "approval_message_id": "Sentinel_be491b9aec208191a750027f119e8477",
+        "approved_candidate_bundle_sha256": "9e52c976b8afa69ee9e5e157c048db246895ef05a8c5c7bb7695be00f261f4ec",
+        "approval_scope": "專案擁有者葉士瑋於 2026-12-22 20:19（台灣時間）在原聊天室回覆「正式上線核准」，對象為已完成隔離驗收的甲上 U1（45 題）與 U2（55 題）。message id Sentinel_be491b9aec208191a750027f119e8477。選修數學甲(上) 單元1 數列的極限與無窮等比級數，45 題，正式 ID 2102122–2102166 與候選 ID 相同。 正式 ID 與候選 ID 逐筆依 anchor_id 相同。晉級後驗證要求同一 operation 重複產生的輸出完全相同；r3 的變題快取在重複呼叫時回傳內部嘗試 seed，因此 candidates/source_contracts.py 改為在快取命中時回報請求的 seed。45 題來源各 20 個 seed、正向與重複共 1800 次出題，除 seed 欄位外的題目、答案與其他欄位差異為 0。"
+      }
+    },
+    "u02": {
+      "approved_candidate_bundle": "C:\\Users\\yehiv\\AppData\\Local\\Temp\\mathb-elective-a1-u02-formal-20261222\\release-bundle-student-candidate-r2\\promotion_bundle.json",
+      "approved_candidate_bundle_file_sha256": "8e1960561baa6f4fc4e6cbdd09679783afaa5bb24581f3a3b341e83a1f03cf22",
+      "candidate_commit": "409ce6a315151b7f2e93ec09f36e64c70ecc5aff",
+      "candidate_revision_label": "r2 rebuilt with formal ID mapping",
+      "proposal_revision": "dda0d47e804dc1d63739198b4a69f8bc55a11c65825c95b8d2f0e851ac7832e3",
+      "approved_bundle": "C:\\Users\\yehiv\\AppData\\Local\\Temp\\mathb-elective-a1-release-20261222\\approved-bundle-u02\\promotion_bundle.json",
+      "approved_bundle_file_sha256": "48e02b3e1746593db85c6679f7f7c81480e7ef8fc427f2a538deab8baebee694",
+      "review_before": {
+        "status": "not_approved",
+        "approved_by": "",
+        "approved_revision": "",
+        "reviewed_candidate_commit": "409ce6a315151b7f2e93ec09f36e64c70ecc5aff"
+      },
+      "review_after": {
+        "status": "human_approved",
+        "approved_by": "admin",
+        "approved_revision": "dda0d47e804dc1d63739198b4a69f8bc55a11c65825c95b8d2f0e851ac7832e3",
+        "reviewed_candidate_commit": "409ce6a315151b7f2e93ec09f36e64c70ecc5aff",
+        "approved_at": "2026-12-22T20:19:00+08:00",
+        "approval_message_id": "Sentinel_be491b9aec208191a750027f119e8477",
+        "approved_candidate_bundle_sha256": "8e1960561baa6f4fc4e6cbdd09679783afaa5bb24581f3a3b341e83a1f03cf22",
+        "approval_scope": "專案擁有者葉士瑋於 2026-12-22 20:19（台灣時間）在原聊天室回覆「正式上線核准」，對象為已完成隔離驗收的甲上 U1（45 題）與 U2（55 題）。message id Sentinel_be491b9aec208191a750027f119e8477。選修數學甲(上) 單元2 函數與函數的極限，55 題，正式 ID 2102167–2102221。 依 anchor_id 將 29 筆隔離 ID 重綁為正式 ID；題幹與解答 SHA-256 全部與已驗候選相同，題圖位元組相同，僅圖檔名稱隨正式 ID 改為 2102176-1.png。另與 U1 相同，candidates/source_contracts.py 改為在變題快取命中時回報請求的 seed，以符合晉級後重複產生一致性驗證。55 題來源各 20 個 seed、正向與重複共 2200 次出題，除 seed 欄位外的題目、答案與其他欄位差異為 0。正式服務 run_production.bat 使用 Python 3.11，r2 的 candidates/source_contracts.py 有 24 處 f-string 運算式含反斜線，Python 3.11 無法載入；已改寫為等價的 str.format 運算式。Python 3.11 執行改寫後程式的 2200 次出題，與 Python 3.14 執行 r2 的出題相比，除 seed 欄位外差異為 0。"
+      }
+    }
+  },
+  "installed_components": [
+    "agent_skills_v3/gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+    "agent_skills_v3/gh_LimitOfInfiniteSequences",
+    "agent_skills_v3/gh_OperationalPropertiesOfSequenceLimits",
+    "agent_skills_v3/gh_SqueezeTheorem",
+    "skills/gh_InfiniteGeometricSeriesAndRepeatingDecimals.py",
+    "skills/gh_LimitOfInfiniteSequences.py",
+    "skills/gh_OperationalPropertiesOfSequenceLimits.py",
+    "skills/gh_SqueezeTheorem.py",
+    "agent_skills_v3/gh_ContinuousFunctions",
+    "agent_skills_v3/gh_FunctionConcept",
+    "agent_skills_v3/gh_FunctionLimits",
+    "agent_skills_v3/gh_FunctionOperations",
+    "agent_skills_v3/gh_PropertiesOfLimits",
+    "skills/gh_ContinuousFunctions.py",
+    "skills/gh_FunctionConcept.py",
+    "skills/gh_FunctionLimits.py",
+    "skills/gh_FunctionOperations.py",
+    "skills/gh_PropertiesOfLimits.py"
+  ],
+  "u02_formal_anchor_id_map_sha256": "b1a1124282998d902aac56cf9eeee49c85a7309a1aef93184e66be21da253cfb"
+}

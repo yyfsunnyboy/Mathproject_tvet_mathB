@@ -1153,7 +1153,10 @@ def build(source, seed=0):
         return _build(source, seed)
     cache_key = (key, seed, source.get("problem_text"))
     if cache_key in _VARIANT_CACHE:
-        return dict(_VARIANT_CACHE[cache_key])
+        cached = dict(_VARIANT_CACHE[cache_key])
+        # The cached variant keeps the seed used to build it; report the requested seed.
+        cached["seed"] = seed
+        return cached
     used = {_signature(_build(source, 0))}
     chosen = None
     for previous in range(1, seed + 1):

@@ -95,9 +95,19 @@ def test_snapshot_matches_isolated_import_by_anchor():
         anchor = json.loads(row["notes"] or "{}").get("question_anchor") or {}
         imported[anchor.get("anchor_id")] = row
     assert len(imported) == 55
+    mapping = json.loads(
+        (Path(__file__).resolve().parents[2] / "reports/elective_a1_u01_u02_release/u02-formal-anchor-id-map.json")
+        .read_text(encoding="utf-8")
+    )
+    formal_ids = {item["anchor_id"]: item["formal_id"] for item in mapping}
+    isolated_ids = {item["anchor_id"]: item["isolated_id"] for item in mapping}
+    for item in mapping:
+        assert item["stem_sha256"] == item["isolated_stem_sha256"]
+        assert item["solution_sha256"] == item["isolated_solution_sha256"]
+    assert {anchor: row["id"] for anchor, row in imported.items()} == isolated_ids
     for row in snapshot["rows"]:
         saved = imported[row["anchor_id"]]
-        assert saved["id"] == row["id"]
+        assert row["id"] == formal_ids[row["anchor_id"]]
         assert saved["skill_id"] == row["skill_id"]
         assert saved["problem_type"] == row["problem_type"]
         assert saved["problem_text"] == row["problem_text"]
@@ -106,19 +116,21 @@ def test_snapshot_matches_isolated_import_by_anchor():
 
 
 @pytest.mark.skipif(not PRODUCTION_DB.is_file(), reason="production database unavailable")
-def test_production_unit_2_still_has_old_rows():
+def test_production_unit_2_has_released_rows():
     connection = sqlite3.connect(f"file:{PRODUCTION_DB.as_posix()}?mode=ro", uri=True)
     try:
-        count = connection.execute(
-            "select count(*) from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
+        rows = connection.execute(
+            "select id, notes from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
             (PINS["curriculum"], PINS["volume"], PINS["chapter"]),
-        ).fetchone()[0]
+        ).fetchall()
+        old = connection.execute("select count(*) from textbook_examples where id between 2877 and 2926").fetchone()[0]
     finally:
         connection.close()
-    assert count == 50
-    assert sha256(PRODUCTION_DB.read_bytes()).hexdigest().upper() == (
-        "0A80FEBD83624FDAF216A2EFB89F70181A79B3A869FFF3CCC63C63E3848587DC"
-    )
+    assert len(rows) == 55
+    assert old == 0
+    formal = {(json.loads(notes or "{}").get("question_anchor") or {}).get("anchor_id"): row_id for row_id, notes in rows}
+    for row in domain._snapshot()["rows"]:
+        assert formal[row["anchor_id"]] == row["id"]
 
 
 @pytest.mark.parametrize("pin", SOURCES, ids=lambda pin: f"{pin['source_order']}-{pin['builder_key']}")

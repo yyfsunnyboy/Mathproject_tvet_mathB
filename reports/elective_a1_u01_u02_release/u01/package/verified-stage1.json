@@ -1,0 +1,1669 @@
+{
+  "curriculum": "general",
+  "publisher": "longteng",
+  "volume": "選修數學甲(上)",
+  "chapter": "單元1 數列的極限與無窮等比級數",
+  "section": "1.數列的極限與無窮等比級數",
+  "source": {
+    "docx_sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+    "pdf_sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f"
+  },
+  "stage1_commit": "3ead8215b0955ecec10fb6b05968553bc386f1a2",
+  "rows": [
+    {
+      "id": 2102122,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題1 [source_type=textbook_example | dedupe=d7c0b5758099ff57]",
+      "source_label": "例題1",
+      "problem_type": "textbook_example",
+      "problem_text": "求下列各無窮數列的極限。\n(1)\\(\\left \\langle { \\frac { \\left ( { -1 } \\right ) ^ { n } } { n } } \\right \\rangle\\)。 (2)\\(\\left \\langle { 1+\\frac { 1 } { n } } \\right \\rangle\\)。 (3)\\(\\left \\langle { -1 } \\right \\rangle\\)。",
+      "detailed_solution": "(1)\t將數列\\(\\left \\langle { \\frac { \\left ( { -1 } \\right ) ^ { n } } { n } } \\right \\rangle\\)逐項列出：\n\\(-1,\\ \\frac { 1 } { 2 },\\ -\\frac { 1 } { 3 },\\ \\frac { 1 } { 4 },\\ -\\frac { 1 } { 5 },\\ \\ldots ,\\ \\frac { 1 } { 100 },\\ -\\frac { 1 } { 101 },\\ \\ldots\\)。\n觀察發現：當n趨向無限大時，\\(\\frac { \\left ( { -1 } \\right ) ^ { n } } { n }\\)的值會趨近0。\n故數列\\(\\left \\langle { \\frac { \\left ( { -1 } \\right ) ^ { n } } { n } } \\right \\rangle\\)的極限為0，即\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { \\left ( { -1 } \\right ) ^ { n } } { n }=0\\)。\n(2)\t將數列\\(\\left \\langle { 1+\\frac { 1 } { n } } \\right \\rangle\\)逐項列出：\n\\(1+\\frac { 1 } { 1 },\\ 1+\\frac { 1 } { 2 },\\ 1+\\frac { 1 } { 3 },\\ 1+\\frac { 1 } { 4 },\\ 1+\\frac { 1 } { 5 },\\ \\ldots ,\\ 1+\\frac { 1 } { 100 },\\ 1+\\frac { 1 } { 101 },\\ \\ldots\\)。\n觀察發現：當n趨向無限大時，\\(1+\\frac { 1 } { n }\\)的值會趨近1。\n故數列\\(\\left \\langle { 1+\\frac { 1 } { n } } \\right \\rangle\\)的極限為1，即\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 1+\\frac { 1 } { n } } \\right )=1\\)。\n(3)\t將數列\\(\\left \\langle { -1 } \\right \\rangle\\)逐項列出：\n\\(-1,\\ -1,\\ -1,\\ -1,\\ -1,\\ \\ldots ,\\ -1,\\ -1,\\ \\ldots\\)。\n因為數列\\(\\left \\langle { -1 } \\right \\rangle\\)的每一項都是\\(-1\\)，所以數列\\(\\left \\langle { -1 } \\right \\rangle\\)的極限為\\(-1\\)。\n故\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { -1 } \\right )=-1\\)。",
+      "correct_answer": "",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_upper_section_example_001_001",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|1|1",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102124,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習1 [source_type=in_class_practice | linked_example=例題1 | dedupe=9eb0401f9e727018]",
+      "source_label": "隨堂練習1",
+      "problem_type": "in_class_practice",
+      "problem_text": "求下列各無窮數列的極限。\n(1)\\(\\left \\langle { \\frac { 1 } { n ^ { 2 } } } \\right \\rangle\\)。 (2)\\(\\left \\langle { 1-\\frac { 1 } { n } } \\right \\rangle\\)。 (3)\\(\\left \\langle { -5 } \\right \\rangle\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_001_002",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|1|2",
+      "publisher": "longteng",
+      "linked_example": "例題1",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102125,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習2 [source_type=in_class_practice | dedupe=478a915cd644cb36]",
+      "source_label": "隨堂練習2",
+      "problem_type": "in_class_practice",
+      "problem_text": "下列各無窮數列中，哪些為發散數列？\n(1)\\(\\left \\langle { 3 ^ { n } } \\right \\rangle\\) (2)\\(\\left \\langle { n ^ { 2 } +1 } \\right \\rangle\\) (3)\\(\\left \\langle { 100-n } \\right \\rangle\\) (4)\\(\\left \\langle { \\frac { 2 } { n } } \\right \\rangle\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_002_003",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|2|3",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102123,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題2 [source_type=textbook_example | dedupe=d84d5834d816bccd]",
+      "source_label": "例題2",
+      "problem_type": "textbook_example",
+      "problem_text": "判斷下列各無窮數列為收斂或發散數列；若為收斂數列，求其極限。\n(1)\\(\\left \\langle { \\left ( { 0.99 } \\right ) ^ { n } } \\right \\rangle\\)。 (2)\\(\\left \\langle { \\left ( { \\sqrt[] { 2 } } \\right ) ^ { n } } \\right \\rangle\\)。",
+      "detailed_solution": "(1)\t因為\\(-1 < 0.99 < 1\\)，所以數列\\(\\left \\langle { \\left ( { 0.99 } \\right ) ^ { n } } \\right \\rangle\\)為收斂數列，且\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 0.99 } \\right ) ^ { n } =0\\)。\n(2)\t因為\\(\\sqrt[] { 2 }>1\\)，所以數列\\(\\left \\langle { \\left ( { \\sqrt[] { 2 } } \\right ) ^ { n } } \\right \\rangle\\)為發散數列。",
+      "correct_answer": "",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_upper_section_example_002_004",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|2|4",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102126,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習3 [source_type=in_class_practice | linked_example=例題2 | dedupe=a7c47307396efb3d]",
+      "source_label": "隨堂練習3",
+      "problem_type": "in_class_practice",
+      "problem_text": "判斷下列各無窮數列為收斂或發散數列；若為收斂數列，求其極限。\n(1)\\(\\left \\langle { \\left ( { -0.99 } \\right ) ^ { n } } \\right \\rangle\\)。 (2)\\(\\left \\langle { \\left ( { 1-\\sqrt[] { 3 } } \\right ) ^ { n } } \\right \\rangle\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_003_005",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|3|5",
+      "publisher": "longteng",
+      "linked_example": "例題2",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102130,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題3 [source_type=textbook_example | dedupe=969e4529b780d41d]",
+      "source_label": "例題3",
+      "problem_type": "textbook_example",
+      "problem_text": "求下列各極限。\n(1)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 1+\\frac { 2 } { n }-\\frac { 3 } { n ^ { 2 } } } \\right )\\)。 (2)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\left ( { 5-\\frac { 1 } { n } } \\right )\\left ( { 3+\\frac { 1 } { n } } \\right ) } \\right )\\)。",
+      "detailed_solution": "(1)\t因為\\(\\mathop { lim } \\limits_{ n\\to \\infty } 1=1,\\ \\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 } { n }=0,\\ \\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 } { n ^ { 2 } }=0\\)，所以\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 1+\\frac { 2 } { n }-\\frac { 3 } { n ^ { 2 } } } \\right )=\\mathop { lim } \\limits_{ n\\to \\infty } 1+2\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 } { n }-3\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 } { n ^ { 2 } }\\)\n\\(=1+2\\times 0-3\\times 0\\)\n\\(=1\\)。\n(2)\t因為\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 5-\\frac { 1 } { n } } \\right )=5-0=5,\\ \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 3+\\frac { 1 } { n } } \\right )=3+0=3\\)，所以\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\left ( { 5-\\frac { 1 } { n } } \\right )\\left ( { 3+\\frac { 1 } { n } } \\right ) } \\right )=\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 5-\\frac { 1 } { n } } \\right )\\ \\,．\\,\\ \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 3+\\frac { 1 } { n } } \\right )\\)\n\\(=5\\times 3\\)\n\\(=15\\)。",
+      "correct_answer": "",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_upper_section_example_003_006",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|3|6",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102134,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習4 [source_type=in_class_practice | linked_example=例題3 | dedupe=90ea8f29a5c2877c]",
+      "source_label": "隨堂練習4",
+      "problem_type": "in_class_practice",
+      "problem_text": "求下列各極限。\n(1)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 4 } { 3 }+\\frac { 2 } { 3n }-\\frac { 5 } { 3n ^ { 2 } } } \\right )\\)。 (2)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\left ( { 3+\\frac { 2 } { n ^ { 2 } +1 } } \\right )\\left ( { \\frac { 1 } { n }-4 } \\right ) } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_007",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|4|7",
+      "publisher": "longteng",
+      "linked_example": "例題3",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102131,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題4 [source_type=textbook_example | dedupe=677112e0b99ed3ac]",
+      "source_label": "例題4",
+      "problem_type": "textbook_example",
+      "problem_text": "求下列各極限。\n(1)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 3n ^ { 2 } +5 } { 4n ^ { 2 } +n }\\)。 (2)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 2n-3 } { n ^ { 2 } +1 }\\)。 (3)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 4 ^ { n+1 } } { 3 ^ { n } -4 ^ { n } }\\)。",
+      "detailed_solution": "(1)\t因為\\(\\left \\langle { 3n ^ { 2 } +5 } \\right \\rangle\\)與\\(\\left \\langle { 4n ^ { 2 } +n } \\right \\rangle\\)皆為發散數列，所以數列極限的運算性質並不適用；但將其分子與分母同除以兩式的最高次方項\\(n ^ { 2 }\\)，可得\n\\(\\frac { 3n ^ { 2 } +5 } { 4n ^ { 2 } +n }=\\frac { 3+\\frac { 5 } { n ^ { 2 } } } { 4+\\frac { 1 } { n } }\\)。\n因為\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 3+\\frac { 5 } { n ^ { 2 } } } \\right )=3+0=3,\\ \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 4+\\frac { 1 } { n } } \\right )=4+0=4\\)，所以\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 3n ^ { 2 } +5 } { 4n ^ { 2 } +n }=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 3+\\frac { 5 } { n ^ { 2 } } } { 4+\\frac { 1 } { n } }=\\frac { \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 3+\\frac { 5 } { n ^ { 2 } } } \\right ) } { \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 4+\\frac { 1 } { n } } \\right ) }=\\frac { 3 } { 4 }\\)。\n(2)\t將分子與分母同除以\\(n ^ { 2 }\\)，可得\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 2n-3 } { n ^ { 2 } +1 }=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { \\frac { 2 } { n }-\\frac { 3 } { n ^ { 2 } } } { 1+\\frac { 1 } { n ^ { 2 } } }=\\frac { \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 2 } { n }-\\frac { 3 } { n ^ { 2 } } } \\right ) } { \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { 1+\\frac { 1 } { n ^ { 2 } } } \\right ) }=\\frac { 0-0 } { 1+0 }=0\\)。\n(3)\t將分子與分母同除以\\(4 ^ { n }\\)，可得\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 4 ^ { n+1 } } { 3 ^ { n } -4 ^ { n } }=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 4 } { \\left ( { \\frac { 3 } { 4 } } \\right ) ^ { n } -1 }=\\frac { \\mathop { lim } \\limits_{ n\\to \\infty } 4 } { \\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\left ( { \\frac { 3 } { 4 } } \\right ) ^ { n } -1 } \\right ) }=\\frac { 4 } { 0-1 }=-4\\)。",
+      "correct_answer": "",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_upper_section_example_004_008",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|4|8",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102135,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習5 [source_type=in_class_practice | linked_example=例題4 | dedupe=bbd2aace01ce0a00]",
+      "source_label": "隨堂練習5",
+      "problem_type": "in_class_practice",
+      "problem_text": "求下列各極限。\n(1)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 5n-3 } { 2n+1 }\\)。 (2)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 3n ^ { 2 } +5n } { n ^ { 3 } -1 }\\)。 (3)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 5 ^ { n+1 } -3 ^ { n } } { 5 ^ { n } +2 ^ { n } }\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_009",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|5|9",
+      "publisher": "longteng",
+      "linked_example": "例題4",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102132,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題5 [source_type=textbook_example | dedupe=59dff34dd26063f4]",
+      "source_label": "例題5",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { n ^ { 2 } +n+1 } { n+1 }-\\frac { n ^ { 2 } } { n-1 } } \\right )\\) 的值。",
+      "detailed_solution": "因為數列\\(\\left \\langle { \\frac { n ^ { 2 } +n+1 } { n+1 } } \\right \\rangle\\)與\\(\\left \\langle { \\frac { n ^ { 2 } } { n-1 } } \\right \\rangle\\)皆為發散數列，所以數列極限的運算性質並不適用；將兩個分式通分合併，可得\n\\(\\frac { n ^ { 2 } +n+1 } { n+1 }-\\frac { n ^ { 2 } } { n-1 }=\\frac { \\left ( { n-1 } \\right )\\left ( { n ^ { 2 } +n+1 } \\right )-\\left ( { n+1 } \\right )n ^ { 2 } } { \\left ( { n+1 } \\right )\\left ( { n-1 } \\right ) }\\)\n\\(=\\frac { \\left ( { n ^ { 3 } -1 } \\right )-\\left ( { n ^ { 3 } +n ^ { 2 } } \\right ) } { n ^ { 2 } -1 }=\\frac { -n ^ { 2 } -1 } { n ^ { 2 } -1 }\\)，\n因此，\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { n ^ { 2 } +n+1 } { n+1 }-\\frac { n ^ { 2 } } { n-1 } } \\right )=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { -n ^ { 2 } -1 } { n ^ { 2 } -1 }=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { -1-\\frac { 1 } { n ^ { 2 } } } { 1-\\frac { 1 } { n ^ { 2 } } }\\)\\(=\\frac { -1-0 } { 1-0 }=-1\\)。",
+      "correct_answer": "",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_upper_section_example_005_010",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|5|10",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102136,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習6 [source_type=in_class_practice | linked_example=例題5 | dedupe=d4dc1660a7c06631]",
+      "source_label": "隨堂練習6",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { n ^ { 2 } -2 } { n }-\\frac { n ^ { 2 } -3n } { n+1 } } \\right )\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_011",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|6|11",
+      "publisher": "longteng",
+      "linked_example": "例題5",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102133,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題6 [source_type=textbook_example | dedupe=2d3b527d4bd05bf4]",
+      "source_label": "例題6",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } } { n ^ { 3 } }\\) 的值。",
+      "detailed_solution": "因為\\(1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } =\\frac { n\\left ( { n+1 } \\right )\\left ( { 2n+1 } \\right ) } { 6 }\\)，所以\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } } { n ^ { 3 } }=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { n\\left ( { n+1 } \\right )\\left ( { 2n+1 } \\right ) } { 6n ^ { 3 } }\\)\n\\(=\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { \\left ( { 1+\\frac { 1 } { n } } \\right )\\left ( { 2+\\frac { 1 } { n } } \\right ) } { 6 }\\)\n\\(=\\frac { 1\\times 2 } { 6 }\\)\\(=\\frac { 1 } { 3 }\\)。\n在例題6中，雖然\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 1 ^ { 2 } +2 ^ { 2 } +3 ^ { 2 } +\\cdots +n ^ { 2 } } { n ^ { 3 } } } \\right )\\)可化成\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 1 ^ { 2 } } { n ^ { 3 } }+\\frac { 2 ^ { 2 } } { n ^ { 3 } }+\\frac { 3 ^ { 2 } } { n ^ { 3 } }+\\cdots +\\frac { n ^ { 2 } } { n ^ { 3 } } } \\right )\\)，\n但是接下來並不能直接使用性質\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { a_{ n } +b_{ n } } \\right )=\\mathop { lim } \\limits_{ n\\to \\infty } a_{ n } +\\mathop { lim } \\limits_{ n\\to \\infty } b_{ n }\\)將其逐一拆開取極限再相加，這是因為隨著n趨向無限大，括號內相加的個數也會趨向無限多個所致。",
+      "correct_answer": "",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_upper_section_example_006_012",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|6|12",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102137,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習7 [source_type=in_class_practice | linked_example=例題6 | dedupe=1e460e694602dd35]",
+      "source_label": "隨堂練習7",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1+2+3+\\cdots +n } { n ^ { 2 } }\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_013",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|7|13",
+      "publisher": "longteng",
+      "linked_example": "例題6",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102147,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習8 [source_type=in_class_practice | dedupe=26e22e916e38d9a2]",
+      "source_label": "隨堂練習8",
+      "problem_type": "in_class_practice",
+      "problem_text": "將下列各式寫成連加的式子，並求出其值。\n(1)\\(\\sum \\limits_{ k=1 } ^ 4 { \\left ( { 2k+1 } \\right ) }\\)。 (2)\\(\\sum \\limits_{ k=1 } ^ 7 { 3 }\\)。 (3)\\(\\sum \\limits_{ k=1 } ^ 6 { \\left ( { -2 } \\right ) ^ { k } }\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_014",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|8|14",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102142,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題7 [source_type=textbook_example | dedupe=7e1d309abbd9ff36]",
+      "source_label": "例題7",
+      "problem_type": "textbook_example",
+      "problem_text": "求 \\(\\sum \\limits_{ k=1 } ^ 10 { k\\left ( { k+2 } \\right ) }\\) 的值。",
+      "detailed_solution": "利用\\(\\sum\\)的運算性質與級數的和公式，得\n\\(\\sum \\limits_{ k=1 } ^ 10 { k\\left ( { k+2 } \\right ) }=\\sum \\limits_{ k=1 } ^ 10 { \\left ( { k ^ { 2 } +2k } \\right ) }=\\sum \\limits_{ k=1 } ^ 10 { k ^ { 2 } }+2\\sum \\limits_{ k=1 } ^ 10 { k }\\)\n\\(=\\frac { 10\\left ( { 10+1 } \\right )\\left ( { 2\\times 10+1 } \\right ) } { 6 }+2\\times \\frac { 10\\left ( { 10+1 } \\right ) } { 2 }=495\\)。",
+      "correct_answer": "",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_upper_section_example_007_015",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|7|15",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102148,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習9 [source_type=in_class_practice | linked_example=例題7 | dedupe=fedf77a2943dd38a]",
+      "source_label": "隨堂練習9",
+      "problem_type": "in_class_practice",
+      "problem_text": "求 \\(\\sum \\limits_{ k=1 } ^ 20 { \\frac { k\\left ( { k+1 } \\right ) } { 2 } }\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_016",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|9|16",
+      "publisher": "longteng",
+      "linked_example": "例題7",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102149,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習10 [source_type=in_class_practice | dedupe=b81dda37476ef164]",
+      "source_label": "隨堂練習10",
+      "problem_type": "in_class_practice",
+      "problem_text": "下列哪個選項與 \\(\\sum \\limits_{ n=1 } ^ \\infty { \\left ( { \\frac { 2 } { 3 } } \\right ) ^ { n-1 } }\\) 相等？\n(1)\\(\\frac { 2 } { 3 }+\\frac { 4 } { 9 }+\\frac { 8 } { 27 }+\\cdots +\\left ( { \\frac { 2 } { 3 } } \\right ) ^ { n }\\) (2)\\(1+\\frac { 2 } { 3 }+\\frac { 4 } { 9 }+\\cdots +\\left ( { \\frac { 2 } { 3 } } \\right ) ^ { n-1 }\\)\n(3)\\(\\frac { 2 } { 3 }+\\frac { 4 } { 9 }+\\frac { 8 } { 27 }+\\cdots +\\left ( { \\frac { 2 } { 3 } } \\right ) ^ { n } +\\cdots\\) (4)\\(1+\\frac { 2 } { 3 }+\\frac { 4 } { 9 }+\\cdots +\\left ( { \\frac { 2 } { 3 } } \\right ) ^ { n-1 } +\\cdots\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_017",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|10|17",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102143,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題8 [source_type=textbook_example | dedupe=92c774c1b563250b]",
+      "source_label": "例題8",
+      "problem_type": "textbook_example",
+      "problem_text": "判斷下列各無窮等比級數為收斂或發散級數；若為收斂級數，求其和。\n(1)\\(1+\\frac { 1 } { 4 }+\\frac { 1 } { 16 }+\\frac { 1 } { 64 }+\\cdots\\)。\n(2)\\(1+\\frac { 4 } { 3 }+\\frac { 16 } { 9 }+\\frac { 64 } { 27 }+\\cdots\\)。\n(3)\\(0.6-0.3+0.15-0.075+\\cdots\\)。",
+      "detailed_solution": "(1)\t此為首項\\(a=1\\)，公比\\(r=\\frac { 1 } { 4 }\\)的無窮等比級數。因為公比r滿足\\(-1 < r < 1\\)，所以此無窮等比級數為收斂級數，且其和為\n\\(S=\\frac { a } { 1-r }=\\frac { 1 } { 1-\\frac { 1 } { 4 } }=\\frac { 4 } { 3 }\\)。\n(2)\t此為首項\\(a=1\\)，公比\\(r=\\frac { 4 } { 3 }\\)的無窮等比級數，因為公比\\(r=\\frac { 4 } { 3 }>1\\)，所以此無窮等比級數為發散級數，其和不存在。\n(3)\t此為首項\\(a=0.6\\)，公比\\(r=-0.5\\)的無窮等比級數。因為公比r滿足\\(-1 < r < 1\\)，所以此無窮等比級數為收斂級數，且其和為\n\\(S=\\frac { a } { 1-r }=\\frac { 0.6 } { 1-\\left ( { -0.5 } \\right ) }=\\frac { 0.6 } { 1.5 }=\\frac { 2 } { 5 }\\)。",
+      "correct_answer": "",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_upper_section_example_008_018",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|8|18",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102150,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習11 [source_type=in_class_practice | linked_example=例題8 | dedupe=e1da695bc13863e1]",
+      "source_label": "隨堂練習11",
+      "problem_type": "in_class_practice",
+      "problem_text": "判斷下列各無窮等比級數為收斂或發散級數；若為收斂級數，求其和。\n(1)\\(1-\\frac { 2 } { 3 }+\\frac { 4 } { 9 }-\\frac { 8 } { 27 }+\\cdots\\)。 (2)\\(1-\\frac { 3 } { 2 }+\\frac { 9 } { 4 }-\\frac { 27 } { 8 }+\\cdots\\)。\n(3)\\(2+\\sqrt[] { 2 }+1+\\frac { \\sqrt[] { 2 } } { 2 }+\\cdots\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_019",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|11|19",
+      "publisher": "longteng",
+      "linked_example": "例題8",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102144,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題9 [source_type=textbook_example | dedupe=6778b55fda918509]",
+      "source_label": "例題9",
+      "problem_type": "textbook_example",
+      "problem_text": "將下列各循環小數化成分數。\n(1)\\(0. {\\overline{ 4 }}\\)。 (2)\\(0.2 {\\overline{ 41 }}\\)。",
+      "detailed_solution": "(1)\t循環小數\n\\(0. {\\overline{ 4 }} =0.444\\ldots =0.4+0.04+0.004+\\cdots\\)，\n此為首項\\(a=0.4\\)，公比\\(r=0.1\\)的無窮等比級數。因為公比r滿足\\(-1 < r < 1\\)，所以其和為\n\\(S=\\frac { a } { 1-r }=\\frac { 0.4 } { 1-0.1 }=\\frac { 0.4 } { 0.9 }=\\frac { 4 } { 9 }\\)。\n故\\(0. {\\overline{ 4 }} =\\frac { 4 } { 9 }\\)。\n(2)\t\\(0.2 {\\overline{ 41 }} =0.2414141\\ldots\\)\n\\(=0.2+\\left ( { 0.041+0.00041+0.0000041+\\cdots } \\right )\\)\n\\(=0.2+\\frac { 0.041 } { 1-0.01 }=\\frac { 2 } { 10 }+\\frac { 41 } { 990 }=\\frac { 239 } { 990 }\\)。",
+      "correct_answer": "",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_upper_section_example_009_020",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|9|20",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102151,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習12 [source_type=in_class_practice | linked_example=例題9 | dedupe=082ebc3021897c67]",
+      "source_label": "隨堂練習12",
+      "problem_type": "in_class_practice",
+      "problem_text": "將下列各循環小數化成分數。\n(1)\\(0. {\\overline{ 37 }}\\)。 (2)\\(3.2 {\\overline{ 5 }}\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_021",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|12|21",
+      "publisher": "longteng",
+      "linked_example": "例題9",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102145,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題10 [source_type=textbook_example | dedupe=21b9114ae74b282d]",
+      "source_label": "例題10",
+      "problem_type": "textbook_example",
+      "problem_text": "將矩形ABCD等分成兩個小矩形，並將左邊的矩形編號為①；接著，再將右半邊的矩形等分成兩個小矩形，並將上面的矩形編號為②。如此繼續下去，可得到無窮多個矩形③, ④, ⑤, …，如圖(a)所示。\n把圖(a)中每個矩形連接一條對角線，如圖(b)所示。設 \\({\\overline{ AB }} =2\\sqrt[] { 2 }\\) 且 \\({\\overline{ AD }} =2\\)。\n(1)求矩形①, ②, ③, ④的對角線長度。\n(2)求這些無窮多個矩形對角線長度的總和。",
+      "detailed_solution": "(1)\t將矩形①, ②, ③, ④各邊邊長標示如右圖。可得\n矩形①的對角線長度為\\(\\sqrt[] { 2 ^ { 2 } +\\left ( { \\sqrt[] { 2 } } \\right ) ^ { 2 } }=\\sqrt[] { 4+2 }=\\sqrt[] { 6 }\\)，\n矩形②的對角線長度為\\(\\sqrt[] { \\left ( { \\sqrt[] { 2 } } \\right ) ^ { 2 } +1 ^ { 2 } }=\\sqrt[] { 2+1 }=\\sqrt[] { 3 }\\)，\n矩形③的對角線長度為\\(\\sqrt[] { 1 ^ { 2 } +\\left ( { \\frac { \\sqrt[] { 2 } } { 2 } } \\right ) ^ { 2 } }=\\sqrt[] { 1+\\frac { 2 } { 4 } }=\\frac { \\sqrt[] { 6 } } { 2 }\\)，\n矩形④的對角線長度為\\(\\sqrt[] { \\left ( { \\frac { \\sqrt[] { 2 } } { 2 } } \\right ) ^ { 2 } +\\left ( { \\frac { 1 } { 2 } } \\right ) ^ { 2 } }=\\frac { \\sqrt[] { 3 } } { 2 }\\)。\n(2)\t解法一\n由(1)可得，這些無窮多個矩形對角線長度的總和為\n\\(\\sqrt[] { 6 }+\\sqrt[] { 3 }+\\frac { \\sqrt[] { 6 } } { 2 }+\\frac { \\sqrt[] { 3 } } { 2 }+\\cdots\\)。\n觀察矩形①, ②, ③, ④的邊長可得矩形ⓝ的邊長皆為矩形ⓝ−1的邊長之\\(\\frac { \\sqrt[] { 2 } } { 2 }\\)倍，因此矩形ⓝ的對角線亦為矩形ⓝ−1的對角線之\\(\\frac { \\sqrt[] { 2 } } { 2 }\\)倍。故此總和為首項\\(a=\\sqrt[] { 6 }\\)，公比\\(r=\\frac { \\sqrt[] { 2 } } { 2 }\\)的無窮等比級數。因為公比r滿足\\(-1 < r < 1\\)，所以其和為\n\\(S=\\frac { a } { 1-r }=\\frac { \\sqrt[] { 6 } } { 1-\\frac { \\sqrt[] { 2 } } { 2 } }=\\frac { 2\\sqrt[] { 3 } } { \\sqrt[] { 2 }-1 }=2\\sqrt[] { 3 }\\left ( { \\sqrt[] { 2 }+1 } \\right )=2\\sqrt[] { 6 }+2\\sqrt[] { 3 }\\)。\n故這些無窮多個矩形對角線長度的總和為\\(2\\sqrt[] { 6 }+2\\sqrt[] { 3 }\\)。\n解法二\n分別觀察編號為奇數與偶數的矩形發現，這些無窮多個編號為奇數與偶數的矩形之對角線長度各自構成一個公比為\\(\\frac { 1 } { 2 }\\)的等比數列。故這些無窮多個矩形對角線長度的總和為\n\\(\\frac { \\sqrt[] { 6 } } { 1-\\frac { 1 } { 2 } }+\\frac { \\sqrt[] { 3 } } { 1-\\frac { 1 } { 2 } }=2\\sqrt[] { 6 }+2\\sqrt[] { 3 }\\)。",
+      "correct_answer": "",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_upper_section_example_010_022",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|10|22",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102145-1.png",
+          "sha256": "84de19e493a9082129616b2334c01170bf8dcf4504d2ae07da036f535cb9d551",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元1_數列的極限與無窮等比級數/sec_unknown_1數列的極限與無窮等比級數/textbook_example_例10_source_typetextbook_example_dedupe21b9114ae74b282d_general__fig1.png",
+          "source_page": 23
+        }
+      ]
+    },
+    {
+      "id": 2102152,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習13 [source_type=in_class_practice | linked_example=例題10 | dedupe=4004e52c52493858]",
+      "source_label": "隨堂練習13",
+      "problem_type": "in_class_practice",
+      "problem_text": "取一線段AB，由B點延伸出兩線段 \\(BC_{ 1 }\\) 與 \\(BC_{ 2 }\\)，其長度為 \\({\\overline{ AB }}\\) 的 \\(\\frac { 1 } { 3 }\\)，得到圖①。接著，由圖①的 \\(C_{ 1 }\\) 點與 \\(C_{ 2 }\\) 點分別延伸出兩線段，其長度分別是 \\({\\overline{ BC_{ 1 } }}\\) 與 \\({\\overline{ BC_{ 2 } }}\\) 的 \\(\\frac { 1 } { 3 }\\)，得到圖②。\n重複以上步驟如此繼續下去，可得到圖③, …。設 \\(S_{ n }\\) 為圖 ⓝ 中所有線段長度的總和（例如：\\(S_{ 1 } = {\\overline{ AB }} + {\\overline{ BC_{ 1 } }} + {\\overline{ BC_{ 2 } }}\\)），且 \\({\\overline{ AB }} =1\\)。\n(1)求 \\(S_{ 1 } ,\\ S_{ 2 }\\) 與 \\(S_{ 3 }\\) 的值。\n(2)寫出圖 ⓝ 中所有線段長度的總和，並求當n趨向無限大時其極限。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_023",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|13|23",
+      "publisher": "longteng",
+      "linked_example": "例題10",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102152-1.png",
+          "sha256": "555c6b28adf688f32696854ea6eea091738bb8e1355d4eedde809b28730daad3",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元1_數列的極限與無窮等比級數/sec_unknown_1數列的極限與無窮等比級數/in_class_practice_隨堂練習13_source_typein_class_practice_linked_example例題11_needs_reviewtrue_dedupe40_general__fig1.png",
+          "source_page": 24
+        }
+      ]
+    },
+    {
+      "id": 2102146,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題11 [source_type=textbook_example | dedupe=dca0abcc5bf7fe8c]",
+      "source_label": "例題11",
+      "problem_type": "textbook_example",
+      "problem_text": "如右圖，第一層的正方形中有 \\(1\\) 個黑色等腰直角三角形，第二層的兩個全等正方形中各有 \\(1\\) 個黑色等腰直角三角形，第三層的四個全等正方形中各有 \\(1\\) 個黑色等腰直角三角形，……，如此繼續下去可得無窮多個黑色等腰直角三角形。設第一層黑色三角形的面積為1，並令 \\(a_{ n }\\) 代表第n層黑色三角形面積的總和。\n(1)求 \\(a_{ 2 }=\\) ，\\(a_{ 3 }=\\) 。\n(2)求 \\(a_{ n }\\) 的一般式。（以n表示）\n(3)求所有黑色三角形面積的總和。",
+      "detailed_solution": "(1)\t根據題意可得\\(a_{ 1 } =1\\)。由圖可知，第二層正方形的邊長都為第一層正方形邊長的\\(\\frac { 1 } { 2 }\\)，也就是說，在第二層中，每個黑色三角形的斜邊長都是第一層黑色三角形斜邊長的\\(\\frac { 1 } { 2 }\\)，因此，這兩個黑色三角形的面積都分別為第一層黑色三角形面積的\\(\\frac { 1 } { 4 }\\)，即\\(1\\times \\frac { 1 } { 4 }=\\frac { 1 } { 4 }\\)；又因為第二層共有2個黑色三角形，所以\n\\(a_{ 2 } =\\frac { 1 } { 4 }\\times 2=\\frac { 1 } { 2 }\\)。\n同理，第三層中每個黑色三角形的面積都為第二層某個黑色三角形面積的\\(\\frac { 1 } { 4 }\\)，即\\(\\frac { 1 } { 4 }\\times \\frac { 1 } { 4 }=\\left ( { \\frac { 1 } { 4 } } \\right ) ^ { 2 }\\)，且第三層共有4 個黑色三角形，因此\n\\(a_{ 3 } =\\left ( { \\frac { 1 } { 4 } } \\right ) ^ { 2 } \\times 4=\\frac { 1 } { 4 }\\)。\n(2)\t由(1)的討論得知，從第一層開始，各層中每個黑色三角形的面積分別為\\(1,\\ \\frac { 1 } { 4 },\\ \\left ( { \\frac { 1 } { 4 } } \\right ) ^ { 2 } ,\\ \\left ( { \\frac { 1 } { 4 } } \\right ) ^ { 3 } ,\\ \\ldots\\)，因此，第n層中每個黑色三角形的面積為\\(\\left ( { \\frac { 1 } { 4 } } \\right ) ^ { n-1 }\\)。又因為各層黑色三角形的個數分別為\\(1,\\ 2,\\ 2 ^ { 2 } ,\\ 2 ^ { 3 } ,\\ \\ldots\\)，所以第n層黑色三角形的個數為\\(2 ^ { n-1 }\\)。綜合以上可得\n\\(a_{ n } =\\left ( { \\frac { 1 } { 4 } } \\right ) ^ { n-1 } \\times 2 ^ { n-1 } =\\left ( { \\frac { 1 } { 4 }\\times 2 } \\right ) ^ { n-1 } =\\left ( { \\frac { 1 } { 2 } } \\right ) ^ { n-1 }\\)。\n(3)\t由(2)可知，所有黑色三角形面積的總和為\n\\(a_{ 1 } +a_{ 2 } +a_{ 3 } +a_{ 4 } +\\cdots =1+\\frac { 1 } { 2 }+\\frac { 1 } { 4 }+\\frac { 1 } { 8 }+\\cdots =\\frac { 1 } { 1-\\frac { 1 } { 2 } }=2\\)。\n故所有黑色三角形面積的總和為2。",
+      "correct_answer": "",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_upper_section_example_011_024",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|11|24",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102146-1.png",
+          "sha256": "c462ccd6465f1bf616d845deb282e12d523f5053f319f151b4fe82a9af0800ed",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元1_數列的極限與無窮等比級數/sec_unknown_1數列的極限與無窮等比級數/textbook_example_例11_source_typetextbook_example_dedupedca0abcc5bf7fe8c_general__fig1.png",
+          "source_page": 25
+        }
+      ]
+    },
+    {
+      "id": 2102153,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習14 [source_type=in_class_practice | linked_example=例題11 | dedupe=c897585056574164]",
+      "source_label": "隨堂練習14",
+      "problem_type": "in_class_practice",
+      "problem_text": "下圖(a)為艾薛爾的作品《E065蛾》，其幾何模型可用圖(b)來呈現。\n圖(b)中ABCD為正方形，連接其各邊中點可得較小的正方形，再連接較小正方形的各邊中點可得更小的正方形，重複以上步驟如此繼續下去，可得到無窮多個愈來愈小的正方形，重新塗色如圖(b)所示。已知正方形ABCD的面積為2，求所有著色等腰直角三角形面積的總和。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_025",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|14|25",
+      "publisher": "longteng",
+      "linked_example": "例題11",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102153-1.png",
+          "sha256": "4ca322c4c6bda1ab11937799f5b0533bb8cd0cc130871dbc7f32a6e1e22b948b",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元1_數列的極限與無窮等比級數/sec_unknown_1數列的極限與無窮等比級數/in_class_practice_隨堂練習14_source_typein_class_practice_linked_example例題11_needs_reviewtrue_dedupec8_general__fig1.png",
+          "source_page": 27
+        }
+      ]
+    },
+    {
+      "id": 2102161,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題12 [source_type=textbook_example | dedupe=85a2da819dc8f3cf]",
+      "source_label": "例題12",
+      "problem_type": "textbook_example",
+      "problem_text": "已知無窮數列 \\(\\left \\langle { c_{ n } } \\right \\rangle\\) 中的每一項 \\(c_{ n }\\) 都滿足\n\\(\\frac { 1 } { 3 }-\\frac { 1 } { 2n }+\\frac { 1 } { 6n ^ { 2 } }\\le c_{ n } \\le \\frac { 1 } { 3 }+\\frac { 1 } { 2n }+\\frac { 1 } { 6n ^ { 2 } }\\)，\n求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } c_{ n }\\) 的值。",
+      "detailed_solution": "因為\n\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 1 } { 3 }-\\frac { 1 } { 2n }+\\frac { 1 } { 6n ^ { 2 } } } \\right )=\\frac { 1 } { 3 }\\)且\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 1 } { 3 }+\\frac { 1 } { 2n }+\\frac { 1 } { 6n ^ { 2 } } } \\right )=\\frac { 1 } { 3 }\\)，\n所以由夾擠定理，得\\(\\mathop { lim } \\limits_{ n\\to \\infty } c_{ n } =\\frac { 1 } { 3 }\\)。",
+      "correct_answer": "",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_upper_section_example_012_026",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|12|26",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102163,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習15 [source_type=in_class_practice | linked_example=例題12 | dedupe=bf1295e5d4b2966b]",
+      "source_label": "隨堂練習15",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知無窮數列 \\(\\left \\langle { c_{ n } } \\right \\rangle\\) 中的每一項 \\(c_{ n }\\) 都滿足\n\\(\\frac { n-2 } { 3n }\\le c_{ n } \\le \\frac { n+2 } { 3n }\\)，\n求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } c_{ n }\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_027",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|15|27",
+      "publisher": "longteng",
+      "linked_example": "例題12",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102162,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "例題13 [source_type=textbook_example | dedupe=9ab2b78eb6e88b74]",
+      "source_label": "例題13",
+      "problem_type": "textbook_example",
+      "problem_text": "已知對任意正整數 \\(n\\ge 4\\)，不等式\n\\(n ^ { 2 } \\le 2 ^ { n }\\)\n恆成立，求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { n } { 2 ^ { n } }\\) 的值。",
+      "detailed_solution": "將不等式同除以\\(2 ^ { n }\\)，得\n\\(\\frac { n ^ { 2 } } { 2 ^ { n } }\\le 1\\)，\n再同除以n，得\n\\(0\\le \\frac { n } { 2 ^ { n } }\\le \\frac { 1 } { n }\\)，\n因為\\(\\mathop { lim } \\limits_{ n\\to \\infty } { \\rm{ 0 } }=0\\)且\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1 } { n }=0\\)，所以由夾擠定理，得\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { n } { 2 ^ { n } }=0\\)。",
+      "correct_answer": "",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_upper_section_example_013_028",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|example|13|28",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102164,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習16 [source_type=in_class_practice | linked_example=例題13 | dedupe=95858c17e7e178bf]",
+      "source_label": "隨堂練習16",
+      "problem_type": "in_class_practice",
+      "problem_text": "已知對任意正整數n，不等式\n\\(-1\\le \\sin n\\le 1\\)\n恆成立，求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { \\sin n } { n }\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_029",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|16|29",
+      "publisher": "longteng",
+      "linked_example": "例題13",
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102165,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "隨堂練習17 [source_type=in_class_practice | dedupe=079e6bc3443445ef]",
+      "source_label": "隨堂練習17",
+      "problem_type": "in_class_practice",
+      "problem_text": "選出最接近e的選項。\n(1)\\(\\left ( { 1+\\frac { 1 } { 1000 } } \\right ) ^ { 1000 }\\) (2)\\(\\left ( { 1-\\frac { 1 } { 1000 } } \\right ) ^ { 1000 }\\) (3)\\(\\left ( { 1+\\frac { 1 } { 10000 } } \\right ) ^ { 10000 }\\)\n(4)\\(\\left ( { 1-\\frac { 1 } { 10000 } } \\right ) ^ { 10000 }\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_030",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|in_class_practice|17|30",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102127,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 觀念澄清1 [source_type=chapter_exercise | dedupe=1ef5235f1d073a36]",
+      "source_label": "1習題 觀念澄清1",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「×」。\n無窮數列 \\(\\left \\langle { -1 } \\right \\rangle\\) 為發散數列。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_031",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|1|31",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102128,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 觀念澄清2 [source_type=chapter_exercise | dedupe=382141840a623e2d]",
+      "source_label": "1習題 觀念澄清2",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「×」。\n無窮數列 \\(\\left \\langle { \\frac { \\left ( { -1 } \\right ) ^ { n } } { n ^ { 2 } } } \\right \\rangle\\) 的極限為0。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_032",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|2|32",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102154,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 觀念澄清3 [source_type=chapter_exercise | dedupe=17fabd64e0614543]",
+      "source_label": "1習題 觀念澄清3",
+      "problem_type": "chapter_exercise",
+      "problem_text": "下列敘述對的打「○」，錯的打「×」。\n無窮等比級數 \\(1+\\left ( { -1 } \\right )+1+\\left ( { -1 } \\right )+\\cdots\\) 的和為 \\(\\frac { 1 } { 1-\\left ( { -1 } \\right ) }=\\frac { 1 } { 2 }\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_033",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|3|33",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102129,
+      "skill_id": "gh_LimitOfInfiniteSequences",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題1 [source_type=basic_exercise | dedupe=84a88c3aa0a74c51]",
+      "source_label": "1習題 基礎題1",
+      "problem_type": "basic_exercise",
+      "problem_text": "判斷下列各無窮數列為收斂或發散數列；若為收斂數列，求其極限。\n(1)\\(\\left \\langle { \\frac { 3 } { n+2 } } \\right \\rangle\\)。 (2)\\(\\left \\langle { 2-\\frac { 1 } { n ^ { 2 } } } \\right \\rangle\\)。 (3)\\(\\left \\langle { \\pi ^ { n } } \\right \\rangle\\)。 (4)\\(\\left \\langle { \\frac { \\left ( { -5 } \\right ) ^ { n } } { 6 ^ { n+1 } } } \\right \\rangle\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_001_034",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|1|34",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102138,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題2 [source_type=basic_exercise | dedupe=28226544235665d8]",
+      "source_label": "1習題 基礎題2",
+      "problem_type": "basic_exercise",
+      "problem_text": "求下列各極限。\n(1)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { 15 } { n ^ { 2 } }-\\left ( { \\frac { 2 } { 3 } } \\right ) ^ { n } +2 } \\right )\\)。 (2)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\left ( { 2+\\frac { 1 } { 5 ^ { n } } } \\right )\\left ( { 3-\\frac { 1 } { n } } \\right ) } \\right )\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_002_035",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|2|35",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102139,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題3 [source_type=basic_exercise | dedupe=d1cc9abb1bfe2399]",
+      "source_label": "1習題 基礎題3",
+      "problem_type": "basic_exercise",
+      "problem_text": "求下列各極限。\n(1)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { -2n ^ { 2 } +1 } { n ^ { 2 } -1 }\\)。 (2)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 2n ^ { 2 } -n+3 } { n ^ { 3 } +n+1 }\\)。 (3)\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 2 ^ { n } +3 ^ { n+1 } } { 2 ^ { n+1 } +3 ^ { n } }\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_003_036",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|3|36",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102140,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題4 [source_type=basic_exercise | dedupe=1bae1ae6231c9420]",
+      "source_label": "1習題 基礎題4",
+      "problem_type": "basic_exercise",
+      "problem_text": "求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } \\left ( { \\frac { n ^ { 2 } +1 } { n }-\\frac { n ^ { 2 } -2n+5 } { n-1 } } \\right )\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_004_037",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|4|37",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102155,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題5 [source_type=basic_exercise | dedupe=20834cd066627a06]",
+      "source_label": "1習題 基礎題5",
+      "problem_type": "basic_exercise",
+      "problem_text": "判斷下列各無窮等比級數為收斂或發散級數；若為收斂級數，求其和。\n(1)\t\\(24+12+6+3+\\cdots\\)。 (2)\t\\(3+4+\\frac { 16 } { 3 }+\\frac { 64 } { 9 }+\\cdots\\)。\n(3)\t\\(3\\sqrt[] { 3 }+\\left ( { -3 } \\right )+\\sqrt[] { 3 }+\\left ( { -1 } \\right )+\\cdots\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_005_038",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|5|38",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102156,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題6 [source_type=basic_exercise | dedupe=ee8ce5a5f1cd4acb]",
+      "source_label": "1習題 基礎題6",
+      "problem_type": "basic_exercise",
+      "problem_text": "有一無窮等比級數，其第一項為4，第三項為 \\({ \\rm{ 0 } }{ \\rm{ . } } \\bar { \\rm{ 4 } }\\)，求此級數的和。\n（有兩解）",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_006_039",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|6|39",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102157,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題7 [source_type=basic_exercise | dedupe=e99f0b10833e56b6]",
+      "source_label": "1習題 基礎題7",
+      "problem_type": "basic_exercise",
+      "problem_text": "取一個面積為 \\(1\\) 的正三角形，將其等分成四個小的全等正三角形，並將中間的三角形塗黑，得到圖①。接著，再將剩下三個未塗色的小正三角形，分別等分成四個更小的全等正三角形，並將中間的三角形塗黑，得到圖②。\n重複以上步驟如此繼續下去，可得到圖③, …。設 \\(S_{ n }\\) 為圖 ⓝ 中所有塗黑三角形面積的總和。\n(1)\t求 \\(S_{ 1 }\\) 與 \\(S_{ 2 }\\) 的值。\n(2)\t寫出圖 ⓝ 中所有塗黑三角形面積的總和，並求當n趨向無限大時其極限。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_007_040",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|7|40",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": [
+        {
+          "file": "2102157-1.png",
+          "sha256": "b22f03c433bb76df7a54092e391ae78340059f9058f348c1316c734a814a6bcc",
+          "source_path": "uploads/question_assets/general/longteng/選修數學甲上/ch_unknown_單元1_數列的極限與無窮等比級數/sec_unknown_1數列的極限與無窮等比級數/basic_exercise_1習題_基礎題7_source_typebasic_exercise_dedupee99f0b10833e56b6_general__fig1.png",
+          "source_page": 37
+        }
+      ]
+    },
+    {
+      "id": 2102158,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 基礎題8 [source_type=basic_exercise | dedupe=7ed9e6275607bd42]",
+      "source_label": "1習題 基礎題8",
+      "problem_type": "basic_exercise",
+      "problem_text": "比特幣是以區塊鏈作為技術的加密貨幣，其發行數量的規則為「下一個週期的發行數量為上一個週期的一半」，舉例如下。\n(1)\t第 \\(1\\) 個週期發行 \\(1050\\) 萬顆。\n(2)\t第 \\(2\\) 個週期發行 \\(525\\) 萬顆。\n(3)\t第 \\(3\\) 個週期發行262.5萬顆。\n如果依照以上的規則（無窮地）繼續下去，試求比特幣發行的總數量。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_upper_section_exercise_008_041",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|exercise|8|41",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102141,
+      "skill_id": "gh_OperationalPropertiesOfSequenceLimits",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 進階題9 [source_type=advanced_exercise | dedupe=7f2a7ba4e63c05f7]",
+      "source_label": "1習題 進階題9",
+      "problem_type": "advanced_exercise",
+      "problem_text": "求下列各極限。\n(1)\t\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 2+4+6+\\cdots +2n } { n ^ { 2 } }\\)。\n(2)\t\\(\\mathop { lim } \\limits_{ n\\to \\infty } \\frac { 1+2+2 ^ { 2 } +\\cdots +2 ^ { n-1 } } { 3 ^ { n } }\\)。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_009_042",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|advanced_exercise|9|42",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102159,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 進階題10 [source_type=advanced_exercise | dedupe=31b39be8eaaf57dd]",
+      "source_label": "1習題 進階題10",
+      "problem_type": "advanced_exercise",
+      "problem_text": "求無窮級數 \\(\\frac { 2 } { 5 }+\\frac { 8 } { 5 ^ { 2 } }+\\frac { 26 } { 5 ^ { 3 } }+\\cdots +\\frac { 3 ^ { n } -1 } { 5 ^ { n } }+\\cdots\\) 的和。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_010_043",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|advanced_exercise|10|43",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102160,
+      "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 進階題11 [source_type=advanced_exercise | dedupe=882c683115d1706c]",
+      "source_label": "1習題 進階題11",
+      "problem_type": "advanced_exercise",
+      "problem_text": "甲、乙兩人輪流投擲一粒公正骰子，約定如下：當擲出點數為 \\(6\\) 時，此人獲勝；當擲出點數不為 \\(6\\) 時，改由另一人投擲。已知由甲先投擲，求甲獲勝的機率。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_011_044",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|advanced_exercise|11|44",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    },
+    {
+      "id": 2102166,
+      "skill_id": "gh_SqueezeTheorem",
+      "source_curriculum": "general",
+      "source_volume": "選修數學甲(上)",
+      "source_chapter": "單元1 數列的極限與無窮等比級數",
+      "source_section": "1.數列的極限與無窮等比級數",
+      "source_description": "1習題 進階題12 [source_type=advanced_exercise | dedupe=7ed568675f181bd7]",
+      "source_label": "1習題 進階題12",
+      "problem_type": "advanced_exercise",
+      "problem_text": "已知對任意正整數n，不等式 \\(b_{ n } +\\frac { 2n+1 } { n }\\le a_{ n } \\le 3b_{ n }\\) 恆成立，\n且 \\(\\mathop { lim } \\limits_{ n\\to \\infty } a_{ n } =3\\)，求 \\(\\mathop { lim } \\limits_{ n\\to \\infty } b_{ n }\\) 的值。",
+      "detailed_solution": "",
+      "correct_answer": "",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_045",
+      "anchor_key": "general|longteng|elective_math_a_upper|1|section|advanced_exercise|12|45",
+      "publisher": "longteng",
+      "linked_example": null,
+      "source_provenance": {
+        "primary": {
+          "filename": "01-.docx",
+          "original_filename": "單元01-數列的極限與無窮等比級數.docx",
+          "size_bytes": 2069164,
+          "sha256": "80393732b87e77f7752981710b28cedaeb6cf6d1cc965a49729b46e46a665650",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/80393732b87e_單元01-數列的極限與無窮等比級數.docx"
+        },
+        "optional_enrich_pdf": {
+          "filename": "01-.pdf",
+          "original_filename": "單元01-數列的極限與無窮等比級數.pdf",
+          "size_bytes": 49471139,
+          "sha256": "30af3d7cfa8dfd8f3ba1aad3a041c37ad9d067b184638e479dcbcf2cd86ad70f",
+          "stored_path": "textbook_import/uploaded_sources/general/選修數學甲(上)/30af3d7cfa8d_單元01-數列的極限與無窮等比級數.pdf"
+        }
+      },
+      "images": []
+    }
+  ]
+}

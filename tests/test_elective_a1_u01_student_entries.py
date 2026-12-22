@@ -579,18 +579,21 @@ def test_keyboard_first_page_contains_limit_symbols():
     assert "groups.includes('elective_a1_u01_limit')) return [all, []]" in source
 
 
-def test_candidate_bundle_remains_unapproved():
-    bundle_path = Path(
-        "C:/Users/yehiv/AppData/Local/Temp/mathb-elective-a1-u01-formal-20261222/"
-        "release-bundle-student-candidate-r3/promotion_bundle.json"
-    )
-    assert COVERAGE["human_review"] == "not_approved"
-    assert COVERAGE["runtime_enabled"] is False
+def test_released_bundle_records_human_approval():
+    bundle_path = ROOT / "reports/elective_a1_u01_u02_release/u01/promotion_bundle.json"
     assert bundle_path.is_file()
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
-    assert bundle["review"]["status"] == "not_approved"
-    assert bundle["review"]["approved_by"] == ""
-    assert bundle["review"]["approved_revision"] == ""
+    assert bundle["review"]["status"] == "human_approved"
+    assert bundle["review"]["approved_by"] == "admin"
+    assert bundle["review"]["approved_revision"] == bundle["proposal_revision"]
+    assert bundle["review"]["approval_message_id"] == "Sentinel_be491b9aec208191a750027f119e8477"
+    assert bundle["review"]["approved_candidate_bundle_sha256"] == (
+        "9e52c976b8afa69ee9e5e157c048db246895ef05a8c5c7bb7695be00f261f4ec"
+    )
+    registry = json.loads((ROOT / "configs/gencode_promoted_capabilities.json").read_text(encoding="utf-8"))
+    entry = registry["domains"]["general_high.elective_a1_sequence_limits"]
+    assert entry["approved_by"] == "admin"
+    assert entry["proposal_revision"] == bundle["proposal_revision"]
     package = bundle_path.parent / bundle["package_dir"]
     for relative, digest in bundle["files"].items():
         assert sha256((package / relative).read_bytes()).hexdigest() == digest, relative

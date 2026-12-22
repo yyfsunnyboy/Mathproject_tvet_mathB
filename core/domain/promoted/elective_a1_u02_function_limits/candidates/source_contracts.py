@@ -517,7 +517,8 @@ def gen_ex7(rng, source, original):
         a = rng.choice([-3, -2, -1, 1, 2, 3])
         b = rng.choice([-4, -2, -1, 1, 3, 4])
         c = rng.choice([-3, -2, -1, 0, 1, 3, 4])
-        text = rf"已知函數 \(f\left(x\right)={linear(a, b)}\)，求 \({lim(c, r'f\left(x\right)')}\)。"
+        limit_function = lim(c, r"f\left(x\right)")
+        text = rf"已知函數 \(f\left(x\right)={linear(a, b)}\)，求 \({limit_function}\)。"
     value = a * c + b
     parts = [part("limit", "極限", num(value))]
     solution = rf"直線 \(y={linear(a, b)}\) 上，當 \(x\) 從左邊或右邊趨近 {c} 時，函數值趨近 \({linear(a, b).replace('x', '(' + str(c) + ')')}={num(value)}\)。所以 \({lim(c, 'f(x)')}={num(value)}\)。"
@@ -536,7 +537,7 @@ def gen_pr8(rng, source, original):
         c = rng.choice([-3, -2, -1, 1, 2, 3, 4])
         r = rng.choice([v for v in range(-5, 6) if v != c])
         numerator = sp.expand((X - c) * (X - r))
-        text = rf"已知函數 \(f\left(x\right)=\frac{{{poly(numerator)}}}{{{linear(1, -c)}}}\)（\(x\ne {c}\)），求 \({lim(c, r'f\left(x\right)')}\)。"
+        text = ((r"已知函數 \(f\left(x\right)=\frac{{{}}}{{{}}}\)（\(x\ne {}\)），求 \({}\)。").format(poly(numerator), linear(1, -c), c, lim(c, r'f\left(x\right)')))
     value = c - r
     solution = (
         rf"當 \(x\ne {c}\) 時，\(\frac{{({linear(1, -c)})({linear(1, -r)})}}{{{linear(1, -c)}}}={linear(1, -r)}\)。" "\n"
@@ -562,9 +563,7 @@ def gen_ex8(rng, source, original):
         left = m2 * X + (level - m2 * c)
         value = rng.choice([level, level + 1, level - 1, level + 2])
         text = (
-            rf"設函數\(f\left(x\right)=\left\{{\begin{{array}}{{l}} {poly(right)}\ ,\ 當\ x>{c} \\ {value}\ ,\ 當\ x={c} \\ {poly(left)}\ ,\ 當\ x<{c} \end{{array}}\right.\)。" "\n"
-            rf"(1)求 \({lim(c, r'f\left(x\right)')}\)。" "\n"
-            rf"(2)極限 \({lim(c, r'f\left(x\right)')}\) 與函數值 \(f\left({c}\right)\) 是否相等？"
+            ((r"設函數\(f\left(x\right)=\left\{{\begin{{array}}{{l}} {}\ ,\ 當\ x>{} \\ {}\ ,\ 當\ x={} \\ {}\ ,\ 當\ x<{} \end{{array}}\right.\)。").format(poly(right), c, value, c, poly(left), c) + "\n" + (r"(1)求 \({}\)。").format(lim(c, r'f\left(x\right)')) + "\n" + (r"(2)極限 \({}\) 與函數值 \(f\left({}\right)\) 是否相等？").format(lim(c, r'f\left(x\right)'), c))
         )
     equal = "相等" if value == level_of(right, c) else "不相等"
     level = level_of(right, c)
@@ -599,8 +598,7 @@ def gen_pr9(rng, source, original):
         left = slope * X + level - slope * c
         value = rng.choice([level, level - 1, level + 1])
         text = (
-            rf"設函數\(f\left(x\right)=\left\{{\begin{{array}}{{l}} {poly(right)}\ ,\ 當\ x>{c} \\ {value}\ ,\ 當\ x={c} \\ {poly(left)}\ ,\ 當\ x<{c} \end{{array}}\right.\)。" "\n"
-            rf"(1)求 \({lim(c, r'f\left(x\right)')}\)。 (2)極限 \({lim(c, r'f\left(x\right)')}\) 與函數值 \(f\left({c}\right)\) 是否相等？"
+            ((r"設函數\(f\left(x\right)=\left\{{\begin{{array}}{{l}} {}\ ,\ 當\ x>{} \\ {}\ ,\ 當\ x={} \\ {}\ ,\ 當\ x<{} \end{{array}}\right.\)。").format(poly(right), c, value, c, poly(left), c) + "\n" + (r"(1)求 \({}\)。 (2)極限 \({}\) 與函數值 \(f\left({}\right)\) 是否相等？").format(lim(c, r'f\left(x\right)'), lim(c, r'f\left(x\right)'), c))
         )
     level = level_of(right, c)
     equal = "相等" if value == level else "不相等"
@@ -656,10 +654,7 @@ def gen_pr10(rng, source, original):
         right = m1 * X + r_level - m1 * c
         left = m2 * X + l_level - m2 * c
         text = (
-            rf"設函數 \(f\left(x\right)=\left\{{\begin{{array}}{{l}} {poly(right)}\ ,\ 當\ x>{c} \\ {poly(left)}\ ,\ 當\ x<{c} \end{{array}}\right.\)。" "\n"
-            rf"(1)求右極限 \({lim(str(c) + '^{+}', r'f\left(x\right)')}\)。" "\n"
-            rf"(2)求左極限 \({lim(str(c) + '^{-}', r'f\left(x\right)')}\)。" "\n"
-            rf"(3)極限 \({lim(c, r'f\left(x\right)')}\) 是否存在？"
+            ((r"設函數 \(f\left(x\right)=\left\{{\begin{{array}}{{l}} {}\ ,\ 當\ x>{} \\ {}\ ,\ 當\ x<{} \end{{array}}\right.\)。").format(poly(right), c, poly(left), c) + "\n" + (r"(1)求右極限 \({}\)。").format(lim(str(c) + '^{+}', r'f\left(x\right)')) + "\n" + (r"(2)求左極限 \({}\)。").format(lim(str(c) + '^{-}', r'f\left(x\right)')) + "\n" + (r"(3)極限 \({}\) 是否存在？").format(lim(c, r'f\left(x\right)')))
         )
     rv, lv = level_of(right, c), level_of(left, c)
     exists = "存在" if rv == lv else "不存在"
@@ -776,9 +771,7 @@ def gen_ex11(rng, source, original):
         c2 = rng.choice([-2, -1, 1, 2, 3])
         n2 = rng.choice([v for v in range(-4, 5) if v != -c2])
         text = (
-            "求下列極限。\n"
-            rf"(1)\({lim(c1, rf'\frac{{{poly(sp.expand((X - c1) * (X - r1)))}}}{{{linear(1, -c1)}}}')}\)。 "
-            rf"(2)\({lim(c2, rf'\frac{{{linear(1, n2)}}}{{{linear(1, -c2)}}}')}\)。"
+            ("求下列極限。\n" + (r"(1)\({}\)。 ").format(lim(c1, rf'\frac{{{poly(sp.expand((X - c1) * (X - r1)))}}}{{{linear(1, -c1)}}}')) + (r"(2)\({}\)。").format(lim(c2, rf'\frac{{{linear(1, n2)}}}{{{linear(1, -c2)}}}')))
         )
     value = c1 - r1
     parts = [
@@ -806,9 +799,7 @@ def gen_pr12(rng, source, original):
         s = rng.choice([v for v in range(-4, 5) if v != c])
         k = rng.choice([2, 3, 5, 7, 9])
         text = (
-            "求下列極限。\n"
-            rf"(1)\({lim(c, rf'\frac{{{(poly(sp.expand((X - c) * (X - r))))}}}{{{poly(sp.expand((X - c) * (X - s)))}}}')}\)。 "
-            rf"(2)\({lim(c, rf'\frac{{{k}}}{{{poly(sp.expand((X - c) * (X - s)))}}}')}\)。"
+            ("求下列極限。\n" + (r"(1)\({}\)。 ").format(lim(c, rf'\frac{{{(poly(sp.expand((X - c) * (X - r))))}}}{{{poly(sp.expand((X - c) * (X - s)))}}}')) + (r"(2)\({}\)。").format(lim(c, rf'\frac{{{k}}}{{{poly(sp.expand((X - c) * (X - s)))}}}')))
         )
     value = sp.Rational(c - r, c - s)
     parts = [part("p1", "(1)", num(value)), part("p2", "(2)", "不存在", "limit_or_none")]
@@ -839,7 +830,7 @@ def gen_ex12(rng, source, original):
         # combined numerator: (x - t)(x - s) + second = (x - c)(x - u)
         u = rng.choice([v for v in range(-4, 5) if v != c])
         second_num = sp.expand((X - c) * (X - u) - (X - t) * (X - s))
-        text = rf"求 \({lim(c, rf'\left(\frac{{{poly(first_num)}}}{{{linear(1, -c)}}}+\frac{{{poly(second_num)}}}{{{poly(sp.expand((X - c) * (X - s)))}}}\right)')}\)。"
+        text = ((r"求 \({}\)。").format(lim(c, rf'\left(\frac{{{poly(first_num)}}}{{{linear(1, -c)}}}+\frac{{{poly(second_num)}}}{{{poly(sp.expand((X - c) * (X - s)))}}}\right)')))
     combined = sp.cancel(first_num / (X - c) + second_num / ((X - c) * (X - s)))
     value = sp.simplify(combined.subs(X, c))
     parts = [part("limit", "極限", num(value))]
@@ -865,7 +856,7 @@ def gen_pr13(rng, source, original):
         k1 = rng.choice([v for v in [-2, -1, 1, 2, 3] if c + v != 0])
         # choose k2 constant so numerator cancels (x-c): set second numerator constant
         k2 = sp.expand((c + k1) * (c - s))
-        text = rf"求 \({lim(c, rf'\left(\frac{{{linear(1, k1)}}}{{{linear(1, -c)}}}-\frac{{{num(-k2) if k2 < 0 else num(k2)}}}{{{poly(sp.expand((X - c) * (X - s)))}}}\right)')}\)。".replace(rf"-\frac{{{num(-k2) if k2 < 0 else num(k2)}}}", (rf"+\frac{{{num(-k2)}}}" if k2 < 0 else rf"-\frac{{{num(k2)}}}"))
+        text = ((r"求 \({}\)。").format(lim(c, rf'\left(\frac{{{linear(1, k1)}}}{{{linear(1, -c)}}}-\frac{{{num(-k2) if k2 < 0 else num(k2)}}}{{{poly(sp.expand((X - c) * (X - s)))}}}\right)'))).replace(rf"-\frac{{{num(-k2) if k2 < 0 else num(k2)}}}", (rf"+\frac{{{num(-k2)}}}" if k2 < 0 else rf"-\frac{{{num(k2)}}}"))
     expr = (X + k1) / (X - c) - k2 / ((X - c) * (X - s))
     combined = sp.cancel(expr)
     value = sp.simplify(combined.subs(X, c))
@@ -890,8 +881,7 @@ def gen_ex13(rng, source, original):
         b = rng.choice([-4, -3, -2, -1, 1, 2, 3])
         a = -(c**2 + b * c)
         text = (
-            rf"設a為實數，且極限 \({lim(c, rf'\frac{{{quadratic(1, b, 0)}+a}}{{{linear(1, -c)}}}')}\) 存在。" "\n"
-            "(1)求a的值。 (2)求此極限。"
+            ((r"設a為實數，且極限 \({}\) 存在。").format(lim(c, rf'\frac{{{quadratic(1, b, 0)}+a}}{{{linear(1, -c)}}}')) + "\n" + "(1)求a的值。 (2)求此極限。")
         )
     root = -b - c
     value = c - root
@@ -920,8 +910,7 @@ def gen_pr14(rng, source, original):
             k = -c**2 + c * rng.choice([-2, -1, 1, 2, 3])
             a = sp.Rational(-(c**2 + k), c)
         text = (
-            rf"設a為實數，且極限 \({lim(c, rf'\frac{{{quadratic(1, 0, k)}+ax}}{{{poly(sp.expand((X - c) * (X - s)))}}}')}\) 存在。" "\n"
-            "(1)求a的值。 (2)求此極限。"
+            ((r"設a為實數，且極限 \({}\) 存在。").format(lim(c, rf'\frac{{{quadratic(1, 0, k)}+ax}}{{{poly(sp.expand((X - c) * (X - s)))}}}')) + "\n" + "(1)求a的值。 (2)求此極限。")
         )
     numerator = X**2 + a * X + k
     root = sp.simplify(-k / c) if c != 0 else None
@@ -946,7 +935,7 @@ def gen_ex14(rng, source, original):
     else:
         c = rng.choice([-3, -2, -1, 1, 2, 3])
         L = rng.choice([-5, -4, -2, 1, 3, 4, 5, 6, 7])
-        text = rf"已知 \({lim(c, rf'\frac{{x^{{2}}+ax+b}}{{{linear(1, -c)}}}')}={L}\)，求實數 \(a,\ b\) 的值。"
+        text = ((r"已知 \({}={}\)，求實數 \(a,\ b\) 的值。").format(lim(c, rf'\frac{{x^{{2}}+ax+b}}{{{linear(1, -c)}}}'), L))
     k = c - L
     a = -(c + k)
     b = c * k
@@ -978,7 +967,7 @@ def gen_pr15(rng, source, original):
             b = -1
             a = rng.choice([v for v in range(-4, 6) if v != c])
             L = sp.Rational(c + sp.Rational(2, c), c - a)
-        text = rf"已知 \({lim(c, rf'\frac{{{quadratic(1, 0, -2)}+bx}}{{\left({linear(1, -c)}\right)\left(x-a\right)}}')}={num(L)}\)，求實數 \(a,\ b\) 的值。"
+        text = ((r"已知 \({}={}\)，求實數 \(a,\ b\) 的值。").format(lim(c, rf'\frac{{{quadratic(1, 0, -2)}+bx}}{{\left({linear(1, -c)}\right)\left(x-a\right)}}'), num(L)))
     parts = [part("a", "a", num(a)), part("b", "b", num(b))]
     solution = (
         rf"分母在 \(x={c}\) 為 0，分子在 \(x={c}\) 必須為 0：\(({c})^2+({c})b-2=0\)，得 \(b={num(b)}\)。" "\n"
@@ -1003,12 +992,11 @@ def gen_ex15(rng, source, original):
         power = rng.choice([1, 2, 3])
         trig = rng.choice(["sin", "cos"])
         factor = "x" if power == 1 else f"x^{{{power}}}"
-        text = rf"已知 \(x\ne 0\)，不等式 \(-1\le \{trig} \frac{{1}}{{x}}\le 1\) 恆成立，求 \({lim(0, factor + chr(92) + trig + r'\frac{1}{x}')}\)。"
+        text = ((r"已知 \(x\ne 0\)，不等式 \(-1\le \{} \frac{{1}}{{x}}\le 1\) 恆成立，求 \({}\)。").format(trig, lim(0, factor + chr(92) + trig + r'\frac{1}{x}')))
     factor = "|x|" if power == 1 else rf"|x|^{{{power}}}"
     parts = [part("limit", "極限", "0")]
     solution = (
-        rf"由 \(-1\le \{trig}\frac{{1}}{{x}}\le 1\)，得 \(-{factor}\le x{'' if power == 1 else '^{' + str(power) + '}'}{'\\' + trig}\frac{{1}}{{x}}\le {factor}\)。" "\n"
-        rf"\({lim(0, '-' + factor)}=0\)，\({lim(0, factor)}=0\)，由夾擠定理，所求極限為 0。"
+        ((r"由 \(-1\le \{}\frac{{1}}{{x}}\le 1\)，得 \(-{}\le x{}{}\frac{{1}}{{x}}\le {}\)。").format(trig, factor, '' if power == 1 else '^{' + str(power) + '}', '\\' + trig, factor) + "\n" + (r"\({}=0\)，\({}=0\)，由夾擠定理，所求極限為 0。").format(lim(0, '-' + factor), lim(0, factor)))
     )
     return text, parts, [
         rf"\(\{trig}\frac{{1}}{{x}}\) 的值介於 \(-1\) 與 1 之間。",
@@ -1024,7 +1012,7 @@ def gen_pr16(rng, source, original):
     else:
         power = rng.choice([2, 3, 4])
         trig = rng.choice(["sin", "cos"])
-        text = rf"已知 \(x\ne 0\)，不等式 \(-1\le \{trig} \frac{{1}}{{x}}\le 1\) 恆成立，求 \({lim(0, f'x^{{{power}}}' + chr(92) + trig + r' \frac{1}{x}')}\)。"
+        text = ((r"已知 \(x\ne 0\)，不等式 \(-1\le \{} \frac{{1}}{{x}}\le 1\) 恆成立，求 \({}\)。").format(trig, lim(0, f'x^{{{power}}}' + chr(92) + trig + r' \frac{1}{x}')))
     parts = [part("limit", "極限", "0")]
     solution = (
         rf"\(-|x|^{{{power}}}\le x^{{{power}}}\{trig}\frac{{1}}{{x}}\le |x|^{{{power}}}\)。兩側在 \(x\to 0\) 時都趨近 0，由夾擠定理，極限為 0。"
@@ -1202,8 +1190,7 @@ def gen_tf3(rng, source, original):
         says_missing = rng.random() < 0.5
         word = "不存在" if says_missing else "存在"
         text = (
-            "下列敘述對的打「○」，錯的打「×」。\n"
-            rf"極限 \({lim(c, rf'\frac{{{quadratic(1, 0, -c * c)}}}{{{linear(1, -c)}}}')}\) {word}。"
+            ("下列敘述對的打「○」，錯的打「×」。\n" + (r"極限 \({}\) {}。").format(lim(c, rf'\frac{{{quadratic(1, 0, -c * c)}}}{{{linear(1, -c)}}}'), word))
         )
     answer = "×" if says_missing else "○"
     return text, tf_part(answer), [
@@ -1221,8 +1208,7 @@ def gen_tf4(rng, source, original):
         c = rng.choice([-2, -1, 0, 1, 2, 3])
         v = rng.choice([-4, -1, 2, 3, 5, 6])
         text = (
-            "下列敘述對的打「○」，錯的打「×」。\n"
-            rf"若多項式函數 \(f\left(x\right)\) 滿足 \(f\left({c}\right)={v}\)，則 \({lim(c, r'f\left(x\right)')}={v}\)。"
+            ("下列敘述對的打「○」，錯的打「×」。\n" + (r"若多項式函數 \(f\left(x\right)\) 滿足 \(f\left({}\right)={}\)，則 \({}={}\)。").format(c, v, lim(c, r'f\left(x\right)'), v))
         )
     return text, tf_part("○"), [
         "多項式函數在每一點都連續。",
@@ -1403,11 +1389,7 @@ def gen_basic8(rng, source, original):
             (1, 1 / (X - 1) - (5 * X - 2) / (X**3 - 1)),
         ]
         text = (
-            "求下列極限。\n"
-            rf"(1) \({lim(c, rf'\frac{{{poly(sp.expand((X - c) * (X - r)))}}}{{{poly(sp.expand((X - c) * (X - s)))}}}')}\)。" "\n"
-            rf"(2) \({lim(2, r'\frac{x-1}{x^{2}+x-6}')}\)。" "\n"
-            rf"(3) \({lim(3, r'\left(\frac{x-4}{x-3}+\frac{2}{x^{2}-4x+3}\right)')}\)。" "\n"
-            rf"(4) \({lim(1, r'\left(\frac{1}{x-1}-\frac{5x-2}{x^{3}-1}\right)')}\)。"
+            ("求下列極限。\n" + (r"(1) \({}\)。").format(lim(c, rf'\frac{{{poly(sp.expand((X - c) * (X - r)))}}}{{{poly(sp.expand((X - c) * (X - s)))}}}')) + "\n" + (r"(2) \({}\)。").format(lim(2, r'\frac{x-1}{x^{2}+x-6}')) + "\n" + (r"(3) \({}\)。").format(lim(3, r'\left(\frac{x-4}{x-3}+\frac{2}{x^{2}-4x+3}\right)')) + "\n" + (r"(4) \({}\)。").format(lim(1, r'\left(\frac{1}{x-1}-\frac{5x-2}{x^{3}-1}\right)')))
         )
     values = []
     for index, (p, e) in enumerate(items):
@@ -1440,8 +1422,7 @@ def gen_basic9(rng, source, original):
         c = rng.choice([-4, -3, -2, -1, 1, 2, 3])
         b = rng.choice([-3, -2, -1, 1, 2, 4])
         text = (
-            rf"設a為實數，且極限 \({lim(c, rf'\frac{{{quadratic(1, b, 0)}+a}}{{{linear(1, -c)}}}')}\) 存在。" "\n"
-            "(1) 求a的值。" "\n" "(2) 求此極限。"
+            ((r"設a為實數，且極限 \({}\) 存在。").format(lim(c, rf'\frac{{{quadratic(1, b, 0)}+a}}{{{linear(1, -c)}}}')) + "\n" + "(1) 求a的值。" + "\n" + "(2) 求此極限。")
         )
     a = -(c**2 + b * c)
     root = -b - c
@@ -1466,12 +1447,7 @@ def gen_adv13(rng, source, original):
         c = rng.choice([-2, -1, 1, 2, 3])
         L = rng.choice([2, 3, 4, 5, 6, -3])
         text = (
-            rf"已知多項式 \(f\left(x\right)\) 滿足 \({lim(c, r'f\left(x\right)')}={L}\)，選出所有正確的選項。" "\n"
-            rf"(1) \({lim(c, rf'\left(f\left(x\right)+\frac{{{linear(1, -c)}}}{{x}}\right)')}={L}\)" "\n"
-            rf"(2) \({lim(c, r'\frac{f\left(x\right)}{2}')}={L}\)" "\n"
-            rf"(3) \(f\left({c}\right)={L}\)" "\n"
-            rf"(4) \({lim(c, rf'\frac{{f\left(x\right)}}{{{linear(1, -c)}}}')}={L}\)" "\n"
-            rf"(5) \({lim(c, r'\left(xf\left(x\right)\right)')}={num(L * c)}\)。"
+            ((r"已知多項式 \(f\left(x\right)\) 滿足 \({}={}\)，選出所有正確的選項。").format(lim(c, r'f\left(x\right)'), L) + "\n" + (r"(1) \({}={}\)").format(lim(c, rf'\left(f\left(x\right)+\frac{{{linear(1, -c)}}}{{x}}\right)'), L) + "\n" + (r"(2) \({}={}\)").format(lim(c, r'\frac{f\left(x\right)}{2}'), L) + "\n" + (r"(3) \(f\left({}\right)={}\)").format(c, L) + "\n" + (r"(4) \({}={}\)").format(lim(c, rf'\frac{{f\left(x\right)}}{{{linear(1, -c)}}}'), L) + "\n" + (r"(5) \({}={}\)。").format(lim(c, r'\left(xf\left(x\right)\right)'), num(L * c)))
         )
     statements = [
         rf"\(\lim_{{x\to {c}}}\left(f(x)+\frac{{{linear(1, -c)}}}{{x}}\right)={L}\)",
@@ -1506,7 +1482,7 @@ def gen_adv14(rng, source, original):
     else:
         c = rng.choice([-3, -2, -1, 1, 2, 3])
         L = rng.choice([v for v in [-4, -2, -1, 1, 2, 3, 4] if True])
-        text = rf"已知 \({lim(c, rf'\frac{{{quadratic(1, 0, -c * c)}}}{{x^{{2}}+ax+b}}')}={num(L)}\)，求實數 \(a,\ b\) 的值。"
+        text = ((r"已知 \({}={}\)，求實數 \(a,\ b\) 的值。").format(lim(c, rf'\frac{{{quadratic(1, 0, -c * c)}}}{{x^{{2}}+ax+b}}'), num(L)))
     # numerator (x-c)(x+c); denominator must be (x-c)(x-r)/? with limit (c + c)/(c - r) = L
     # (x^2 - c^2)/((x - c)(x - r)) -> 2c/(c - r) = L => c - r = 2c/L => r = c - 2c/L
     r = sp.nsimplify(c - sp.Rational(2 * c, L))
@@ -1536,7 +1512,7 @@ def gen_adv15(rng, source, original):
         q = rng.choice([v for v in [1, 2, 3, 4] if v > p])
         L1 = rng.choice([-3, -2, -1, 1, 2, 3])
         L2 = rng.choice([v for v in [-3, -2, -1, 1, 2, 4] if (v > 0) == (L1 > 0)])
-        text = rf"已知三次多項式 \(f\left(x\right)\) 滿足 \({lim(p, rf'\frac{{f\left(x\right)}}{{{linear(1, -p)}}}')}={L1},\ {lim(q, rf'\frac{{f\left(x\right)}}{{{linear(1, -q)}}}')}={L2}\)，求 \(f\left(x\right)\)。"
+        text = ((r"已知三次多項式 \(f\left(x\right)\) 滿足 \({}={},\ {}={}\)，求 \(f\left(x\right)\)。").format(lim(p, rf'\frac{{f\left(x\right)}}{{{linear(1, -p)}}}'), L1, lim(q, rf'\frac{{f\left(x\right)}}{{{linear(1, -q)}}}'), L2))
     # f(x) = k (x-p)(x-q)(x-r)
     # limit at p: k (p-q)(p-r) = L1 ; at q: k (q-p)(q-r) = L2
     k, r = sp.symbols("k r")
@@ -1565,18 +1541,14 @@ def gen_adv16(rng, source, original):
         c1 = rng.choice([1, 2, 3, 4])
         c2 = rng.choice([-4, -3, -2, -1])
         text = (
-            "求下列極限。\n"
-            rf"(1) \({lim(c1, rf'\frac{{\left|x\right|-x}}{{\left|x\right|-{c1}}}')}\)。" "\n"
-            rf"(2) \({lim(c2, rf'\frac{{{poly(sp.expand((X - c2) * (X + c2 - 1 - 2 * c2 + c2)))}}}{{\left|x\right|-{abs(c2)}}}')}\)。"
+            ("求下列極限。\n" + (r"(1) \({}\)。").format(lim(c1, rf'\frac{{\left|x\right|-x}}{{\left|x\right|-{c1}}}')) + "\n" + (r"(2) \({}\)。").format(lim(c2, rf'\frac{{{poly(sp.expand((X - c2) * (X + c2 - 1 - 2 * c2 + c2)))}}}{{\left|x\right|-{abs(c2)}}}')))
         )
     if original:
         second_num = X**2 - X - 2
     else:
         second_num = sp.expand((X - c2) * (X - (1 - c2)))
         text = (
-            "求下列極限。\n"
-            rf"(1) \({lim(c1, rf'\frac{{\left|x\right|-x}}{{\left|x\right|-{c1}}}')}\)。" "\n"
-            rf"(2) \({lim(c2, rf'\frac{{{poly(second_num)}}}{{\left|x\right|-{abs(c2)}}}')}\)。"
+            ("求下列極限。\n" + (r"(1) \({}\)。").format(lim(c1, rf'\frac{{\left|x\right|-x}}{{\left|x\right|-{c1}}}')) + "\n" + (r"(2) \({}\)。").format(lim(c2, rf'\frac{{{poly(second_num)}}}{{\left|x\right|-{abs(c2)}}}')))
         )
     first = sp.limit((sp.Abs(X) - X) / (sp.Abs(X) - c1), X, c1)
     second = sp.limit(second_num / (sp.Abs(X) - abs(c2)), X, c2)
@@ -1635,7 +1607,10 @@ def build(source, seed=0):
         return _build(source, seed)
     cache_key = (key, seed, source.get("problem_text"))
     if cache_key in _VARIANT_CACHE:
-        return dict(_VARIANT_CACHE[cache_key])
+        cached = dict(_VARIANT_CACHE[cache_key])
+        # The cached variant keeps the seed used to build it; report the requested seed.
+        cached["seed"] = seed
+        return cached
     used = {_signature(_build(source, 0))}
     chosen = None
     for previous in range(1, seed + 1):

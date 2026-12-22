@@ -22,7 +22,8 @@ SKILLS = frozenset(COVERAGE["skills"])
 SNAPSHOT = ROOT / COVERAGE["stage1_snapshot"]["path"]
 SOURCE_CHECKER = "elective_a1_u02_source_contract"
 DATABASE_NAME = "elective-a1-u02-candidate-runtime.sqlite"
-
+DOMAIN = "general_high.elective_a1_function_limits"
+PACKAGE_DIR = ROOT / "core/domain/promoted/elective_a1_u02_function_limits"
 
 def enabled():
     if not has_app_context() or not current_app.testing:
@@ -45,8 +46,42 @@ def enabled():
     )
 
 
+def released():
+    """Production availability requires the human-approved promotion record.
+
+    The promoted registry entry must name the approval and its package files
+    must match the installed package byte for byte.
+    """
+    if not has_app_context() or current_app.testing:
+        return False
+    if current_app.config.get("ELECTIVE_A1_U02_ISOLATED_CANDIDATE") is True:
+        return False
+    try:
+        from core.registry.promoted_capability_store import load_store
+
+        entry = (load_store().get("domains") or {}).get(DOMAIN)
+        if not isinstance(entry, dict) or entry.get("approved_by") != "admin":
+            return False
+        if entry.get("package_name") != PACKAGE_DIR.name:
+            return False
+        files = entry.get("package_files") or {}
+        if not files:
+            return False
+        for name, digest in files.items():
+            path = PACKAGE_DIR / name
+            if not path.is_file() or sha256(path.read_bytes()).hexdigest() != digest:
+                return False
+        return True
+    except (OSError, ValueError, TypeError):
+        return False
+
+
+def active():
+    return enabled() or released()
+
+
 def _verified_runtime():
-    if not has_app_context() or not enabled():
+    if not has_app_context() or not active():
         return None
     if "elective_a1_u02_runtime" in g:
         return g.elective_a1_u02_runtime
@@ -95,7 +130,7 @@ def _verified_runtime():
             "volume": COVERAGE["volume"],
             "unit": COVERAGE["chapter"],
             "isolated_elective_a1_u02_candidate": True,
-            "status": "isolated_not_released",
+            "status": "released" if released() else "isolated_not_released",
             "skills": _skills_for_ids(identity),
             "worksheet": _worksheet_for_ids(identity),
         }

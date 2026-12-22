@@ -1,0 +1,73 @@
+{
+  "skill_id": "gh_SqueezeTheorem",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 6,
+  "components": [
+    {
+      "component_id": "src_2102161",
+      "textbook_example_id": 2102161,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u01_ex12",
+      "domain_operation": "elective_a1_u01_ex12",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102161/generate.py"
+    },
+    {
+      "component_id": "src_2102163",
+      "textbook_example_id": 2102163,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u01_pr15",
+      "domain_operation": "elective_a1_u01_pr15",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102163/generate.py"
+    },
+    {
+      "component_id": "src_2102162",
+      "textbook_example_id": 2102162,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u01_ex13",
+      "domain_operation": "elective_a1_u01_ex13",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102162/generate.py"
+    },
+    {
+      "component_id": "src_2102164",
+      "textbook_example_id": 2102164,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u01_pr16",
+      "domain_operation": "elective_a1_u01_pr16",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102164/generate.py"
+    },
+    {
+      "component_id": "src_2102165",
+      "textbook_example_id": 2102165,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u01_pr17",
+      "domain_operation": "elective_a1_u01_pr17",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102165/generate.py"
+    },
+    {
+      "component_id": "src_2102166",
+      "textbook_example_id": 2102166,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u01_adv12",
+      "domain_operation": "elective_a1_u01_adv12",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102166/generate.py"
+    }
+  ]
+}
