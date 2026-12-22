@@ -11274,6 +11274,690 @@
           "problem_text_repair": "某科系宣稱該系新生男女錄取的比例相等。今檢定男女錄取的比例，並列出前三個步驟如下：\n①假設「男女錄取的比例相等」；\n②確立檢定統計量為「隨機抽取 \\(7\\) 名新生中女生的人數」；\n③設定顯著水準為0.05。\n回答下列問題。\n(1) 已知隨機變數X表示女生的人數，求拒絕域。\n(2) 若試驗的結果為 \\(7\\) 名新生中有 \\(1\\) 名女生，則是否拒絕「男女錄取的比例相等」的假設？"
         }
       }
+    },
+    {
+      "id": "elective_a_lower_u03_exact_docx_pdf_source_review_2026_12_23",
+      "docx_sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+      "pdf_sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c",
+      "require_docx_sha256": true,
+      "curriculum": "general",
+      "volume": "選修數學甲(下)",
+      "chapter": "單元3 複數與多項式方程式",
+      "verified_by": "dot_elective_a_lower_u03_docx_pdf_source_audit",
+      "verified_on": "2026-12-23",
+      "require_exact_visual_stem": true,
+      "regions": {},
+      "verified_stems": {
+        "隨堂練習1": {
+          "page": 2,
+          "stem_sha256": "ec782cb0d30cf41fd880f212311587beb62887c656fa65d5224cb4485273f211",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "由 x²=-a 得 x=±√a i。(1) ±√3i；(2) ±2i；(3) ±2√3i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": null
+        },
+        "例題1": {
+          "page": 3,
+          "stem_sha256": "4d768de2483b2f4d5c5ad5dda49fac30065e6a680fe9a59fe55361f058ce161d",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "按 a+bi 比較實部 a、虛部 b：(1)(1,-2)，(2)(4,0)，(3)(0,3)。",
+            "previous_sha256": "5f3faaff29770536ab6cc2b79c4f22ee38828022a2e496a59d0dbb9aeafad274",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習2": {
+          "page": 3,
+          "stem_sha256": "a75caa6a14070db519433fe8830966780ff643fb8a1b39302e41e25d96ed222f",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "按 a+bi 比較：(1)(√2,3)，(2)(0,-√5)，(3)(0,0)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題1"
+        },
+        "例題2": {
+          "page": 4,
+          "stem_sha256": "57036a7c1d47c0c780406d378e63c6ac9a4aa2016447cd184e7f57e5afcf45c9",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "實部 a-2=1，虛部 4=2b，所以 a=3、b=2。",
+            "previous_sha256": "58309297d4624719e291bf40c6ab3070f9970529b01077c8fbaff173a6c966ea",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習3": {
+          "page": 4,
+          "stem_sha256": "80940273c122efc0b9d3ba2cdd3fbdcdf6532cdda2b1e3c3dfdd90f1f2105de1",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "實部 a+b+4=0，虛部 a-2=0，所以 (a,b)=(2,-6)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題2"
+        },
+        "例題3": {
+          "page": 5,
+          "stem_sha256": "b9d92ded9b2e1e0cdcdba9b7bc13036e9007b6569d17c590431608d3b19bd7ca",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "同類實、虛部相加減；乘法利用 i²=-1。(1)8+i；(2)-2+7i；(3)27+11i。",
+            "previous_sha256": "75b94a354f88867bd4a70c6ecbc1d901a5ac4fedb7beddfe5bffd2eea9e3a613",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習4": {
+          "page": 5,
+          "stem_sha256": "d3db0afab82ac12b3557a94dabb3efdab01f2f84d7118e43060cc2070dc88a37",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "利用共軛：和4、差2√3i、積4+3=7。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題3"
+        },
+        "例題4": {
+          "page": 6,
+          "stem_sha256": "9fa01ca8230b08c593826f1dce1266126bc907275b239d5887a98b0125cd7306",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "i 的四次方為1，故 i,-1,-i,1,i,-1,-i,1；每四項和0，八項和0。",
+            "previous_sha256": "981f43c27730da6992f0ed687bd1c5f8f06925b155dbdd9d4d7d78bdb97607aa",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習5": {
+          "page": 6,
+          "stem_sha256": "700518135a7d0a211d289f4c217deb5e91db9c8fa1f831cb774ecd18ccbf297f",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "i 的冪以4為週期。(1)i^50=-1；(2)從 i^10 起四項和0，餘 i^14+i^15=-1-i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題4"
+        },
+        "例題5": {
+          "page": 7,
+          "stem_sha256": "1b26d151684becc62a7cba5aca01234a785d0b26fcc0e25f2e7eb0249d79d08a",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "分母乘共軛：(1)(3-4i)/25；(2)(1+3i)/2。",
+            "previous_sha256": "d294f7cf8424364aa526af365e8d2cce9a4eef445036bcd4d9bb0252af455aba",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習6": {
+          "page": 7,
+          "stem_sha256": "66cf9f90b333a5173f5012023deb12726b20463062acbab7f9d184a49c406ec6",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "(1)乘(-1-3i)/(-1-3i) 得(8-6i)/10=4/5-3i/5；(2)除以 i 等於乘 -i，得1-2i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題5"
+        },
+        "例題6": {
+          "page": 8,
+          "stem_sha256": "c9ae3103202dcaf6448e36822595674804f09ceabf01ad8ed64c3a909bfab47f",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "配方 (x-1)²=-4，故 x=1±2i。",
+            "previous_sha256": "456a262b5d83da2ca7a2c158d30243daade3843b2e1168b2ff8c8d2f0e1cec4e",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習7": {
+          "page": 8,
+          "stem_sha256": "aa09e2df648a1cfa5bc49f5d96432880d1fde18a7357ad3a42025c88f6e0183a",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "用二次公式：(1)x=(-1±√3i)/2；(2)x=(-1±i)/2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題6"
+        },
+        "例題7": {
+          "page": 9,
+          "stem_sha256": "3cf64e289a324e9894fdd2862444e257ba7ac2a7f3f067a62e0245522d6cb208",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "判別式 k²-36≥0，所以 k≤-6 或 k≥6。",
+            "previous_sha256": "5fc293004f1f163b85392a9c74185fe3c0b0d83f458bfc6afa315b56d73900a5",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習8": {
+          "page": 9,
+          "stem_sha256": "6f12c6fe891458c5cc140f2ee6416c5e05c7f51e5f6fc44b897062fb0446e782",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "兩共軛虛根需判別式9+4k<0，故 k<-9/4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題7"
+        },
+        "例題8": {
+          "page": 10,
+          "stem_sha256": "0bcda321b816fd175c6fa6ecc998894eef6b6642a43379cdfb7fa2facd1e6fdd",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "根和 s=-2、根積 p=5/2。平方和 s²-2p=-1；倒數和 s/p=-4/5；立方和 s³-3ps=7。",
+            "previous_sha256": "c5c6a8b389f927e4c1e736c2f1c1d4aa9fc35742ad6f9d40ca2eb2b422d83974",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習9": {
+          "page": 10,
+          "stem_sha256": "7e01992d765f585f21526fa13da45ebd7057e708905baa786819088a3729c24a",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "根和 s=4、根積 p=7。平方和=2；比值和=(s²-2p)/p=2/7；立方和=s³-3ps=-20。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題8"
+        },
+        "例題9": {
+          "page": 11,
+          "stem_sha256": "348709535da66150d65ab9c2857538c5ea6b54395cff9dc40bb5d032c32b3b4b",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "代 x=1 得 a=2。因式分解 (x-1)(x²-2)=0，根為 1、±√2。",
+            "previous_sha256": "429cace3b0069d0d0346317507f78a40256c57fde678075ec1430e3e15b7d6fe",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習10": {
+          "page": 12,
+          "stem_sha256": "dbb3e3d22ef869764f900a01bb25d7d91c054a4734b2ec7ea9c4264506b03145",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "代 x=-1 得 a=3。分解 (x+1)(x²+3)=0，根為 -1、±√3i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題9"
+        },
+        "隨堂練習11": {
+          "page": 13,
+          "stem_sha256": "adb54f1f5a69a82e910bc7a5d2ea5d50d5229fecb9caba413fc012fdcb8a8900",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "零積性質得 x=1、-1（重根）、(-1±√13)/2。相異根4個，按重數計5個。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": null
+        },
+        "例題10": {
+          "page": 14,
+          "stem_sha256": "a4a93940ecdfd0eedd540a90b7b6e3ea1ffdfd1c0efc955e7e732e7a50c55f7c",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "共軛根1±3i，因式 x²-2x+10；除式得 x²-x-6=(x-3)(x+2)。展開 a=2、b=-60；根1±3i、3、-2。",
+            "previous_sha256": "093af38f7a4441ecf3399f14623e0a7eed92794d2ea58c2049597d093ee62f38",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習12": {
+          "page": 15,
+          "stem_sha256": "e1c3bda4425d8ae5bf833d8618332c2907983028e340c6c63e0502a29ca0d469",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "由共軛根2±i 可除以 x²-4x+5，商 x²-x-1。根2±i、(1±√5)/2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題10"
+        },
+        "例題11": {
+          "page": 16,
+          "stem_sha256": "a0026597968599841b48f50a41ae6f2c3ce1a01b208cc9af3e96af9a4649bb7c",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "三次實係數一對共軛，a=b=1；韋達根和=-1，第三根-3。展開(x²-2x+2)(x+3)，c=-4、d=6。",
+            "previous_sha256": "539e6d2e097d09bb4a3fd068fde3892af04d08c662af950f617f33706a730293",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習13": {
+          "page": 17,
+          "stem_sha256": "07981c74e287cac0f9f926ff653b5c36a1ca3d23aba40acfc2e230cb63e515d4",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "一對共軛迫使 a=2,b=-1。根和5，第三根1，所有根2±i、1。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題11"
+        },
+        "例題12": {
+          "page": 17,
+          "stem_sha256": "6a1a15e252bfb19f0db78df3872c7eca5c2a7726f9ae27c259c9713b9f0c70ba",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "選(1)(4)。奇次必有實根；三實根可能，(2)錯；f(x)=-x³ 時 xf(x)=-x⁴ 不可能=3，(3)錯；(4)若同時兩對共軛將至少四根。",
+            "previous_sha256": "3d549d90ae62b4272c6df84e83103d297b8ed70a8511a5470977e384f9b3abb5",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習14": {
+          "page": 18,
+          "stem_sha256": "0f77ef5c71d1179e7688d6668b879fdd247ff0515bb42a114e2133ed38f99569",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "選(1)(4)。實係數奇次多項式與減4後仍為奇次，均必有實根；不必有虛根。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題12"
+        },
+        "例題13": {
+          "page": 19,
+          "stem_sha256": "45bc8fa2d5a52fd3a23a73f5ff82b0a43b1180038e00f1ec0f75d57b001a43da",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "代整數檢查符號。f(-3)<0、f(-2)>0；f(0)>0、f(1)<0；f(2)<0、f(3)>0。三實根分別在(-3,-2)、(0,1)、(2,3)。",
+            "previous_sha256": "3ee42c1e1d7f8bb0666f310258b72716656434dfc2ddaf231eabdc5ff6ddbc19",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習15": {
+          "page": 20,
+          "stem_sha256": "dc8b804159275da31f6089352d602d435722a388a19b674cf8d67d4478a8c110",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "代入 -2,-1,0,1,2，符號依序 −,+,−,−,+，故根位於(-2,-1)、(-1,0)、(1,2)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題13"
+        },
+        "例題14": {
+          "page": 20,
+          "stem_sha256": "6d5aca7edc0ea5ea0ddacba7253af03d428b3e3bb5f4432e42e62298e45bc5c6",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "勘根定理及整數根限制，根分別1、2、3。展開(x-1)(x-2)(x-3)=x³-6x²+11x-6，故 a=-6,b=11,c=-6。",
+            "previous_sha256": "124b3e62378e92775365e0340c2a9ab344868f09625a7df27bb5722cc534c54c",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習16": {
+          "page": 20,
+          "stem_sha256": "66c4996fae22ac93ae2cc39b1e4a5377c26ef582bca95e49540a4ddd18424eca",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "一根 -1，由 √2、√5 間異號及整數根得另一根2。根積6，第三根-3；根和-2得a=2，成對積和-5得b=-5。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題14"
+        },
+        "例題15": {
+          "page": 21,
+          "stem_sha256": "aaca24a715361e12e36a3c5457a7d31ec7eb806b1c2d37e7bf0315ebee92201f",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "導數3(x-3)(x+1)，極大值 k+5（x=-1），極小值 k-27（x=3）；三相異實根須 k+5>0 且 k-27<0，故 -5<k<27。",
+            "previous_sha256": "e88210d0e205cac261bba7ca9cc8f3ed8d46e4d66038e1feeb528ff1d2086cf2",
+            "require_pdf_sha256": true
+          }
+        },
+        "隨堂練習17": {
+          "page": 22,
+          "stem_sha256": "ea8323038fe731e9465e496bdb05b4b0f70055039aa011f2d399b3bd5285d064",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "分解(x-1)²(x-4)=0。相異實根2個（1與4），按重數計則3個。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題15",
+          "problem_text_repair": "求三次方程式 \\(x ^ { 3 } -6x ^ { 2 } +9x-4=0\\) 的相異實根個數。"
+        },
+        "例題16": {
+          "page": 24,
+          "stem_sha256": "0e82180ce0d93cf8def0be8543ac01cb45ae37769f560508244b716a9430420f",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_NewtonsMethod",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "牛頓法 a_{n+1}=a_n-(a_n³+4a_n-8)/(3a_n²+4)。a1=2 起，收斂至1.364655...；f(1.3646)<0<f(1.3647)，依教材取下界到第四位1.3646。",
+            "previous_sha256": "5b45b0573379f7075dd5fcc335ac8702ca7d10ca3cb6c695865d4bfc0122383b",
+            "require_pdf_sha256": true
+          },
+          "problem_text_repair": "試以牛頓法求方程式 \\(x ^ { 3 } +4x-8=0\\) 實根的近似值，並準確到小數點以下第四位（依教材取至指定位數，不四捨五入）。"
+        },
+        "隨堂練習18": {
+          "page": 24,
+          "stem_sha256": "67cc696469c014dbc2de90f4a9b8926986e95887f4b5730e737142de5186bbc2",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_NewtonsMethod",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "牛頓法 a_{n+1}=(2a_n+2/a_n²)/3，收斂到 ∛2=1.259921...。依同例題取下界到第三位1.259。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          },
+          "reviewed_linked_example": "例題16",
+          "problem_text_repair": "試以牛頓法求方程式 \\(x ^ { 3 } -2=0\\) 實根的近似值，並準確到小數點以下第三位（依教材取至指定位數，不四捨五入）。"
+        },
+        "3習題 觀念澄清1": {
+          "page": 25,
+          "stem_sha256": "494b1a9ffc36f927d869d02dd98c3b008b3fad71ffcffc91dcd9f535b6c28ff7",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "○。17除以4餘1，所以 i^17=i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 觀念澄清2": {
+          "page": 25,
+          "stem_sha256": "dd3d583b55673434353772c65c0289093b5bfacec6c8245d2a0838e603e27575",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "×。√(-3)√(-5)=√3i√5i=-√15。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 觀念澄清3": {
+          "page": 25,
+          "stem_sha256": "9a074d6858f5a3a12eb9743dd534d8e0480f07aabe19c2e56ac8890c8ffaf1b2",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "×。根和=-2，根積=2，不相等。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 觀念澄清4": {
+          "page": 25,
+          "stem_sha256": "ebc73860ad7d0c1826aa3ea393b22b3e738a8c6d25d5badac1ee3e6310bdd815",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "×。共軛根是2-i，而非-2+i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 觀念澄清5": {
+          "page": 25,
+          "stem_sha256": "3a213e02a401aba5e99941b993c1364c1e609db2e8166d75a5bcc5c728fef6e9",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "×。勘根定理只保證至少一根，可能有三根；不能推出恰一根。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題1": {
+          "page": 25,
+          "stem_sha256": "19c799b6ba40acbb6645c6c77ab3fe19036b9187f3752b723fddba791ad33a6a",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "實部3a+2b=17、虛部2a-2b=-2，解得 a=3,b=4。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題2": {
+          "page": 25,
+          "stem_sha256": "32a6bdbe10150010d2c721391d56291ff5a8f040d7bde289e574631653da0552",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "(1)5-8i；(2)乘共軛得(1-3i)/2；(3)i³=-i、i⁶=-1，原式(1-i)i=1+i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題3": {
+          "page": 25,
+          "stem_sha256": "c06c687a4d3c368cd033e2932fd92b5961479b8834a516b099a0f18a09ade11d",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "(1)x=±√7i；(2)(x-1)²=-3，x=1±√3i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題4": {
+          "page": 25,
+          "stem_sha256": "bf8837d61fc1168baf3c0ca3c62fcf9e98e4e8af0d5051a62e68e91d3ec3f199",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "判別式(k-1)²-4k²=-3k²-2k+1≥0，因式分解得 -1≤k≤1/3。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題5": {
+          "page": 26,
+          "stem_sha256": "1df8ba11281bdeb8971af12bbdda641c65163efb56b6b7219efac1eebd19bfc5",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfQuadraticEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "根和-8、根積1。(1)64-2=62；(2)(α³+β³)/(αβ)=-512+24=-488。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題6": {
+          "page": 26,
+          "stem_sha256": "eb54e354490d16afd86e280d32134b34989228048a1bf00c4937b4116779f37e",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "分解(x+3)(x²+1)=0。選(3)(4)即 i、-i。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題7": {
+          "page": 26,
+          "stem_sha256": "65e32bc12942baf67c3986d5fb0c6ecbecf6d36c3f23d6eaf3cb283da6c97542",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "分解(x²-2x+10)(x-3)(x+2)=0，根1±3i、3、-2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題8": {
+          "page": 26,
+          "stem_sha256": "2476eeda5a5563b17d5a57a4b174a5222db587a9cca3ff978cd3bdcd8f37f383",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "實係數共軛性迫使 a=1,b=-1；根和8，第三根6。根1±i、6。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題9": {
+          "page": 27,
+          "stem_sha256": "594975fe1742cafb7f3602fcb8d3be2f526dbb51ccc63abafd073741f1182cbb",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "f(-2)>0、f(-1)<0、f(0)>0、f(2)>0、f(3)<0，根位於(-2,-1)、(-1,0)、(2,3)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題10": {
+          "page": 27,
+          "stem_sha256": "42457d41d75bb41fa5d709bec2fe660aa0092d08ce5785adf3457cf7fb1c7736",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_IntermediateValueTheoremForRoots",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "三個相鄰區間各至少一實根；四次實係數虛根成對，不能恰一虛根，故四實根，選(1)。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 基礎題11": {
+          "page": 27,
+          "stem_sha256": "15b47d7fee4ca80fa3e0b1d25c7acc0986f62ebe453a0c4598729be7528f9aa9",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "(1)導數 -3x²-2<0，嚴格遞減且奇次，恰一實根。(2)極大 k+16、極小 k-16；有虛根需 k<-16 或 k>16，等號重根皆實。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 進階題12": {
+          "page": 28,
+          "stem_sha256": "04afb23b6b0d412c8a36025b0f5eaa98486eaa3c815efb4d1be9e4a6ad1d63e0",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "共軛複數的實部(a-3)/2=6、虛部(a+3)/2=b，所以 a=15,b=9。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 進階題13": {
+          "page": 28,
+          "stem_sha256": "7dba3b1e0aa54604afa065f5a051e7ceb460f8d557169467ffc02b59df3917fd",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_ComplexNumbers",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "實部 a²-b²=8、虛部2ab=6。a,b同號；a²=9,b²=1，故(a,b)=(3,1)或(-3,-1)，不可混搭。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 進階題14": {
+          "page": 28,
+          "stem_sha256": "61164bb1fed6cab27b465537294c2683841c511f21b657d6265ce58a8517e163",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "(1)(2)(3)(4)皆正確。1±i成對，剩一實根；因式 x²-2x+2。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        },
+        "3習題 進階題15": {
+          "page": 28,
+          "stem_sha256": "69efc7e51a0e8932b4c9986ecdb0d9d357badee56ea54f255f1ae4894f920775",
+          "why": "依 DOCX/PDF 原題逐題核對、教材例題順序與獨立數學驗算，不以 Gate READY 取代教材核對。",
+          "skill_id": "gh_RootsOfNthDegreeEquations",
+          "classification_reason": "以實際求解方法分類，複數運算、二次根、多項式根、勘根法、牛頓法分開。",
+          "detailed_solution_repair": {
+            "text": "體積 x(6-2x)(4-2x)=8，0<x<2。化為(x-1)(x²-4x+2)=0，根1、2±√2；捨去2+√2，故邊長1或2-√2公尺。",
+            "previous_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "require_pdf_sha256": true
+          }
+        }
+      }
     }
   ]
 }

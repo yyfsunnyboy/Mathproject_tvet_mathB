@@ -310,8 +310,8 @@ def _multi_part_keys(ctx: HandwritingCheckContext) -> list[str]:
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     parts = contract.get("parts")
     keys: list[str] = []
-    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_")) or contract.get("checker_key") in {
-        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker",
+    elective_u04 = str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_", "elective_a2_u03_")) or contract.get("checker_key") in {
+        "elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker", "elective_a2_u03_source_contract", "elective_a2_u03_verified_answer_checker",
     }
     if isinstance(parts, list):
         for part in parts:
@@ -1506,7 +1506,7 @@ def _elective_a2_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     Never infer a missing cell or borrow an answer from the expected solution.
     """
     import json
-    if not str(ctx.problem_type_id or "").startswith(("elective_a2_u01_", "elective_a2_u02_")) or not keys:
+    if not str(ctx.problem_type_id or "").startswith(("elective_a2_u01_", "elective_a2_u02_", "elective_a2_u03_")) or not keys:
         return None
     if isinstance(value, str) and value.strip().startswith("{"):
         try:
@@ -1612,9 +1612,9 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     """
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     elective = (
-        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_"))
-        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker"}
-        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker"}
+        str(ctx.problem_type_id or "").startswith(("elective_a1_u04_", "elective_a1_u05_", "elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_", "elective_a2_u03_"))
+        or contract.get("checker_key") in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker", "elective_a2_u03_source_contract", "elective_a2_u03_verified_answer_checker"}
+        or ctx.checker in {"elective_a1_u04_source_contract", "elective_a1_u04_verified_answer_checker", "elective_a1_u05_source_contract", "elective_a1_u05_verified_answer_checker", "elective_a1_u06_source_contract", "elective_a1_u06_verified_answer_checker", "elective_a2_u01_source_contract", "elective_a2_u01_verified_answer_checker", "elective_a2_u02_source_contract", "elective_a2_u02_verified_answer_checker", "elective_a2_u03_source_contract", "elective_a2_u03_verified_answer_checker"}
     )
     if not elective or not keys:
         return None
@@ -1637,7 +1637,7 @@ def _elective_a1_u04_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     if not text.strip():
         return None
     labels = {str(part.get("key")): str(part.get("label") or "") for part in parts}
-    if str(ctx.problem_type_id or "").startswith(("elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_")):
+    if str(ctx.problem_type_id or "").startswith(("elective_a1_u06_", "elective_a2_u01_", "elective_a2_u02_", "elective_a2_u03_")):
         labels = {key: _elective_a1_u01_plain(label) for key, label in labels.items()}
     checkers = {str(part.get("key")): str(part.get("checker") or "") for part in parts}
     mapped = dict.fromkeys(keys, "")

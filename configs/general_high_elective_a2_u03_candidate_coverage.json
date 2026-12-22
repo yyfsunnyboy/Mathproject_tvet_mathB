@@ -1,0 +1,1709 @@
+{
+  "schema": "elective_a2_u03_candidate_coverage.v1",
+  "status": "candidate_unpublished",
+  "runtime_enabled": false,
+  "human_review": "not_approved",
+  "curriculum": "general",
+  "publisher": "龍騰",
+  "volume": "選修數學甲(下)",
+  "chapter": "單元3 複數與多項式方程式",
+  "section": "3.複數與多項式方程式",
+  "stage1_snapshot": {
+    "path": "core/domain/promoted/elective_a2_u03_complex_polynomial_roots/verified-stage1.json",
+    "sha256": "7714137090cc93f9095e640041d25cdc10d920011cd7bff4dddef28f3433c938",
+    "row_count": 54,
+    "figure_count": 0,
+    "solution_figure_count": 0
+  },
+  "source": {
+    "docx_sha256": "20e185ddcda7bc217e2632f1c63f61c8fc02e975a84dc1d079f2e34960c355d1",
+    "pdf_sha256": "80cb3aa6cb204f8ea225ea349287dde608c25d1b1362b9361aa0a039650abb8c"
+  },
+  "source_composition": {
+    "in_class_practice": 18,
+    "textbook_example": 16,
+    "chapter_exercise": 5,
+    "basic_exercise": 11,
+    "advanced_exercise": 4
+  },
+  "skill_names": {
+    "gh_ComplexNumbers": "複數",
+    "gh_RootsOfQuadraticEquations": "二次方程式的根",
+    "gh_RootsOfNthDegreeEquations": "實係數多項式方程式的根",
+    "gh_IntermediateValueTheoremForRoots": "勘根定理",
+    "gh_NewtonsMethod": "牛頓法"
+  },
+  "skills": {
+    "gh_ComplexNumbers": {
+      "basic": {
+        "elective_a2_u03_imaginary_square_root": {
+          "examples": [
+            2102494
+          ],
+          "operation": "elective_a2_u03_imaginary_square_root",
+          "source_order": 1,
+          "description": "負數平方根與 i",
+          "source_keys": [
+            "pr1"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_001_001"
+          ]
+        },
+        "elective_a2_u03_complex_real_imaginary": {
+          "examples": [
+            2102489,
+            2102495
+          ],
+          "operation": "elective_a2_u03_complex_real_imaginary",
+          "source_order": 2,
+          "description": "實部與虛部",
+          "source_keys": [
+            "ex1",
+            "pr2"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_001_002",
+            "general_elective_math_a_lower_section_in_class_practice_002_003"
+          ]
+        },
+        "elective_a2_u03_complex_equality": {
+          "examples": [
+            2102490,
+            2102496
+          ],
+          "operation": "elective_a2_u03_complex_equality",
+          "source_order": 4,
+          "description": "複數相等與實虛部比較",
+          "source_keys": [
+            "ex2",
+            "pr3"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_002_004",
+            "general_elective_math_a_lower_section_in_class_practice_003_005"
+          ]
+        },
+        "elective_a2_u03_complex_arithmetic": {
+          "examples": [
+            2102491,
+            2102497
+          ],
+          "operation": "elective_a2_u03_complex_arithmetic",
+          "source_order": 6,
+          "description": "複數加減乘",
+          "source_keys": [
+            "ex3",
+            "pr4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_003_006",
+            "general_elective_math_a_lower_section_in_class_practice_004_007"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u03_imaginary_power_sequence": {
+          "examples": [
+            2102492
+          ],
+          "operation": "elective_a2_u03_imaginary_power_sequence",
+          "source_order": 8,
+          "description": "i 的週期與和：逐項",
+          "source_keys": [
+            "ex4"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_004_008"
+          ]
+        },
+        "elective_a2_u03_imaginary_power_sum": {
+          "examples": [
+            2102498
+          ],
+          "operation": "elective_a2_u03_imaginary_power_sum",
+          "source_order": 9,
+          "description": "大次方與週期和",
+          "source_keys": [
+            "pr5"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_005_009"
+          ]
+        },
+        "elective_a2_u03_complex_division": {
+          "examples": [
+            2102493,
+            2102499
+          ],
+          "operation": "elective_a2_u03_complex_division",
+          "source_order": 10,
+          "description": "共軛有理化及複數除法",
+          "source_keys": [
+            "ex5",
+            "pr6"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_005_010",
+            "general_elective_math_a_lower_section_in_class_practice_006_011"
+          ]
+        }
+      }
+    },
+    "gh_RootsOfQuadraticEquations": {
+      "basic": {
+        "elective_a2_u03_quadratic_complex_roots": {
+          "examples": [
+            2102506,
+            2102509
+          ],
+          "operation": "elective_a2_u03_quadratic_complex_roots",
+          "source_order": 12,
+          "description": "二次方程式求複根",
+          "source_keys": [
+            "ex6",
+            "pr7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_006_012",
+            "general_elective_math_a_lower_section_in_class_practice_007_013"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u03_quadratic_real_discriminant": {
+          "examples": [
+            2102507
+          ],
+          "operation": "elective_a2_u03_quadratic_real_discriminant",
+          "source_order": 14,
+          "description": "判別式：有實根的參數範圍",
+          "source_keys": [
+            "ex7"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_007_014"
+          ]
+        },
+        "elective_a2_u03_quadratic_nonreal_discriminant": {
+          "examples": [
+            2102510
+          ],
+          "operation": "elective_a2_u03_quadratic_nonreal_discriminant",
+          "source_order": 15,
+          "description": "判別式：共軛虛根的參數範圍",
+          "source_keys": [
+            "pr8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_008_015"
+          ]
+        },
+        "elective_a2_u03_vieta_reciprocal": {
+          "examples": [
+            2102508
+          ],
+          "operation": "elective_a2_u03_vieta_reciprocal",
+          "source_order": 16,
+          "description": "根與係數：平方、倒數和及立方和",
+          "source_keys": [
+            "ex8"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_008_016"
+          ]
+        },
+        "elective_a2_u03_vieta_ratio": {
+          "examples": [
+            2102511
+          ],
+          "operation": "elective_a2_u03_vieta_ratio",
+          "source_order": 17,
+          "description": "根與係數：平方、比值及立方和",
+          "source_keys": [
+            "pr9"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_009_017"
+          ]
+        }
+      }
+    },
+    "gh_RootsOfNthDegreeEquations": {
+      "basic": {
+        "elective_a2_u03_cubic_given_real_root": {
+          "examples": [
+            2102516,
+            2102520
+          ],
+          "operation": "elective_a2_u03_cubic_given_real_root",
+          "source_order": 18,
+          "description": "已知一根反求參數及其他根",
+          "source_keys": [
+            "ex9",
+            "pr10"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_009_018",
+            "general_elective_math_a_lower_section_in_class_practice_010_019"
+          ]
+        },
+        "elective_a2_u03_factored_multiple_roots": {
+          "examples": [
+            2102521
+          ],
+          "operation": "elective_a2_u03_factored_multiple_roots",
+          "source_order": 20,
+          "description": "因式分解與重根",
+          "source_keys": [
+            "pr11"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_011_020"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u03_quartic_given_complex_root_parameters": {
+          "examples": [
+            2102517
+          ],
+          "operation": "elective_a2_u03_quartic_given_complex_root_parameters",
+          "source_order": 21,
+          "description": "已知虛根反求參數及四次根",
+          "source_keys": [
+            "ex10"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_010_021"
+          ]
+        },
+        "elective_a2_u03_quartic_given_complex_root": {
+          "examples": [
+            2102522
+          ],
+          "operation": "elective_a2_u03_quartic_given_complex_root",
+          "source_order": 22,
+          "description": "共軛根與四次式其他根",
+          "source_keys": [
+            "pr12"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_012_022"
+          ]
+        },
+        "elective_a2_u03_cubic_conjugate_parameters": {
+          "examples": [
+            2102518
+          ],
+          "operation": "elective_a2_u03_cubic_conjugate_parameters",
+          "source_order": 23,
+          "description": "共軛根反求參數與第三根",
+          "source_keys": [
+            "ex11"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_011_023"
+          ]
+        },
+        "elective_a2_u03_cubic_conjugate_roots": {
+          "examples": [
+            2102523
+          ],
+          "operation": "elective_a2_u03_cubic_conjugate_roots",
+          "source_order": 24,
+          "description": "已知含參數兩根求全部根",
+          "source_keys": [
+            "pr13"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_013_024"
+          ]
+        },
+        "elective_a2_u03_polynomial_root_properties_cubic": {
+          "examples": [
+            2102519
+          ],
+          "operation": "elective_a2_u03_polynomial_root_properties_cubic",
+          "source_order": 25,
+          "description": "三次實係數根性質多選",
+          "source_keys": [
+            "ex12"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_012_025"
+          ]
+        },
+        "elective_a2_u03_polynomial_root_properties_quintic": {
+          "examples": [
+            2102524
+          ],
+          "operation": "elective_a2_u03_polynomial_root_properties_quintic",
+          "source_order": 26,
+          "description": "五次實係數根性質多選",
+          "source_keys": [
+            "pr14"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_014_026"
+          ]
+        }
+      }
+    },
+    "gh_IntermediateValueTheoremForRoots": {
+      "basic": {
+        "elective_a2_u03_ivt_integer_brackets": {
+          "examples": [
+            2102530,
+            2102533
+          ],
+          "operation": "elective_a2_u03_ivt_integer_brackets",
+          "source_order": 27,
+          "description": "勘根定理與連續整數區間",
+          "source_keys": [
+            "ex13",
+            "pr15"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_013_027",
+            "general_elective_math_a_lower_section_in_class_practice_015_028"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u03_ivt_three_integer_roots": {
+          "examples": [
+            2102531
+          ],
+          "operation": "elective_a2_u03_ivt_three_integer_roots",
+          "source_order": 29,
+          "description": "異號區間與三整數根反求係數",
+          "source_keys": [
+            "ex14"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_014_029"
+          ]
+        },
+        "elective_a2_u03_ivt_known_root_integer_roots": {
+          "examples": [
+            2102534
+          ],
+          "operation": "elective_a2_u03_ivt_known_root_integer_roots",
+          "source_order": 30,
+          "description": "已知一根與根積反求係數",
+          "source_keys": [
+            "pr16"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_016_030"
+          ]
+        },
+        "elective_a2_u03_cubic_three_distinct_real_roots": {
+          "examples": [
+            2102532
+          ],
+          "operation": "elective_a2_u03_cubic_three_distinct_real_roots",
+          "source_order": 31,
+          "description": "三相異實根極值條件",
+          "source_keys": [
+            "ex15"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_015_031"
+          ]
+        },
+        "elective_a2_u03_cubic_distinct_root_count": {
+          "examples": [
+            2102535
+          ],
+          "operation": "elective_a2_u03_cubic_distinct_root_count",
+          "source_order": 32,
+          "description": "重根與相異實根個數",
+          "source_keys": [
+            "pr17"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_017_032"
+          ]
+        }
+      }
+    },
+    "gh_NewtonsMethod": {
+      "basic": {
+        "elective_a2_u03_newton_cubic_linear": {
+          "examples": [
+            2102541
+          ],
+          "operation": "elective_a2_u03_newton_cubic_linear",
+          "source_order": 33,
+          "description": "牛頓法：三次及一次項",
+          "source_keys": [
+            "ex16"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_example_016_033"
+          ]
+        }
+      },
+      "advanced": {
+        "elective_a2_u03_newton_cube_root": {
+          "examples": [
+            2102542
+          ],
+          "operation": "elective_a2_u03_newton_cube_root",
+          "source_order": 34,
+          "description": "牛頓法：立方根近似",
+          "source_keys": [
+            "pr18"
+          ],
+          "source_anchors": [
+            "general_elective_math_a_lower_section_in_class_practice_018_034"
+          ]
+        }
+      }
+    }
+  },
+  "sources": {
+    "pr1": {
+      "id": 2102494,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 1,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_001_001",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|1|1",
+      "operation": "elective_a2_u03_imaginary_square_root",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "ec782cb0d30cf41fd880f212311587beb62887c656fa65d5224cb4485273f211",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_imaginary_square_root",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex1": {
+      "id": 2102489,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 2,
+      "anchor_id": "general_elective_math_a_lower_section_example_001_002",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|1|2",
+      "operation": "elective_a2_u03_complex_real_imaginary",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "4d768de2483b2f4d5c5ad5dda49fac30065e6a680fe9a59fe55361f058ce161d",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_complex_real_imaginary",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr2": {
+      "id": 2102495,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 3,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_002_003",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|2|3",
+      "operation": "elective_a2_u03_complex_real_imaginary",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題1",
+      "stem_sha256": "a75caa6a14070db519433fe8830966780ff643fb8a1b39302e41e25d96ed222f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_complex_real_imaginary",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex2": {
+      "id": 2102490,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 4,
+      "anchor_id": "general_elective_math_a_lower_section_example_002_004",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|2|4",
+      "operation": "elective_a2_u03_complex_equality",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "57036a7c1d47c0c780406d378e63c6ac9a4aa2016447cd184e7f57e5afcf45c9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_complex_equality",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr3": {
+      "id": 2102496,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 5,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_003_005",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|3|5",
+      "operation": "elective_a2_u03_complex_equality",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題2",
+      "stem_sha256": "80940273c122efc0b9d3ba2cdd3fbdcdf6532cdda2b1e3c3dfdd90f1f2105de1",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_complex_equality",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex3": {
+      "id": 2102491,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 6,
+      "anchor_id": "general_elective_math_a_lower_section_example_003_006",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|3|6",
+      "operation": "elective_a2_u03_complex_arithmetic",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "b9d92ded9b2e1e0cdcdba9b7bc13036e9007b6569d17c590431608d3b19bd7ca",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_complex_arithmetic",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr4": {
+      "id": 2102497,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 7,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_004_007",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|4|7",
+      "operation": "elective_a2_u03_complex_arithmetic",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題3",
+      "stem_sha256": "d3db0afab82ac12b3557a94dabb3efdab01f2f84d7118e43060cc2070dc88a37",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_complex_arithmetic",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex4": {
+      "id": 2102492,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 8,
+      "anchor_id": "general_elective_math_a_lower_section_example_004_008",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|4|8",
+      "operation": "elective_a2_u03_imaginary_power_sequence",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "9fa01ca8230b08c593826f1dce1266126bc907275b239d5887a98b0125cd7306",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_imaginary_power_sequence",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr5": {
+      "id": 2102498,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 9,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_005_009",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|5|9",
+      "operation": "elective_a2_u03_imaginary_power_sum",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題4",
+      "stem_sha256": "700518135a7d0a211d289f4c217deb5e91db9c8fa1f831cb774ecd18ccbf297f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_imaginary_power_sum",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex5": {
+      "id": 2102493,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 10,
+      "anchor_id": "general_elective_math_a_lower_section_example_005_010",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|5|10",
+      "operation": "elective_a2_u03_complex_division",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "1b26d151684becc62a7cba5aca01234a785d0b26fcc0e25f2e7eb0249d79d08a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_complex_division",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr6": {
+      "id": 2102499,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 11,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_006_011",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|6|11",
+      "operation": "elective_a2_u03_complex_division",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題5",
+      "stem_sha256": "66cf9f90b333a5173f5012023deb12726b20463062acbab7f9d184a49c406ec6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_complex_division",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex6": {
+      "id": 2102506,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 12,
+      "anchor_id": "general_elective_math_a_lower_section_example_006_012",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|6|12",
+      "operation": "elective_a2_u03_quadratic_complex_roots",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "c9ae3103202dcaf6448e36822595674804f09ceabf01ad8ed64c3a909bfab47f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_quadratic_complex_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr7": {
+      "id": 2102509,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 13,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_007_013",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|7|13",
+      "operation": "elective_a2_u03_quadratic_complex_roots",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題6",
+      "stem_sha256": "aa09e2df648a1cfa5bc49f5d96432880d1fde18a7357ad3a42025c88f6e0183a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_quadratic_complex_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex7": {
+      "id": 2102507,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 14,
+      "anchor_id": "general_elective_math_a_lower_section_example_007_014",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|7|14",
+      "operation": "elective_a2_u03_quadratic_real_discriminant",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "3cf64e289a324e9894fdd2862444e257ba7ac2a7f3f067a62e0245522d6cb208",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_quadratic_real_discriminant",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr8": {
+      "id": 2102510,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 15,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_008_015",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|8|15",
+      "operation": "elective_a2_u03_quadratic_nonreal_discriminant",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題7",
+      "stem_sha256": "6f12c6fe891458c5cc140f2ee6416c5e05c7f51e5f6fc44b897062fb0446e782",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_quadratic_nonreal_discriminant",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex8": {
+      "id": 2102508,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 16,
+      "anchor_id": "general_elective_math_a_lower_section_example_008_016",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|8|16",
+      "operation": "elective_a2_u03_vieta_reciprocal",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "0bcda321b816fd175c6fa6ecc998894eef6b6642a43379cdfb7fa2facd1e6fdd",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_vieta_reciprocal",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr9": {
+      "id": 2102511,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 17,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_009_017",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|9|17",
+      "operation": "elective_a2_u03_vieta_ratio",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題8",
+      "stem_sha256": "7e01992d765f585f21526fa13da45ebd7057e708905baa786819088a3729c24a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_vieta_ratio",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex9": {
+      "id": 2102516,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 18,
+      "anchor_id": "general_elective_math_a_lower_section_example_009_018",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|9|18",
+      "operation": "elective_a2_u03_cubic_given_real_root",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "348709535da66150d65ab9c2857538c5ea6b54395cff9dc40bb5d032c32b3b4b",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_cubic_given_real_root",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr10": {
+      "id": 2102520,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 19,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_010_019",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|10|19",
+      "operation": "elective_a2_u03_cubic_given_real_root",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題9",
+      "stem_sha256": "dbb3e3d22ef869764f900a01bb25d7d91c054a4734b2ec7ea9c4264506b03145",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_cubic_given_real_root",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr11": {
+      "id": 2102521,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 20,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_011_020",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|11|20",
+      "operation": "elective_a2_u03_factored_multiple_roots",
+      "problem_type": "in_class_practice",
+      "linked_example": null,
+      "stem_sha256": "adb54f1f5a69a82e910bc7a5d2ea5d50d5229fecb9caba413fc012fdcb8a8900",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_factored_multiple_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex10": {
+      "id": 2102517,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 21,
+      "anchor_id": "general_elective_math_a_lower_section_example_010_021",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|10|21",
+      "operation": "elective_a2_u03_quartic_given_complex_root_parameters",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "a4a93940ecdfd0eedd540a90b7b6e3ea1ffdfd1c0efc955e7e732e7a50c55f7c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_quartic_given_complex_root_parameters",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr12": {
+      "id": 2102522,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 22,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_012_022",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|12|22",
+      "operation": "elective_a2_u03_quartic_given_complex_root",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題10",
+      "stem_sha256": "e1c3bda4425d8ae5bf833d8618332c2907983028e340c6c63e0502a29ca0d469",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_quartic_given_complex_root",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex11": {
+      "id": 2102518,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 23,
+      "anchor_id": "general_elective_math_a_lower_section_example_011_023",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|11|23",
+      "operation": "elective_a2_u03_cubic_conjugate_parameters",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "a0026597968599841b48f50a41ae6f2c3ce1a01b208cc9af3e96af9a4649bb7c",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_cubic_conjugate_parameters",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr13": {
+      "id": 2102523,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 24,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_013_024",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|13|24",
+      "operation": "elective_a2_u03_cubic_conjugate_roots",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題11",
+      "stem_sha256": "07981c74e287cac0f9f926ff653b5c36a1ca3d23aba40acfc2e230cb63e515d4",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_cubic_conjugate_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex12": {
+      "id": 2102519,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 25,
+      "anchor_id": "general_elective_math_a_lower_section_example_012_025",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|12|25",
+      "operation": "elective_a2_u03_polynomial_root_properties_cubic",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "6a1a15e252bfb19f0db78df3872c7eca5c2a7726f9ae27c259c9713b9f0c70ba",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_polynomial_root_properties_cubic",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr14": {
+      "id": 2102524,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 26,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_014_026",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|14|26",
+      "operation": "elective_a2_u03_polynomial_root_properties_quintic",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題12",
+      "stem_sha256": "0f77ef5c71d1179e7688d6668b879fdd247ff0515bb42a114e2133ed38f99569",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_polynomial_root_properties_quintic",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex13": {
+      "id": 2102530,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 27,
+      "anchor_id": "general_elective_math_a_lower_section_example_013_027",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|13|27",
+      "operation": "elective_a2_u03_ivt_integer_brackets",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "45bc8fa2d5a52fd3a23a73f5ff82b0a43b1180038e00f1ec0f75d57b001a43da",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_ivt_integer_brackets",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr15": {
+      "id": 2102533,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 28,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_015_028",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|15|28",
+      "operation": "elective_a2_u03_ivt_integer_brackets",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題13",
+      "stem_sha256": "dc8b804159275da31f6089352d602d435722a388a19b674cf8d67d4478a8c110",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_ivt_integer_brackets",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex14": {
+      "id": 2102531,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 29,
+      "anchor_id": "general_elective_math_a_lower_section_example_014_029",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|14|29",
+      "operation": "elective_a2_u03_ivt_three_integer_roots",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "6d5aca7edc0ea5ea0ddacba7253af03d428b3e3bb5f4432e42e62298e45bc5c6",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_ivt_three_integer_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr16": {
+      "id": 2102534,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 30,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_016_030",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|16|30",
+      "operation": "elective_a2_u03_ivt_known_root_integer_roots",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題14",
+      "stem_sha256": "66c4996fae22ac93ae2cc39b1e4a5377c26ef582bca95e49540a4ddd18424eca",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_ivt_known_root_integer_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex15": {
+      "id": 2102532,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 31,
+      "anchor_id": "general_elective_math_a_lower_section_example_015_031",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|15|31",
+      "operation": "elective_a2_u03_cubic_three_distinct_real_roots",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "aaca24a715361e12e36a3c5457a7d31ec7eb806b1c2d37e7bf0315ebee92201f",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_cubic_three_distinct_real_roots",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr17": {
+      "id": 2102535,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 32,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_017_032",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|17|32",
+      "operation": "elective_a2_u03_cubic_distinct_root_count",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題15",
+      "stem_sha256": "60c7ce0e2438d3b918aeacd6c3dcf702031c8f016c29007fd80a6c9d40310f76",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_cubic_distinct_root_count",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "ex16": {
+      "id": 2102541,
+      "skill_id": "gh_NewtonsMethod",
+      "source_order": 33,
+      "anchor_id": "general_elective_math_a_lower_section_example_016_033",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|example|16|33",
+      "operation": "elective_a2_u03_newton_cubic_linear",
+      "problem_type": "textbook_example",
+      "linked_example": null,
+      "stem_sha256": "a63ac23ed48b6d584867f05def8e5cbea39c3852b404bce10431242afae6cb65",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "basic",
+      "learning_group": "elective_a2_u03_newton_cubic_linear",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "pr18": {
+      "id": 2102542,
+      "skill_id": "gh_NewtonsMethod",
+      "source_order": 34,
+      "anchor_id": "general_elective_math_a_lower_section_in_class_practice_018_034",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|in_class_practice|18|34",
+      "operation": "elective_a2_u03_newton_cube_root",
+      "problem_type": "in_class_practice",
+      "linked_example": "例題16",
+      "stem_sha256": "6ba6ca455b2d9fcc2361bbdef96df5d65eb9ca7ce6874e159697733c8d5f25da",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "advanced",
+      "learning_group": "elective_a2_u03_newton_cube_root",
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf1": {
+      "id": 2102500,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 35,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_035",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|1|35",
+      "operation": "elective_a2_u03_tf1",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "494b1a9ffc36f927d869d02dd98c3b008b3fad71ffcffc91dcd9f535b6c28ff7",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf2": {
+      "id": 2102501,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 36,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_036",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|2|36",
+      "operation": "elective_a2_u03_tf2",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "dd3d583b55673434353772c65c0289093b5bfacec6c8245d2a0838e603e27575",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf3": {
+      "id": 2102512,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 37,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|3|37",
+      "operation": "elective_a2_u03_tf3",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "9a074d6858f5a3a12eb9743dd534d8e0480f07aabe19c2e56ac8890c8ffaf1b2",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf4": {
+      "id": 2102525,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 38,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|4|38",
+      "operation": "elective_a2_u03_tf4",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "ebc73860ad7d0c1826aa3ea393b22b3e738a8c6d25d5badac1ee3e6310bdd815",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "tf5": {
+      "id": 2102536,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 39,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|5|39",
+      "operation": "elective_a2_u03_tf5",
+      "problem_type": "chapter_exercise",
+      "linked_example": null,
+      "stem_sha256": "3a213e02a401aba5e99941b993c1364c1e609db2e8166d75a5bcc5c728fef6e9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic1": {
+      "id": 2102502,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 40,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_040",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|1|40",
+      "operation": "elective_a2_u03_basic1",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "19c799b6ba40acbb6645c6c77ab3fe19036b9187f3752b723fddba791ad33a6a",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic2": {
+      "id": 2102503,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 41,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_041",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|2|41",
+      "operation": "elective_a2_u03_basic2",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "32a6bdbe10150010d2c721391d56291ff5a8f040d7bde289e574631653da0552",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic3": {
+      "id": 2102513,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 42,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_042",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|3|42",
+      "operation": "elective_a2_u03_basic3",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "c06c687a4d3c368cd033e2932fd92b5961479b8834a516b099a0f18a09ade11d",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic4": {
+      "id": 2102514,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 43,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_043",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|4|43",
+      "operation": "elective_a2_u03_basic4",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "bf8837d61fc1168baf3c0ca3c62fcf9e98e4e8af0d5051a62e68e91d3ec3f199",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic5": {
+      "id": 2102515,
+      "skill_id": "gh_RootsOfQuadraticEquations",
+      "source_order": 44,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_044",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|5|44",
+      "operation": "elective_a2_u03_basic5",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "1df8ba11281bdeb8971af12bbdda641c65163efb56b6b7219efac1eebd19bfc5",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic6": {
+      "id": 2102526,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 45,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_045",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|6|45",
+      "operation": "elective_a2_u03_basic6",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "eb54e354490d16afd86e280d32134b34989228048a1bf00c4937b4116779f37e",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic7": {
+      "id": 2102527,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 46,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_046",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|7|46",
+      "operation": "elective_a2_u03_basic7",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "65e32bc12942baf67c3986d5fb0c6ecbecf6d36c3f23d6eaf3cb283da6c97542",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic8": {
+      "id": 2102528,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 47,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_008_047",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|8|47",
+      "operation": "elective_a2_u03_basic8",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "2476eeda5a5563b17d5a57a4b174a5222db587a9cca3ff978cd3bdcd8f37f383",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic9": {
+      "id": 2102537,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 48,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_009_048",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|9|48",
+      "operation": "elective_a2_u03_basic9",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "594975fe1742cafb7f3602fcb8d3be2f526dbb51ccc63abafd073741f1182cbb",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic10": {
+      "id": 2102538,
+      "skill_id": "gh_IntermediateValueTheoremForRoots",
+      "source_order": 49,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_010_049",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|10|49",
+      "operation": "elective_a2_u03_basic10",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "42457d41d75bb41fa5d709bec2fe660aa0092d08ce5785adf3457cf7fb1c7736",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "basic11": {
+      "id": 2102539,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 50,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_011_050",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|exercise|11|50",
+      "operation": "elective_a2_u03_basic11",
+      "problem_type": "basic_exercise",
+      "linked_example": null,
+      "stem_sha256": "15b47d7fee4ca80fa3e0b1d25c7acc0986f62ebe453a0c4598729be7528f9aa9",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv12": {
+      "id": 2102504,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 51,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_051",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|12|51",
+      "operation": "elective_a2_u03_adv12",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "04afb23b6b0d412c8a36025b0f5eaa98486eaa3c815efb4d1be9e4a6ad1d63e0",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv13": {
+      "id": 2102505,
+      "skill_id": "gh_ComplexNumbers",
+      "source_order": 52,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_052",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|13|52",
+      "operation": "elective_a2_u03_adv13",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "7dba3b1e0aa54604afa065f5a051e7ceb460f8d557169467ffc02b59df3917fd",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv14": {
+      "id": 2102529,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 53,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_053",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|14|53",
+      "operation": "elective_a2_u03_adv14",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "61164bb1fed6cab27b465537294c2683841c511f21b657d6265ce58a8517e163",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    },
+    "adv15": {
+      "id": 2102540,
+      "skill_id": "gh_RootsOfNthDegreeEquations",
+      "source_order": 54,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_015_054",
+      "anchor_key": "general|longteng|elective_math_a_lower|3|section|advanced_exercise|15|54",
+      "operation": "elective_a2_u03_adv15",
+      "problem_type": "advanced_exercise",
+      "linked_example": null,
+      "stem_sha256": "69efc7e51a0e8932b4c9986ecdb0d9d357badee56ea54f255f1ae4894f920775",
+      "figure_sha256": [],
+      "fixed_original": false,
+      "stage": "assessment",
+      "learning_group": null,
+      "ungraded_self_study": false,
+      "drawing_question": false,
+      "formal_id": false
+    }
+  },
+  "worksheet": [
+    {
+      "example": 2102500,
+      "skill": "gh_ComplexNumbers",
+      "type": "elective_a2_u03_assessment_tf1",
+      "mastery_type": "elective_a2_u03_assessment_tf1",
+      "records_skill_mastery": false,
+      "source_order": 35,
+      "source_label": "3習題 觀念澄清1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_035",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102501,
+      "skill": "gh_ComplexNumbers",
+      "type": "elective_a2_u03_assessment_tf2",
+      "mastery_type": "elective_a2_u03_assessment_tf2",
+      "records_skill_mastery": false,
+      "source_order": 36,
+      "source_label": "3習題 觀念澄清2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_036",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102512,
+      "skill": "gh_RootsOfQuadraticEquations",
+      "type": "elective_a2_u03_assessment_tf3",
+      "mastery_type": "elective_a2_u03_assessment_tf3",
+      "records_skill_mastery": false,
+      "source_order": 37,
+      "source_label": "3習題 觀念澄清3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_037",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102525,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_tf4",
+      "mastery_type": "elective_a2_u03_assessment_tf4",
+      "records_skill_mastery": false,
+      "source_order": 38,
+      "source_label": "3習題 觀念澄清4",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_038",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102536,
+      "skill": "gh_IntermediateValueTheoremForRoots",
+      "type": "elective_a2_u03_assessment_tf5",
+      "mastery_type": "elective_a2_u03_assessment_tf5",
+      "records_skill_mastery": false,
+      "source_order": 39,
+      "source_label": "3習題 觀念澄清5",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_039",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102502,
+      "skill": "gh_ComplexNumbers",
+      "type": "elective_a2_u03_assessment_basic1",
+      "mastery_type": "elective_a2_u03_assessment_basic1",
+      "records_skill_mastery": false,
+      "source_order": 40,
+      "source_label": "3習題 基礎題1",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_001_040",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102503,
+      "skill": "gh_ComplexNumbers",
+      "type": "elective_a2_u03_assessment_basic2",
+      "mastery_type": "elective_a2_u03_assessment_basic2",
+      "records_skill_mastery": false,
+      "source_order": 41,
+      "source_label": "3習題 基礎題2",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_002_041",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102513,
+      "skill": "gh_RootsOfQuadraticEquations",
+      "type": "elective_a2_u03_assessment_basic3",
+      "mastery_type": "elective_a2_u03_assessment_basic3",
+      "records_skill_mastery": false,
+      "source_order": 42,
+      "source_label": "3習題 基礎題3",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_003_042",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102514,
+      "skill": "gh_RootsOfQuadraticEquations",
+      "type": "elective_a2_u03_assessment_basic4",
+      "mastery_type": "elective_a2_u03_assessment_basic4",
+      "records_skill_mastery": false,
+      "source_order": 43,
+      "source_label": "3習題 基礎題4",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_004_043",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102515,
+      "skill": "gh_RootsOfQuadraticEquations",
+      "type": "elective_a2_u03_assessment_basic5",
+      "mastery_type": "elective_a2_u03_assessment_basic5",
+      "records_skill_mastery": false,
+      "source_order": 44,
+      "source_label": "3習題 基礎題5",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_005_044",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102526,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_basic6",
+      "mastery_type": "elective_a2_u03_assessment_basic6",
+      "records_skill_mastery": false,
+      "source_order": 45,
+      "source_label": "3習題 基礎題6",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_006_045",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102527,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_basic7",
+      "mastery_type": "elective_a2_u03_assessment_basic7",
+      "records_skill_mastery": false,
+      "source_order": 46,
+      "source_label": "3習題 基礎題7",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_007_046",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102528,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_basic8",
+      "mastery_type": "elective_a2_u03_assessment_basic8",
+      "records_skill_mastery": false,
+      "source_order": 47,
+      "source_label": "3習題 基礎題8",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_008_047",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102537,
+      "skill": "gh_IntermediateValueTheoremForRoots",
+      "type": "elective_a2_u03_assessment_basic9",
+      "mastery_type": "elective_a2_u03_assessment_basic9",
+      "records_skill_mastery": false,
+      "source_order": 48,
+      "source_label": "3習題 基礎題9",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_009_048",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102538,
+      "skill": "gh_IntermediateValueTheoremForRoots",
+      "type": "elective_a2_u03_assessment_basic10",
+      "mastery_type": "elective_a2_u03_assessment_basic10",
+      "records_skill_mastery": false,
+      "source_order": 49,
+      "source_label": "3習題 基礎題10",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_010_049",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102539,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_basic11",
+      "mastery_type": "elective_a2_u03_assessment_basic11",
+      "records_skill_mastery": false,
+      "source_order": 50,
+      "source_label": "3習題 基礎題11",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_exercise_011_050",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102504,
+      "skill": "gh_ComplexNumbers",
+      "type": "elective_a2_u03_assessment_adv12",
+      "mastery_type": "elective_a2_u03_assessment_adv12",
+      "records_skill_mastery": false,
+      "source_order": 51,
+      "source_label": "3習題 進階題12",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_012_051",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102505,
+      "skill": "gh_ComplexNumbers",
+      "type": "elective_a2_u03_assessment_adv13",
+      "mastery_type": "elective_a2_u03_assessment_adv13",
+      "records_skill_mastery": false,
+      "source_order": 52,
+      "source_label": "3習題 進階題13",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_013_052",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102529,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_adv14",
+      "mastery_type": "elective_a2_u03_assessment_adv14",
+      "records_skill_mastery": false,
+      "source_order": 53,
+      "source_label": "3習題 進階題14",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_014_053",
+      "ungraded_self_study": false
+    },
+    {
+      "example": 2102540,
+      "skill": "gh_RootsOfNthDegreeEquations",
+      "type": "elective_a2_u03_assessment_adv15",
+      "mastery_type": "elective_a2_u03_assessment_adv15",
+      "records_skill_mastery": false,
+      "source_order": 54,
+      "source_label": "3習題 進階題15",
+      "category": "chapter_exercise",
+      "fixed_original": false,
+      "anchor_id": "general_elective_math_a_lower_section_advanced_exercise_015_054",
+      "ungraded_self_study": false
+    }
+  ],
+  "self_study": [],
+  "learning_group_count": 27,
+  "learning_source_count": 34,
+  "chapter_position_count": 20,
+  "skill_assessment": "Skill 評量依章末題源，正常 Skill 階段計掌握；章末自我評量不計掌握；證明原題自學不計分母。",
+  "identity_note": "隔離 ID；正式匯入後依 anchor及題幹、詳解、Skill、圖形 hash 重綁。"
+}

@@ -395,6 +395,12 @@
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('x', 'y', 'a', 'b', 'n', 'k', '/', '-', '(', ')', '{', '}', '^', '+', '.', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', ' ', '=', '<', '>', '\u2264', '\u2265'),
         ],
+        elective_a2_u03_complex_polynomial_roots: [
+            ...literalKeys('i', 'k', 'x', 'a', 'b', 'c', 'd'),
+            { label: '∪', latex: '\\cup', plain: '∪' },
+            { label: '∞', latex: '\\infty', plain: 'oo' },
+            ...literalKeys('[', ']', '<', '>', '\u2264', '\u2265'),
+        ],
         m4a_u10_transform: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             ...literalKeys('/', '-', '(', ')', '\u00b0', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', ',', ':', '=', 'x', 'y', '^', '%'),
@@ -464,6 +470,7 @@
         if (Array.isArray(groups) && groups.includes('elective_a1_u06_integral_applications')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a2_u01_discrete_random_variables')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a2_u02_binomial_geometric')) return [all, []];
+        if (Array.isArray(groups) && groups.includes('elective_a2_u03_complex_polynomial_roots')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_matrix_template')) return [all, []];
         if (all.length <= 8 || !Array.isArray(groups)) return [all, []];
         const primary = new Set();
@@ -1400,7 +1407,7 @@
         // to the verified lower U1 table, and use the actual scroll ancestor.
         const lowerType = getCurrentQuestionPayload()?.problem_type_id
             || (typeof currentQuestion !== 'undefined' ? currentQuestion?.problem_type_id : '');
-        if (/^(?:elective_a2_u01_|elective_a2_u02_)/.test(String(lowerType || ''))) {
+        if (/^(?:elective_a2_u01_|elective_a2_u02_|elective_a2_u03_)/.test(String(lowerType || ''))) {
             setTimeout(() => {
                 if (!STATE.drawerOpen) return;
                 const control = STATE.activeMathField || STATE.activeInput;
