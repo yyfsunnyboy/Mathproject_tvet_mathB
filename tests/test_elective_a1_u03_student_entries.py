@@ -627,13 +627,34 @@ def test_twenty_seeds_distinctness_is_recorded_and_fixed_sources_keep_original()
     assert counts["ex3"] > 1 and counts["pr3"] > 1 and counts["pr18"] > 1
 
 
-def test_production_unit_3_is_not_replaced():
+def test_production_database_has_released_unit_3():
     connection = sqlite3.connect("file:%s?mode=ro" % PRODUCTION_DB.as_posix(), uri=True)
     try:
-        count = connection.execute(
-            "select count(*) from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
-            (COVERAGE["curriculum"], COVERAGE["volume"], COVERAGE["chapter"]),
-        ).fetchone()[0]
+        rows = connection.execute(
+            "select id, notes from textbook_examples where source_curriculum='general' "
+            "and source_volume=? and source_chapter=?",
+            (CHAPTER["volume"], CHAPTER["chapter"]),
+        ).fetchall()
+        old = connection.execute("select count(*) from textbook_examples where id between 2927 and 2971").fetchone()[0]
+        integrity = connection.execute("pragma integrity_check").fetchone()[0]
     finally:
         connection.close()
-    assert count == 45
+    assert integrity == "ok"
+    assert len(rows) == 61
+    assert old == 0
+    formal = {(json.loads(notes or "{}").get("question_anchor") or {}).get("anchor_id"): row_id for row_id, notes in rows}
+    snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    assert {row["anchor_id"]: row["id"] for row in snapshot["rows"]} == formal
+
+
+def test_released_bundle_records_human_approval():
+    bundle = json.loads((ROOT / "reports/elective_a1_u03_release/u03/promotion_bundle.json").read_text(encoding="utf-8"))
+    assert bundle["review"]["status"] == "human_approved"
+    assert bundle["review"]["approved_by"] == "admin"
+    assert bundle["review"]["approved_revision"] == bundle["proposal_revision"]
+    assert bundle["review"]["reviewed_candidate_commit"] == "12720d2b0aaf8309730f6f8b37a56e053531cb4c"
+    assert bundle["review"]["approved_integration_commit"] == "dea3b86a2a399fba715091be81f9c89ad8876c83"
+    assert bundle["review"]["approval_message_id"] == "Sentinel_a462e5f9f3e481918b38fedf34dd6f51"
+    assert bundle["review"]["approved_candidate_bundle_sha256"] == (
+        "e94be01aa4b9d7d68152a0c635d97a660edf7daf7b429ba22d57dc8d1bb48d8d"
+    )

@@ -10,7 +10,7 @@
   "section": "3.微分",
   "stage1_snapshot": {
     "path": "core/domain/promoted/elective_a1_u03_differentiation/verified-stage1.json",
-    "sha256": "21bceb6b620cb1c1b9252f14488115617698fff275b30eb964f44ced186ae36a",
+    "sha256": "f5378367bf7376613d241a7fe2c537083ddd4a7134d3cde56a4995f92c178fb4",
     "row_count": 61,
     "figure_count": 2,
     "solution_figure_count": 7
@@ -106,8 +106,8 @@
       "basic": {
         "elective_a1_u03_derivative_function_by_definition": {
           "examples": [
-            2102231,
-            2102240
+            2102232,
+            2102241
           ],
           "operation": "elective_a1_u03_derivative_function_by_definition",
           "source_order": 7,
@@ -123,8 +123,8 @@
         },
         "elective_a1_u03_radical_and_reciprocal_derivative": {
           "examples": [
-            2102232,
-            2102241
+            2102233,
+            2102242
           ],
           "operation": "elective_a1_u03_radical_and_reciprocal_derivative",
           "source_order": 9,
@@ -140,8 +140,8 @@
         },
         "elective_a1_u03_polynomial_derivative": {
           "examples": [
-            2102233,
-            2102242
+            2102234,
+            2102243
           ],
           "operation": "elective_a1_u03_polynomial_derivative",
           "source_order": 11,
@@ -157,8 +157,8 @@
         },
         "elective_a1_u03_product_rule": {
           "examples": [
-            2102234,
-            2102243
+            2102235,
+            2102244
           ],
           "operation": "elective_a1_u03_product_rule",
           "source_order": 13,
@@ -176,8 +176,8 @@
       "advanced": {
         "elective_a1_u03_quotient_rule": {
           "examples": [
-            2102235,
-            2102244
+            2102236,
+            2102245
           ],
           "operation": "elective_a1_u03_quotient_rule",
           "source_order": 15,
@@ -193,8 +193,8 @@
         },
         "elective_a1_u03_reciprocal_quadratic_derivative": {
           "examples": [
-            2102236,
-            2102245
+            2102237,
+            2102246
           ],
           "operation": "elective_a1_u03_reciprocal_quadratic_derivative",
           "source_order": 17,
@@ -210,8 +210,8 @@
         },
         "elective_a1_u03_chain_rule_composition": {
           "examples": [
-            2102237,
-            2102246
+            2102238,
+            2102247
           ],
           "operation": "elective_a1_u03_chain_rule_composition",
           "source_order": 19,
@@ -227,8 +227,8 @@
         },
         "elective_a1_u03_chain_rule_power": {
           "examples": [
-            2102238,
-            2102247
+            2102239,
+            2102248
           ],
           "operation": "elective_a1_u03_chain_rule_power",
           "source_order": 21,
@@ -244,8 +244,8 @@
         },
         "elective_a1_u03_product_and_chain_rule": {
           "examples": [
-            2102239,
-            2102248
+            2102240,
+            2102249
           ],
           "operation": "elective_a1_u03_product_and_chain_rule",
           "source_order": 23,
@@ -265,8 +265,8 @@
       "basic": {
         "elective_a1_u03_higher_order_derivatives": {
           "examples": [
-            2102257,
-            2102259
+            2102259,
+            2102261
           ],
           "operation": "elective_a1_u03_higher_order_derivatives",
           "source_order": 25,
@@ -284,8 +284,8 @@
       "advanced": {
         "elective_a1_u03_taylor_expansion_coefficients": {
           "examples": [
-            2102258,
-            2102260
+            2102260,
+            2102262
           ],
           "operation": "elective_a1_u03_taylor_expansion_coefficients",
           "source_order": 27,
@@ -305,8 +305,8 @@
       "basic": {
         "elective_a1_u03_tangent_of_product": {
           "examples": [
-            2102263,
-            2102269
+            2102265,
+            2102271
           ],
           "operation": "elective_a1_u03_tangent_of_product",
           "source_order": 29,
@@ -322,8 +322,8 @@
         },
         "elective_a1_u03_linear_approximation": {
           "examples": [
-            2102266,
-            2102272
+            2102268,
+            2102274
           ],
           "operation": "elective_a1_u03_linear_approximation",
           "source_order": 35,
@@ -339,7 +339,7 @@
         },
         "elective_a1_u03_binomial_linear_approximation": {
           "examples": [
-            2102267
+            2102269
           ],
           "operation": "elective_a1_u03_binomial_linear_approximation",
           "source_order": 37,
@@ -353,7 +353,7 @@
         },
         "elective_a1_u03_compound_interest_estimate": {
           "examples": [
-            2102273
+            2102275
           ],
           "operation": "elective_a1_u03_compound_interest_estimate",
           "source_order": 38,
@@ -369,7 +369,7 @@
       "advanced": {
         "elective_a1_u03_tangent_point_from_slope": {
           "examples": [
-            2102264
+            2102266
           ],
           "operation": "elective_a1_u03_tangent_point_from_slope",
           "source_order": 31,
@@ -383,7 +383,7 @@
         },
         "elective_a1_u03_tangent_parameters": {
           "examples": [
-            2102270
+            2102272
           ],
           "operation": "elective_a1_u03_tangent_parameters",
           "source_order": 32,
@@ -397,8 +397,8 @@
         },
         "elective_a1_u03_tangents_from_external_point": {
           "examples": [
-            2102265,
-            2102271
+            2102267,
+            2102273
           ],
           "operation": "elective_a1_u03_tangents_from_external_point",
           "source_order": 33,
@@ -414,8 +414,8 @@
         },
         "elective_a1_u03_motion_velocity_acceleration": {
           "examples": [
-            2102268,
-            2102274
+            2102270,
+            2102276
           ],
           "operation": "elective_a1_u03_motion_velocity_acceleration",
           "source_order": 39,
@@ -448,7 +448,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_derivative_at_point_and_tangent",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr1": {
       "id": 2102225,
@@ -465,7 +465,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_derivative_at_point_and_tangent",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex2": {
       "id": 2102223,
@@ -482,7 +482,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_cubic_tangent_line",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr2": {
       "id": 2102226,
@@ -499,7 +499,7 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_cubic_tangent_line",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex3": {
       "id": 2102224,
@@ -516,7 +516,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_absolute_value_nondifferentiable_corner",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr3": {
       "id": 2102227,
@@ -533,10 +533,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_absolute_value_differentiable_point",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex4": {
-      "id": 2102231,
+      "id": 2102232,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 7,
       "anchor_id": "general_elective_math_a_upper_section_example_004_007",
@@ -550,10 +550,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_derivative_function_by_definition",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr4": {
-      "id": 2102240,
+      "id": 2102241,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 8,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_004_008",
@@ -567,10 +567,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_derivative_function_by_definition",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex5": {
-      "id": 2102232,
+      "id": 2102233,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 9,
       "anchor_id": "general_elective_math_a_upper_section_example_005_009",
@@ -584,10 +584,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_radical_and_reciprocal_derivative",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr5": {
-      "id": 2102241,
+      "id": 2102242,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 10,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_005_010",
@@ -601,10 +601,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_radical_and_reciprocal_derivative",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex6": {
-      "id": 2102233,
+      "id": 2102234,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 11,
       "anchor_id": "general_elective_math_a_upper_section_example_006_011",
@@ -618,10 +618,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_polynomial_derivative",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr6": {
-      "id": 2102242,
+      "id": 2102243,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 12,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_006_012",
@@ -635,10 +635,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_polynomial_derivative",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex7": {
-      "id": 2102234,
+      "id": 2102235,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 13,
       "anchor_id": "general_elective_math_a_upper_section_example_007_013",
@@ -652,10 +652,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_product_rule",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr7": {
-      "id": 2102243,
+      "id": 2102244,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 14,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_007_014",
@@ -669,10 +669,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_product_rule",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex8": {
-      "id": 2102235,
+      "id": 2102236,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 15,
       "anchor_id": "general_elective_math_a_upper_section_example_008_015",
@@ -686,10 +686,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_quotient_rule",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr8": {
-      "id": 2102244,
+      "id": 2102245,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 16,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_008_016",
@@ -703,10 +703,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_quotient_rule",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex9": {
-      "id": 2102236,
+      "id": 2102237,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 17,
       "anchor_id": "general_elective_math_a_upper_section_example_009_017",
@@ -720,10 +720,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_reciprocal_quadratic_derivative",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr9": {
-      "id": 2102245,
+      "id": 2102246,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 18,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_009_018",
@@ -737,10 +737,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_reciprocal_quadratic_derivative",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex10": {
-      "id": 2102237,
+      "id": 2102238,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 19,
       "anchor_id": "general_elective_math_a_upper_section_example_010_019",
@@ -754,10 +754,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_chain_rule_composition",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr10": {
-      "id": 2102246,
+      "id": 2102247,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 20,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_010_020",
@@ -771,10 +771,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_chain_rule_composition",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex11": {
-      "id": 2102238,
+      "id": 2102239,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 21,
       "anchor_id": "general_elective_math_a_upper_section_example_011_021",
@@ -788,10 +788,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_chain_rule_power",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr11": {
-      "id": 2102247,
+      "id": 2102248,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 22,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_011_022",
@@ -805,10 +805,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_chain_rule_power",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex12": {
-      "id": 2102239,
+      "id": 2102240,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 23,
       "anchor_id": "general_elective_math_a_upper_section_example_012_023",
@@ -822,10 +822,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_product_and_chain_rule",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr12": {
-      "id": 2102248,
+      "id": 2102249,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 24,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_012_024",
@@ -839,10 +839,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_product_and_chain_rule",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex13": {
-      "id": 2102257,
+      "id": 2102259,
       "skill_id": "gh_HigherOrderDerivatives",
       "source_order": 25,
       "anchor_id": "general_elective_math_a_upper_section_example_013_025",
@@ -856,10 +856,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_higher_order_derivatives",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr13": {
-      "id": 2102259,
+      "id": 2102261,
       "skill_id": "gh_HigherOrderDerivatives",
       "source_order": 26,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_013_026",
@@ -873,10 +873,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_higher_order_derivatives",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex14": {
-      "id": 2102258,
+      "id": 2102260,
       "skill_id": "gh_HigherOrderDerivatives",
       "source_order": 27,
       "anchor_id": "general_elective_math_a_upper_section_example_014_027",
@@ -890,10 +890,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_taylor_expansion_coefficients",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr14": {
-      "id": 2102260,
+      "id": 2102262,
       "skill_id": "gh_HigherOrderDerivatives",
       "source_order": 28,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_014_028",
@@ -907,10 +907,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_taylor_expansion_coefficients",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex15": {
-      "id": 2102263,
+      "id": 2102265,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 29,
       "anchor_id": "general_elective_math_a_upper_section_example_015_029",
@@ -924,10 +924,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_tangent_of_product",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr15": {
-      "id": 2102269,
+      "id": 2102271,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 30,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_015_030",
@@ -941,10 +941,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_tangent_of_product",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex16": {
-      "id": 2102264,
+      "id": 2102266,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 31,
       "anchor_id": "general_elective_math_a_upper_section_example_016_031",
@@ -958,10 +958,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_tangent_point_from_slope",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr16": {
-      "id": 2102270,
+      "id": 2102272,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 32,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_016_032",
@@ -975,10 +975,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_tangent_parameters",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex17": {
-      "id": 2102265,
+      "id": 2102267,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 33,
       "anchor_id": "general_elective_math_a_upper_section_example_017_033",
@@ -992,10 +992,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_tangents_from_external_point",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr17": {
-      "id": 2102271,
+      "id": 2102273,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 34,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_017_034",
@@ -1009,10 +1009,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_tangents_from_external_point",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex18": {
-      "id": 2102266,
+      "id": 2102268,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 35,
       "anchor_id": "general_elective_math_a_upper_section_example_018_035",
@@ -1026,10 +1026,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_linear_approximation",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr18": {
-      "id": 2102272,
+      "id": 2102274,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 36,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_018_036",
@@ -1043,10 +1043,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_linear_approximation",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex19": {
-      "id": 2102267,
+      "id": 2102269,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 37,
       "anchor_id": "general_elective_math_a_upper_section_example_019_037",
@@ -1060,10 +1060,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_binomial_linear_approximation",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr19": {
-      "id": 2102273,
+      "id": 2102275,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 38,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_019_038",
@@ -1077,10 +1077,10 @@
       "stage": "basic",
       "learning_group": "elective_a1_u03_compound_interest_estimate",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "ex20": {
-      "id": 2102268,
+      "id": 2102270,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 39,
       "anchor_id": "general_elective_math_a_upper_section_example_020_039",
@@ -1094,10 +1094,10 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_motion_velocity_acceleration",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "pr20": {
-      "id": 2102274,
+      "id": 2102276,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 40,
       "anchor_id": "general_elective_math_a_upper_section_in_class_practice_020_040",
@@ -1111,7 +1111,7 @@
       "stage": "advanced",
       "learning_group": "elective_a1_u03_motion_velocity_acceleration",
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf1": {
       "id": 2102228,
@@ -1128,10 +1128,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf2": {
-      "id": 2102249,
+      "id": 2102229,
       "skill_id": "gh_DerivativeAndTangentLine",
       "source_order": 42,
       "anchor_id": "general_elective_math_a_upper_section_exercise_002_042",
@@ -1145,10 +1145,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf3": {
-      "id": 2102261,
+      "id": 2102250,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 43,
       "anchor_id": "general_elective_math_a_upper_section_exercise_003_043",
@@ -1162,10 +1162,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "tf4": {
-      "id": 2102275,
+      "id": 2102251,
       "skill_id": "gh_DerivativeAndTangentLine",
       "source_order": 44,
       "anchor_id": "general_elective_math_a_upper_section_exercise_004_044",
@@ -1179,10 +1179,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic1": {
-      "id": 2102250,
+      "id": 2102252,
       "skill_id": "gh_HigherOrderDerivatives",
       "source_order": 45,
       "anchor_id": "general_elective_math_a_upper_section_exercise_001_045",
@@ -1196,10 +1196,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic2": {
-      "id": 2102251,
+      "id": 2102253,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 46,
       "anchor_id": "general_elective_math_a_upper_section_exercise_002_046",
@@ -1213,10 +1213,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic3": {
-      "id": 2102252,
+      "id": 2102254,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 47,
       "anchor_id": "general_elective_math_a_upper_section_exercise_003_047",
@@ -1230,10 +1230,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic4": {
-      "id": 2102253,
+      "id": 2102255,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 48,
       "anchor_id": "general_elective_math_a_upper_section_exercise_004_048",
@@ -1247,10 +1247,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic5": {
-      "id": 2102254,
+      "id": 2102256,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 49,
       "anchor_id": "general_elective_math_a_upper_section_exercise_005_049",
@@ -1264,10 +1264,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic6": {
-      "id": 2102262,
+      "id": 2102263,
       "skill_id": "gh_HigherOrderDerivatives",
       "source_order": 50,
       "anchor_id": "general_elective_math_a_upper_section_exercise_006_050",
@@ -1281,10 +1281,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic7": {
-      "id": 2102255,
+      "id": 2102264,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 51,
       "anchor_id": "general_elective_math_a_upper_section_exercise_007_051",
@@ -1298,10 +1298,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic8": {
-      "id": 2102276,
+      "id": 2102277,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 52,
       "anchor_id": "general_elective_math_a_upper_section_exercise_008_052",
@@ -1315,10 +1315,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic9": {
-      "id": 2102277,
+      "id": 2102278,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 53,
       "anchor_id": "general_elective_math_a_upper_section_exercise_009_053",
@@ -1334,10 +1334,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic10": {
-      "id": 2102278,
+      "id": 2102279,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 54,
       "anchor_id": "general_elective_math_a_upper_section_exercise_010_054",
@@ -1351,10 +1351,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "basic11": {
-      "id": 2102279,
+      "id": 2102280,
       "skill_id": "gh_ApplicationsOfDerivatives",
       "source_order": 55,
       "anchor_id": "general_elective_math_a_upper_section_exercise_011_055",
@@ -1368,10 +1368,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv12": {
-      "id": 2102256,
+      "id": 2102257,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 56,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_012_056",
@@ -1385,10 +1385,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv13": {
-      "id": 2102229,
+      "id": 2102258,
       "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "source_order": 57,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_013_057",
@@ -1402,10 +1402,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv14": {
-      "id": 2102280,
+      "id": 2102230,
       "skill_id": "gh_DerivativeAndTangentLine",
       "source_order": 58,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_014_058",
@@ -1419,7 +1419,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv15": {
       "id": 2102281,
@@ -1436,7 +1436,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv16": {
       "id": 2102282,
@@ -1453,10 +1453,10 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     },
     "adv17": {
-      "id": 2102230,
+      "id": 2102231,
       "skill_id": "gh_DerivativeAndTangentLine",
       "source_order": 61,
       "anchor_id": "general_elective_math_a_upper_section_advanced_exercise_017_061",
@@ -1472,7 +1472,7 @@
       "stage": "assessment",
       "learning_group": null,
       "ungraded_self_study": false,
-      "isolated_id_only": true
+      "formal_id": true
     }
   },
   "worksheet": [
@@ -1490,7 +1490,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102249,
+      "example": 2102229,
       "skill": "gh_DerivativeAndTangentLine",
       "type": "elective_a1_u03_assessment_tf2",
       "mastery_type": "elective_a1_u03_assessment_tf2",
@@ -1503,7 +1503,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102261,
+      "example": 2102250,
       "skill": "gh_ApplicationsOfDerivatives",
       "type": "elective_a1_u03_assessment_tf3",
       "mastery_type": "elective_a1_u03_assessment_tf3",
@@ -1516,7 +1516,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102275,
+      "example": 2102251,
       "skill": "gh_DerivativeAndTangentLine",
       "type": "elective_a1_u03_assessment_tf4",
       "mastery_type": "elective_a1_u03_assessment_tf4",
@@ -1529,7 +1529,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102250,
+      "example": 2102252,
       "skill": "gh_HigherOrderDerivatives",
       "type": "elective_a1_u03_assessment_basic1",
       "mastery_type": "elective_a1_u03_assessment_basic1",
@@ -1542,7 +1542,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102251,
+      "example": 2102253,
       "skill": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "type": "elective_a1_u03_assessment_basic2",
       "mastery_type": "elective_a1_u03_assessment_basic2",
@@ -1555,7 +1555,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102252,
+      "example": 2102254,
       "skill": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "type": "elective_a1_u03_assessment_basic3",
       "mastery_type": "elective_a1_u03_assessment_basic3",
@@ -1568,7 +1568,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102253,
+      "example": 2102255,
       "skill": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "type": "elective_a1_u03_assessment_basic4",
       "mastery_type": "elective_a1_u03_assessment_basic4",
@@ -1581,7 +1581,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102254,
+      "example": 2102256,
       "skill": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "type": "elective_a1_u03_assessment_basic5",
       "mastery_type": "elective_a1_u03_assessment_basic5",
@@ -1594,7 +1594,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102262,
+      "example": 2102263,
       "skill": "gh_HigherOrderDerivatives",
       "type": "elective_a1_u03_assessment_basic6",
       "mastery_type": "elective_a1_u03_assessment_basic6",
@@ -1607,7 +1607,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102255,
+      "example": 2102264,
       "skill": "gh_ApplicationsOfDerivatives",
       "type": "elective_a1_u03_assessment_basic7",
       "mastery_type": "elective_a1_u03_assessment_basic7",
@@ -1620,7 +1620,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102276,
+      "example": 2102277,
       "skill": "gh_ApplicationsOfDerivatives",
       "type": "elective_a1_u03_assessment_basic8",
       "mastery_type": "elective_a1_u03_assessment_basic8",
@@ -1633,7 +1633,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102277,
+      "example": 2102278,
       "skill": "gh_ApplicationsOfDerivatives",
       "type": "elective_a1_u03_assessment_basic9",
       "mastery_type": "elective_a1_u03_assessment_basic9",
@@ -1646,7 +1646,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102278,
+      "example": 2102279,
       "skill": "gh_ApplicationsOfDerivatives",
       "type": "elective_a1_u03_assessment_basic10",
       "mastery_type": "elective_a1_u03_assessment_basic10",
@@ -1659,7 +1659,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102279,
+      "example": 2102280,
       "skill": "gh_ApplicationsOfDerivatives",
       "type": "elective_a1_u03_assessment_basic11",
       "mastery_type": "elective_a1_u03_assessment_basic11",
@@ -1672,7 +1672,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102256,
+      "example": 2102257,
       "skill": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "type": "elective_a1_u03_assessment_adv12",
       "mastery_type": "elective_a1_u03_assessment_adv12",
@@ -1685,7 +1685,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102229,
+      "example": 2102258,
       "skill": "gh_DerivativeFunctionAndDifferentiationFormulas",
       "type": "elective_a1_u03_assessment_adv13",
       "mastery_type": "elective_a1_u03_assessment_adv13",
@@ -1698,7 +1698,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102280,
+      "example": 2102230,
       "skill": "gh_DerivativeAndTangentLine",
       "type": "elective_a1_u03_assessment_adv14",
       "mastery_type": "elective_a1_u03_assessment_adv14",
@@ -1737,7 +1737,7 @@
       "ungraded_self_study": false
     },
     {
-      "example": 2102230,
+      "example": 2102231,
       "skill": "gh_DerivativeAndTangentLine",
       "type": "elective_a1_u03_assessment_adv17",
       "mastery_type": "elective_a1_u03_assessment_adv17",
@@ -1755,5 +1755,5 @@
   "learning_source_count": 40,
   "chapter_position_count": 21,
   "skill_assessment": "Skill 評量使用章末題源，經正常 Skill 階段指派時記錄掌握；章末自我評量不記錄 Skill 掌握。",
-  "identity_note": "來源以 anchor_id 為穩定識別。此處的 id 是 U3 隔離資料庫的 ID；正式匯入後必須依 anchor_id 重新核對正式 ID 與內容 hash，並重建正式 bundle。"
+  "identity_note": "ID 已依 anchor_id 重綁為正式資料庫 ID；數學內容與已驗候選相同。"
 }

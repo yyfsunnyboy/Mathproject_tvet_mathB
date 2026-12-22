@@ -1,0 +1,2141 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a1_u03_differentiation",
+  "proposal_revision": "393220abe0ef39bb4f7105cc4292b4d425fcdf0b618b767c3c34e956618dbbdf",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin",
+    "approved_revision": "393220abe0ef39bb4f7105cc4292b4d425fcdf0b618b767c3c34e956618dbbdf",
+    "reviewed_candidate_commit": "12720d2b0aaf8309730f6f8b37a56e053531cb4c",
+    "approved_at": "2026-12-22T22:15:59+08:00",
+    "approval_message_id": "Sentinel_a462e5f9f3e481918b38fedf34dd6f51",
+    "approved_candidate_bundle_sha256": "e94be01aa4b9d7d68152a0c635d97a660edf7daf7b429ba22d57dc8d1bb48d8d",
+    "approved_integration_commit": "dea3b86a2a399fba715091be81f9c89ad8876c83",
+    "approval_scope": "使用者葉士瑋於 2026-12-22 22:15:59（台灣時間）明確核准 U3 正式上線，message Sentinel_a462e5f9f3e481918b38fedf34dd6f51。核准候選 12720d2b、整合 dea3b86a、bundle SHA E94BE01AA4B9D7D68152A0C635D97A660EDF7DAF7B429BA22D57DC8D1BB48D8D。選修數學甲(上) 單元3 微分，正式資料庫以 V3 將舊 45 題替換為 61 題，正式 ID 2102222–2102282。依 anchor_id 將 52 筆隔離 ID 重綁為正式 ID；61 題題幹、解答、Skill、說明、題型與圖片內容 hash 與已驗候選相同。題圖位元組相同，檔名隨正式 ID 改為 2102231-1.png（進階題17）與 2102278-1.png（基礎題9）。正式 anchor 對照 SHA-256 2203949c61b826d401daf63fc2a17f89e06278aeee5ec438130d709fa3673f12。"
+  },
+  "domain_key": "general_high.elective_a1_differentiation",
+  "package_name": "elective_a1_u03_differentiation",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "2bb96bb46a2976b59d51155fe82d325cbe72ecf40bdae853ce3032d4734d0e35",
+    "candidates/__init__.py": "b4506006fb052db46e7f1fce3df5995ca8be977e632aa2920b49ae65d7b9874d",
+    "candidates/binding.py": "b30f6032c872dc89355cdc5ef70c2e0b8d447ee7336cb1213faba7962d7dac14",
+    "candidates/checkers.py": "e1f6a618d11c37a2717a30e4a85d772151ce4adbc8d922a6f42b96ff60954183",
+    "candidates/source_contracts.py": "49432d10337130bc26fffe5bb81747e432d36b67809dcffc214af6fa608bae04",
+    "domain.py": "82bf933dcef0fbc3ae4ef1d8259feba203ae69086f61166b4566bf1f38908bdf",
+    "figures/2102231-1.png": "0d1e0d42bb69e592e79c9f6e773048c3c1648daecb34e1c99b710b1df2664475",
+    "figures/2102278-1.png": "b664a59c5b5531185b0ba6b4556d37a503d29ff64bf5bb2c10c4730116d17db1",
+    "figures/solution-ex1.png": "49459a04a2bfa49df1a9fd963da9d8eef1707222b92488e139da5bfd56b85135",
+    "figures/solution-ex11.png": "b44582ac7c5ca808a38c26a72c60b842693d2d2f56bcc3bcc16b78fb69aa0e49",
+    "figures/solution-ex16.png": "1ec49c44bcb569d24633e3d057506b7474254f4b34f02c9ac53323b9361979ae",
+    "figures/solution-ex17.png": "128702fc9a211919216fbb43ea8d960cab8d0c127c3aca06d7757f347dcadbe7",
+    "figures/solution-ex2.png": "a8e723c3a26029c3b443f3ee3fcf7fac904ba696c563372a5185b90557bfc179",
+    "figures/solution-ex3.png": "83127c4c14b7fc43e02e446391c383590923e0c3a2c4ef6e08c8c1b814073070",
+    "verified-stage1.json": "f5378367bf7376613d241a7fe2c537083ddd4a7134d3cde56a4995f92c178fb4",
+    "verified_source_pins.json": "0cb4528f640b17abe01e1b21fb7a840115969fce51e523674ed880d517c463ee"
+  },
+  "operations": {
+    "elective_a1_u03_ex1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex1"
+      ]
+    },
+    "elective_a1_u03_pr1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr1"
+      ]
+    },
+    "elective_a1_u03_ex2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex2"
+      ]
+    },
+    "elective_a1_u03_pr2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr2"
+      ]
+    },
+    "elective_a1_u03_ex3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex3"
+      ]
+    },
+    "elective_a1_u03_pr3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr3"
+      ]
+    },
+    "elective_a1_u03_ex4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex4"
+      ]
+    },
+    "elective_a1_u03_pr4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr4"
+      ]
+    },
+    "elective_a1_u03_ex5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex5"
+      ]
+    },
+    "elective_a1_u03_pr5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr5"
+      ]
+    },
+    "elective_a1_u03_ex6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex6"
+      ]
+    },
+    "elective_a1_u03_pr6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr6"
+      ]
+    },
+    "elective_a1_u03_ex7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex7"
+      ]
+    },
+    "elective_a1_u03_pr7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr7"
+      ]
+    },
+    "elective_a1_u03_ex8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex8"
+      ]
+    },
+    "elective_a1_u03_pr8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr8"
+      ]
+    },
+    "elective_a1_u03_ex9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex9"
+      ]
+    },
+    "elective_a1_u03_pr9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr9"
+      ]
+    },
+    "elective_a1_u03_ex10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex10"
+      ]
+    },
+    "elective_a1_u03_pr10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr10"
+      ]
+    },
+    "elective_a1_u03_ex11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex11"
+      ]
+    },
+    "elective_a1_u03_pr11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr11"
+      ]
+    },
+    "elective_a1_u03_ex12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex12"
+      ]
+    },
+    "elective_a1_u03_pr12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr12"
+      ]
+    },
+    "elective_a1_u03_ex13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex13"
+      ]
+    },
+    "elective_a1_u03_pr13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr13"
+      ]
+    },
+    "elective_a1_u03_ex14": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex14"
+      ]
+    },
+    "elective_a1_u03_pr14": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr14"
+      ]
+    },
+    "elective_a1_u03_ex15": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex15"
+      ]
+    },
+    "elective_a1_u03_pr15": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr15"
+      ]
+    },
+    "elective_a1_u03_ex16": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex16"
+      ]
+    },
+    "elective_a1_u03_pr16": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr16"
+      ]
+    },
+    "elective_a1_u03_ex17": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex17"
+      ]
+    },
+    "elective_a1_u03_pr17": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr17"
+      ]
+    },
+    "elective_a1_u03_ex18": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex18"
+      ]
+    },
+    "elective_a1_u03_pr18": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr18"
+      ]
+    },
+    "elective_a1_u03_ex19": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex19"
+      ]
+    },
+    "elective_a1_u03_pr19": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr19"
+      ]
+    },
+    "elective_a1_u03_ex20": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_ex20"
+      ]
+    },
+    "elective_a1_u03_pr20": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_pr20"
+      ]
+    },
+    "elective_a1_u03_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_tf1"
+      ]
+    },
+    "elective_a1_u03_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_tf2"
+      ]
+    },
+    "elective_a1_u03_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_tf3"
+      ]
+    },
+    "elective_a1_u03_tf4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_tf4"
+      ]
+    },
+    "elective_a1_u03_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic1"
+      ]
+    },
+    "elective_a1_u03_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic2"
+      ]
+    },
+    "elective_a1_u03_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic3"
+      ]
+    },
+    "elective_a1_u03_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic4"
+      ]
+    },
+    "elective_a1_u03_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic5"
+      ]
+    },
+    "elective_a1_u03_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic6"
+      ]
+    },
+    "elective_a1_u03_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic7"
+      ]
+    },
+    "elective_a1_u03_basic8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic8"
+      ]
+    },
+    "elective_a1_u03_basic9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic9"
+      ]
+    },
+    "elective_a1_u03_basic10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic10"
+      ]
+    },
+    "elective_a1_u03_basic11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_basic11"
+      ]
+    },
+    "elective_a1_u03_adv12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_adv12"
+      ]
+    },
+    "elective_a1_u03_adv13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_adv13"
+      ]
+    },
+    "elective_a1_u03_adv14": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_adv14"
+      ]
+    },
+    "elective_a1_u03_adv15": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_adv15"
+      ]
+    },
+    "elective_a1_u03_adv16": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_adv16"
+      ]
+    },
+    "elective_a1_u03_adv17": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u03_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u03_adv17"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a1_u03_ex1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102222,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102222,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_pr1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102225,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102225,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_ex2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102223,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102223,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_pr2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102226,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102226,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_ex3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102224,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102224,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_pr3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102227,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102227,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_ex4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102232,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102232,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102241,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102241,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102233,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102233,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102242,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102242,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102234,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102234,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102243,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102243,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102235,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102235,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102244,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102244,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102236,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102236,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102245,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102245,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102237,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102237,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102246,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102246,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102238,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102238,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102247,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102247,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102239,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102239,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102248,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102248,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102240,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102240,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_pr12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102249,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102249,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_ex13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102259,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102259,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102261,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102261,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex14": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102260,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102260,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr14": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102262,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102262,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex15": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102265,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102265,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr15": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102271,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102271,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex16": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102266,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102266,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr16": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102272,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102272,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex17": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102267,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102267,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr17": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102273,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102273,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex18": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102268,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102268,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr18": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102274,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102274,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex19": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102269,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102269,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr19": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102275,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102275,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_ex20": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102270,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102270,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_pr20": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102276,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102276,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102228,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102228,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102229,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102229,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102250,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102250,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_tf4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102251,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102251,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102252,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102252,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102253,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102253,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102254,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102254,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102255,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102255,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102256,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102256,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102263,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102263,
+          "skill_id": "gh_HigherOrderDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102264,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102264,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_basic8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102277,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102277,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_basic9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102278,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102278,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_basic10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102279,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102279,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_basic11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102280,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102280,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_adv12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102257,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102257,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_adv13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102258,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102258,
+          "skill_id": "gh_DerivativeFunctionAndDifferentiationFormulas"
+        }
+      }
+    ],
+    "elective_a1_u03_adv14": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102230,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102230,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ],
+    "elective_a1_u03_adv15": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102281,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102281,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_adv16": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102282,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102282,
+          "skill_id": "gh_ApplicationsOfDerivatives"
+        }
+      }
+    ],
+    "elective_a1_u03_adv17": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102231,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102231,
+          "skill_id": "gh_DerivativeAndTangentLine"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a1_u03_ex1",
+    "elective_a1_u03_pr1",
+    "elective_a1_u03_ex2",
+    "elective_a1_u03_pr2",
+    "elective_a1_u03_ex3",
+    "elective_a1_u03_pr3",
+    "elective_a1_u03_ex4",
+    "elective_a1_u03_pr4",
+    "elective_a1_u03_ex5",
+    "elective_a1_u03_pr5",
+    "elective_a1_u03_ex6",
+    "elective_a1_u03_pr6",
+    "elective_a1_u03_ex7",
+    "elective_a1_u03_pr7",
+    "elective_a1_u03_ex8",
+    "elective_a1_u03_pr8",
+    "elective_a1_u03_ex9",
+    "elective_a1_u03_pr9",
+    "elective_a1_u03_ex10",
+    "elective_a1_u03_pr10",
+    "elective_a1_u03_ex11",
+    "elective_a1_u03_pr11",
+    "elective_a1_u03_ex12",
+    "elective_a1_u03_pr12",
+    "elective_a1_u03_ex13",
+    "elective_a1_u03_pr13",
+    "elective_a1_u03_ex14",
+    "elective_a1_u03_pr14",
+    "elective_a1_u03_ex15",
+    "elective_a1_u03_pr15",
+    "elective_a1_u03_ex16",
+    "elective_a1_u03_pr16",
+    "elective_a1_u03_ex17",
+    "elective_a1_u03_pr17",
+    "elective_a1_u03_ex18",
+    "elective_a1_u03_pr18",
+    "elective_a1_u03_ex19",
+    "elective_a1_u03_pr19",
+    "elective_a1_u03_ex20",
+    "elective_a1_u03_pr20",
+    "elective_a1_u03_tf1",
+    "elective_a1_u03_tf2",
+    "elective_a1_u03_tf3",
+    "elective_a1_u03_tf4",
+    "elective_a1_u03_basic1",
+    "elective_a1_u03_basic2",
+    "elective_a1_u03_basic3",
+    "elective_a1_u03_basic4",
+    "elective_a1_u03_basic5",
+    "elective_a1_u03_basic6",
+    "elective_a1_u03_basic7",
+    "elective_a1_u03_basic8",
+    "elective_a1_u03_basic9",
+    "elective_a1_u03_basic10",
+    "elective_a1_u03_basic11",
+    "elective_a1_u03_adv12",
+    "elective_a1_u03_adv13",
+    "elective_a1_u03_adv14",
+    "elective_a1_u03_adv15",
+    "elective_a1_u03_adv16",
+    "elective_a1_u03_adv17"
+  ],
+  "skill_bindings": {
+    "gh_DerivativeAndTangentLine": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u03_ex1",
+        "elective_a1_u03_pr1",
+        "elective_a1_u03_ex2",
+        "elective_a1_u03_pr2",
+        "elective_a1_u03_ex3",
+        "elective_a1_u03_pr3",
+        "elective_a1_u03_tf1",
+        "elective_a1_u03_tf2",
+        "elective_a1_u03_tf4",
+        "elective_a1_u03_adv14",
+        "elective_a1_u03_adv17"
+      ]
+    },
+    "gh_DerivativeFunctionAndDifferentiationFormulas": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u03_ex4",
+        "elective_a1_u03_pr4",
+        "elective_a1_u03_ex5",
+        "elective_a1_u03_pr5",
+        "elective_a1_u03_ex6",
+        "elective_a1_u03_pr6",
+        "elective_a1_u03_ex7",
+        "elective_a1_u03_pr7",
+        "elective_a1_u03_ex8",
+        "elective_a1_u03_pr8",
+        "elective_a1_u03_ex9",
+        "elective_a1_u03_pr9",
+        "elective_a1_u03_ex10",
+        "elective_a1_u03_pr10",
+        "elective_a1_u03_ex11",
+        "elective_a1_u03_pr11",
+        "elective_a1_u03_ex12",
+        "elective_a1_u03_pr12",
+        "elective_a1_u03_basic2",
+        "elective_a1_u03_basic3",
+        "elective_a1_u03_basic4",
+        "elective_a1_u03_basic5",
+        "elective_a1_u03_adv12",
+        "elective_a1_u03_adv13"
+      ]
+    },
+    "gh_HigherOrderDerivatives": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u03_ex13",
+        "elective_a1_u03_pr13",
+        "elective_a1_u03_ex14",
+        "elective_a1_u03_pr14",
+        "elective_a1_u03_basic1",
+        "elective_a1_u03_basic6"
+      ]
+    },
+    "gh_ApplicationsOfDerivatives": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u03_ex15",
+        "elective_a1_u03_pr15",
+        "elective_a1_u03_ex16",
+        "elective_a1_u03_pr16",
+        "elective_a1_u03_ex17",
+        "elective_a1_u03_pr17",
+        "elective_a1_u03_ex18",
+        "elective_a1_u03_pr18",
+        "elective_a1_u03_ex19",
+        "elective_a1_u03_pr19",
+        "elective_a1_u03_ex20",
+        "elective_a1_u03_pr20",
+        "elective_a1_u03_tf3",
+        "elective_a1_u03_basic7",
+        "elective_a1_u03_basic8",
+        "elective_a1_u03_basic9",
+        "elective_a1_u03_basic10",
+        "elective_a1_u03_basic11",
+        "elective_a1_u03_adv15",
+        "elective_a1_u03_adv16"
+      ]
+    }
+  }
+}

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "core/domain/promoted/elective_a1_u03_differentiation"
 COVERAGE = json.loads((ROOT / "configs/general_high_elective_a1_u03_candidate_coverage.json").read_text(encoding="utf-8"))
 SNAPSHOT = PACKAGE / "verified-stage1.json"
-SNAPSHOT_SHA256 = "21bceb6b620cb1c1b9252f14488115617698fff275b30eb964f44ced186ae36a"
+SNAPSHOT_SHA256 = "f5378367bf7376613d241a7fe2c537083ddd4a7134d3cde56a4995f92c178fb4"
 HIDDEN = frozenset({
     "answer", "correct_answer", "display_answer", "parameters", "reference_solution",
     "reference_parts", "detailed_solution", "boundary_notes", "generation_details",

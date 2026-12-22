@@ -112,8 +112,18 @@ def test_snapshot_matches_isolated_import_by_anchor():
         anchor = json.loads(row["notes"] or "{}").get("question_anchor") or {}
         imported[anchor.get("anchor_id")] = row
     assert len(imported) == 61
+    mapping = json.loads(
+        (ROOT / "reports/elective_a1_u03_release/u03-formal-anchor-id-map.json").read_text(encoding="utf-8")
+    )
+    formal_ids = {item["anchor_id"]: item["formal_id"] for item in mapping}
+    for item in mapping:
+        assert not item["differences"]
+        assert sha256(imported[item["anchor_id"]]["problem_text"].encode("utf-8")).hexdigest() == item["stem_sha256"]
+        assert sha256((imported[item["anchor_id"]]["detailed_solution"] or "").encode("utf-8")).hexdigest() == item["solution_sha256"]
+    assert {anchor: row["id"] for anchor, row in imported.items()} == formal_ids
     for row in snapshot["rows"]:
         saved = imported[row["anchor_id"]]
+        assert row["id"] == formal_ids[row["anchor_id"]]
         assert saved["id"] == row["id"]
         assert saved["skill_id"] == row["skill_id"]
         assert saved["problem_type"] == row["problem_type"]
@@ -123,16 +133,21 @@ def test_snapshot_matches_isolated_import_by_anchor():
 
 
 @pytest.mark.skipif(not PRODUCTION_DB.is_file(), reason="production database unavailable")
-def test_production_unit_3_keeps_its_previous_rows():
+def test_production_unit_3_has_released_rows():
     connection = sqlite3.connect("file:%s?mode=ro" % PRODUCTION_DB.as_posix(), uri=True)
     try:
-        count = connection.execute(
-            "select count(*) from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
+        rows = connection.execute(
+            "select id, notes from textbook_examples where source_curriculum=? and source_volume=? and source_chapter=?",
             (PINS["curriculum"], PINS["volume"], PINS["chapter"]),
-        ).fetchone()[0]
+        ).fetchall()
+        old = connection.execute("select count(*) from textbook_examples where id between 2927 and 2971").fetchone()[0]
     finally:
         connection.close()
-    assert count == 45
+    assert len(rows) == 61
+    assert old == 0
+    formal = {(json.loads(notes or "{}").get("question_anchor") or {}).get("anchor_id"): row_id for row_id, notes in rows}
+    for row in domain._snapshot()["rows"]:
+        assert formal[row["anchor_id"]] == row["id"]
 
 
 @pytest.mark.parametrize("pin", SOURCES, ids=lambda pin: "%d-%s" % (pin["source_order"], pin["builder_key"]))
@@ -361,7 +376,7 @@ def test_linear_estimate_four_answers_and_difference_field(key, seed):
 def test_in_class_practice_18_original_matches_textbook_values():
     pin = BY_KEY["pr18"]
     assert pin["source_order"] == 36
-    assert pin["id"] == 2102272
+    assert pin["id"] == 2102274
     assert pin["anchor_id"] == "general_elective_math_a_upper_section_in_class_practice_018_036"
     payload = generate("pr18", 0)
     assert "x^{3}+x^{2}+x+1" in compact(payload["question_text"]).replace("^", "^{", 0) or "x^3+x^2+x+1" in compact(payload["question_text"])

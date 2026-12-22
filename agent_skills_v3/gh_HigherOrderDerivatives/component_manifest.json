@@ -1,0 +1,73 @@
+{
+  "skill_id": "gh_HigherOrderDerivatives",
+  "publish_status": "production_manifest_compiled",
+  "component_count": 6,
+  "components": [
+    {
+      "component_id": "src_2102259",
+      "textbook_example_id": 2102259,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u03_ex13",
+      "domain_operation": "elective_a1_u03_ex13",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102259/generate.py"
+    },
+    {
+      "component_id": "src_2102261",
+      "textbook_example_id": 2102261,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u03_pr13",
+      "domain_operation": "elective_a1_u03_pr13",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102261/generate.py"
+    },
+    {
+      "component_id": "src_2102260",
+      "textbook_example_id": 2102260,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u03_ex14",
+      "domain_operation": "elective_a1_u03_ex14",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "example",
+      "generate_py": "components/src_2102260/generate.py"
+    },
+    {
+      "component_id": "src_2102262",
+      "textbook_example_id": 2102262,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u03_pr14",
+      "domain_operation": "elective_a1_u03_pr14",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "quiz",
+      "generate_py": "components/src_2102262/generate.py"
+    },
+    {
+      "component_id": "src_2102252",
+      "textbook_example_id": 2102252,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u03_basic1",
+      "domain_operation": "elective_a1_u03_basic1",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102252/generate.py"
+    },
+    {
+      "component_id": "src_2102263",
+      "textbook_example_id": 2102263,
+      "status": "verified",
+      "problem_type_id": "elective_a1_u03_basic6",
+      "domain_operation": "elective_a1_u03_basic6",
+      "presentation_mode": "multi_part",
+      "answer_type": "structured_parts",
+      "source_kind": "test",
+      "generate_py": "components/src_2102263/generate.py"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "approver": "admin",
+  "approved_by_person": "使用者葉士瑋",
+  "approved_at": "2026-12-22T22:15:59+08:00",
+  "approval_message_id": "Sentinel_a462e5f9f3e481918b38fedf34dd6f51",
+  "approval_text": "使用者葉士瑋已明確核准 U3 正式上線",
+  "units": {
+    "u03": {
+      "approved_candidate_bundle": "C:\\Users\\yehiv\\AppData\\Local\\Temp\\mathb-elective-a1-u03-formal-20261222\\release-bundle-student-candidate\\promotion_bundle.json",
+      "approved_candidate_bundle_file_sha256": "e94be01aa4b9d7d68152a0c635d97a660edf7daf7b429ba22d57dc8d1bb48d8d",
+      "candidate_commit": "12720d2b0aaf8309730f6f8b37a56e053531cb4c",
+      "integration_commit": "dea3b86a2a399fba715091be81f9c89ad8876c83",
+      "candidate_proposal_revision": "12f4e80736032cff5197e1841f7f5bfd1507b7dc140b064bc56fcf6c13607e86",
+      "proposal_revision": "393220abe0ef39bb4f7105cc4292b4d425fcdf0b618b767c3c34e956618dbbdf",
+      "approved_bundle": "C:\\Users\\yehiv\\AppData\\Local\\Temp\\mathb-elective-a1-u03-release-20261222\\approved-bundle-u03\\promotion_bundle.json",
+      "approved_bundle_file_sha256": "da4203cc7488bd84658517007af25db241e773fd87de7fa947eb5035ea00642b",
+      "review_before": {
+        "status": "not_approved",
+        "approved_by": "",
+        "approved_revision": "",
+        "reviewed_candidate_commit": "12720d2b0aaf8309730f6f8b37a56e053531cb4c"
+      },
+      "review_after": {
+        "status": "human_approved",
+        "approved_by": "admin",
+        "approved_revision": "393220abe0ef39bb4f7105cc4292b4d425fcdf0b618b767c3c34e956618dbbdf",
+        "reviewed_candidate_commit": "12720d2b0aaf8309730f6f8b37a56e053531cb4c",
+        "approved_at": "2026-12-22T22:15:59+08:00",
+        "approval_message_id": "Sentinel_a462e5f9f3e481918b38fedf34dd6f51",
+        "approved_candidate_bundle_sha256": "e94be01aa4b9d7d68152a0c635d97a660edf7daf7b429ba22d57dc8d1bb48d8d",
+        "approved_integration_commit": "dea3b86a2a399fba715091be81f9c89ad8876c83",
+        "approval_scope": "使用者葉士瑋於 2026-12-22 22:15:59（台灣時間）明確核准 U3 正式上線，message Sentinel_a462e5f9f3e481918b38fedf34dd6f51。核准候選 12720d2b、整合 dea3b86a、bundle SHA E94BE01AA4B9D7D68152A0C635D97A660EDF7DAF7B429BA22D57DC8D1BB48D8D。選修數學甲(上) 單元3 微分，正式資料庫以 V3 將舊 45 題替換為 61 題，正式 ID 2102222–2102282。依 anchor_id 將 52 筆隔離 ID 重綁為正式 ID；61 題題幹、解答、Skill、說明、題型與圖片內容 hash 與已驗候選相同。題圖位元組相同，檔名隨正式 ID 改為 2102231-1.png（進階題17）與 2102278-1.png（基礎題9）。正式 anchor 對照 SHA-256 2203949c61b826d401daf63fc2a17f89e06278aeee5ec438130d709fa3673f12。"
+      },
+      "package_files_different_from_approved_candidate": [
+        [
+          "candidates/binding.py",
+          "candidates/binding.py",
+          "eee2a085048fc6aa1446528cee9406c5174a9983936c7d7a0d45cd9c3a540405",
+          "b30f6032c872dc89355cdc5ef70c2e0b8d447ee7336cb1213faba7962d7dac14"
+        ],
+        [
+          "verified-stage1.json",
+          "verified-stage1.json",
+          "21bceb6b620cb1c1b9252f14488115617698fff275b30eb964f44ced186ae36a",
+          "f5378367bf7376613d241a7fe2c537083ddd4a7134d3cde56a4995f92c178fb4"
+        ],
+        [
+          "verified_source_pins.json",
+          "verified_source_pins.json",
+          "1be66752181e08468b362f64cda3c2d4af2a7fc819cab8ccde4a896ad7a28c7f",
+          "0cb4528f640b17abe01e1b21fb7a840115969fce51e523674ed880d517c463ee"
+        ]
+      ]
+    }
+  },
+  "installed_components": [
+    "agent_skills_v3/gh_ApplicationsOfDerivatives",
+    "agent_skills_v3/gh_DerivativeAndTangentLine",
+    "agent_skills_v3/gh_DerivativeFunctionAndDifferentiationFormulas",
+    "agent_skills_v3/gh_HigherOrderDerivatives",
+    "skills/gh_ApplicationsOfDerivatives.py",
+    "skills/gh_DerivativeAndTangentLine.py",
+    "skills/gh_DerivativeFunctionAndDifferentiationFormulas.py",
+    "skills/gh_HigherOrderDerivatives.py"
+  ],
+  "replaced_legacy_facades": [
+    "skills/gh_ApplicationsOfDerivatives.py"
+  ],
+  "u03_formal_anchor_id_map_sha256": "2203949c61b826d401daf63fc2a17f89e06278aeee5ec438130d709fa3673f12"
+}
