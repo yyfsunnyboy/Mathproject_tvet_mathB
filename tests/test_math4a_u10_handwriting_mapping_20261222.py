@@ -317,6 +317,41 @@ def test_live_aligned_latex_keeps_corrected_chinese_area():
     assert response["final_answer_correct"] is True
 
 
+def test_live_nested_subquestion_dictionary_keeps_corrected_area():
+    fields = {
+        "Pp_x": "9", "Pp_y": "27",
+        "Qp_x": "-9", "Qp_y": "27",
+        "Rp_x": "-9", "Rp_y": "-27",
+        "Sp_x": "9", "Sp_y": "-27",
+        "area": "972",
+    }
+    response = _response({
+        "recognized_answer": {
+            "(1)": {"P'": "(9, 27)", "Q'": "(-9, 27)", "R'": "(-9, -27)", "S'": "(9, -27)"},
+            "(2)": "972",
+        },
+        "recognized_latex": r"(1)\ P'=(9, 27),\ Q'=(-9, 27),\ R'=(-9, -27),\ S'=(9, -27);\ (2)\ \text{面積} = 972",
+        "recognized_steps": ["P' = (9, 27)", "Q' = (-9, 27)", "R' = (-9, -27)", "S' = (9, -27)", "面積 = 972"],
+        "mode": "solution_with_steps",
+    }, checker=lambda answer, expected, **kwargs: answer == fields)
+    assert response["normalized_answer"] == fields
+    assert response["completion_state"] == "completed"
+    assert response["is_correct"] is True
+    assert response["final_answer_correct"] is True
+
+
+def test_nested_dictionary_conflict_is_not_graded():
+    response = _response({
+        "recognized_answer": {
+            "(1)": {"P'": "(9, 27)", "Q'": "(-9, 27)", "R'": "(-9, -27)", "S'": "(9, -27)"},
+            "(2)": "972",
+        },
+        "recognized_steps": ["P' = (9, 27)", "Q' = (-9, 27)", "R' = (-9, -27)", "S' = (9, -27)", "面積 = 973"],
+    })
+    assert response["completion_state"] == "recognition_uncertain"
+    assert all(value == "" for value in response["normalized_answer"].values())
+
+
 def test_u09_matrix_mapping_is_unchanged():
     parts = [
         {

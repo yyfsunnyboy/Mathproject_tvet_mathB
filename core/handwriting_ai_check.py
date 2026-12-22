@@ -976,7 +976,15 @@ def _is_scaling_square_handwriting(ctx: HandwritingCheckContext) -> bool:
 
 def _scaling_square_text(value: Any) -> str:
     if isinstance(value, dict):
-        return "\n".join(f"{key} = {item}" for key, item in value.items())
+        lines = []
+        for key, item in value.items():
+            if isinstance(item, (dict, list, tuple)):
+                # Nested groups such as {"(1)": {"P'": "(9, 27)", ...}, "(2)": "972"}
+                # keep the labels inside the group.
+                lines.append(f"{key}\n{_scaling_square_text(item)}")
+            else:
+                lines.append(f"{key} = {item}")
+        return "\n".join(lines)
     if isinstance(value, (list, tuple)):
         return "\n".join(_scaling_square_text(item) for item in value)
     text = str(value or "")
