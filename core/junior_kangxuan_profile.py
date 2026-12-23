@@ -6,6 +6,7 @@ answer/math evidence. Never send this scope through Longteng question parsing.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
 from collections import Counter
@@ -137,6 +138,13 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]
     has_self_check=any("自我檢核" in normalize(row["text"]).replace(" ","") for row in rows)
     has_pretest=any(_AUR.search(row["text"]) for row in rows)
     result=["@kangxuan-layout"]; aur_index=0; used=set()
+    # The solution label is a separate small grey glyph. Its text lies
+    # slightly lower than the first actual solution line, so geometrically
+    # order it before the neighbouring answer line instead of leaking that line.
+    solution_rows=[row for row in rows if normalize(row["text"])=="解" and
+                   any("W7" in span.get("font","") and 9<span.get("size",0)<12 for span in row["spans"])]
+    for row in solution_rows: row["y"]-=15
+    rows.sort(key=lambda row:(round(row["y"],1),row["x"]))
     # Independent activity can overlap the regular exercise vertically. Only
     # isolate the right region when its rotated instructions have explicit
     # activity/action cues, a complex adjacent graphic, and the corresponding
@@ -191,6 +199,28 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]
                 side_regions.append({"pdf_page":page.number+1,"kind":"optional_activity_reference", "image_bbox":list(rect),
                     "instruction_bbox":[min(r["bbox"][0] for r in rotated),min(r["bbox"][1] for r in rotated),max(r["bbox"][2] for r in rotated),max(r["bbox"][3] for r in rotated)],
                     "grading":"reference_only", "verified":False})
+    # A PDF number-line drawing may be pure vector paths rather than an image.
+    # Horizontal dark thin axis plus ticks is a strong candidate; even a blank
+    # axis is kept as provisional for drawing tasks. Keep in geometric order
+    # without importing any solution-region or unrelated artwork.
+    drawings=page.get_drawings()
+    for drawing in drawings:
+        rect=drawing.get("rect");color=drawing.get("color")
+        if rect is None or color is None or max(color)>=.35 or rect.width<page.rect.width*.15 or rect.height>1.5:
+            continue
+        if rect.x0<25 or rect.x1>page.rect.width or rect.y0<40 or rect.y1>page.rect.height-30:continue
+        ticks=[d["rect"] for d in drawings if d.get("rect") is not None and d["rect"].width<1.5 and 3<d["rect"].height<18 and
+               d["rect"].x0>=rect.x0-1 and d["rect"].x1<=rect.x1+1 and abs((d["rect"].y0+d["rect"].y1)/2-rect.y0)<4]
+        # Store the axis bbox, not a guessed final crop: the complete tick
+        # labels/point annotation extent is still a required visual check.
+        meta={"axis_bbox":list(rect),"tick_count":len(ticks),"verified":False}
+        rows.append({"y":rect.y0,"x":rect.x0,"bbox":tuple(rect),"direction":(1,0),
+                     "text":"@kangxuan-vector:"+json.dumps(meta,separators=(",",":")),"spans":[]})
+    # Indices in used and thinking markers refer to the old order; preserve
+    # excluded rows by identity, then sort and rebuild exclusions.
+    removed={id(rows[i]) for i in used}
+    rows.sort(key=lambda row:(round(row["y"],1),row["x"]))
+    used={i for i,row in enumerate(rows) if id(row) in removed}
     history_rows=[row for row in rows if re.search(r"數學史|數學好好玩",normalize(row["text"]))]
     history_boundary=None
     if history_rows:
@@ -217,7 +247,15 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]
         if i in thinking_groups:
             result.append("動動腦");used.update(thinking_groups[i]);continue
         text=normalize(row["text"]);x=row["x"];y=row["y"];spans=row["spans"]
+        if row in solution_rows:
+            result.append("解");continue
+        if text.startswith("@kangxuan-vector:"):
+            result.append(text);continue
+        if has_pretest and x < page.rect.width*.48 and not _AUR.search(text): continue
         if has_self_check and x < page.rect.width*.60: continue
+        if re.fullmatch(r"\d+",text) and any("Arial-Bold" in sp.get("font","") and sp.get("size",0)>20 and sp.get("color")==0xffffff for sp in spans):continue
+        if re.match(r"^解答詳見",text):continue
+        if re.match(r"^P\.\s*\d+",text) and all(span.get("size",0)<11 for span in spans):continue
         # Graphic heading may contain only first glyph (自), while numeric
         # markers have rounded-bold font; retain actual section parent order.
         if text=="自" and any("W7" in span.get("font", "") and span.get("size",0)>20 for span in spans):
@@ -314,6 +352,12 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
                 start(n.group(1), *bucket[:2], page, no, n.group(2), bucket[2]); continue
             if _SOLUTION.match(line) and current is not None and current["kind"] == "textbook_example":
                 hidden = True; continue
+            if line.startswith("@kangxuan-vector:"):
+                if current is not None and not hidden:
+                    candidate=json.loads(line.removeprefix("@kangxuan-vector:"))
+                    candidate["pdf_page"]=page
+                    current.setdefault("vector_figure_candidates",[]).append(candidate)
+                continue
             if current is not None and not hidden:
                 current["stem_lines"].append(line)
                 if page not in current["pdf_pages"]: current["pdf_pages"].append(page)
@@ -325,7 +369,10 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             assessment_order += 1
             parent["chapter_assessment_order"] = assessment_order
         stem=parent["student_stem"]
-        if re.search(r"畫出|畫在|畫一|標記.*點|連線",stem):
+        if parent.get("vector_figure_candidates"):
+            parent["vector_figure_candidates"]=[candidate for candidate in parent["vector_figure_candidates"]
+                if candidate["tick_count"]>=3 or ("數線" in stem and "標記" in stem)]
+        if re.search(r"畫出|畫在|畫一|標記.*點|數線.*標記|連線",stem):
             parent["grading_hint"]="reference_or_mixed_review"
         elif parent["kind"]=="thinking" or re.search(r"說明|解釋|理由|證明",stem):
             parent["grading_hint"]="objective_parts_review"
@@ -405,6 +452,8 @@ def extract_formula_and_answer_evidence(docx: Path, parents: list[dict]) -> dict
         with ZipFile(dest) as z:
             root=etree.fromstring(z.read("word/document.xml"))
         paragraphs=[]
+        body=root.find("w:body",ns)
+        body_map={node: i for i,child in enumerate(body) for node in child.iter(q("p"))}
         for index,node in enumerate(root.xpath(".//w:body//w:p",namespaces=ns)):
             text="".join(node.xpath(".//w:t/text()",namespaces=ns))
             colored=[]
@@ -414,21 +463,28 @@ def extract_formula_and_answer_evidence(docx: Path, parents: list[dict]) -> dict
                     value="".join(run.xpath(".//w:t/text()",namespaces=ns))
                     if value:colored.append(value)
             explicit=re.match(r"^\s*(?:答|解|參考答案)\s*[：:]\s*(.+)$",text)
-            paragraphs.append({"index":index,"converted_latex":text,"explicit_answer":explicit[1] if explicit else None,"colored_runs":colored})
+            paragraphs.append({"index":index,"body_index":body_map.get(node),"converted_latex":text,"explicit_answer":explicit[1] if explicit else None,"colored_runs":colored})
         for parent in parents:
             evidence=parent.get("word_evidence")
-            if not evidence:continue
-            # Scope to actual verified lexical-match paragraphs, not unrelated
-            # following practice. No inferred candidate from unknown range.
+            structural=parent.get("word_structural_evidence")
+            if not evidence and not structural:continue
+            # Marker scope outranks fuzzy lexical matches. Last marker needs a
+            # verified end boundary, so don't read past it into assessment.
             candidates=[]
-            for i in evidence.get("paragraph_indices",[]):
+            if structural and structural.get("next_marker_body_index") is not None:
+                indices=[row["index"] for row in paragraphs if row["body_index"] is not None
+                         and structural["body_index"] <= row["body_index"] < structural["next_marker_body_index"]]
+            else:
+                indices=(evidence or {}).get("paragraph_indices",[])
+            for i in indices:
                 if 0<=i<len(paragraphs):
                     row=paragraphs[i]
                     if row["explicit_answer"] or row["colored_runs"]:
                         candidates.append({"paragraph_index":i,"explicit_answer":row["explicit_answer"],"colored_runs":row["colored_runs"],"verified":False})
             parent["private_answer_candidates"]=candidates
-            evidence["answer_candidate_count"]=len(candidates)
-            evidence["converted_docx_sha256"]=converted["sha256"]
+            if evidence is not None:
+                evidence["answer_candidate_count"]=len(candidates)
+                evidence["converted_docx_sha256"]=converted["sha256"]
         return {"mathtype_found":report.get("mathtype_ole",0),"mathtype_converted":report.get("converted_ok",0),
                 "formula_failures":report.get("converted_failed",0),"eq_fields":report.get("eq_fields",0),"eq_converted":report.get("eq_converted_ok",0),
                 "original_unchanged":True,"converted_docx_sha256":converted["sha256"]}
@@ -477,6 +533,7 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
+    formula_metrics["non_mathtype_ole_review_required"]=parsed["summary"].get("non_mathtype_ole_skipped",0)
     pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
     rows = []
     for item in parents:
@@ -514,9 +571,12 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     # figure, answer or Skill bindings. Do not permit an empty or uncertain pass.
     unresolved = {"dual_source_formula_answer_visual_verification_required": len(parents) or 1,
                   "skill_binding_unverified": len(parents) or 1,
-                  "word_alignment_unresolved": sum("word_evidence" not in x for x in parents)}
+                  "word_alignment_unresolved": sum("word_evidence" not in x for x in parents),
+                  "vector_figure_crop_unverified":sum(len(x.get("vector_figure_candidates",[])) for x in parents)}
     if visual_error: unresolved["visual_audit_failed"] = 1
     if visual_metrics.get("errors"): unresolved["required_visual_unresolved"] = int(visual_metrics["errors"])
+    if formula_metrics["non_mathtype_ole_review_required"]:
+        unresolved["non_mathtype_ole_review_required"]=formula_metrics["non_mathtype_ole_review_required"]
     if formula_metrics["formula_failures"]: unresolved["formula_conversion_failed"] = formula_metrics["formula_failures"]
     if not parents: unresolved["question_parse_empty"] = 1
     word_counts=Counter(x["kind"] for x in word_markers)

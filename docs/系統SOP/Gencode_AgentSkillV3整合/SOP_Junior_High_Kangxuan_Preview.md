@@ -24,3 +24,13 @@
 - 原教材兩處已核實的同頁混入：Word 表後內文樣式的精確文字前綴切除正文；獨立活動以 Word 表未包含的活動語意及 PDF 彎曲字行與重疊向量圖形分群，保留為不評分候選區域。兩處原始檔再驗均無核對的混入詞，額外活動區域1個，不增加父題分母。
 - 新 profile 18項測試 PASS；加共用舊 V3／anchor 後合計93 PASS、1 SKIP（舊真實來源 fixture）。舊目錄套件5項無 Gemini key 的失敗在前一版本完全重現，並非本次變更。測試未購買外部 AI 資源。
 - **尚未封板：** 實體原始3檔位置與 home 開發 worktree 不同，已在原檔所在機驗證 parser 結構/區域，並非完整正式 V3 原檔執行。現有本機 converter、PDF 視覺稽核、Word 答案候選、同冊同節 Skill 候選已串接合成實檔和 scratch DB；仍需在可讀完整原檔的隔離環境逐題驗證所有公式（尤其分數、帶分數）、答案與小題、實際裁圖、Skill，及不評分例外。Stage 1 維持 BLOCKED，不寫教材 DB、不清舊資料、不生題、不部署。
+
+
+## Real source verification (preview, not release)
+
+- An actual 22-page student PDF and its matching 115 edition Word source yielded 37 parents, 20 independent Word heading markers, 7 section assessment positions, 3 prerequisite diagnostic parents and one separate optional activity. Existing exact-scope curriculum has four card IDs; opposite numbers and absolute value share one curriculum card. Do not insert a new Skill merely from a five-concept diagnostic analysis.
+- Distinguish a successfully executed preview from a passed Stage 1 Gate. Small gray solution badges may sort below the first answer line; use their geometric ordering. Remove unrelated pretest sidebar and source-reference/footer prose, but preserve student mathematical values.
+- Do not interpret zero MathType objects as proof all formulas converted. Word.Picture.8 and Word.Document.12 require separate classification and semantic reconstruction, not renaming their ProgID to MathType. Stacked PDF fractions and adjacent columns require independent visual validation.
+- PDF vector number-line axes are not raster images: preserve candidate positions and ticks independently; require verified crop bounds with labels and correct parent/subpart before mounting. Exclude answer lines and solution figures. Candidate count does not establish figure completeness.
+- Group answer evidence by Word body heading boundaries; fuzzy lexical matches alone can point to a neighboring exercise. Verify every objective field independently of private answer candidate extraction. Exclude optional enrichment from scored counts.
+- Keep the Gate closed for mismatched or unverified source stems, formula/subpart ordering, accepted answers, crop bounds and exact Skill ownership. A real source preview with unchanged database counts is a safe partial milestone, not permission to grade or publish.

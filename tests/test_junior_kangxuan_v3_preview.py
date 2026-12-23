@@ -217,3 +217,25 @@ def test_independent_activity_requires_dual_rail_cues_and_is_reference_only():
     side.clear();markers=[{"kind":"in_class_practice","table_activity_cues":["圖案"]}]
     lines=pdf_layout_lines(FakePage(),word_markers=markers,side_regions=side)
     assert "99" in lines and side==[]
+
+def test_geometry_solution_cut_before_first_answer_and_vector_is_not_stem():
+    import fitz
+    from core.junior_kangxuan_profile import pdf_layout_lines
+    def row(t, bbox, font="test", size=13, color=0):
+        return {"bbox":bbox,"spans":[{"text":t,"bbox":bbox,"font":font,"size":size,"color":color}]}
+    class FakePage:
+        number=2; rect=fitz.Rect(0,0,595,737)
+        def get_text(self,*a,**kw):
+            return {"blocks":[{"lines":[row("例題 1",(100,100,200,113)),
+                row("題幹",(100,130,200,143)),row("答案洩露",(150,160,200,173)),
+                row("解",(100,170,111,181),"DFHeiStd-W7",10.6,0x6d6e71),
+                row("隨堂練習",(100,210,200,224)),
+                row("畫一條數線",(100,240,200,253))]}]}
+        def get_drawings(self):
+            return [{"rect":fitz.Rect(100,280,400,280),"color":(.1,.1,.1),"items":[None]}]+[
+                {"rect":fitz.Rect(x,276,x,284),"color":(.1,.1,.1),"items":[None]} for x in (120,140,160)]
+    rows=parse_student_pdf_lines([pdf_layout_lines(FakePage())])
+    assert len(rows)==2 and "洩露" not in rows[0]["student_stem"]
+    assert "@kangxuan" not in rows[1]["student_stem"]
+    assert rows[1]["vector_figure_candidates"][0]["tick_count"]==3
+    assert rows[1]["vector_figure_candidates"][0]["verified"] is False
