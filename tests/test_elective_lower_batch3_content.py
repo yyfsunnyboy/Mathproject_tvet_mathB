@@ -79,7 +79,7 @@ def test_prerequisites_and_bounded_exact_arithmetic(student):
     assert submit(student,q,{"prob":"25/217"})["correct"] is False
     assert submit(student,q,{"prob":"25/216"})["correct"] is True
     q=chapter(student,2,9)
-    text=q["question_text"]
+    text=q["question_text"].replace(r"\(","").replace(r"\)","")
     k=int(re.search(r"第\s*(\d+)\s*次",text).group(1))
     target=int(re.search(r"和為\s*(\d+)",text).group(1))
     p=Fraction(sum(i+j==target for i in range(1,7) for j in range(1,7)),36)
