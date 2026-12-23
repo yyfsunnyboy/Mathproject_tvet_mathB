@@ -206,7 +206,7 @@
         s = s.replace(/\\(?:neq|ne)\b/g, '!=');
         s = s.replace(/\\(?:infty|infin)(?![A-Za-z])/g, '∞');
         s = s.replace(/\\cup(?![A-Za-z])/g, '∪').replace(/\\cap(?![A-Za-z])/g, '∩');
-        s = s.replace(/\\mathbb\{R\}/g, 'ℝ').replace(/\\%/g, '%');
+        s = s.replace(/\\mathbb(?:\{([RZ])\}|([RZ])(?![A-Za-z]))/g, (_, braced, bare) => (braced || bare) === 'R' ? 'ℝ' : 'ℤ').replace(/\\%/g, '%');
         s = s.replace(/\\(?:overrightarrow|vec)\{([A-Za-z]+)\}/g, '$1');
         s = s.replace(/\\(?:emptyset|varnothing)\b/g, '∅');
         s = s.replace(/\\pi\b/g, 'pi');
@@ -231,7 +231,7 @@
         if (!s) return '';
         s = s.replace(/[{}]/g, brace => '\\' + brace);
         s = s.replace(/\bpi\b/g, '\\pi');
-        s = s.replace(/∅/g, '\\emptyset ');
+        s = s.replace(/∅/g, '\\emptyset ').replace(/ℝ/g, '\\mathbb{R}').replace(/ℤ/g, '\\mathbb{Z}');
         s = s.replace(/\btheta\b/g, '\\theta');
         s = s.replace(/°/g, '^{\\circ}');
         s = s.replace(/sqrt\(([^()]+)\)/g, '\\sqrt{$1}');
@@ -326,8 +326,9 @@
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             { label: '| |', latex: '\\left|#0\\right|', plain: '|', plainCaret: 1 },
             { label: '∞', latex: '\\infty', plain: 'oo' },
-            { label: 'ℝ', latex: '\\mathbb{R}', plain: 'R' },
-            { label: 'ℤ', latex: '\\mathbb{Z}', plain: 'Z' },
+            { label: 'ℝ', latex: '\\mathbb{R}', plain: 'ℝ' },
+            { label: 'ℤ', latex: '\\mathbb{Z}', plain: 'ℤ' },
+            { label: 'lim', latex: '\\lim_{x\\to#0}', plain: 'lim' },
             { label: '∈', latex: '\\in', plain: 'in' },
             { label: '≠', latex: '\\ne', plain: '!=' },
             { label: '≤', latex: '\\le', plain: '<=' },
@@ -335,12 +336,16 @@
             { label: '∪', latex: '\\cup', plain: 'U' },
             { label: '∘', latex: '\\circ', plain: 'o' },
             { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
-            ...literalKeys('x', 'a', 'b', '/', '-', '(', ')', '[', ']', '{', '}', '^', '+', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
+            ...literalKeys('x', 'a', 'b', '/', '-', '(', ')', '[', ']'),
+            namedKey('{', '\\{', '{'), namedKey('}', '\\}', '}'),
+            ...literalKeys('^', '+', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ',', '='),
         ],
         elective_a1_u03_derivative: [
             { label: '\u221a', latex: '\\sqrt{#0}', plain: 'sqrt()', plainCaret: 5 },
             { label: '| |', latex: '\\left|#0\\right|', plain: '|', plainCaret: 1 },
             { label: '分數', latex: '\\frac{#0}{#?}', plain: '/', plainCaret: 1 },
+            { label: 'lim', latex: '\\lim_{x\\to#0}', plain: 'lim' },
+            { label: 'd/dx', latex: '\\frac{d}{dx}', plain: 'd/dx' },
             { label: "f'", latex: "f'", plain: "f'", title: '一階導數記號' },
             { label: "f''", latex: "f''", plain: "f''", title: '二階導數記號' },
             { label: "f'''", latex: "f'''", plain: "f'''", title: '三階導數記號' },
@@ -491,9 +496,12 @@
         }
         if (Array.isArray(groups) && groups.includes('m4a_u09_matrix')) return [all, []];
         if (Array.isArray(groups) && groups.includes('m4a_u10_transform')) return [all, []];
-        if (Array.isArray(groups) && groups.includes('elective_a1_u01_limit')) return [all, []];
-        if (Array.isArray(groups) && groups.includes('elective_a1_u02_function')) return [all, []];
-        if (Array.isArray(groups) && groups.includes('elective_a1_u03_derivative')) return [all, []];
+        if (Array.isArray(groups) && groups.some(group => /^elective_a1_u0[123]_/.test(group))) {
+            // The common panel already exposes numbers, arithmetic, comma and fraction/root.
+            // Avoid duplicating those keys in these large question shortcut groups.
+            const common = new Set(['0','1','2','3','4','5','6','7','8','9','.','/','-','+','(',')','^','=',',','分數','√']);
+            return [all.filter(item => !common.has(item.label)), []];
+        }
         if (Array.isArray(groups) && groups.includes('elective_a1_u04_function_properties')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u05_integration')) return [all, []];
         if (Array.isArray(groups) && groups.includes('elective_a1_u06_integral_applications')) return [all, []];
@@ -658,19 +666,22 @@
     function getAllActiveAnswerInputs() {
         const list = [];
         const single = document.getElementById('answer-input');
-        if (single && !single.disabled && single.style.display !== 'none') {
+        const available = input => input && !input.disabled && !input.readOnly && input.type !== 'hidden'
+            && (STATE.inputToField.get(input) || input).getClientRects().length > 0
+            && !STATE.inputToYesNo.has(input);
+        if (available(single)) {
             list.push(single);
         }
         const sq = document.getElementById('subquestions-container');
         if (sq && sq.style.display !== 'none') {
             sq.querySelectorAll('input.multi-part-input, input.table-fill-input').forEach((inp) => {
-                if (!inp.disabled) list.push(inp);
+                if (available(inp)) list.push(inp);
             });
         }
         const qmc = document.getElementById('question-media-container');
         if (qmc) {
             qmc.querySelectorAll('input.table-fill-input').forEach((inp) => {
-                if (!inp.disabled && list.indexOf(inp) === -1) list.push(inp);
+                if (available(inp) && list.indexOf(inp) === -1) list.push(inp);
             });
         }
         return list;
@@ -981,11 +992,14 @@
             const control = mf || input;
             if (!STATE.drawerOpen || !control.isConnected || STATE.activeInput !== input) return;
             const pane = control.closest('.practice-area');
-            const scroller = pane && /auto|scroll/.test(getComputedStyle(pane).overflowY)
-                ? pane : document.scrollingElement;
+            let scroller = control.parentElement;
+            while (scroller && !(scroller.scrollHeight > scroller.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) {
+                scroller = scroller.parentElement;
+            }
+            scroller = scroller || document.scrollingElement;
             if (!scroller || !STATE.drawerEl) return;
             const field = control.getBoundingClientRect();
-            const paneBounds = scroller === pane ? pane.getBoundingClientRect() : null;
+            const paneBounds = scroller !== document.scrollingElement ? scroller.getBoundingClientRect() : null;
             const top = Math.max(0, paneBounds?.top || 0) + 12;
             const bottom = Math.min(STATE.drawerEl.getBoundingClientRect().top,
                 paneBounds?.bottom ?? window.innerHeight) - 12;
@@ -1005,12 +1019,19 @@
                     }
                 }
             }
-            if (pane?.classList.contains('math2-chapter-layout')) {
+            const electiveUpper = STATE.questionKeyboardGroups?.some(group => /^elective_a1_u0[123]_/.test(group));
+            if (electiveUpper || pane?.classList.contains('math2-chapter-layout')) {
                 const submit = pane.querySelector('#submit-button')?.getBoundingClientRect();
                 if (submit?.height) {
                     const t = Math.min(field.top, submit.top);
                     const b = Math.max(field.bottom, submit.bottom);
                     if (b - t <= bottom - top) visibleField = { top: t, bottom: b };
+                    if (electiveUpper) {
+                        const group = getAllActiveAnswerInputs().map(el => (STATE.inputToField.get(el) || el).getBoundingClientRect());
+                        const allTop = Math.min(t, ...group.map(box => box.top));
+                        const allBottom = Math.max(b, ...group.map(box => box.bottom));
+                        if (allBottom - allTop <= bottom - top) visibleField = { top: allTop, bottom: allBottom };
+                    }
                 }
             }
             const delta = visibleField.bottom > bottom ? visibleField.bottom - bottom :
@@ -1161,11 +1182,11 @@
     }
 
     function runDrawerCommand(cmd) {
-        const { input, mf } = ensureActiveTarget();
         if (cmd === 'next') {
             focusNextField();
             return;
         }
+        const { input, mf } = ensureActiveTarget();
         if (cmd === 'submit') {
             triggerSubmit();
             return;
@@ -1399,6 +1420,10 @@
         drawer.appendChild(inner);
         document.body.appendChild(drawer);
         STATE.drawerEl = drawer;
+        drawer.addEventListener('transitionend', event => {
+            if (event.propertyName === 'transform' && STATE.drawerOpen && STATE.activeInput)
+                keepAnswerAboveDrawer(STATE.activeInput, STATE.activeMathField);
+        });
         if (typeof ResizeObserver === 'function') {
             STATE.drawerSizeObserver = new ResizeObserver(syncDrawerSpace);
             STATE.drawerSizeObserver.observe(drawer);

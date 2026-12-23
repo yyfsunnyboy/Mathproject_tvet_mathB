@@ -507,7 +507,8 @@ def _elective_a1_u01_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a1_u01_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a1_u01')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -522,7 +523,7 @@ def _elective_a1_u01_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         out["visual_spec"] = dict(source["visual_spec"])
     if isinstance(source.get("image_base64"), str) and source["image_base64"]:
         out["image_base64"] = source["image_base64"]
-    for field in ("answer_instruction",):
+    for field in ("answer_instruction", "source_anchor_id", "source_kind"):
         if isinstance(source.get(field), str):
             out[field] = source[field]
     for field in ("fixed_original", "variation_available"):
@@ -544,7 +545,8 @@ def _elective_a1_u02_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a1_u02_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a1_u02')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -590,7 +592,8 @@ def _elective_a1_u03_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a1_u03_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a1_u03')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -638,7 +641,8 @@ def _elective_a1_u04_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a1_u04_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a1_u04')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -688,7 +692,8 @@ def _elective_a1_u05_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a1_u05_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a1_u05')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -738,7 +743,8 @@ def _elective_a1_u06_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a1_u06_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a1_u06')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -788,7 +794,8 @@ def _elective_a2_u01_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u01_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u01')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -838,7 +845,8 @@ def _elective_a2_u02_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u02_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u02')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -888,7 +896,8 @@ def _elective_a2_u03_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u03_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u03')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -938,7 +947,8 @@ def _elective_a2_u04_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u04_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u04')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -988,7 +998,8 @@ def _elective_a2_u05_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u05_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u05')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -1038,7 +1049,8 @@ def _elective_a2_u06_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u06_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u06')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]
@@ -1088,7 +1100,8 @@ def _elective_a2_u07_fields(out: dict[str, Any], source: dict[str, Any]) -> None
         return
     from core.elective_a2_u07_candidate_runtime import is_verified_question
 
-    if not is_verified_question(source):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
+    if not (is_verified_question(source) or restore_promoted_elective_display_contract(source, 'elective_a2_u07')):
         return
     out["tutor_hints"] = [str(item) for item in list(source.get("tutor_hints") or [])[:3]]
     out["handwriting_hints"] = [str(item) for item in list(source.get("handwriting_hints") or [])[:3]]

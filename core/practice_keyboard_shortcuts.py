@@ -223,9 +223,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return groups
     if str(question.get("problem_type_id") or "").startswith("elective_a1_u01_"):
         from core.elective_a1_u01_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u01_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a1_u01')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if not p.get("choices") and p.get("checker") not in
@@ -236,9 +237,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
 
     if str(question.get("problem_type_id") or "").startswith("elective_a1_u02_"):
         from core.elective_a1_u02_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u02_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a1_u02')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if not p.get("choices") and p.get("checker") not in
@@ -248,9 +250,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a1_u02_function"]
     if str(question.get("problem_type_id") or "").startswith("elective_a1_u03_"):
         from core.elective_a1_u03_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u03_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a1_u03')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if not p.get("choices") and p.get("checker") not in
@@ -260,9 +263,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a1_u03_derivative"]
     if str(question.get("problem_type_id") or "").startswith("elective_a1_u04_"):
         from core.elective_a1_u04_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u04_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a1_u04')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -272,9 +276,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a1_u04_function_properties"]
     if str(question.get("problem_type_id") or "").startswith("elective_a1_u05_"):
         from core.elective_a1_u05_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u05_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a1_u05')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -284,9 +289,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a1_u05_integration"]
     if str(question.get("problem_type_id") or "").startswith("elective_a1_u06_"):
         from core.elective_a1_u06_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a1_u06_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a1_u06')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -296,9 +302,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a1_u06_integral_applications"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u01_"):
         from core.elective_a2_u01_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u01_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u01')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -308,9 +315,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a2_u01_discrete_random_variables"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u02_"):
         from core.elective_a2_u02_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u02_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u02')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -320,9 +328,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a2_u02_binomial_geometric"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u03_"):
         from core.elective_a2_u03_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u03_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u03')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -332,9 +341,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a2_u03_complex_polynomial_roots"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u04_"):
         from core.elective_a2_u04_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u04_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u04')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -344,9 +354,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a2_u04_complex_geometry"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u05_"):
         from core.elective_a2_u05_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u05_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u05')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -356,9 +367,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a2_u05_parabola"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u06_"):
         from core.elective_a2_u06_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u06_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u06')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in
@@ -368,9 +380,10 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         return ["elective_a2_u06_ellipse"]
     if str(question.get("problem_type_id") or "").startswith("elective_a2_u07_"):
         from core.elective_a2_u07_candidate_runtime import is_verified_question
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
 
         chapter_item = str(question.get("problem_type_id") or "").startswith("elective_a2_u07_assessment_")
-        if not chapter_item and not is_verified_question(question):
+        if not chapter_item and not (is_verified_question(question) or restore_promoted_elective_display_contract(question, 'elective_a2_u07')):
             return []
         parts = [p for p in (question.get("answer_contract") or {}).get("parts") or ()
                  if p.get("scored", True) and not p.get("choices") and p.get("checker") not in

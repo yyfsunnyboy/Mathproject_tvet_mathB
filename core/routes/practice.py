@@ -4309,6 +4309,7 @@ def _math4a_u03_component_request(skill_id, requested_component_id, problem_type
 
 
 def _generated_skill_assessment_response(skill_id, generated):
+    from core.elective_promoted_display import restore_promoted_elective_display_contract
     data = _prepare_runtime_session_payload(_canonicalize_route_payload(generated), skill_id, [])
     from core.math3a_u10_candidate_runtime import is_verified_question as is_verified_u10
 
@@ -4407,7 +4408,7 @@ def _generated_skill_assessment_response(skill_id, generated):
     from core.math4a_u10_candidate_runtime import is_verified_question as is_verified_m4a_u10
     from core.elective_a1_u01_candidate_runtime import is_verified_question as is_verified_elective_a1_u01
 
-    if is_verified_elective_a1_u01(generated):
+    if is_verified_elective_a1_u01(generated) or restore_promoted_elective_display_contract(generated, 'elective_a1_u01'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4431,7 +4432,7 @@ def _generated_skill_assessment_response(skill_id, generated):
 
     from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_a1_u02
 
-    if is_verified_elective_a1_u02(generated):
+    if is_verified_elective_a1_u02(generated) or restore_promoted_elective_display_contract(generated, 'elective_a1_u02'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4460,7 +4461,7 @@ def _generated_skill_assessment_response(skill_id, generated):
 
     from core.elective_a1_u03_candidate_runtime import is_verified_question as is_verified_elective_a1_u03
 
-    if is_verified_elective_a1_u03(generated):
+    if is_verified_elective_a1_u03(generated) or restore_promoted_elective_display_contract(generated, 'elective_a1_u03'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4498,7 +4499,7 @@ def _generated_skill_assessment_response(skill_id, generated):
     from core.elective_a2_u06_candidate_runtime import is_verified_question as is_verified_elective_a2_u06
     from core.elective_a2_u07_candidate_runtime import is_verified_question as is_verified_elective_a2_u07
 
-    if is_verified_elective_a1_u04(generated):
+    if is_verified_elective_a1_u04(generated) or restore_promoted_elective_display_contract(generated, 'elective_a1_u04'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4525,7 +4526,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a1_u05(generated):
+    if is_verified_elective_a1_u05(generated) or restore_promoted_elective_display_contract(generated, 'elective_a1_u05'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4552,7 +4553,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a1_u06(generated):
+    if is_verified_elective_a1_u06(generated) or restore_promoted_elective_display_contract(generated, 'elective_a1_u06'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4579,7 +4580,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u01(generated):
+    if is_verified_elective_a2_u01(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u01'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4606,7 +4607,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u02(generated):
+    if is_verified_elective_a2_u02(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u02'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4633,7 +4634,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u03(generated):
+    if is_verified_elective_a2_u03(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u03'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4660,7 +4661,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u04(generated):
+    if is_verified_elective_a2_u04(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u04'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4687,7 +4688,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u05(generated):
+    if is_verified_elective_a2_u05(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u05'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4714,7 +4715,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u06(generated):
+    if is_verified_elective_a2_u06(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u06'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}
@@ -4741,7 +4742,7 @@ def _generated_skill_assessment_response(skill_id, generated):
             data["variation_available"] = False
             data["original_retention_reason"] = generated.get("original_retention_reason", "")
 
-    if is_verified_elective_a2_u07(generated):
+    if is_verified_elective_a2_u07(generated) or restore_promoted_elective_display_contract(generated, 'elective_a2_u07'):
         data["source_kind"] = generated["source_kind"]
         data["figure_media"] = [
             {"url": f["url"], "alt": str(f.get("alt") or "")}

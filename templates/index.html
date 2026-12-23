@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-m4a-batch3-23"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-elective-promoted-24"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -6921,8 +6921,8 @@ span[style*="粗細"],
                 && Number.isInteger(source) && source >= 2102122 && source <= 2102166
                 && payload.component_id === 'src_' + source
                 && /^elective_a1_u01_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a1_u01_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a1_u01_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a1_u01_verified_answer_checker')));
         }
 
         function isVerifiedElectiveA1U02Payload(payload) {
@@ -6934,8 +6934,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a1_u02_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_upper_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a1_u02_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a1_u02_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a1_u02_verified_answer_checker')));
         }
 
         function isElectiveA1U02WritableGivenFigure(payload) {
@@ -6957,8 +6957,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a1_u03_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_upper_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a1_u03_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a1_u03_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a1_u03_verified_answer_checker')));
         }
 
         function isElectiveA1U03WritableGivenFigure(payload) {
@@ -6980,8 +6980,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a1_u04_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_upper_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a1_u04_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a1_u04_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a1_u04_verified_answer_checker')));
         }
 
         function isElectiveA1U04WritableGivenFigure(payload) {
@@ -7002,8 +7002,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a1_u05_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_upper_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a1_u05_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a1_u05_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a1_u05_verified_answer_checker')));
         }
 
         function isElectiveA1U05WritableGivenFigure(payload) {
@@ -7024,8 +7024,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a1_u06_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_upper_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a1_u06_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a1_u06_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a1_u06_verified_answer_checker')));
         }
 
         function isElectiveA1U06WritableGivenFigure(payload) {
@@ -7046,8 +7046,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u01_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u01_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u01_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u01_verified_answer_checker')));
         }
 
         function isElectiveA2U01WritableGivenFigure(payload) {
@@ -7068,8 +7068,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u02_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u02_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u02_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u02_verified_answer_checker')));
         }
 
         function isElectiveA2U02WritableGivenFigure(payload) {
@@ -7090,8 +7090,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u03_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u03_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u03_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u03_verified_answer_checker')));
         }
 
         function isElectiveA2U03WritableGivenFigure(payload) {
@@ -7112,8 +7112,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u04_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u04_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u04_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u04_verified_answer_checker')));
         }
 
         function isElectiveA2U04WritableGivenFigure(payload) {
@@ -7134,8 +7134,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u05_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u05_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u05_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u05_verified_answer_checker')));
         }
 
         function isElectiveA2U05WritableGivenFigure(payload) {
@@ -7156,8 +7156,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u06_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u06_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u06_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u06_verified_answer_checker')));
         }
 
         function isElectiveA2U06WritableGivenFigure(payload) {
@@ -7178,8 +7178,8 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source
                 && /^elective_a2_u07_[a-z0-9_]+$/.test(String(payload.problem_type_id || ''))
                 && /^general_elective_math_a_lower_section_[a-z_]+_\d{3}_\d{3}$/.test(String(payload.source_anchor_id || ''))
-                && payload.source_kind === 'gencode_isolated_candidate'
-                && checker === 'elective_a2_u07_source_contract');
+                && ((payload.source_kind === 'gencode_isolated_candidate' && checker === 'elective_a2_u07_source_contract')
+                    || (payload.source_kind === 'gencode_promoted' && checker === 'elective_a2_u07_verified_answer_checker')));
         }
 
         function isElectiveA2U07WritableGivenFigure(payload) {
@@ -8074,6 +8074,19 @@ span[style*="粗細"],
             const tableFill = isTableFillQuestion(payload || currentQuestion);
             const multi = isMultiPartQuestion(payload || currentQuestion);
             const answerBlock = subquestionsContainer && subquestionsContainer.closest('.practice-answer-block');
+            const manualOriginal = isVerifiedElectiveA1U02Payload(payload || currentQuestion)
+                && (payload || currentQuestion).graded === false;
+            if (submitBtn) submitBtn.hidden = Boolean(manualOriginal);
+            if (manualOriginal) {
+                clearSubquestionInputs();
+                if (answerInput) {
+                    answerInput.style.display = 'none';
+                    answerInput.disabled = true;
+                    answerInput.value = '';
+                }
+                if (submitBtn) submitBtn.disabled = true;
+                return;
+            }
             if (answerBlock) {
                 answerBlock.classList.toggle('has-multi-part-fields', multi && !tableFill);
             }
@@ -9022,6 +9035,7 @@ span[style*="粗細"],
             practiceQuestionEpoch += 1;
             const loadEpoch = practiceQuestionEpoch;
             currentQuestion = null;
+            resetScratchpadForNextQuestion();
             clearPracticeFeedback();
             clearGlobalPracticeStorageKeys();
             clearSkillPracticeStorage(skill);

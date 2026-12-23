@@ -339,12 +339,13 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a1_u01_"):
         from core.elective_a1_u01_candidate_runtime import is_verified_question as is_verified_elective_a1_u01
 
-        if is_verified_elective_a1_u01(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a1_u01(data) or restore_promoted_elective_display_contract(data, 'elective_a1_u01'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
                           "part_hints", "generator_mode", "assessment_total_score", "chapter_assessment",
-                          "answer_instruction", "image_base64", "keyboard_groups", "display_answer", "reference_image"):
+                          "answer_instruction", "image_base64", "keyboard_groups", "display_answer", "reference_image", "source_anchor_id"):
                 if field in data:
                     stored[field] = data[field]
             if data.get("chapter_assessment") and data.get("reference_solution"):
@@ -354,7 +355,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a1_u02_"):
         from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_a1_u02
 
-        if is_verified_elective_a1_u02(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a1_u02(data) or restore_promoted_elective_display_contract(data, 'elective_a1_u02'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -371,7 +373,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a1_u03_"):
         from core.elective_a1_u03_candidate_runtime import is_verified_question as is_verified_elective_a1_u03
 
-        if is_verified_elective_a1_u03(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a1_u03(data) or restore_promoted_elective_display_contract(data, 'elective_a1_u03'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -387,7 +390,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a1_u04_"):
         from core.elective_a1_u04_candidate_runtime import is_verified_question as is_verified_elective_a1_u04
 
-        if is_verified_elective_a1_u04(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a1_u04(data) or restore_promoted_elective_display_contract(data, 'elective_a1_u04'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -403,7 +407,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a1_u05_"):
         from core.elective_a1_u05_candidate_runtime import is_verified_question as is_verified_elective_a1_u05
 
-        if is_verified_elective_a1_u05(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a1_u05(data) or restore_promoted_elective_display_contract(data, 'elective_a1_u05'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -419,7 +424,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a1_u06_"):
         from core.elective_a1_u06_candidate_runtime import is_verified_question as is_verified_elective_a1_u06
 
-        if is_verified_elective_a1_u06(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a1_u06(data) or restore_promoted_elective_display_contract(data, 'elective_a1_u06'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -435,7 +441,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u01_"):
         from core.elective_a2_u01_candidate_runtime import is_verified_question as is_verified_elective_a2_u01
 
-        if is_verified_elective_a2_u01(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u01(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u01'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -451,7 +458,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u02_"):
         from core.elective_a2_u02_candidate_runtime import is_verified_question as is_verified_elective_a2_u02
 
-        if is_verified_elective_a2_u02(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u02(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u02'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -467,7 +475,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u03_"):
         from core.elective_a2_u03_candidate_runtime import is_verified_question as is_verified_elective_a2_u03
 
-        if is_verified_elective_a2_u03(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u03(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u03'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -483,7 +492,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u04_"):
         from core.elective_a2_u04_candidate_runtime import is_verified_question as is_verified_elective_a2_u04
 
-        if is_verified_elective_a2_u04(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u04(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u04'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -499,7 +509,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u05_"):
         from core.elective_a2_u05_candidate_runtime import is_verified_question as is_verified_elective_a2_u05
 
-        if is_verified_elective_a2_u05(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u05(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u05'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -515,7 +526,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u06_"):
         from core.elective_a2_u06_candidate_runtime import is_verified_question as is_verified_elective_a2_u06
 
-        if is_verified_elective_a2_u06(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u06(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u06'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
@@ -531,7 +543,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
     if stored["problem_type_id"].startswith("elective_a2_u07_"):
         from core.elective_a2_u07_candidate_runtime import is_verified_question as is_verified_elective_a2_u07
 
-        if is_verified_elective_a2_u07(data):
+        from core.elective_promoted_display import restore_promoted_elective_display_contract
+        if is_verified_elective_a2_u07(data) or restore_promoted_elective_display_contract(data, 'elective_a2_u07'):
             for field in ("figure_media", "tutor_hints", "handwriting_hints", "graded", "auto_graded", "publication_status",
                           "source_kind", "handwriting_allowed", "records_skill_mastery", "fixed_original",
                           "original_retention_reason", "variation_available", "reference_solution", "visual_spec",
