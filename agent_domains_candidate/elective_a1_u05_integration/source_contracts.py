@@ -65,7 +65,7 @@ def draw(key,seed):
         up=A*end**2*(N+1)/(2*N)+D*end
         low=A*end**2*(N-1)/(2*N)+D*end
         area=integ(f,0,end)
-        text=f'設函數 {ff(f)} 與 x 軸、x=0 及 x={end} 所圍成的區域為 R。將 [0,{end}] 平分 n 等分。\\n(1)求上和 U_n 與下和 L_n。\\n(2)利用 (1) 求 R 的面積。\\n(3)利用{"梯形" if key=="ex1" else "三角形"}面積公式驗證 (2)。'.replace('\\n','\n')
+        text=f'設函數 {ff(f)} 與 x 軸、x=0 及 x={end} 所圍成的區域為 R。將 [0,{end}] 平分 n 等分。\\n(1)求上和 {math("U_n")} 與下和 {math("L_n")}。\\n(2)利用 (1) 求 R 的面積。\\n(3)利用{"梯形" if key=="ex1" else "三角形"}面積公式驗證 (2)。'.replace('\\n','\n')
         p=[part('upper','(1) 上和',up,'expression'),part('lower','(1) 下和',low,'expression'),part('area','(2) 面積',area),part('geometry','(3) 幾何面積',area)]
         return result(text,p,['每段寬度為區間長度除以 n。','遞增函數的右端點是上和，左端點是下和。','最後兩式取極限，再用幾何公式確認。'],'上和 '+math(lx(up))+'，下和 '+math(lx(low))+'，共同極限 '+math(lx(area))+'；幾何面積亦為 '+math(lx(area))+'。')
     if key in ('ex2','pr2'):

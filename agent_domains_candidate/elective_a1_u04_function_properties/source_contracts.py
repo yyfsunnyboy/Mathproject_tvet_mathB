@@ -498,9 +498,9 @@ def drawing_parts(f, prefix="", label_prefix=""):
     ]
     solution = label_prefix + derivative_text(f)
     solution += "\n極大點：%s；極小點：%s；反曲點：%s。" % (
-        "、".join(point(a, b) for a, b in maxima) or "沒有",
-        "、".join(point(a, b) for a, b in minima) or "沒有",
-        "、".join(point(a, b) for a, b in points) or "沒有",
+        "、".join(math(point(a, b)) for a, b in maxima) or "沒有",
+        "、".join(math(point(a, b)) for a, b in minima) or "沒有",
+        "、".join(math(point(a, b)) for a, b in points) or "沒有",
     )
     solution += "\n嚴格遞增區間：\\(%s\\)；嚴格遞減區間：\\(%s\\)。" % (intervals_text(increasing), intervals_text(decreasing))
     solution += "\n凹口向上區間：\\(%s\\)；凹口向下區間：\\(%s\\)。" % (intervals_text(up, True), intervals_text(down, True))
@@ -951,13 +951,15 @@ def gen_adv13(rng, source, original):
         math("f(x)"), math("f'(x)"), math(point(p, 0)), math(point(q, 0)))
     text += "\n".join("(%d) %s" % (index, statement) for index, statement in enumerate(statements, 1)) + "。"
     parts = [part("choices", "正確的選項", "1,3,5", "multi_choice", choices=choice_options(statements))]
+    factor_p = lx(X - p)
+    factor_q = lx(X - q)
     solution = (
-        "\\(f'(x)=-c(x-%s)(x-%s)\\)，\\(c>0\\)，所以 \\(f\\) 是三次多項式，(1) 正確。\n"
+        "\\(f'(x)=-c(%s)(%s)\\)，\\(c>0\\)，所以 \\(f\\) 是三次多項式，(1) 正確。\n"
         "\\(f'(%s)<0\\)，切線斜率為負，(2) 錯誤。\n"
         "\\(f''\\) 在拋物線頂點 \\(x=%s\\) 變號，反曲點為 \\(%s\\)，(3) 正確。\n"
         "\\(f'\\) 在 \\(x=%s\\) 由負變正，此處為極小值，(4) 錯誤。\n"
         "\\(x>%s\\) 時 \\(f''(x)<0\\)，凹口向下，(5) 正確。\n故選(1)(3)(5)。"
-    ) % (lx(p), lx(q), lx(probe), lx(mid), point(mid, "f(%s)" % lx(mid)), lx(p), lx(mid))
+    ) % (factor_p, factor_q, lx(probe), lx(mid), point(mid, "f(%s)" % lx(mid)), lx(p), lx(mid))
     return text, parts, ["開口向下且通過兩個零點的拋物線可寫成 \\(-c(x-p)(x-q)\\)。", "導數的正負決定切線斜率與增減。", "二階導數的正負決定凹向。"], solution
 
 
@@ -1184,8 +1186,8 @@ def gen_adv14(rng, source, original):
         "%s\n表示，其中c是一個固定的正數。\n當氣管收縮後的半徑x為多少單位時，氣體流動的速度最大？"
     ) % (math(lx(radius)), math("V(x)"), math("V(x)=c(%s-x)x^%d" % (lx(radius), power) if radius != 1 else "V(x)=c(1-x)x^%d" % power))
     parts = [part("x", "半徑 x", lx(best))]
-    solution = r"\(V(x)=c(%s x^{%d}-x^{%d})\)，\(V'(x)=c x^{%d}(%s-%sx)\)。在 \(0<x<%s\) 中，\(x=%s\) 時速度最大。" % (
-        lx(radius), power, power + 1, power - 1, lx(power * radius), lx(power + 1), lx(radius), lx(best))
+    solution = r"\(V(x)=c(%s)\)，\(V'(x)=c %s(%s-%sx)\)。在 \(0<x<%s\) 中，\(x=%s\) 時速度最大。" % (
+        lx(sp.expand(velocity)), lx(X**(power-1)), lx(power * radius), lx(power + 1), lx(radius), lx(best))
     return text, parts, ["展開速度函數並求導。", "在允許的半徑範圍內判斷最大值。"], solution
 
 
@@ -1282,7 +1284,10 @@ def _build(source, seed=0):
     text, parts, hints, solution = GENERATORS[key](rng, source, original)
     if original or text is None:
         text = str(source.get("problem_text") or "")
-        if key in TEXTBOOK_SOLUTION_KEYS and source.get("detailed_solution"):
+        # Original Word sign tables were flattened cell-by-cell. Use the exact
+        # generated derivatives/points/intervals instead of an ambiguous cell list.
+        # The verified original source remains immutable.
+        if key in TEXTBOOK_SOLUTION_KEYS - {"ex6", "ex7", "ex8"} and source.get("detailed_solution"):
             imported = re.sub(r"[ \t]*\t[ \t]*", " ", str(source["detailed_solution"]).strip())
             solution = imported + "\n\n參考答案：\n" + solution
     else:

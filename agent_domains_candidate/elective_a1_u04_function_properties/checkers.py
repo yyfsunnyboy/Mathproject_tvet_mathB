@@ -514,14 +514,28 @@ def _list_pieces(text, point_mode=False):
     if text.startswith("{") and text.endswith("}"):
         text = text[1:-1]
     if point_mode:
-        found = re.findall(r"\(\s*([^()]*)\s*\)", text)
-        if found:
-            remainder = re.sub(r"\(\s*[^()]*\s*\)", "", text)
-            remainder = re.sub(r"[\s,，、;；或與及和點]", "", remainder)
-            if remainder:
-                raise ParseError("unexpected point text")
+        # Parenthesized point coordinates can themselves contain functions,
+        # e.g. (-sqrt(2)/2,-11/2);(sqrt(2)/2,-11/2). Parse the OUTER
+        # parentheses, not the innermost parentheses in a radical.
+        if text.startswith("("):
+            found, depth, start = [], 0, None
+            for index, char in enumerate(text):
+                if char == "(":
+                    if depth == 0:
+                        start = index + 1
+                    depth += 1
+                elif char == ")":
+                    if not depth:
+                        raise ParseError("unbalanced point")
+                    depth -= 1
+                    if depth == 0:
+                        found.append(text[start:index])
+                elif depth == 0 and not re.match(r"[\s,，、;；及與或和！]", char):
+                    raise ParseError("unexpected point text")
+            if depth or not found:
+                raise ParseError("unbalanced point")
             return found
-        return _split_top(text, [";", "；", "或", "、"])
+        return _split_top(text, [";", "；", "及", "、"])
     return [piece for piece in re.split(r"[,，、;；]|或|與|及|和|∪", text) if piece.strip()]
 
 

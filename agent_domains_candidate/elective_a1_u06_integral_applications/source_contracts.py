@@ -155,6 +155,13 @@ def build(source,seed=0):
     if original:
         text=source['problem_text']
         sol=source.get('detailed_solution') or sol
+    if key=='basic4':
+        # Exact conditions are printed in the immutable source figure. Repeat
+        # them for readable/accessibility-first student display, not a new problem.
+        text = ('數學科辦公室的 WIFI 密碼結合一道數學題目：\n'
+                '密碼後三碼為右圖鋪色區域的面積。該區域由兩曲線 '
+                + math(r'y=2') + ' 與 ' + math(r'y=x^3-6x^2+2') + ' 所圍成。\n'
+                '試問該 WIFI 密碼的後三碼為何？')
     ungraded=key in PROOF_KEYS
     answer={p['key']:p['answer'] for p in parts} or {'reference':'自學'}
     contract=dict(answer_type='multi_part',checker_key=SOURCE_CHECKER,parts=parts,presentation_mode='multi_part')
