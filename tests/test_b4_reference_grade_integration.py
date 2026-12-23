@@ -205,7 +205,7 @@ def test_browser_actual_frequency_table_shows_missing_wrong_and_correct(browser,
     for anchor,n in anchors:
         _open(tab,base,"FrequencyDistributionTableConstruction",textbook_example_id=ids[anchor])
         tab.wait(f"{inputs}.length === {n}")
-        assert tab.wait("document.querySelector('#fixed-practice-tag')?.textContent.includes('可自動判分')")
+        assert tab.wait("!Array.from(document.querySelectorAll('#fixed-practice-tag > span')).some(e=>['可自動判分','教材原題改編'] .some(t=>e.textContent.includes(t)))")
     q=_open(tab,base,"FrequencyDistributionTableConstruction",textbook_example_id=ids[anchors[0][0]])
     tab.wait(f"{inputs}.length === 8")
     assert tab.wait("currentQuestion?.question_uid")

@@ -8895,7 +8895,7 @@ span[style*="粗細"],
                 : 'display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:0.82em;line-height:1.3;color:#3f5b46;';
             const selfStudy = data.graded === false || pascal;
             const sourceLabel = pascal ? '自學練習' : data.reviewed_practice_adaptation ? '📖 教材原題改編' : '📖 課本原題';
-            (electiveReferenceOnly ? [] : [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']]).forEach(([text, bg]) => {
+            (!selfStudy || electiveReferenceOnly ? [] : [[sourceLabel, '#e4efe6'], ['不自動評分', '#fdf3d0']]).forEach(([text, bg]) => {
                 const chip = document.createElement('span');
                 chip.textContent = text;
                 chip.style.cssText = `padding:1px 8px;border-radius:10px;background:${bg};`;
