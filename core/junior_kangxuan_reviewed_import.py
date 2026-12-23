@@ -1,0 +1,323 @@
+"""Reviewed Kangxuan V3 replacement contract; currently scratch-only.
+
+The ordinary preview remains fail-closed. A separate explicitly approved test
+artifact is required; no production configuration can enable this route without
+removing the scratch guard in a separately reviewed change.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import sqlite3
+import tempfile
+import uuid
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+from core.junior_kangxuan_profile import inspect_pair, validate_profile
+from core.question_image_assets import build_question_asset_dir
+
+MODES={"objective","mixed_objective_reference","reference_only"}
+STAGES={"basic","advanced","assessment"}
+TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list"}
+SKILL_TEST_TABLES=("progress","practice_attempts","student_problem_type_mastery","student_abilities","mistake_logs","questions")
+
+
+def _fail(reason: str):
+    raise ValueError("junior_reviewed_"+reason)
+
+
+def _json(value):
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+
+
+def _digest(value):
+    return hashlib.sha256(value).hexdigest()
+
+
+def _numeric(value):
+    if isinstance(value,bool) or not isinstance(value,(str,int,float)):return False
+    try:Fraction(str(value));return True
+    except (ValueError,ZeroDivisionError):return False
+
+
+def _validate_fields(item):
+    mode=item.get("grading_proposal")
+    fields=item.get("answer_fields")
+    if mode not in MODES or not isinstance(fields,list):_fail("invalid_answer_contract")
+    if mode=="reference_only":
+        if fields or not item.get("reference_answer"):_fail("reference_contract")
+    elif not fields:_fail("missing_objective_fields")
+    if mode=="mixed_objective_reference" and not item.get("reference_answer"):_fail("missing_reference_component")
+    labels=set()
+    for field in fields:
+        if not isinstance(field,dict):_fail("invalid_answer_field")
+        label=field.get("field_id");kind=field.get("answer_type");value=field.get("expected")
+        if not isinstance(label,str) or not label or label in labels or kind not in TYPES:_fail("invalid_field_identity")
+        labels.add(label)
+        valid=(_numeric(value) if kind=="number" else isinstance(value,bool) if kind=="boolean" else
+               value in ("<",">","=") if kind=="relation" else isinstance(value,str) and bool(value.strip()) if kind=="short_text" else
+               isinstance(value,list) and bool(value) and all(_numeric(x) for x in value))
+        if not valid:_fail("invalid_field_expected")
+        if kind=="unordered_numeric_set" and len(set(map(lambda v:Fraction(str(v)),value)))!=len(value):_fail("duplicate_set_answer")
+    # The earlier review proposal and typed projection must agree byte-for-byte
+    # in value grouping; source-specific ordering is supplied by reviewer.
+    expected=item.get("expected_answers")
+    if mode=="objective":
+        if expected != [f["expected"] for f in fields]:_fail("objective_projection_mismatch")
+    elif mode=="reference_only":
+        if expected!=item["reference_answer"]:_fail("reference_projection_mismatch")
+    else:
+        if not isinstance(expected,dict) or "graded" not in expected:_fail("mixed_projection_missing")
+        graded=expected["graded"];values=list(graded.values()) if isinstance(graded,dict) else graded
+        if values != [f["expected"] for f in fields] or item["reference_answer"] != {k:v for k,v in expected.items() if k!="graded"}:
+            _fail("mixed_projection_mismatch")
+
+
+def _scratch_guard(project_root, database_path, configured_root):
+    root=Path(project_root).resolve(); db=Path(database_path).resolve()
+    if not configured_root or root!=Path(configured_root).resolve():_fail("scratch_root_required")
+    # Deliberately require a named ephemeral scratch directory, not a project
+    # checkout or an existing service database, even if configuration is wrong.
+    if not root.name.startswith("kangxuan-reviewed-scratch-") or db!=root/"instance"/"kumon_math.db":
+        _fail("scratch_database_required")
+    if not db.is_file():_fail("scratch_database_missing")
+    return root,db
+
+
+def _scope(connection, volume, grade, section_code):
+    rows=connection.execute("SELECT skill_id,chapter,section,paragraph FROM skill_curriculum WHERE curriculum=? AND volume=? AND grade=?",
+                            ("junior_high",volume,grade)).fetchall()
+    target=[r for r in rows if str(r[2]).split()[0:1]==[section_code] and str(r[0]).startswith("jh_")]
+    if not target or len({(r[1],r[2]) for r in target})!=1:_fail("catalog_scope_ambiguous")
+    chapter,section=target[0][1:3];skills={r[0]:r[3] for r in target}
+    if len(skills)!=len(target):_fail("duplicate_skill_binding")
+    marks=",".join("?" for _ in skills)
+    all_links=connection.execute(f"SELECT skill_id,curriculum,volume,grade,chapter,section FROM skill_curriculum WHERE skill_id IN ({marks})",tuple(skills)).fetchall()
+    if len(all_links)!=len(skills) or any(tuple(r[1:])!=("junior_high",volume,grade,chapter,section) for r in all_links):
+        _fail("cross_scope_skill_id")
+    scope=("junior_high",volume,chapter,section)
+    scope_sql="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
+    if connection.execute(f"SELECT COUNT(*) FROM textbook_examples WHERE skill_id IN ({marks}) AND NOT ({scope_sql})",tuple(skills)+scope).fetchone()[0]:
+        _fail("skill_used_by_other_textbook_scope")
+    if connection.execute(f"SELECT COUNT(*) FROM textbook_examples WHERE {scope_sql} AND skill_id NOT IN ({marks})",scope+tuple(skills)).fetchone()[0]:
+        _fail("old_section_skill_scope_mismatch")
+    return scope,skills
+
+
+def _preflight(preview,artifact,scope,skills):
+    if artifact.get("schema_version")!=1 or artifact.get("authorization")!="scratch_test_only":
+        _fail("explicit_scratch_review_required")
+    reviewed=artifact.get("source_review")
+    parents=preview.get("parents",[])
+    if not isinstance(reviewed,dict) or set(reviewed)!={str(p["ordinal"]) for p in parents} or not parents:
+        _fail("review_parent_count_mismatch")
+    if preview.get("word_pdf_parent_count_mismatches") or preview["native_math_and_shape_inventory"].get("exact_scope_parents")!=len(parents) or preview["native_math_and_shape_inventory"].get("fraction_atom_mismatches"):
+        _fail("source_reconciliation_unresolved")
+    if preview.get("formula_conversion",{}).get("formula_failures"):_fail("formula_failure")
+    source_ids=set();diagnostics=[];formal=[];chapter_positions=[]
+    for p in parents:
+        item=reviewed[str(p["ordinal"])]
+        source=p["notes"]["source_evidence"];a=p["notes"]["question_anchor"]
+        if not isinstance(item,dict) or item.get("source_anchor_id")!=a["anchor_id"] or a["anchor_id"] in source_ids:
+            _fail("review_anchor_mismatch")
+        source_ids.add(a["anchor_id"])
+        if (item.get("source_pdf_sha256")!=source["pdf_sha256"] or item.get("source_docx_sha256")!=source["docx_sha256"] or
+            item.get("source_kind")!=p["kind"] or item.get("pdf_pages")!=p["pdf_pages"] or
+            item.get("word_body_scope")!=p["private_word_scope_review"]["body_range"]):
+            _fail("source_pin_mismatch")
+        if item.get("manual_math_review")!="checked_against_original_word_pdf" or item.get("review_status")!="scratch_verified":
+            _fail("parent_review_missing")
+        if item.get("chapter_position")!=p.get("chapter_assessment_order"):
+            _fail("chapter_position_mismatch")
+        _validate_fields(item)
+        candidates=p.get("vector_figure_candidates",[])
+        figures=item.get("reviewed_figures",[])
+        if len(figures)!=len(candidates):_fail("figure_count_mismatch")
+        for f,c in zip(figures,candidates):
+            if (f.get("pdf_page")!=c["pdf_page"] or f.get("bbox")!=c["crop_bbox"] or
+                f.get("review_status")!="scratch_verified" or not isinstance(f.get("sha256"),str)):
+                _fail("figure_review_mismatch")
+        if p["kind"]=="pretest":
+            if item.get("stage_proposal")!="prerequisite_diagnostic" or p.get("chapter_assessment_order") is not None:
+                _fail("diagnostic_mastery_forbidden")
+            diagnostics.append((p,item));continue
+        if item.get("actual_existing_skill_id") not in skills or item.get("stage_proposal") not in STAGES:
+            _fail("invalid_exact_skill_binding")
+        if p.get("chapter_assessment_order") is not None:
+            if item["stage_proposal"]!="assessment":_fail("assessment_stage_mismatch")
+            chapter_positions.append(p["chapter_assessment_order"])
+        formal.append((p,item))
+    if chapter_positions!=list(range(1,len(chapter_positions)+1)):_fail("chapter_order_gap")
+    return formal,diagnostics
+
+
+def _persist_bytes(root, relative, data, created):
+    dest=(root/relative).resolve()
+    if not dest.is_relative_to(root):_fail("asset_outside_scratch")
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if dest.exists():
+        if dest.read_bytes()!=data:_fail("content_address_collision")
+    else:
+        # create exclusively (no overwrite of previous accepted source assets)
+        with dest.open("xb") as fh:fh.write(data)
+        created.append(dest)
+    return dest
+
+
+def _render_approved_assets(root,pdf,formal,diagnostics,scope,created):
+    import fitz
+    assetdir=build_question_asset_dir(scope[0],"kangxuan",scope[1],scope[2],scope[3])
+    mapped={}
+    with fitz.open(pdf) as doc:
+        for p,item in formal+diagnostics:
+            aid=p["notes"]["question_anchor"]["anchor_id"];assets=[]
+            for i,f in enumerate(item["reviewed_figures"]):
+                pg=int(f["pdf_page"]);bbox=fitz.Rect(f["bbox"])
+                if pg<1 or pg>len(doc) or bbox.is_empty or not doc[pg-1].rect.contains(bbox):_fail("invalid_crop")
+                pix=doc[pg-1].get_pixmap(matrix=fitz.Matrix(3,3),clip=bbox,alpha=False)
+                data=pix.tobytes("png");sha=_digest(data)
+                if sha!=f["sha256"]:_fail("crop_digest_mismatch")
+                relative=f"{assetdir}/{aid}_{i+1}_{sha[:16]}.png"
+                _persist_bytes(root,relative,data,created)
+                assets.append({"asset_type":"pdf_visual_crop","asset_slot":f"pdf_visual_{i+1:02d}","source":"pdf","path":relative,
+                    "display_path":relative,"page_index":pg-1,"source_page":pg,"bbox":list(bbox),"needs_crop_review":False,"needs_image_conversion":False,
+                    "visual_classification":"required","visual_status":"accepted","visual_review_reasons":[],"question_anchor":aid,"width":pix.width,
+                    "height":pix.height,"file_size":len(data),"sha256":sha,"dpi":216})
+            mapped[aid]=assets
+    return mapped
+
+
+def _hash_rows(connection,table,where="",params=()):
+    # Sort encoded rows rather than depending on rowid or DB read order.
+    rows=connection.execute(f'SELECT * FROM "{table}"'+(" WHERE "+where if where else ""),params).fetchall()
+    return len(rows),_digest("\n".join(sorted(repr(tuple(r)) for r in rows)).encode())
+
+
+def _table_exists(connection,table):
+    return bool(connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone())
+
+
+def _protect_scope(connection,scope,skills):
+    marks=",".join("?" for _ in skills);args=tuple(skills)
+    predicates={t:(f"skill_id NOT IN ({marks}) OR skill_id IS NULL",args) for t in SKILL_TEST_TABLES if _table_exists(connection,t)}
+    # Source coordinates—not skill membership—define textbook scope.
+    target="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
+    predicates["textbook_examples"]=("NOT ("+target+")",scope)
+    # Explicit coordinates on these records must be absent or match this scope.
+    for t in ("mistake_notebook_entries","exam_analysis"):
+        if not _table_exists(connection,t):continue
+        c=connection.execute(f'SELECT COUNT(*) FROM "{t}" WHERE skill_id IN ({marks}) AND ((curriculum IS NOT NULL AND curriculum<>?) OR (volume IS NOT NULL AND volume<>?) OR (chapter IS NOT NULL AND chapter<>?) OR (section IS NOT NULL AND section<>?))',args+scope).fetchone()[0]
+        if c:_fail("cross_scope_history")
+        predicates[t]=(f"skill_id NOT IN ({marks}) OR skill_id IS NULL",args)
+    if _table_exists(connection,"quiz_attempts"):
+        predicates["quiz_attempts"]=(f"question_id NOT IN (SELECT id FROM questions WHERE skill_id IN ({marks}))",args)
+    return {t:_hash_rows(connection,t,*predicates.get(t,("",()))) for (t,) in connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
+
+
+def _cleanup_test_scope(connection,scope,skills,old_ids):
+    marks=",".join("?" for _ in skills);args=tuple(skills);removed={}
+    # Where old generator links exist, a reviewed component-retirement policy
+    # is required. Never silently orphan generated programs or other volumes.
+    if old_ids:
+        ph=",".join("?" for _ in old_ids)
+        for t in ("gencode_component_tracker","gencode_v3_healer_telemetry_events","b4_textbook_catalog_members"):
+            if _table_exists(connection,t) and connection.execute(f'SELECT COUNT(*) FROM "{t}" WHERE textbook_example_id IN ({ph})',tuple(old_ids)).fetchone()[0]:
+                _fail("existing_generator_or_catalog_links")
+    if _table_exists(connection,"gencode_v3_orchestrator_jobs") and connection.execute(f"SELECT COUNT(*) FROM gencode_v3_orchestrator_jobs WHERE skill_id IN ({marks})",args).fetchone()[0]:
+        _fail("existing_generator_jobs")
+    if _table_exists(connection,"mistake_notebook_entries") and _table_exists(connection,"practice_attempts"):
+        query=f"SELECT COUNT(*) FROM mistake_notebook_entries WHERE (skill_id NOT IN ({marks}) OR skill_id IS NULL) AND (source_attempt_id IN (SELECT id FROM practice_attempts WHERE skill_id IN ({marks})) OR resolved_attempt_id IN (SELECT id FROM practice_attempts WHERE skill_id IN ({marks})))"
+        if connection.execute(query,args*3).fetchone()[0]:_fail("cross_scope_attempt_reference")
+    if _table_exists(connection,"student_problem_type_mastery") and _table_exists(connection,"practice_attempts"):
+        query=f"SELECT COUNT(*) FROM student_problem_type_mastery WHERE skill_id NOT IN ({marks}) AND (last_attempt_id IN (SELECT id FROM practice_attempts WHERE skill_id IN ({marks})) OR mastery_attempt_id IN (SELECT id FROM practice_attempts WHERE skill_id IN ({marks})))"
+        if connection.execute(query,args*3).fetchone()[0]:_fail("cross_scope_mastery_reference")
+    def delete(t,where,params):
+        if _table_exists(connection,t):removed[t]=connection.execute(f'DELETE FROM "{t}" WHERE '+where,params).rowcount
+    delete("mistake_notebook_entries",f"skill_id IN ({marks})",args)
+    delete("quiz_attempts",f"question_id IN (SELECT id FROM questions WHERE skill_id IN ({marks}))",args)
+    delete("exam_analysis",f"skill_id IN ({marks})",args)
+    for t in SKILL_TEST_TABLES:delete(t,f"skill_id IN ({marks})",args)
+    delete("textbook_examples","source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope)
+    return removed
+
+
+def _row_payload(p,item,scope,paragraph,assets,digest):
+    a=p["notes"]["question_anchor"];fields=item["answer_fields"]
+    note={"question_anchor":a,"source_evidence":{k:v for k,v in p["notes"]["source_evidence"].items() if k not in ("word_evidence","word_structural_evidence")},
+      "source_type":p["source_type"],"source_kind":p["kind"],"source_order":p["ordinal"],"publisher":"kangxuan",
+      "skill_binding":{"source":"reviewed_kangxuan_scope","skill_id":item["actual_existing_skill_id"],"diagnostic_concept":item["diagnostic_concept"]},
+      "stage_hint":item["stage_proposal"],"chapter_assessment_order":p.get("chapter_assessment_order"),"mastery_scope":"section",
+      "reviewed_answer_contract":{"grading_mode":item["grading_proposal"],"fields":[{k:v for k,v in f.items() if k!="expected"} for f in fields]},
+      "needs_image":bool(assets),"image_assets":assets,"needs_review":False,"import_confidence":1.0,
+      "junior_review_artifact_sha256":digest,"review_status":"scratch_verified","generator_status":"not_generated",
+      # Imported source practice is nonautomatic until Gencode review.
+      "auto_grade":False}
+    desc=f"{p['label']} [{p['source_type']} | anchor_id={a['anchor_id']}]"
+    return (item["actual_existing_skill_id"],*scope,desc,paragraph,p["student_stem"],p["source_type"],
+            _json([f["expected"] for f in fields]) if fields else None,_json(item["reference_answer"]) if item.get("reference_answer") is not None else item.get("reviewed_solution"),
+            _json(note),1,1.0)
+
+
+def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,pdf,volume,grade,artifact_bytes,artifact_sha256,force_failure=False):
+    root,dbpath=_scratch_guard(project_root,database_path,configured_root)
+    if _digest(artifact_bytes)!=artifact_sha256:_fail("artifact_digest_mismatch")
+    artifact=json.loads(artifact_bytes)
+    if not isinstance(artifact,dict):_fail("artifact_not_object")
+    if validate_profile("junior_high","kangxuan",volume)!=int(grade):_fail("grade_mismatch")
+    preview=inspect_pair(Path(docx),Path(pdf),volume=volume)
+    created=[];connection=sqlite3.connect(dbpath)
+    try:
+        connection.execute("PRAGMA foreign_keys=ON")
+        scope,skills=_scope(connection,volume,int(grade),preview["section_code"])
+        formal,diagnostics=_preflight(preview,artifact,scope,skills)
+        # Explicit chapter scope is catalog authoritative, artifact exact pin.
+        if artifact.get("scope")!=list(scope):_fail("review_scope_mismatch")
+        # Validate figure bytes BEFORE deletion and mount by hash.
+        assets=_render_approved_assets(root,Path(pdf),formal,diagnostics,scope,created)
+        diag={"artifact_sha256":artifact_sha256,"scope":scope,"prerequisite_diagnostics":[{"source":p["notes"]["question_anchor"],"stem":p["student_stem"],"answer_fields":i["answer_fields"],"reference_answer":i.get("reference_answer"),"assessment_mastery_credit":False,"assets":assets[p["notes"]["question_anchor"]["anchor_id"]]} for p,i in diagnostics]}
+        diag_rel=f"instance/junior_reviewed_diagnostics/{preview['section_code']}_{artifact_sha256}.json"
+        _persist_bytes(root,diag_rel,_json(diag).encode(),created)
+        # Back up prior committed DB before any replacement; unique label.
+        from core.textbook_importer_v3_pipeline import ensure_db_backup,_require_verified_replace_backup
+        backup=ensure_db_backup(project_root=root,label="junior_"+uuid.uuid4().hex,online=True);_require_verified_replace_backup(backup)
+        connection.execute("BEGIN IMMEDIATE")
+        baseline_fk=connection.execute("PRAGMA foreign_key_check").fetchall()
+        if baseline_fk:_fail("baseline_fk_violation")
+        protected_before=_protect_scope(connection,scope,skills)
+        columns="skill_id,source_curriculum,source_volume,source_chapter,source_section,source_description,source_paragraph,problem_text,problem_type,correct_answer,detailed_solution,notes,difficulty_level,difficulty_h"
+        old=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
+        current_anchors=set();same=True
+        for _,raw in old:
+            try:n=json.loads(raw or "{}")
+            except Exception:n={}
+            if n.get("junior_review_artifact_sha256")!=artifact_sha256:same=False
+            current_anchors.add(n.get("question_anchor",{}).get("anchor_id"))
+        wanted={p["notes"]["question_anchor"]["anchor_id"] for p,_ in formal}
+        if same and len(old)==len(formal) and current_anchors==wanted:
+            expected_rows=[_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[p["notes"]["question_anchor"]["anchor_id"]],artifact_sha256) for p,item in formal]
+            actual_rows=connection.execute(f"SELECT {columns} FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
+            if sorted(map(repr,actual_rows))!=sorted(map(repr,expected_rows)):_fail("existing_reviewed_row_drift")
+            connection.rollback()
+            return {"ok":True,"status":"idempotent_reuse","source_rows":len(formal),"diagnostic_parents":len(diagnostics),"deleted":{},"backup":backup,"protected_tables":len(protected_before),"asset_count":sum(len(x) for x in assets.values()),"diagnostic_artifact":diag_rel}
+        removed=_cleanup_test_scope(connection,scope,skills,[r[0] for r in old])
+        if force_failure:_fail("injected_after_delete")
+        for p,item in formal:
+            aid=p["notes"]["question_anchor"]["anchor_id"]
+            payload=_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[aid],artifact_sha256)
+            connection.execute(f"INSERT INTO textbook_examples ({columns}) VALUES ({','.join('?' for _ in payload)})",payload)
+        new=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
+        observed=[json.loads(n)["question_anchor"]["anchor_id"] for _,n in new]
+        if len(new)!=len(formal) or set(observed)!=wanted or len(set(observed))!=len(observed):_fail("replacement_anchor_count")
+        if _protect_scope(connection,scope,skills)!=protected_before:_fail("protected_scope_changed")
+        if connection.execute("PRAGMA foreign_key_check").fetchall():_fail("foreign_key_violation")
+        connection.commit()
+        return {"ok":True,"status":"scratch_replaced","source_rows":len(formal),"diagnostic_parents":len(diagnostics),"deleted":removed,"backup":backup,
+                "protected_tables":len(protected_before),"asset_count":sum(len(x) for x in assets.values()),"diagnostic_artifact":diag_rel,"fk_check":0,
+                "source_anchors":len(wanted),"new_ids":[i for i,_ in new]}
+    except BaseException:
+        connection.rollback()
+        for path in reversed(created):
+            if path.is_relative_to(root) and path.is_file():path.unlink()
+        raise
+    finally:connection.close()

@@ -1973,6 +1973,33 @@ def admin_textbook_importer_v3():
                 validate_profile(curriculum, request.form.get('publisher'), str(request.form.get('volume') or '').strip())
             except ValueError as exc:
                 return jsonify({'ok': False, 'error': str(exc)}), 400
+            # Reviewed replacement remains explicitly isolated; the normal
+            # production endpoint continues to reject all junior write modes.
+            if import_mode == 'replace_section' and request.files.get('junior_review_artifact'):
+                if not current_user.is_admin or not current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"):
+                    return jsonify({'ok': False, 'error': 'junior_reviewed_scratch_only'}), 409
+                if not {'textbook_example','in_class_practice','textbook_exercise'}.issubset(target_source_types or set()):
+                    return jsonify({'ok': False, 'error': 'junior_reviewed_full_section_scope_required'}), 409
+                if str(request.form.get('dry_run')).lower() != 'false' or str(request.form.get('review_approved')).lower() != 'true':
+                    return jsonify({'ok': False, 'error': 'junior_reviewed_explicit_confirmation_required'}), 409
+                from tempfile import TemporaryDirectory
+                from core.junior_kangxuan_reviewed_import import reviewed_replace_scratch, _scratch_guard
+                try:
+                    root, database_path = _scratch_guard(current_app.root_path, db.engine.url.database, current_app.config["JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"])
+                    docs = request.files.getlist('textbook_docx[]') or request.files.getlist('textbook_docx')
+                    pdfs = request.files.getlist('textbook_pdf[]') or request.files.getlist('textbook_pdf')
+                    if len(docs) != 1 or len(pdfs) != 1:
+                        raise ValueError('junior_reviewed_exactly_one_pair')
+                    with TemporaryDirectory(prefix='reviewed-input-', dir=root) as tmp:
+                        docpath=Path(tmp)/Path(docs[0].filename).name
+                        pdfpath=Path(tmp)/Path(pdfs[0].filename).name
+                        docs[0].save(docpath);pdfs[0].save(pdfpath)
+                        result=reviewed_replace_scratch(project_root=root,database_path=database_path,configured_root=root,docx=docpath,pdf=pdfpath,
+                            volume=str(request.form.get('volume')),grade=int(request.form.get('grade')),artifact_bytes=request.files['junior_review_artifact'].read(),
+                            artifact_sha256=str(request.form.get('review_sha256') or ''))
+                    return jsonify(result),200
+                except (ValueError, OSError) as exc:
+                    return jsonify({'ok':False,'error':str(exc)}),409
             if import_mode != 'update_existing' or str(request.form.get('dry_run')).lower() != 'true':
                 return jsonify({'ok': False, 'error': 'junior_stage1_preview_only',
                                 'message': '康軒國中目前僅能預覽，Stage 1 驗證前不可寫入或替換教材。'}), 409
