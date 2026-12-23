@@ -76,7 +76,7 @@ def draw(key,seed):
     if key=='pr8':return out('如圖，車燈直徑20、深度8，求焦距。',[P('distance','焦距',R(25,8))],H_AP,'半徑10與深度8代入y²=4cx')
     if key=='tf1':
         same=m%2==0
-        return out(f'若拋物線上P到準線的距離為{3*q}，則P到焦點的距離為{3*q+(not same)}。判斷正誤。',[tf(same)],H_DEF,'依等距定義')
+        return out(f'若拋物線上P到準線的距離為{3*q}，則P到焦點的距離為{3*q+(not same)}。判斷正誤。',[tf(same)],H_DEF,f'拋物線上的點到焦點與準線距離相等，因此 P 到焦點的距離為 {3*q}，據此判斷')
     if key=='tf2':return out('拋物線上離焦點最近的點為頂點。',[tf(True)],H_DEF,'頂點離準線最近，亦離焦點最近')
     if key=='tf3':
         c=3+m;axis='x' if m%2==0 else 'y';v=Y if axis=='x' else X

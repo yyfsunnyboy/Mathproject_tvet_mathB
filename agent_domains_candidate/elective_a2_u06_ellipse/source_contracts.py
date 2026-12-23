@@ -27,7 +27,7 @@ def attrs(h,k,A,B,center=False):
     return ([P('center','中心',pt(h,k),'point_list')] if center else [])+[P('vertices','四頂點',','.join(verts),'point_list'),P('foci','兩焦點',','.join(foci),'point_list')]
 def param(h,k,A,B,j=1,multi=False):
     label=f'({j}) ' if multi else ''
-    return [P(f'p{j}x',label+'x =',lx(h+sp.sqrt(A)*sp.cos(T)),'param_expression'),P(f'p{j}y',label+'y =',lx(k+sp.sqrt(B)*sp.sin(T)),'param_expression')]
+    return [P(f'p{j}x',label+'x =',lx((h+sp.sqrt(A)*sp.cos(T)).subs(T,sp.Symbol('theta'))),'param_expression'),P(f'p{j}y',label+'y =',lx((k+sp.sqrt(B)*sp.sin(T)).subs(T,sp.Symbol('theta'))),'param_expression')]
 H_DEF=['先找兩個焦點及已知點。','橢圓上點到兩焦點距離和等於2a。','由距離和及a²=b²+c²核對各長度。']
 H_EQ=['先找中心與長軸方向。','半長軸a、半短軸b、半焦距c滿足a²=b²+c²。','將中心及兩軸平方代入橢圓標準式。']
 H_INV=['配方整理成橢圓標準式，右側化為1。','分母較大的是長軸平方。','用分母平方根求四個頂點，用a²−b²求焦點。']
@@ -75,7 +75,7 @@ def draw(key,seed):
         ts=[];ps=[]
         for j,(h,k,A,B) in enumerate(vals,1):
             ts.append((f'({j}) ' if len(vals)>1 else '')+M(eq(h,k,A,B))+'。');ps+=param(h,k,A,B,j,len(vals)>1)
-        return out('求下列圓或橢圓的參數式（採cos/sin型，0≤θ<2π）。\n'+'\n'.join(ts),ps,H_PAR,'分母開根號為半軸，以同一θ表示坐標')
+        return out('求下列圓或橢圓的參數式（採cos/sin型，0≤θ<2π）。\n'+'\n'.join(ts),ps,H_PAR,'分母開根號為半軸，以同一θ表示坐標：'+'；'.join(M(p['label'].split('=')[0].strip()+'='+p['answer']) for p in ps))
     if key=='ex9':return out('P在橢圓 '+M(eq(0,0,3*q*q,q*q))+' 上，求P到直線 '+M('x+y='+str(4*q))+' 的距離最大、最小值。',[P('max','最大值',3*q*sp.sqrt(2)),P('min','最小值',q*sp.sqrt(2))],H_EXT,'用參數式及正弦疊合求距離範圍')
     if key=='pr9':return out('P在橢圓 '+M(eq(0,0,q*q,4*q*q))+' 上，A'+M(pt(q,5*q))+'、B'+M(pt(3*q,q))+'，求△PAB面積最大及最小值。',[P('max','最大值',q*q*(7+2*sp.sqrt(2))),P('min','最小值',q*q*(7-2*sp.sqrt(2)))],H_EXT,'以AB為底，點到直線距離為高')
     if key in ('ex10','pr10'):
@@ -96,7 +96,7 @@ def draw(key,seed):
         return out(t,ps,H_ROT,'用反向旋轉矩陣回代原橢圓式')
     if key=='tf1':
         v=m%2==1
-        return out('橢圓 '+M(eq(0,0,25*q*q,9*q*q))+f' 上任一點到兩焦點距離和為 {10*q if v else 5*q}。判斷正誤。',[tf(v)],H_DEF,'距離和等於長軸長2a')
+        return out('橢圓 '+M(eq(0,0,25*q*q,9*q*q))+f' 上任一點到兩焦點距離和為 {10*q if v else 5*q}。判斷正誤。',[tf(v)],H_DEF,f'長半軸 a={5*q}，所以到兩焦點的距離和為 2a={10*q}，據此判斷')
     if key=='tf2':
         v=m%2==0
         return out('橢圓 '+M(eq(q,-q,4*q*q,9*q*q))+' 的長軸平行'+('y' if v else 'x')+'軸。判斷正誤。',[tf(v)],H_INV,'長軸方向由較大分母決定')
