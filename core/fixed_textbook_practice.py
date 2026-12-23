@@ -174,6 +174,10 @@ def math2_verified_scatter_original_for_chapter(row):
 def entry_for_row(row: Any) -> dict[str, Any] | None:
     """The entry for a TextbookExample row, only if the row still carries the reviewed stem and the same skill."""
     from core.b4_reviewed_textbook_written import resolve_b4_written_entry
+    from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
+    if getattr(row,"source_curriculum",None)=="junior_high":
+        junior=entry_for_junior_reviewed_row(row)
+        if junior:return junior
 
     if getattr(row, "id", None) in (2101654, 2101669):
         from core.math3a_u09_manual_originals import entry_for_original

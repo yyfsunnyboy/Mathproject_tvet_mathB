@@ -665,6 +665,7 @@
                 </div>
 
                 <div id="resultStatusBanner" class="mb-4"></div>
+                <div id="juniorSourceReviewLink" class="mb-3" hidden><a class="btn btn-outline-primary" href="#">國中教材逐題審查（Stage 1）</a></div>
 
                 <div class="row g-4">
                     <div class="col-md-6">
@@ -1386,6 +1387,11 @@
                             // terminal
                             if (data.result) {
                                 renderImportResult(data.result);
+                                var juniorReview = document.getElementById('juniorSourceReviewLink');
+                                if (juniorReview) {
+                                    juniorReview.hidden = !data.review_url;
+                                    if (data.review_url) juniorReview.querySelector('a').href = data.review_url;
+                                }
                             } else if (data.error) {
                                 renderImportResult({
                                     status: 'failed',

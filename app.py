@@ -300,6 +300,17 @@ def create_app(*, production: bool | None = None):
         safe_path = safe_join(base_dir, filename)
         if not safe_path or not os.path.isfile(safe_path):
             abort(404)
+        # The new junior teacher/student source figures stay private; older
+        # asset routes remain unchanged. Production junior assets are disabled.
+        from pathlib import Path
+        target=Path(safe_path).resolve()
+        junior_root=Path(base_dir).resolve()/"junior_high"/"kangxuan"
+        if target.is_relative_to(junior_root):
+            if not current_user.is_authenticated:abort(403)
+            try:
+                from core.junior_kangxuan_reviewed_import import _scratch_guard
+                _scratch_guard(app.root_path,db.engine.url.database,app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"))
+            except (ValueError,RuntimeError):abort(404)
         return send_from_directory(base_dir, filename)
 
     @app.route('/login', methods=['GET', 'POST'])

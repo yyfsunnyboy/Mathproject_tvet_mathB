@@ -547,7 +547,16 @@ def _build_textbook_example_practice_response(
         if is_reviewed_b4_catalog_row(db.session, te.id):
             return jsonify(error="authentication_required", message="請登入後練習新版 B4。"), 401
 
-    dependency = resolve_for_model_row(te)
+    from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
+    junior_entry=entry_for_junior_reviewed_row(te)
+    if getattr(te,"source_curriculum",None)=="junior_high" and not junior_entry:
+        try:junior_notes=json.loads(te.notes or "{}")
+        except (ValueError,TypeError):junior_notes={}
+        if junior_notes.get("junior_review_artifact_sha256"):
+            return jsonify(error="JUNIOR_REVIEWED_ORIGINAL_NOT_AVAILABLE"),409
+    # Reviewed parent scope contains all its dependent subparts; don't treat
+    # "part 1" within the same parent as an unresolved external reference.
+    dependency = {"status":"none"} if junior_entry else resolve_for_model_row(te)
     if standalone_blocked(dependency):
         current_app.logger.warning("[PRACTICE textbook_example] example_id=%s not standalone: %s", te.id, dependency.get("reason"))
         return jsonify({
@@ -575,7 +584,7 @@ def _build_textbook_example_practice_response(
     from core.fixed_textbook_practice import entry_for_row, math2_reviewed_reference_media
 
     fixed = entry_for_row(te)  # reviewed fixed practice (graded with an independent oracle, or ungraded with a reference solution)
-    if fixed and (fixed.get("u05_manual_plot") or fixed.get("u07_manual_plot") or fixed.get("u08_manual_original") or fixed.get("u09_manual_original")):
+    if fixed and (fixed.get("junior_reviewed_original") or fixed.get("u05_manual_plot") or fixed.get("u07_manual_plot") or fixed.get("u08_manual_original") or fixed.get("u09_manual_original")):
         answer = ""
     if fixed and fixed.get("math2_late_reference"):
         assets = assets + fixed.get("math2_source_media", [])
@@ -3755,6 +3764,9 @@ def practice(skill_id):
         if skill_id.startswith("gh_") and not is_guest_demo() and not chapter_review
         else []
     )
+    if skill_id.startswith("jh_") and not is_guest_demo() and not chapter_review:
+        from core.junior_kangxuan_originals import junior_original_links
+        math2_original_links=junior_original_links(skill_id,textbook_rows)
     selected_math2_original = request.args.get("textbook_example_id", type=int) if math2_original_links else None
     from core.b1_practice_stages import is_staged_skill, pick_stage
 
@@ -4895,6 +4907,20 @@ def next_question():
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
     requested_original = request.args.get("textbook_example_id", type=int)
+    if requested_original and skill_id.startswith("jh_") and not is_guest_demo():
+        from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
+        from models import TextbookExample
+        original=db.session.get(TextbookExample,requested_original)
+        if original is not None and getattr(original,"source_curriculum",None)=="junior_high":
+            entry=entry_for_junior_reviewed_row(original)
+            if entry and original.skill_id==skill_id:
+                return _build_textbook_example_practice_response(original,skill_id=skill_id,difficulty_level=1,consecutive=0,skill_info={"input_type":"text"})
+            # Only intercept reviewed scratch originals; old legacy junior
+            # rows retain their original delivery behaviour.
+            try:notes=json.loads(original.notes or "{}")
+            except (ValueError,TypeError):notes={}
+            if notes.get("junior_review_artifact_sha256"):
+                return jsonify(error="JUNIOR_REVIEWED_ORIGINAL_NOT_AVAILABLE"),409
     if skill_id == "gh_VolumeOfSolids":
         from core.elective_a1_u06_candidate_runtime import self_study_sources, generate as generate_u06_study
         from core.general_high_practice_policy import elective_a1_u06_request_scope

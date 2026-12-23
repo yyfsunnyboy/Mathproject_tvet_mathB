@@ -1973,33 +1973,8 @@ def admin_textbook_importer_v3():
                 validate_profile(curriculum, request.form.get('publisher'), str(request.form.get('volume') or '').strip())
             except ValueError as exc:
                 return jsonify({'ok': False, 'error': str(exc)}), 400
-            # Reviewed replacement remains explicitly isolated; the normal
-            # production endpoint continues to reject all junior write modes.
-            if import_mode == 'replace_section' and request.files.get('junior_review_artifact'):
-                if not current_user.is_admin or not current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"):
-                    return jsonify({'ok': False, 'error': 'junior_reviewed_scratch_only'}), 409
-                if not {'textbook_example','in_class_practice','textbook_exercise'}.issubset(target_source_types or set()):
-                    return jsonify({'ok': False, 'error': 'junior_reviewed_full_section_scope_required'}), 409
-                if str(request.form.get('dry_run')).lower() != 'false' or str(request.form.get('review_approved')).lower() != 'true':
-                    return jsonify({'ok': False, 'error': 'junior_reviewed_explicit_confirmation_required'}), 409
-                from tempfile import TemporaryDirectory
-                from core.junior_kangxuan_reviewed_import import reviewed_replace_scratch, _scratch_guard
-                try:
-                    root, database_path = _scratch_guard(current_app.root_path, db.engine.url.database, current_app.config["JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"])
-                    docs = request.files.getlist('textbook_docx[]') or request.files.getlist('textbook_docx')
-                    pdfs = request.files.getlist('textbook_pdf[]') or request.files.getlist('textbook_pdf')
-                    if len(docs) != 1 or len(pdfs) != 1:
-                        raise ValueError('junior_reviewed_exactly_one_pair')
-                    with TemporaryDirectory(prefix='reviewed-input-', dir=root) as tmp:
-                        docpath=Path(tmp)/Path(docs[0].filename).name
-                        pdfpath=Path(tmp)/Path(pdfs[0].filename).name
-                        docs[0].save(docpath);pdfs[0].save(pdfpath)
-                        result=reviewed_replace_scratch(project_root=root,database_path=database_path,configured_root=root,docx=docpath,pdf=pdfpath,
-                            volume=str(request.form.get('volume')),grade=int(request.form.get('grade')),artifact_bytes=request.files['junior_review_artifact'].read(),
-                            artifact_sha256=str(request.form.get('review_sha256') or ''))
-                    return jsonify(result),200
-                except (ValueError, OSError) as exc:
-                    return jsonify({'ok':False,'error':str(exc)}),409
+            # Only the separate server-owned signed review workflow may
+            # request the isolated writer. Never trust uploaded approval JSON.
             if import_mode != 'update_existing' or str(request.form.get('dry_run')).lower() != 'true':
                 return jsonify({'ok': False, 'error': 'junior_stage1_preview_only',
                                 'message': '康軒國中目前僅能預覽，Stage 1 驗證前不可寫入或替換教材。'}), 409
@@ -2174,6 +2149,10 @@ def admin_textbook_importer_v3():
                 import_mode=import_mode,
                 storage_meta=storage,
             )
+            if curriculum == 'junior_high':
+                from core.junior_kangxuan_web_review import actor_id
+                state=get_v3_import_task(task_id)
+                if state is not None:state["junior_review_owner"]=actor_id(current_user)
             payload["task_id"] = task_id
             payload["pipeline_started"] = True
             payload["status_url"] = url_for("core.textbook_importer_v3_task_status", task_id=task_id)
@@ -2200,6 +2179,27 @@ def textbook_importer_v3_general_task_status(task_id):
     return jsonify(snapshot), 200
 
 
+@core_bp.route('/textbook_importer_v3/junior_review/<task_id>', methods=['GET','POST'])
+@login_required
+def junior_kangxuan_review(task_id):
+    from core.junior_kangxuan_web_review import review_page_data,approve_review
+    try:
+        if not current_user.is_admin:return jsonify({"ok":False,"error":"junior_review_admin_required"}),403
+        if request.method=="POST":
+            result=approve_review(current_app._get_current_object(),db.engine.url.database,current_user,task_id,
+                request.form.get("review_token",""),request.form.getlist("checked_anchor"),request.form.get("replace_confirmed")=="yes")
+            response=current_app.make_response(render_template("junior_kangxuan_review.html",result=result,review=None))
+        else:
+            data=review_page_data(current_app._get_current_object(),db.engine.url.database,current_user,task_id)
+            response=current_app.make_response(render_template("junior_kangxuan_review.html",review=data,result=None))
+        response.headers["Cache-Control"]="no-store"
+        return response
+    except PermissionError as exc:
+        return jsonify({"ok":False,"error":str(exc)}),403
+    except (ValueError,OSError) as exc:
+        return jsonify({"ok":False,"error":str(exc)}),409
+
+
 @core_bp.route('/textbook_importer_v3/task/<task_id>', methods=['GET'])
 @login_required
 def textbook_importer_v3_task_status(task_id):
@@ -2216,6 +2216,14 @@ def textbook_importer_v3_task_status(task_id):
                 "task_id": task_id,
             }), 404
 
+        junior_owner=state.get("junior_review_owner")
+        review_url=None
+        if junior_owner is not None:
+            from core.junior_kangxuan_web_review import actor_id
+            if not junior_owner or junior_owner!=actor_id(current_user):
+                return jsonify({"ok":False,"error":"junior_review_task_owner_required"}),403
+            if current_user.is_admin and current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT") and state.get("status")=="success":
+                review_url=url_for("core.junior_kangxuan_review",task_id=task_id)
         result = state.get("result")
         ui_result = None
         if isinstance(result, dict):
@@ -2232,7 +2240,8 @@ def textbook_importer_v3_task_status(task_id):
             "current_pair": state.get("current_pair"),
             "updated_at": state.get("updated_at"),
             "result": ui_result,
-            "raw_result": result if isinstance(result, dict) and "pairs" in result else None,
+            "review_url": review_url,
+            "raw_result": result if junior_owner is None and isinstance(result, dict) and "pairs" in result else None,
         })), 200
     except Exception as exc:
         current_app.logger.exception(
@@ -2408,6 +2417,11 @@ def importer_status(task_id):
 @core_bp.route('/importer/stream/<task_id>')
 @login_required
 def importer_stream(task_id):
+    state=get_v3_import_task(task_id)
+    if state and state.get("junior_review_owner") is not None:
+        from core.junior_kangxuan_web_review import actor_id
+        if not state.get("junior_review_owner") or state["junior_review_owner"]!=actor_id(current_user):
+            return jsonify({"ok":False,"error":"junior_review_task_owner_required"}),403
     def event_stream():
         q = TASK_QUEUES.get(task_id)
         if not q:

@@ -1,0 +1,118 @@
+"""Server-owned V3 review page and signed, expiring scratch approval.
+
+No client-uploaded review artifact is trusted. The server's private candidate
+registry is filled by an independent review workflow, not exposed as a web
+upload. This rehearsal remains disabled outside a disposable scratch service.
+"""
+from __future__ import annotations
+import base64
+import hashlib
+import json
+import sqlite3
+import threading
+from pathlib import Path
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
+
+from core.junior_kangxuan_reviewed_import import (
+    _scratch_guard,_scope,_preflight,_digest,old_scope_fingerprint,preview_fingerprint,reviewed_replace_scratch,
+)
+from core.textbook_importer_v3_pipeline import get_v3_import_task
+
+_LOCK=threading.RLock()
+
+
+def actor_id(user):
+    ident=getattr(user,"id",None)
+    if ident is None and hasattr(user,"get_id"):ident=user.get_id()
+    return str(ident) if ident is not None else ""
+
+
+def candidate_path(root,docx_sha,pdf_sha):
+    if not all(isinstance(x,str) and len(x)==64 and all(c in "0123456789abcdef" for c in x) for x in (docx_sha,pdf_sha)):
+        raise ValueError("junior_review_invalid_source_hash")
+    return Path(root)/"instance"/"junior_review_candidates"/f"{docx_sha}_{pdf_sha}.json"
+
+
+def _read_context(app,database_path,user,task_id):
+    if not getattr(user,"is_admin",False):raise PermissionError("junior_review_admin_required")
+    actor=actor_id(user)
+    if not actor:raise PermissionError("junior_review_actor_required")
+    root,dbpath=_scratch_guard(app.root_path,database_path,app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"))
+    state=get_v3_import_task(task_id)
+    if not state or state.get("junior_review_owner")!=actor:raise PermissionError("junior_review_task_owner_required")
+    if state.get("junior_review_consumed"):raise ValueError("junior_review_already_consumed")
+    result=state.get("result") or {}
+    if state.get("status")!="success" or len(result.get("pairs",[]))!=1:
+        raise ValueError("junior_review_preview_not_ready")
+    pair=result["pairs"][0];preview=pair.get("junior_preview")
+    if not preview or not preview.get("parents"):raise ValueError("junior_review_missing_preview")
+    docx=Path(pair["docx_path"]).resolve();pdf=Path(pair["pdf_path"]).resolve()
+    if not all(x.is_relative_to(root/"textbook_import") and x.is_file() for x in (docx,pdf)):
+        raise ValueError("junior_review_untrusted_source_path")
+    evidence=preview["parents"][0]["notes"]["source_evidence"]
+    dsha=_digest(docx.read_bytes());psha=_digest(pdf.read_bytes())
+    if dsha!=evidence["docx_sha256"] or psha!=evidence["pdf_sha256"]:
+        raise ValueError("junior_review_source_changed")
+    path=candidate_path(root,dsha,psha)
+    if not path.is_file() or not path.resolve().is_relative_to(root/"instance"/"junior_review_candidates"):
+        raise ValueError("junior_review_server_candidate_pending")
+    raw=path.read_bytes();digest=_digest(raw);artifact=json.loads(raw)
+    with sqlite3.connect(dbpath) as con:
+        scope,skills=_scope(con,preview["volume"],preview["grade"],preview["section_code"])
+        if artifact.get("scope")!=list(scope):raise ValueError("junior_review_scope_mismatch")
+        formal,diagnostics=_preflight(preview,artifact,scope,skills)
+        old=old_scope_fingerprint(con,scope,skills)
+        old_count=con.execute("SELECT COUNT(*) FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchone()[0]
+    claims={"task_id":task_id,"actor_id":actor,"scope":list(scope),"docx_sha256":dsha,"pdf_sha256":psha,"artifact_sha256":digest,"old_scope_sha256":old,"preview_sha256":preview_fingerprint(preview)}
+    return root,dbpath,state,preview,artifact,raw,claims,formal,diagnostics,skills,old_count,docx,pdf
+
+
+def _serializer(app):
+    if not app.secret_key:raise ValueError("junior_review_secret_required")
+    return URLSafeTimedSerializer(app.secret_key,salt="junior-kangxuan-v3-review-v1")
+
+
+def review_page_data(app,database_path,user,task_id):
+    import fitz
+    ctx=_read_context(app,database_path,user,task_id)
+    _,_,_,preview,artifact,_,claims,formal,diagnostics,skills,old_count,_,pdf=ctx
+    rows=[]
+    with fitz.open(pdf) as doc:
+        for p,i in sorted(formal+diagnostics,key=lambda pair:pair[0]["ordinal"]):
+            images=[]
+            for f in i["reviewed_figures"]:
+                pix=doc[int(f["pdf_page"])-1].get_pixmap(matrix=fitz.Matrix(3,3),clip=fitz.Rect(f["bbox"]),alpha=False)
+                data=pix.tobytes("png")
+                if _digest(data)!=f["sha256"]:raise ValueError("junior_review_crop_changed")
+                images.append("data:image/png;base64,"+base64.b64encode(data).decode("ascii"))
+            rows.append({"ordinal":p["ordinal"],"label":p["label"],"kind":p["kind"],"stem":p["student_stem"],
+                         "anchor":p["notes"]["question_anchor"]["anchor_id"],"skill":skills.get(i.get("actual_existing_skill_id"),"Prerequisite diagnostic"),
+                         "skill_id":i.get("actual_existing_skill_id"),"stage":i["stage_proposal"],"fields":i["answer_fields"],"reference":i.get("reference_answer"),
+                         "figures":images,"grading":i["grading_proposal"],"pages":p["pdf_pages"],
+                         "evidence":i.get("verification_evidence"),"chapter_position":p.get("chapter_assessment_order")})
+    return {"rows":rows,"scope":claims["scope"],"skills":skills,"old_count":old_count,"formal_count":len(formal),"diagnostic_count":len(diagnostics),
+            "token":_serializer(app).dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
+
+
+def approve_review(app,database_path,user,task_id,token,checked,replace_confirmed):
+    # Lock covers token consumption and scope fingerprint. Writer verifies
+    # fingerprint a second time under BEGIN IMMEDIATE to close TOCTOU.
+    with _LOCK:
+        try:claims=_serializer(app).loads(token,max_age=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)))
+        except SignatureExpired:raise ValueError("junior_review_token_expired")
+        except BadSignature:raise ValueError("junior_review_token_invalid")
+        if not isinstance(claims,dict) or claims.get("task_id")!=task_id or claims.get("actor_id")!=actor_id(user):
+            raise PermissionError("junior_review_token_actor_or_task_mismatch")
+        ctx=_read_context(app,database_path,user,task_id)
+        root,dbpath,state,preview,artifact,raw,recomputed,formal,diagnostics,_,_,docx,pdf=ctx
+        if claims!=recomputed:raise ValueError("junior_review_context_changed")
+        wanted=[p["notes"]["question_anchor"]["anchor_id"] for p,_ in formal+diagnostics]
+        if not replace_confirmed or len(checked)!=len(wanted) or set(checked)!=set(wanted):
+            raise ValueError("junior_review_all_parents_confirmation_required")
+        result=reviewed_replace_scratch(project_root=root,database_path=dbpath,configured_root=root,docx=docx,pdf=pdf,
+                volume=preview["volume"],grade=preview["grade"],artifact_bytes=raw,artifact_sha256=claims["artifact_sha256"],
+                approval_context={"mode":"signed_scratch_review","reviewer_id":claims["actor_id"],"task_id":task_id,
+                                  "signed_token_sha256":_digest(token.encode()),"old_scope_sha256":claims["old_scope_sha256"],"preview_sha256":claims["preview_sha256"]})
+        state["junior_review_consumed"]=True
+        state["junior_review_result"]=result
+        return result

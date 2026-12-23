@@ -215,6 +215,25 @@ def _protect_scope(connection,scope,skills):
     return {t:_hash_rows(connection,t,*predicates.get(t,("",()))) for (t,) in connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")}
 
 
+def preview_fingerprint(preview):
+    """Pin precisely what the reviewer saw, even if parser code later changes."""
+    rows=[{"anchor":p["notes"]["question_anchor"],"stem":p["student_stem"],"kind":p["kind"],
+           "chapter_order":p.get("chapter_assessment_order"),"word_scope":p["private_word_scope_review"]["body_range"],
+           "figures":p.get("vector_figure_candidates",[])} for p in preview["parents"]]
+    return _digest(_json(rows).encode())
+
+
+def old_scope_fingerprint(connection,scope,skills):
+    """Bind review to current exact section and its test rows, not other users."""
+    marks=",".join("?" for _ in skills);args=tuple(skills)
+    target="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
+    bound={"textbook_examples":_hash_rows(connection,"textbook_examples",target,scope),
+           "skill_curriculum":_hash_rows(connection,"skill_curriculum",f"skill_id IN ({marks})",args)}
+    for t in (*SKILL_TEST_TABLES,"mistake_notebook_entries","exam_analysis"):
+        if _table_exists(connection,t):bound[t]=_hash_rows(connection,t,f"skill_id IN ({marks})",args)
+    return _digest(_json(bound).encode())
+
+
 def _cleanup_test_scope(connection,scope,skills,old_ids):
     marks=",".join("?" for _ in skills);args=tuple(skills);removed={}
     # Where old generator links exist, a reviewed component-retirement policy
@@ -251,6 +270,7 @@ def _row_payload(p,item,scope,paragraph,assets,digest):
       "reviewed_answer_contract":{"grading_mode":item["grading_proposal"],"fields":[{k:v for k,v in f.items() if k!="expected"} for f in fields]},
       "needs_image":bool(assets),"image_assets":assets,"needs_review":False,"import_confidence":1.0,
       "junior_review_artifact_sha256":digest,"review_status":"scratch_verified","generator_status":"not_generated",
+      "reviewed_stem_sha256":_digest(p["student_stem"].encode()),
       # Imported source practice is nonautomatic until Gencode review.
       "auto_grade":False}
     desc=f"{p['label']} [{p['source_type']} | anchor_id={a['anchor_id']}]"
@@ -259,13 +279,15 @@ def _row_payload(p,item,scope,paragraph,assets,digest):
             _json(note),1,1.0)
 
 
-def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,pdf,volume,grade,artifact_bytes,artifact_sha256,force_failure=False):
+def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,pdf,volume,grade,artifact_bytes,artifact_sha256,force_failure=False,approval_context=None):
     root,dbpath=_scratch_guard(project_root,database_path,configured_root)
     if _digest(artifact_bytes)!=artifact_sha256:_fail("artifact_digest_mismatch")
     artifact=json.loads(artifact_bytes)
     if not isinstance(artifact,dict):_fail("artifact_not_object")
     if validate_profile("junior_high","kangxuan",volume)!=int(grade):_fail("grade_mismatch")
     preview=inspect_pair(Path(docx),Path(pdf),volume=volume)
+    if approval_context is not None and approval_context.get("preview_sha256")!=preview_fingerprint(preview):
+        _fail("reviewed_preview_changed")
     created=[];connection=sqlite3.connect(dbpath)
     try:
         connection.execute("PRAGMA foreign_keys=ON")
@@ -285,6 +307,17 @@ def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,
         baseline_fk=connection.execute("PRAGMA foreign_key_check").fetchall()
         if baseline_fk:_fail("baseline_fk_violation")
         protected_before=_protect_scope(connection,scope,skills)
+        if approval_context is not None:
+            if approval_context.get("mode")!="signed_scratch_review" or approval_context.get("old_scope_sha256")!=old_scope_fingerprint(connection,scope,skills):
+                _fail("stale_review_scope")
+            receipt={"artifact_sha256":artifact_sha256,"scope":list(scope),"approval":approval_context,
+                     "anchors":{p["notes"]["question_anchor"]["anchor_id"]:{"skill_id":item["actual_existing_skill_id"],"stem_sha256":_digest(p["student_stem"].encode())} for p,item in formal}}
+            receipt_rel=f"instance/junior_review_receipts/{artifact_sha256}.json"
+            prior_receipt=root/receipt_rel
+            if prior_receipt.is_file():
+                prior=json.loads(prior_receipt.read_text(encoding="utf-8"))
+                if any(prior.get(k)!=receipt[k] for k in ("artifact_sha256","scope","anchors")):_fail("receipt_drift")
+            else:_persist_bytes(root,receipt_rel,_json(receipt).encode(),created)
         columns="skill_id,source_curriculum,source_volume,source_chapter,source_section,source_description,source_paragraph,problem_text,problem_type,correct_answer,detailed_solution,notes,difficulty_level,difficulty_h"
         old=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
         current_anchors=set();same=True
