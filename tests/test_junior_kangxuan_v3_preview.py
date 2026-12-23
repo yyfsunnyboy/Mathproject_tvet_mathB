@@ -239,3 +239,55 @@ def test_geometry_solution_cut_before_first_answer_and_vector_is_not_stem():
     assert "@kangxuan" not in rows[1]["student_stem"]
     assert rows[1]["vector_figure_candidates"][0]["tick_count"]==3
     assert rows[1]["vector_figure_candidates"][0]["verified"] is False
+
+
+def test_numeric_fraction_from_pdf_bar_and_aligned_digit_glyphs():
+    import fitz
+    from core.junior_kangxuan_profile import recover_fraction_lines
+    doc=fitz.open();page=doc.new_page()
+    page.insert_text((100,104.7),"3 ",fontsize=12.8)
+    page.insert_text((115,96.2),"2",fontsize=12.8)
+    page.insert_text((115,111.8),"5",fontsize=12.8)
+    page.draw_line((112,100),(124,100),color=(.1,.1,.1),width=.5)
+    page.insert_text((126,104.7)," + 4",fontsize=12.8)
+    lines,observations=recover_fraction_lines(page)
+    assert len(observations)==1
+    text=" ".join("".join(s["text"] for s in row["spans"]) for row in lines)
+    assert r"\(\frac{2}{5}\)" in text
+    assert observations[0]["verified"] is False
+    # Without an explicit connecting fraction rule, do not guess.
+    doc2=fitz.open();p2=doc2.new_page()
+    p2.insert_text((115,96.2),"2",fontsize=12.8)
+    p2.insert_text((115,111.8),"5",fontsize=12.8)
+    assert recover_fraction_lines(p2)==([],[])
+    doc.close();doc2.close()
+
+
+def test_two_column_answer_and_comparison_square_geometry():
+    import fitz
+    from core.junior_kangxuan_profile import merge_numbered_answer_columns,merge_comparison_boxes
+    def row(text,x0,y,x1):
+        box=(x0,y,x1,y+14)
+        return {"text":text,"x":x0,"y":y,"bbox":box,"spans":[{"text":text,"bbox":box}]}
+    paired=merge_numbered_answer_columns([row("(1) A",70,100,110),row("(2) B",300,98,340),row("\u3002",170,100,180),row("\u3002",400,100,410)],595)
+    assert [r["text"] for r in sorted(paired,key=lambda r:(r["y"],r["x"]))]==["(1) A ____\u3002","(2) B ____\u3002"]
+    square=fitz.Rect(120,100,134,114)
+    merged=merge_comparison_boxes([row("(1) 3",90,100,119),row("4",135,100,144)],[{"rect":square,"color":(.1,.1,.1),"fill":None,"items":[("re",square,1)]}])
+    assert len(merged)==1 and merged[0]["text"]=="(1) 3 \u25a1 4"
+
+
+def test_word_native_omml_numeric_fraction_scoped(tmp_path):
+    from docx import Document
+    from docx.oxml import OxmlElement
+    from core.junior_kangxuan_profile import inspect_word_native_math_and_shapes
+    d=Document();d.add_paragraph("heading");table=d.add_table(rows=1,cols=1)
+    par=table.cell(0,0).paragraphs[0];par.add_run("question ")
+    math=OxmlElement("m:oMath");f=OxmlElement("m:f");math.append(f)
+    for tag,value in (("m:num","2"),("m:den","7")):
+        element=OxmlElement(tag);run=OxmlElement("m:r");t=OxmlElement("m:t");t.text=value;run.append(t);element.append(run);f.append(element)
+    par._p.append(math);path=tmp_path/"native.docx";d.save(path)
+    parent={"kind":"textbook_example","student_stem":r"\(\frac{2}{7}\)","word_structural_evidence":{"body_index":0,"next_marker_body_index":2}}
+    result=inspect_word_native_math_and_shapes(path,[parent])
+    assert result["omml_numeric_fractions"]==1 and result["exact_scope_parents"]==1 and result["fraction_atom_mismatches"]==0
+    assert parent["private_word_scope_review"]["pdf_fraction_atoms_covered"]
+    assert not parent["private_word_scope_review"]["verified"]

@@ -106,6 +106,17 @@ def extract_word_markers(docx: Path) -> list[dict]:
             if node.tag==q("tbl"):
                 saw_table=True
                 table_text="".join(node.xpath(".//w:t/text()",namespaces=ns))
+                # A question paragraph immediately followed by a distinct
+                # answer-style paragraph gives a reliable final text boundary.
+                # Only use question punctuation, and avoid figure/drawing tasks.
+                table_paragraphs=node.xpath(".//w:p",namespaces=ns)
+                for j,par in enumerate(table_paragraphs[:-1]):
+                    phrase="".join(par.xpath(".//w:t/text()",namespaces=ns)).strip()
+                    next_style=table_paragraphs[j+1].find("w:pPr/w:pStyle",ns)
+                    next_name=style_names.get(next_style.get(q("val")),"") if next_style is not None else ""
+                    if phrase.endswith(("?","？")) and not re.search(r"圖|畫|標記|坐標",phrase) and re.search(r"解|答",next_name):
+                        han=re.sub(r"[^\u4e00-\u9fff]","",phrase)
+                        if len(han)>=8:marker["last_question_han_tail"]=han[-12:]
                 marker.setdefault("table_activity_cues",[]).extend(cue for cue in ("星座圖","牡羊","活動","遊戲","圖案") if cue in table_text)
                 continue
             if not saw_table or node.tag!=q("p"):continue
@@ -119,7 +130,172 @@ def extract_word_markers(docx: Path) -> list[dict]:
     return markers
 
 
-def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]:
+
+def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
+    """Reconstruct numeric stacked fractions only from explicit vector bars.
+
+    A matching pair must have aligned horizontal glyphs and distinct baselines
+    straddling the actual short dark fraction rule. Unknown shapes/expressions
+    retain original text and are not declared converted. Reconnect only nearby
+    fragments sharing the inline baseline; unrelated columns remain distinct.
+    """
+    import fitz
+    lines=[]
+    for block in page.get_text("rawdict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES).get("blocks",[]):
+        for line in block.get("lines",[]):
+            spans=line.get("spans",[])
+            if any("chars" not in span for span in spans):
+                return [],[]
+            chars=[]
+            for span in spans:
+                for char in span.get("chars",[]):
+                    chars.append({**char,"font":span.get("font",""),"size":span.get("size",0),"color":span.get("color",0)})
+            lines.append({"bbox":line["bbox"],"dir":line.get("dir",(1,0)),"chars":chars})
+    if not lines:return [],[]
+    flat=[(li,ci,c) for li,line in enumerate(lines) if abs(line["dir"][1])<.02 for ci,c in enumerate(line["chars"])]
+    used=set(); groups=[]; observations=[]
+    for drawing in page.get_drawings():
+        r=drawing.get("rect");color=drawing.get("color")
+        if r is None or color is None or max(color)>.35 or not 5<r.width<55 or r.height>.4 or not .15<float(drawing.get("width") or 0)<1:
+            continue
+        def stack(above):
+            result=[]
+            for li,ci,c in flat:
+                if (li,ci) in used or not re.fullmatch(r"[0-9]",c["c"]):continue
+                x0,y0,x1,y1=c["bbox"];base=c["origin"][1]
+                if x0<r.x0-.8 or x1>r.x1+.8:continue
+                delta=base-r.y0
+                if (above and -7<delta<-1) or (not above and 7<delta<15):
+                    result.append((li,ci,c))
+            return sorted(result,key=lambda item:item[2]["bbox"][0])
+        upper,lower=stack(True),stack(False)
+        if not upper or not lower:continue
+        def contiguous(seq):
+            return max(c["origin"][1] for _,_,c in seq)-min(c["origin"][1] for _,_,c in seq)<1.4 and all(
+                -.5<=b[2]["bbox"][0]-a[2]["bbox"][2]<=2.6 for a,b in zip(seq,seq[1:]))
+        if not contiguous(upper) or not contiguous(lower):continue
+        if abs(sum((x[2]["bbox"][0]+x[2]["bbox"][2])/2 for x in upper)/len(upper)-
+               sum((x[2]["bbox"][0]+x[2]["bbox"][2])/2 for x in lower)/len(lower))>2:continue
+        a="".join(c["c"] for _,_,c in upper);b="".join(c["c"] for _,_,c in lower)
+        if int(b)==0:continue
+        ids={(li,ci) for li,ci,_ in upper+lower};used.update(ids)
+        glyph={**upper[0][2],"c":r"\(\frac{"+a+"}{"+b+r"}\)","bbox":tuple(r),"origin":(r.x0,r.y0+4.7)}
+        li_set={li for li,_,_ in upper+lower}
+        groups.append({"rows":li_set,"glyphs":[glyph],"baseline":r.y0+4.7})
+        observations.append({"bar_bbox":list(r),"numerator_digits":len(a),"denominator_digits":len(b),"verified":False})
+    if not groups:return [],[]
+    # Expand groups transitively via nearby fragments on the same text line.
+    def bounds(ids):
+        return min(lines[i]["bbox"][0] for i in ids),max(lines[i]["bbox"][2] for i in ids)
+    changed=True
+    while changed:
+        changed=False
+        for g in groups:
+            x0,x1=bounds(g["rows"])
+            for i,line in enumerate(lines):
+                if i in g["rows"] or abs(line["dir"][1])>.02:continue
+                if max(0,x0-line["bbox"][2],line["bbox"][0]-x1)>18:continue
+                if not any(c["c"].strip() and abs(c["origin"][1]-g["baseline"])<2.5 for c in line["chars"]):continue
+                g["rows"].add(i);changed=True
+        for i,g in enumerate(groups):
+            for j in range(i+1,len(groups)):
+                h=groups[j]
+                if g["rows"] & h["rows"] and abs(g["baseline"]-h["baseline"])<2.5:
+                    g["rows"] |= h["rows"];g["glyphs"]+=h["glyphs"];groups.pop(j);changed=True;break
+            if changed:break
+    out=[];merged=set()
+    def make_line(chars, bbox, direction):
+        spans=[]
+        for c in chars:
+            # Keep original font/color for label and parent badge geometry.
+            spans.append({"text":c["c"],"bbox":c["bbox"],"font":c["font"],"size":c["size"],"color":c["color"]})
+        return {"bbox":bbox,"dir":direction,"spans":spans}
+    for g in groups:
+        if merged & g["rows"]:continue
+        merged|=g["rows"]
+        chars=[c for i in g["rows"] for j,c in enumerate(lines[i]["chars"]) if (i,j) not in used]+g["glyphs"]
+        # PDF spaces whose baselines belong to stacked numerator/denominator
+        # are layout artifacts; real inline spaces remain.
+        chars=[c for c in chars if c["c"].strip() or abs(c["origin"][1]-g["baseline"])<3]
+        chars.sort(key=lambda c:c["bbox"][0])
+        x0,x1=bounds(g["rows"])
+        out.append(make_line(chars,(x0,g["baseline"]-11,x1,g["baseline"]+4),(1,0)))
+    for i,line in enumerate(lines):
+        if i not in merged:out.append(make_line(line["chars"],line["bbox"],line["dir"]))
+    # Recombine contiguous identical-font spans: label detectors use font/size
+    # and an entire numeric badge, while equation tokens remain indivisible.
+    for line in out:
+        combined=[]
+        for sp in line["spans"]:
+            if combined and all(combined[-1][k]==sp[k] for k in ("font","size","color")) and not sp["text"].startswith(r"\(") and not combined[-1]["text"].endswith(r"\)"):
+                last=combined[-1];last["text"]+=sp["text"];a,b=last["bbox"],sp["bbox"]
+                last["bbox"]=(min(a[0],b[0]),min(a[1],b[1]),max(a[2],b[2]),max(a[3],b[3]))
+            else:combined.append(sp.copy())
+        line["spans"]=combined
+    return out,observations
+
+
+
+
+def merge_comparison_boxes(rows: list[dict], drawings: list[dict]) -> list[dict]:
+    """Preserve actual small unfilled comparison square between two operands."""
+    removed=set();add=[]
+    for d in drawings:
+        r=d.get("rect");color=d.get("color");items=d.get("items",[])
+        if r is None or color is None or max(color)>=.35 or d.get("fill") is not None or len(items)!=1:
+            continue
+        if not 8<r.width<22 or abs(r.width-r.height)>1 or not items[0] or items[0][0]!="re":continue
+        cy=(r.y0+r.y1)/2
+        near=[row for row in rows if id(row) not in removed and abs((row["bbox"][1]+row["bbox"][3])/2-cy)<4]
+        left=next((row for row in near if row["bbox"][2]<=r.x0+2 and abs(row["bbox"][2]-r.x0)<5 and row["text"].strip()),None)
+        right=next((row for row in near if row["bbox"][0]>=r.x1-2 and abs(row["bbox"][0]-r.x1)<5 and row["text"].strip()),None)
+        if left and right:
+            a,b=normalize(left["text"]),normalize(right["text"])
+            if not (re.match(r"^\(\d+\)",a) or (a.endswith("\u5728") and b.startswith("\u4e2d"))):continue
+            removed.update((id(left),id(right)))
+            row={**left,"text":a+" \u25a1 "+b,"bbox":(left["bbox"][0],min(left["bbox"][1],right["bbox"][1]),right["bbox"][2],max(left["bbox"][3],right["bbox"][3]))}
+            add.append(row);continue
+        # Reconstructed fraction line may already span both operands. Use its
+        # individually positioned nonspace glyph runs; never infer a square
+        # from a merely large whitespace gap.
+        for row in near:
+            if row["bbox"][0]>=r.x0 or row["bbox"][2]<=r.x1:continue
+            a="".join(sp["text"] for sp in row["spans"] if sp["bbox"][2]<=r.x0+2)
+            b="".join(sp["text"] for sp in row["spans"] if sp["bbox"][0]>=r.x1-2)
+            if a.strip() and b.strip() and re.match(r"^\(\d+\)",normalize(a)):
+                removed.add(id(row));add.append({**row,"text":normalize(a)+" \u25a1 "+normalize(b)});break
+    return [row for row in rows if id(row) not in removed]+add
+
+
+def merge_numbered_answer_columns(rows: list[dict], width: float) -> list[dict]:
+    """Recover paired horizontally separated subquestion rows with blank fields.
+
+    Restrict to consecutive explicit subpart markers and cell-terminal
+    punctuation on the same baseline. Other columns remain untouched.
+    """
+    parts=[r for r in rows if re.match(r"^\(\d+\)",normalize(r["text"]))]
+    removed=set(); additions=[]
+    for left in parts:
+        n=int(re.match(r"^\((\d+)\)",normalize(left["text"]))[1])
+        right=next((r for r in parts if r["x"]-left["x"]>width*.24 and abs(r["y"]-left["y"])<4
+                    and int(re.match(r"^\((\d+)\)",normalize(r["text"]))[1])==n+1),None)
+        if right is None:continue
+        terminals=[]
+        for cell,limit in ((left,right["x"]),(right,width)):
+            punct=[r for r in rows if id(r) not in removed and normalize(r["text"])=="\u3002"
+                   and cell["bbox"][2]<r["x"]<limit and abs(r["y"]-cell["y"])<4]
+            if len(punct)!=1:break
+            terminals.append((cell,punct[0]))
+        if len(terminals)!=2:continue
+        y=min(left["y"],right["y"])
+        for j,(cell,punct) in enumerate(terminals):
+            removed.update((id(cell),id(punct)))
+            row={**cell,"text":cell["text"].rstrip()+" ____\u3002","y":y+j*.01}
+            additions.append(row)
+    return [r for r in rows if id(r) not in removed]+additions
+
+
+def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_regions=None) -> list[str]:
     """Use actual Kangxuan typography; text-only result remains provisional.
 
     The badge in some headings and the numeric parent markers are independent
@@ -128,12 +304,18 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]
     """
     import fitz
     rows=[]
-    for block in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES).get("blocks",[]):
+    reconstructed, fractions=recover_fraction_lines(page)
+    if fraction_regions is not None:
+        fraction_regions.extend({**obs,"pdf_page":page.number+1} for obs in fractions)
+    blocks=[{"lines":reconstructed}] if reconstructed else page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES).get("blocks",[])
+    for block in blocks:
         for line in block.get("lines",[]):
             x0,y0,x1,y1=line.get("bbox",(0,0,0,0))
             if y0 < 30 or y1 > page.rect.height-24: continue
             spans=line.get("spans",[]);text="".join(span.get("text","") for span in spans)
             if text.strip(): rows.append({"y":y0,"x":x0,"bbox":(x0,y0,x1,y1),"direction":line.get("dir",(1,0)),"text":text,"spans":spans})
+    rows=merge_comparison_boxes(rows,page.get_drawings())
+    rows=merge_numbered_answer_columns(rows,page.rect.width)
     rows.sort(key=lambda row:(round(row["y"],1),row["x"]))
     has_self_check=any("自我檢核" in normalize(row["text"]).replace(" ","") for row in rows)
     has_pretest=any(_AUR.search(row["text"]) for row in rows)
@@ -213,7 +395,19 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]
                d["rect"].x0>=rect.x0-1 and d["rect"].x1<=rect.x1+1 and abs((d["rect"].y0+d["rect"].y1)/2-rect.y0)<4]
         # Store the axis bbox, not a guessed final crop: the complete tick
         # labels/point annotation extent is still a required visual check.
-        meta={"axis_bbox":list(rect),"tick_count":len(ticks),"verified":False}
+        # Derive tight label-aware crop from actual standalone coordinate
+        # annotations (not surrounding prose or guessed fixed-height padding).
+        graph_labels=[]
+        for r in rows:
+            x0,y0,x1,y1=r["bbox"]
+            label=normalize(r["text"])
+            if x0>=rect.x0-12 and x1<=rect.x1+12 and y0>=rect.y0-29 and y1<=rect.y0+34 and re.fullmatch(r"(?:[A-Z]|[-+]?\d+(?:\.\d+)?|\(\s*\))",label):
+                graph_labels.append(r)
+        ymin=min([rect.y0-8]+[r["bbox"][1]-.7 for r in graph_labels]);ymax=max([rect.y0+8]+[r["bbox"][3]+2 for r in graph_labels])
+        crop=fitz.Rect(rect.x0-14,ymin,rect.x1+18,ymax)&page.rect
+        meta={"axis_bbox":list(rect),"crop_bbox":list(crop),"tick_count":len(ticks),"verified":False}
+        if len(ticks)>=3:
+            used.update(i for i,r in enumerate(rows) if r in graph_labels)
         rows.append({"y":rect.y0,"x":rect.x0,"bbox":tuple(rect),"direction":(1,0),
                      "text":"@kangxuan-vector:"+json.dumps(meta,separators=(",",":")),"spans":[]})
     # Indices in used and thinking markers refer to the old order; preserve
@@ -278,7 +472,7 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None) -> list[str]
     return result
 
 
-def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | None = None, nonquestion_prefixes: list[str] | None = None) -> list[dict[str, Any]]:
+def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | None = None, nonquestion_prefixes: list[str] | None = None, question_tails: list[str] | None = None) -> list[dict[str, Any]]:
     """Detect provisional parents from the student PDF text layer; do not split (1)/(2)."""
     parents: list[dict] = []
     current = None
@@ -361,6 +555,11 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             if current is not None and not hidden:
                 current["stem_lines"].append(line)
                 if page not in current["pdf_pages"]: current["pdf_pages"].append(page)
+                if current["kind"]=="in_class_practice" and line.endswith(("?","？")):
+                    han=re.sub(r"[^\u4e00-\u9fff]","","".join(current["stem_lines"]))
+                    if any(han.endswith(tail) for tail in (question_tails or []) if len(tail)>=8):
+                        current["boundary_evidence"]={"kind":"word_last_question_before_answer","pdf_page":page,"pdf_line":no}
+                        current=None;bucket=None;hidden=True
     assessment_order=0
     for parent in parents:
         parent["student_stem"] = "\n".join(parent.pop("stem_lines"))
@@ -427,6 +626,153 @@ def align_word_structure(parents: list[dict], markers: list[dict]) -> int:
             "next_marker_body_index": markers[i+1]["body_index"] if i+1<len(markers) else None,
             "verified_stem":False}
     return len(target)
+
+
+
+def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict:
+    """Read native Office fractions and classify OLE containers without guessing.
+
+    Private answer/stem spans remain separate from the student PDF. Exact
+    Word marker scopes and table boundaries have priority over fuzzy text.
+    """
+    from zipfile import ZipFile
+    from lxml import etree
+    import io, olefile, posixpath
+    ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+        "m":"http://schemas.openxmlformats.org/officeDocument/2006/math",
+        "r":"http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
+    q=lambda prefix,tag:"{"+ns[prefix]+"}"+tag
+    with ZipFile(docx) as z:
+        root=etree.fromstring(z.read("word/document.xml"));body=list(root.find("w:body",ns))
+        styles=etree.fromstring(z.read("word/styles.xml")) if "word/styles.xml" in z.namelist() else None
+        names={st.get(q("w","styleId")):st.find("w:name",ns).get(q("w","val")) for st in styles.findall("w:style",ns) if st.find("w:name",ns) is not None} if styles is not None else {}
+        rels={x.get("Id"):x.get("Target") for x in etree.fromstring(z.read("word/_rels/document.xml.rels"))}
+        media_hashes={}
+        for rel,target in rels.items():
+            if not target or not target.startswith("media/"):continue
+            try:media_hashes[rel]=hashlib.sha256(z.read(posixpath.normpath(posixpath.join("word",target)))).hexdigest()
+            except KeyError:continue
+        shapes=[]
+        for i,child in enumerate(body):
+            for obj in child.xpath('.//*[local-name()="OLEObject"]'):
+                target=rels.get(obj.get(q("r","id")));prog=obj.get("ProgID")
+                if not target:kind="unresolved_relationship"
+                else:
+                    path=posixpath.normpath(posixpath.join("word",target))
+                    try:
+                        data=z.read(path)
+                        if olefile.isOleFile(io.BytesIO(data)):
+                            with olefile.OleFileIO(io.BytesIO(data)) as ole:
+                                streams={entry[-1] for entry in ole.listdir()}
+                                kind="equation_native" if "Equation Native" in streams else ("legacy_word_shape_or_document" if "WordDocument" in streams else "unclassified_ole")
+                        elif data.startswith(b"PK"):
+                            with ZipFile(io.BytesIO(data)) as embedded:
+                                kind="embedded_word_document" if "word/document.xml" in embedded.namelist() else "unclassified_package"
+                        else:kind="unclassified_ole"
+                    except Exception:kind="unreadable_ole"
+                shapes.append({"body_index":i,"prog_id":prog,"kind":kind,"role_verified":False})
+    all_math=root.xpath(".//m:oMath",namespaces=ns)
+    def fraction_value(f):
+        numerator="".join(f.xpath("./m:num//m:t/text()",namespaces=ns));denominator="".join(f.xpath("./m:den//m:t/text()",namespaces=ns))
+        return (numerator,denominator) if re.fullmatch(r"[-+]?\d+",numerator) and re.fullmatch(r"\d+",denominator) and int(denominator)!=0 else None
+    def render(node):
+        if node.tag==q("w","t"):return node.text or ""
+        if node.tag==q("m","f"):
+            pair=fraction_value(node)
+            return r"\(\frac{"+pair[0]+"}{"+pair[1]+r"}\)" if pair else "[OMML_REVIEW]"
+        return "".join(render(child) for child in node)
+    word_fractions=root.xpath(".//m:f",namespaces=ns)
+    rows=[]
+    for i,child in enumerate(body):
+        for par in child.iter(q("w","p")):
+            text=render(par).strip()
+            if not text and not par.xpath('.//*[local-name()="imagedata" or local-name()="blip"]'):continue
+            node=par.find("w:pPr/w:pStyle",ns);style=names.get(node.get(q("w","val")),"") if node is not None else ""
+            colors=set(par.xpath(".//w:color/@w:val",namespaces=ns))
+            preview_images=[]
+            for image in par.xpath('.//*[local-name()="imagedata" or local-name()="blip"]'):
+                rel=image.get(q("r","id")) or image.get(q("r","embed"))
+                if rel in media_hashes:preview_images.append({"sha256":media_hashes[rel],"extension":Path(rels[rel]).suffix})
+            rows.append({"body_index":i,"text":text,"style":style,"contains_teacher_color":"E4007F" in colors,
+                         "fraction_count":len(par.xpath(".//m:f",namespaces=ns)),"preview_image_evidence":preview_images})
+    # Section assessment starts only after exact self-check table and the whole
+    # sequence of standalone numbered question starts agrees with PDF.
+    check_index=next((i for i,node in enumerate(body) if node.tag==q("w","tbl") and normalize("".join(node.xpath(".//w:t/text()",namespaces=ns))).startswith("\u81ea\u6211\u6aa2\u6838")),None)
+    assessment=[p for p in parents if p["kind"]=="section_assessment"]
+    section_starts=[]
+    if check_index is not None:
+        for i,child in enumerate(body):
+            if i<=check_index or child.tag!=q("w","p"):continue
+            # Floating native math can precede the visible parent number in
+            # OOXML; plain label rail identifies the number, not the formula.
+            text="".join(child.xpath(".//w:t/text()",namespaces=ns))
+            match=re.match(r"^(\d+)\.",normalize(text))
+            if match:section_starts.append((int(match[1]),i))
+        if [n for n,_ in section_starts]!=list(range(1,len(assessment)+1)):section_starts=[]
+    challenge=next((p for p in parents if p["kind"]=="challenge"),None)
+    challenge_start=None
+    if challenge and section_starts:
+        probe=re.sub(r"[^\u4e00-\u9fff]","",challenge["student_stem"])[:12]
+        matches=[row["body_index"] for row in rows if row["body_index"]>section_starts[-1][1] and re.sub(r"[^\u4e00-\u9fff]","",row["text"]).startswith(probe)]
+        if len(matches)==1:challenge_start=matches[0]
+    pretests=[p for p in parents if p["kind"]=="pretest"];pretest_starts=[]
+    first_section=next((i for i,node in enumerate(body) if re.match(r"^\d+-\d+ ",normalize("".join(node.xpath(".//w:t/text()",namespaces=ns)))) and node.find("w:pPr/w:pStyle",ns) is not None and re.fullmatch(r"\d+-\d+",node.find("w:pPr/w:pStyle",ns).get(q("w","val"),""))),None)
+    # Exact matching title in the colored AUR heading, never course prose.
+    aur_headers=[row for row in rows if _AUR.search(row["text"])]
+    if first_section is not None and len(aur_headers)==1:
+        aur=aur_headers[0]
+        for p in pretests:
+            title=_compact(p["student_stem"].splitlines()[0])
+            matches=[row["body_index"] for row in rows if aur["body_index"]<row["body_index"]<first_section and
+                     row["style"]==aur["style"] and _compact(row["text"]).endswith(title)]
+            # Reprinted chapter outline entries do not end with exact title.
+            if len(matches)==1:pretest_starts.append(matches[0])
+        if len(pretest_starts)!=len(pretests) or pretest_starts!=sorted(set(pretest_starts)):pretest_starts=[]
+    concept=[p for p in parents if p["kind"]=="concept_check"];concept_groups=[]
+    if check_index is not None:
+        check_rows=[row for row in rows if row["body_index"]==check_index]
+        current=None
+        for row in check_rows:
+            number=re.match(r"^(\d+)\s*[「『]",normalize(row["text"]))
+            if number:
+                current=[int(number[1]),[]];concept_groups.append(current)
+            if current is not None:current[1].append(row)
+        if [n for n,_ in concept_groups]!=list(range(1,len(concept)+1)):concept_groups=[]
+    for p in parents:
+        scope=None;struct=p.get("word_structural_evidence");specific_rows=None
+        if struct:
+            lo=struct["body_index"];hi=struct.get("next_marker_body_index") or len(body)
+            # Source table immediately follows heading: exclude narrative and
+            # following supplementary textbook prose. It contains explicit
+            # answers, source figures and native inline fraction atoms.
+            table=next((i for i in range(lo+1,hi) if body[i].tag==q("w","tbl")),None)
+            if table is not None:scope=(table,table+1)
+        elif p["kind"]=="pretest" and pretest_starts:
+            ix=pretests.index(p);scope=(pretest_starts[ix],pretest_starts[ix+1] if ix+1<len(pretest_starts) else first_section)
+        elif p["kind"]=="concept_check" and concept_groups:
+            ix=concept.index(p);scope=(check_index,check_index+1);specific_rows=concept_groups[ix][1]
+        elif p["kind"]=="section_assessment" and section_starts:
+            ix=int(p["label"])-1;lo=section_starts[ix][1]
+            hi=section_starts[ix+1][1] if ix+1<len(section_starts) else challenge_start
+            if hi is not None:scope=(lo,hi)
+        elif p["kind"]=="challenge" and challenge_start is not None:scope=(challenge_start,len(body))
+        if scope is None:continue
+        relevant=specific_rows if specific_rows is not None else [row for row in rows if scope[0]<=row["body_index"]<scope[1]]
+        private_rows=[];solution=False
+        for row in relevant:
+            if normalize(row["text"])=="\u89e3":solution=True;continue
+            kind="answer_style" if solution or re.search(r"\u89e3|\u7b54",row["style"]) else ("mixed_colored_review" if row["contains_teacher_color"] else "stem_or_unmarked_review")
+            private_rows.append({**row,"role_candidate":kind})
+        pdf_pairs=Counter(re.findall(r"\\frac\{([-+]?\d+)\}\{(\d+)\}",p["student_stem"]))
+        word_pairs=Counter(pair for i in range(*scope) for f in body[i].xpath(".//m:f",namespaces=ns) if (pair:=fraction_value(f)))
+        p["private_word_scope_review"]={"body_range":list(scope),"rows":private_rows,"ole_objects":[x for x in shapes if scope[0]<=x["body_index"]<scope[1]],
+            "pdf_fraction_count":sum(pdf_pairs.values()),"word_fraction_count":sum(word_pairs.values()),
+            "pdf_fraction_atoms_covered":all(word_pairs[k]>=v for k,v in pdf_pairs.items()),"verified":False}
+    return {"omml_objects":len(all_math),"omml_fractions":len(word_fractions),
+            "omml_numeric_fractions":sum(fraction_value(f) is not None for f in word_fractions),
+            "ole_container_counts":dict(Counter(x["kind"] for x in shapes)),"ole_program_counts":dict(Counter(x["prog_id"] for x in shapes)),
+            "exact_scope_parents":sum("private_word_scope_review" in p for p in parents),
+            "fraction_atom_mismatches":sum(not p["private_word_scope_review"]["pdf_fraction_atoms_covered"] for p in parents if "private_word_scope_review" in p)}
 
 
 def extract_formula_and_answer_evidence(docx: Path, parents: list[dict]) -> dict:
@@ -526,13 +872,14 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     parsed = parse_docx_structure(docx.read_bytes(), include_blocks=True)
     paragraphs = [item for block in parsed.get("blocks", []) for item in ([block] if block.get("type") == "paragraph" else [p for row in block.get("rows", []) for cell in row.get("cells", []) for p in cell.get("paragraphs", [])])]
     word_markers = extract_word_markers(docx)
-    side_regions=[]
+    side_regions=[];fraction_regions=[]
     with fitz.open(pdf) as document:
-        pages = [pdf_layout_lines(page,word_markers=word_markers,side_regions=side_regions) for page in document]
-    parents = parse_student_pdf_lines(pages, [marker.get("title", "") for marker in word_markers if marker["kind"] == "textbook_example"], [marker["following_prose_prefix"] for marker in word_markers if marker.get("following_prose_prefix")])
+        pages = [pdf_layout_lines(page,word_markers=word_markers,side_regions=side_regions,fraction_regions=fraction_regions) for page in document]
+    parents = parse_student_pdf_lines(pages, [marker.get("title", "") for marker in word_markers if marker["kind"] == "textbook_example"], [marker["following_prose_prefix"] for marker in word_markers if marker.get("following_prose_prefix")], [marker["last_question_han_tail"] for marker in word_markers if marker.get("last_question_han_tail")])
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
+    native_metrics=inspect_word_native_math_and_shapes(docx,parents)
     formula_metrics["non_mathtype_ole_review_required"]=parsed["summary"].get("non_mathtype_ole_skipped",0)
     pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
     rows = []
@@ -572,7 +919,10 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     unresolved = {"dual_source_formula_answer_visual_verification_required": len(parents) or 1,
                   "skill_binding_unverified": len(parents) or 1,
                   "word_alignment_unresolved": sum("word_evidence" not in x for x in parents),
-                  "vector_figure_crop_unverified":sum(len(x.get("vector_figure_candidates",[])) for x in parents)}
+                  "vector_figure_crop_unverified":sum(len(x.get("vector_figure_candidates",[])) for x in parents),
+                  "native_word_scope_unresolved":len(parents)-native_metrics["exact_scope_parents"],
+                  "native_fraction_atom_mismatch":native_metrics["fraction_atom_mismatches"],
+                  "native_omml_expression_unresolved":native_metrics["omml_fractions"]-native_metrics["omml_numeric_fractions"]}
     if visual_error: unresolved["visual_audit_failed"] = 1
     if visual_metrics.get("errors"): unresolved["required_visual_unresolved"] = int(visual_metrics["errors"])
     if formula_metrics["non_mathtype_ole_review_required"]:
@@ -588,7 +938,7 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     gate["blocked"].append({"id": None, "label":"康軒雙軌來源驗證", "reasons": [key for key,value in unresolved.items() if value]})
     return {"profile": PROFILE, "curriculum": CURRICULUM, "publisher": PUBLISHER, "volume": volume, "grade": grade, "section_code": section,
             "pdf_pages":len(pages), "parents":parents, "counters":dict(Counter(x["kind"] for x in parents)),
-            "docx_summary":parsed["summary"], "optional_reference_regions":side_regions, "formula_conversion":formula_metrics, "pdf_visual_audit":visual_metrics, "pdf_visual_error":visual_error, "word_marker_counts":dict(word_counts), "word_structural_matches":structure_matches, "word_pdf_parent_count_mismatches":source_mismatches, "stage1_gate":gate, "db_write_count":0}
+            "docx_summary":parsed["summary"], "optional_reference_regions":side_regions, "fraction_regions":fraction_regions, "native_math_and_shape_inventory":native_metrics, "formula_conversion":formula_metrics, "pdf_visual_audit":visual_metrics, "pdf_visual_error":visual_error, "word_marker_counts":dict(word_counts), "word_structural_matches":structure_matches, "word_pdf_parent_count_mismatches":source_mismatches, "stage1_gate":gate, "db_write_count":0}
 
 
 _CATALOG_CHAPTER = re.compile(r"^(?:Chapter\s*|第\s*)?(\d+)\s*(?:章)?\s*[.、:]?\s*([\u4e00-\u9fff].*)$", re.I)
