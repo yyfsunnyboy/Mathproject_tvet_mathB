@@ -611,3 +611,13 @@ def test_twenty_seeds_are_distinct_except_fixed_example_10(student):
             assert binding.build_local(key, 3)["fixed_original"] is True
         else:
             assert len(stems) == 20, (key, len(stems))
+
+def test_external_qa_tf3_variant_reference_not_stale(student):
+    _, client, _ = student
+    for seed in range(1,21):
+        q = _direct(client,"tf3",seed)
+        stored = _stored(q)
+        solution = stored.get("reference_solution","")
+        assert "公比為 -1 時" not in solution, (seed, solution)
+        assert r"|r|<1" in solution, (seed, solution)
+        assert "級數發散" in solution, (seed, solution)

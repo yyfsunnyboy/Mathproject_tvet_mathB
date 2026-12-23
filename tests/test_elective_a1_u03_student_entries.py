@@ -658,3 +658,19 @@ def test_released_bundle_records_human_approval():
     assert bundle["review"]["approved_candidate_bundle_sha256"] == (
         "e94be01aa4b9d7d68152a0c635d97a660edf7daf7b429ba22d57dc8d1bb48d8d"
     )
+
+def test_external_qa_adv13_derivative_sign_independent_of_expected_answer(student):
+    import re
+    from agent_domains_candidate.elective_a1_u03_differentiation.source_contracts import rng_for, nonzero
+    _, client, _ = student
+    for seed in range(1, 21):
+        rng = rng_for(seed, "adv13")
+        b, c = nonzero(rng, -6, 6), rng.randint(-3, 3)
+        k, value = nonzero(rng, -4, 4), nonzero(rng, -4, 4)
+        slope, x = rng.randint(-4,4), nonzero(rng, -3,3)
+        expected = (3*x*x+b)*value + (x*x*x+b*x+c)*slope + k
+        question = _direct(client,"adv13",seed)
+        wrong = _submit(client, question, {"p1": str(expected-2*k)})
+        assert wrong["correct"] is False, (seed, expected, wrong)
+        correct = _submit(client, question, {"p1": str(expected)})
+        assert correct["correct"] is True, (seed, expected, correct)

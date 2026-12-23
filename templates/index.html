@@ -3715,6 +3715,11 @@ span[style*="粗細"],
                     <a id="math4a-u03-self-study-link" href="{{ math4a_u03_self_study_url }}">隨堂練習10：外積等式證明（自學參考，不自動評分）</a>
                 </p>
                 {% endif %}
+                {% for study in elective_a1_u02_self_study_urls or [] %}
+                <div class="small mt-2">
+                    <a href="{{ study.url }}">{{ study.label }}（自學參考，不自動評分）</a>
+                </div>
+                {% endfor %}
                 {% for study in elective_a1_u06_self_study_urls or [] %}
                 <div class="small mt-2">
                     <a href="{{ study.url }}">{{ study.label }}（自學參考，不自動評分）</a>

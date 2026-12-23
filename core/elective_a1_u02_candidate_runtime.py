@@ -147,6 +147,8 @@ def _skills_for_ids(identity):
         for stage in skill.values():
             for spec in stage.values():
                 spec["examples"] = [isolated_to_current[sid] for sid in spec["examples"]]
+    # Self-study-only groups must not be presented as required practice.
+    skills["gh_ContinuousFunctions"]["advanced"].pop("elective_a1_u02_intermediate_value_proof", None)
     return skills
 
 
@@ -163,6 +165,15 @@ def catalog():
     return loaded[1] if loaded else None
 
 
+def self_study_sources(skill):
+    loaded = _verified_runtime()
+    if not loaded:
+        return []
+    return [(sid, key) for sid, key in loaded[2].items()
+            if COVERAGE["sources"][key]["skill_id"] == skill
+            and COVERAGE["sources"][key]["ungraded_self_study"]]
+
+
 def staged(skill):
     profile = catalog() if skill in SKILLS else None
     routes, operations = {}, {}
@@ -172,7 +183,7 @@ def staged(skill):
                 routes[mastery] = (stage, tuple(f"src_{sid}" for sid in spec["examples"]))
                 operations[mastery] = spec["operation"]
         for slot in profile["worksheet"]:
-            if slot["skill"] == skill:
+            if slot["skill"] == skill and not slot.get("ungraded_self_study"):
                 routes[slot["mastery_type"]] = ("assessment", (f"src_{slot['example']}",))
                 operations[slot["mastery_type"]] = slot["type"]
     return routes, operations

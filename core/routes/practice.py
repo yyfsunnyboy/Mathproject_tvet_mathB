@@ -3806,6 +3806,16 @@ def practice(skill_id):
             math4a_u03_self_study_url = url_for(
                 "practice.practice", skill_id=skill_id, component_id="src_2101832"
             )
+    elective_a1_u02_self_study_urls = []
+    if skill_id in {"gh_FunctionConcept", "gh_ContinuousFunctions"}:
+        from core.elective_a1_u02_candidate_runtime import self_study_sources
+        labels = {"pr2": "隨堂練習2：作圖", "ex17": "例題17：介值定理證明",
+                  "pr18": "隨堂練習18：介值定理證明", "basic12": "習題12：證明"}
+        for sid, key in self_study_sources(skill_id):
+            elective_a1_u02_self_study_urls.append({
+                "label": labels[key],
+                "url": url_for("practice.practice", skill_id=skill_id, component_id=f"src_{sid}"),
+            })
     elective_a1_u06_self_study_urls = []
     if skill_id == "gh_VolumeOfSolids":
         from core.elective_a1_u06_candidate_runtime import self_study_sources
@@ -3823,6 +3833,7 @@ def practice(skill_id):
                 "url": url_for("practice.practice", skill_id=skill_id, component_id=f"src_{sid}"),
             })
     return render_template('index.html',
+                           elective_a1_u02_self_study_urls=elective_a1_u02_self_study_urls,
                            elective_a1_u06_self_study_urls=elective_a1_u06_self_study_urls,
                            elective_a2_u04_self_study_urls=elective_a2_u04_self_study_urls,
                            math4a_u01_self_study_url=math4a_u01_self_study_url,

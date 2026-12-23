@@ -321,7 +321,7 @@ def test_normal_path_progresses_through_basic_advanced_and_assessment(student, s
         if result.get("skill_completed") is True:
             break
         expected_count = sum(
-            pin["stage"] == "assessment" and pin["skill_id"] == skill
+            pin["stage"] == "assessment" and pin["skill_id"] == skill and not pin["ungraded_self_study"]
             for pin in COVERAGE["sources"].values()
         )
         if len(assessment_types) == expected_count and stages.count("assessment") >= expected_count + 1:
@@ -333,14 +333,14 @@ def test_normal_path_progresses_through_basic_advanced_and_assessment(student, s
         if not order or order[-1] != stage:
             order.append(stage)
     expected_order = ["basic"]
-    if COVERAGE["skills"][skill]["advanced"]:
+    if COVERAGE["skills"][skill]["advanced"] and skill != "gh_ContinuousFunctions":
         expected_order.append("advanced")
     expected_order.append("assessment")
     assert order == expected_order, (skill, order, trace)
     expected_assessment = {
         f"elective_a1_u02_assessment_{key}"
         for key, pin in COVERAGE["sources"].items()
-        if pin["stage"] == "assessment" and pin["skill_id"] == skill
+        if pin["stage"] == "assessment" and pin["skill_id"] == skill and not pin["ungraded_self_study"]
     }
     assert assessment_types == expected_assessment, (skill, assessment_types, expected_assessment, trace)
     mastered = _mastery(app, uid)
@@ -705,3 +705,22 @@ def test_production_database_has_released_unit_2():
     assert bundle["review"]["approved_candidate_bundle_sha256"] == (
         "8e1960561baa6f4fc4e6cbdd09679783afaa5bb24581f3a3b341e83a1f03cf22"
     )
+
+def test_external_qa_self_study_proofs_not_required(student):
+    app, client, uid = student
+    with app.test_request_context("/"):
+        from core.elective_a1_u02_candidate_runtime import staged, self_study_sources
+        routes, _ = staged("gh_ContinuousFunctions")
+        assert "elective_a1_u02_intermediate_value_proof" not in routes
+        assert "elective_a1_u02_assessment_basic12" not in routes
+        assert {key for _,key in self_study_sources("gh_ContinuousFunctions")} == {"ex17","pr18","basic12"}
+    with app.test_request_context("/"):
+        from core.practice_type_mastery import get_skill_type_progress
+        progress = get_skill_type_progress(uid, "gh_ContinuousFunctions")
+        assert progress["total_types"] == 3
+        stages = {stage["id"]: stage for stage in progress["stages"]}
+        assert stages["basic"]["total"] == 1
+        assert stages["advanced"]["total"] == 0
+        assert stages["assessment"]["total"] == 2
+    html = _page(client,"gh_ContinuousFunctions")
+    assert "src_2102216" in html and "src_2102218" in html
