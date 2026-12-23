@@ -33,17 +33,7 @@ def candidate_path(root,docx_sha,pdf_sha):
     return Path(root)/"instance"/"junior_review_candidates"/f"{docx_sha}_{pdf_sha}.json"
 
 
-def _read_context(app,database_path,user,task_id):
-    if not getattr(user,"is_admin",False):raise PermissionError("junior_review_admin_required")
-    actor=actor_id(user)
-    if not actor:raise PermissionError("junior_review_actor_required")
-    scratch=app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT")
-    from core.junior_kangxuan_target import production_guard,production_settings
-    if scratch:
-        if app.config.get("JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED") is True:raise ValueError("junior_review_ambiguous_target")
-        root,dbpath=_scratch_guard(app.root_path,database_path,scratch)
-        target={"target_mode":"scratch","policy_sha256":None}
-    else:root,dbpath,target=production_guard(app.root_path,database_path,**production_settings(app),actor=actor)
+def _source_context(root,actor,task_id):
     state=get_v3_import_task(task_id)
     if not state or state.get("junior_review_owner")!=actor:raise PermissionError("junior_review_task_owner_required")
     if state.get("junior_review_consumed"):raise ValueError("junior_review_already_consumed")
@@ -59,6 +49,21 @@ def _read_context(app,database_path,user,task_id):
     dsha=_digest(docx.read_bytes());psha=_digest(pdf.read_bytes())
     if dsha!=evidence["docx_sha256"] or psha!=evidence["pdf_sha256"]:
         raise ValueError("junior_review_source_changed")
+    return state,preview,docx,pdf,dsha,psha
+
+
+def _read_context(app,database_path,user,task_id):
+    if not getattr(user,"is_admin",False):raise PermissionError("junior_review_admin_required")
+    actor=actor_id(user)
+    if not actor:raise PermissionError("junior_review_actor_required")
+    scratch=app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT")
+    from core.junior_kangxuan_target import production_guard,production_settings
+    if scratch:
+        if app.config.get("JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED") is True:raise ValueError("junior_review_ambiguous_target")
+        root,dbpath=_scratch_guard(app.root_path,database_path,scratch)
+        target={"target_mode":"scratch","policy_sha256":None}
+    else:root,dbpath,target=production_guard(app.root_path,database_path,**production_settings(app),actor=actor)
+    state,preview,docx,pdf,dsha,psha=_source_context(root,actor,task_id)
     path=candidate_path(root,dsha,psha)
     if not path.is_file() or not path.resolve().is_relative_to(root/"instance"/"junior_review_candidates"):
         raise ValueError("junior_review_server_candidate_pending")
@@ -68,6 +73,9 @@ def _read_context(app,database_path,user,task_id):
         if artifact.get("scope")!=list(scope):raise ValueError("junior_review_scope_mismatch")
         if target["target_mode"]!="scratch":
             production_guard(root,dbpath,**production_settings(app),actor=actor,scope=scope,artifact_sha256=digest,expected_digest=target["policy_sha256"])
+        if target["target_mode"]=="production":
+            from core.junior_kangxuan_fresh_review import verify_formal_receipt
+            verify_formal_receipt(app,root,path,digest,actor,scope,dsha,psha,preview)
         formal,diagnostics=_preflight(preview,artifact,scope,skills,target["target_mode"])
         old=old_scope_fingerprint(con,scope,skills)
         old_count=con.execute("SELECT COUNT(*) FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchone()[0]
@@ -81,9 +89,13 @@ def _serializer(app):
 
 
 def review_page_data(app,database_path,user,task_id):
-    import fitz
     ctx=_read_context(app,database_path,user,task_id)
-    _,_,_,preview,artifact,_,claims,formal,diagnostics,skills,old_count,_,pdf=ctx
+    _,_,_,preview,_,_,claims,formal,diagnostics,skills,old_count,_,pdf=ctx
+    return render_review_data(app,preview,claims,formal,diagnostics,skills,old_count,pdf,_serializer(app))
+
+
+def render_review_data(app,preview,claims,formal,diagnostics,skills,old_count,pdf,signer):
+    import fitz
     rows=[]
     with fitz.open(pdf) as doc:
         for p,i in sorted(formal+diagnostics,key=lambda pair:pair[0]["ordinal"]):
@@ -99,7 +111,7 @@ def review_page_data(app,database_path,user,task_id):
                          "figures":images,"grading":i["grading_proposal"],"pages":p["pdf_pages"],
                          "evidence":i.get("verification_evidence"),"chapter_position":p.get("chapter_assessment_order")})
     return {"rows":rows,"scope":claims["scope"],"skills":skills,"old_count":old_count,"formal_count":len(formal),"diagnostic_count":len(diagnostics),
-            "target_mode":claims.get("target_mode","scratch"),"token":_serializer(app).dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
+            "target_mode":claims.get("target_mode","scratch"),"token":signer.dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
 
 
 def approve_review(app,database_path,user,task_id,token,checked,replace_confirmed):

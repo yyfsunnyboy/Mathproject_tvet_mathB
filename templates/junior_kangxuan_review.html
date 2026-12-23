@@ -4,14 +4,16 @@
 <style>body{font:16px system-ui,sans-serif;margin:0;background:#f4f6f9;color:#222}main{max-width:1000px;margin:auto;padding:20px}article,section{background:white;border:1px solid #ddd;border-radius:8px;padding:16px;margin:12px 0}.stem{white-space:pre-wrap;line-height:1.6}.figure{display:block;max-width:100%;height:auto;margin:14px auto}.meta{color:#555;font-size:.9em}button{padding:12px 18px;font-size:16px;cursor:pointer}textarea{width:100%}label{display:block;margin:12px 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}.fixed{position:sticky;bottom:0;background:#fff;border-top:1px solid #ccc;padding:10px} .diagnostic{border-left:5px solid #4c829f}.warning{background:#fff1cc;padding:10px}</style>
 </head><body><main>
 <a href="{{ url_for('core.admin_textbook_importer_v3') }}">返回教材匯入 V3</a>
-{% if result %}
+{% if result and result.status == 'fresh_human_review_saved' %}
+<section><h1>逐題審查已記錄</h1><p>已記錄 {{ result.parent_count }} 題。尚未匯入、替換或發佈任何題目。</p><p>候選指紋：{{ result.artifact_sha256 }}</p></section>
+{% elif result %}
 <section><h1>{% if result.status=='production_replaced' %}正式教材替換完成{% else %}隔離替換完成{% endif %}</h1><p>教材 {{ result.source_rows }} 題；前置診斷 {{ result.diagnostic_parents }} 題；圖形 {{ result.asset_count }} 張。</p>{% if result.status!='production_replaced' %}<p>本次僅替換隔離資料庫，非正式上線。</p>{% endif %}
 {% if result.deleted %}<ul>{% for table,count in result.deleted.items() %}{% if count %}<li>{{ table }}：{{ count }} 筆</li>{% endif %}{% endfor %}</ul>{% endif %}</section>
 {% elif review %}
 <h1>國中教材逐題審查</h1><p>{{ review.scope|join(' → ') }}</p>
 <section><strong>{{ review.rows|length }} 個父題</strong>；本節教材 {{ review.formal_count }} 題；章前前置診斷 {{ review.diagnostic_count }} 題（不計掌握度）；既有教材 {{ review.old_count }} 題；Skill {{ review.skills|length }} 個。
 <ul>{% for id,name in review.skills.items() %}<li>{{ name }} <span class="meta">{{ id }}</span></li>{% endfor %}</ul>
-<p class="warning">{% if review.target_mode=='production' %}本頁為已啟用的正式單節核准。{% else %}本頁僅限隔離驗收。{% endif %}核准會備份並清除本小節舊教材／國中測試紀錄，再重新匯入；其他冊不動。核准有效 {{ review.expires_seconds }} 秒。</p></section>
+{% if review.target_mode == 'formal_evidence_review' %}<p class="warning">這是教材逐題審查，確認只會記錄候選，不會寫入題庫。課前診斷與正式題分開核對；任何一題有疑問，不要勾選。審查頁 {{ review.expires_seconds }} 秒內有效。</p>{% else %}<p class="warning">{% if review.target_mode=='production' %}本頁為已啟用的正式單節核准。{% else %}本頁僅限隔離驗收。{% endif %}核准會備份並清除本小節舊教材／國中測試紀錄，再重新匯入；其他冊不動。核准有效 {{ review.expires_seconds }} 秒。</p>{% endif %}</section>
 <form method="post"><input type="hidden" name="review_token" value="{{ review.token }}">
 {% set kinds={'pretest':'前置診斷','textbook_example':'例題','in_class_practice':'隨堂練習','thinking':'動動腦','concept_check':'自我檢核','section_assessment':'節末評量','challenge':'挑錯題'} %}
 {% set stages={'basic':'基礎','advanced':'進階','assessment':'評量','prerequisite_diagnostic':'前置診斷'} %}
@@ -29,8 +31,11 @@
 <label><input type="checkbox" required name="checked_anchor" value="{{ row.anchor }}"> 確認題幹、公式、圖、答案、題型及 Skill 歸屬正確</label>
 </article>
 {% endfor %}
-<div class="fixed"><label><input type="checkbox" required name="replace_confirmed" value="yes"> 確認備份並只替換本小節、清除對應國中測試紀錄</label>
-<button type="submit">{% if review.target_mode=='production' %}核准並替換正式本小節{% else %}核准並替換隔離資料{% endif %}</button></div></form>
+{% if review.target_mode == 'formal_evidence_review' %}
+<div class="fixed"><label><input type="checkbox" required name="replace_confirmed" value="yes"> 我已核對本頁各題與教材原件；此步只留下真人審查紀錄。</label>
+<button type="submit">記錄審核，不匯入題庫</button></div>
+{% else %}<div class="fixed"><label><input type="checkbox" required name="replace_confirmed" value="yes"> 確認備份並只替換本小節、清除對應國中測試紀錄</label>
+<button type="submit">{% if review.target_mode=='production' %}核准並替換正式本小節{% else %}核准並替換隔離資料{% endif %}</button></div>{% endif %}</form>
 {% endif %}
 </main>
 <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>

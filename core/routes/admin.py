@@ -2179,6 +2179,26 @@ def textbook_importer_v3_general_task_status(task_id):
     return jsonify(snapshot), 200
 
 
+@core_bp.route('/textbook_importer_v3/junior_human_review/<task_id>', methods=['GET','POST'])
+@login_required
+def junior_kangxuan_human_review(task_id):
+    from core.junior_kangxuan_fresh_review import draft_page, record_human_review
+    try:
+        kw=dict(app=current_app._get_current_object(),database_path=db.engine.url.database,user=current_user,task_id=task_id)
+        if request.method=="POST":
+            result=record_human_review(**kw,token=request.form.get("review_token",""),
+                checked=request.form.getlist("checked_anchor"),confirmed=request.form.get("replace_confirmed")=="yes")
+            response=current_app.make_response(render_template("junior_kangxuan_review.html",result=result,review=None))
+        else:
+            response=current_app.make_response(render_template("junior_kangxuan_review.html",result=None,review=draft_page(**kw)))
+        response.headers["Cache-Control"]="no-store"
+        return response
+    except PermissionError as exc:
+        return jsonify({"ok":False,"error":str(exc)}),403
+    except (ValueError,OSError) as exc:
+        return jsonify({"ok":False,"error":str(exc)}),409
+
+
 @core_bp.route('/textbook_importer_v3/junior_review/<task_id>', methods=['GET','POST'])
 @login_required
 def junior_kangxuan_review(task_id):
@@ -2224,6 +2244,8 @@ def textbook_importer_v3_task_status(task_id):
                 return jsonify({"ok":False,"error":"junior_review_task_owner_required"}),403
             if current_user.is_admin and (current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT") or current_app.config.get("JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED") is True) and state.get("status")=="success":
                 review_url=url_for("core.junior_kangxuan_review",task_id=task_id)
+            elif current_user.is_admin and current_app.config.get("JUNIOR_FRESH_HUMAN_REVIEW_ENABLED") is True and state.get("status")=="success":
+                review_url=url_for("core.junior_kangxuan_human_review",task_id=task_id)
         result = state.get("result")
         ui_result = None
         if isinstance(result, dict):

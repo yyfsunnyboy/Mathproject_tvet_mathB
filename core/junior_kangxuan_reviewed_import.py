@@ -113,7 +113,12 @@ def _scope(connection, volume, grade, section_code):
 
 
 def _preflight(preview,artifact,scope,skills,target_mode="scratch"):
-    expected_authorization="scratch_test_only" if target_mode=="scratch" else "production_review_candidate"
+    expected_authorization, status, review_mode={
+        "scratch":("scratch_test_only","scratch_verified","checked_against_original_word_pdf"),
+        "production":("production_review_candidate","reviewed_candidate","checked_against_original_word_pdf"),
+        "production_clone":("production_review_candidate","reviewed_candidate","checked_against_original_word_pdf"),
+        "draft":("unreviewed_production_evidence","unreviewed","not_reviewed"),
+    }[target_mode]
     if artifact.get("schema_version")!=1 or artifact.get("authorization")!=expected_authorization:
         _fail("explicit_scratch_review_required")
     reviewed=artifact.get("source_review")
@@ -134,7 +139,7 @@ def _preflight(preview,artifact,scope,skills,target_mode="scratch"):
             item.get("source_kind")!=p["kind"] or item.get("pdf_pages")!=p["pdf_pages"] or
             item.get("word_body_scope")!=p["private_word_scope_review"]["body_range"]):
             _fail("source_pin_mismatch")
-        if item.get("manual_math_review")!="checked_against_original_word_pdf" or item.get("review_status")!=("scratch_verified" if target_mode=="scratch" else "reviewed_candidate"):
+        if item.get("manual_math_review")!=review_mode or item.get("review_status")!=status:
             _fail("parent_review_missing")
         if item.get("chapter_position")!=p.get("chapter_assessment_order"):
             _fail("chapter_position_mismatch")
@@ -145,7 +150,7 @@ def _preflight(preview,artifact,scope,skills,target_mode="scratch"):
         if len(figures)!=len(candidates):_fail("figure_count_mismatch")
         for f,c in zip(figures,candidates):
             if (f.get("pdf_page")!=c["pdf_page"] or f.get("bbox")!=c["crop_bbox"] or
-                f.get("review_status")!=("scratch_verified" if target_mode=="scratch" else "reviewed_candidate") or not isinstance(f.get("sha256"),str)):
+                f.get("review_status")!=status or not isinstance(f.get("sha256"),str)):
                 _fail("figure_review_mismatch")
         if p["kind"]=="pretest":
             if item.get("stage_proposal")!="prerequisite_diagnostic" or p.get("chapter_assessment_order") is not None:

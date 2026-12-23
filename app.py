@@ -157,6 +157,7 @@ def create_app(*, production: bool | None = None):
         MATHPROJECT_ENV="production" if production else "development",
         JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_REVIEWED_WRITE")=="1",
         JUNIOR_REVIEWED_PRODUCTION_READ_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_REVIEWED_READ")=="1",
+        JUNIOR_FRESH_HUMAN_REVIEW_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_FRESH_HUMAN_REVIEW")=="1",
         JUNIOR_REVIEWED_POLICY_PATH=os.environ.get("MATHPROJECT_JUNIOR_REVIEW_POLICY_PATH"),
     )
 
