@@ -71,7 +71,7 @@ def draw(key,seed):
         return out(t,[ch('choices','(1) 正確選項',[2,3,4,5],range(1,6),True),rel('eq','(2) 方程式',eq(0,0,4*q*q,20*q*q)),P('distance','(3) 距離',15*q)],H_APP,'將T代入求b²，再將Q的x坐標代入求距離')
     if key=='pr9':return out('船位於雙曲線 '+M('x^2-y^2='+str(q*q))+ ' 與 '+M(r'y^2-\frac{x^2}{2}='+str(q*q))+' 的交點，且在第一象限，求坐標。',[P('point','坐標',pt(2*q,sp.sqrt(3)*q),'point_list')],H_APP,'兩式相加，取第一象限正根')
     if key=='tf1':
-        v=m%2==1;return out('雙曲線 '+M(eq(0,0,25*q*q,9*q*q))+f' 上任一點到兩焦點距離差的絕對值為{10*q if v else 5*q}。判斷正誤。',[tf(v)],H_DEF,'距離差為2a')
+        v=m%2==1;return out('雙曲線 '+M(eq(0,0,25*q*q,9*q*q))+f' 上任一點到兩焦點距離差的絕對值為{10*q if v else 5*q}。判斷正誤。',[tf(v)],H_DEF,f'貫半軸 a={5*q}，所以兩焦點距離差的絕對值為 2a={10*q}，據此判斷')
     if key=='tf2':
         v=m%2==1;return out('雙曲線 '+M(eq(q,-q,3*q*q,4*q*q))+' 的貫軸平行'+('x' if v else 'y')+'軸。判斷正誤。',[tf(v)],H_INV,'正項是x項，貫軸水平')
     if key=='tf3':
@@ -91,6 +91,9 @@ def build(source,seed=0):
     if original:
         text=source['problem_text']
         sol=source.get('detailed_solution') or sol
+        if key=='ex2':
+            text+='（圖中兩個白點為焦點；兩支最接近中心的點為頂點。）'
+            sol='沿白點所在的水平格線讀圖：兩頂點相隔2格，故 a=1；兩白點相隔4格，故 c=2。'+M(r'b=\sqrt{c^2-a^2}=\sqrt{4-1}=\sqrt{3}')+'，因此共軛軸長為 '+M(r'2\sqrt{3}')+'。'
     ungraded=key in PROOF_KEYS
     answer={p['key']:p['answer'] for p in parts} or {'reference':'自學'}
     contract=dict(answer_type='multi_part',checker_key=SOURCE_CHECKER,parts=parts,presentation_mode='multi_part')

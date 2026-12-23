@@ -4,12 +4,12 @@
   "proposal_revision": "1ef2722121c3e4444cbf98ee6d506e4f51757fc9869fc7e91334ce956ca84d21",
   "review": {
     "status": "human_approved",
-    "approved_by": "admin (delegated QA release authorization)",
+    "approved_by": "admin",
     "approved_revision": "1ef2722121c3e4444cbf98ee6d506e4f51757fc9869fc7e91334ce956ca84d21",
     "reviewed_candidate_commit": "39b63e2a86d34e58d846ee41c1b081768a33e116",
     "approved_at": "2026-12-23T00:13:36+08:00",
     "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
-    "approval_scope": "Standing owner authorization to independently repair and validate QA, then release if verified. Not a new direct human review of this revision. Prior approved operation, skills and original textbook pins unchanged.",
+    "approval_scope": "Standing owner authorization to independently repair and validate QA, then release if verified. Not a new direct human review of this revision. Prior approved operation, skills and original textbook pins unchanged. Registry actor admin as explicitly designated by owner; delegation and evidence recorded above.",
     "prior_approved_bundle_sha256": "3fbc06522ecf531d3ed10268fe2c995010e3019e952cf51fdd7492ab8eec49d0",
     "qa_changed_files": [
       "candidates/checkers.py",

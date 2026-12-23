@@ -46,7 +46,7 @@ def draw(key,seed):
         return out('設 '+M('z_1='+lx(a)+',z_2='+lx(b))+'。\n(1) 求 |z₁|、|z₂|、|z₁−z₂|。\n(2) 求兩點距離。',parts([abs(a),abs(b),d,d],['(1) |z₁|','(1) |z₂|','(1) |z₁−z₂|','(2) 距離']),H_MOD,'由模長公式及差的模長計算')
     if key=='pr2':
         a=(3+4*I)*q
-        return out('設 '+M('z='+lx(a))+'，求 |z|、共軛z的模長、|z−共軛z|。',parts([abs(a),abs(sp.conjugate(a)),abs(a-sp.conjugate(a))]),H_MOD,'共軛反轉虛部，模長不變')
+        return out('設 '+M('z='+lx(a))+'，求 \\(|z|\\)、共軛複數 \\(\\bar z\\) 的模長、\\(|z-\\bar z|\\)。',parts([abs(a),abs(sp.conjugate(a)),abs(a-sp.conjugate(a))]),H_MOD,'共軛反轉虛部，模長不變')
     if key in ('ex3','pr3'):
         t=M(f'|z-{q}i|=|z+{q}|') if key=='ex3' else M(f'|z-{q}-{q}i|={2*q}')
         return out('所有滿足 '+t+' 的複數形成什麼圖形？',[choice('choice','圖形','直線' if key=='ex3' else '圓',('點','直線','圓','拋物線'))],H_MOD,'兩點等距為中垂線；到固定點距離固定為圓')
@@ -89,7 +89,11 @@ def draw(key,seed):
         elif key=='pr13':
             v=(sp.sqrt(3)+I)*(1+m//5);n=-(9+m%5);t=M('('+lx(v)+')^{'+str(n)+'}');ans=[sp.simplify(sp.expand_complex(v**n))]
         else:
-            v=(-1+sp.sqrt(3)*I)*q;t='(1) '+M('('+lx(v)+')^{10}')+'。\n(2) '+M(r'\frac{'+cis(4)+'^{10}'+cis(5)+'^8}{'+cis(2)+'^{10}}')+'。\n(3) '+M('('+lx((1+sp.sqrt(3)*I)*q)+')^{-6}+('+lx((1-sp.sqrt(3)*I)*q)+')^{-6}');ans=[C((2*q)**10,1200),C(1,60),R(2,(2*q)**6)]
+            # Preserve three distinct integer-power tasks and the original
+            # seed 0; vary exponents instead of multiplying the radius by 20.
+            n=10-m%5;k=6+2*(m//5);v=-1+sp.sqrt(3)*I
+            t='(1) '+M('('+lx(v)+')^{'+str(n)+'}')+'。\n(2) '+M(r'\frac{'+cis(4)+'^{10}'+cis(5)+'^8}{'+cis(2)+'^{10}}')+'。\n(3) '+M('('+lx(1+sp.sqrt(3)*I)+')^{-'+str(k)+'}+('+lx(1-sp.sqrt(3)*I)+')^{-'+str(k)+'}')
+            ans=[C(2**n,120*n),C(1,60),sp.simplify(2*R(1,2**k)*sp.cos(k*sp.pi/3))]
         return out('求各式的值：\n'+t,parts(ans),H_POWER,'使用模長與輻角的整數次方公式')
     if key=='ex13':return out('求1的五次方根並作圖。',roots(1,[0,72,144,216,288]),H_ROOT,'五根位於單位圓等間隔72°')
     if key=='pr14':
@@ -101,6 +105,7 @@ def draw(key,seed):
         elif key=='pr15':n=3;r=2+m//5;angle=120+30*(m%5);a=C(r**n,angle);t='求 '+M(lx(a))+' 三次方根及三角形面積。'
         else:n=3;r=1+m//5;angle=90+30*(m%5);a=C(r**n,angle);t='求 '+M(lx(a))+' 三次方根及三角形面積。'
         pp=roots(r,[R(angle+360*j,n) for j in range(n)])
+        for p in pp:p['label']=p['label'].removeprefix('(1) ')
         if key!='ex14':pp.append(P('area','面積',3*sp.sqrt(3)*r*r/4))
         return out(t,pp,H_ROOT,'根的半徑為模長的n次方根，輻角除以n並依360°/n等分；面積用等邊三角形公式')
     if key.startswith('tf'):
@@ -118,7 +123,7 @@ def draw(key,seed):
     if key=='basic6':return out('如圖正方形OABC，求B、C。',[pt('b','B坐標',1+3*I),pt('c','C坐標',-1+2*I)],H_GEO,'OA逆時針90°得OC，兩向量相加得OB')
     if key=='basic7':
         t=f'設 O(0),M(z), A(z−{2*q}), B(z+{2*q})，M不在實軸上；|z|={2*q}，圓C圓心M、半徑{2*q}。\n(1) 圓C是否通過A、B？\n(2) 求∠AOB。'
-        return out(t,[choice('yes','(1) 是否通過','是',('是','否')),P('theta','(2) 角度','90','polar_angle')],H_GEO,'O、A、B均在圓上，AB是直徑，圓周角90°')
+        return out(t,[choice('yes','(1) 是否通過','是',('是','否')),P('theta','(2) 角度','90','polar_angle')],H_GEO,'MA、MB 都等於圓半徑，所以 A、B 均在圓上且 AB 是直徑；|z| 等於半徑，所以 O 在圓上。直徑所對圓周角為 90°')
     if key=='basic9':
         n=20+m;correct=[1,2]+([4] if n%4==0 else [])
         t='A₀至A₇為1的八次方根，兔子依序循環跳。\n(1) 起點1；(2) 均在單位圓；(3) 永不落y軸；(4) 跳'+str(n)+'次在x軸。選出所有正確敘述。'
@@ -144,6 +149,8 @@ def build(source,seed=0):
     original=seed==0 or fixed
     if original:
         text=source['problem_text']
+        if key=='ex9':text=text.replace(r',\\)\(D',r',D')
+        if key=='pr2':text=text.replace('共軛z','共軛複數 z')
         sol=source.get('detailed_solution') or sol
     ungraded=key in PROOF_KEYS
     answer={p['key']:p['answer'] for p in parts} or {'reference':'自學'}

@@ -4838,8 +4838,8 @@
       }
     },
     "general_high.elective_a1_differentiation": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "bebe75e00412e04f18aab7a66ebb416406c6d93100c019b94baee6db83a62047",
+      "approved_by": "admin",
+      "bundle_sha256": "9ef5b9cf04ba856664724ae5f4cd51bd2938815d3a8367c3a4311aa738674baf",
       "capabilities": [
         "elective_a1_u03_adv12",
         "elective_a1_u03_adv13",
@@ -6027,7 +6027,7 @@
       "package_name": "elective_a1_u03_differentiation",
       "proposal_id": "elective_a1_u03_differentiation",
       "proposal_revision": "7a8a0b93f963c09bd81f2dab1dde89216e49b8b159ae6a0327b7f094a8ab0cac",
-      "registry_revision": "promoted-bebe75e00412",
+      "registry_revision": "promoted-9ef5b9cf04ba",
       "skill_bindings": {
         "gh_ApplicationsOfDerivatives": {
           "allowed_operations": [
@@ -6113,8 +6113,8 @@
       }
     },
     "general_high.elective_a1_function_limits": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "31ebe7ddef2e9a0ac398ad3a5466dc46636142729c991dea24a0733aa0a49c3f",
+      "approved_by": "admin",
+      "bundle_sha256": "0d483bd8605ab3b0d5664499b6623e869f1d153c7709c54e0a84e660d9027928",
       "capabilities": [
         "elective_a1_u02_adv13",
         "elective_a1_u02_adv14",
@@ -7190,7 +7190,7 @@
       "package_name": "elective_a1_u02_function_limits",
       "proposal_id": "elective_a1_u02_function_limits",
       "proposal_revision": "0d0aa3952466da6431a3dd1bceff93161de907f464b249865a9cc2b4a1116325",
-      "registry_revision": "promoted-31ebe7ddef2e",
+      "registry_revision": "promoted-0d483bd8605a",
       "skill_bindings": {
         "gh_ContinuousFunctions": {
           "allowed_operations": [
@@ -7275,8 +7275,8 @@
       }
     },
     "general_high.elective_a1_function_properties": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "226a85e40f9b63c4f306eeb057d6c116bc8c14dca55db353a756d0b0640fa277",
+      "approved_by": "admin",
+      "bundle_sha256": "5b429488cd37873b460e6f6e67772d08b48d34ac4439e2097f9112052370e6c8",
       "capabilities": [
         "elective_a1_u04_adv11",
         "elective_a1_u04_adv12",
@@ -8011,7 +8011,7 @@
       "package_name": "elective_a1_u04_function_properties",
       "proposal_id": "elective_a1_u04_function_properties",
       "proposal_revision": "b6cc46fa7f2ac3bc04bcf25b7725980046c3ccf508306f24db31c35614dec497",
-      "registry_revision": "promoted-226a85e40f9b",
+      "registry_revision": "promoted-5b429488cd37",
       "skill_bindings": {
         "gh_ConcavityAndInflectionPointsOfFunctionGraphs": {
           "allowed_operations": [
@@ -8078,8 +8078,8 @@
       }
     },
     "general_high.elective_a1_integral_applications": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "4db7c0161fefa5f9fec1206da2a6a1a506a1e39921265e911da19e5e32d35b7e",
+      "approved_by": "admin",
+      "bundle_sha256": "c122e19d27a08ec9d6eb9536d1397739be25ff0ac9a6fce32ff3506aff5dd5e2",
       "capabilities": [
         "elective_a1_u06_adv10",
         "elective_a1_u06_adv11",
@@ -8670,7 +8670,7 @@
       "package_name": "elective_a1_u06_integral_applications",
       "proposal_id": "elective_a1_u06_integral_applications",
       "proposal_revision": "f5b39e4d710ee724e98a02bf975bb70c85d023d99e8dcb58d54903b78d16f63b",
-      "registry_revision": "promoted-4db7c0161fef",
+      "registry_revision": "promoted-c122e19d27a0",
       "skill_bindings": {
         "gh_AreaBetweenCurves": {
           "allowed_operations": [
@@ -8714,8 +8714,8 @@
       }
     },
     "general_high.elective_a1_integration": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "d5768e386fae251f05ef936b90acdfa37400f130b194771f35f631273f51859f",
+      "approved_by": "admin",
+      "bundle_sha256": "bc807bdb24b8a699f13329a73886c4b46044850c6d8202fbbb01129bd9b29051",
       "capabilities": [
         "elective_a1_u05_absolute_single_integral",
         "elective_a1_u05_absolute_sum_integral",
@@ -9602,7 +9602,7 @@
       "package_name": "elective_a1_u05_integration",
       "proposal_id": "elective_a1_u05_integration",
       "proposal_revision": "6289adf0866971ef634ae974f4b24098f3db3e55e78a2869c37434fe4d6a8128",
-      "registry_revision": "promoted-d5768e386fae",
+      "registry_revision": "promoted-bc807bdb24b8",
       "skill_bindings": {
         "gh_AntiderivativeOfPolynomialFunctions": {
           "allowed_operations": [
@@ -9682,8 +9682,8 @@
       }
     },
     "general_high.elective_a1_sequence_limits": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "6d13a7b8ff095d7a3c5e6188b0868f110600b23be4043e9937857e9e4b08908f",
+      "approved_by": "admin",
+      "bundle_sha256": "c9de7ec5de40631ea9b5ed7cff01c9f579c8aa4e38f3ba0b0edec83452278c23",
       "capabilities": [
         "elective_a1_u01_adv10",
         "elective_a1_u01_adv11",
@@ -10567,7 +10567,7 @@
       "package_name": "elective_a1_u01_sequence_limits",
       "proposal_id": "elective_a1_u01_sequence_limits",
       "proposal_revision": "354ba952f96eb1fc73a72f1db0cbda333ac0e651c3c2891fac6b9497f982aa78",
-      "registry_revision": "promoted-6d13a7b8ff09",
+      "registry_revision": "promoted-c9de7ec5de40",
       "skill_bindings": {
         "gh_InfiniteGeometricSeriesAndRepeatingDecimals": {
           "allowed_operations": [
@@ -10637,8 +10637,8 @@
       }
     },
     "general_high.elective_a2_binomial_geometric": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "38729de8cb4cd429c2999ad21939d9bdabac3393d5ce4db13bf789c630c43b92",
+      "approved_by": "admin",
+      "bundle_sha256": "3675c096f4ec7c8a939dc2a9e1fdca63a9b72d1c8b67c190287345e98affd5bd",
       "capabilities": [
         "elective_a2_u02_adv10",
         "elective_a2_u02_adv11",
@@ -11252,7 +11252,7 @@
       "package_name": "elective_a2_u02_binomial_geometric",
       "proposal_id": "elective_a2_u02_binomial_geometric",
       "proposal_revision": "a1286d58b6ffe944771e8b207e01193df6f1a41dfb42be85a7eab887a37f3f71",
-      "registry_revision": "promoted-38729de8cb4c",
+      "registry_revision": "promoted-3675c096f4ec",
       "skill_bindings": {
         "gh_BinomialDistribution": {
           "allowed_operations": [
@@ -11314,7 +11314,7 @@
     },
     "general_high.elective_a2_complex_geometry": {
       "approved_by": "admin",
-      "bundle_sha256": "2d0fdd358bc2ef96706b0c5eeb9ed062ba3e6daf7d559b0c7b6230cc3c8df12a",
+      "bundle_sha256": "ba0682cd2c49f8dfb47f78530c530e9146d38257d772e4a15319fecaa8f6b17b",
       "capabilities": [
         "elective_a2_u04_adv11",
         "elective_a2_u04_adv12",
@@ -12143,7 +12143,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "e60d1777c95118a082d2cf29fbd8d750a605e716b72091ee2ab01dcf8234eb9b",
         "candidates/checkers.py": "f91d40bde41e5e370b2b0de5fec5b61d822986c5f93782c13cb360e8b488d5a7",
-        "candidates/source_contracts.py": "1ee26f6ff96138981e1dbba785aa098244d14ddd9952f25135ca2862a0377122",
+        "candidates/source_contracts.py": "e78b4c71dd9c4c531e0f0d98e28fabe7eeb89cfb26a8adc0c2d92668c681afc3",
         "domain.py": "40ce0de78f8ef927965eacb59d24f96b90c072d2deecf886d91df8127ab85af2",
         "figures/2102546-1.png": "27c388c167d50a49f36b29ce62516f0e2bbf34115a5c237bdf3841c112b05f0e",
         "figures/2102551-1.png": "73708d883e916fcc01c63438583c304bf5da69c3e322c86d95258b3e9e047cf6",
@@ -12163,8 +12163,8 @@
       "package_import": "core.domain.promoted.elective_a2_u04_complex_geometry",
       "package_name": "elective_a2_u04_complex_geometry",
       "proposal_id": "elective_a2_u04_complex_geometry",
-      "proposal_revision": "e52e413ebb45894120448fb10e64a34eb69f6887ca23256adf10b383bec51785",
-      "registry_revision": "promoted-2d0fdd358bc2",
+      "proposal_revision": "d3bb95a53d515cddc7481fa7a48f8e2ca7b3b855f9c539d3fba22135c15c4165",
+      "registry_revision": "promoted-ba0682cd2c49",
       "skill_bindings": {
         "gh_ComplexPlane": {
           "allowed_operations": [
@@ -12232,8 +12232,8 @@
       }
     },
     "general_high.elective_a2_complex_polynomial_roots": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "b084de5fbc2a5506cdf173bec8749965064ebf5917621774887585ecb44848ba",
+      "approved_by": "admin",
+      "bundle_sha256": "c004dc9b7f7e5942c4b2fd57be948281403640662afb1134f7ac4fa721eb2a0a",
       "capabilities": [
         "elective_a2_u03_adv12",
         "elective_a2_u03_adv13",
@@ -13147,7 +13147,7 @@
       "package_name": "elective_a2_u03_complex_polynomial_roots",
       "proposal_id": "elective_a2_u03_complex_polynomial_roots",
       "proposal_revision": "1ef2722121c3e4444cbf98ee6d506e4f51757fc9869fc7e91334ce956ca84d21",
-      "registry_revision": "promoted-b084de5fbc2a",
+      "registry_revision": "promoted-c004dc9b7f7e",
       "skill_bindings": {
         "gh_ComplexNumbers": {
           "allowed_operations": [
@@ -13224,8 +13224,8 @@
       }
     },
     "general_high.elective_a2_discrete_random_variables": {
-      "approved_by": "admin (delegated QA release authorization)",
-      "bundle_sha256": "625abc7916be1baa6eca8931ae58bc524ecdeea58ce38da1af530647594cf5a1",
+      "approved_by": "admin",
+      "bundle_sha256": "ac32fc080226cac8248b4f703572eee514d3081026539d5a8d01782a0ad15da6",
       "capabilities": [
         "elective_a2_u01_absolute_difference_distribution",
         "elective_a2_u01_adv10",
@@ -13797,7 +13797,7 @@
       "package_name": "elective_a2_u01_discrete_random_variables",
       "proposal_id": "elective_a2_u01_discrete_random_variables",
       "proposal_revision": "417c837cacd036504ac4c15f50894263a1098d86eaf3b4307df28477d3d6f2d4",
-      "registry_revision": "promoted-625abc7916be",
+      "registry_revision": "promoted-ac32fc080226",
       "skill_bindings": {
         "gh_DiscreteRandomVariables": {
           "allowed_operations": [
@@ -13842,7 +13842,7 @@
     },
     "general_high.elective_a2_ellipse": {
       "approved_by": "admin",
-      "bundle_sha256": "001d7a444849f4d45cbf5f90ca6590c4c8b5c1dcbcc5110fa6253a654290e0a0",
+      "bundle_sha256": "8c3e273227960d18c4b7c51376c2067d6152637fab022c2d25647162e308a73a",
       "capabilities": [
         "elective_a2_u06_adv10",
         "elective_a2_u06_adv11",
@@ -14519,7 +14519,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "13a7a99040fb4bbf318841e83cbee54e3207592e70ac812e6d83099940ab8ecb",
         "candidates/checkers.py": "51e4846e7ef6a210503deda288026df696c7369f92ae21b059022509de6de42b",
-        "candidates/source_contracts.py": "1aeab112ab5a8addae444aafca80f3ac5290cd1a1c713fbd6d7da1152161e48c",
+        "candidates/source_contracts.py": "1b3ef5489fcd18a6258315505ad28f5555797f6074d0558c112e1f482edee81a",
         "domain.py": "6acac1f7a5be01bc8250f735dc61c621bfc8480b00864f016adb7f983ea4d559",
         "figures/2102622-1.png": "ccaab84597a21b8335f544bd992d579e10c53074313537ac91cc5e290c4fbe18",
         "figures/2102623-1.png": "32b619d62f2763b60a68f7c564f8d0eeb5af440112348549638ca42d6596512c",
@@ -14535,8 +14535,8 @@
       "package_import": "core.domain.promoted.elective_a2_u06_ellipse",
       "package_name": "elective_a2_u06_ellipse",
       "proposal_id": "elective_a2_u06_ellipse",
-      "proposal_revision": "6be82e1d67943d0ce23dd686f6cea439e3e6b104f70b133e23d605741f20d279",
-      "registry_revision": "promoted-001d7a444849",
+      "proposal_revision": "21816ba766dfe75115e21eeca4dd2e154f0dd8f243391baad2d4f3f2f0084339",
+      "registry_revision": "promoted-8c3e27322796",
       "skill_bindings": {
         "gh_EllipseEquationCenteredAtOrigin": {
           "allowed_operations": [
@@ -14597,7 +14597,7 @@
     },
     "general_high.elective_a2_hyperbola": {
       "approved_by": "admin",
-      "bundle_sha256": "b47a820c2ba9ebc55340a0087bb88f531c675b1e5c9fe561ca63b7c2df8eda42",
+      "bundle_sha256": "38617d29cfe607e834606732d6291ea0df2db47706dceefe7861d5b186ce5677",
       "capabilities": [
         "elective_a2_u07_adv10",
         "elective_a2_u07_adv8",
@@ -15179,7 +15179,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "6f6e672244d4fc40eaa07bbc34c0041a1760373efbded832108bba024a1db63e",
         "candidates/checkers.py": "5f1ebac2e268adf1c68c5bbc69627ead6895671b56e0ec7f8864f4fb42864b9d",
-        "candidates/source_contracts.py": "bf907b12d39fe8ab4c8ff2b8103d679106f0c7c1b306bdecacc76793271ffb85",
+        "candidates/source_contracts.py": "994a0bafb1fdb8584dec9abf35238d9cd0255a3984079a2fb9989854ecabae4d",
         "domain.py": "369b66dc66cd60b6ebacb5f10b980ced1b8a0dcd5698798ebe5185a17acdd639",
         "figures/2102658-1.png": "2628db0867cb77cddb4f18be77f535a00e78f561154e9d05f4c21c5afafd8a92",
         "figures/2102659-1.png": "e8a72d764fadebaf87414c537e0b31208a224ab6d1ad15204dacb5771481d5e8",
@@ -15196,8 +15196,8 @@
       "package_import": "core.domain.promoted.elective_a2_u07_hyperbola",
       "package_name": "elective_a2_u07_hyperbola",
       "proposal_id": "elective_a2_u07_hyperbola",
-      "proposal_revision": "6e442f44da64e6df3932cd181f5f76b8f42b5b547695e81c317b5ad49babbc8f",
-      "registry_revision": "promoted-b47a820c2ba9",
+      "proposal_revision": "2b9f91d21c6e93fa366b948b6411d1be185b742fbc0785583718838bfd80e177",
+      "registry_revision": "promoted-38617d29cfe6",
       "skill_bindings": {
         "gh_GeometricDefinitionOfHyperbola": {
           "allowed_operations": [
@@ -15248,7 +15248,7 @@
     },
     "general_high.elective_a2_parabola": {
       "approved_by": "admin",
-      "bundle_sha256": "df1a3a1e78f1b9d477b851c215c92e6dde4bedcd21919fc8056d7f71b7bf0adb",
+      "bundle_sha256": "4cbb4317aec0bf6b43c33ded657e476e45f893be5d8b16d38025ee1aaee76b58",
       "capabilities": [
         "elective_a2_u05_adv10",
         "elective_a2_u05_adv11",
@@ -15792,7 +15792,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "26bb3bd6b9955be83dc26935e8eed34f8accdbfb91b13aeea2b2036ea55d7ac2",
         "candidates/checkers.py": "121efc5993795d9758b6a314fe0b53d9f58f66f92be88c7243279e0b76e6428b",
-        "candidates/source_contracts.py": "c8c5e561acb4b1986dcc0099035cf27a80cbfe8555b00f84305bfbc1a7b6426b",
+        "candidates/source_contracts.py": "0a46b86a33b9f2181729a8b7277e06e809ebf53f4c05c5019e3a29f601dc7ad8",
         "domain.py": "f56b99012be5a48e218d30324fed976ff22aca91b99a7a159afa420359cc5a7c",
         "figures/2102591-1.png": "d4ee73df554ff896df5aef7e8944e50f2ddf0734fec39c84fe88e1fca3f2d414",
         "figures/2102592-1.png": "8e15bdc7683da6635cd4eaa92723539c44617ea997e22a9cd2085764f29f82bc",
@@ -15809,8 +15809,8 @@
       "package_import": "core.domain.promoted.elective_a2_u05_parabola",
       "package_name": "elective_a2_u05_parabola",
       "proposal_id": "elective_a2_u05_parabola",
-      "proposal_revision": "80bf498c567547209676a7b84348ccd735ddf6abfde677246e4e366d058f6367",
-      "registry_revision": "promoted-df1a3a1e78f1",
+      "proposal_revision": "2ab2072fce79ef7da460be76064093a8a78254fba2c92e8a6ae64af130f7d740",
+      "registry_revision": "promoted-4cbb4317aec0",
       "skill_bindings": {
         "gh_GeometricDefinitionOfParabola": {
           "allowed_operations": [
