@@ -96,6 +96,9 @@ def is_b1_type_mastery_skill(skill_id: str) -> bool:
     if sid.startswith("gh_"):
         from core.general_high_practice_policy import general_high_preview_enabled
         return general_high_preview_enabled(sid)
+    if sid.startswith("jh_"):
+        from core.junior_kangxuan_11_runtime import routes
+        return bool(routes(sid))
     if sid in B2_TYPE_MASTERY_PILOT_SKILL_IDS:
         return True
     if sid.startswith("vh_數學B3_"):
@@ -177,6 +180,11 @@ def clear_question_assisted(session: Any, question_uid: str) -> None:
 
 def list_required_problem_types(skill_id: str) -> list[str]:
     """Runtime-usable problem_type_id list for the skill (deduped, normalized)."""
+    if str(skill_id or "").startswith("jh_"):
+        from core.junior_kangxuan_11_runtime import routes
+        reviewed = routes(skill_id)
+        if reviewed:
+            return list(reviewed)
     from core.gencode.services.generator_problem_type_inventory import (
         inventory_skill_generator_problem_types,
     )
@@ -638,7 +646,8 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
 
     from core.general_high_practice_policy import general_high_preview_enabled
 
-    required = list_required_problem_types(skill_id) if b4 or general_high_preview_enabled(skill_id) else list(dict.fromkeys([
+    junior_reviewed = str(skill_id or "").startswith("jh_") and is_b1_type_mastery_skill(skill_id)
+    required = list_required_problem_types(skill_id) if b4 or junior_reviewed or general_high_preview_enabled(skill_id) else list(dict.fromkeys([
         *_required_types_from_inventory(inventory), *assessment_candidates(skill_id), *legacy_extra_routes(skill_id),
     ]))
     total = len(required)

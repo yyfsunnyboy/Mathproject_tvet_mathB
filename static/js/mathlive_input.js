@@ -709,6 +709,7 @@
 
     function setQuestionKeyboardGroups(groups) {
         STATE.questionKeyboardGroups = Array.isArray(groups) ? groups : null;
+        if (STATE.drawerOpen) syncJuniorLinePreview();
         STATE.shortcutsExpanded = false;
         if (STATE.drawerEl && STATE.activeTab !== 'poly') switchDrawerTab('poly');
         refreshSmartBar();
@@ -1462,11 +1463,42 @@
         }
     }
 
+    // Keep the supplied number line readable even if the drawing surface is
+    // below the keyboard. The real scratchpad still owns pen strokes.
+    function syncJuniorLinePreview() {
+        const drawer = STATE.drawerEl;
+        if (!drawer) return;
+        const current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const spec = current?.visual_spec;
+        const runtime = window.VisualSpecRuntime;
+        let preview = drawer.querySelector('#junior-number-line-keyboard-preview');
+        const eligible = STATE.drawerOpen && current?.skill_id?.startsWith('jh_')
+            && /^junior_kx_11_src(?:08|10|32)$/.test(String(current?.problem_type_id || ''))
+            && spec?.kind === 'number_line_canvas' && runtime?.isVisualSpecRenderable(spec);
+        if (!eligible) {
+            preview?.remove();
+            return;
+        }
+        if (!preview) {
+            preview = document.createElement('canvas');
+            preview.id = 'junior-number-line-keyboard-preview';
+            preview.setAttribute('role','img');
+            preview.setAttribute('aria-label','數線讀值參考；手寫請在原手寫區操作');
+            preview.style.cssText = 'display:block;width:calc(100% - 18px);max-width:660px;height:74px;margin:0 auto;background:white';
+            drawer.prepend(preview);
+        }
+        const width = preview.clientWidth;
+        if (width) runtime.renderToCanvas(preview,spec,{
+            width, height:74, padding:10, manageCanvasSize:true, devicePixelRatio:window.devicePixelRatio || 1
+        });
+    }
+
     function openDrawer() {
         ensureDrawerBuilt();
         refreshSmartBar();
         STATE.drawerOpen = true;
         STATE.drawerEl.classList.add('ml-drawer-open');
+        syncJuniorLinePreview();
         syncDrawerSpace();
         updateToolbarState();
         // Classic scripts may hold currentQuestion as a global lexical
@@ -1494,6 +1526,7 @@
         STATE.drawerOpen = false;
         if (STATE.drawerEl) {
             STATE.drawerEl.classList.remove('ml-drawer-open');
+            syncJuniorLinePreview();
         }
         syncDrawerSpace();
         updateToolbarState();
@@ -1571,6 +1604,7 @@
             if (STATE.drawerOpen) {
                 STATE.drawerOpen = false;
                 if (STATE.drawerEl) STATE.drawerEl.classList.remove('ml-drawer-open');
+                syncJuniorLinePreview();
                 syncDrawerSpace();
             }
             return;
