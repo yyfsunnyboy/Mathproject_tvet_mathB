@@ -7472,7 +7472,8 @@ span[style*="粗細"],
                 const canCorrectMath4ATable = ['m4a_u05_coordinate_plane_table', 'm4a_u08_equations_and_augmented_matrix_conversion']
                     .includes(String((currentQuestion || {}).problem_type_id || ''));
                 // Keep correct cells unchanged and leave incorrect or missing cells editable.
-                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable) || row.correct === true;
+                const canCorrectElectiveTable = isVerifiedElectiveA2U01Payload(currentQuestion);
+                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable) || row.correct === true;
                 input.classList.remove('table-fill-correct', 'table-fill-incorrect', 'table-fill-missing');
                 if (cell) {
                     cell.classList.remove('table-fill-cell-correct', 'table-fill-cell-incorrect', 'table-fill-cell-missing');

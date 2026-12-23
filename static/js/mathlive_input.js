@@ -121,7 +121,8 @@
                     pos = optGrp.end;
                     while (pos < str.length && str[pos] === ' ') pos += 1;
                 }
-                const argGrp = readBracedGroup(str, pos);
+                // MathLive emits \sqrt3 for a one-digit radicand. Consume exactly one TeX token.
+                const argGrp = readFractionArgument(str, pos);
                 if (argGrp) {
                     const inner = mathliveLatexToPlain(argGrp.content).trim();
                     if (optGrp) {
@@ -719,8 +720,9 @@
         const profile = getKeyboardProfile(skillId);
         const [rawPrimary, rawExtra] = splitQuestionShortcuts(skillId, groups);
         const elective = groups?.some(group => /^elective_a[12]_u\d+_/.test(group));
-        const primary = elective ? rawPrimary.filter(item => item.label !== ',') : rawPrimary;
-        const extra = elective ? rawExtra.filter(item => item.label !== ',') : rawExtra;
+        const visibleElectiveKey = item => String(item.label || '').trim() && item.label !== ',';
+        const primary = elective ? rawPrimary.filter(visibleElectiveKey) : rawPrimary;
+        const extra = elective ? rawExtra.filter(visibleElectiveKey) : rawExtra;
         const signature = JSON.stringify([Boolean(groups), STATE.shortcutsExpanded, primary, extra]);
         if (STATE.smartKey === signature) return;
         STATE.smartKey = signature;
