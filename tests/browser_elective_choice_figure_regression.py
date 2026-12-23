@@ -7,7 +7,9 @@ out=Path(tempfile.mkdtemp(prefix='mathb-elective-ui-browser-')); print('OUTPUT',
 scratch=out/'scratch.sqlite'
 scratch.parent.mkdir(exist_ok=True)
 assert not scratch.exists()
-with sqlite3.connect('file:'+Path(os.environ['MATHB_QA_SOURCE_DB']).resolve().as_posix()+'?mode=ro',uri=True) as src,sqlite3.connect(scratch) as dst:src.backup(dst)
+source_db=Path(os.environ['MATHB_QA_SOURCE_DB']).resolve()
+assert source_db.name=='scratch.sqlite' and 'mathb-elective-ui-browser-' in str(source_db.parent), 'Use prior isolated scratch copy only'
+with sqlite3.connect('file:'+source_db.as_posix()+'?mode=ro',uri=True) as src,sqlite3.connect(scratch) as dst:src.backup(dst)
 os.environ['MATHPROJECT_DATABASE_URI']='sqlite:///'+scratch.as_posix();os.environ['MATHPROJECT_ENV']='development';os.chdir(r);sys.path.insert(0,str(r))
 from app import create_app
 from config import Config
@@ -16,10 +18,10 @@ from werkzeug.security import generate_password_hash
 from werkzeug.serving import make_server
 Config.SQLALCHEMY_DATABASE_URI=os.environ['MATHPROJECT_DATABASE_URI'];app=create_app()
 cov=json.loads((r/'configs/general_high_elective_a1_u02_candidate_coverage.json').read_text(encoding='utf8'))
-app.config.update(TESTING=True,WTF_CSRF_ENABLED=False)
+app.config.update(TESTING=False,WTF_CSRF_ENABLED=False)
 with app.app_context():
  assert Path(db.engine.url.database).resolve()==scratch.resolve()
- u=User(username='elective-upper-keyboard-qa',role='student',curriculum_code='general',password_hash=generate_password_hash('scratch-only'))
+ u=User(username='elective-upper-keyboard-qa-'+out.name[-8:],role='student',curriculum_code='general',password_hash=generate_password_hash('scratch-only'))
  db.session.add(u);db.session.commit();uid=str(u.id)
 with app.test_client() as cc:
  with cc.session_transaction() as st:st['_user_id']=uid;st['_fresh']=True
@@ -90,7 +92,7 @@ try:
    except Exception:pass
   raise AssertionError("chapter not loaded")
  def clickopt(index):
-  rec=evaluate("(()=>{let e=document.querySelectorAll('#choices-container .choice-option')["+str(index)+"];e.scrollIntoView({block:'center'});return e.getBoundingClientRect().toJSON()})()")
+  rec=evaluate("(()=>{let e=document.querySelectorAll('#question-choices .choice-option')["+str(index)+"];e.scrollIntoView({block:'center'});return e.getBoundingClientRect().toJSON()})()")
   clickbox(rec);time.sleep(.18)
  def clicksubmit():
   b=evaluate("(()=>{let e=document.getElementById('submit-button');e.scrollIntoView({block:'center'});return e.getBoundingClientRect().toJSON()})()")
@@ -105,7 +107,7 @@ try:
   if chapter_pos:chapter(cov,chapter_pos)
   else:go(cov,key)
   time.sleep(.4)
-  d=evaluate("(()=>{const q=currentQuestion,p=q.answer_contract.parts[0];return {uid:q.question_uid, source:q.textbook_example_id, part:p,choices:getChoiceItems(q), buttons:[...document.querySelectorAll('#choices-container .choice-option')].filter(x=>x.getClientRects().length).length,dropdowns:[...document.querySelectorAll('#subquestions-container select')].filter(x=>x.getClientRects().length).length}})()")
+  d=evaluate("(()=>{const q=currentQuestion,p=q.answer_contract.parts[0];return {uid:q.question_uid, source:q.textbook_example_id, part:p,choices:getChoiceItems(q), buttons:[...document.querySelectorAll('#question-choices .choice-option')].filter(x=>x.getClientRects().length).length,dropdowns:[...document.querySelectorAll('#subquestions-container select')].filter(x=>x.getClientRects().length).length}})()")
   assert d['buttons']==len(d['choices'])>1 and d['dropdowns']==0,d
   # Capture actual posted answer and server response only in isolated Chrome session.
   evaluate("(()=>{window.__qaReviewGrade=[];const actual=window.fetch;window.fetch=async (...a)=>{const response=await actual(...a);if(String(a[0]).includes('/check_answer')) {try {window.__qaReviewGrade.push({status:response.status,body:await response.clone().json(),sent:JSON.parse(a[1].body)})}catch(e){}} return response;};})()")
