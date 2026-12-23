@@ -1,0 +1,1599 @@
+{
+  "schema": "reviewed_capability_bundle.v1",
+  "proposal_id": "elective_a1_u01_sequence_limits",
+  "proposal_revision": "354ba952f96eb1fc73a72f1db0cbda333ac0e651c3c2891fac6b9497f982aa78",
+  "review": {
+    "status": "human_approved",
+    "approved_by": "admin (delegated QA release authorization)",
+    "approved_revision": "354ba952f96eb1fc73a72f1db0cbda333ac0e651c3c2891fac6b9497f982aa78",
+    "reviewed_candidate_commit": "39b63e2a86d34e58d846ee41c1b081768a33e116",
+    "approved_at": "2026-12-23T00:13:36+08:00",
+    "approval_message_id": "Sentinel_164be7b70f048191b4870154dce5d3f5",
+    "approval_scope": "Standing owner authorization to independently repair and validate QA, then release if verified. Not a new direct human review of this revision. Prior approved operation, skills and original textbook pins unchanged.",
+    "prior_approved_bundle_sha256": "61da6f55ec90be9166a29201ff177bd2fffef62bf6f51a397008156f8db301d7",
+    "qa_changed_files": [
+      "candidates/reference_solutions.py"
+    ]
+  },
+  "domain_key": "general_high.elective_a1_sequence_limits",
+  "package_name": "elective_a1_u01_sequence_limits",
+  "package_dir": "package",
+  "domain_module": "domain",
+  "entrypoint": "build_source",
+  "files": {
+    "__init__.py": "316662d25b1a781481a2566a5765cb0ddb9ce2bc47365284b15117cc59c161a6",
+    "candidates/__init__.py": "d86646796affbfe9c7d0414690a8d441b1a51db9ca9f8825d5efbe6d918f8f2d",
+    "candidates/binding.py": "3b6283faf45fdaa32fdc7b1577c51e9f9c71fc6e19d78c5349b2dcf9068f35e9",
+    "candidates/checkers.py": "b3d1a851d3fcf3cb476558af4a00e2e82e3eb93a5e9aa2381ae9e6927ac2fc64",
+    "candidates/reference_solutions.py": "8feda95825d65385867b92152a4490cff6fc11df2e07442c345f7bb6d1f18d8c",
+    "candidates/source_contracts.py": "fb4202a4163085299ddab720786d5c9435576ae8b7ae7b11f71d3bd9678dbc2a",
+    "domain.py": "193d1795cd6f31a3198374439496c48473ac37558ec3acc2d442295843fe028b",
+    "figures/2102122-solution.png": "e993c93bac7af210f46104eecf7f9d8359bd8e6253f9a45a38f3db2418ca4614",
+    "figures/2102145-1.png": "84de19e493a9082129616b2334c01170bf8dcf4504d2ae07da036f535cb9d551",
+    "figures/2102145-solution.png": "88f0738edf2756a7fb360072a8d40fd29a1fc4da8f5abf6362b3c7310f396487",
+    "figures/2102146-1.png": "c462ccd6465f1bf616d845deb282e12d523f5053f319f151b4fe82a9af0800ed",
+    "figures/2102152-1.png": "555c6b28adf688f32696854ea6eea091738bb8e1355d4eedde809b28730daad3",
+    "figures/2102153-1.png": "4ca322c4c6bda1ab11937799f5b0533bb8cd0cc130871dbc7f32a6e1e22b948b",
+    "figures/2102157-1.png": "b22f03c433bb76df7a54092e391ae78340059f9058f348c1316c734a814a6bcc",
+    "verified-stage1.json": "a6a623e19a0d318a777e1d5efed48a870a801f9e98eec66109abd86501c9658a",
+    "verified_source_pins.json": "61af7f49c71dc15b45ccbbe20101072bef3ddaad27791c15650d5cd26bd6cfbc"
+  },
+  "operations": {
+    "elective_a1_u01_ex1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex1"
+      ]
+    },
+    "elective_a1_u01_pr1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr1"
+      ]
+    },
+    "elective_a1_u01_pr2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr2"
+      ]
+    },
+    "elective_a1_u01_ex2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex2"
+      ]
+    },
+    "elective_a1_u01_pr3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr3"
+      ]
+    },
+    "elective_a1_u01_ex3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex3"
+      ]
+    },
+    "elective_a1_u01_pr4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr4"
+      ]
+    },
+    "elective_a1_u01_ex4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex4"
+      ]
+    },
+    "elective_a1_u01_pr5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr5"
+      ]
+    },
+    "elective_a1_u01_ex5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex5"
+      ]
+    },
+    "elective_a1_u01_pr6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr6"
+      ]
+    },
+    "elective_a1_u01_ex6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex6"
+      ]
+    },
+    "elective_a1_u01_pr7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr7"
+      ]
+    },
+    "elective_a1_u01_pr8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr8"
+      ]
+    },
+    "elective_a1_u01_ex7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex7"
+      ]
+    },
+    "elective_a1_u01_pr9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr9"
+      ]
+    },
+    "elective_a1_u01_pr10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr10"
+      ]
+    },
+    "elective_a1_u01_ex8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex8"
+      ]
+    },
+    "elective_a1_u01_pr11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr11"
+      ]
+    },
+    "elective_a1_u01_ex9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex9"
+      ]
+    },
+    "elective_a1_u01_pr12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr12"
+      ]
+    },
+    "elective_a1_u01_ex10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex10"
+      ]
+    },
+    "elective_a1_u01_pr13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr13"
+      ]
+    },
+    "elective_a1_u01_ex11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex11"
+      ]
+    },
+    "elective_a1_u01_pr14": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr14"
+      ]
+    },
+    "elective_a1_u01_ex12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex12"
+      ]
+    },
+    "elective_a1_u01_pr15": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr15"
+      ]
+    },
+    "elective_a1_u01_ex13": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_ex13"
+      ]
+    },
+    "elective_a1_u01_pr16": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr16"
+      ]
+    },
+    "elective_a1_u01_pr17": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_pr17"
+      ]
+    },
+    "elective_a1_u01_tf1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_tf1"
+      ]
+    },
+    "elective_a1_u01_tf2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_tf2"
+      ]
+    },
+    "elective_a1_u01_tf3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_tf3"
+      ]
+    },
+    "elective_a1_u01_basic1": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic1"
+      ]
+    },
+    "elective_a1_u01_basic2": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic2"
+      ]
+    },
+    "elective_a1_u01_basic3": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic3"
+      ]
+    },
+    "elective_a1_u01_basic4": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic4"
+      ]
+    },
+    "elective_a1_u01_basic5": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic5"
+      ]
+    },
+    "elective_a1_u01_basic6": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic6"
+      ]
+    },
+    "elective_a1_u01_basic7": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic7"
+      ]
+    },
+    "elective_a1_u01_basic8": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_basic8"
+      ]
+    },
+    "elective_a1_u01_adv9": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_adv9"
+      ]
+    },
+    "elective_a1_u01_adv10": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_adv10"
+      ]
+    },
+    "elective_a1_u01_adv11": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_adv11"
+      ]
+    },
+    "elective_a1_u01_adv12": {
+      "handler": "build_source",
+      "payload_adapter": "domain.adapt_source",
+      "checker_keys": [
+        "elective_a1_u01_verified_answer_checker"
+      ],
+      "supported_answer_types": [
+        "multi_part"
+      ],
+      "supported_presentation_modes": [
+        "multi_part"
+      ],
+      "provided_capabilities": [
+        "elective_a1_u01_adv12"
+      ]
+    }
+  },
+  "smoke_cases": {
+    "elective_a1_u01_ex1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102122,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102122,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_pr1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102124,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102124,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_pr2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102125,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102125,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_ex2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102123,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102123,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_pr3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102126,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102126,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_ex3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102130,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102130,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_pr4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102134,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102134,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_ex4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102131,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102131,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_pr5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102135,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102135,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_ex5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102132,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102132,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_pr6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102136,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102136,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_ex6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102133,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102133,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_pr7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102137,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102137,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_pr8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102147,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102147,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_ex7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102142,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102142,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_pr9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102148,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102148,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_pr10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102149,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102149,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_ex8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102143,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102143,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_pr11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102150,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102150,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_ex9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102144,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102144,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_pr12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102151,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102151,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_ex10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102145,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102145,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_pr13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102152,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102152,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_ex11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102146,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102146,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_pr14": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102153,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102153,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_ex12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102161,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102161,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      }
+    ],
+    "elective_a1_u01_pr15": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102163,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102163,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      }
+    ],
+    "elective_a1_u01_ex13": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102162,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102162,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      }
+    ],
+    "elective_a1_u01_pr16": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102164,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102164,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      }
+    ],
+    "elective_a1_u01_pr17": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102165,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102165,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      }
+    ],
+    "elective_a1_u01_tf1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102127,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102127,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_tf2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102128,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102128,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_tf3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102154,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102154,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_basic1": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102129,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102129,
+          "skill_id": "gh_LimitOfInfiniteSequences"
+        }
+      }
+    ],
+    "elective_a1_u01_basic2": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102138,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102138,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_basic3": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102139,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102139,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_basic4": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102140,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102140,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_basic5": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102155,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102155,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_basic6": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102156,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102156,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_basic7": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102157,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102157,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_basic8": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102158,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102158,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_adv9": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102141,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102141,
+          "skill_id": "gh_OperationalPropertiesOfSequenceLimits"
+        }
+      }
+    ],
+    "elective_a1_u01_adv10": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102159,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102159,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_adv11": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102160,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102160,
+          "skill_id": "gh_InfiniteGeometricSeriesAndRepeatingDecimals"
+        }
+      }
+    ],
+    "elective_a1_u01_adv12": [
+      {
+        "seed": 0,
+        "constraints": {
+          "source_id": 2102166,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      },
+      {
+        "seed": 7,
+        "constraints": {
+          "source_id": 2102166,
+          "skill_id": "gh_SqueezeTheorem"
+        }
+      }
+    ]
+  },
+  "capabilities": [
+    "elective_a1_u01_ex1",
+    "elective_a1_u01_pr1",
+    "elective_a1_u01_pr2",
+    "elective_a1_u01_ex2",
+    "elective_a1_u01_pr3",
+    "elective_a1_u01_ex3",
+    "elective_a1_u01_pr4",
+    "elective_a1_u01_ex4",
+    "elective_a1_u01_pr5",
+    "elective_a1_u01_ex5",
+    "elective_a1_u01_pr6",
+    "elective_a1_u01_ex6",
+    "elective_a1_u01_pr7",
+    "elective_a1_u01_pr8",
+    "elective_a1_u01_ex7",
+    "elective_a1_u01_pr9",
+    "elective_a1_u01_pr10",
+    "elective_a1_u01_ex8",
+    "elective_a1_u01_pr11",
+    "elective_a1_u01_ex9",
+    "elective_a1_u01_pr12",
+    "elective_a1_u01_ex10",
+    "elective_a1_u01_pr13",
+    "elective_a1_u01_ex11",
+    "elective_a1_u01_pr14",
+    "elective_a1_u01_ex12",
+    "elective_a1_u01_pr15",
+    "elective_a1_u01_ex13",
+    "elective_a1_u01_pr16",
+    "elective_a1_u01_pr17",
+    "elective_a1_u01_tf1",
+    "elective_a1_u01_tf2",
+    "elective_a1_u01_tf3",
+    "elective_a1_u01_basic1",
+    "elective_a1_u01_basic2",
+    "elective_a1_u01_basic3",
+    "elective_a1_u01_basic4",
+    "elective_a1_u01_basic5",
+    "elective_a1_u01_basic6",
+    "elective_a1_u01_basic7",
+    "elective_a1_u01_basic8",
+    "elective_a1_u01_adv9",
+    "elective_a1_u01_adv10",
+    "elective_a1_u01_adv11",
+    "elective_a1_u01_adv12"
+  ],
+  "skill_bindings": {
+    "gh_LimitOfInfiniteSequences": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u01_ex1",
+        "elective_a1_u01_pr1",
+        "elective_a1_u01_pr2",
+        "elective_a1_u01_ex2",
+        "elective_a1_u01_pr3",
+        "elective_a1_u01_tf1",
+        "elective_a1_u01_tf2",
+        "elective_a1_u01_basic1"
+      ]
+    },
+    "gh_OperationalPropertiesOfSequenceLimits": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u01_ex3",
+        "elective_a1_u01_pr4",
+        "elective_a1_u01_ex4",
+        "elective_a1_u01_pr5",
+        "elective_a1_u01_ex5",
+        "elective_a1_u01_pr6",
+        "elective_a1_u01_ex6",
+        "elective_a1_u01_pr7",
+        "elective_a1_u01_basic2",
+        "elective_a1_u01_basic3",
+        "elective_a1_u01_basic4",
+        "elective_a1_u01_adv9"
+      ]
+    },
+    "gh_InfiniteGeometricSeriesAndRepeatingDecimals": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u01_pr8",
+        "elective_a1_u01_ex7",
+        "elective_a1_u01_pr9",
+        "elective_a1_u01_pr10",
+        "elective_a1_u01_ex8",
+        "elective_a1_u01_pr11",
+        "elective_a1_u01_ex9",
+        "elective_a1_u01_pr12",
+        "elective_a1_u01_ex10",
+        "elective_a1_u01_pr13",
+        "elective_a1_u01_ex11",
+        "elective_a1_u01_pr14",
+        "elective_a1_u01_tf3",
+        "elective_a1_u01_basic5",
+        "elective_a1_u01_basic6",
+        "elective_a1_u01_basic7",
+        "elective_a1_u01_basic8",
+        "elective_a1_u01_adv10",
+        "elective_a1_u01_adv11"
+      ]
+    },
+    "gh_SqueezeTheorem": {
+      "default_curriculum_profile": "general_high",
+      "allowed_operations": [
+        "elective_a1_u01_ex12",
+        "elective_a1_u01_pr15",
+        "elective_a1_u01_ex13",
+        "elective_a1_u01_pr16",
+        "elective_a1_u01_pr17",
+        "elective_a1_u01_adv12"
+      ]
+    }
+  }
+}

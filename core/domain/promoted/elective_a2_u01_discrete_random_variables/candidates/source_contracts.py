@@ -99,6 +99,8 @@ def draw(key,seed):
         n=5+a+b; ranks=['K','Q','J','A'];rank=ranks[b]
         text=f'從 52 張撲克牌中隨機抽出 {n} 張牌。令 X 表示抽到點數「{rank}」的張數。\n(1) 寫出 X 所有可能取值。\n(2) 描述 X=1 所表示的事件。'
         aliases=[p+rank for p in ['恰好一張','恰好1張','只有一張','只抽到一張','抽到一張','抽到1張','取到一張','取到1張','一張','1張','恰有一張','恰有1張','只有1張','抽出一張']]+[f'恰好一張是{rank}',f'僅一張是{rank}',f'抽到的牌中只有一張{rank}',f'恰好一張{rank}其餘都不是{rank}',f'恰好一張是{rank}其餘{n-1}張都不是{rank}']
+        # Exact, rank-specific descriptions only; never accept a different rank or count.
+        aliases += [prefix+count+'張'+middle+rank for prefix in ('恰好','只有','僅','正好','恰有','剛好','只','只抽到','抽到','取到','抽出','取出','恰好抽到','只有抽到') for count in ('1','一') for middle in ('','是','點數為','點數是','點數','牌是','牌為')]
         return result(text,[support(range(5)),event('event','(2) 事件描述',f'恰好一張{rank}',aliases)],H_SUPPORT,f'同點數只有四張；X 可為0,1,2,3,4，X=1 表示恰好一張是 {rank}。')
     if key in ('ex2','pr2'):
         n=(3 if key=='ex2' else 4)+a
@@ -205,7 +207,10 @@ def draw(key,seed):
         return result(f'袋中有 {low} 元、{hi} 元代幣各2枚，等可能任取2枚。令 X 為總金額，求期望值與標準差。',momentparts(d,'es'),H_MOM,ms(d))
     if key=='basic7':
         # Same finite stopping model; non-original variants use ordinary trial context.
-        n=3+b;p=R(2+a,3+a+b);d={k:(1-p)**(k-1)*p for k in range(1,n)}; d[n]=(1-p)**(n-1)
+        # Keep the same truncated geometric model and 20 distinct cases,
+        # but avoid unwieldy probabilities and 9+ digit squared denominators.
+        n=3+b;p=(R(2,3),R(1,2),R(1,3),R(1,4),R(3,4))[a]
+        d={k:(1-p)**(k-1)*p for k in range(1,n)}; d[n]=(1-p)**(n-1)
         text=f'某遊戲最多進行 {n} 次獨立試驗，每次成功機率為 '+math(lx(p))+'。第一次成功即停止，否則做到次數用盡。令 X 為實際試驗次數，求期望值、變異數、標準差。'
         return result(text,momentparts(d,'evs'),H_MOM,ms(d))
     if key=='basic8':

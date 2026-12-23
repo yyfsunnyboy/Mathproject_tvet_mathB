@@ -4838,8 +4838,8 @@
       }
     },
     "general_high.elective_a1_differentiation": {
-      "approved_by": "admin",
-      "bundle_sha256": "32f585e8118113f08d177c0fd6ae89b1c15907955aac20ae40980967e29f6b53",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "bebe75e00412e04f18aab7a66ebb416406c6d93100c019b94baee6db83a62047",
       "capabilities": [
         "elective_a1_u03_adv12",
         "elective_a1_u03_adv13",
@@ -6010,7 +6010,7 @@
         "candidates/__init__.py": "b4506006fb052db46e7f1fce3df5995ca8be977e632aa2920b49ae65d7b9874d",
         "candidates/binding.py": "b30f6032c872dc89355cdc5ef70c2e0b8d447ee7336cb1213faba7962d7dac14",
         "candidates/checkers.py": "e1f6a618d11c37a2717a30e4a85d772151ce4adbc8d922a6f42b96ff60954183",
-        "candidates/source_contracts.py": "49432d10337130bc26fffe5bb81747e432d36b67809dcffc214af6fa608bae04",
+        "candidates/source_contracts.py": "b84fd5764d7ccffdb1eb2ac012f3f817d93e46cd4bf00a9eda88120af0c9eee7",
         "domain.py": "82bf933dcef0fbc3ae4ef1d8259feba203ae69086f61166b4566bf1f38908bdf",
         "figures/2102231-1.png": "0d1e0d42bb69e592e79c9f6e773048c3c1648daecb34e1c99b710b1df2664475",
         "figures/2102278-1.png": "b664a59c5b5531185b0ba6b4556d37a503d29ff64bf5bb2c10c4730116d17db1",
@@ -6026,8 +6026,8 @@
       "package_import": "core.domain.promoted.elective_a1_u03_differentiation",
       "package_name": "elective_a1_u03_differentiation",
       "proposal_id": "elective_a1_u03_differentiation",
-      "proposal_revision": "393220abe0ef39bb4f7105cc4292b4d425fcdf0b618b767c3c34e956618dbbdf",
-      "registry_revision": "promoted-32f585e81181",
+      "proposal_revision": "7a8a0b93f963c09bd81f2dab1dde89216e49b8b159ae6a0327b7f094a8ab0cac",
+      "registry_revision": "promoted-bebe75e00412",
       "skill_bindings": {
         "gh_ApplicationsOfDerivatives": {
           "allowed_operations": [
@@ -6113,8 +6113,8 @@
       }
     },
     "general_high.elective_a1_function_limits": {
-      "approved_by": "admin",
-      "bundle_sha256": "4f0e9416d3de48ddd809b8637098cd4042c19e5c4aa07624ea96e786cadf33b1",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "31ebe7ddef2e9a0ac398ad3a5466dc46636142729c991dea24a0733aa0a49c3f",
       "capabilities": [
         "elective_a1_u02_adv13",
         "elective_a1_u02_adv14",
@@ -7171,7 +7171,7 @@
         "candidates/__init__.py": "49477d529c1410b3440709c0fa6e9d90c1c80f9df4b5474a86b8e3b5a55963fc",
         "candidates/binding.py": "4b7500c38335edffc21092d616107441f6526bf55a8207ccdd20ecf291fb517e",
         "candidates/checkers.py": "0d13bdbf4d136df9f626edf61c22b6558edbe106380100d7a2b299f7ecf4b39e",
-        "candidates/source_contracts.py": "38521413d9896b5a262ef9fde548d6adb8d8d548d8c610d48a06ed4dfac3ecbe",
+        "candidates/source_contracts.py": "c71260c0369cd3811a698a861870b6346f3194beb1caee2846cebd101ba6ce76",
         "domain.py": "3452934c0d6acd6cecab46c4cb49fa4638d6674286a45599c201ff8c83018339",
         "figures/2102176-1.png": "37975f32ef238ec6c7a259c48e4f688a66a2e728dc21646386cd3934e21a0fcc",
         "figures/2102194-1.png": "267f5ec67f4ebec720e44f3eb59a51bd99181d4eb5ec3701106795ff4f653bec",
@@ -7189,8 +7189,8 @@
       "package_import": "core.domain.promoted.elective_a1_u02_function_limits",
       "package_name": "elective_a1_u02_function_limits",
       "proposal_id": "elective_a1_u02_function_limits",
-      "proposal_revision": "dda0d47e804dc1d63739198b4a69f8bc55a11c65825c95b8d2f0e851ac7832e3",
-      "registry_revision": "promoted-4f0e9416d3de",
+      "proposal_revision": "0d0aa3952466da6431a3dd1bceff93161de907f464b249865a9cc2b4a1116325",
+      "registry_revision": "promoted-31ebe7ddef2e",
       "skill_bindings": {
         "gh_ContinuousFunctions": {
           "allowed_operations": [
@@ -7275,8 +7275,8 @@
       }
     },
     "general_high.elective_a1_function_properties": {
-      "approved_by": "admin",
-      "bundle_sha256": "25d45c3b008b03636a57e768855368516f264e573c059ec6e2a5f85ae0706663",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "226a85e40f9b63c4f306eeb057d6c116bc8c14dca55db353a756d0b0640fa277",
       "capabilities": [
         "elective_a1_u04_adv11",
         "elective_a1_u04_adv12",
@@ -7990,8 +7990,8 @@
         "__init__.py": "f9d1bb65e2e3bf01a3ec1cc12b7ef39bdb6c44fd41ac6eab16222e01364d7eb4",
         "candidates/__init__.py": "c88372d46c697c4028f18844ef9ab5fff143d26559c4e565943a8002ca09d11f",
         "candidates/binding.py": "88d4b45ea9dd2cb0b57dd00c69fda5fb52d520902730141bc157f0128e7075e2",
-        "candidates/checkers.py": "96d8c90bde1c6b1ad4d6741a1827798a24f35fcb0aa9a8c1c6011e7f0558a648",
-        "candidates/source_contracts.py": "92f579bb0d337a6ad2637819df82b0d860a75968a6df45e340b65732f9d66e3c",
+        "candidates/checkers.py": "b394f987e5f1fe09987655e982ab0548d987f31ab62d1f6270ebbf0421c6b4cb",
+        "candidates/source_contracts.py": "36679507393e142783fe69c402a4aa29165fc7387bcf63c90f34b24a2b5aa97a",
         "domain.py": "c972bc73976d1c28ee4465d635c34030741486243f9f9f75069eb556d0f5eb92",
         "figures/2102311-1.png": "53c7afb6442eb5e8c1a4377dea43ed9e6f3f3e4f912f5a96f4bb10268de8aaea",
         "figures/2102325-1.png": "508f770f19532b99c97f5c9772405dd5a744c56d03a6e21c9a12ffc1c28ef24a",
@@ -8010,8 +8010,8 @@
       "package_import": "core.domain.promoted.elective_a1_u04_function_properties",
       "package_name": "elective_a1_u04_function_properties",
       "proposal_id": "elective_a1_u04_function_properties",
-      "proposal_revision": "dcddf1afb6f48ed3001b61fa2009b38f9a7df2b85ca979a2f051962d73d08fd9",
-      "registry_revision": "promoted-25d45c3b008b",
+      "proposal_revision": "b6cc46fa7f2ac3bc04bcf25b7725980046c3ccf508306f24db31c35614dec497",
+      "registry_revision": "promoted-226a85e40f9b",
       "skill_bindings": {
         "gh_ConcavityAndInflectionPointsOfFunctionGraphs": {
           "allowed_operations": [
@@ -8078,8 +8078,8 @@
       }
     },
     "general_high.elective_a1_integral_applications": {
-      "approved_by": "admin",
-      "bundle_sha256": "6f18ed762704340ad0e20d4ac371e67f489fb5b96b1bf41a143286b5a16a2753",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "4db7c0161fefa5f9fec1206da2a6a1a506a1e39921265e911da19e5e32d35b7e",
       "capabilities": [
         "elective_a1_u06_adv10",
         "elective_a1_u06_adv11",
@@ -8642,7 +8642,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "cb1c25ea87b7e5ee5ce668c95cd11da3b79a0ae7128ec95bdf036a44a5a64f43",
         "candidates/checkers.py": "ce112b8e8cce065830aa8a64bb0f7c42a0993007e15e64cebf322e80b5a01d05",
-        "candidates/source_contracts.py": "649608586e8b6222c7f8b66b0e4f2e51f6e1044cbd7ed01ddcbdc2e95d34d0ef",
+        "candidates/source_contracts.py": "c00ae8a81841cd9575dfb75eb67fe914cbd336cf5d9bc4c559d7f335a520e9cf",
         "domain.py": "7eee2913c2c61bc0981814a00be79edbf5e82851e797496d9a59f140fcff296a",
         "figures/2102393-1.png": "80894a774341a9a1e2412cee64ef74893740c73f86b3b0f426d8f761c972b0d7",
         "figures/2102397-1.png": "8ccb1890e4352b6225407223f5b0acdc4dd6807ebff1f2181b2f099d676247ce",
@@ -8669,8 +8669,8 @@
       "package_import": "core.domain.promoted.elective_a1_u06_integral_applications",
       "package_name": "elective_a1_u06_integral_applications",
       "proposal_id": "elective_a1_u06_integral_applications",
-      "proposal_revision": "9ed5115abd7a095023837816a900c476e54d6af1c38ca367c258c8fd2b8f2967",
-      "registry_revision": "promoted-6f18ed762704",
+      "proposal_revision": "f5b39e4d710ee724e98a02bf975bb70c85d023d99e8dcb58d54903b78d16f63b",
+      "registry_revision": "promoted-4db7c0161fef",
       "skill_bindings": {
         "gh_AreaBetweenCurves": {
           "allowed_operations": [
@@ -8714,8 +8714,8 @@
       }
     },
     "general_high.elective_a1_integration": {
-      "approved_by": "admin",
-      "bundle_sha256": "cd6171bd3d07ace2f88def7529eaa802978628a85504ca8a9b1dfc1e722c21b7",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "d5768e386fae251f05ef936b90acdfa37400f130b194771f35f631273f51859f",
       "capabilities": [
         "elective_a1_u05_absolute_single_integral",
         "elective_a1_u05_absolute_sum_integral",
@@ -9582,7 +9582,7 @@
         "candidates/__init__.py": "d2155a6371c7d9fcb2577550cef92cbe43820955b9948df5f26eca5dee279f62",
         "candidates/binding.py": "c9de0a2bcc63e9b3b9b94be487025f0f0e0486f9a0fcbacadca8b7240f89bf5e",
         "candidates/checkers.py": "1c3b367c84913a80f88d54ac246d74aa2907f322ff70ac9976a710cdcc77a692",
-        "candidates/source_contracts.py": "d4f9a33c3a609611c813b9a0d6dd9250fa3e706fcc7950ba6332b346b867f201",
+        "candidates/source_contracts.py": "f536da624ed5ffd8a93c235dc016f1a724bcc89786b29ef30419ad03216a131d",
         "domain.py": "01b5ab7dfb451dbc2752493eafebeb5d57e0f5aeb67b858aeb3fd015c8f3a13b",
         "figures/2102364-1.png": "1d69cd0a65043ab189df63c499af749c3d274a665c1839766bf3aeac3bddc876",
         "figures/2102366-1.png": "fc02958a5405923abb4b8cbad9a1d34acc91d685f8c0effdc4c8797adcd2453a",
@@ -9601,8 +9601,8 @@
       "package_import": "core.domain.promoted.elective_a1_u05_integration",
       "package_name": "elective_a1_u05_integration",
       "proposal_id": "elective_a1_u05_integration",
-      "proposal_revision": "2ff90859a872e9c7950f04396c10130600232357f5bb6e2341b88280458d0afa",
-      "registry_revision": "promoted-cd6171bd3d07",
+      "proposal_revision": "6289adf0866971ef634ae974f4b24098f3db3e55e78a2869c37434fe4d6a8128",
+      "registry_revision": "promoted-d5768e386fae",
       "skill_bindings": {
         "gh_AntiderivativeOfPolynomialFunctions": {
           "allowed_operations": [
@@ -9682,8 +9682,8 @@
       }
     },
     "general_high.elective_a1_sequence_limits": {
-      "approved_by": "admin",
-      "bundle_sha256": "61da6f55ec90be9166a29201ff177bd2fffef62bf6f51a397008156f8db301d7",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "6d13a7b8ff095d7a3c5e6188b0868f110600b23be4043e9937857e9e4b08908f",
       "capabilities": [
         "elective_a1_u01_adv10",
         "elective_a1_u01_adv11",
@@ -10550,7 +10550,7 @@
         "candidates/__init__.py": "d86646796affbfe9c7d0414690a8d441b1a51db9ca9f8825d5efbe6d918f8f2d",
         "candidates/binding.py": "3b6283faf45fdaa32fdc7b1577c51e9f9c71fc6e19d78c5349b2dcf9068f35e9",
         "candidates/checkers.py": "b3d1a851d3fcf3cb476558af4a00e2e82e3eb93a5e9aa2381ae9e6927ac2fc64",
-        "candidates/reference_solutions.py": "cfca7235c75df239603b3995444a2d89bd236b3535175a601c35c60bf41c1bfb",
+        "candidates/reference_solutions.py": "8feda95825d65385867b92152a4490cff6fc11df2e07442c345f7bb6d1f18d8c",
         "candidates/source_contracts.py": "fb4202a4163085299ddab720786d5c9435576ae8b7ae7b11f71d3bd9678dbc2a",
         "domain.py": "193d1795cd6f31a3198374439496c48473ac37558ec3acc2d442295843fe028b",
         "figures/2102122-solution.png": "e993c93bac7af210f46104eecf7f9d8359bd8e6253f9a45a38f3db2418ca4614",
@@ -10566,8 +10566,8 @@
       "package_import": "core.domain.promoted.elective_a1_u01_sequence_limits",
       "package_name": "elective_a1_u01_sequence_limits",
       "proposal_id": "elective_a1_u01_sequence_limits",
-      "proposal_revision": "8dbd5ef994d3480411e66219a51cfbe317d06d89a2c7d285861337e8466ba7f5",
-      "registry_revision": "promoted-61da6f55ec90",
+      "proposal_revision": "354ba952f96eb1fc73a72f1db0cbda333ac0e651c3c2891fac6b9497f982aa78",
+      "registry_revision": "promoted-6d13a7b8ff09",
       "skill_bindings": {
         "gh_InfiniteGeometricSeriesAndRepeatingDecimals": {
           "allowed_operations": [
@@ -10637,8 +10637,8 @@
       }
     },
     "general_high.elective_a2_binomial_geometric": {
-      "approved_by": "admin",
-      "bundle_sha256": "93a7de972d7e671fa297b863078400932f7edb16c63555a7f4b14ff385091dfa",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "38729de8cb4cd429c2999ad21939d9bdabac3393d5ce4db13bf789c630c43b92",
       "capabilities": [
         "elective_a2_u02_adv10",
         "elective_a2_u02_adv11",
@@ -11239,7 +11239,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "ebf9ada8d2565c2fabe54c8ae412fbccbcbb1208d9007c1b0728567874d397ff",
         "candidates/checkers.py": "0d161ae1d2d3f14bbd7f467e84ebde48c12df120939f4eba9df4165d13d2a5eb",
-        "candidates/source_contracts.py": "88e925bdebb55957e302bfa9d0a86c04a70760ecf569821d34147a7fdc0bb82c",
+        "candidates/source_contracts.py": "cc98f2551b2b639d1c3e2b94ed697d1cd29e4d78d9f4a2f91e04a19d83b725c5",
         "domain.py": "93e1ff4d2167d00ff5a49b32352ea2b1b9e57d944e3de851a872852697bb08ce",
         "figures/2102458-1.png": "fcf898467b65dd5507d59b02a227611286d74cb3e45efe36cf62e3aef54cbd11",
         "figures/2102466-1.png": "229a2956015303cf896bf7ee7bfe5db318c0b566255672466ad839f822ae452b",
@@ -11251,8 +11251,8 @@
       "package_import": "core.domain.promoted.elective_a2_u02_binomial_geometric",
       "package_name": "elective_a2_u02_binomial_geometric",
       "proposal_id": "elective_a2_u02_binomial_geometric",
-      "proposal_revision": "0b0b6717b7d570bbb2172e0809b03a95411dc4aaa1e8b069cfc4e221a6df7ef9",
-      "registry_revision": "promoted-93a7de972d7e",
+      "proposal_revision": "a1286d58b6ffe944771e8b207e01193df6f1a41dfb42be85a7eab887a37f3f71",
+      "registry_revision": "promoted-38729de8cb4c",
       "skill_bindings": {
         "gh_BinomialDistribution": {
           "allowed_operations": [
@@ -12232,8 +12232,8 @@
       }
     },
     "general_high.elective_a2_complex_polynomial_roots": {
-      "approved_by": "admin",
-      "bundle_sha256": "3fbc06522ecf531d3ed10268fe2c995010e3019e952cf51fdd7492ab8eec49d0",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "b084de5fbc2a5506cdf173bec8749965064ebf5917621774887585ecb44848ba",
       "capabilities": [
         "elective_a2_u03_adv12",
         "elective_a2_u03_adv13",
@@ -13137,8 +13137,8 @@
         "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "646554b91bed164cda8c2db0dac253390b7dcffcc144a80bdb23ff497cb8a453",
-        "candidates/checkers.py": "ea3c358e62853cee12ca64018996ae4206daef906517854f1bce372890ec3a6b",
-        "candidates/source_contracts.py": "b297814a0717ea8421c4b33397ea09420aea78b41cad6f364afa5de3cb8dc8bd",
+        "candidates/checkers.py": "ac9b81562e419cd24c05aa1f76caa9ef98930dcc8e427a95b3fbe77826820d23",
+        "candidates/source_contracts.py": "e990d666d0dd38f729a04c181843ab67edc14ca8653eef2d1c33b16582cd0963",
         "domain.py": "0729a39067f9efffb5f273c35bfe23e42a3c70d28512d14eab7a8d0aa2964861",
         "verified-stage1.json": "1ffbf63a5f6cee8434039c539965bcdf31d83a775a11d47eae70e31300a77a6d",
         "verified_source_pins.json": "e73aa97aac8529d4059a16cad5a57a0907f5ba3d9dcdc7e974341dc95e690bf2"
@@ -13146,8 +13146,8 @@
       "package_import": "core.domain.promoted.elective_a2_u03_complex_polynomial_roots",
       "package_name": "elective_a2_u03_complex_polynomial_roots",
       "proposal_id": "elective_a2_u03_complex_polynomial_roots",
-      "proposal_revision": "7c05ee978336339785519181cdaa471c14689f6177cf6ccfe295afd8d67971c2",
-      "registry_revision": "promoted-3fbc06522ecf",
+      "proposal_revision": "1ef2722121c3e4444cbf98ee6d506e4f51757fc9869fc7e91334ce956ca84d21",
+      "registry_revision": "promoted-b084de5fbc2a",
       "skill_bindings": {
         "gh_ComplexNumbers": {
           "allowed_operations": [
@@ -13224,8 +13224,8 @@
       }
     },
     "general_high.elective_a2_discrete_random_variables": {
-      "approved_by": "admin",
-      "bundle_sha256": "7a39a025abefdec4b0735265a21a39bee5252e84a36e2d7ecadd2924506870ef",
+      "approved_by": "admin (delegated QA release authorization)",
+      "bundle_sha256": "625abc7916be1baa6eca8931ae58bc524ecdeea58ce38da1af530647594cf5a1",
       "capabilities": [
         "elective_a2_u01_absolute_difference_distribution",
         "elective_a2_u01_adv10",
@@ -13788,7 +13788,7 @@
         "candidates/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "candidates/binding.py": "b8f1954f4cc02cfa241600f1b35b40d6aa016ff15c933c82142aab6a2179ab5e",
         "candidates/checkers.py": "04e9339cb6ba98af1f2c04d7f2d69e07660dba7bcecf039afe06722801ae56df",
-        "candidates/source_contracts.py": "b8c551ce4461836cae15f4c7d7ae2871d3f78baee53bb708cf66947d2fde5f34",
+        "candidates/source_contracts.py": "ce8d63f3ecb7cb9be1a9b1670912d8c4c19167f76738e1e1171af238791fffbc",
         "domain.py": "658a4926e1624283869be0f8b3d1cf8162d4e579aadf8d335031c2cc94132495",
         "verified-stage1.json": "12ef4522499a4f4de41a178fe6e4102ef68aeceaea547326c5eababeb37c4aac",
         "verified_source_pins.json": "68b7eb3d16f1a9b504525b82878685ce1198692bd2ba133a44764a6dbef8aacf"
@@ -13796,8 +13796,8 @@
       "package_import": "core.domain.promoted.elective_a2_u01_discrete_random_variables",
       "package_name": "elective_a2_u01_discrete_random_variables",
       "proposal_id": "elective_a2_u01_discrete_random_variables",
-      "proposal_revision": "8d68bc9bc578523ed48fb35498784bdb63fe0a63bf54bae75c164cba2516cd79",
-      "registry_revision": "promoted-7a39a025abef",
+      "proposal_revision": "417c837cacd036504ac4c15f50894263a1098d86eaf3b4307df28477d3d6f2d4",
+      "registry_revision": "promoted-625abc7916be",
       "skill_bindings": {
         "gh_DiscreteRandomVariables": {
           "allowed_operations": [

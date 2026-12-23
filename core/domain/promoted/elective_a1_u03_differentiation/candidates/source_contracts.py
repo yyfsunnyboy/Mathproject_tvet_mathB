@@ -1437,7 +1437,7 @@ def gen_adv13(rng, source, original):
         fv = nonzero(rng, -4, 4)
         dfv = rng.randint(-4, 4)
         x0 = nonzero(rng, -3, 3)
-    value = derivative(inner).subs(X, x0) * fv + inner.subs(X, x0) * dfv - derivative(lin).subs(X, x0)
+    value = derivative(inner).subs(X, x0) * fv + inner.subs(X, x0) * dfv + derivative(lin).subs(X, x0)
     text = None if original else ("已知多項式 \\(f\\left(x\\right)\\) 滿足 \\(f\\left(" + str(x0) + "\\right)=" + str(fv) + ",\\ f'\\left(" + str(x0)
                                   + "\\right)=" + str(dfv) + ",\\ g\\left(x\\right)=\\left(" + pm(inner) + "\\right)f\\left(x\\right)" + signed(lin.coeff(X, 1))
                                   + "x\\)，求 \\(g'\\left(" + str(x0) + "\\right)\\) 的值。")
@@ -1602,6 +1602,7 @@ def _build(source, seed=0):
     text, parts, hints, solution = GENERATORS[key](rng, source, original)
     if original or text is None:
         text = str(source.get("problem_text") or "")
+        text = re.sub(r"\\mathop\s*\{\s*lim\s*\}\s*\\limits", r"\\lim\\limits", text)
         if key in TEXTBOOK_SOLUTION_KEYS and source.get("detailed_solution"):
             imported = re.sub(r"[ \t]*\t[ \t]*", " ", str(source["detailed_solution"]).strip())
             solution = imported + "\n\n參考答案：\n" + solution

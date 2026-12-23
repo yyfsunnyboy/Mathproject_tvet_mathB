@@ -617,6 +617,11 @@ def check_function(value, expected):
 
 def _complex_parse(value):
     text=str(value).strip().replace(r'\mathrm{i}','i').replace(r'\text{i}','i').replace('ⅈ','i')
+    # MathLive/keyboard may emit a single-token unbraced radical;
+    # accept exactly that token, not an ambiguous multi-digit bare radical.
+    text=re.sub(r'\\sqrt\s*([0-9])(?![0-9])', lambda m: r'\sqrt{'+m[1]+'}', text)
+    if re.search(r'\\sqrt\s*[0-9]{2,}', text):
+        raise ParseError('multi-digit radicals require braces')
     text=re.sub(r'^\s*(?:x|z)\s*=\s*','',text)
     v=parse_expression(text)
     if v.free_symbols or v.has(sp.oo,sp.zoo,sp.nan) or v.is_finite is not True:

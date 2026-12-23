@@ -134,12 +134,12 @@ def draw(key,seed):
         third=(-3*q if key=='ex11' else q if key=='pr13' else 6*q)
         f=sp.expand(((X-r)**2+im**2)*(X-third));a=r;b=im if key=='ex11' else -im;c=f.coeff(X,1);d=f.subs(X,0)
         if key=='ex11':
-            text='已知 '+math(f'a-{q}i')+' 與 '+math(f'{r}+bi')+'（a、b 為實數且 b≠0）為 '+math(poly(f-c*X-d)+'+cx+d=0')+' 的兩根。\n(1) 求 a、b；(2) 求 c、d；(3) 求所有根。'
+            text='已知 '+math(f'a-{q}i')+' 與 '+math(f'{r}+bi')+'（a、b 為實數且 b≠0）為實係數三次方程式 '+math(poly(f-c*X-d)+'+cx+d=0')+' 的兩根。\n(1) 求 a、b；(2) 求 c、d；(3) 求所有根。'
             ps=pair(a,b,'(1) ')+[part('c','(2) c',c),part('d','(2) d',d),roots([r+im*I,r-im*I,third],'roots','(3) 所有根')]
         elif key=='pr13':
-            text='已知 '+math(f'a-{q}i')+' 與 '+math(f'{r}-bi')+'（a、b 為實數且 b≠0）為 '+math(poly(f-d)+'+k=0')+' 的兩根，求所有根。';ps=[roots([r+im*I,r-im*I,third])]
+            text='已知 '+math(f'a-{q}i')+' 與 '+math(f'{r}-bi')+'（a、b 為實數且 b≠0）為實係數三次方程式 '+math(poly(f-d)+'+k=0')+' 的兩根，求所有根。';ps=[roots([r+im*I,r-im*I,third])]
         else:
-            text='已知 '+math(f'a+{q}i')+' 與 '+math(f'{r}+bi')+'（a、b 為實數且 b≠0）為 '+math(poly(f-c*X-d)+'+cx+d=0')+' 的兩根，求所有根。';ps=[roots([r+im*I,r-im*I,third])]
+            text='已知 '+math(f'a+{q}i')+' 與 '+math(f'{r}+bi')+'（a、b 為實數且 b≠0）為實係數三次方程式 '+math(poly(f-c*X-d)+'+cx+d=0')+' 的兩根，求所有根。';ps=[roots([r+im*I,r-im*I,third])]
         return finish(text,ps,H_ROOT,'實係數三次式至多一對非實共軛根，因此題給兩虛根必互為共軛；根和由二次項係數決定第三根')
     if key in ('ex12','pr14','adv14'):
         z=q+q*I;w=2*q+2*q*I
@@ -194,7 +194,7 @@ def draw(key,seed):
         if n==1: text=math(f'i^{{{17+m}}}=i'); ok=(17+m)%4==1; explain='i 的冪每4項循環'
         elif n==2:text=math(r'\sqrt{'+str(-3*q)+'}\sqrt{'+str(-5*q)+'}='+('' if m%2==0 else '-')+r'\sqrt{'+str(15*q*q)+'}');ok=m%2==1;explain='兩負數平方根相乘會出現 i²=-1'
         elif n==3:
-            f=X**2+2*q*X+2*q*q;text='若 '+math(r'\alpha,\beta')+' 為 '+eq(f)+' 的兩根，則 '+math(r'\alpha+\beta='+ (r'\alpha\beta' if m%2==0 else lx(-R(1,q))+r'\alpha\beta'))+'。';ok=m%2==1;explain='根和為 −2q，根積為2q²，代入比較'
+            f=X**2+2*q*X+2*q*q;text='若 '+math(r'\alpha,\beta')+' 為 '+eq(f)+' 的兩根，則 '+math(r'\alpha+\beta='+ (r'\alpha\beta' if m%2==0 else lx(-R(1,q))+r'\alpha\beta'))+'。';ok=m%2==1;explain='根和為 '+math(lx(-2*q))+'，根積為 '+math(lx(2*q*q))+'，代入比較'
         elif n==4:
             z=2*q+q*I;w=-2*q+q*I if m%2==0 else 2*q-q*I;text='若實係數多項式方程式有一根為 '+math(lx(z))+'，則必有另一根為 '+math(lx(w))+'。';ok=m%2==1;explain='非實根的共軛必是根；不能只變實部符號'
         else:text='若實係數多項式 '+math(f'f({q})f({q+1})<0')+'，則 '+math('f(x)=0')+' 在區間 '+math(f'({q},{q+1})')+' 內'+('恰有一' if m%2==0 else '至少有一')+'實根。';ok=m%2==1;explain='勘根定理保證至少一根，不保證唯一'

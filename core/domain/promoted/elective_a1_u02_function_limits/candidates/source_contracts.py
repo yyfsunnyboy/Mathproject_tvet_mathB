@@ -1636,12 +1636,15 @@ def _build(source, seed=0):
     text, parts, hints, solution = GENERATORS[key](rng, source, original)
     if original or text is None:
         text = original_text(source)
+        # MathType imported a variable-like italic lim; normalize its operator display.
+        text = re.sub(r"\\mathop\s*\{\s*lim\s*\}\s*\\limits", r"\\lim\\limits", text)
         if key in {"ex1", "ex2", "ex6", "ex7", "ex8", "ex9", "ex15", "ex16", "ex17"} and source.get("detailed_solution"):
             imported = re.sub(r"[ \t]*\t[ \t]*", " ", str(source["detailed_solution"]).strip())
             solution = imported + "\n\n參考答案：\n" + solution
     else:
         text = clean_variant_text(text)
     solution = solution.replace("\t", " ")
+    solution = re.sub(r"\+\s*-(?=\d)", "-", solution)
     if key in DRAWING_KEYS and key not in DRAWING_ONLY_KEYS:
         instruction = "作圖部分請在手寫區完成，並查看參考解法自行比對；作圖不自動評分。下方欄位只批改可判分的部分。"
     elif key in UNGRADED_KEYS:
