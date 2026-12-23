@@ -132,22 +132,19 @@ def test_simplify_path_family_runtime_accepts_keyboard_segment() -> None:
         problem_type_id="simplify_vector_path_expression",
         domain_operation="simplify_vector_path_expression",
     )
-    expected = str(payload.get("correct_answer") or payload.get("answer") or "")
+    # The current source presents the directed segment in a named, single
+    # multipart field. Exercise the real contract, not a stringified dict
+    # passed into the scalar expression checker.
+    parts = payload["answer_contract"]["parts"]
+    assert len(parts) == 1
+    field = parts[0]["key"]
+    expected = str(parts[0]["expected_answer"])
     assert expected_is_directed_segment(expected) or "overrightarrow" in expected.lower()
     match = re.search(r"\{([A-Za-z]{2})\}", expected)
-    token = match.group(1) if match else expected
-    assert check_expression_equivalence_answer(
-        token,
-        expected,
-        answer_contract=payload.get("answer_contract"),
-        payload=payload,
-    )
-    assert not check_expression_equivalence_answer(
-        token[::-1],
-        expected,
-        answer_contract=payload.get("answer_contract"),
-        payload=payload,
-    )
+    assert match
+    token = match.group(1)
+    assert grade_answer_for_current_question({field: token}, payload, "vh_vector_example").get("correct") is True
+    assert grade_answer_for_current_question({field: token[::-1]}, payload, "vh_vector_example").get("correct") is False
 
 
 def test_named_basis_accepts_plain_letter_and_vec_markup() -> None:
