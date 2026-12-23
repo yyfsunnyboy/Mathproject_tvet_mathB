@@ -105,8 +105,9 @@ def _scope(connection, volume, grade, section_code):
     return scope,skills
 
 
-def _preflight(preview,artifact,scope,skills):
-    if artifact.get("schema_version")!=1 or artifact.get("authorization")!="scratch_test_only":
+def _preflight(preview,artifact,scope,skills,target_mode="scratch"):
+    expected_authorization="scratch_test_only" if target_mode=="scratch" else "production_review_candidate"
+    if artifact.get("schema_version")!=1 or artifact.get("authorization")!=expected_authorization:
         _fail("explicit_scratch_review_required")
     reviewed=artifact.get("source_review")
     parents=preview.get("parents",[])
@@ -126,7 +127,7 @@ def _preflight(preview,artifact,scope,skills):
             item.get("source_kind")!=p["kind"] or item.get("pdf_pages")!=p["pdf_pages"] or
             item.get("word_body_scope")!=p["private_word_scope_review"]["body_range"]):
             _fail("source_pin_mismatch")
-        if item.get("manual_math_review")!="checked_against_original_word_pdf" or item.get("review_status")!="scratch_verified":
+        if item.get("manual_math_review")!="checked_against_original_word_pdf" or item.get("review_status")!=("scratch_verified" if target_mode=="scratch" else "reviewed_candidate"):
             _fail("parent_review_missing")
         if item.get("chapter_position")!=p.get("chapter_assessment_order"):
             _fail("chapter_position_mismatch")
@@ -136,7 +137,7 @@ def _preflight(preview,artifact,scope,skills):
         if len(figures)!=len(candidates):_fail("figure_count_mismatch")
         for f,c in zip(figures,candidates):
             if (f.get("pdf_page")!=c["pdf_page"] or f.get("bbox")!=c["crop_bbox"] or
-                f.get("review_status")!="scratch_verified" or not isinstance(f.get("sha256"),str)):
+                f.get("review_status")!=("scratch_verified" if target_mode=="scratch" else "reviewed_candidate") or not isinstance(f.get("sha256"),str)):
                 _fail("figure_review_mismatch")
         if p["kind"]=="pretest":
             if item.get("stage_proposal")!="prerequisite_diagnostic" or p.get("chapter_assessment_order") is not None:
@@ -261,7 +262,7 @@ def _cleanup_test_scope(connection,scope,skills,old_ids):
     return removed
 
 
-def _row_payload(p,item,scope,paragraph,assets,digest):
+def _row_payload(p,item,scope,paragraph,assets,digest,target_mode="scratch"):
     a=p["notes"]["question_anchor"];fields=item["answer_fields"]
     note={"question_anchor":a,"source_evidence":{k:v for k,v in p["notes"]["source_evidence"].items() if k not in ("word_evidence","word_structural_evidence")},
       "source_type":p["source_type"],"source_kind":p["kind"],"source_order":p["ordinal"],"publisher":"kangxuan",
@@ -269,7 +270,7 @@ def _row_payload(p,item,scope,paragraph,assets,digest):
       "stage_hint":item["stage_proposal"],"chapter_assessment_order":p.get("chapter_assessment_order"),"mastery_scope":"section",
       "reviewed_answer_contract":{"grading_mode":item["grading_proposal"],"fields":[{k:v for k,v in f.items() if k!="expected"} for f in fields]},
       "needs_image":bool(assets),"image_assets":assets,"needs_review":False,"import_confidence":1.0,
-      "junior_review_artifact_sha256":digest,"review_status":"scratch_verified","generator_status":"not_generated",
+      "junior_review_artifact_sha256":digest,"review_status":"scratch_verified" if target_mode=="scratch" else "reviewed_candidate_approved","review_target":target_mode,"generator_status":"not_generated",
       "reviewed_stem_sha256":_digest(p["student_stem"].encode()),
       # Imported source practice is nonautomatic until Gencode review.
       "auto_grade":False}
@@ -281,6 +282,26 @@ def _row_payload(p,item,scope,paragraph,assets,digest):
 
 def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,pdf,volume,grade,artifact_bytes,artifact_sha256,force_failure=False,approval_context=None):
     root,dbpath=_scratch_guard(project_root,database_path,configured_root)
+    return _reviewed_replace(root=root,dbpath=dbpath,docx=docx,pdf=pdf,volume=volume,grade=grade,artifact_bytes=artifact_bytes,artifact_sha256=artifact_sha256,force_failure=force_failure,approval_context=approval_context)
+
+
+def reviewed_replace_production(*,project_root,database_path,settings,docx,pdf,volume,grade,artifact_bytes,artifact_sha256,approval_context,signed_token,secret_key,token_max_age):
+    from itsdangerous import URLSafeTimedSerializer,BadSignature
+    from core.junior_kangxuan_target import production_guard
+    if not isinstance(approval_context,dict) or approval_context.get("mode")!="signed_production_review":_fail("signed_production_review_required")
+    try:claims=URLSafeTimedSerializer(secret_key,salt="junior-kangxuan-v3-review-v1").loads(signed_token,max_age=int(token_max_age))
+    except BadSignature:_fail("production_signature_invalid")
+    if not isinstance(claims,dict) or claims.get("actor_id")!=approval_context.get("reviewer_id") or claims.get("task_id")!=approval_context.get("task_id") or claims.get("artifact_sha256")!=artifact_sha256 or claims.get("old_scope_sha256")!=approval_context.get("old_scope_sha256") or claims.get("preview_sha256")!=approval_context.get("preview_sha256") or claims.get("policy_sha256")!=approval_context.get("policy_sha256") or _digest(signed_token.encode())!=approval_context.get("signed_token_sha256"):
+        _fail("production_signature_claim_mismatch")
+    root,dbpath,target=production_guard(project_root,database_path,**settings,actor=claims["actor_id"],scope=claims["scope"],artifact_sha256=artifact_sha256,expected_digest=claims["policy_sha256"])
+    if claims.get("target_mode")!=target["target_mode"]:_fail("production_target_mode_mismatch")
+    if _digest(Path(docx).read_bytes())!=claims.get("docx_sha256") or _digest(Path(pdf).read_bytes())!=claims.get("pdf_sha256"):_fail("production_source_changed")
+    def recheck():
+        return production_guard(root,dbpath,**settings,actor=claims["actor_id"],scope=claims["scope"],artifact_sha256=artifact_sha256,expected_digest=claims["policy_sha256"])
+    return _reviewed_replace(root=root,dbpath=dbpath,docx=docx,pdf=pdf,volume=volume,grade=grade,artifact_bytes=artifact_bytes,artifact_sha256=artifact_sha256,approval_context=approval_context,target_mode=target["target_mode"],policy_recheck=recheck)
+
+
+def _reviewed_replace(*,root,dbpath,docx,pdf,volume,grade,artifact_bytes,artifact_sha256,force_failure=False,approval_context=None,target_mode="scratch",policy_recheck=None):
     if _digest(artifact_bytes)!=artifact_sha256:_fail("artifact_digest_mismatch")
     artifact=json.loads(artifact_bytes)
     if not isinstance(artifact,dict):_fail("artifact_not_object")
@@ -288,11 +309,15 @@ def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,
     preview=inspect_pair(Path(docx),Path(pdf),volume=volume)
     if approval_context is not None and approval_context.get("preview_sha256")!=preview_fingerprint(preview):
         _fail("reviewed_preview_changed")
-    created=[];connection=sqlite3.connect(dbpath)
+    created=[];connection=sqlite3.connect(dbpath);lock=None
     try:
         connection.execute("PRAGMA foreign_keys=ON")
         scope,skills=_scope(connection,volume,int(grade),preview["section_code"])
-        formal,diagnostics=_preflight(preview,artifact,scope,skills)
+        formal,diagnostics=_preflight(preview,artifact,scope,skills,target_mode)
+        if target_mode!="scratch":
+            from core.junior_kangxuan_target import acquire_scope_lock
+            if list(scope)!=policy_recheck()[2]["policy"]["scope"]:_fail("production_actual_scope_mismatch")
+            lock=acquire_scope_lock(root,scope)
         # Explicit chapter scope is catalog authoritative, artifact exact pin.
         if artifact.get("scope")!=list(scope):_fail("review_scope_mismatch")
         # Validate figure bytes BEFORE deletion and mount by hash.
@@ -308,15 +333,15 @@ def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,
         if baseline_fk:_fail("baseline_fk_violation")
         protected_before=_protect_scope(connection,scope,skills)
         if approval_context is not None:
-            if approval_context.get("mode")!="signed_scratch_review" or approval_context.get("old_scope_sha256")!=old_scope_fingerprint(connection,scope,skills):
+            if approval_context.get("mode")!=("signed_scratch_review" if target_mode=="scratch" else "signed_production_review") or approval_context.get("old_scope_sha256")!=old_scope_fingerprint(connection,scope,skills):
                 _fail("stale_review_scope")
-            receipt={"artifact_sha256":artifact_sha256,"scope":list(scope),"approval":approval_context,
+            receipt={"artifact_sha256":artifact_sha256,"scope":list(scope),"approval":approval_context,"target_mode":target_mode,
                      "anchors":{p["notes"]["question_anchor"]["anchor_id"]:{"skill_id":item["actual_existing_skill_id"],"stem_sha256":_digest(p["student_stem"].encode())} for p,item in formal}}
             receipt_rel=f"instance/junior_review_receipts/{artifact_sha256}.json"
             prior_receipt=root/receipt_rel
             if prior_receipt.is_file():
                 prior=json.loads(prior_receipt.read_text(encoding="utf-8"))
-                if any(prior.get(k)!=receipt[k] for k in ("artifact_sha256","scope","anchors")):_fail("receipt_drift")
+                if any(prior.get(k)!=receipt[k] for k in ("artifact_sha256","scope","anchors","target_mode")):_fail("receipt_drift")
             else:_persist_bytes(root,receipt_rel,_json(receipt).encode(),created)
         columns="skill_id,source_curriculum,source_volume,source_chapter,source_section,source_description,source_paragraph,problem_text,problem_type,correct_answer,detailed_solution,notes,difficulty_level,difficulty_h"
         old=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
@@ -328,7 +353,7 @@ def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,
             current_anchors.add(n.get("question_anchor",{}).get("anchor_id"))
         wanted={p["notes"]["question_anchor"]["anchor_id"] for p,_ in formal}
         if same and len(old)==len(formal) and current_anchors==wanted:
-            expected_rows=[_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[p["notes"]["question_anchor"]["anchor_id"]],artifact_sha256) for p,item in formal]
+            expected_rows=[_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[p["notes"]["question_anchor"]["anchor_id"]],artifact_sha256,target_mode) for p,item in formal]
             actual_rows=connection.execute(f"SELECT {columns} FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
             if sorted(map(repr,actual_rows))!=sorted(map(repr,expected_rows)):_fail("existing_reviewed_row_drift")
             connection.rollback()
@@ -337,15 +362,16 @@ def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,
         if force_failure:_fail("injected_after_delete")
         for p,item in formal:
             aid=p["notes"]["question_anchor"]["anchor_id"]
-            payload=_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[aid],artifact_sha256)
+            payload=_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[aid],artifact_sha256,target_mode)
             connection.execute(f"INSERT INTO textbook_examples ({columns}) VALUES ({','.join('?' for _ in payload)})",payload)
         new=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
         observed=[json.loads(n)["question_anchor"]["anchor_id"] for _,n in new]
         if len(new)!=len(formal) or set(observed)!=wanted or len(set(observed))!=len(observed):_fail("replacement_anchor_count")
         if _protect_scope(connection,scope,skills)!=protected_before:_fail("protected_scope_changed")
         if connection.execute("PRAGMA foreign_key_check").fetchall():_fail("foreign_key_violation")
+        if policy_recheck:policy_recheck()
         connection.commit()
-        return {"ok":True,"status":"scratch_replaced","source_rows":len(formal),"diagnostic_parents":len(diagnostics),"deleted":removed,"backup":backup,
+        return {"ok":True,"status":"scratch_replaced" if target_mode=="scratch" else "production_clone_replaced" if target_mode=="production_clone" else "production_replaced","source_rows":len(formal),"diagnostic_parents":len(diagnostics),"deleted":removed,"backup":backup,
                 "protected_tables":len(protected_before),"asset_count":sum(len(x) for x in assets.values()),"diagnostic_artifact":diag_rel,"fk_check":0,
                 "source_anchors":len(wanted),"new_ids":[i for i,_ in new]}
     except BaseException:
@@ -353,4 +379,6 @@ def reviewed_replace_scratch(*,project_root, database_path,configured_root,docx,
         for path in reversed(created):
             if path.is_relative_to(root) and path.is_file():path.unlink()
         raise
-    finally:connection.close()
+    finally:
+        connection.close()
+        if lock is not None and lock.is_file():lock.unlink()

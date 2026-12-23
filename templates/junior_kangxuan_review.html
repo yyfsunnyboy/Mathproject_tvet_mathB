@@ -5,13 +5,13 @@
 </head><body><main>
 <a href="{{ url_for('core.admin_textbook_importer_v3') }}">返回教材匯入 V3</a>
 {% if result %}
-<section><h1>隔離替換完成</h1><p>教材 {{ result.source_rows }} 題；前置診斷 {{ result.diagnostic_parents }} 題；圖形 {{ result.asset_count }} 張。</p><p>本次僅替換隔離資料庫，非正式上線。</p>
+<section><h1>{% if result.status=='production_replaced' %}正式教材替換完成{% else %}隔離替換完成{% endif %}</h1><p>教材 {{ result.source_rows }} 題；前置診斷 {{ result.diagnostic_parents }} 題；圖形 {{ result.asset_count }} 張。</p>{% if result.status!='production_replaced' %}<p>本次僅替換隔離資料庫，非正式上線。</p>{% endif %}
 {% if result.deleted %}<ul>{% for table,count in result.deleted.items() %}{% if count %}<li>{{ table }}：{{ count }} 筆</li>{% endif %}{% endfor %}</ul>{% endif %}</section>
 {% elif review %}
 <h1>國中教材逐題審查</h1><p>{{ review.scope|join(' → ') }}</p>
 <section><strong>{{ review.rows|length }} 個父題</strong>；本節教材 {{ review.formal_count }} 題；章前前置診斷 {{ review.diagnostic_count }} 題（不計掌握度）；既有教材 {{ review.old_count }} 題；Skill {{ review.skills|length }} 個。
 <ul>{% for id,name in review.skills.items() %}<li>{{ name }} <span class="meta">{{ id }}</span></li>{% endfor %}</ul>
-<p class="warning">本頁僅限隔離驗收。核准會備份並清除本小節舊教材／國中測試紀錄，再重新匯入；其他冊不動。核准有效 {{ review.expires_seconds }} 秒。</p></section>
+<p class="warning">{% if review.target_mode=='production' %}本頁為已啟用的正式單節核准。{% else %}本頁僅限隔離驗收。{% endif %}核准會備份並清除本小節舊教材／國中測試紀錄，再重新匯入；其他冊不動。核准有效 {{ review.expires_seconds }} 秒。</p></section>
 <form method="post"><input type="hidden" name="review_token" value="{{ review.token }}">
 {% set kinds={'pretest':'前置診斷','textbook_example':'例題','in_class_practice':'隨堂練習','thinking':'動動腦','concept_check':'自我檢核','section_assessment':'節末評量','challenge':'挑錯題'} %}
 {% set stages={'basic':'基礎','advanced':'進階','assessment':'評量','prerequisite_diagnostic':'前置診斷'} %}
@@ -30,7 +30,7 @@
 </article>
 {% endfor %}
 <div class="fixed"><label><input type="checkbox" required name="replace_confirmed" value="yes"> 確認備份並只替換本小節、清除對應國中測試紀錄</label>
-<button type="submit">核准並替換隔離資料</button></div></form>
+<button type="submit">{% if review.target_mode=='production' %}核准並替換正式本小節{% else %}核准並替換隔離資料{% endif %}</button></div></form>
 {% endif %}
 </main>
 <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>

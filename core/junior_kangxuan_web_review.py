@@ -14,7 +14,7 @@ from pathlib import Path
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 
 from core.junior_kangxuan_reviewed_import import (
-    _scratch_guard,_scope,_preflight,_digest,old_scope_fingerprint,preview_fingerprint,reviewed_replace_scratch,
+    _scratch_guard,_scope,_preflight,_digest,old_scope_fingerprint,preview_fingerprint,reviewed_replace_scratch,reviewed_replace_production,
 )
 from core.textbook_importer_v3_pipeline import get_v3_import_task
 
@@ -37,7 +37,13 @@ def _read_context(app,database_path,user,task_id):
     if not getattr(user,"is_admin",False):raise PermissionError("junior_review_admin_required")
     actor=actor_id(user)
     if not actor:raise PermissionError("junior_review_actor_required")
-    root,dbpath=_scratch_guard(app.root_path,database_path,app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"))
+    scratch=app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT")
+    from core.junior_kangxuan_target import production_guard,production_settings
+    if scratch:
+        if app.config.get("JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED") is True:raise ValueError("junior_review_ambiguous_target")
+        root,dbpath=_scratch_guard(app.root_path,database_path,scratch)
+        target={"target_mode":"scratch","policy_sha256":None}
+    else:root,dbpath,target=production_guard(app.root_path,database_path,**production_settings(app),actor=actor)
     state=get_v3_import_task(task_id)
     if not state or state.get("junior_review_owner")!=actor:raise PermissionError("junior_review_task_owner_required")
     if state.get("junior_review_consumed"):raise ValueError("junior_review_already_consumed")
@@ -60,10 +66,12 @@ def _read_context(app,database_path,user,task_id):
     with sqlite3.connect(dbpath) as con:
         scope,skills=_scope(con,preview["volume"],preview["grade"],preview["section_code"])
         if artifact.get("scope")!=list(scope):raise ValueError("junior_review_scope_mismatch")
-        formal,diagnostics=_preflight(preview,artifact,scope,skills)
+        if target["target_mode"]!="scratch":
+            production_guard(root,dbpath,**production_settings(app),actor=actor,scope=scope,artifact_sha256=digest,expected_digest=target["policy_sha256"])
+        formal,diagnostics=_preflight(preview,artifact,scope,skills,target["target_mode"])
         old=old_scope_fingerprint(con,scope,skills)
         old_count=con.execute("SELECT COUNT(*) FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchone()[0]
-    claims={"task_id":task_id,"actor_id":actor,"scope":list(scope),"docx_sha256":dsha,"pdf_sha256":psha,"artifact_sha256":digest,"old_scope_sha256":old,"preview_sha256":preview_fingerprint(preview)}
+    claims={"task_id":task_id,"actor_id":actor,"scope":list(scope),"docx_sha256":dsha,"pdf_sha256":psha,"artifact_sha256":digest,"old_scope_sha256":old,"preview_sha256":preview_fingerprint(preview),"target_mode":target["target_mode"],"policy_sha256":target["policy_sha256"]}
     return root,dbpath,state,preview,artifact,raw,claims,formal,diagnostics,skills,old_count,docx,pdf
 
 
@@ -91,7 +99,7 @@ def review_page_data(app,database_path,user,task_id):
                          "figures":images,"grading":i["grading_proposal"],"pages":p["pdf_pages"],
                          "evidence":i.get("verification_evidence"),"chapter_position":p.get("chapter_assessment_order")})
     return {"rows":rows,"scope":claims["scope"],"skills":skills,"old_count":old_count,"formal_count":len(formal),"diagnostic_count":len(diagnostics),
-            "token":_serializer(app).dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
+            "target_mode":claims.get("target_mode","scratch"),"token":_serializer(app).dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
 
 
 def approve_review(app,database_path,user,task_id,token,checked,replace_confirmed):
@@ -109,10 +117,16 @@ def approve_review(app,database_path,user,task_id,token,checked,replace_confirme
         wanted=[p["notes"]["question_anchor"]["anchor_id"] for p,_ in formal+diagnostics]
         if not replace_confirmed or len(checked)!=len(wanted) or set(checked)!=set(wanted):
             raise ValueError("junior_review_all_parents_confirmation_required")
-        result=reviewed_replace_scratch(project_root=root,database_path=dbpath,configured_root=root,docx=docx,pdf=pdf,
-                volume=preview["volume"],grade=preview["grade"],artifact_bytes=raw,artifact_sha256=claims["artifact_sha256"],
-                approval_context={"mode":"signed_scratch_review","reviewer_id":claims["actor_id"],"task_id":task_id,
-                                  "signed_token_sha256":_digest(token.encode()),"old_scope_sha256":claims["old_scope_sha256"],"preview_sha256":claims["preview_sha256"]})
+        target=claims.get("target_mode","scratch")
+        approval={"mode":"signed_scratch_review" if target=="scratch" else "signed_production_review","reviewer_id":claims["actor_id"],"task_id":task_id,
+                  "signed_token_sha256":_digest(token.encode()),"old_scope_sha256":claims["old_scope_sha256"],"preview_sha256":claims["preview_sha256"],"policy_sha256":claims.get("policy_sha256")}
+        args=dict(project_root=root,database_path=dbpath,docx=docx,pdf=pdf,volume=preview["volume"],grade=preview["grade"],artifact_bytes=raw,
+                  artifact_sha256=claims["artifact_sha256"],approval_context=approval)
+        if target=="scratch":result=reviewed_replace_scratch(configured_root=root,**args)
+        else:
+            from core.junior_kangxuan_target import production_settings
+            result=reviewed_replace_production(settings=production_settings(app),signed_token=token,secret_key=app.secret_key,
+                token_max_age=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)),**args)
         state["junior_review_consumed"]=True
         state["junior_review_result"]=result
         return result

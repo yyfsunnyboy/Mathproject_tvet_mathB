@@ -7,9 +7,9 @@ from flask import current_app,has_app_context
 def entry_for_junior_reviewed_row(row):
     if not has_app_context() or getattr(row,"source_curriculum",None)!="junior_high":return None
     from models import db
-    from core.junior_kangxuan_reviewed_import import _scratch_guard
+    from core.junior_kangxuan_target import read_target_guard
     try:
-        root,_=_scratch_guard(current_app.root_path,db.engine.url.database,current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"))
+        root,target_mode=read_target_guard(current_app,db.engine.url.database)
         n=json.loads(row.notes or "{}");digest=n.get("junior_review_artifact_sha256")
         if not isinstance(digest,str) or len(digest)!=64 or any(c not in "0123456789abcdef" for c in digest):return None
         receipt_path=root/"instance"/"junior_review_receipts"/f"{digest}.json"
@@ -20,7 +20,7 @@ def entry_for_junior_reviewed_row(row):
         stem_sha=hashlib.sha256(row.problem_text.encode()).hexdigest()
         if receipt.get("artifact_sha256")!=digest or receipt.get("scope")!=scope or not bound or bound.get("skill_id")!=row.skill_id or bound.get("stem_sha256")!=stem_sha or n.get("reviewed_stem_sha256")!=stem_sha:
             return None
-        if receipt.get("approval",{}).get("mode")!="signed_scratch_review":return None
+        if receipt.get("target_mode")!=target_mode or n.get("review_target")!=target_mode or receipt.get("approval",{}).get("mode")!=("signed_scratch_review" if target_mode=="scratch" else "signed_production_review"):return None
         assets=n.get("image_assets") or []
         for asset in assets:
             path=(root/asset["path"]).resolve()

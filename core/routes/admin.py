@@ -2222,7 +2222,7 @@ def textbook_importer_v3_task_status(task_id):
             from core.junior_kangxuan_web_review import actor_id
             if not junior_owner or junior_owner!=actor_id(current_user):
                 return jsonify({"ok":False,"error":"junior_review_task_owner_required"}),403
-            if current_user.is_admin and current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT") and state.get("status")=="success":
+            if current_user.is_admin and (current_app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT") or current_app.config.get("JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED") is True) and state.get("status")=="success":
                 review_url=url_for("core.junior_kangxuan_review",task_id=task_id)
         result = state.get("result")
         ui_result = None

@@ -155,6 +155,9 @@ def create_app(*, production: bool | None = None):
     app.config.update(
         DEBUG=False if production else app.config.get("DEBUG", False),
         MATHPROJECT_ENV="production" if production else "development",
+        JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_REVIEWED_WRITE")=="1",
+        JUNIOR_REVIEWED_PRODUCTION_READ_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_REVIEWED_READ")=="1",
+        JUNIOR_REVIEWED_POLICY_PATH=os.environ.get("MATHPROJECT_JUNIOR_REVIEW_POLICY_PATH"),
     )
 
     # 只有在真的要用 Gemini 時才檢查
@@ -308,8 +311,8 @@ def create_app(*, production: bool | None = None):
         if target.is_relative_to(junior_root):
             if not current_user.is_authenticated:abort(403)
             try:
-                from core.junior_kangxuan_reviewed_import import _scratch_guard
-                _scratch_guard(app.root_path,db.engine.url.database,app.config.get("JUNIOR_REVIEWED_REPLACE_SCRATCH_ROOT"))
+                from core.junior_kangxuan_target import read_target_guard
+                read_target_guard(app,db.engine.url.database)
             except (ValueError,RuntimeError):abort(404)
         return send_from_directory(base_dir, filename)
 
