@@ -79,7 +79,7 @@ def assert_matching_section_headers(docx: Path,pdf: Path,section: str) -> dict:
 
 def normalize(value: str) -> str:
     # NFKC flattens mathematical superscripts; retain these source glyphs.
-    raised="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ"
+    raised="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾"
     return "".join(part if part and part[0] in raised else unicodedata.normalize("NFKC",part)
                    for part in re.split("(["+raised+"]+)",value or "")).strip()
 
@@ -196,7 +196,7 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
     import fitz
     lines=[]
     superscript_count=0
-    raised_digits=str.maketrans("0123456789+-−－nm", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻ⁿᵐ")
+    raised_digits=str.maketrans("0123456789+-−－nm()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻ⁿᵐ⁽⁾")
     for block in page.get_text("rawdict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES).get("blocks",[]):
         for line in block.get("lines",[]):
             spans=line.get("spans",[])
@@ -215,7 +215,7 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
                     base_char,base_size=base
                     gap=first["bbox"][0]-previous["bbox"][2]
                     rise=base_char["origin"][1]-first["origin"][1]
-                    raised=(bool(span.get("flags",0)&1) and .55<=size/base_size<=.82 and .23*base_size<=rise<=.58*base_size and -.7<=gap<=1.8 and bool(re.fullmatch(r"[0-9nm+−－-]+",token)))
+                    raised=(bool(span.get("flags",0)&1) and .55<=size/base_size<=.82 and .23*base_size<=rise<=.58*base_size and -.7<=gap<=1.8 and bool(re.fullmatch(r"(?:[0-9nm+−－-]+|\(\s*\))",token)))
                 for char in span_chars:
                     chars.append({**char,"c":char["c"].translate(raised_digits) if raised else char["c"],"font":span.get("font",""),"size":size,"color":span.get("color",0)})
                 if raised:superscript_count+=1
@@ -228,12 +228,12 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
     used=set(); groups=[]; observations=[]
     for drawing in page.get_drawings():
         r=drawing.get("rect");color=drawing.get("color")
-        if r is None or color is None or max(color)>.35 or not 5<r.width<55 or r.height>.4 or not .15<float(drawing.get("width") or 0)<1:
+        if r is None or color is None or max(color)>.35 or not 5<r.width<100 or r.height>.4 or not .15<float(drawing.get("width") or 0)<1:
             continue
         def stack(above):
             result=[]
             for li,ci,c in flat:
-                if (li,ci) in used or not re.fullmatch(r"[0-9]",c["c"]):continue
+                if (li,ci) in used or not re.fullmatch(r"[0-9()⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾]",c["c"]):continue
                 x0,y0,x1,y1=c["bbox"];base=c["origin"][1]
                 if x0<r.x0-.8 or x1>r.x1+.8:continue
                 delta=base-r.y0
@@ -242,14 +242,23 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
             return sorted(result,key=lambda item:item[2]["bbox"][0])
         upper,lower=stack(True),stack(False)
         if not upper or not lower:continue
-        def contiguous(seq):
-            return max(c["origin"][1] for _,_,c in seq)-min(c["origin"][1] for _,_,c in seq)<1.4 and all(
-                -.5<=b[2]["bbox"][0]-a[2]["bbox"][2]<=2.6 for a,b in zip(seq,seq[1:]))
-        if not contiguous(upper) or not contiguous(lower):continue
-        if abs(sum((x[2]["bbox"][0]+x[2]["bbox"][2])/2 for x in upper)/len(upper)-
-               sum((x[2]["bbox"][0]+x[2]["bbox"][2])/2 for x in lower)/len(lower))>2:continue
-        a="".join(c["c"] for _,_,c in upper);b="".join(c["c"] for _,_,c in lower)
-        if int(b)==0:continue
+        def parse_stack(seq):
+            raw="".join(c["c"] for _,_,c in seq)
+            normal=[c for _,_,c in seq if c["c"] not in "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾"]
+            if not normal or max(c["origin"][1] for c in normal)-min(c["origin"][1] for c in normal)>1.4:return None
+            if raw=="()":return r"\square"
+            m=re.fullmatch(r"(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ]+|⁽⁾)?",raw)
+            if not m:return None
+            for aa,bb in zip(seq,seq[1:]):
+                gap=bb[2]["bbox"][0]-aa[2]["bbox"][2]
+                if not (-.5<=gap<=2.6 or (aa[2]["c"]=="⁽" and bb[2]["c"]=="⁾")):return None
+            if m[2]=="⁽⁾":return m[1]+r"^{\square}"
+            if m[2]:return m[1]+"^{"+m[2].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ","0123456789+-nm"))+"}"
+            return m[1]
+        a,b=parse_stack(upper),parse_stack(lower)
+        if a is None or b is None or b=="0":continue
+        center=lambda seq:(seq[0][2]["bbox"][0]+seq[-1][2]["bbox"][2])/2
+        if abs(center(upper)-center(lower))>2:continue
         ids={(li,ci) for li,ci,_ in upper+lower};used.update(ids)
         glyph={**upper[0][2],"c":r"\(\frac{"+a+"}{"+b+r"}\)","bbox":tuple(r),"origin":(r.x0,r.y0+4.7)}
         li_set={li for li,_,_ in upper+lower}
@@ -326,6 +335,7 @@ def merge_comparison_boxes(rows: list[dict], drawings: list[dict]) -> list[dict]
             if not (re.match(r"^\(\d+\)",a) or (a.endswith("\u5728") and b.startswith("\u4e2d"))):continue
             removed.update((id(left),id(right)))
             row={**left,"text":a+" \u25a1 "+b,"bbox":(left["bbox"][0],min(left["bbox"][1],right["bbox"][1]),right["bbox"][2],max(left["bbox"][3],right["bbox"][3]))}
+            row["spans"]=left["spans"]+[{"text":" \u25a1 ","bbox":tuple(r),"font":"source_vector_box","size":0,"color":0}]+right["spans"]
             add.append(row);continue
         # Reconstructed fraction line may already span both operands. Use its
         # individually positioned nonspace glyph runs; never infer a square
@@ -552,8 +562,8 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_reg
         if re.fullmatch(r"\d+",text) and any("Arial-Bold" in sp.get("font","") and sp.get("size",0)>20 and sp.get("color")==0xffffff for sp in spans):continue
         if re.match(r"^解答詳見",text):continue
         # Small marginal example references are not student response fields.
-        if re.fullmatch(r"P\.\s*\d+\s*(?:例\s*\d+)?",text):continue
-        text=re.sub(r"\s+P\.\s*\d+\s*例\s*\d+\s*$","",text).strip()
+        if re.fullmatch(r"P\.\s*\d+\s*(?:例\s*\d+(?:、例\s*\d+)*|(?:上方|下方)?隨堂)?",text):continue
+        text=re.sub(r"\s+P\.\s*\d+\s*例\s*\d+(?:、例\s*\d+)*\s*$","",text).strip()
         # Graphic heading may contain only first glyph (自), while numeric
         # markers have rounded-bold font; retain actual section parent order.
         if text=="自" and any("W7" in span.get("font", "") and span.get("size",0)>20 for span in spans):
@@ -627,6 +637,9 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             if current and current["kind"]=="in_class_practice" and current["stem_lines"] and re.match(r"^(?:由前面的討論可以知道|由例\s*\d+\s*與隨堂練習可知)\s*[:：,，]",line):
                 current["boundary_evidence"]={"kind":"explicit_pedagogical_exposition_marker","pdf_page":page,"pdf_line":no}
                 current=None;bucket=None;hidden=True;continue
+            if current and current["kind"]=="in_class_practice" and current["stem_lines"] and (line=="圖解筆記" or (re.match(r"^有些計算機上會有",line) and any(re.match(r"^\(\d+\)",v) for v in current["stem_lines"])) or (re.match(r"^因為",line) and len([v for v in current["stem_lines"] if re.match(r"^\(\d+\)",v)])>=2 and "計算下列各式" in current["stem_lines"][0])):
+                current["boundary_evidence"]={"kind":"explicit_post_exercise_note","pdf_page":page,"pdf_line":no}
+                current=None;bucket=None;hidden=True;continue
             if _SIDEBAR.match(line):
                 current = None; bucket = None; hidden = True; continue
             found = False
@@ -696,7 +709,8 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             i=j
         if parent.get("source_annotations"):
             stem_lines.extend("（圖中註記："+annotation+"）" for annotation in parent["source_annotations"])
-        parent["student_stem"] = "\n".join(stem_lines)
+        stem="\n".join(stem_lines)
+        parent["student_stem"]=re.sub(r"(\d+)⁽\s*⁾",lambda match:r"\("+match[1]+r"^{\square}\)",stem)
         parent["mastery_scope"] = "prerequisite_diagnostic" if parent["kind"]=="pretest" else "section"
         if parent["kind"] in {"section_assessment", "challenge"}:
             assessment_order += 1
@@ -1046,6 +1060,21 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
             if isinstance(ordinal,int) and 1<=ordinal<=len(parents):
                 parents[ordinal-1]["notes"]["source_evidence"]["pdf_visual_candidate"]={
                     key:evidence.get(key) for key in ("pdf_match","match_score","visual_bbox","visual_crops","source_visual_class")}
+                # Existing V3 audits non-vector raster/embedded source assets.
+                # A required figure still needs explicit stem reference, exact
+                # page and a bounded crop; manual review signs the actual pixels.
+                parent=parents[ordinal-1]
+                if evidence.get("source_visual_class")=="QUESTION_REQUIRED" and re.search(r"如(?:下|右|左)?圖|(?:下|右|左)圖所示",parent["student_stem"]):
+                    page_no=(evidence.get("pdf_match") or {}).get("page");bbox=evidence.get("visual_bbox")
+                    if isinstance(page_no,int) and page_no in parent["pdf_pages"] and isinstance(bbox,(list,tuple)) and len(bbox)==4:
+                        with fitz.open(pdf) as doc:
+                            r=fitz.Rect(bbox)
+                            if not r.is_empty and doc[page_no-1].rect.contains(r):
+                                existing=parent.setdefault("vector_figure_candidates",[])
+                                if not any(f["pdf_page"]==page_no and fitz.Rect(f["crop_bbox"]).intersects(r) for f in existing):
+                                    existing.append({"pdf_page":page_no,"crop_bbox":list(r),"verified":False,"kind":"v3_required_source_visual"})
+                            else:parent["required_visual_unresolved"]=True
+                    elif not parent.get("vector_figure_candidates"):parent["required_visual_unresolved"]=True
     except Exception as exc:
         visual={"errors":1,"questions_scanned":len(parents),"questions_matched":0,"rows":[]}
         visual_error=type(exc).__name__

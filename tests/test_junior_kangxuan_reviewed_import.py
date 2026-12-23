@@ -96,3 +96,35 @@ def test_reject_mismatched_pins_and_cross_scope_skill_without_deleting(tmp_path,
 def test_answer_contract_invalid_projection_rejected():
     item={"grading_proposal":"objective","expected_answers":["3"],"answer_fields":[{"field_id":"p1","answer_type":"number","expected":"4"}]}
     with pytest.raises(ValueError,match="objective_projection_mismatch"):mod._validate_fields(item)
+
+
+def test_failed_unpublished_tracker_retirement_is_scoped_and_rollback_safe(tmp_path,monkeypatch):
+    root,path,art,run=fixture(tmp_path,monkeypatch)
+    with sqlite3.connect(path) as c:
+        c.execute("CREATE TABLE gencode_component_tracker(textbook_example_id INTEGER, skill_id TEXT, component_id TEXT, gencode_status TEXT)")
+        c.executemany("INSERT INTO gencode_component_tracker VALUES (?,?,?,?)",[(1,SKILL,"src_1","failed"),(2,OTHER,"src_2","usable")])
+        c.execute("CREATE TABLE b4_textbook_catalog_generator_sources(component_id TEXT,generator_skill TEXT)")
+    before=snapshot(path)
+    with pytest.raises(ValueError,match="injected_after_delete"):run(force_failure=True)
+    assert snapshot(path)==before
+    with sqlite3.connect(path) as c:c.execute("UPDATE gencode_component_tracker SET gencode_status='usable' WHERE textbook_example_id=1")
+    active=snapshot(path)
+    with pytest.raises(ValueError,match="existing_generator_or_catalog_links"):run()
+    assert snapshot(path)==active
+    with sqlite3.connect(path) as c:
+        c.execute("UPDATE gencode_component_tracker SET gencode_status='failed' WHERE textbook_example_id=1")
+        c.execute("INSERT INTO b4_textbook_catalog_generator_sources VALUES (?,?)",("src_1",SKILL))
+    published=snapshot(path)
+    with pytest.raises(ValueError,match="published_generator_catalog_reference"):run()
+    assert snapshot(path)==published
+    with sqlite3.connect(path) as c:c.execute("DELETE FROM b4_textbook_catalog_generator_sources")
+    assert run()["deleted"]["gencode_component_tracker"]==1
+    with sqlite3.connect(path) as c:assert c.execute("SELECT * FROM gencode_component_tracker").fetchall()==[(2,OTHER,"src_2","usable")]
+
+
+@pytest.mark.parametrize("kind,value,accepted",[("scientific_notation","3.2*10^-4",True),("scientific_notation","32*10^-5",False),("power_notation","(-3)^4",True),("power_notation","-3^4",False),("unordered_choice_set",["A","D"],True),("unordered_choice_set",["A","A"],False),("fraction_notation","1/100",True),("fraction_notation","0.01",False),("decimal_notation","0.01",True),("decimal_notation","1/100",False)])
+def test_exact_notation_review_contract(kind,value,accepted):
+    item={"grading_proposal":"objective","expected_answers":[value],"answer_fields":[{"field_id":"p1","answer_type":kind,"expected":value}]}
+    if accepted:mod._validate_fields(item)
+    else:
+        with pytest.raises(ValueError,match="invalid_field_expected"):mod._validate_fields(item)

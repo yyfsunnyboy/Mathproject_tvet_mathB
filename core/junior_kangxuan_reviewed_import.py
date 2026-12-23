@@ -7,6 +7,7 @@ removing the scratch guard in a separately reviewed change.
 from __future__ import annotations
 import hashlib
 import json
+import re
 import sqlite3
 import tempfile
 import uuid
@@ -19,7 +20,7 @@ from core.question_image_assets import build_question_asset_dir
 
 MODES={"objective","mixed_objective_reference","reference_only"}
 STAGES={"basic","advanced","assessment"}
-TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list"}
+TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation"}
 SKILL_TEST_TABLES=("progress","practice_attempts","student_problem_type_mastery","student_abilities","mistake_logs","questions")
 
 
@@ -55,8 +56,14 @@ def _validate_fields(item):
         label=field.get("field_id");kind=field.get("answer_type");value=field.get("expected")
         if not isinstance(label,str) or not label or label in labels or kind not in TYPES:_fail("invalid_field_identity")
         labels.add(label)
+        notation_match=re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\*10\^([+-]?\d+)",value) if isinstance(value,str) else None
         valid=(_numeric(value) if kind=="number" else isinstance(value,bool) if kind=="boolean" else
                value in ("<",">","=") if kind=="relation" else isinstance(value,str) and bool(value.strip()) if kind=="short_text" else
+               isinstance(value,list) and bool(value) and all(isinstance(v,str) and re.fullmatch(r"[A-Z]",v) for v in value) and len(set(value))==len(value) if kind=="unordered_choice_set" else
+               bool(notation_match) and 1<=Fraction(notation_match[1])<10 if kind=="scientific_notation" else
+               isinstance(value,str) and bool(re.fullmatch(r"(?:\d+|\(-\d+\))\^[1-9]\d*",value)) if kind=="power_notation" else
+               isinstance(value,str) and bool(re.fullmatch(r"[+-]?\d+/[1-9]\d*",value)) if kind=="fraction_notation" else
+               isinstance(value,str) and bool(re.fullmatch(r"[+-]?\d+\.\d+",value)) if kind=="decimal_notation" else
                isinstance(value,list) and bool(value) and all(_numeric(x) for x in value))
         if not valid:_fail("invalid_field_expected")
         if kind=="unordered_numeric_set" and len(set(map(lambda v:Fraction(str(v)),value)))!=len(value):_fail("duplicate_set_answer")
@@ -132,6 +139,7 @@ def _preflight(preview,artifact,scope,skills,target_mode="scratch"):
         if item.get("chapter_position")!=p.get("chapter_assessment_order"):
             _fail("chapter_position_mismatch")
         _validate_fields(item)
+        if p.get("required_visual_unresolved"):_fail("required_visual_unresolved")
         candidates=p.get("vector_figure_candidates",[])
         figures=item.get("reviewed_figures",[])
         if len(figures)!=len(candidates):_fail("figure_count_mismatch")
@@ -205,6 +213,8 @@ def _protect_scope(connection,scope,skills):
     # Source coordinates—not skill membership—define textbook scope.
     target="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
     predicates["textbook_examples"]=("NOT ("+target+")",scope)
+    if _table_exists(connection,"gencode_component_tracker"):
+        predicates["gencode_component_tracker"]=(f"NOT (gencode_status='failed' AND skill_id IN ({marks}) AND textbook_example_id IN (SELECT id FROM textbook_examples WHERE {target}))",args+scope)
     # Explicit coordinates on these records must be absent or match this scope.
     for t in ("mistake_notebook_entries","exam_analysis"):
         if not _table_exists(connection,t):continue
@@ -232,6 +242,14 @@ def old_scope_fingerprint(connection,scope,skills):
            "skill_curriculum":_hash_rows(connection,"skill_curriculum",f"skill_id IN ({marks})",args)}
     for t in (*SKILL_TEST_TABLES,"mistake_notebook_entries","exam_analysis"):
         if _table_exists(connection,t):bound[t]=_hash_rows(connection,t,f"skill_id IN ({marks})",args)
+    # A review token also pins legacy tracker/job/cross-catalog links. A failed
+    # tracker cannot silently become usable or acquire references after review.
+    for t in ("gencode_component_tracker","gencode_v3_healer_telemetry_events","b4_textbook_catalog_members"):
+        if _table_exists(connection,t):bound[t]=_hash_rows(connection,t,f"textbook_example_id IN (SELECT id FROM textbook_examples WHERE {target})",scope)
+    if _table_exists(connection,"gencode_v3_orchestrator_jobs"):
+        bound["gencode_v3_orchestrator_jobs"]=_hash_rows(connection,"gencode_v3_orchestrator_jobs",f"skill_id IN ({marks})",args)
+    if _table_exists(connection,"b4_textbook_catalog_generator_sources"):
+        bound["b4_textbook_catalog_generator_sources"]=_hash_rows(connection,"b4_textbook_catalog_generator_sources",f"generator_skill IN ({marks})",args)
     return _digest(_json(bound).encode())
 
 
@@ -241,11 +259,25 @@ def _cleanup_test_scope(connection,scope,skills,old_ids):
     # is required. Never silently orphan generated programs or other volumes.
     if old_ids:
         ph=",".join("?" for _ in old_ids)
-        for t in ("gencode_component_tracker","gencode_v3_healer_telemetry_events","b4_textbook_catalog_members"):
+        for t in ("gencode_v3_healer_telemetry_events","b4_textbook_catalog_members"):
             if _table_exists(connection,t) and connection.execute(f'SELECT COUNT(*) FROM "{t}" WHERE textbook_example_id IN ({ph})',tuple(old_ids)).fetchone()[0]:
                 _fail("existing_generator_or_catalog_links")
     if _table_exists(connection,"gencode_v3_orchestrator_jobs") and connection.execute(f"SELECT COUNT(*) FROM gencode_v3_orchestrator_jobs WHERE skill_id IN ({marks})",args).fetchone()[0]:
         _fail("existing_generator_jobs")
+    if old_ids and _table_exists(connection,"gencode_component_tracker"):
+        ph=",".join("?" for _ in old_ids)
+        trackers=connection.execute(f"SELECT textbook_example_id,skill_id,component_id,gencode_status FROM gencode_component_tracker WHERE textbook_example_id IN ({ph})",tuple(old_ids)).fetchall()
+        for old_id,skill,component,status in trackers:
+            if status!="failed" or skill not in skills or component!=f"src_{old_id}":_fail("existing_generator_or_catalog_links")
+            if connection.execute("SELECT skill_id FROM textbook_examples WHERE id=?",(old_id,)).fetchone()!=(skill,):_fail("cross_scope_generator_tracker")
+            if _table_exists(connection,"b4_textbook_catalog_generator_sources") and connection.execute("SELECT 1 FROM b4_textbook_catalog_generator_sources WHERE component_id=? AND generator_skill=?",(component,skill)).fetchone():_fail("published_generator_catalog_reference")
+            if _table_exists(connection,"gencode_v3_healer_telemetry_events") and connection.execute("SELECT 1 FROM gencode_v3_healer_telemetry_events WHERE component_id=? AND skill_id=?",(component,skill)).fetchone():_fail("generator_telemetry_reference")
+            package=Path(__file__).resolve().parents[1]/"agent_skills_v3"/skill
+            if (package/"components"/component).exists():_fail("existing_generator_component_files")
+            manifest=package/"component_manifest.json"
+            if manifest.is_file() and component in manifest.read_text(encoding="utf-8"):_fail("existing_generator_manifest_reference")
+        if trackers:
+            removed["gencode_component_tracker"]=connection.execute(f"DELETE FROM gencode_component_tracker WHERE gencode_status='failed' AND textbook_example_id IN ({ph})",tuple(old_ids)).rowcount
     if _table_exists(connection,"mistake_notebook_entries") and _table_exists(connection,"practice_attempts"):
         query=f"SELECT COUNT(*) FROM mistake_notebook_entries WHERE (skill_id NOT IN ({marks}) OR skill_id IS NULL) AND (source_attempt_id IN (SELECT id FROM practice_attempts WHERE skill_id IN ({marks})) OR resolved_attempt_id IN (SELECT id FROM practice_attempts WHERE skill_id IN ({marks})))"
         if connection.execute(query,args*3).fetchone()[0]:_fail("cross_scope_attempt_reference")
