@@ -198,6 +198,11 @@ def is_verified_question(question):
     if not key:
         return False
     pin = COVERAGE["sources"].get(key)
+    if question.get("source_kind") == "gencode_promoted":
+        from core.elective_promoted_grading import verified_domain
+        return verified_domain(question, package_name=PACKAGE_DIR.name,
+                               source_checker=SOURCE_CHECKER, source_key=key,
+                               released=released()) is not None
     checker = (question.get("answer_contract") or {}).get("checker_key")
     allowed = {pin["operation"], f"elective_a1_u01_assessment_{key}"} if pin["stage"] == "assessment" else {pin["operation"]}
     return bool(
@@ -215,7 +220,21 @@ def grade(question, submitted):
         return None
     from agent_domains_candidate.elective_a1_u01_sequence_limits.checkers import grade_details
 
-    verdict, parts = grade_details(question, submitted)
+    if question.get("source_kind") == "gencode_promoted":
+        from core.elective_promoted_grading import verified_domain
+        loaded = _verified_runtime()
+        domain = verified_domain(question, package_name=PACKAGE_DIR.name,
+                                 source_checker=SOURCE_CHECKER,
+                                 source_key=loaded[2].get(question["textbook_example_id"]),
+                                 released=released())
+        if domain is None:
+            return None
+        try:
+            verdict, parts = domain.grade_verified_details(question, submitted)
+        except (KeyError, OSError, ValueError, TypeError):
+            return None
+    else:
+        verdict, parts = grade_details(question, submitted)
     missing = any(part.get("reason") == "missing_part" for part in parts)
     if verdict:
         message = "答對了！"
