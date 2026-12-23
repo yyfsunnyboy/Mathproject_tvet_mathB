@@ -1694,6 +1694,7 @@ def _render_chapter_practice_index(context, prepared, label):
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
         "math2_layout": volume == "數學2" and context.get("curriculum") == "general",
+        "elective_layout": volume in ("選修數學甲(上)", "選修數學甲(下)") and context.get("curriculum") == "general",
         "regenerate_url": (
             url_for("practice.chapter_self_practice", **args, item=pos) if context.get("assessment_can_regenerate") else ""
         ),
@@ -6404,6 +6405,15 @@ def check_answer():
 
     skill_id = str(current.get('skill_id', current.get('skill', ''))).strip()
     question_uid = str(current.get('question_uid', body.get('question_uid', ''))).strip()
+    # Elective selectable questions must be attempted, not reveal a solution
+    # through reference_only. The stored grading flag is authoritative, never
+    # the client payload or the user's role (including administrator).
+    elective_type = str(current.get("problem_type_id") or "")
+    if (body.get("reference_only") is True
+            and elective_type.startswith(tuple(f"elective_a{book}_u{unit:02}_" for book, count in ((1, 6), (2, 7)) for unit in range(1, count + 1)))
+            and current.get("graded") is not False):
+        return jsonify(error_code="ELECTIVE_GRADED_REFERENCE_UNAVAILABLE", result="請先自行作答，或使用 AI 助教提示。"), 403
+
     # Skill assessment stages reuse chapter-assessment sources. Those sources carry
     # chapter_assessment=True, which would otherwise skip skill mastery.
     # The question store keeps the mastery type and review flag, but not practice_stage.

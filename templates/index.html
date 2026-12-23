@@ -3692,7 +3692,7 @@ span[style*="粗細"],
                     </form>
                     {% endif %}
                     {% if chapter_assessment.renew_notice %}<span role="status">{{ chapter_assessment.renew_notice }}</span>{% endif %}
-                    <button type="button" id="chapter-assessment-reference" class="level-button">查看參考解法</button>
+                    <button type="button" id="chapter-assessment-reference" class="level-button"{% if chapter_assessment.elective_layout %} style="display:none"{% endif %}>查看參考解法</button>
                 </div>
             </div>
             {% else %}
@@ -5498,7 +5498,7 @@ span[style*="粗細"],
 
             const reference = document.getElementById('chapter-assessment-reference');
             reference?.addEventListener('click', async () => {
-                if (!currentQuestion || reference.disabled) return;
+                if (!currentQuestion || reference.disabled || (CHAPTER_ASSESSMENT?.elective_layout && currentQuestion.graded !== false)) return;
                 // An explicit request to read the solution takes precedence.
                 if (pendingNextQuestionTimer) {
                     clearTimeout(pendingNextQuestionTimer);
@@ -8837,6 +8837,10 @@ span[style*="粗細"],
                 return;
             }
             currentQuestion = snapshot;
+            if (CHAPTER_ASSESSMENT?.elective_layout) {
+                const reference = document.getElementById("chapter-assessment-reference");
+                if (reference) reference.style.display = currentQuestion?.graded === false ? "" : "none";
+            }
             window.PracticeMathLive?.setQuestionKeyboardGroups(currentQuestion?.keyboard_groups);
             window.currentProblemTypeId = currentQuestion ? currentQuestion.problem_type_id : '';
             window.currentExpectedAnswer = currentQuestion
@@ -8918,7 +8922,7 @@ span[style*="粗細"],
             const directReferencePlot = isScopedManualPlot(data);
             const math4aU03Proof = isVerifiedMath4AU03Payload(data) && Number(data.textbook_example_id) === 2101832;
             const electiveReference = isVerifiedElectiveA1U01Payload(data) || isVerifiedElectiveA1U02Payload(data) || isVerifiedElectiveA1U03Payload(data) || isVerifiedElectiveA1U04Payload(data) || isVerifiedElectiveA1U05Payload(data) || isVerifiedElectiveA1U06Payload(data) || isVerifiedElectiveA2U01Payload(data) || isVerifiedElectiveA2U02Payload(data) || isVerifiedElectiveA2U03Payload(data) || isVerifiedElectiveA2U04Payload(data) || isVerifiedElectiveA2U05Payload(data) || isVerifiedElectiveA2U06Payload(data) || isVerifiedElectiveA2U07Payload(data);
-            if (electiveReference || (selfStudy && (directReferencePlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference || math4aU03Proof))) {
+            if ((electiveReference && data.graded === false) || (selfStudy && (directReferencePlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference || math4aU03Proof))) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
@@ -9045,7 +9049,7 @@ span[style*="粗細"],
                 tag.style.flexWrap = 'wrap';
                 tag.appendChild(instruction);
             }
-            host.insertAdjacentElement('beforebegin', tag);
+            if (tag.childElementCount) host.insertAdjacentElement('beforebegin', tag);
         }
 
         function showUngradedResult(data, { showPlotReferenceImage = false } = {}) {

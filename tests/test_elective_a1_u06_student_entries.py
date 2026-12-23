@@ -1,4 +1,5 @@
 """Isolated student entries for elective mathematics A upper unit 6."""
+from elective_reference_test_helpers import reference_material
 from base64 import b64decode, b64encode
 from hashlib import sha256
 from io import BytesIO
@@ -382,8 +383,7 @@ def test_u06_reference_and_hints(student):
     app,client,uid=student
     for key in ("ex1","ex4","pr1","tf1","basic6","adv12","ex7","pr8"):
         q=_direct(client,key)
-        result=_submit(client,q,{},reference_only=True)
-        assert result.get("graded") is False
+        result=reference_material(client, q, _ids, _stored)
         assert result.get("reference_solution"),key
         assert _mastery(app,uid)=={}
 
@@ -521,8 +521,7 @@ def test_reference_all_sources_original_and_variant(student):
     for key in COVERAGE["sources"]:
         for seed in (0,7):
             q=_direct(client,key,seed)
-            response=_submit(client,q,{},reference_only=True)
-            assert response.get("graded") is False,(key,seed,response)
+            response=reference_material(client, q, _ids, _stored)
             text="\n".join(response["reference_solution"])
             assert text.count("參考答案：")==1 and "\t" not in text and "MATH_PARSE_FAILED" not in text,(key,seed,text)
     assert _mastery(app,uid)=={}

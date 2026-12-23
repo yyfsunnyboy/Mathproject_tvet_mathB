@@ -1,4 +1,5 @@
 """Isolated student entries for elective mathematics A lower unit 3."""
+from elective_reference_test_helpers import reference_material
 from base64 import b64decode, b64encode
 from hashlib import sha256
 from io import BytesIO
@@ -382,8 +383,7 @@ def test_u06_reference_and_hints(student):
     app,client,uid=student
     for key in ("ex1","ex4","pr1","tf1","basic6","adv13","ex7","pr8"):
         q=_direct(client,key)
-        result=_submit(client,q,{},reference_only=True)
-        assert result.get("graded") is False
+        result=reference_material(client, q, _ids, _stored)
         assert result.get("reference_solution"),key
         assert _mastery(app,uid)=={}
 

@@ -1,4 +1,5 @@
 """Isolated student entries for elective mathematics A upper unit 1."""
+from elective_reference_test_helpers import reference_material
 from base64 import b64decode
 from hashlib import sha256
 import json
@@ -12,7 +13,7 @@ import pytest
 from agent_domains_candidate.elective_a1_u01_sequence_limits.binding import ReviewedBinding
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCTION_DB = Path("C:/Projects/Mathproject_tvet_mathB/instance/kumon_math.db")
+PRODUCTION_DB = ROOT / "instance/kumon_math.db"
 SNAPSHOT = ROOT / "core/domain/promoted/elective_a1_u01_sequence_limits/verified-stage1.json"
 COVERAGE = json.loads((ROOT / "configs/general_high_elective_a1_u01_candidate_coverage.json").read_text(encoding="utf-8"))
 PRIVATE = {
@@ -423,10 +424,8 @@ def test_reference_solution_and_example_10_auxiliary_figure(student):
     _app, client, _uid = student
     for key in COVERAGE["sources"]:
         question = _direct(client, key)
-        response = client.post("/check_answer", json={**_ids(question), "answer": "", "reference_only": True})
-        assert response.status_code == 200, key
-        result = response.get_json()
-        assert result["graded"] is False, key
+        reference_material_result = reference_material(client, question, _ids, _stored)
+        result = reference_material_result
         steps = result.get("reference_solution")
         assert isinstance(steps, list) and steps, key
         text = "\n".join(steps)
@@ -448,19 +447,17 @@ def test_reference_solution_and_example_10_auxiliary_figure(student):
     for key in COVERAGE["sources"]:
         for seed in range(1, 20):
             question = _direct(client, key, seed=seed)
-            response = client.post("/check_answer", json={**_ids(question), "answer": "", "reference_only": True})
-            assert response.status_code == 200, (key, seed)
-            text = "\n".join(response.get_json()["reference_solution"])
+            reference_material_result = reference_material(client, question, _ids, _stored)
+            text = "\n".join(reference_material_result["reference_solution"])
             assert "參考答案：" in text and "\t" not in text, (key, seed)
             assert "解法提示：" not in text, (key, seed)
             if key == "ex1":
-                assert not response.get_json().get("reference_image"), (key, seed)
+                assert not reference_material_result.get("reference_image"), (key, seed)
 
     for position in range(1, 16):
         question = _chapter_question(client.get("/chapter-self-practice", query_string={**CHAPTER, "item": position}))
-        response = client.post("/check_answer", json={**_ids(question), "answer": "", "reference_only": True})
-        assert response.status_code == 200, position
-        text = "\n".join(response.get_json()["reference_solution"])
+        reference_material_result = reference_material(client, question, _ids, _stored)
+        text = "\n".join(reference_material_result["reference_solution"])
         assert text.count("參考答案：") == 1, (position, text)
         assert "解法提示：" not in text, position
 

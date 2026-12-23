@@ -135,6 +135,11 @@ try:
  def reference():
   selector='#chapter-assessment-reference,#b4-fixed-reference-solution'
   b=evaluate("(()=>{let e=[...document.querySelectorAll('"+selector+"')].find(e=>e.getClientRects().length);if(!e)return null;e.scrollIntoView({block:'center'});return e.getBoundingClientRect().toJSON()})()")
+  if evaluate('currentQuestion.graded !== false'):
+   assert b is None,'gradable reference control exposed'
+   forbidden=evaluate("(async()=>{let r=await fetch('/check_answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...buildCheckAnswerPayload(''),reference_only:true})});return {status:r.status,body:await r.json()}})()")
+   assert forbidden['status']==403 and 'reference_solution' not in forbidden['body'],forbidden
+   return {'text':'403: graded reference unavailable','blocked':True}
   assert b,'reference control missing';clickbox(b)
   for _ in range(40):
    time.sleep(.2)
@@ -161,10 +166,10 @@ try:
   assert visible>=180,(visible,scrolled)
   # Close with explicit drawer action before requesting the reference.
   evaluate('window.PracticeMathLive.closeDrawer()');time.sleep(.4)
-  ref=reference(); print('REF skill',ref['text'],flush=True); assert '<li' in ref['markup'] and len(ref['text'])>12,ref
+  ref=reference(); print('REF skill',ref['text'],flush=True); assert ref.get('blocked') or ('<li' in ref['markup'] and len(ref['text'])>12),ref
   result.append({'viewport':[w,h,3],'source':d['source'],'before':before,'after':after,'scrolled':scrolled,'visible_figure_height':visible,'ref':ref['text']})
   for i,pos in [(4,12),(5,1),(6,1),(7,1)]:
-   q=chapter(cvs[i],pos);time.sleep(.5);ref=reference();print('REF chapter',i,pos,ref['text'],flush=True);assert '<li' in ref['markup'] and len(ref['text'])>12,ref
+   q=chapter(cvs[i],pos);time.sleep(.5);ref=reference();print('REF chapter',i,pos,ref['text'],flush=True);assert ref.get('blocked') or ('<li' in ref['markup'] and len(ref['text'])>12),ref
    result.append({'viewport':[w,h,3],'source':q['source'],'ref':ref['text']})
  (out/'results.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
 finally:
