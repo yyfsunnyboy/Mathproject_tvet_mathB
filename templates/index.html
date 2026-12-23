@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-elective-promoted-26"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-elective-promoted-27"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -4195,7 +4195,8 @@ span[style*="粗細"],
             const size = resolveScratchpadCssSize();
             const readableElectiveFigure = (isVerifiedElectiveA1U05Payload(payload)
                 && [2102382, 2102384].includes(Number(payload.textbook_example_id)))
-                || (isVerifiedElectiveA1U06Payload(payload) && Number(payload.textbook_example_id) === 2102406);
+                || (isVerifiedElectiveA1U06Payload(payload) && Number(payload.textbook_example_id) === 2102406)
+                || (isVerifiedElectiveA2U07Payload(payload) && Number(payload.textbook_example_id) === 2102659);
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)

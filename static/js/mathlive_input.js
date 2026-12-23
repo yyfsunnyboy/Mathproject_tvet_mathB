@@ -429,6 +429,7 @@
             ...literalKeys('(', ')', '[', ']', '<', '>', '\u2264', '\u2265'),
         ],
         elective_a2_u07_hyperbola: [
+            powerKey('x', 2), powerKey('y', 2),
             ...literalKeys('x', 'y', '=', 't', 'a', 'b', 'c'),
             { label: 'θ', latex: '\\theta', plain: 'theta' },
             { label: 'sin', latex: '\\sin(#0)', plain: 'sin(' },
@@ -720,7 +721,10 @@
         const profile = getKeyboardProfile(skillId);
         const [rawPrimary, rawExtra] = splitQuestionShortcuts(skillId, groups);
         const elective = groups?.some(group => /^elective_a[12]_u\d+_/.test(group));
-        const visibleElectiveKey = item => String(item.label || '').trim() && item.label !== ',';
+        const lowerConic = groups?.some(group => /^elective_a2_u0[4567]_/.test(group));
+        const common = new Set(['=', '(', ')', ',', '+', '-', '/', '^', '.', '0','1','2','3','4','5','6','7','8','9']);
+        const visibleElectiveKey = item => String(item.label || '').trim() && item.label !== ','
+            && !(lowerConic && common.has(item.label));
         const primary = elective ? rawPrimary.filter(visibleElectiveKey) : rawPrimary;
         const extra = elective ? rawExtra.filter(visibleElectiveKey) : rawExtra;
         const signature = JSON.stringify([Boolean(groups), STATE.shortcutsExpanded, primary, extra]);
@@ -1535,8 +1539,10 @@
         kbBtn.textContent = '⌨️ 數學鍵盤';
         kbBtn.addEventListener('pointerdown', (e) => {
             e.preventDefault();
+            const wasOpen = STATE.drawerOpen;
             ensureActiveTarget();
-            toggleDrawer();
+            if (wasOpen) closeDrawer();
+            else openDrawer();
         });
 
         const modeBtn = document.createElement('button');
