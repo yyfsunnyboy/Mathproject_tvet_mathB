@@ -62,7 +62,7 @@ def test_independent_math_oracle_and_set_exactness():
     for seed in range(20):
         p=generate(31,seed)
         n,low,delta=map(int,re.findall(r"\d+",p["question_text"]))
-        assert p["correct_answer"]==dict(part_1=str(low-n),part_2=str(n+delta))
+        assert p["correct_answer"]==dict(part_1=str(low-n),part_2=str(n-delta))
         for order in (20,21,22,23,36):
             p=generate(order,seed)
             expected=p["correct_answer"]["part_1"]
@@ -167,3 +167,49 @@ def test_authenticated_student_stage_and_chapter(monkeypatch):
             if pos==2:
                 assert len(question["correct_answer"])==5
         assert sum(row.status=="MASTERED" for row in StudentProblemTypeMastery.query.filter_by(user_id=int(uid)))==6
+
+def test_generated_handwriting_transcription_and_select_contract():
+    from core.handwriting_ai_check import HandwritingCheckContext, normalize_multi_part_handwriting_answer
+    from core.practice_student_payload import student_question_payload
+
+    p=dict(generate(31,7),skill_id=skill_for(31))
+    ctx=HandwritingCheckContext(skill_id=p["skill_id"],problem_type_id=p["problem_type_id"],
+                                answer_type=p["answer_type"],correct_answer=p["correct_answer"],
+                                answer_contract=p["answer_contract"])
+    expected=p["correct_answer"]
+    partial=normalize_multi_part_handwriting_answer("(1) "+expected["part_1"],ctx)
+    assert not check_multi_part_answer(partial,expected,answer_contract=p["answer_contract"])["is_correct"]
+    whole=normalize_multi_part_handwriting_answer("(1) "+expected["part_1"]+"\n(2) "+expected["part_2"],ctx)
+    assert check_multi_part_answer(whole,expected,answer_contract=p["answer_contract"])["is_correct"]
+    for order, options in [(24,["是","否"]),(11,["<","=",">"])]:
+        public=student_question_payload(dict(generate(order,9),skill_id=skill_for(order)))
+        assert "correct_answer" not in public
+        assert public["answer_contract"]["parts"][0]["choices"]==options
+
+def test_number_line_uses_real_shared_canvas_runtime():
+    import shutil
+    import subprocess
+    from pathlib import Path
+    node=shutil.which("node")
+    if not node:
+        pytest.skip("Node runtime unavailable; browser renderer test cannot run")
+    specs=[generate(order,18)["visual_spec"] for order in (8,10,11,32)]
+    root=Path(__file__).resolve().parents[1]
+    code="""
+const assert=require('assert');
+const fs=require('fs');
+const render=require('./static/js/visual_spec.js');
+for (const spec of JSON.parse(fs.readFileSync(0,'utf8'))) {
+    assert(render.isVisualSpecRenderable(spec));
+    for (const width of [390,1024]) {
+        const projected=render.projectLabeledPoints(spec,{x:0,y:0,width,height:235}).points;
+        for (const p of spec.points) {
+            assert(Number.isFinite(projected[p.label].x));
+            assert(Number.isFinite(projected[p.label].y));
+            assert(projected[p.label].x>0 && projected[p.label].x<width);
+        }
+    }
+}
+"""
+    done=subprocess.run([node,"-e",code],input=json.dumps(specs),cwd=root,text=True,capture_output=True)
+    assert done.returncode==0,done.stderr

@@ -4199,7 +4199,7 @@ span[style*="粗細"],
                 || (isVerifiedElectiveA2U07Payload(payload) && Number(payload.textbook_example_id) === 2102659);
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
-                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)
+                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload) || isJuniorKangxuan11WritableNumberLine(payload)
                     || (isMath3AU03ScratchpadFigure(payload)
                         && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
                         && (payload.answer_contract?.parts || []).some(part => part.checker === 'angle_set_checker'))
@@ -7260,6 +7260,14 @@ span[style*="粗細"],
                 && spec?.placement === 'stem_with_handwriting');
         }
 
+        function isJuniorKangxuan11WritableNumberLine(payload) {
+            const skill = String(payload?.skill_id || '');
+            const operation = String(payload?.problem_type_id || '');
+            const spec = payload?.visual_spec;
+            return skill.startsWith('jh_') && spec?.kind === 'number_line_canvas'
+                && /^junior_kx_11_src(?:08|10|11|32)$/.test(operation);
+        }
+
         function isScopedManualPlot(payload) {
             return Boolean(isMath3AU05ManualPlot(payload) || isMath3AU07ManualPlot(payload) || isMath3AU08Manual(payload) || isMath3AU09Proof(payload));
         }
@@ -9200,7 +9208,7 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
+                    if (isJuniorKangxuan11WritableNumberLine(data) || isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
                         || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data) || isMath4AU04WritableGivenFigure(data) || isMath4AU05WritableGivenFigure(data) || isMath4AU06WritableGivenFigure(data) || isMath4AU07WritableGivenFigure(data) || isMath4AU08WritableGivenFigure(data) || isMath4AU10WritableGivenFigure(data) || isElectiveA1U01WritableGivenFigure(data) || isElectiveA1U02WritableGivenFigure(data) || isElectiveA1U03WritableGivenFigure(data) || isElectiveA1U04WritableGivenFigure(data) || isElectiveA1U05WritableGivenFigure(data) || isElectiveA1U06WritableGivenFigure(data) || isElectiveA2U01WritableGivenFigure(data) || isElectiveA2U02WritableGivenFigure(data) || isElectiveA2U03WritableGivenFigure(data) || isElectiveA2U04WritableGivenFigure(data) || isElectiveA2U05WritableGivenFigure(data) || isElectiveA2U06WritableGivenFigure(data) || isElectiveA2U07WritableGivenFigure(data)) {

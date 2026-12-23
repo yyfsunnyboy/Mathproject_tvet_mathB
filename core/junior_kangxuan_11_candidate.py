@@ -40,9 +40,21 @@ def reviewed_order(row):
         return None
     return None
 
-def _axis(values):
-    points=[dict(x=float(Fraction(p["value"])),y=0,label=p["label"]) for p in plot_rational_points_on_number_line(values)["points"]] if values else []
-    return {"kind":"number_line_canvas","axis_range":{"min":-10,"max":10},"x_range":[-10,10],"y_range":[-1,1],"points":points,"editable":True}
+def _mixed(whole, numerator, denominator):
+    sign = "−" if whole < 0 else ""
+    return rf"{sign}{abs(whole)}\(\frac{{{numerator}}}{{{denominator}}}\)"
+
+
+def _axis(values, labels=None):
+    points = [dict(x=float(Fraction(p["value"])), y=0, label=p["label"])
+              for p in plot_rational_points_on_number_line(values, labels)["points"]] if values else []
+    # A point-only spec is not drawable by the shared renderer; include a real axis.
+    axis = {"through_points": [[-10,0],[10,0]], "extend":False, "color":"#334155"}
+    ticks = [{"through_points": [[x/2,-.13],[x/2,.13]], "extend":False, "color":"#64748b"} for x in range(-19,20)]
+    return {"kind":"number_line_canvas","axis_range":{"min":-10,"max":10},
+            "x_range":[-10,10],"y_range":[-1,1],"points":points,
+            "lines":[axis,*ticks],"render_explicit_line_styles":True,"editable":True,"show_grid":False}
+
 
 def generate(order,seed):
     component=anchor(order)
@@ -56,10 +68,14 @@ def generate(order,seed):
     label=[]
     kinds=[]
     if order in {7,9}:
-        vals=[a,-b] if order==7 else [Fraction(a,2),-Fraction(3*b+1,3)]
-        op="plot_rational_points_on_number_line"
-        matrix=dict(domain_operation=op,givens={"points":list(map(str,vals))},answer=plot_rational_points_on_number_line(vals),validation_facts={})
-        data=adapt_rational_numbers_matrix(matrix,domain_operation=op)
+        vals = [a,-b] if order==7 else [Fraction(10+a,10),-Fraction(3*b+1,3)]
+        op = "plot_rational_points_on_number_line"
+        matrix = dict(domain_operation=op,givens={"points":list(map(str,vals))},
+                      answer=plot_rational_points_on_number_line(vals),validation_facts={})
+        data = adapt_rational_numbers_matrix(matrix,domain_operation=op)
+        if order==9:
+            question = f"在數線上標記 A(1.{a})、B({_mixed(-b,1,3)})。"
+            data.update(question=question,question_text=question)
         data.update(component_id=component,graded=False,handwriting_allowed=True)
         return data
     if order==4:
@@ -67,7 +83,7 @@ def generate(order,seed):
     elif order==5:
         q=f"獲利記正。直接損失 {a} 元如何記錄？成本 {n+b} 元、售價 {n} 元的交易如何記錄？"; v=[-a,-b]
     elif order==31:
-        q=f"以 {n} 為基準，高於基準記正。原值 {n-a} 應記多少？記為 +{b} 的原值又是多少？";v=[-a,n+b]
+        q=f"以 {n} 為基準，高於基準記正。原值 {n-a} 應記多少？記為 −{b} 的原值又是多少？";v=[-a,n-b]
         label=["記錄","原值"]
     elif order==6:
         values=[-a,h,0,-Fraction(3*a+1,3),b]
@@ -76,25 +92,35 @@ def generate(order,seed):
         label=["負數","整數","同號數"]; kinds=["set"]*3
     elif order in {8,10,32}:
         size={8:3,10:2,32:5}[order]
-        values=rng.sample(range(-8,9),size)
+        excluded = {a,-b} if order==8 else ({-2} if order==10 and a==5 else set())
+        values=rng.sample([x for x in range(-8,9) if x not in excluded],size)
         v=values if order==8 else [Fraction(2*x+1,2) for x in values]
-        label=[chr(65+i) for i in range(size)]
-        visual=_axis(v)
-        q="讀取數線各標示點的坐標。"
-        if order!=32:
-            q+=f"另在手寫區標記 X({a})、Y({-b})；描點自行核對，不併入座標判分。"
+        if order==32:
+            v[0]=values[0]  # preserve integer and noninteger readings
+        label=list({8:"EFG",10:"FG",32:"ABCDE"}[order])
+        visual=_axis(v,label)
+        q="讀取數線各標示點的坐標。小刻度每格是 0.5。"
+        if order==8:
+            q=f"先在手寫區標記 C({a})、D({-b})，描點自行核對。"+q
+        elif order==10:
+            q=f"先標記 C({_mixed(a,1,4)})、D({_mixed(-b,3,5)})、E(−1.{a})，描點自行核對。"+q
     elif order==11:
-        q=f"先在手寫區標點（自行核對），再逐組比較：−{a} 與 0、{h} 與 −{b}、−{h} 與 −1/2。各欄選 < 或 >。"
+        q=(f"先在手寫區標記 −{a}、{_mixed(-a,1,3)}、1.{a}、−1.{b}、−2/3、0（描點自行核對）。"
+           f"再逐組比較：−{a} 與 0、1.{a} 與 −1.{b}、{_mixed(-a,1,3)} 與 −2/3。")
         visual=_axis([]);v=["<",">","<"];kinds=["text"]*3
     elif order==12:
         x=-Fraction(a,b);q=f"某數既不小於 {x}，亦不大於它。求此數。";v=[x]
     elif order==13:
         x=-Fraction(a,b);q=f"若 u < {x} 且 {x} < w，哪個數較大？填 u 或 w。";v=["w"]; kinds=["text"]
-    elif order in {14,34}:
-        q=f"依序求 −{a}、{h}、"+("0、" if order==34 else "")+f"−(−{b}) 的相反數。"
-        v=[a,-h]+([0] if order==34 else [])+[-b]
+    elif order==14:
+        q=f"依序求 −1.{a}、{_mixed(b,2,5)}、−(−{b}) 的相反數。"
+        v=[Fraction(10+a,10),-Fraction(5*b+2,5),-b]
+    elif order==34:
+        q=f"依序求 −{a}、{h}、0、−(−{b}) 的相反數。"
+        v=[a,-h,0,-b]
     elif order==16:
-        q=f"依序求 {a}、−{b}、{h}、−{h} 的絕對值。";v=[a,b,h,h]
+        q=f"依序求 {a}、−1.{b}、{_mixed(b,1,2)}、{_mixed(-b,1,2)} 的絕對值。"
+        v=[a,Fraction(10+b,10),h,h]
     elif order in {18,19}:
         q=f"依序求 −{a} 與 −{b} 的絕對值，並在比較欄填 < 或 >。"
         v=[a,b,"<" if a<b else ">"]; kinds=["numeric","numeric","text"]
@@ -114,10 +140,10 @@ def generate(order,seed):
             24:(f"−{a}、0、{b} 都屬於整數嗎？",["是"]),
             25:(f"若想判讀離原點 {a} 格的坐標，只標原點、不定單位長或正向就足夠嗎？",["否"]),
             26:(f"若 P 在 Q 左邊 {a} 格，P 的坐標比較小嗎？",["是"]),
-            27:(f"1/{a} 是最小正數嗎？",["否"]),
-            28:(f"若 u=v={a}，一定有 u>v 或 u<v 嗎？",["否"]),
-            29:(f"−{a} 和 {a} 到原點的距離相等嗎？",["是"]),
-            30:(f"0 與 {a} 的絕對值都為正數嗎？",["否"]),
+            27:(f"「最小的正數是 1/{a}，最大的負數是 −1/{b}」是否正確？",["否"]),
+            28:(f"對任意兩數 u、v（允許同一數，例如 {a}），是否一定有 u>v 或 u<v？",["否"]),
+            29:(f"兩數若互為相反數（例如 {a} 和 −{a}），它們到原點的距離是否必相等？",["是"]),
+            30:(f"「不論數值是多少，包括 0、{a} 和 −{b}，絕對值一定為正」對嗎？",["否"]),
             37:(f"若兩數的絕對值都等於 {a}，(1) 兩數必相等嗎？(2) 兩數必互為相反數嗎？理由請在手寫區自行核對。",["否","否"]),
         }
         q,v=choices[order];q+=" 請選「是」或「否」。";kinds=["text"]*len(v)
