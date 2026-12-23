@@ -312,3 +312,8 @@ def test_official_pair_name_uses_section_not_minor_title_typo():
     assert source_pair_key(a)==source_pair_key(b+"(學)")
     assert source_pair_key(a)!=source_pair_key(b+"(師)")
     assert source_pair_key(a)!=source_pair_key(b.replace("1-3","1-4"))
+
+
+def test_contiguous_subparts_reordered_and_pedagogical_tail_excluded():
+    rows=parse_student_pdf_lines([["隨堂練習", "計算各式。", "(2) 4+5", "(1) 1+2", "由前面的討論可以知道:", "廣義課文"]])
+    assert rows[0]["student_stem"].splitlines()==["計算各式。", "(1) 1+2", "(2) 4+5"]

@@ -513,7 +513,7 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_reg
     removed={id(rows[i]) for i in used}
     rows.sort(key=lambda row:(round(row["y"],1),row["x"]))
     used={i for i,row in enumerate(rows) if id(row) in removed}
-    history_rows=[row for row in rows if re.search(r"數學史|數學好好玩",normalize(row["text"]))]
+    history_rows=[row for row in rows if re.search(r"數學史|數學好好玩",normalize(row["text"])) or normalize(row["text"])=="數學遊戲"]
     history_boundary=None
     if history_rows:
         headline=min(row["y"] for row in history_rows)
@@ -542,12 +542,18 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_reg
         if row in solution_rows:
             result.append("解");continue
         if text.startswith("@kangxuan-vector:"):
+            if has_self_check and x < page.rect.width*.60:continue
             result.append(text);continue
+        if x<page.rect.width*.20 and row["bbox"][2]<page.rect.width*.24 and spans and all("DFHeiStd-W3" in sp.get("font","") and 9<sp.get("size",0)<11.2 for sp in spans):continue
+        if has_self_check and spans and all("DFKaiShu" in sp.get("font","") and sp.get("color",0)>0x222222 for sp in spans):
+            result.append("@kangxuan-annotation:"+text);continue
         if has_pretest and x < page.rect.width*.48 and not _AUR.search(text): continue
         if has_self_check and x < page.rect.width*.60: continue
         if re.fullmatch(r"\d+",text) and any("Arial-Bold" in sp.get("font","") and sp.get("size",0)>20 and sp.get("color")==0xffffff for sp in spans):continue
         if re.match(r"^解答詳見",text):continue
-        if re.match(r"^P\.\s*\d+",text) and all(span.get("size",0)<11 for span in spans):continue
+        # Small marginal example references are not student response fields.
+        if re.fullmatch(r"P\.\s*\d+\s*(?:例\s*\d+)?",text):continue
+        text=re.sub(r"\s+P\.\s*\d+\s*例\s*\d+\s*$","",text).strip()
         # Graphic heading may contain only first glyph (自), while numeric
         # markers have rounded-bold font; retain actual section parent order.
         if text=="自" and any("W7" in span.get("font", "") and span.get("size",0)>20 for span in spans):
@@ -618,6 +624,9 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             if current and current.get("kind")=="in_class_practice" and any(chinese_line.startswith(prefix) for prefix in (nonquestion_prefixes or []) if len(prefix)>=8):
                 current["boundary_evidence"]={"kind":"word_table_following_prose","pdf_page":page,"pdf_line":no}
                 current=None;bucket=None;hidden=True;continue
+            if current and current["kind"]=="in_class_practice" and current["stem_lines"] and re.match(r"^(?:由前面的討論可以知道|由例\s*\d+\s*與隨堂練習可知)\s*[:：,，]",line):
+                current["boundary_evidence"]={"kind":"explicit_pedagogical_exposition_marker","pdf_page":page,"pdf_line":no}
+                current=None;bucket=None;hidden=True;continue
             if _SIDEBAR.match(line):
                 current = None; bucket = None; hidden = True; continue
             found = False
@@ -658,6 +667,9 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
                     candidate["pdf_page"]=page
                     current.setdefault("vector_figure_candidates",[]).append(candidate)
                 continue
+            if line.startswith("@kangxuan-annotation:"):
+                if current is not None and not hidden:current.setdefault("source_annotations",[]).append(line.removeprefix("@kangxuan-annotation:"))
+                continue
             if current is not None and not hidden:
                 current["stem_lines"].append(line)
                 if page not in current["pdf_pages"]: current["pdf_pages"].append(page)
@@ -668,7 +680,23 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
                         current=None;bucket=None;hidden=True
     assessment_order=0
     for parent in parents:
-        parent["student_stem"] = "\n".join(parent.pop("stem_lines"))
+        stem_lines=parent.pop("stem_lines")
+        # Complete contiguous explicitly numbered subparts may arrive inverted
+        # by slight baseline differences in adjacent columns. Restore their
+        # printed numbering; never reorder multiline or separately nested rows.
+        subpart=re.compile(r"^\((\d+)\)\s*\S")
+        i=0
+        while i<len(stem_lines):
+            if not subpart.match(stem_lines[i]):i+=1;continue
+            j=i+1
+            while j<len(stem_lines) and subpart.match(stem_lines[j]):j+=1
+            numbers=[int(subpart.match(v)[1]) for v in stem_lines[i:j]]
+            if len(numbers)>1 and sorted(numbers)==list(range(min(numbers),max(numbers)+1)):
+                stem_lines[i:j]=sorted(stem_lines[i:j],key=lambda v:int(subpart.match(v)[1]))
+            i=j
+        if parent.get("source_annotations"):
+            stem_lines.extend("（圖中註記："+annotation+"）" for annotation in parent["source_annotations"])
+        parent["student_stem"] = "\n".join(stem_lines)
         parent["mastery_scope"] = "prerequisite_diagnostic" if parent["kind"]=="pretest" else "section"
         if parent["kind"] in {"section_assessment", "challenge"}:
             assessment_order += 1
