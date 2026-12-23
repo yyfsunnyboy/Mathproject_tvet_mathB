@@ -45,15 +45,23 @@ def _mixed(whole, numerator, denominator):
     return rf"{sign}{abs(whole)}\(\frac{{{numerator}}}{{{denominator}}}\)"
 
 
-def _axis(values, labels=None):
+def _axis(values, labels=None, subdivisions=None, bounds=(-10, 10)):
+    lo, hi = bounds
     points = [dict(x=float(Fraction(p["value"])), y=0, label=p["label"])
               for p in plot_rational_points_on_number_line(values, labels)["points"]] if values else []
-    # A point-only spec is not drawable by the shared renderer; include a real axis.
-    axis = {"through_points": [[-10,0],[10,0]], "extend":False, "color":"#334155"}
-    ticks = [{"through_points": [[x/2,-.13],[x/2,.13]], "extend":False, "color":"#64748b"} for x in range(-19,20)]
-    return {"kind":"number_line_canvas","axis_range":{"min":-10,"max":10},
-            "x_range":[-10,10],"y_range":[-1,1],"points":points,
-            "lines":[axis,*ticks],"render_explicit_line_styles":True,"editable":True,"show_grid":False}
+    # All unit lengths stay equal. Fine ticks exist only in designated intervals.
+    divisions = subdivisions or {}
+    line = lambda points, color: {"through_points":points,"extend":False,"color":color}
+    axis = line([[lo,0],[hi,0]],"#334155")
+    ticks = [line([[x,-.18],[x,.18]],"#334155") for x in range(lo+1,hi)]
+    for left, division in divisions.items():
+        ticks.extend(line([[left+j/division,-.095],[left+j/division,.095]],"#64748b")
+                     for j in range(1,division))
+    points.extend({"x":x,"y":-.35,"label":str(x),"label_only":True} for x in range(lo+1,hi))
+    return {"kind":"number_line_canvas","axis_range":{"min":lo,"max":hi},
+            "x_range":[lo,hi],"y_range":[-1,1],"points":points,
+            "lines":[axis,*ticks],"render_explicit_line_styles":True,"editable":True,
+            "show_grid":False,"show_cartesian_axes":False}
 
 
 def generate(order,seed):
@@ -86,24 +94,30 @@ def generate(order,seed):
         q=f"以 {n} 為基準，高於基準記正。原值 {n-a} 應記多少？記為 −{b} 的原值又是多少？";v=[-a,n-b]
         label=["記錄","原值"]
     elif order==6:
-        values=[-a,h,0,-Fraction(3*a+1,3),b]
-        q="從 "+ "、".join(map(str,values))+" 選出負數、整數、與 −1 同號的數，欄內用逗號分隔。"
+        values=[Fraction(10+a,10),-Fraction(20+b,10),-Fraction(3*a+1,3),0,-(n+1),n,Fraction(5*b+1,5)]
+        text=[f"1.{a}",f"−2.{b}",_mixed(-a,1,3),"0",str(-(n+1)),str(n),_mixed(b,1,5)]
+        q="從 "+ "、".join(text)+f" 選出負數、整數、與 −1.{a} 同號的數，欄內用逗號分隔。"
         v=[[x for x in values if x<0],[x for x in values if Fraction(x).denominator==1],[x for x in values if x<0]]
         label=["負數","整數","同號數"]; kinds=["set"]*3
-    elif order in {8,10,32}:
-        size={8:3,10:2,32:5}[order]
-        excluded = {a,-b} if order==8 else ({-2} if order==10 and a==5 else set())
-        values=rng.sample([x for x in range(-8,9) if x not in excluded],size)
-        v=values if order==8 else [Fraction(2*x+1,2) for x in values]
-        if order==32:
-            v[0]=values[0]  # preserve integer and noninteger readings
-        label=list({8:"EFG",10:"FG",32:"ABCDE"}[order])
+    elif order==8:
+        v=rng.sample([x for x in range(-8,9) if x not in {a,-b}],3)
+        label=list("EFG")
         visual=_axis(v,label)
-        q="讀取數線各標示點的坐標。小刻度每格是 0.5。"
-        if order==8:
-            q=f"先在手寫區標記 C({a})、D({-b})，描點自行核對。"+q
-        elif order==10:
-            q=f"先標記 C({_mixed(a,1,4)})、D({_mixed(-b,3,5)})、E(−1.{a})，描點自行核對。"+q
+        q=f"先在手寫區標記 C({a})、D({-b})，描點自行核對。接著讀取 E、F、G 的坐標。"
+    elif order==10:
+        c,d=2+a%3,2+b%3
+        f_start, g_start=1+a%2,-2
+        v=[f_start+Fraction(rng.randint(1,2),3),g_start+Fraction(rng.randint(1,4),5)]
+        label=list("FG")
+        visual=_axis(v,label,{f_start:3,g_start:5},(-6,6))
+        q=(f"先標記 C({_mixed(c,1,4)})、D({_mixed(-d,3,5)})、E(−2.{a})，描點自行核對。"
+           "接著讀出 F、G 的坐標。細刻度只在各自的單位區間內等分。")
+    elif order==32:
+        v=[rng.choice((4,5)),2+Fraction(rng.choice((1,2)),3),Fraction(rng.choice((2,4,6,8)),10),
+           -1+Fraction(rng.choice((1,3)),4),-3+Fraction(rng.choice((1,3,7,9)),10)]
+        label=list("ABCDE")
+        visual=_axis(v,label,{2:3,0:5,-1:4,-3:10},(-4,7))
+        q="依序讀出 A、B、C、D、E 的坐標。同一單位區間內的小刻度等距；可用分數或等值小數。"
     elif order==11:
         q=(f"先在手寫區標記 −{a}、{_mixed(-a,1,3)}、1.{a}、−1.{b}、−2/3、0（描點自行核對）。"
            f"再逐組比較：−{a} 與 0、1.{a} 與 −1.{b}、{_mixed(-a,1,3)} 與 −2/3。")
@@ -116,8 +130,8 @@ def generate(order,seed):
         q=f"依序求 −1.{a}、{_mixed(b,2,5)}、−(−{b}) 的相反數。"
         v=[Fraction(10+a,10),-Fraction(5*b+2,5),-b]
     elif order==34:
-        q=f"依序求 −{a}、{h}、0、−(−{b}) 的相反數。"
-        v=[a,-h,0,-b]
+        q=f"依序求 {a}、−1/{b}、0、−(−2.{b}) 的相反數。"
+        v=[-a,Fraction(1,b),0,-Fraction(20+b,10)]
     elif order==16:
         q=f"依序求 {a}、−1.{b}、{_mixed(b,1,2)}、{_mixed(-b,1,2)} 的絕對值。"
         v=[a,Fraction(10+b,10),h,h]
@@ -127,9 +141,9 @@ def generate(order,seed):
         if order==19:
             q+="最後填原來兩數中較大者。";v.append(max(-a,-b)); kinds.append("numeric")
     elif order in {20,21}:
-        k=a if order==20 else h;q=f"列出滿足絕對值等於 {k} 的所有數，用逗號分隔。";v=[[-k,k]];kinds=["set"]
+        k=a if order==20 or seed%2==0 else h;q=f"列出滿足絕對值等於 {k} 的所有數，用逗號分隔。";v=[[-k,k]];kinds=["set"]
     elif order in {22,23,36}:
-        k=a if order!=36 else h; q=f"列出絕對值小於 {k} 的所有"+("負整數" if order==23 else "整數")+"，用逗號分隔。"
+        k=a if order!=36 else Fraction(10*b+a,10); bound=f"{b}.{a}" if order==36 else str(k); q=f"列出絕對值小於 {bound} 的所有"+("負整數" if order==23 else "整數")+"，用逗號分隔。"
         v=[[j for j in range(-9,10) if abs(j)<k and (order!=23 or j<0)]];kinds=["set"]
     elif order==35:
         q=f"由小到大排列 −{a}、{h}、−(−1/2)、0、|−{b}|，依序填五格。"
