@@ -180,3 +180,13 @@ def test_math3a_u02_ranking_has_relation_and_letter_keys_without_leaking_order(m
         "keyboard_groups"] == ["angle", "relation", "interval"]
     assert student_question_payload({**question, "answer_contract": {"checker": "pi_set_checker"}})[
         "keyboard_groups"] == ["angle", "set_braces"]
+
+
+def test_mathlive_single_token_roots_and_division():
+    import json, subprocess
+    from pathlib import Path
+    js = Path(__file__).resolve().parents[1] / 'static/js/mathlive_input.js'
+    samples = [r'3\sqrt3i', r'3\sqrt{3}i', r'\sqrt12', r'\sqrt{12}', r'\sqrt[3]8', r'4\div5', r'\sqrtfoo']
+    script = 'const m=require('+json.dumps(js.as_posix())+');console.log(JSON.stringify('+json.dumps(samples)+'.map(m.mathliveLatexToPlain)))'
+    result = json.loads(subprocess.check_output(['node','-e',script], text=True))
+    assert result == ['3sqrt(3)i','3sqrt(3)i','sqrt(1)2','sqrt(12)','(8)^(1/3)','4/5',r'\sqrtfoo']
