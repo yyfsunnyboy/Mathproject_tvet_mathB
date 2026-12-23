@@ -1101,6 +1101,9 @@ def _practice_type_rotation_section_available(skill_id: str, *, chapter_review: 
 def inject_chapter_self_practice_readiness():
     def chapter_self_practice_ready(curriculum, volume, chapter):
         from core.chapter_self_practice_legacy import read_chapter
+        if curriculum == "junior_high":
+            from core.junior_kangxuan_11_runtime import VOLUME, CHAPTER, worksheet
+            return volume == VOLUME and chapter == CHAPTER and bool(worksheet())
         if curriculum == "general":
             from core.general_high_practice_policy import general_high_chapter_preview
             return bool(general_high_chapter_preview(volume, chapter))
@@ -1143,6 +1146,11 @@ def chapter_self_practice():
     chapter = request.args.get("chapter", "")
     from core.general_high_practice_policy import general_high_chapter_preview
 
+    from core.junior_kangxuan_11_runtime import VOLUME as junior_volume, CHAPTER as junior_chapter, worksheet as junior_worksheet
+    if volume == junior_volume and chapter == junior_chapter:
+        junior_slots = junior_worksheet()
+        if junior_slots:
+            return _junior_11_chapter_worksheet(volume, chapter, junior_slots)
     general_unit = general_high_chapter_preview(volume, chapter)
     if general_unit:
         return _general_high_chapter_worksheet(general_unit)
@@ -1311,6 +1319,47 @@ def chapter_self_practice():
     return render_template("chapter_self_practice.html", **context, row_id=row.id,
                            stem=stem or raw_stem, assets=assets, choices=choices,
                            multi=multi, can_check=can_check, feedback=feedback, solution=solution)
+
+
+def _junior_11_chapter_worksheet(volume, chapter, slots):
+    from secrets import randbits
+    from core.junior_kangxuan_11_runtime import variant
+    from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
+    from core.question_image_assets import list_student_image_assets_from_notes
+    from models import TextbookExample
+
+    pos = min(max(request.args.get("item", 1, type=int),1),len(slots))
+    slot = slots[pos-1]
+    here = url_for("practice.chapter_self_practice",volume=volume,chapter=chapter,item=pos)
+    seeds = dict(session.get("junior_11_worksheet_seeds") or {})
+    key = str(pos)
+    if request.method=="POST":
+        if slot["graded"] and request.form.get("action")=="regenerate":
+            old = variant(slot,seeds[key]) if key in seeds else None
+            for _ in range(8):
+                candidate_seed = randbits(32)
+                if old is None or variant(slot,candidate_seed) != old:
+                    seeds[key]=candidate_seed
+                    session["junior_11_worksheet_seeds"]=seeds
+                    break
+        return redirect(here,code=303)
+    context=dict(volume=volume,chapter=chapter,pos=pos,total=len(slots),curriculum="junior_high",assessment_can_regenerate=slot["graded"])
+    if slot["graded"]:
+        if key not in seeds:
+            seeds[key]=randbits(32)
+            session["junior_11_worksheet_seeds"]=seeds
+        generated=variant(slot,seeds[key])
+        generated["records_skill_mastery"]=False
+        return _render_chapter_practice_index(context,(slot["skill_id"],generated),"評量變題")
+    row=db.session.get(TextbookExample,slot["textbook_example_id"])
+    reference=entry_for_junior_reviewed_row(row)
+    if not reference:
+        return _render_chapter_practice_index(context,None,"教材原題")
+    data=dict(question_text=row.problem_text,image_assets=list_student_image_assets_from_notes(row.notes),
+              answer_type="text",correct_answer="",graded=False,check_mode=UNGRADED_SELF_STUDY_MODE,
+              fixed_textbook_practice="ungraded",handwriting_allowed=True,
+              reference_solution=reference["reference_solution"],textbook_example_id=row.id)
+    return _render_chapter_practice_index(context,(slot["skill_id"],data),"教材原題｜不自動評分")
 
 
 def _general_high_chapter_worksheet(unit):
@@ -1753,6 +1802,24 @@ def _grade_chapter_practice(current, student_answer, reference_only):
     answer = current.get("correct_answer")
     options = current.get("choices") or []
     display = _choice_display_label_and_text(answer, options)
+    if current["skill_id"].startswith("jh_"):
+        from core.junior_kangxuan_11_runtime import worksheet
+        slot = next((s for s in worksheet() if s["skill_id"] == current["skill_id"] and
+                     s["textbook_example_id"] == current.get("textbook_example_id")), None)
+        if slot is None or (slot["graded"] and slot["operation"] != current.get("problem_type_id")):
+            return jsonify(correct=None, graded=False, error_code="JUNIOR_CHAPTER_ITEM_NOT_AVAILABLE"), 409
+        if not slot["graded"]:
+            return jsonify(correct=None, graded=False, result="教材原題不自動評分。",
+                           reference_solution=solution if reference_only else [])
+        if reference_only:
+            text = _math3a_u03_chapter_reference_answer(current, display)
+            return jsonify(correct=None, graded=False, reference_solution=[text] if text else [])
+        verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
+        okay = verdict.get("correct") is True
+        return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
+                       per_part_results=[{k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
+                                         for p in verdict.get("per_part_results") or []],
+                       result=verdict.get("result") or ("答對了！" if okay else "再試一次。"))
     general_question = current["skill_id"].startswith("gh_")
     if str(current.get("problem_type_id") or "").startswith("elective_a1_u02_") and current.get("graded") is False:
         from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_u02_chapter
@@ -2817,7 +2884,7 @@ def _emit_check_result(
                     pt = str(
                         cq.get("mastery_problem_type_id") or ""
                     ) if skill_id.startswith("vh_數學B4_") or (
-                        skill_id.startswith("gh_") and cq.get("mastery_problem_type_id")
+                        skill_id.startswith(("gh_", "jh_")) and cq.get("mastery_problem_type_id")
                     ) else str(
                         cq.get("problem_type_id")
                         or meta.get("problem_type_id")
@@ -4323,6 +4390,14 @@ def _math4a_u03_component_request(skill_id, requested_component_id, problem_type
 def _generated_skill_assessment_response(skill_id, generated):
     from core.elective_promoted_display import restore_promoted_elective_display_contract
     data = _prepare_runtime_session_payload(_canonicalize_route_payload(generated), skill_id, [])
+    if skill_id.startswith("jh_") and generated.get("source_anchor_id"):
+        from core.junior_kangxuan_11_runtime import catalog
+        slot = catalog().get(generated["source_anchor_id"]) or {}
+        if slot.get("graded") and slot.get("skill_id") == skill_id and slot.get("operation") == generated.get("problem_type_id"):
+            for field in ("practice_stage", "practice_stage_review", "mastery_problem_type_id",
+                          "source_anchor_id", "visual_spec", "handwriting_allowed", "answer_instruction"):
+                if field in generated:
+                    data[field] = generated[field]
     from core.math3a_u10_candidate_runtime import is_verified_question as is_verified_u10
 
     if is_verified_u10(generated):
@@ -5088,6 +5163,16 @@ def next_question():
                     problem_type = previous_type
                 else:
                     problem_type = pending_types[(pending_types.index(previous_type) + 1) % len(pending_types)]
+            if skill_id.startswith("jh_"):
+                from core.junior_kangxuan_11_runtime import stages_for_card_variant
+                try:
+                    generated=stages_for_card_variant(skill_id,problem_type,random.randrange(1_000_000_000))
+                except (ValueError,RuntimeError,LookupError,TypeError):
+                    return _question_delivery_failure_response(skill_id,0)
+                generated.update(practice_stage=selected_stage["id"],practice_stage_review=bool(review_stage),
+                    mastery_problem_type_id=problem_type)
+                result=_generated_skill_assessment_response(skill_id,generated)
+                return result if result is not None else _question_delivery_failure_response(skill_id,0)
             if skill_id.startswith("gh_"):
                 from core.general_high_practice_policy import general_high_stage_generator_type, general_high_stage_routes
 

@@ -188,6 +188,9 @@ def practice_stages(skill_id: str, type_states: list[dict[str, Any]]) -> list[di
 
     reviewed_general = general_high_stage_routes(skill_id) if skill_id.startswith("gh_") else {}
     explicit_stages: dict[str, str] = {pt: stage for pt, (stage, _) in reviewed_general.items()}
+    if skill_id.startswith("jh_"):
+        from core.junior_kangxuan_11_runtime import routes
+        explicit_stages = routes(skill_id)
     if skill_id.startswith("vh_數學B4_"):
         from core.b4_practice_policy import b4_staged_types
         explicit_stages = b4_staged_types(skill_id)
