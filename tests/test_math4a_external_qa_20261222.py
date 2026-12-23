@@ -224,5 +224,14 @@ def test_promoted_math4a_packages_are_unchanged_from_base():
         "core/domain/promoted/math3a_u10_linear_systems/candidates/checkers.py",
         "core/domain/promoted/math3a_u10_linear_systems/candidates/source_contracts.py",
     }
-    assert set(changed) <= approved_math3a_revision_2
+    # Elective A packages were legitimately introduced after this historical
+    # 3A/4A baseline. Preserve the original assertion for all non-elective
+    # packages, and independently pin the complete pre-elective-QA release.
+    elective_prefix = "core/domain/promoted/elective_a"
+    assert {name for name in changed if not name.startswith(elective_prefix)} <= approved_math3a_revision_2
+    since_elective_release = subprocess.check_output(
+        ["git", "diff", "--name-only", "763eec47", "--", "core/domain/promoted"],
+        cwd=ROOT, text=True,
+    ).strip().splitlines()
+    assert all(name.startswith(elective_prefix) for name in since_elective_release)
     assert not any(name.startswith("core/domain/promoted/math4a_") for name in changed)
