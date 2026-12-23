@@ -43,6 +43,11 @@ _REQUIRED_ANCHOR_FIELDS = (
 
 def volume_slug(volume: str) -> str:
     raw = str(volume or "").strip()
+    # Preserve semester identity for the six junior-high volumes. The generic
+    # ASCII fallback would collapse 數學1上 and 數學1下 to the same slug.
+    junior = re.fullmatch(r"數學([123])([上下])", raw)
+    if junior:
+        return f"math_jh_{junior[1]}_{'up' if junior[2] == '上' else 'down'}"
     mapped = VOLUME_DIRECTORY_MAP.get(raw)
     if mapped:
         return mapped

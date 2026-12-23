@@ -1966,7 +1966,18 @@ def admin_textbook_importer_v3():
         scoped_dry_run = target_source_types is not None and str(
             request.form.get('dry_run', 'true')
         ).strip().lower() not in {'false', '0', 'no'}
-        if not has_gemini_api_key:
+        curriculum = normalize_curriculum(request.form.get('curriculum'))
+        if curriculum == 'junior_high' or request.form.get('publisher') == 'kangxuan':
+            from core.junior_kangxuan_profile import validate_profile
+            try:
+                validate_profile(curriculum, request.form.get('publisher'), str(request.form.get('volume') or '').strip())
+            except ValueError as exc:
+                return jsonify({'ok': False, 'error': str(exc)}), 400
+            if import_mode != 'update_existing' or str(request.form.get('dry_run')).lower() != 'true':
+                return jsonify({'ok': False, 'error': 'junior_stage1_preview_only',
+                                'message': '康軒國中目前僅能預覽，Stage 1 驗證前不可寫入或替換教材。'}), 409
+            scoped_dry_run = True
+        if not has_gemini_api_key and curriculum != 'junior_high':
             return jsonify({
                 "ok": False,
                 "error": "missing_gemini_api_key",
@@ -2223,7 +2234,14 @@ def admin_textbook_catalog_v3():
     api_key, key_source = resolve_gemini_api_key()
     has_gemini_api_key = bool(api_key)
     if request.method == 'POST':
-        if not has_gemini_api_key:
+        local_junior_catalog = request.form.get('curriculum') == 'junior_high'
+        if request.form.get('action') == 'confirm' and not has_gemini_api_key:
+            from core.textbook_catalog_v3 import decode_preview_token
+            try:
+                local_junior_catalog = decode_preview_token(str(request.form.get('preview_token') or '')).get('curriculum') == 'junior_high'
+            except ValueError:
+                local_junior_catalog = False
+        if not has_gemini_api_key and not local_junior_catalog:
             return jsonify({
                 "ok": False,
                 "error": "missing_gemini_api_key",

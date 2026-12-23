@@ -21,10 +21,13 @@ from core.textbook_importer_v3_source import (
     validate_textbook_source_batch,
 )
 
+from core.junior_kangxuan_profile import VOLUMES as JUNIOR_VOLUMES
+
 SOURCE_ROOT = Path("textbook_import") / "source"
 
 CURRICULUM_DIRECTORY_MAP: dict[str, str] = {
     "vocational": "vocational",
+    "junior_high": "junior_high",
 }
 
 VOLUME_DIRECTORY_MAP: dict[str, str] = {
@@ -36,6 +39,7 @@ VOLUME_DIRECTORY_MAP: dict[str, str] = {
 
 CURRICULUM_DISPLAY_MAP: dict[str, str] = {
     "vocational": "技高",
+    "junior_high": "國中",
 }
 
 VOLUME_DISPLAY_MAP: dict[str, str] = {
@@ -64,6 +68,11 @@ def resolve_source_directory(project_root: Path, curriculum: str, volume: str) -
             "invalid_curriculum",
             "課綱不在允許清單內。",
         )
+    if curriculum_key == "junior_high":
+        if volume_key not in JUNIOR_VOLUMES:
+            raise ValueError("invalid_volume", "國中冊別不符合康軒 profile")
+        relative = SOURCE_ROOT / "junior_high" / "kangxuan" / f"math_{volume_key[2]}_{'up' if volume_key.endswith('上') else 'down'}"
+        return Path(project_root) / relative, relative.as_posix()
     if volume_key not in VOLUME_DIRECTORY_MAP:
         raise ValueError(
             "invalid_volume",
@@ -124,6 +133,9 @@ def resolve_project_textbook_source_pair(
             or classification.get("section") != expected_section
         ):
             continue
+        if curriculum == "junior_high":
+            from core.junior_kangxuan_profile import source_pair_stem
+            stem = source_pair_stem(stem)
         normalized_stem = _normalize_source_name(stem)
         target = docx_by_stem if extension == ALLOWED_DOCX_EXT else pdf_by_stem
         target.setdefault(normalized_stem, []).append(path)
@@ -371,11 +383,11 @@ def upload_textbook_source_batch(
     docx_list = [f for f in (docx_files or []) if f and f.filename]
     pdf_list = [f for f in (pdf_files or []) if f and f.filename]
 
-    docx_map, docx_error = build_file_map(docx_list, ALLOWED_DOCX_EXT)
+    docx_map, docx_error = build_file_map(docx_list, ALLOWED_DOCX_EXT, junior_kangxuan=curriculum == "junior_high")
     if docx_error:
         return docx_error, 400
 
-    pdf_map, pdf_error = build_file_map(pdf_list, ALLOWED_PDF_EXT)
+    pdf_map, pdf_error = build_file_map(pdf_list, ALLOWED_PDF_EXT, junior_kangxuan=curriculum == "junior_high")
     if pdf_error:
         return pdf_error, 400
 

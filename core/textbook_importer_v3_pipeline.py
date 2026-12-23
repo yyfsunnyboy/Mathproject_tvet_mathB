@@ -1019,6 +1019,53 @@ def run_v3_pair_pipeline(
         "error": None,
     }
 
+    if curriculum == "junior_high" or publisher == "kangxuan":
+        from core.junior_kangxuan_profile import inspect_pair, validate_profile
+        try:
+            grade = validate_profile(curriculum, publisher, volume)
+            if allow_phase4 or replace_section:
+                raise ValueError("junior_stage1_preview_only")
+            if pdf is None or not pdf.is_file() or not docx.is_file():
+                raise ValueError("junior_docx_pdf_pair_required")
+            _emit(tid, task_queue, stage=STAGE_FILE_VALIDATION, status="success")
+            _emit(tid, task_queue, stage=STAGE_WORD_SCAN, status="running")
+            preview = inspect_pair(docx, pdf, volume=volume, publisher=publisher)
+            # Lookup existing exact-scope curriculum candidates only; never create
+            # or reassign rows during preview, and do not silently use vh_*.
+            from core.junior_kangxuan_profile import attach_section_skill_candidates
+            if has_app_context():
+                from models import SkillCurriculum
+                section_code = preview["section_code"]
+                matches = SkillCurriculum.query.filter_by(curriculum="junior_high", volume=volume, grade=grade).all()
+                candidates = [{"skill_id": row.skill_id, "paragraph": row.paragraph, "section": row.section}
+                              for row in matches if str(row.section or "").split()[0:1] == [section_code]
+                              and str(row.skill_id or "").startswith("jh_")]
+                attach_section_skill_candidates(preview,candidates)
+            report["junior_preview"] = preview
+            report["stage1_gate"] = preview["stage1_gate"]
+            report["metrics"] = {"word_scan": preview["docx_summary"],
+                                 "question_parse": {"phase2_blocks": len(preview["parents"])},
+                                 "formula_conversion": preview["formula_conversion"],
+                                 "pdf_visual": preview["pdf_visual_audit"],
+                                 "db_write": {"inserted": 0, "updated": 0}}
+            for step in (STAGE_WORD_SCAN, STAGE_QUESTION_PARSE):
+                _emit(tid, task_queue, stage=step, status="success")
+            _emit(tid, task_queue, stage=STAGE_FORMULA_CONVERSION, status="success" if not preview["formula_conversion"]["formula_failures"] else "skipped", metrics=preview["formula_conversion"])
+            _emit(tid, task_queue, stage=STAGE_PDF_VISUAL, status="success" if not preview.get("pdf_visual_error") else "skipped", metrics=preview["pdf_visual_audit"])
+            for step in (STAGE_CURRICULUM_BINDING, STAGE_AI_ALIGNMENT,
+                         STAGE_ANCHOR, STAGE_IMAGE_LINKING, STAGE_DB_WRITE):
+                _emit(tid, task_queue, stage=step, status="skipped", message="康軒預覽：尚待雙軌驗證，不寫 DB")
+            _emit(tid, task_queue, stage=STAGE_COMPLETE, status="success", message="預覽完成；Stage 1 BLOCKED")
+            report["ok"] = True
+        except Exception as exc:
+            report["error"] = {"stage": STAGE_FILE_VALIDATION, "error_code": "junior_kangxuan_preview_failed", "message": str(exc)}
+            _emit(tid, task_queue, stage=STAGE_FILE_VALIDATION, status="failed", message=str(exc))
+        report["stages"] = V3_IMPORT_TASKS[tid]["stages"]
+        if emit_stream_end and task_queue is not None:
+            task_queue.put({"type": "result", "result": report})
+            task_queue.put("END_OF_STREAM")
+        return report
+
     tracker = GeminiUsageTracker()
 
     def fail(stage: str, code: str, message: str, details: Any = None) -> dict[str, Any]:
@@ -2280,6 +2327,11 @@ def build_v3_ui_result_payload(batch_report: dict[str, Any]) -> dict[str, Any]:
         "stages": batch_report.get("stages"),
         # "database" above says rows were written; only a READY gate says they are a usable Stage 1 source.
         "stage1Ready": bool(ok_pairs) and not failed_pairs and all((p.get("stage1_gate") or {}).get("stage1_ready") is True for p in pairs),
+        "juniorPreview": [{"profile": p["junior_preview"]["profile"], "grade": p["junior_preview"]["grade"],
+            "sectionCode": p["junior_preview"]["section_code"], "counters": p["junior_preview"]["counters"],
+            "parentCount": len(p["junior_preview"]["parents"]), "wordAligned": sum("word_evidence" in x for x in p["junior_preview"]["parents"]),
+            "wordStructuralMatches": p["junior_preview"]["word_structural_matches"]}
+            for p in pairs if p.get("junior_preview")],
         "stage1Gate": [
             {"baseName": p.get("base_name"), **{k: (p.get("stage1_gate") or {}).get(k) for k in ("status", "rows", "reasons", "blocked", "needs_review")}}
             for p in pairs

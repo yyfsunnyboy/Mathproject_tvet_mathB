@@ -96,7 +96,8 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">冊別</label>
-                    <input class="form-control" type="text" name="volume" value="數學B2" required>
+                    <input class="form-control" type="text" name="volume" value="數學B2" id="catalogVolume" required>
+                    <select class="form-select d-none" id="juniorCatalogVolume"><option value="數學1上">數學1上</option><option value="數學1下">數學1下</option><option value="數學2上">數學2上</option><option value="數學2下">數學2下</option><option value="數學3上">數學3上</option><option value="數學3下">數學3下</option></select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label">年級</label>
@@ -104,7 +105,10 @@
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">課綱</label>
-                    <input class="form-control" type="text" name="curriculum" value="vocational" readonly>
+                    <select class="form-select" name="curriculum" id="catalogCurriculum">
+                        <option value="vocational">技高 (Vocational)</option>
+                        <option value="junior_high">國中 (康軒)</option>
+                    </select>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label">解析模式</label>
@@ -158,6 +162,26 @@
 
     <script>
         var _previewToken = null;
+        const catCurriculum = document.getElementById('catalogCurriculum');
+        const catVol = document.getElementById('catalogVolume');
+        const jVol = document.getElementById('juniorCatalogVolume');
+        const catGrade = document.querySelector('#catalogForm [name="grade"]');
+        const catMode = document.querySelector('#catalogForm [name="parse_mode"]');
+        const hasCatalogKey = {% if has_gemini_api_key %}true{% else %}false{% endif %};
+        function syncJuniorCatalog() {
+            const junior = catCurriculum.value === 'junior_high';
+            catVol.classList.toggle('d-none', junior);
+            jVol.classList.toggle('d-none', !junior);
+            catGrade.readOnly = junior;
+            catMode.disabled = junior;
+            if (junior) { catVol.value = jVol.value; catGrade.value = 6 + Number(jVol.value[2]); }
+            else if (/^數學[123][上下]$/.test(catVol.value)) {catVol.value='數學B2';catGrade.value=10;}
+            document.getElementById('parseBtn').disabled = !junior && !hasCatalogKey;
+        }
+        catCurriculum.addEventListener('change', syncJuniorCatalog);
+        jVol.addEventListener('change', syncJuniorCatalog);
+        syncJuniorCatalog();
+
 
         document.getElementById('catalogForm').addEventListener('submit', function (e) {
             e.preventDefault();

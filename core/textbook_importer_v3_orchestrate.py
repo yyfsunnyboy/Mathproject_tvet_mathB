@@ -137,6 +137,9 @@ def build_curriculum_info_for_v3_import(
     mapped_grade = grade_for_vocational_math_volume(volume_val)
     if mapped_grade is not None:
         grade_val = mapped_grade
+    if curriculum == "junior_high" or publisher == "kangxuan":
+        from core.junior_kangxuan_profile import validate_profile
+        grade_val = validate_profile(curriculum, publisher, volume_val)
 
     curriculum_info: dict[str, Any] = {
         "curriculum": str(curriculum or "vocational").strip() or "vocational",

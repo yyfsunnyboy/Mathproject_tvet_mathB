@@ -3390,6 +3390,9 @@ def _build_metadata_alignment_prompt(blocks_keys: list[str], curriculum_info: di
         "4. 所有內容需對齊 DOCX 原文語意。\n"
         "5. 你的工作是 metadata alignment，不是重新判斷教材屬於哪一章。\n"
     )
+    if curriculum == "junior_high" and curriculum_info.get("publisher") == "kangxuan":
+        from core.junior_kangxuan_profile import METADATA_PROMPT
+        title_rules += METADATA_PROMPT + "\n"
     if is_vocational_mathb:
         title_rules += "6. 高職 B 需優先對齊 authoritative section_title 與 concept_paragraph。\n"
 

@@ -101,6 +101,10 @@ def apply_catalog_from_token(
 
     try:
         grade = int(grade)
+        if curriculum == "junior_high":
+            from core.junior_kangxuan_profile import grade_for_junior_volume
+            if grade_for_junior_volume(volume) != grade:
+                raise ValueError("junior_catalog_grade_mismatch")
         chapters = _chapters_from_list(chapters_data)
     except Exception as exc:
         raise ValueError(f"預覽資料格式錯誤，請重新解析目錄。（{exc}）") from exc
@@ -888,6 +892,23 @@ def _apply_catalog_to_db(
     return report
 
 
+def import_junior_kangxuan_catalog(pdf_path, *, volume, grade=None, dry_run=True, commit=False, max_pages=5):
+    from core.junior_kangxuan_profile import validate_profile, parse_catalog_lines, catalog_pdf_layout_lines
+    import fitz
+    grade = validate_profile("junior_high", "kangxuan", volume)
+    with fitz.open(pdf_path) as document:
+        pages = [catalog_pdf_layout_lines(page) for page in list(document)[:max_pages]]
+    chapters = _chapters_from_list(parse_catalog_lines([line for page in pages for line in page]))
+    report = _apply_catalog_to_db(curriculum="junior_high", volume=volume, grade=grade,
+                                  chapters=chapters, dry_run=dry_run, commit=commit)
+    serialized = _chapters_to_list(chapters)
+    result = {**report.to_dict(), "curriculum": "junior_high", "publisher": "kangxuan", "volume":volume, "grade":grade,
+              "pages_read":len(pages), "dry_run":dry_run,"parse_mode":"kangxuan_text", "preview_chapters":serialized}
+    if dry_run and report.ok:
+        result["preview_token"] = encode_preview_token({"curriculum":"junior_high","volume":volume,"grade":grade,"chapters":serialized})
+    return result
+
+
 def import_catalog_from_pdf_v3(
     pdf_path: str | Path,
     *,
@@ -912,6 +933,8 @@ def import_catalog_from_pdf_v3(
     volume = _normalize_space(volume)
     if not volume:
         raise V3CatalogError("missing_volume", "volume is required")
+    if curriculum == "junior_high":
+        return import_junior_kangxuan_catalog(pdf_path, volume=volume, grade=grade, dry_run=dry_run, commit=commit, max_pages=max_pages)
     resolved_grade = _resolve_grade(volume, grade)
 
     page_numbers = _detect_catalog_pages(pdf_path, max_pages=max_pages)
@@ -1012,6 +1035,8 @@ def import_catalog_from_pdf_v2_text(
     if not volume:
         raise V3CatalogError("missing_volume", "volume is required")
 
+    if curriculum == "junior_high":
+        return import_junior_kangxuan_catalog(pdf_path, volume=volume, grade=grade, dry_run=dry_run, commit=commit, max_pages=max_pages)
     resolved_grade = _resolve_grade(volume, grade)
 
     # curriculum_info dict expected by V2 helpers

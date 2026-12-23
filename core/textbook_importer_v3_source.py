@@ -150,6 +150,7 @@ def sort_source_pairs(pairs: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def build_file_map(
     files: list[FileStorage],
     allowed_ext: str,
+    *, junior_kangxuan: bool = False,
 ) -> tuple[dict[str, FileStorage], dict[str, Any] | None]:
     """
     Build basename -> FileStorage map.
@@ -185,6 +186,9 @@ def build_file_map(
             continue
 
         base_name = get_base_name(original_name)
+        if junior_kangxuan:
+            from core.junior_kangxuan_profile import source_pair_stem
+            base_name = source_pair_stem(base_name)
         if not base_name:
             unsafe_filenames.append(original_name)
             continue
@@ -295,6 +299,12 @@ def validate_textbook_source_batch(
     mapped_grade = grade_for_vocational_math_volume(volume_val)
     if mapped_grade is not None:
         grade_val = mapped_grade
+    if curriculum_val == "junior_high" or publisher_val == "kangxuan":
+        from core.junior_kangxuan_profile import validate_profile
+        try:
+            grade_val = validate_profile(curriculum_val, publisher_val, volume_val)
+        except ValueError as exc:
+            return {"ok": False, "error": str(exc), "message": "康軒國中課綱、出版社、冊別不一致。"}, 400
 
     if not curriculum_val or not publisher_val or not volume_val or grade_val is None:
         return {
@@ -320,11 +330,11 @@ def validate_textbook_source_batch(
             "message": "至少需要上傳 1 個 PDF 檔案。",
         }, 400
 
-    docx_map, docx_error = build_file_map(docx_list, ALLOWED_DOCX_EXT)
+    docx_map, docx_error = build_file_map(docx_list, ALLOWED_DOCX_EXT, junior_kangxuan=curriculum_val == "junior_high")
     if docx_error:
         return docx_error, 400
 
-    pdf_map, pdf_error = build_file_map(pdf_list, ALLOWED_PDF_EXT)
+    pdf_map, pdf_error = build_file_map(pdf_list, ALLOWED_PDF_EXT, junior_kangxuan=curriculum_val == "junior_high")
     if pdf_error:
         return pdf_error, 400
 
