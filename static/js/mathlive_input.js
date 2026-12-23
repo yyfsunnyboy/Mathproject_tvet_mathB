@@ -199,7 +199,7 @@
 
         // Operators, constants, functions, relations
         s = s.replace(/\\(?:cdot|times)\b/g, '*');
-        s = s.replace(/\\div\b/g, '/');
+        s = s.replace(/\\div(?![A-Za-z])/g, '/');
         s = s.replace(/\\pm\b/g, '+-');
         s = s.replace(/\\(?:leq|le)(?![A-Za-z])|≤/g, '<=');
         s = s.replace(/\\(?:geq|ge)(?![A-Za-z])|≥/g, '>=');
