@@ -235,8 +235,11 @@ def draw(key,seed):
        r=3+a;w=1+b;n=8;p=R(comb(r,2),comb(r+w,2));text=f'袋中有紅球 {r} 顆、白球 {w} 顆，每回合等可能取2球後放回，共 {n} 次且獨立。求兩球皆紅次數的期望值與標準差。'
     e,s=b_moment(n,p);return result(text,m_parts(e,s),HM,bdsol(n,p)+show([e,s]))
  if key=='basic6':
-    k=3+m; p=R(1,6);v=(1-p)**(k-1)*p
-    return result(f'重複同時擲兩粒公正骰子，求直到第 {k} 次才出現兩骰點數和為7的機率。',answer(v),HG,'兩骰和7的機率1/6，故 '+math(lx(v))+'。')
+    # Three stopping times and seven feasible dice sums retain the same
+    # geometric reasoning without enormous powers of 6. Seed 0 is original.
+    k=3+m//7; target=(7,3,4,5,9,10,11)[m%7]
+    p=R(6-abs(7-target),36);v=(1-p)**(k-1)*p
+    return result(f'重複同時擲兩粒公正骰子，求直到第 {k} 次才出現兩骰點數和為{target}的機率。',answer(v),HG,f'兩骰和{target}的機率為 '+math(lx(p))+'，故 '+math(lx(v))+'。')
  if key=='basic7':
     n=5+2*a+b;k=4+b;p=R(n//2,n);v=(1-p)**(k-1)*p;e=1/p
     return result(f'袋中有編號1至{n}的球各1顆。每次等可能取1球後放回，各次獨立。\n(1) 求直到第{k}次才取到偶數的機率。\n(2) 求首次取到偶數所需次數的期望值。',[part('prob','(1) 機率',v),part('e','(2) E(X)',e)],HN,'每次偶數機率 '+math(lx(p))+'；'+show([v,e]))
@@ -249,7 +252,7 @@ def draw(key,seed):
     p=R(1+(m%5),6) if m else R(1,3)
     k=(m//5)+1 if m else 2
     target=2*k-5;v=binom(n,p,k);right=int(6*p)
-    return result(f'圖中 P 在原點。擲公正骰子，點數1至{right}向右1單位，其餘向左1單位。擲5次後 P 在 {target} 處的機率為何？',answer(v),['設向右次數 k，向左次數為 5−k。','位置等於右次數減左次數，求所需 k。','用二項分布計算恰 k 次向右。'],f'需右{k}左{5-k}次，'+bdsol(n,p)+show([v]))
+    return result(f'圖中 P 在原點。擲公正骰子，點數{"為1" if right==1 else f"1至{right}"}向右1單位，其餘向左1單位。擲5次後 P 在 {target} 處的機率為何？',answer(v),['設向右次數 k，向左次數為 5−k。','位置等於右次數減左次數，求所需 k。','用二項分布計算恰 k 次向右。'],f'需右{k}左{5-k}次，'+bdsol(n,p)+show([v]))
  if key=='adv10':
     r=4+a;den=5+b;x=r*(den-1);n=5*den;e=R(n,den);sd=sp.sqrt(e*(1-R(1,den)))
     # m0 preserve original E=5, s=2, p=1/5, x=16,n=25.
