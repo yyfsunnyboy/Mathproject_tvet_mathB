@@ -621,3 +621,27 @@ def test_external_qa_tf3_variant_reference_not_stale(student):
         assert "公比為 -1 時" not in solution, (seed, solution)
         assert r"|r|<1" in solution, (seed, solution)
         assert "級數發散" in solution, (seed, solution)
+
+def test_dashboard_scope_preserves_stages_before_visiting_practice(student):
+    from urllib.parse import urlencode
+    from core.practice_type_mastery import get_skill_type_progress
+    from core.general_high_practice_policy import elective_a1_u01_request_scope
+    app, client, uid = student
+    skill = "gh_LimitOfInfiniteSequences"
+    volume_query = urlencode({"volume": CHAPTER["volume"]})
+    for path in ("/dashboard", "/api/dashboard/skill-card-mastery"):
+        with app.test_request_context(path+"?"+volume_query):
+            assert elective_a1_u01_request_scope() is True
+            progress = get_skill_type_progress(uid, skill)
+            assert [s["total"] for s in progress["stages"]] == [3,0,3]
+    referrer = "http://localhost/dashboard?" + volume_query
+    response = client.get("/api/dashboard/skill-card-mastery",
+                          query_string={"skill_id": skill}, headers={"Referer":referrer})
+    assert response.status_code == 200
+    card = response.get_json()["mastery"][skill]
+    assert card["pass_target"] == 6
+    assert "0/3" in card["practice_stage_label"]
+    with app.test_request_context("/get_next_question?"+volume_query):
+        assert elective_a1_u01_request_scope() is False # no grading-scope relaxation
+    with app.test_request_context("/dashboard?"+urlencode({**CHAPTER, "chapter":"other"})):
+        assert elective_a1_u01_request_scope() is False

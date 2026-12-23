@@ -967,7 +967,10 @@ def elective_a1_u01_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(上)" and values["chapter"] == "單元1 數列的極限與無窮等比級數"
+    return values["volume"] == "選修數學甲(上)" and (
+        values["chapter"] == "單元1 數列的極限與無窮等比級數"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 def elective_a1_u02_request_scope() -> bool | None:
     """Return True for elective mathematics A upper unit 2, False for another identified unit."""
@@ -989,7 +992,10 @@ def elective_a1_u02_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(上)" and values["chapter"] == "單元2 函數與函數的極限"
+    return values["volume"] == "選修數學甲(上)" and (
+        values["chapter"] == "單元2 函數與函數的極限"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a1_u03_request_scope() -> bool | None:
@@ -1012,7 +1018,10 @@ def elective_a1_u03_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(上)" and values["chapter"] == "單元3 微分"
+    return values["volume"] == "選修數學甲(上)" and (
+        values["chapter"] == "單元3 微分"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a1_u04_request_scope() -> bool | None:
@@ -1035,7 +1044,10 @@ def elective_a1_u04_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(上)" and values["chapter"] == "單元4 函數性質的判定"
+    return values["volume"] == "選修數學甲(上)" and (
+        values["chapter"] == "單元4 函數性質的判定"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a1_u05_request_scope() -> bool | None:
@@ -1058,7 +1070,10 @@ def elective_a1_u05_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(上)" and values["chapter"] == "單元5 積分"
+    return values["volume"] == "選修數學甲(上)" and (
+        values["chapter"] == "單元5 積分"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a1_u06_request_scope() -> bool | None:
@@ -1081,7 +1096,10 @@ def elective_a1_u06_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(上)" and values["chapter"] == "單元6 積分的應用"
+    return values["volume"] == "選修數學甲(上)" and (
+        values["chapter"] == "單元6 積分的應用"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u01_request_scope() -> bool | None:
@@ -1104,7 +1122,10 @@ def elective_a2_u01_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元1 離散型隨機變數"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元1 離散型隨機變數"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u02_request_scope() -> bool | None:
@@ -1127,7 +1148,10 @@ def elective_a2_u02_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元2 二項分布與幾何分布"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元2 二項分布與幾何分布"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u03_request_scope() -> bool | None:
@@ -1150,7 +1174,10 @@ def elective_a2_u03_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元3 複數與多項式方程式"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元3 複數與多項式方程式"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u04_request_scope() -> bool | None:
@@ -1173,7 +1200,10 @@ def elective_a2_u04_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元4 複數的幾何意涵"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元4 複數的幾何意涵"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u05_request_scope() -> bool | None:
@@ -1196,7 +1226,10 @@ def elective_a2_u05_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元5 拋物線"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元5 拋物線"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u06_request_scope() -> bool | None:
@@ -1219,7 +1252,10 @@ def elective_a2_u06_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元6 橢圓"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元6 橢圓"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def elective_a2_u07_request_scope() -> bool | None:
@@ -1242,7 +1278,10 @@ def elective_a2_u07_request_scope() -> bool | None:
         }
     if not values["volume"] and not values["chapter"]:
         return None
-    return values["volume"] == "選修數學甲(下)" and values["chapter"] == "單元7 雙曲線"
+    return values["volume"] == "選修數學甲(下)" and (
+        values["chapter"] == "單元7 雙曲線"
+        or (not values["chapter"] and request.path in {"/dashboard", "/api/dashboard/skill-card-mastery"})
+    )
 
 
 def math4a_u10_request_scope() -> bool | None:
