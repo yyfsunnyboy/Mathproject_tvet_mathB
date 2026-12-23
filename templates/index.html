@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-elective-promoted-24"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-elective-promoted-25"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -4193,8 +4193,11 @@ span[style*="粗細"],
                 return Promise.resolve(false);
             }
             const size = resolveScratchpadCssSize();
+            const readableElectiveFigure = (isVerifiedElectiveA1U05Payload(payload)
+                && [2102382, 2102384].includes(Number(payload.textbook_example_id)))
+                || (isVerifiedElectiveA1U06Payload(payload) && Number(payload.textbook_example_id) === 2102406);
             if (typeof layer.setCompactQuestionFigure === 'function') {
-                layer.setCompactQuestionFigure(!(isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
+                layer.setCompactQuestionFigure(!(readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload)
                     || (isMath3AU03ScratchpadFigure(payload)
                         && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
@@ -4267,7 +4270,7 @@ span[style*="粗細"],
             if (scratchpad) {
                 // Single tall textbook crops also need the taller canvas band so
                 // labels stay readable; the figure still lives only on scratchpad.
-                scratchpad.classList.toggle('scratchpad-has-figures', isMultiImage);
+                scratchpad.classList.toggle('scratchpad-has-figures', isMultiImage || readableElectiveFigure);
                 scratchpad.style.display = '';
             }
             scheduleResizeCanvas();
@@ -4282,7 +4285,7 @@ span[style*="粗細"],
                     if (scratchpad) {
                         scratchpad.classList.toggle(
                             'scratchpad-has-figures',
-                            isMultiImage || !!tallSingle
+                            isMultiImage || !!tallSingle || readableElectiveFigure
                         );
                     }
                     scheduleResizeCanvas();
@@ -7271,14 +7274,24 @@ span[style*="粗細"],
                 && payload.component_id === 'src_' + source);
         }
 
+        function isVerifiedElectivePayload(payload) {
+            return isVerifiedElectiveA1U01Payload(payload) || isVerifiedElectiveA1U02Payload(payload)
+                || isVerifiedElectiveA1U03Payload(payload) || isVerifiedElectiveA1U04Payload(payload)
+                || isVerifiedElectiveA1U05Payload(payload) || isVerifiedElectiveA1U06Payload(payload)
+                || isVerifiedElectiveA2U01Payload(payload) || isVerifiedElectiveA2U02Payload(payload)
+                || isVerifiedElectiveA2U03Payload(payload) || isVerifiedElectiveA2U04Payload(payload)
+                || isVerifiedElectiveA2U05Payload(payload) || isVerifiedElectiveA2U06Payload(payload)
+                || isVerifiedElectiveA2U07Payload(payload);
+        }
+
         function math3ALiteralNativeChoicePart(payload) {
             if ((!isMath3AU04NativeChoice(payload) && !isVerifiedMath3AU05Payload(payload) && !isVerifiedMath3AU06Payload(payload)
                     && !isVerifiedMath3AU07Payload(payload) && !isVerifiedMath3AU08Payload(payload) && !isVerifiedMath3AU09Payload(payload)
-                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU01Payload(payload) && !isVerifiedMath4AU02Payload(payload) && !isVerifiedMath4AU03Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload) && !isVerifiedElectiveA1U01Payload(payload) && !isVerifiedElectiveA1U02Payload(payload) && !isVerifiedElectiveA1U03Payload(payload) && !isVerifiedElectiveA2U03Payload(payload) && !isVerifiedElectiveA2U04Payload(payload) && !isVerifiedElectiveA2U05Payload(payload) && !isVerifiedElectiveA2U06Payload(payload) && !isVerifiedElectiveA2U07Payload(payload))
+                    && !isVerifiedMath3AU10Payload(payload) && !isVerifiedMath4AU01Payload(payload) && !isVerifiedMath4AU02Payload(payload) && !isVerifiedMath4AU03Payload(payload) && !isVerifiedMath4AU04Payload(payload) && !isVerifiedMath4AU05Payload(payload) && !isVerifiedMath4AU06Payload(payload) && !isVerifiedMath4AU07Payload(payload) && !isVerifiedMath4AU08Payload(payload) && !isVerifiedMath4AU09Payload(payload) && !isVerifiedMath4AU10Payload(payload) && !isVerifiedElectivePayload(payload))
                 || !getChoiceItems(payload).length) return null;
             const parts = payload.answer_contract?.parts;
             return parts?.length === 1 && (['single_choice','multi_choice','true_false'].includes(parts[0]?.checker)
-                || ((isVerifiedElectiveA2U03Payload(payload) || isVerifiedElectiveA2U04Payload(payload) || isVerifiedElectiveA2U05Payload(payload) || isVerifiedElectiveA2U06Payload(payload) || isVerifiedElectiveA2U07Payload(payload)) && parts[0]?.checker === 'choice')
+                || (isVerifiedElectivePayload(payload) && parts[0]?.checker === 'choice')
                 || (isVerifiedMath4AU04Payload(payload) && parts[0]?.checker === 'classification'
                     && Array.isArray(parts[0].choices) && parts[0].choices.length > 0))
                 ? parts[0] : null;
@@ -7673,7 +7686,7 @@ span[style*="粗細"],
         }
 
         function configureElectiveA2U07MixedMultiChoices(payload) {
-            if (!isVerifiedElectiveA2U07Payload(payload)) return;
+            if (!isVerifiedElectivePayload(payload)) return;
             const parts = payload?.answer_contract?.parts || [];
             if (parts.length < 2) return;
             parts.filter(part => part.checker === 'multi_choice').forEach(part => {
@@ -8074,7 +8087,7 @@ span[style*="粗細"],
             const tableFill = isTableFillQuestion(payload || currentQuestion);
             const multi = isMultiPartQuestion(payload || currentQuestion);
             const answerBlock = subquestionsContainer && subquestionsContainer.closest('.practice-answer-block');
-            const manualOriginal = isVerifiedElectiveA1U02Payload(payload || currentQuestion)
+            const manualOriginal = isVerifiedElectivePayload(payload || currentQuestion)
                 && (payload || currentQuestion).graded === false;
             if (submitBtn) submitBtn.hidden = Boolean(manualOriginal);
             if (manualOriginal) {
@@ -9486,7 +9499,8 @@ span[style*="粗細"],
             questionChoices.innerHTML = '';
             questionChoices.classList.remove('choice-list', 'choice-grid-2x2');
             const choices = getChoiceItems(payload);
-            if (!isChoiceQuestionPayload(payload) || !Array.isArray(choices) || choices.length === 0) {
+            if (!isChoiceQuestionPayload(payload) || !Array.isArray(choices) || choices.length === 0
+                || (isVerifiedElectivePayload(payload) && (payload.answer_contract?.parts || []).length > 1)) {
                 questionChoices.style.display = 'none';
                 return;
             }

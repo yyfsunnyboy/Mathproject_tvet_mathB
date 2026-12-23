@@ -717,7 +717,10 @@
         const skillId = document.body.dataset.practiceSkillId || getCurrentQuestionPayload()?.skill_id;
         const groups = STATE.questionKeyboardGroups;
         const profile = getKeyboardProfile(skillId);
-        const [primary, extra] = splitQuestionShortcuts(skillId, groups);
+        const [rawPrimary, rawExtra] = splitQuestionShortcuts(skillId, groups);
+        const elective = groups?.some(group => /^elective_a[12]_u\d+_/.test(group));
+        const primary = elective ? rawPrimary.filter(item => item.label !== ',') : rawPrimary;
+        const extra = elective ? rawExtra.filter(item => item.label !== ',') : rawExtra;
         const signature = JSON.stringify([Boolean(groups), STATE.shortcutsExpanded, primary, extra]);
         if (STATE.smartKey === signature) return;
         STATE.smartKey = signature;
