@@ -1509,25 +1509,25 @@
         .junior-no-answer-keyboard { display: none !important; }
 
 /* Keep ordinary single-answer controls compact without changing other layouts. */
-.practice-answer-block:has(> #subquestions-container:is([style*="display: none"], [style*="display:none"])):has(> .single-answer-group > #answer-input:not(:disabled):not([readonly]):not(.answer-input--drawing)):not(:has(> .single-answer-group > .ml-yesno-group)):has(> .single-answer-group > #submit-button) {
+.practice-answer-block:has(> #subquestions-container:is([style*="display: none"], [style*="display:none"])):has(> .input-group > #answer-input:not(:disabled):not([readonly]):not(.answer-input--drawing)):not(:has(> .input-group > .ml-yesno-group)):has(> .input-group > #submit-button) {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 8px;
 
-    & > .single-answer-group {
+    & > .input-group {
     flex: 1 1 138px;
     flex-direction: row;
     min-width: 0;
     margin-top: 0 !important;
 }
-    & > .single-answer-group > :is(#answer-input, .ml-practice-field) {
+    & > .input-group > :is(#answer-input, .ml-practice-field) {
     flex: 1 1 0;
     width: auto;
     min-width: 0;
 }
-    & > .single-answer-group > #submit-button {
+    & > .input-group > #submit-button {
     flex: 0 0 auto;
     width: auto;
     padding-inline: 12px;
@@ -3876,7 +3876,7 @@ span[style*="粗細"],
             </div>
             <div class="practice-answer-block">
                 <div id="subquestions-container" class="subquestions-container practice-math-surface" style="display:none;"></div>
-                <div class="input-group single-answer-group"><input type="text" id="answer-input" placeholder="{% if manual_review_unavailable %}此題型尚未開放一般自動判分{% else %}輸入答案...{% endif %}"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}><button
+                <div class="input-group"><input type="text" id="answer-input" placeholder="{% if manual_review_unavailable %}此題型尚未開放一般自動判分{% else %}輸入答案...{% endif %}"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}><button
                         id="submit-button"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}>{{ '檢查答案' if is_similar_practice else '提交' }}</button></div>
                 <div id="answer-math-hints" class="answer-math-hints" aria-label="數學輸入提示">
                     <span class="answer-math-hint-label">輸入提示：</span>
