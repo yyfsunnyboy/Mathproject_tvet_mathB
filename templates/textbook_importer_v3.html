@@ -985,7 +985,11 @@
             window.canonicalizeGeneralPairStem = canonicalizeGeneralPairStem;
 
             function getSourcePairKey(filename) {
-                if (curriculumSelect && curriculumSelect.value === 'junior_high') return getBaseName(filename).normalize('NFKC').replace(/\s*\(學\)\s*$/, '').trim();
+                if (curriculumSelect && curriculumSelect.value === 'junior_high') {
+                    var stem = getBaseName(filename).normalize('NFKC').replace(/\s*\(學\)\s*$/, '').trim();
+                    var key = /^(\d+_\d{3}國中數學[123][上下]課本_\d+-\d+)(?:_.+)?$/.exec(stem);
+                    return key && !/\([^)]*\)$/.test(stem) ? key[1] : stem;
+                }
                 if (!curriculumSelect || curriculumSelect.value !== 'general') return getBaseName(filename);
                 return canonicalizeGeneralPairStem(filename);
             }

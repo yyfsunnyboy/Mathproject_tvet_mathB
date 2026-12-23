@@ -291,3 +291,24 @@ def test_word_native_omml_numeric_fraction_scoped(tmp_path):
     assert result["omml_numeric_fractions"]==1 and result["exact_scope_parents"]==1 and result["fraction_atom_mismatches"]==0
     assert parent["private_word_scope_review"]["pdf_fraction_atoms_covered"]
     assert not parent["private_word_scope_review"]["verified"]
+
+
+def test_geometry_preserves_superscript_not_same_size_numerals():
+    from core.junior_kangxuan_profile import recover_fraction_lines, normalize
+    def span(value, x, y, size, flags=0):
+        chars=[{"c":c,"bbox":(x+i*5,y-size,x+(i+1)*5,y+2),"origin":(x+i*5,y)} for i,c in enumerate(value)]
+        return {"chars":chars,"font":"TimesNewRomanPSMT","size":size,"flags":flags,"color":0}
+    spans=[span("10",100,200,13),span("-7",110,195,9,1),span("+12",120,200,13,1)]
+    page=SimpleNamespace(get_text=lambda *a,**kw:{"blocks":[{"lines":[{"bbox":(100,180,135,202),"spans":spans}]}]},get_drawings=lambda:[])
+    lines,_=recover_fraction_lines(page)
+    assert normalize("".join(s["text"] for s in lines[0]["spans"]))=="10⁻⁷+12"
+    assert normalize("（１）３²") == "(1)3²"
+
+
+def test_official_pair_name_uses_section_not_minor_title_typo():
+    from core.junior_kangxuan_profile import source_pair_key
+    a="03_115國中數學1上課本_1-3_整數甲"
+    b="03_115國中數學1上課本_1-3_整數乙"
+    assert source_pair_key(a)==source_pair_key(b+"(學)")
+    assert source_pair_key(a)!=source_pair_key(b+"(師)")
+    assert source_pair_key(a)!=source_pair_key(b.replace("1-3","1-4"))

@@ -134,8 +134,8 @@ def resolve_project_textbook_source_pair(
         ):
             continue
         if curriculum == "junior_high":
-            from core.junior_kangxuan_profile import source_pair_stem
-            stem = source_pair_stem(stem)
+            from core.junior_kangxuan_profile import source_pair_key
+            stem = source_pair_key(stem)
         normalized_stem = _normalize_source_name(stem)
         target = docx_by_stem if extension == ALLOWED_DOCX_EXT else pdf_by_stem
         target.setdefault(normalized_stem, []).append(path)
@@ -146,7 +146,7 @@ def resolve_project_textbook_source_pair(
         pdf_files = pdf_by_stem[stem]
         if len(docx_files) != 1 or len(pdf_files) != 1:
             continue
-        if normalized_section not in stem:
+        if curriculum != "junior_high" and normalized_section not in stem:
             continue
         pairs.append((docx_files[0].resolve(), pdf_files[0].resolve()))
     return pairs[0] if len(pairs) == 1 else None

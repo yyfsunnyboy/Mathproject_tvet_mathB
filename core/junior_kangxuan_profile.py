@@ -45,8 +45,43 @@ def source_pair_stem(stem: str) -> str:
     return re.sub(r"\s*\(學\)\s*$", "", normalize(stem))
 
 
+def source_pair_key(stem: str) -> str:
+    """Pair official edition/volume/section filenames despite title typo.
+
+    Actual header equality is separately required if titles differ.
+    Never canonicalize a teacher edition suffix or unknown filenames.
+    """
+    value=source_pair_stem(stem)
+    if re.search(r"\([^)]*\)$",value):return value
+    match=re.match(r"^(\d+_\d{3}\u570b\u4e2d\u6578\u5b78[123][\u4e0a\u4e0b]\u8ab2\u672c_\d+-\d+)(?:_.+)?$",value)
+    return match[1] if match else value
+
+
+def assert_matching_section_headers(docx: Path,pdf: Path,section: str) -> dict:
+    from zipfile import ZipFile
+    from lxml import etree
+    import fitz
+    ns={"w":"http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+    with ZipFile(docx) as archive:root=etree.fromstring(archive.read("word/document.xml"))
+    titles=[]
+    for node in root.find("w:body",ns):
+        text=normalize("".join(node.xpath(".//w:t/text()",namespaces=ns)))
+        style=node.find("w:pPr/w:pStyle",ns)
+        if style is not None and style.get("{"+ns["w"]+"}val")=="1-1" and re.match(r"^"+re.escape(section)+r"\s+",text):
+            titles.append(re.sub(r"^"+re.escape(section)+r"\s+","",text))
+    if len(set(titles))!=1:raise ValueError("junior_word_section_header_unverified")
+    title=titles[0];key=re.sub(r"\s+","",section+title)
+    with fitz.open(pdf) as doc:
+        hit=next((i+1 for i,pg in enumerate(doc) if i<3 and key in re.sub(r"\s+","",normalize(pg.get_text(sort=True)))),None)
+    if hit is None:raise ValueError("junior_pair_header_mismatch")
+    return {"section_code":section,"section_title":title,"matching_pdf_page":hit,"title_filename_difference_verified":True}
+
+
 def normalize(value: str) -> str:
-    return unicodedata.normalize("NFKC", value or "").strip()
+    # NFKC flattens mathematical superscripts; retain these source glyphs.
+    raised="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ"
+    return "".join(part if part and part[0] in raised else unicodedata.normalize("NFKC",part)
+                   for part in re.split("(["+raised+"]+)",value or "")).strip()
 
 
 # Labels may contain spaced Chinese glyphs in the PDF text layer.
@@ -80,18 +115,37 @@ def extract_word_markers(docx: Path) -> list[dict]:
         styles = etree.fromstring(z.read("word/styles.xml")) if "word/styles.xml" in z.namelist() else None
     q = lambda name: "{"+ns["w"]+"}"+name
     style_names = {st.get(q("styleId")): (st.find("w:name",ns).get(q("val")) if st.find("w:name",ns) is not None else "") for st in styles.findall("w:style",ns)} if styles is not None else {}
-    markers=[]
+    markers=[];anonymous_practice_art=[]
     for i,node in enumerate(root.find("w:body",ns)):
         style = node.find("w:pPr/w:pStyle",ns)
         style_id = style.get(q("val")) if style is not None else ""
         title = "".join(node.xpath(".//w:t/text()", namespaces=ns)).strip()
         labels = [desc.get("descr", "") for desc in node.xpath(".//wp:docPr", namespaces=ns)]
-        if "例題標" in style_names.get(style_id, ""):
+        if title and "例題標" in style_names.get(style_id, ""):
             markers.append({"body_index":i,"kind":"textbook_example","title":title,"style_id":style_id})
         for label in labels:
             kind = next((kind for value,kind in (("隨堂練習","in_class_practice"),("動動腦","thinking")) if value in label),None)
             if kind:
                 markers.append({"body_index":i,"kind":kind,"label_art":label})
+        if not title and style_id=="16" and node.tag==q("p"):
+            blips=node.xpath('.//*[local-name()="blip"]')
+            for ref in {b.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed") for b in blips}:
+                if ref:anonymous_practice_art.append((i,ref))
+    # CH2/CH3 artwork can lack alt text. A repeatedly identical single
+    # embedded image in empty body style16, followed by practice table, is
+    # the structural counterpart of the literal PDF practice label.
+    counts=Counter(ref for _,ref in anonymous_practice_art)
+    ranked=counts.most_common()
+    if ranked and ranked[0][1]>=2 and (len(ranked)==1 or ranked[0][1]>ranked[1][1]):
+        ref=ranked[0][0]
+        existing={m["body_index"] for m in markers if m["kind"]=="in_class_practice"}
+        repeated={idx for idx,rid in anonymous_practice_art if rid==ref}
+        # If some labels have alt text, they must be the same repeated image;
+        # no unrelated artwork can be appended on frequency alone.
+        if not existing or existing.issubset(repeated):
+            for idx in sorted(repeated-existing):
+                markers.append({"body_index":idx,"kind":"in_class_practice","label_image_relationship":ref,"marker_basis":"repeated_empty_style16_image"})
+        markers.sort(key=lambda m:m["body_index"])
     # Real Kangxuan practice content is a Word table; a following ordinary
     # textbook paragraph (not an answer/heading) supplies a strong end cue.
     # Only accept source-derived exact Chinese prefixes rather than page-specific
@@ -141,15 +195,33 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
     """
     import fitz
     lines=[]
+    superscript_count=0
+    raised_digits=str.maketrans("0123456789+-−－nm", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻ⁿᵐ")
     for block in page.get_text("rawdict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES).get("blocks",[]):
         for line in block.get("lines",[]):
             spans=line.get("spans",[])
             if any("chars" not in span for span in spans):
                 return [],[]
             chars=[]
+            base=None; previous=None
             for span in spans:
-                for char in span.get("chars",[]):
-                    chars.append({**char,"font":span.get("font",""),"size":span.get("size",0),"color":span.get("color",0)})
+                span_chars=span.get("chars",[])
+                token="".join(c["c"] for c in span_chars).strip()
+                size=span.get("size",0)
+                first=next((c for c in span_chars if c["c"].strip()),None)
+                last=next((c for c in reversed(span_chars) if c["c"].strip()),None)
+                raised=False
+                if base is not None and previous is not None and first is not None and size and abs(line.get("dir",(1,0))[1])<.02:
+                    base_char,base_size=base
+                    gap=first["bbox"][0]-previous["bbox"][2]
+                    rise=base_char["origin"][1]-first["origin"][1]
+                    raised=(bool(span.get("flags",0)&1) and .55<=size/base_size<=.82 and .23*base_size<=rise<=.58*base_size and -.7<=gap<=1.8 and bool(re.fullmatch(r"[0-9nm+−－-]+",token)))
+                for char in span_chars:
+                    chars.append({**char,"c":char["c"].translate(raised_digits) if raised else char["c"],"font":span.get("font",""),"size":size,"color":span.get("color",0)})
+                if raised:superscript_count+=1
+                elif last is not None:
+                    base=(last,size) if re.fullmatch(r"[0-9A-Za-z)）\]\|]",last["c"]) and size else None
+                if last is not None:previous=last
             lines.append({"bbox":line["bbox"],"dir":line.get("dir",(1,0)),"chars":chars})
     if not lines:return [],[]
     flat=[(li,ci,c) for li,line in enumerate(lines) if abs(line["dir"][1])<.02 for ci,c in enumerate(line["chars"])]
@@ -183,7 +255,7 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
         li_set={li for li,_,_ in upper+lower}
         groups.append({"rows":li_set,"glyphs":[glyph],"baseline":r.y0+4.7})
         observations.append({"bar_bbox":list(r),"numerator_digits":len(a),"denominator_digits":len(b),"verified":False})
-    if not groups:return [],[]
+    if not groups and not superscript_count:return [],[]
     # Expand groups transitively via nearby fragments on the same text line.
     def bounds(ids):
         return min(lines[i]["bbox"][0] for i in ids),max(lines[i]["bbox"][2] for i in ids)
@@ -316,6 +388,32 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_reg
             if text.strip(): rows.append({"y":y0,"x":x0,"bbox":(x0,y0,x1,y1),"direction":line.get("dir",(1,0)),"text":text,"spans":spans})
     rows=merge_comparison_boxes(rows,page.get_drawings())
     rows=merge_numbered_answer_columns(rows,page.rect.width)
+    # Actual example badge, not repeated pedagogical title in body. All
+    # observed sections use Arial-BoldMT white digit in the left label art.
+    badges=[]
+    for row in rows:
+        badge=next((sp for sp in row["spans"] if "Arial-Bold" in sp.get("font","") and 21.3<sp.get("size",0)<22.2 and sp.get("color")==0xffffff and re.fullmatch(r"\d{1,2}",normalize(sp.get("text",""))) and sp["bbox"][0]<page.rect.width*.27),None)
+        if badge is not None:badges.append((row,badge))
+    if badges:
+        remove=set();new=[]
+        titles=[_compact(m.get("title","")) for m in (word_markers or []) if m["kind"]=="textbook_example"]
+        for row,badge in badges:
+            bx,by=badge["bbox"][:2];number=normalize(badge["text"])
+            nearby=[]
+            for other in rows:
+                if other is row or other["x"]<bx+18 or not -5<=other["y"]-by<=30:continue
+                compact=re.sub(r"\d+$","",_compact(other["text"]))
+                match=any(len(compact)>=4 and (title.startswith(compact) or compact.startswith(title)) for title in titles)
+                heading=any("W7" in sp.get("font","") and 13<sp.get("size",0)<15 for sp in other["spans"])
+                if match or (heading and other["x"]<bx+95):nearby.append(other)
+            remove.add(id(row))
+            if nearby:
+                # Usually one title row; exclude only adjacent heading art,
+                # never global title matches in explanatory text.
+                nearest=min(nearby,key=lambda r:abs(r["y"]-(by+10)))
+                remove.add(id(nearest))
+            new.append({"y":by,"x":bx,"bbox":tuple(badge["bbox"]),"direction":(1,0),"spans":[],"text":"@kangxuan-example:"+number})
+        rows=[r for r in rows if id(r) not in remove]+new
     rows.sort(key=lambda row:(round(row["y"],1),row["x"]))
     has_self_check=any("自我檢核" in normalize(row["text"]).replace(" ","") for row in rows)
     has_pretest=any(_AUR.search(row["text"]) for row in rows)
@@ -491,6 +589,7 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
         parents.append(current)
         hidden = False
 
+    physical_examples=any(line.startswith("@kangxuan-example:") for lines in pages for line in lines)
     for page, lines in enumerate(pages, 1):
         # Do not append the next page's exposition to the previous parent.
         # Unverified cross-page continuations remain a review blocker.
@@ -501,6 +600,12 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             line = normalize(raw)
             if not line or line == "@kangxuan-layout":
                 continue
+            if line.startswith("@kangxuan-example:"):
+                # Keep label compatible with previous source anchors; actual
+                # printed badge number is independently captured as evidence.
+                start("例題","textbook_example","basic",page,no,kind="textbook_example")
+                current["printed_example_number"]=int(line.removeprefix("@kangxuan-example:"))
+                bucket=None;continue
             if re.fullmatch(r"\d{1,3}", line) and (not physical_layout or current is None):
                 continue
             if _AUR.search(line):
@@ -520,7 +625,7 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             # optional lesson code left in the PDF text layer. Match Word
             # heading titles conservatively rather than guess by numeric dose.
             compact = _compact(line)
-            for ex_title in examples:
+            for ex_title in ([] if physical_examples else examples):
                 comparable = re.sub(r"\d+$", "", compact)
                 if comparable and len(comparable) >= 4 and (ex_title.startswith(comparable) or comparable.startswith(ex_title)):
                     start("例題", "textbook_example", "basic", page, no, kind="textbook_example")
@@ -529,6 +634,7 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             for pattern, source_type, stage in _LABELS:
                 match = re.match(r"^(" + pattern + r")(?:\s*(\d+))?\s*[:：.、]?\s*(.*)$", line)
                 if match:
+                    if physical_examples and physical_layout and source_type=="textbook_example":continue
                     label = re.sub(r"\s+", "", match.group(1)) + (match.group(2) or "")
                     start(label, source_type, stage, page, no, match.group(3), "thinking" if stage == "review" else ("challenge" if stage == "assessment" else None))
                     bucket = None; found = True; break
@@ -733,7 +839,7 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
         check_rows=[row for row in rows if row["body_index"]==check_index]
         current=None
         for row in check_rows:
-            number=re.match(r"^(\d+)\s*[「『]",normalize(row["text"]))
+            number=re.match(r"^(\d+)\.?\s*[「『]",normalize(row["text"]))
             if number:
                 current=[int(number[1]),[]];concept_groups.append(current)
             if current is not None:current[1].append(row)
@@ -867,8 +973,11 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     named_volume=re.search(r"國中(數學[123][上下])",normalize(docx.stem))
     if named_volume and named_volume[1] != volume:
         raise ValueError("junior_source_volume_mismatch")
-    if source_pair_stem(docx.stem) != source_pair_stem(pdf.stem) or classify_textbook_source(pdf.stem) != source:
+    if source_pair_key(docx.stem) != source_pair_key(pdf.stem) or classify_textbook_source(pdf.stem) != source:
         raise ValueError("junior_source_section_mismatch")
+    header_evidence=None
+    if source_pair_stem(docx.stem)!=source_pair_stem(pdf.stem):
+        header_evidence=assert_matching_section_headers(docx,pdf,section)
     parsed = parse_docx_structure(docx.read_bytes(), include_blocks=True)
     paragraphs = [item for block in parsed.get("blocks", []) for item in ([block] if block.get("type") == "paragraph" else [p for row in block.get("rows", []) for cell in row.get("cells", []) for p in cell.get("paragraphs", [])])]
     word_markers = extract_word_markers(docx)
@@ -937,7 +1046,7 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     gate["reasons"].update({key: value for key,value in unresolved.items() if value})
     gate["blocked"].append({"id": None, "label":"康軒雙軌來源驗證", "reasons": [key for key,value in unresolved.items() if value]})
     return {"profile": PROFILE, "curriculum": CURRICULUM, "publisher": PUBLISHER, "volume": volume, "grade": grade, "section_code": section,
-            "pdf_pages":len(pages), "parents":parents, "counters":dict(Counter(x["kind"] for x in parents)),
+            "pdf_pages":len(pages), "source_header_evidence":header_evidence, "parents":parents, "counters":dict(Counter(x["kind"] for x in parents)),
             "docx_summary":parsed["summary"], "optional_reference_regions":side_regions, "fraction_regions":fraction_regions, "native_math_and_shape_inventory":native_metrics, "formula_conversion":formula_metrics, "pdf_visual_audit":visual_metrics, "pdf_visual_error":visual_error, "word_marker_counts":dict(word_counts), "word_structural_matches":structure_matches, "word_pdf_parent_count_mismatches":source_mismatches, "stage1_gate":gate, "db_write_count":0}
 
 

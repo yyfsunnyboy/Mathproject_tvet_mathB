@@ -187,8 +187,8 @@ def build_file_map(
 
         base_name = get_base_name(original_name)
         if junior_kangxuan:
-            from core.junior_kangxuan_profile import source_pair_stem
-            base_name = source_pair_stem(base_name)
+            from core.junior_kangxuan_profile import source_pair_key
+            base_name = source_pair_key(base_name)
         if not base_name:
             unsafe_filenames.append(original_name)
             continue
