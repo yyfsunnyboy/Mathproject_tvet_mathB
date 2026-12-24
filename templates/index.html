@@ -2347,7 +2347,7 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-10-math2-mobile">
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
-    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=math2-signed-angle-hidpi-6"></script>
+    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=math2-signed-angle-hidpi-7"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=kangxuan-writable-33-visual"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
@@ -10634,6 +10634,13 @@ span[style*="粗細"],
                 structuredAnalysisFresh: submissionAudit.structured_analysis_from_current_request === true,
             });
             syncScalingSquareUnfinishedFields(cq, recognition);
+            // Recognition is already returning contextual prompts. Incomplete
+            // work can exit before the second tutor request; do not leave the
+            // prompt panel empty after beginFreshHandwritingSubmission cleared it.
+            if (String(cq.skill_id || getSkillId() || '').startsWith('jh_')
+                && (recognition.completion_state !== 'completed' || recognition.is_blank === true)) {
+                showDynamicSuggestions(recognition.suggested_questions || recognition.follow_up_prompts || []);
+            }
             if (recognition.completion_state === 'blank' || recognition.is_blank === true) {
                 resultDisplay.textContent = recognition.feedback || '請先在白板作答。';
                 resultDisplay.className = '';

@@ -42,3 +42,38 @@ def test_geometry_corner_label_is_adjusted_only_in_student_payload():
     assert point["label_offset_px"]==[-7,4]
     assert (point["x"],point["y"])==(original["x"],original["y"])
     assert "label_offset_px" not in original
+
+
+def test_number_line_reference_is_readable():
+    from core.junior_kangxuan_originals import _format_drawing_reference
+    assert _format_drawing_reference('{"drawing_points":["-1/2","8/3","-3","-5/4","3.5"]}') == "在數線上標出：-1/2、8/3、-3、-5/4、3.5"
+    assert _format_drawing_reference('{"drawing_points":{"A":"3","B":"-2"}}') == "在數線上標出：A = 3、B = -2"
+    assert _format_drawing_reference("正常解法") == "正常解法"
+
+
+def test_recognition_feedback_renders_prompts_before_early_exit():
+    from pathlib import Path
+    source=(Path(__file__).resolve().parents[1]/"templates"/"index.html").read_text(encoding="utf-8")
+    flow=source.split("async function submitHandwritingAsAnswer()",1)[1].split("function setupAIButton()",1)[0]
+    assert flow.index("showDynamicSuggestions(recognition.suggested_questions || recognition.follow_up_prompts || [])") < flow.index("if (recognition.completion_state === 'blank'")
+
+
+def test_writable_geometry_renderer_places_f_left_of_point_even_without_styling():
+    import json, shutil, subprocess
+    from pathlib import Path
+    from core.junior_kangxuan_33_candidate import generate
+    spec=generate(9,7)["visual_spec"]
+    spec["kangxuan_33_geometry"]=True
+    runtime=Path(__file__).resolve().parents[1]/"static"/"js"/"visual_spec.js"
+    node=shutil.which("node")
+    assert node
+    js=r"""
+const runtime=require(process.argv[1]), spec=JSON.parse(process.argv[2]);
+const found=[];
+const ctx={save(){},restore(){},beginPath(){},moveTo(){},lineTo(){},stroke(){},arc(x,y){this.lastArc=[x,y];},fill(){},rect(){},clip(){},setLineDash(){},clearRect(){},fillRect(){},setTransform(){},measureText(t){return {width:String(t).length*6};},fillText(t,x,y){if(t==='F')found.push({x,y,align:this.textAlign,arc:this.lastArc});}};
+for(const w of [390,480,1024]) runtime.renderToContext(ctx,spec,w,280,{padding:10,visualOpacity:0.88});
+process.stdout.write(JSON.stringify(found));
+"""
+    found=json.loads(subprocess.check_output([node,"-e",js,str(runtime),json.dumps(spec)],encoding="utf-8"))
+    assert len(found)==3
+    assert all(p["align"]=="right" and p["x"] < p["arc"][0] for p in found), found

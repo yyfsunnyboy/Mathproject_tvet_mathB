@@ -2061,7 +2061,12 @@
                     const textWidth = typeof context.measureText === 'function'
                         ? Number(context.measureText(display).width) || 0
                         : display.length * 7;
-                    const offset = Array.isArray(point.label_offset_px) && point.label_offset_px.length === 2
+                    // The writable Kangxuan rectangle uses an exterior F
+                    // label even if a transport adapter drops per-point styling.
+                    const isKangxuanCorner = visualSpec.kangxuan_33_geometry === true
+                        && label === 'F' && !point.label_only;
+                    const offset = isKangxuanCorner ? [-9, 4]
+                        : Array.isArray(point.label_offset_px) && point.label_offset_px.length === 2
                         && point.label_offset_px.every(Number.isFinite) ? point.label_offset_px : null;
                     const preferLeft = offset ? offset[0] >= 0 : xValue >= 0;
                     let px = mapX(xValue) + (offset ? offset[0] : (preferLeft ? 5 : -5));

@@ -4,6 +4,24 @@ import json
 from pathlib import Path
 from flask import current_app,has_app_context
 
+def _format_drawing_reference(raw):
+    """Present reviewed number-line drawing coordinates without a JSON envelope."""
+    try:
+        data=json.loads(raw)
+    except (TypeError,ValueError):
+        return str(raw)
+    if not isinstance(data,dict) or set(data)!={"drawing_points"}:
+        return str(raw)
+    points=data["drawing_points"]
+    if isinstance(points,dict):
+        terms=[f"{label} = {value}" for label,value in points.items()]
+    elif isinstance(points,list):
+        terms=[str(value) for value in points]
+    else:
+        return str(raw)
+    return "在數線上標出："+"、".join(terms)
+
+
 def entry_for_junior_reviewed_row(row):
     if not has_app_context() or getattr(row,"source_curriculum",None)!="junior_high":return None
     from models import db
@@ -30,7 +48,7 @@ def entry_for_junior_reviewed_row(row):
         if row.correct_answer:
             values=json.loads(row.correct_answer)
             solution.append("\u53c3\u8003\u7b54\u6848\uff1a"+json.dumps(values,ensure_ascii=False))
-        if row.detailed_solution:solution.append(str(row.detailed_solution))
+        if row.detailed_solution:solution.append(_format_drawing_reference(row.detailed_solution))
         return {"mode":"ungraded","skill_id":row.skill_id,"label":f"{a.get('question_label','original')} ({n.get('source_order')})",
                 "answer_input_type":"text","reference_solution":solution,"junior_reviewed_original":True}
     except (ValueError,OSError,KeyError,AttributeError,TypeError):return None
