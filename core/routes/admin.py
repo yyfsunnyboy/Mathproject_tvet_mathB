@@ -2199,6 +2199,26 @@ def junior_kangxuan_human_review(task_id):
         return jsonify({"ok":False,"error":str(exc)}),409
 
 
+@core_bp.route('/textbook_importer_v3/junior_batch_review', methods=['GET','POST'])
+@login_required
+def junior_kangxuan_batch_review():
+    from core.junior_kangxuan_web_review import batch_review_page,approve_batch_review
+    try:
+        task_ids=request.args.getlist("task")
+        kw=dict(app=current_app._get_current_object(),database_path=db.engine.url.database,user=current_user,task_ids=task_ids)
+        if request.method=="POST":
+            result=approve_batch_review(**kw,token=request.form.get("review_token",""),replace_confirmed=request.form.get("replace_confirmed")=="yes")
+            response=current_app.make_response(render_template("junior_kangxuan_batch_review.html",result=result,review=None))
+        else:
+            response=current_app.make_response(render_template("junior_kangxuan_batch_review.html",review=batch_review_page(**kw),result=None))
+        response.headers["Cache-Control"]="no-store"
+        return response
+    except PermissionError as exc:
+        return jsonify({"ok":False,"error":str(exc)}),403
+    except (ValueError,OSError) as exc:
+        return jsonify({"ok":False,"error":str(exc)}),409
+
+
 @core_bp.route('/textbook_importer_v3/junior_review/<task_id>', methods=['GET','POST'])
 @login_required
 def junior_kangxuan_review(task_id):

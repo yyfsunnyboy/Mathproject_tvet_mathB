@@ -29,3 +29,22 @@ def test_production_target_policy_is_exact_disabled_by_default(tmp_path):
     lock=acquire_scope_lock(root,scope)
     with pytest.raises(ValueError,match="scope_locked"):acquire_scope_lock(root,scope)
     lock.unlink()
+
+
+def test_batch_policy_rejects_cross_chapter_duplicate_and_override(tmp_path):
+    root=tmp_path/'synthetic-batch';(root/'instance').mkdir(parents=True)
+    db=root/'instance'/'kumon_math.db';db.write_bytes(b'synthetic')
+    path=root/'instance'/'junior_review_policy.json'
+    scopes=[["junior_high","synthetic","1","1-2"],["junior_high","synthetic","1","1-3"]]
+    data={"schema_version":2,"target_mode":"production","project_root":str(root),"database_path":str(db),"admin_actor_id":"7","approval_ref":"fixture-only","sections":[{"scope":scopes[0],"artifact_sha256":"a"*64},{"scope":scopes[1],"artifact_sha256":"b"*64}],"expires_at_utc":(datetime.now(timezone.utc)+timedelta(minutes=1)).isoformat()}
+    def write():path.write_text(json.dumps(data),encoding='utf8')
+    write()
+    assert production_guard(root,db,path,True,"production",actor="7",scope=scopes[1],artifact_sha256="b"*64)[2]["policy"]["scope"]==scopes[1]
+    with pytest.raises(ValueError,match="policy_scope_mismatch"):production_guard(root,db,path,True,"production",scope=[*scopes[1][:3],"1-4"])
+    with pytest.raises(ValueError,match="policy_artifact_mismatch"):production_guard(root,db,path,True,"production",scope=scopes[1],artifact_sha256="a"*64)
+    data["sections"][1]["admin_actor_id"]="8";write()
+    with pytest.raises(ValueError,match="batch_policy_invalid"):production_guard(root,db,path,True,"production")
+    del data["sections"][1]["admin_actor_id"];data["sections"][1]["scope"]=scopes[0];write()
+    with pytest.raises(ValueError,match="batch_policy_invalid"):production_guard(root,db,path,True,"production")
+    data["sections"][1]["scope"]=["junior_high","synthetic","2","2-1"];write()
+    with pytest.raises(ValueError,match="batch_policy_invalid"):production_guard(root,db,path,True,"production")

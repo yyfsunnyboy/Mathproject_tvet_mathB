@@ -153,3 +153,49 @@ def approve_review(app,database_path,user,task_id,token,checked,replace_confirme
         state["junior_review_consumed"]=True
         state["junior_review_result"]=result
         return result
+
+
+def _batch_context(app,database_path,user,task_ids):
+    from core.junior_kangxuan_target import production_guard,production_settings
+    if not getattr(user,"is_admin",False):raise PermissionError("junior_review_admin_required")
+    _,_,target=production_guard(app.root_path,database_path,**production_settings(app),actor=actor_id(user))
+    policy=target["policy"]
+    if policy.get("schema_version")!=2:raise ValueError("junior_batch_policy_required")
+    if not isinstance(task_ids,list) or len(task_ids)!=len(policy["sections"]) or len(set(task_ids))!=len(task_ids):raise ValueError("junior_batch_tasks_mismatch")
+    contexts=[_read_context(app,database_path,user,tid) for tid in task_ids]
+    claims=[c[6] for c in contexts]
+    scopes=[tuple(c["scope"]) for c in claims]
+    if len(set(scopes))!=len(scopes) or set(scopes)!={tuple(e["scope"]) for e in policy["sections"]}:raise ValueError("junior_batch_scopes_mismatch")
+    if any(c.get("target_mode")!="production" or not c.get("actual_source_review") or c.get("policy_sha256")!=target["policy_sha256"] for c in claims):raise ValueError("junior_batch_review_missing")
+    return contexts,claims
+
+
+def batch_review_page(app,database_path,user,task_ids):
+    contexts,claims=_batch_context(app,database_path,user,task_ids)
+    signer=_serializer(app)
+    for c in contexts:
+        render_review_data(app,c[3],c[6],c[7],c[8],c[9],c[10],c[12],signer)
+    sections=[dict(scope=c[6]["scope"],new_count=len(c[7]),diagnostics=len(c[8]),old_count=c[10],reviewed_at=c[6]["actual_source_review"]["reviewed_at_utc"]) for c in contexts]
+    token=signer.dumps({"purpose":"junior_batch_replacement","actor_id":actor_id(user),"tasks":task_ids,"claims":claims,"section_tokens":[signer.dumps(c) for c in claims]})
+    return dict(sections=sections,token=token,expires_seconds=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)))
+
+
+def approve_batch_review(app,database_path,user,task_ids,token,replace_confirmed):
+    if not replace_confirmed:raise ValueError("junior_batch_actual_confirmation_required")
+    with _LOCK:
+        try:submitted=_serializer(app).loads(token,max_age=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)))
+        except BadSignature:raise ValueError("junior_batch_token_invalid")
+        _,claims=_batch_context(app,database_path,user,task_ids)
+        if submitted.get("purpose")!="junior_batch_replacement" or submitted.get("actor_id")!=actor_id(user) or submitted.get("tasks")!=task_ids or submitted.get("claims")!=claims:raise ValueError("junior_batch_context_changed")
+        tokens=submitted.get("section_tokens")
+        if not isinstance(tokens,list) or len(tokens)!=len(task_ids):raise ValueError("junior_batch_token_invalid")
+        # Validate every exact child token before the first transaction. Existing
+        # per-section writer still checks the same policy, source receipt, old
+        # fingerprint, scope lock, backup and transaction for each member.
+        if any(_serializer(app).loads(t,max_age=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)))!=c for t,c in zip(tokens,claims)):raise ValueError("junior_batch_token_invalid")
+        results=[]
+        for tid,t,c in zip(task_ids,tokens,claims):
+            try:result=approve_review(app,database_path,user,tid,t,[],True)
+            except (ValueError,PermissionError,OSError,sqlite3.Error) as exc:return dict(status="partial",completed=results,failed_scope=c["scope"],error=str(exc))
+            results.append(dict(scope=c["scope"],result=result))
+        return dict(status="complete",completed=results)

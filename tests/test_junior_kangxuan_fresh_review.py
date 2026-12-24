@@ -183,3 +183,78 @@ def test_real_receipt_bound_final_replacement_only(scenario,monkeypatch):
     assert len(calls)==1 and s.db.read_bytes()==before
     with pytest.raises(ValueError,match='already_consumed'):
         web.approve_review(s.app,s.db,s.actor,'fixture',token,[],True)
+
+
+def test_batch_requires_all_real_receipts_exact_scope_and_one_explicit_confirmation(scenario,monkeypatch):
+    from copy import deepcopy
+    from datetime import datetime,timedelta,timezone
+    s=scenario
+    # Real writer on an isolated synthetic SQLite DB: a protected other-volume
+    # row and student progress prove the per-section protections still apply.
+    from core import junior_kangxuan_reviewed_import as writer
+    volume="\u6578\u5b781\u4e0a"
+    s.scope[1]=volume;s.preview["volume"]=volume;s.proposal["scope"]=s.scope
+    for parent in s.preview["parents"]:parent["source_type"]="in_class_practice"
+    s.evidence.write_text(json.dumps(s.proposal),encoding="utf8")
+    with sqlite3.connect(s.db) as cn:
+        cn.execute("UPDATE skill_curriculum SET volume=?",(volume,))
+        cn.execute("DROP TABLE textbook_examples")
+        cn.execute("CREATE TABLE textbook_examples(id INTEGER PRIMARY KEY AUTOINCREMENT,skill_id TEXT,source_curriculum TEXT,source_volume TEXT,source_chapter TEXT,source_section TEXT,source_description TEXT,source_paragraph TEXT,problem_text TEXT,problem_type TEXT,correct_answer TEXT,detailed_solution TEXT,notes TEXT,difficulty_level INTEGER,difficulty_h REAL)")
+        cn.execute("CREATE TABLE progress(user_id INTEGER,skill_id TEXT)")
+        cn.execute("INSERT INTO textbook_examples(skill_id,source_curriculum,source_volume,source_chapter,source_section,problem_text) VALUES ('vh_protected','vocational','B1','1','1-1','untouched')")
+        cn.execute("INSERT INTO progress VALUES (99,'vh_protected')")
+    first=page(s); first_result=submit(s,first["token"],[r["anchor"] for r in first["rows"]])
+    one=web.get_v3_import_task("fixture")
+    two=deepcopy(one)
+    pair=two["result"]["pairs"][0]
+    pdf=__import__("pathlib").Path(pair["pdf_path"])
+    docx=__import__("pathlib").Path(pair["docx_path"]).with_name("1-2.docx")
+    docx.write_bytes(b"second synthetic docx")
+    dsha=s.sha(docx.read_bytes());pair["docx_path"]=str(docx)
+    preview=pair["junior_preview"];preview["section_code"]="1-2"
+    proposal=deepcopy(s.proposal);scope2=[*s.scope[:3],"1-2 Synthetic"]
+    proposal["scope"]=scope2
+    for parent in preview["parents"]:
+        parent["notes"]["source_evidence"]["docx_sha256"]=dsha
+        item=proposal["source_review"][str(parent["ordinal"])]
+        item["source_docx_sha256"]=dsha
+        if item["actual_existing_skill_id"]:item["actual_existing_skill_id"]="jh_synthetic_2"
+    with sqlite3.connect(s.db) as cn:
+        cn.execute("insert into skill_curriculum values (?,?,?,?,?,?,?)",("jh_synthetic_2",*scope2[:2],7,*scope2[2:],"Test Skill 2"))
+    dest2=web.candidate_path(s.root,dsha,s.psha)
+    evidence2=s.evidence.with_name(dest2.name);evidence2.write_text(json.dumps(proposal),encoding="utf8")
+    monkeypatch.setattr(web,"get_v3_import_task",lambda tid:{"fixture":one,"fixture2":two}.get(tid))
+    second=review.draft_page(s.app,s.db,s.actor,"fixture2")
+    second_result=review.record_human_review(s.app,s.db,s.actor,"fixture2",second["token"],[x["anchor"] for x in second["rows"]],True)
+    policy=s.root/'instance'/'junior_review_policy.json'
+    policy.write_text(json.dumps(dict(schema_version=2,target_mode='production',project_root=str(s.root),database_path=str(s.db),admin_actor_id='1001',approval_ref='fixture-only',sections=[dict(scope=s.scope,artifact_sha256=first_result['artifact_sha256']),dict(scope=scope2,artifact_sha256=second_result['artifact_sha256'])],expires_at_utc=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat())),encoding='utf8')
+    s.app.config.update(JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED=True,JUNIOR_FRESH_HUMAN_REVIEW_ENABLED=False,JUNIOR_REVIEWED_POLICY_PATH=str(policy))
+    calls=[]
+    monkeypatch.setattr(writer,"inspect_pair",lambda docx,*a,**kw:preview if docx.name=="1-2.docx" else s.preview)
+    def invoke_writer(**kw):
+        calls.append(kw);return writer.reviewed_replace_production(**kw)
+    monkeypatch.setattr(web,'reviewed_replace_production',invoke_writer)
+    task_ids=["fixture","fixture2"]
+    def batch():return web.batch_review_page(s.app,s.db,s.actor,task_ids)
+    assert len(batch()["sections"])==2
+    with pytest.raises(ValueError,match="tasks_mismatch"):web.batch_review_page(s.app,s.db,s.actor,["fixture"])
+    with pytest.raises(ValueError,match="policy_actor_mismatch"):web.batch_review_page(s.app,s.db,SimpleNamespace(id=1002,is_admin=True),task_ids)
+    token=batch()["token"]
+    before=s.db.read_bytes()
+    with pytest.raises(ValueError,match="confirmation_required"):web.approve_batch_review(s.app,s.db,s.actor,task_ids,token,False)
+    with pytest.raises(ValueError,match="context_changed"):web.approve_batch_review(s.app,s.db,s.actor,list(reversed(task_ids)),token,True)
+    second_receipt=dest2.with_suffix('.review');original=second_receipt.read_bytes();second_receipt.unlink()
+    with pytest.raises(ValueError,match="receipt_required"):web.approve_batch_review(s.app,s.db,s.actor,task_ids,token,True)
+    assert not calls and s.db.read_bytes()==before
+    second_receipt.write_bytes(original)
+    result=web.approve_batch_review(s.app,s.db,s.actor,task_ids,token,True)
+    assert result['status']=='complete' and len(calls)==2
+    assert [x['artifact_sha256'] for x in calls]==[first_result['artifact_sha256'],second_result['artifact_sha256']]
+    assert all(r["result"]["source_rows"]==34 and r["result"]["fk_check"]==0 for r in result["completed"])
+    with sqlite3.connect(s.db) as cn:
+        assert cn.execute("SELECT COUNT(*) FROM textbook_examples WHERE source_curriculum='junior_high'").fetchone()[0]==68
+        assert cn.execute("SELECT problem_text FROM textbook_examples WHERE skill_id='vh_protected'").fetchone()==('untouched',)
+        assert cn.execute("SELECT * FROM progress").fetchall()==[(99,'vh_protected')]
+    assert len(list((s.root/'instance'/'junior_review_receipts').glob('*.json')))==2
+    with pytest.raises(ValueError,match="already_consumed"):
+        batch()
