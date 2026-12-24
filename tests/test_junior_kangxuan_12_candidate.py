@@ -105,8 +105,13 @@ def test_authenticated_routes_and_separate_worksheet(monkeypatch):
             assert q["chapter_assessment"] and q["problem_type_id"] in c.OPERATIONS
             assert not submit(q,{"answer":{"part_1":"99999999"}})["correct"]
             assert submit(q,{"answer":q["correct_answer"]})["correct"]
+            if pos==2:
+                assert q["problem_type_id"]=="junior_kx_12_src36"
+                answer=q["correct_answer"]["part_1"]
+                assert submit(q,{"answer":{"part_1":answer+"°C"}})["correct"]
+                assert not submit(q,{"answer":{"part_1":answer+"°F"}})["correct"]
             if pos==4:
-                assert submit(q,{"reference_only":True})["reference_solution"]
+                assert submit(q,{"reference_only":True})["error_code"]=="REFERENCE_NOT_AVAILABLE"
         changed=client.post("/chapter-self-practice",query_string=dict(query,item=1),data={"action":"regenerate"})
         assert changed.status_code==303 and "1-2" in changed.location
         with client.session_transaction() as session:

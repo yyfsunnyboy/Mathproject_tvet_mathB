@@ -78,7 +78,7 @@ def parse_exact_solution_set(
         raw = latex_to_plain(str(text or ""))
         raw = raw.replace("＝", "=").replace("，", ",").replace("；", ",").replace(";", ",").replace("、", ",")
         raw = re.sub(r"\bor\b", ",", raw, flags=re.IGNORECASE)
-        raw = re.sub(r"\s+", "", raw)
+        raw = raw.strip()
         if not raw:
             return None
         if raw in _EMPTY_SET_TOKENS:
@@ -99,7 +99,20 @@ def parse_exact_solution_set(
                 return None
             token = assignment[2].strip()
         signed_pair = re.fullmatch(r"(?:±|\+\-)(.+)", token)
-        value = parse_exact_number(signed_pair[1] if signed_pair else token)
+        number = signed_pair[1] if signed_pair else token
+        # A signed mixed number means sign * (whole + proper fraction), not concatenation.
+        plain = latex_to_plain(number)
+        mixed = re.fullmatch(r"([+-]?)(\d+)\s+(\d+)\s*/\s*(\d+)", plain)
+        if not mixed:
+            mixed = re.fullmatch(r"([+-]?)(\d+)\s*\(\((\d+)\)/\((\d+)\)\)", plain)
+        if mixed:
+            sign, whole, numerator, denominator = mixed.groups()
+            n, d = int(numerator), int(denominator)
+            if not 0 < n < d:
+                return None
+            value = (int(whole) + Fraction(n, d)) * (-1 if sign == "-" else 1)
+        else:
+            value = parse_exact_number(number)
         if value is None:
             return None
         incoming = {value, -value} if signed_pair else {value}

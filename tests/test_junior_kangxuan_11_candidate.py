@@ -163,6 +163,9 @@ def test_authenticated_student_stage_and_chapter(monkeypatch):
                 assert action.get_json()["graded"] is False
                 assert action.get_json()["reference_solution"]==["Synthetic verified example"]
                 continue
+            denied=client.post("/check_answer",json={"skill_id":question["skill_id"],
+                              "question_uid":question["question_uid"],"reference_only":True})
+            assert denied.status_code==403 and "reference_solution" not in denied.get_json()
             assert submit(question["correct_answer"],question["skill_id"]).get_json()["correct"]
             if pos==2:
                 assert len(question["correct_answer"])==5

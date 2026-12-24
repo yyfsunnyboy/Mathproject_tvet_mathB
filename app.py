@@ -657,6 +657,9 @@ def create_app(*, production: bool | None = None):
                     row for row in get_skills_by_volume_chapter(volume, chapter, curriculum)
                     if _show_skill_on_dashboard(row['skill_id'])
                 ]
+                if curriculum == "junior_high" and volume == "數學1上":
+                    from core.junior_kangxuan_11_runtime import filter_replaced_dashboard_cards
+                    skills_raw = filter_replaced_dashboard_cards(skills_raw, curriculum, volume, chapter)
                 if curriculum == "vocational" and volume == "數學B4":
                     # Both rows historically displayed the same title. The V3 textbook bank uses
                     # RepeatedPermutation; preserve the old URL and records, not a second card.

@@ -240,6 +240,22 @@ def card_catalog(skill):
     return {}
 
 
+def filter_replaced_dashboard_cards(rows, curriculum, volume, chapter):
+    """Hide only the obsolete 3-3 card after its full reviewed replacement is active."""
+    from core.junior_kangxuan_33_candidate import SCOPE as scope, SKILLS as active_skills
+
+    legacy = "jh_數學1上_ApplicationProblems_v2"
+    if (curriculum, volume, chapter) != scope[:3]:
+        return rows
+    listed = {row["skill_id"] for row in rows if row.get("section") == scope[3]}
+    if legacy not in listed or not set(active_skills) <= listed:
+        return rows
+    active = {row["skill_id"] for row in catalog(scope[3]).values() if row["graded"]}
+    if active != set(active_skills):
+        return rows
+    return [row for row in rows if not (row["skill_id"] == legacy and row.get("section") == scope[3])]
+
+
 def routes(skill):
     return {(row.get("mastery_type") or row["operation"]):row["stage"] for row in card_catalog(skill).values()
             if row["skill_id"]==skill and row["graded"]}

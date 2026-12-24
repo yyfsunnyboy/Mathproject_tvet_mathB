@@ -159,7 +159,7 @@ def test_handwriting_question_identity_is_server_authoritative(tutor_app, monkey
     }
     captured: dict[str, str] = {}
 
-    def fake_analysis(expr, expected_answer, question_text, family_id):
+    def fake_analysis(expr, expected_answer, question_text, family_id, **kwargs):
         captured.update(
             expr=expr,
             expected_answer=expected_answer,

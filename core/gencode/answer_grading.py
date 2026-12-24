@@ -481,6 +481,17 @@ def grade_answer_for_current_question(
     """
     if not should_use_contract_aware_grading(current):
         return None
+    # The reviewed Kangxuan temperature-difference item names °C in its stem.
+    # Accept the same exact number with or without that unit, only for its one field.
+    if current.get("problem_type_id") == "junior_kx_12_src36" and isinstance(user_answer, dict):
+        from core.checkers.math_input_normalization import latex_to_plain, parse_exact_number
+        import re
+
+        raw = user_answer.get("part_1")
+        if isinstance(raw, str):
+            match = re.fullmatch(r"(.+?)\s*°\s*C", latex_to_plain(raw), flags=re.IGNORECASE)
+            if match and parse_exact_number(match[1]) is not None:
+                user_answer = {**user_answer, "part_1": match[1].strip()}
     # --- Pre-flight: reject structurally invalid inputs before calling any checker ---
     contract_preview = (
         current.get("answer_contract")

@@ -1698,12 +1698,14 @@ def _render_chapter_practice_index(context, prepared, label):
 
     volume, chapter, pos, total = (context[key] for key in ("volume", "chapter", "pos", "total"))
     curriculum = context.get("curriculum", "vocational")
-    practice_crumbs = context.get("practice_crumbs") or chapter_breadcrumbs(curriculum, volume, chapter, pos)
+    practice_crumbs = context.get("practice_crumbs") or chapter_breadcrumbs(curriculum, volume, chapter, pos, section=context.get("section"))
     args = {"volume": volume, "chapter": chapter}
     if context.get("section"):
         args["section"] = context["section"]
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
+        "section_layout": bool(context.get("section")),
+        "junior_layout": curriculum == "junior_high",
         "math2_layout": volume == "數學2" and context.get("curriculum") == "general",
         "elective_layout": volume in ("選修數學甲(上)", "選修數學甲(下)") and context.get("curriculum") == "general",
         "regenerate_url": (
@@ -1743,7 +1745,7 @@ def _render_chapter_practice_index(context, prepared, label):
     response = current_app.make_response(render_template(
         "index.html", chapter_assessment=chapter_mode, chapter_question=student_question_payload(candidate),
         practice_crumbs=practice_crumbs,
-        skill_id=skill_id, skill_ch_name="本章自我評量", prereq_skills=[],
+        skill_id=skill_id, skill_ch_name="本節自我評量" if context.get("section") else "本章自我評量", prereq_skills=[],
         tutor_model_name=get_effective_model_config("tutor").get("model", "unknown"),
         practice_mode="chapter_assessment",
     ))
@@ -1821,12 +1823,9 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             return jsonify(correct=None, graded=False, error_code="JUNIOR_CHAPTER_ITEM_NOT_AVAILABLE"), 409
         if not slot["graded"]:
             return jsonify(correct=None, graded=False, result="教材原題不自動評分。",
-                           reference_solution=solution if reference_only else [])
+                           reference_solution=(solution or current.get("reference_solution") or []) if reference_only else [])
         if reference_only:
-            if solution:
-                return jsonify(correct=None, graded=False, reference_solution=solution)
-            text = _math3a_u03_chapter_reference_answer(current, display)
-            return jsonify(correct=None, graded=False, reference_solution=[text] if text else [])
+            return jsonify(correct=None, graded=True, error_code="REFERENCE_NOT_AVAILABLE"), 403
         if verified_kx14_multiselect(current):
             from core.checkers.exact_multi_choice import exact_choice_set_matches
             correct = exact_choice_set_matches(student_answer, answer, options)

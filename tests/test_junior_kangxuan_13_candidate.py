@@ -105,5 +105,5 @@ def test_1_3_authenticated_chapter_and_table(monkeypatch):
                 return client.post("/check_answer",json={"question_uid":q["question_uid"],"skill_id":q["skill_id"],**payload}).get_json()
             assert not post({"answer":{"part_1":"999999"}})["correct"]
             assert post({"answer":answer})["correct"]
-            if pos==4: assert len(post({"reference_only":True})["reference_solution"])==2
+            if pos==4: assert post({"reference_only":True})["error_code"]=="REFERENCE_NOT_AVAILABLE"
         assert StudentProblemTypeMastery.query.filter_by(user_id=int(uid)).count()==0

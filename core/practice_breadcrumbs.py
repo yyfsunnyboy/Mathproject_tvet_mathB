@@ -76,8 +76,8 @@ def skill_breadcrumbs(skill_id, label, source_row=None):
     return practice_breadcrumbs(scope, label, url_for("practice.practice", skill_id=skill_id, **params))
 
 
-def chapter_breadcrumbs(curriculum, volume, chapter, pos=None):
+def chapter_breadcrumbs(curriculum, volume, chapter, pos=None, *, section=None):
     return practice_breadcrumbs(
-        catalog_scope(curriculum, volume, chapter), "本章自我評量",
-        url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos),
+        catalog_scope(curriculum, volume, chapter), "本節自我評量" if section else "本章自我評量",
+        url_for("practice.chapter_self_practice", volume=volume, chapter=chapter, item=pos, section=section),
     )

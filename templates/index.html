@@ -14,7 +14,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if chapter_assessment %}本章自我評量{% elif chapter_review %}{{ chapter_review.title }}{% else %}自適應性教學系統練習網站{% endif %}</title>
+    <title>{% if chapter_assessment %}{{ "本節自我評量" if chapter_assessment.section_layout else "本章自我評量" }}{% elif chapter_review %}{{ chapter_review.title }}{% else %}自適應性教學系統練習網站{% endif %}</title>
     <!-- 新增：載入 MathJax 函式庫 -->
     <script>
         {% raw %}
@@ -3678,7 +3678,7 @@ span[style*="粗細"],
             {% include 'partials/practice_breadcrumbs.html' %}
             {% if chapter_assessment %}
             <div class="chapter-review-status-line" id="chapter-assessment-header">
-                <strong id="skill-title">本章自我評量</strong>
+                <strong id="skill-title">{{ "本節自我評量" if chapter_assessment.section_layout else "本章自我評量" }}</strong>
                 <span id="chapter-assessment-position">第 {{ chapter_assessment.pos }} 題／共 {{ chapter_assessment.total }} 題</span>
                 <span id="level-indicator" hidden></span><span id="streak-counter" hidden></span>
                 <div class="chapter-assessment-controls">
@@ -3693,7 +3693,7 @@ span[style*="粗細"],
                     </form>
                     {% endif %}
                     {% if chapter_assessment.renew_notice %}<span role="status">{{ chapter_assessment.renew_notice }}</span>{% endif %}
-                    <button type="button" id="chapter-assessment-reference" class="level-button"{% if chapter_assessment.elective_layout %} style="display:none"{% endif %}>查看參考解法</button>
+                    <button type="button" id="chapter-assessment-reference" class="level-button"{% if chapter_assessment.elective_layout or chapter_assessment.junior_layout %} style="display:none"{% endif %}>查看參考解法</button>
                 </div>
             </div>
             {% else %}
@@ -5527,7 +5527,7 @@ span[style*="粗細"],
 
             const reference = document.getElementById('chapter-assessment-reference');
             reference?.addEventListener('click', async () => {
-                if (!currentQuestion || reference.disabled || (CHAPTER_ASSESSMENT?.elective_layout && currentQuestion.graded !== false)) return;
+                if (!currentQuestion || reference.disabled || ((CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) && currentQuestion.graded !== false)) return;
                 // An explicit request to read the solution takes precedence.
                 if (pendingNextQuestionTimer) {
                     clearTimeout(pendingNextQuestionTimer);
@@ -8879,7 +8879,7 @@ span[style*="粗細"],
                 return;
             }
             currentQuestion = snapshot;
-            if (CHAPTER_ASSESSMENT?.elective_layout) {
+            if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {
                 const reference = document.getElementById("chapter-assessment-reference");
                 if (reference) reference.style.display = currentQuestion?.graded === false ? "" : "none";
             }
