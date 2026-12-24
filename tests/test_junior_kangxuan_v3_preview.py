@@ -317,3 +317,24 @@ def test_official_pair_name_uses_section_not_minor_title_typo():
 def test_contiguous_subparts_reordered_and_pedagogical_tail_excluded():
     rows=parse_student_pdf_lines([["隨堂練習", "計算各式。", "(2) 4+5", "(1) 1+2", "由前面的討論可以知道:", "廣義課文"]])
     assert rows[0]["student_stem"].splitlines()==["計算各式。", "(1) 1+2", "(2) 4+5"]
+
+
+def test_signed_fraction_bars_not_flattened():
+    import fitz
+    from core.junior_kangxuan_profile import recover_fraction_lines,normalize
+    doc=fitz.open();page=doc.new_page()
+    page.insert_text((100,96.2),"-2",fontsize=12.8)
+    page.insert_text((102,111.8),"3",fontsize=12.8)
+    page.draw_line((97,100),(116,100),color=(.1,.1,.1),width=.5)
+    lines,obs=recover_fraction_lines(page)
+    assert obs and any(r"\frac{-2}{3}" in "".join(s["text"] for s in row["spans"]) for row in lines)
+    assert normalize("7³⁺²")=="7³⁺²"
+
+
+def test_solution_verb_is_question_not_solution_label():
+    rows=parse_student_pdf_lines([["@kangxuan-layout","@kangxuan-example:1","解一元一次方程式 x+8=12。","解","x=4"]])
+    assert len(rows)==1 and rows[0]["student_stem"]=="解一元一次方程式 x+8=12。"
+
+def test_complete_lettered_choices_keep_order_not_values():
+    rows=parse_student_pdf_lines([["@kangxuan-layout","節末練習","@kangxuan-numbered:1. 選出正確答案。","A 8","B 4","D 7","C 1"]])
+    assert rows[0]["student_stem"].splitlines()[-4:]==["A 8","B 4","C 1","D 7"]

@@ -139,3 +139,27 @@ def test_missing_optional_diagnostic_label_uses_exact_skill_paragraph(tmp_path,m
     note=json.loads(raw)
     assert note["skill_binding"]["diagnostic_concept"]=="concept"
     assert note["skill_binding"]["skill_id"]==SKILL
+
+
+def test_factor_pair_prime_factorization_notation():
+    for kind,value in [("factor_pair_list",[[1,12],[2,6],[3,4]]),("prime_factorization","2*11^2"),("prime_factorization","2*3*7*13"),("fixed_digit_string","0234")]:
+        mod._validate_fields({"grading_proposal":"objective","expected_answers":[value],"answer_fields":[{"field_id":"x","answer_type":kind,"expected":value}]})
+    for kind,value in [("factor_pair_list",[[1,12],[2,7]]),("prime_factorization","4*5"),("prime_factorization","3*2"),("fixed_digit_string",234)]:
+        with pytest.raises(ValueError,match="invalid_field_expected"):
+            mod._validate_fields({"grading_proposal":"objective","expected_answers":[value],"answer_fields":[{"field_id":"x","answer_type":kind,"expected":value}]})
+
+
+@pytest.mark.parametrize("kind,value,ok",[("reduced_fraction","-3/8",True),("reduced_fraction","-36/96",False),("comparison_chain","-2 5/19<-1 2/3<-1 5/12",True),("comparison_chain","-2 5/19>-1 2/3",False),("comparison_chain","1/2<3/4<5/6",True)])
+def test_fraction_representation_and_comparison_chain(kind,value,ok):
+    item={"grading_proposal":"objective","expected_answers":[value],"answer_fields":[{"field_id":"x","answer_type":kind,"expected":value}]}
+    if ok:mod._validate_fields(item)
+    else:
+        with pytest.raises(ValueError,match="invalid_field_expected"):mod._validate_fields(item)
+
+
+@pytest.mark.parametrize("kind,value,ok",[("algebraic_shorthand","-3.2a+7",True),("algebraic_simplified","(2a+7)/9",True),("equation_expression","3x+1=8",True),("matching_expression_set",["3x","x/7"],True),("matching_expression_set",["3x","3x"],False),("algebraic_expression","(3x+2",False),("algebraic_expression","__import__('os')",False),("equation_expression","x==2",False)])
+def test_algebraic_source_review_contract(kind,value,ok):
+    item={"grading_proposal":"objective","expected_answers":[value],"answer_fields":[{"field_id":"x","answer_type":kind,"expected":value}]}
+    if ok:mod._validate_fields(item)
+    else:
+        with pytest.raises(ValueError,match="invalid_field_expected"):mod._validate_fields(item)

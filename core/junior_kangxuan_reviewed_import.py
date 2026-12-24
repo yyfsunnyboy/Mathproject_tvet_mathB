@@ -20,7 +20,7 @@ from core.question_image_assets import build_question_asset_dir
 
 MODES={"objective","mixed_objective_reference","reference_only"}
 STAGES={"basic","advanced","assessment"}
-TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation"}
+TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation","factor_pair_list","prime_factorization","fixed_digit_string","reduced_fraction","comparison_chain","algebraic_expression","algebraic_shorthand","algebraic_simplified","equation_expression","matching_expression_set"}
 SKILL_TEST_TABLES=("progress","practice_attempts","student_problem_type_mastery","student_abilities","mistake_logs","questions")
 
 
@@ -40,6 +40,46 @@ def _numeric(value):
     if isinstance(value,bool) or not isinstance(value,(str,int,float)):return False
     try:Fraction(str(value));return True
     except (ValueError,ZeroDivisionError):return False
+
+
+def _prime_factorization(value):
+    if not isinstance(value,str) or not re.fullmatch(r"[1-9]\d*(?:\^[1-9]\d*)?(?:\*[1-9]\d*(?:\^[1-9]\d*)?)*",value):return False
+    parts=value.split("*");bases=[]
+    import math
+    for token in parts:
+        terms=token.split("^");base=int(terms[0]);power=int(terms[1]) if len(terms)>1 else 1
+        if not 2<=base<=1000000 or power>100 or (len(terms)>1 and power==1) or any(base % j==0 for j in range(2,math.isqrt(base)+1)):return False
+        bases.append(base)
+    return bases==sorted(set(bases))
+
+
+def _factor_pair_list(value):
+    return isinstance(value,list) and bool(value) and all(isinstance(pair,list) and len(pair)==2 and all(isinstance(n,int) and not isinstance(n,bool) and n>0 for n in pair) and pair[0]<=pair[1] for pair in value) and value==sorted(value) and len({tuple(pair) for pair in value})==len(value) and len({pair[0]*pair[1] for pair in value})==1
+
+
+def _comparison_chain(value):
+    if not isinstance(value,str):return False
+    parts=re.split(r"([<>=])",value)
+    if len(parts)<3 or len(parts)%2!=1:return False
+    def rational(token):
+        token=token.strip();mixed=re.fullmatch(r"(-?)(\d+)\s+(\d+)/([1-9]\d*)",token)
+        if mixed:return (-1 if mixed[1] else 1)*(Fraction(mixed[2])+Fraction(int(mixed[3]),int(mixed[4])))
+        return Fraction(token)
+    try:nums=[rational(v) for v in parts[::2]]
+    except (ValueError,ZeroDivisionError,TypeError):return False
+    return all((a<b if op=="<" else a>b if op==">" else a==b) for a,op,b in zip(nums,parts[1::2],nums[1:]))
+
+
+def _algebraic_expression(value):
+    # Source review validation only; never evaluate arbitrary expressions.
+    if not isinstance(value,str) or not 1<=len(value)<=200:return False
+    if not re.fullmatch(r"[0-9a-z+*/^(). -]+",value) or not re.search(r"[0-9a-z]",value):return False
+    depth=0
+    for c in value:
+        if c=="(":depth+=1
+        elif c==")":depth-=1
+        if depth<0:return False
+    return depth==0 and not re.search(r"(?:[+*/^.-]$|^[*/^]|[*/^]{2,})",value.strip())
 
 
 def _validate_fields(item):
@@ -64,6 +104,14 @@ def _validate_fields(item):
                isinstance(value,str) and bool(re.fullmatch(r"(?:\d+|\(-\d+\))\^[1-9]\d*",value)) if kind=="power_notation" else
                isinstance(value,str) and bool(re.fullmatch(r"[+-]?\d+/[1-9]\d*",value)) if kind=="fraction_notation" else
                isinstance(value,str) and bool(re.fullmatch(r"[+-]?\d+\.\d+",value)) if kind=="decimal_notation" else
+               _factor_pair_list(value) if kind=="factor_pair_list" else
+               _prime_factorization(value) if kind=="prime_factorization" else
+               isinstance(value,str) and bool(re.fullmatch(r"[0-9]+",value)) if kind=="fixed_digit_string" else
+               isinstance(value,str) and bool(re.fullmatch(r"-?\d+/[1-9]\d*",value)) and str(Fraction(value))==value if kind=="reduced_fraction" else
+               _comparison_chain(value) if kind=="comparison_chain" else
+               _algebraic_expression(value) if kind in ("algebraic_expression","algebraic_shorthand","algebraic_simplified") else
+               isinstance(value,str) and value.count("=")==1 and all(_algebraic_expression(v) for v in value.split("=")) if kind=="equation_expression" else
+               isinstance(value,list) and bool(value) and all(_algebraic_expression(v) for v in value) and len(set(value))==len(value) if kind=="matching_expression_set" else
                isinstance(value,list) and bool(value) and all(_numeric(x) for x in value))
         if not valid:_fail("invalid_field_expected")
         if kind=="unordered_numeric_set" and len(set(map(lambda v:Fraction(str(v)),value)))!=len(value):_fail("duplicate_set_answer")

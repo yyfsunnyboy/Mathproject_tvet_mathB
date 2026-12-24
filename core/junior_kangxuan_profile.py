@@ -79,7 +79,7 @@ def assert_matching_section_headers(docx: Path,pdf: Path,section: str) -> dict:
 
 def normalize(value: str) -> str:
     # NFKC flattens mathematical superscripts; retain these source glyphs.
-    raised="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾"
+    raised="⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾ᵃᵇᶜᵈ"
     return "".join(part if part and part[0] in raised else unicodedata.normalize("NFKC",part)
                    for part in re.split("(["+raised+"]+)",value or "")).strip()
 
@@ -196,8 +196,22 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
     import fitz
     lines=[]
     superscript_count=0
-    raised_digits=str.maketrans("0123456789+-−－nm()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻ⁿᵐ⁽⁾")
+    raised_digits=str.maketrans("0123456789+-−－＋nm()abcd", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻⁺ⁿᵐ⁽⁾ᵃᵇᶜᵈ")
+    rawlines=[]
     for block in page.get_text("rawdict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES).get("blocks",[]):
+        for line in block.get("lines",[]):
+            spans=line.get("spans",[])
+            if rawlines and len(spans)>=2 and abs(line.get("dir",(1,0))[1])<.02:
+                prev=rawlines[-1];ps=prev.get("spans",[])
+                last=next((c for sp in reversed(ps) for c in reversed(sp.get("chars",[])) if c["c"].strip()),None)
+                first=next((c for c in spans[0].get("chars",[]) if c["c"].strip()),None)
+                resume=next((c for c in spans[1].get("chars",[]) if c["c"].strip()),None)
+                token="".join(c["c"] for c in spans[0].get("chars",[])).strip()
+                if last and first and resume and re.fullmatch(r"[a-dnm0-9]+",token) and ps[-1].get("size",0)>0 and .55<=spans[0].get("size",0)/ps[-1]["size"]<=.82 and -.5<=first["bbox"][0]-last["bbox"][2]<=1.2 and abs(resume["origin"][1]-last["origin"][1])<1.5 and .3*ps[-1]["size"]<last["origin"][1]-first["origin"][1]<.72*ps[-1]["size"]:
+                    spans[0]={**spans[0],"flags":spans[0].get("flags",0)|1}
+                    prev["spans"].extend(spans);prev["bbox"]=tuple(fitz.Rect(prev["bbox"])|fitz.Rect(line["bbox"]));continue
+            rawlines.append(line)
+    for block in [{"lines":rawlines}]:
         for line in block.get("lines",[]):
             spans=line.get("spans",[])
             if any("chars" not in span for span in spans):
@@ -215,7 +229,7 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
                     base_char,base_size=base
                     gap=first["bbox"][0]-previous["bbox"][2]
                     rise=base_char["origin"][1]-first["origin"][1]
-                    raised=(bool(span.get("flags",0)&1) and .55<=size/base_size<=.82 and .23*base_size<=rise<=.58*base_size and -.7<=gap<=1.8 and bool(re.fullmatch(r"(?:[0-9nm+−－-]+|\(\s*\))",token)))
+                    raised=(bool(span.get("flags",0)&1) and .55<=size/base_size<=.82 and .23*base_size<=rise<=.72*base_size and -.7<=gap<=1.8 and bool(re.fullmatch(r"(?:[0-9a-dnm+＋−－-]+|\(\s*\))",token)))
                 for char in span_chars:
                     chars.append({**char,"c":char["c"].translate(raised_digits) if raised else char["c"],"font":span.get("font",""),"size":size,"color":span.get("color",0)})
                 if raised:superscript_count+=1
@@ -233,26 +247,35 @@ def recover_fraction_lines(page) -> tuple[list[dict], list[dict]]:
         def stack(above):
             result=[]
             for li,ci,c in flat:
-                if (li,ci) in used or not re.fullmatch(r"[0-9()⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾]",c["c"]):continue
+                if (li,ci) in used or not re.fullmatch(r"[0-9a-z()+−－＋×÷□⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾-]",c["c"]):continue
                 x0,y0,x1,y1=c["bbox"];base=c["origin"][1]
                 if x0<r.x0-.8 or x1>r.x1+.8:continue
                 delta=base-r.y0
                 if (above and -7<delta<-1) or (not above and 7<delta<15):
                     result.append((li,ci,c))
+            # Raised exponent atoms may lie above the ordinary numerator
+            # band. Attach only adjacent explicitly raised glyphs to a
+            # selected same-stack base, not arbitrary text above a rule.
+            for li,ci,c in flat:
+                if (li,ci) in used or any(a==li and b==ci for a,b,_ in result) or c["c"] not in "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾□":continue
+                if not r.x0-.8<=c["bbox"][0] or not c["bbox"][2]<=r.x1+.8:continue
+                if any(-.8<=c["bbox"][0]-other["bbox"][2]<=1.5 and .6<=other["origin"][1]-c["origin"][1]<=8.5 for _,_,other in result):result.append((li,ci,c))
             return sorted(result,key=lambda item:item[2]["bbox"][0])
         upper,lower=stack(True),stack(False)
         if not upper or not lower:continue
         def parse_stack(seq):
-            raw="".join(c["c"] for _,_,c in seq)
-            normal=[c for _,_,c in seq if c["c"] not in "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾"]
+            raw="".join(c["c"] for _,_,c in seq).translate(str.maketrans("−－＋","--+"))
+            normal=[c for _,_,c in seq if c["c"] not in "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ⁽⁾□"]
             if not normal or max(c["origin"][1] for c in normal)-min(c["origin"][1] for c in normal)>1.4:return None
             if raw=="()":return r"\square"
-            m=re.fullmatch(r"(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ]+|⁽⁾)?",raw)
-            if not m:return None
+            m=re.fullmatch(r"([+-]?\d+|\([+-]?\d+\))([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ]+|⁽⁾|□)?",raw)
+            compound=bool(re.fullmatch(r"[+-]?(?:\d*[a-z]|\d+)(?:[+×÷-](?:\d*[a-z]|\d+))*",raw))
+            if not m and not compound:return None
             for aa,bb in zip(seq,seq[1:]):
                 gap=bb[2]["bbox"][0]-aa[2]["bbox"][2]
-                if not (-.5<=gap<=2.6 or (aa[2]["c"]=="⁽" and bb[2]["c"]=="⁾")):return None
-            if m[2]=="⁽⁾":return m[1]+r"^{\square}"
+                if not (-.5<=gap<=(4.5 if m and m[1].startswith("(") else 2.6) or (aa[2]["c"]=="⁽" and bb[2]["c"]=="⁾")):return None
+            if compound and not m:return raw.replace("×",r"\times ").replace("÷",r"\div ")
+            if m[2] in {"⁽⁾","□"}:return m[1]+r"^{\square}"
             if m[2]:return m[1]+"^{"+m[2].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵐ","0123456789+-nm"))+"}"
             return m[1]
         a,b=parse_stack(upper),parse_stack(lower)
@@ -433,7 +456,7 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_reg
     # order it before the neighbouring answer line instead of leaking that line.
     solution_rows=[row for row in rows if normalize(row["text"])=="解" and
                    any("W7" in span.get("font","") and 9<span.get("size",0)<12 for span in row["spans"])]
-    for row in solution_rows: row["y"]-=15
+    for row in solution_rows: row["y"]-=23
     rows.sort(key=lambda row:(round(row["y"],1),row["x"]))
     # Independent activity can overlap the regular exercise vertically. Only
     # isolate the right region when its rotated instructions have explicit
@@ -554,16 +577,16 @@ def pdf_layout_lines(page, *, word_markers=None, side_regions=None, fraction_reg
         if text.startswith("@kangxuan-vector:"):
             if has_self_check and x < page.rect.width*.60:continue
             result.append(text);continue
-        if x<page.rect.width*.20 and row["bbox"][2]<page.rect.width*.24 and spans and all("DFHeiStd-W3" in sp.get("font","") and 9<sp.get("size",0)<11.2 for sp in spans):continue
-        if has_self_check and spans and all("DFKaiShu" in sp.get("font","") and sp.get("color",0)>0x222222 for sp in spans):
+        if x<page.rect.width*.20 and row["bbox"][2]<page.rect.width*.24 and spans and all(0<sp.get("size",0)<11.3 for sp in spans):continue
+        if has_self_check and x>page.rect.width*.60 and spans and all("DFKaiShu" in sp.get("font","") and sp.get("color",0)>0x222222 for sp in spans):
             result.append("@kangxuan-annotation:"+text);continue
         if has_pretest and x < page.rect.width*.48 and not _AUR.search(text): continue
         if has_self_check and x < page.rect.width*.60: continue
         if re.fullmatch(r"\d+",text) and any("Arial-Bold" in sp.get("font","") and sp.get("size",0)>20 and sp.get("color")==0xffffff for sp in spans):continue
         if re.match(r"^解答詳見",text):continue
         # Small marginal example references are not student response fields.
-        if re.fullmatch(r"P\.\s*\d+\s*(?:例\s*\d+(?:、例\s*\d+)*|(?:上方|下方)?隨堂)?",text):continue
-        text=re.sub(r"\s+P\.\s*\d+\s*例\s*\d+(?:、例\s*\d+)*\s*$","",text).strip()
+        if re.fullmatch(r"P\.\s*\d+\s*(?:例\s*\d+(?:、(?:P\.\s*\d+\s*)?例\s*\d+)*|(?:上方|下方)?隨堂)?",text):continue
+        text=re.sub(r"(?:^|\s+)P\.\s*\d+\s*(?:例\s*\d+|內文)(?:、(?:P\.\s*\d+\s*)?(?:例\s*\d+|內文))*(?=\s|$)"," ",text).strip()
         # Graphic heading may contain only first glyph (自), while numeric
         # markers have rounded-bold font; retain actual section parent order.
         if text=="自" and any("W7" in span.get("font", "") and span.get("size",0)>20 for span in spans):
@@ -609,7 +632,14 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
     for page, lines in enumerate(pages, 1):
         # Do not append the next page's exposition to the previous parent.
         # Unverified cross-page continuations remain a review blocker.
-        current = None; hidden = False
+        previous=current;current=None;hidden=False
+        # A printed assessment may continue on the following page. Carry
+        # only when the first numbered subpart is exactly the next subpart.
+        if previous and previous["kind"]=="section_assessment":
+            prior_numbers=[int(m[1]) for v in previous.get("stem_lines",[]) for m in [re.match(r"^\((\d+)\)",normalize(v))] if m]
+            first=next((normalize(v) for v in lines if normalize(v) and v!="@kangxuan-layout" and not v.startswith("@kangxuan-vector:")),"")
+            m=re.match(r"^\((\d+)\)",first)
+            if prior_numbers and m and int(m[1])==max(prior_numbers)+1:current=previous
         geometric_pretest = any(line.startswith("@kangxuan-pretest:") for line in lines)
         physical_layout = "@kangxuan-layout" in lines
         for no, raw in enumerate(lines, 1):
@@ -637,9 +667,11 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             if current and current["kind"]=="in_class_practice" and current["stem_lines"] and re.match(r"^(?:由前面的討論可以知道|由例\s*\d+\s*與隨堂練習可知)\s*[:：,，]",line):
                 current["boundary_evidence"]={"kind":"explicit_pedagogical_exposition_marker","pdf_page":page,"pdf_line":no}
                 current=None;bucket=None;hidden=True;continue
-            if current and current["kind"]=="in_class_practice" and current["stem_lines"] and (line=="圖解筆記" or (re.match(r"^有些計算機上會有",line) and any(re.match(r"^\(\d+\)",v) for v in current["stem_lines"])) or (re.match(r"^因為",line) and len([v for v in current["stem_lines"] if re.match(r"^\(\d+\)",v)])>=2 and "計算下列各式" in current["stem_lines"][0])):
+            if current and current["kind"]=="in_class_practice" and current["stem_lines"] and (line in {"圖解筆記","質數篩檢法"} or (re.match(r"^我們也可以利用計算機來檢驗",line) and any(re.match(r"^\(\d+\)",v) for v in current["stem_lines"])) or (re.match(r"^在第\s*\d+\s*章我們學過",line) and any(re.match(r"^\(\d+\)",v) for v in current["stem_lines"])) or (re.match(r"^有些計算機上會有",line) and any(re.match(r"^\(\d+\)",v) for v in current["stem_lines"])) or (re.match(r"^因為",line) and len([v for v in current["stem_lines"] if re.match(r"^\(\d+\)",v)])>=2 and "計算下列各式" in current["stem_lines"][0])):
                 current["boundary_evidence"]={"kind":"explicit_post_exercise_note","pdf_page":page,"pdf_line":no}
                 current=None;bucket=None;hidden=True;continue
+            if current and current["kind"] in ("challenge","section_assessment") and line.startswith("學完本章的數學概念後"):
+                current=None;hidden=True;continue
             if _SIDEBAR.match(line):
                 current = None; bucket = None; hidden = True; continue
             found = False
@@ -672,7 +704,11 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             allow_parent = (pretest_marker or not geometric_pretest) if bucket and bucket[2]=="pretest" else (numbered_marker or not physical_layout)
             if bucket and n and allow_parent:
                 start(n.group(1), *bucket[:2], page, no, n.group(2), bucket[2]); continue
-            if _SOLUTION.match(line) and current is not None and current["kind"] == "textbook_example":
+            if current and current["kind"]=="textbook_example" and re.match(r"^想法(?:\s|$)",line):
+                hidden=True;continue
+            if current and current["kind"]=="in_class_practice" and re.fullmatch(r"答案[:：]",line) and current["stem_lines"] and current["stem_lines"][-1].endswith("?"):
+                hidden=True;current=None;continue
+            if _SOLUTION.match(line) and current is not None and current["kind"] == "textbook_example" and not (not current["stem_lines"] and re.match(r"^解(?:一元一次方程式|下列|方程式)",line)):
                 hidden = True; continue
             if line.startswith("@kangxuan-vector:"):
                 if current is not None and not hidden:
@@ -688,12 +724,17 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
                 if page not in current["pdf_pages"]: current["pdf_pages"].append(page)
                 if current["kind"]=="in_class_practice" and line.endswith(("?","？")):
                     han=re.sub(r"[^\u4e00-\u9fff]","","".join(current["stem_lines"]))
-                    if any(han.endswith(tail) for tail in (question_tails or []) if len(tail)>=8):
+                    next_line=next((normalize(v) for v in lines[no:] if normalize(v) and not v.startswith("@kangxuan-vector:")),"")
+                    pending_subpart=bool(re.match(r"^(?:\(\d+\)|\d+\.)",next_line))
+                    if not pending_subpart and any(han.endswith(tail) for tail in (question_tails or []) if len(tail)>=8):
                         current["boundary_evidence"]={"kind":"word_last_question_before_answer","pdf_page":page,"pdf_line":no}
                         current=None;bucket=None;hidden=True
     assessment_order=0
     for parent in parents:
         stem_lines=parent.pop("stem_lines")
+        # Two explicit subpart tokens can share one source baseline. Split at
+        # a substantial column gap, never at single-spaced parentheses inside a formula.
+        stem_lines=[piece for value in stem_lines for piece in re.split(r"\s{2,}(?=\(\d+\)\s+)",value) if piece]
         # Complete contiguous explicitly numbered subparts may arrive inverted
         # by slight baseline differences in adjacent columns. Restore their
         # printed numbering; never reorder multiline or separately nested rows.
@@ -707,9 +748,28 @@ def parse_student_pdf_lines(pages: list[list[str]], example_titles: list[str] | 
             if len(numbers)>1 and sorted(numbers)==list(range(min(numbers),max(numbers)+1)):
                 stem_lines[i:j]=sorted(stem_lines[i:j],key=lambda v:int(subpart.match(v)[1]))
             i=j
+        # A duplicate unlabeled option expression immediately after a complete
+        # explicit numbered option list belongs to the worked solution.
+        if parent["kind"]=="textbook_example" and len(stem_lines)>3 and re.fullmatch(r"[0-9×÷+−⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵐ ]+",stem_lines[-1]):
+            option_values=[re.sub(r"^\(\d+\)\s*","",v).strip() for v in stem_lines[:-1] if subpart.match(v)]
+            if len(option_values)>=3 and stem_lines[-1].strip() in option_values:stem_lines.pop()
+        if parent["kind"]=="in_class_practice" and len(stem_lines)>2 and re.fullmatch(r"標準分解式與(?:最大公因數|最小公倍數)",stem_lines[-1]):stem_lines.pop()
+        if parent["kind"]=="textbook_example" and len(stem_lines)>1:
+            while stem_lines and (stem_lines[-1] in {"通分,","通分"} or re.fullmatch(r"\d+\s*個\s*\(-?\d+\s*\)",stem_lines[-1]) or re.match(r"^\(\d+\)\s*因為",stem_lines[-1]) or re.fullmatch(r"=[0-9.]+\s*kg",stem_lines[-1])):stem_lines.pop()
         if parent.get("source_annotations"):
             stem_lines.extend("（圖中註記："+annotation+"）" for annotation in parent["source_annotations"])
+        if parent["kind"]=="textbook_example" and len(stem_lines)>2:
+            j=1
+            while j<len(stem_lines) and subpart.match(stem_lines[j]):j+=1
+            numbers=[int(subpart.match(v)[1]) for v in stem_lines[1:j]]
+            if len(numbers)>1 and sorted(numbers)==list(range(min(numbers),max(numbers)+1)):stem_lines[1:j]=sorted(stem_lines[1:j],key=lambda v:int(subpart.match(v)[1]))
+        # Four printed one-line choices may be read in alternating column order.
+        # Restore only a complete A-D set; don't alter answer selection identity.
+        if len(stem_lines)>=4 and all(re.match(r"^[A-D]\s+\S",v) for v in stem_lines[-4:]) and {v[0] for v in stem_lines[-4:]}==set("ABCD"):
+            stem_lines[-4:]=sorted(stem_lines[-4:],key=lambda v:v[0])
         stem="\n".join(stem_lines)
+        if "填入適當的數" in stem and "等號成立" in stem and re.search(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]",stem):
+            stem=re.sub(r"(?<=[0-9)])□","^□",stem)
         parent["student_stem"]=re.sub(r"(\d+)⁽\s*⁾",lambda match:r"\("+match[1]+r"^{\square}\)",stem)
         parent["mastery_scope"] = "prerequisite_diagnostic" if parent["kind"]=="pretest" else "section"
         if parent["kind"] in {"section_assessment", "challenge"}:
@@ -821,8 +881,8 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
                 shapes.append({"body_index":i,"prog_id":prog,"kind":kind,"role_verified":False})
     all_math=root.xpath(".//m:oMath",namespaces=ns)
     def fraction_value(f):
-        numerator="".join(f.xpath("./m:num//m:t/text()",namespaces=ns));denominator="".join(f.xpath("./m:den//m:t/text()",namespaces=ns))
-        return (numerator,denominator) if re.fullmatch(r"[-+]?\d+",numerator) and re.fullmatch(r"\d+",denominator) and int(denominator)!=0 else None
+        numerator="".join(f.xpath("./m:num//m:t/text()",namespaces=ns)).translate(str.maketrans("−－＋","--+"));denominator="".join(f.xpath("./m:den//m:t/text()",namespaces=ns)).translate(str.maketrans("−－＋","--+"))
+        return (numerator,denominator) if re.fullmatch(r"[-+]?\d+",numerator) and re.fullmatch(r"[-+]?\d+",denominator) and int(denominator)!=0 else None
     def render(node):
         if node.tag==q("w","t"):return node.text or ""
         if node.tag==q("m","f"):
@@ -845,18 +905,38 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
                          "fraction_count":len(par.xpath(".//m:f",namespaces=ns)),"preview_image_evidence":preview_images})
     # Section assessment starts only after exact self-check table and the whole
     # sequence of standalone numbered question starts agrees with PDF.
-    check_index=next((i for i,node in enumerate(body) if node.tag==q("w","tbl") and normalize("".join(node.xpath(".//w:t/text()",namespaces=ns))).startswith("\u81ea\u6211\u6aa2\u6838")),None)
+    check_index=next((i for i,node in enumerate(body) if node.tag==q("w","tbl") and any(normalize("".join(par.xpath(".//w:t/text()",namespaces=ns)))=="自我檢核" for par in node.iter(q("w","p")))),None)
     assessment=[p for p in parents if p["kind"]=="section_assessment"]
     section_starts=[]
-    if check_index is not None:
+    last_structural=max((v["word_structural_evidence"]["body_index"] for v in parents if v.get("word_structural_evidence")),default=-1)
+    assessment_floor=check_index if check_index is not None else last_structural
+    if assessment_floor>=0:
         for i,child in enumerate(body):
-            if i<=check_index or child.tag!=q("w","p"):continue
+            if i<=assessment_floor or child.tag!=q("w","p"):continue
             # Floating native math can precede the visible parent number in
             # OOXML; plain label rail identifies the number, not the formula.
             text="".join(child.xpath(".//w:t/text()",namespaces=ns))
-            match=re.match(r"^(\d+)\.",normalize(text))
-            if match:section_starts.append((int(match[1]),i))
-        if [n for n,_ in section_starts]!=list(range(1,len(assessment)+1)):section_starts=[]
+            match=re.match(r"^([1-9]\d*)\.",normalize(text))
+            if match:
+                # A numbered question may begin with a numeric datum, e.g.
+                # `2.12...`; exclude unnumbered decimal answer equations only
+                # when the apparent label cannot belong to the known sequence.
+                number=int(match[1]);tail=normalize(text)[match.end():]
+                if number>len(assessment)+1 and re.match(r"^\d",tail):continue
+                section_starts.append((number,i))
+        if [n for n,_ in section_starts]!=list(range(1,len(assessment)+1)):
+            # Publisher Word may misnumber one parent; require independent
+            # exact source-order count and Chinese stem prefix corroboration.
+            expected=list(range(1,len(assessment)+1))
+            def han(v):return re.sub(r"[^\u4e00-\u9fff]","",v)
+            verified=len(section_starts)==len(assessment) and all(
+                len(han(p["student_stem"]))>=4 and han("".join(body[i].xpath(".//w:t/text()",namespaces=ns))).startswith(han(p["student_stem"])[:min(8,len(han(p["student_stem" ])))])
+                for (_,i),p in zip(section_starts,assessment))
+            if verified:
+                for ((number,index),p) in zip(section_starts,assessment):
+                    if number!=int(p["label"]):p["word_label_discrepancy"]={"word":number,"pdf":int(p["label"]),"word_body_index":index,"verified_by_stem":True}
+                section_starts=[(n,i) for n,(_,i) in zip(expected,section_starts)]
+            else:section_starts=[]
     challenge=next((p for p in parents if p["kind"]=="challenge"),None)
     challenge_start=None
     if challenge and section_starts:
@@ -879,6 +959,8 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
     concept=[p for p in parents if p["kind"]=="concept_check"];concept_groups=[]
     if check_index is not None:
         check_rows=[row for row in rows if row["body_index"]==check_index]
+        heading=next((i for i,row in enumerate(check_rows) if normalize(row["text"])=="自我檢核"),None)
+        if heading is not None:check_rows=check_rows[heading+1:]
         current=None
         for row in check_rows:
             number=re.match(r"^(\d+)\.?\s*[「『]",normalize(row["text"]))
@@ -902,6 +984,10 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
         elif p["kind"]=="section_assessment" and section_starts:
             ix=int(p["label"])-1;lo=section_starts[ix][1]
             hi=section_starts[ix+1][1] if ix+1<len(section_starts) else challenge_start
+            if hi is None and not challenge:
+                # No challenge in this section: stop at explicit recap/extension,
+                # not at the end of an entire chapter's supplemental materials.
+                hi=next((row["body_index"] for row in rows if row["body_index"]>lo and normalize(row["text"]).startswith("學完本章的數學概念後")),None)
             if hi is not None:scope=(lo,hi)
         elif p["kind"]=="challenge" and challenge_start is not None:scope=(challenge_start,len(body))
         if scope is None:continue
@@ -911,7 +997,7 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
             if normalize(row["text"])=="\u89e3":solution=True;continue
             kind="answer_style" if solution or re.search(r"\u89e3|\u7b54",row["style"]) else ("mixed_colored_review" if row["contains_teacher_color"] else "stem_or_unmarked_review")
             private_rows.append({**row,"role_candidate":kind})
-        pdf_pairs=Counter(re.findall(r"\\frac\{([-+]?\d+)\}\{(\d+)\}",p["student_stem"]))
+        pdf_pairs=Counter(re.findall(r"\\frac\{([-+]?\d+)\}\{([-+]?\d+)\}",p["student_stem"]))
         word_pairs=Counter(pair for i in range(*scope) for f in body[i].xpath(".//m:f",namespaces=ns) if (pair:=fraction_value(f)))
         p["private_word_scope_review"]={"body_range":list(scope),"rows":private_rows,"ole_objects":[x for x in shapes if scope[0]<=x["body_index"]<scope[1]],
             "pdf_fraction_count":sum(pdf_pairs.values()),"word_fraction_count":sum(word_pairs.values()),
@@ -1027,6 +1113,195 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     with fitz.open(pdf) as document:
         pages = [pdf_layout_lines(page,word_markers=word_markers,side_regions=side_regions,fraction_regions=fraction_regions) for page in document]
     parents = parse_student_pdf_lines(pages, [marker.get("title", "") for marker in word_markers if marker["kind"] == "textbook_example"], [marker["following_prose_prefix"] for marker in word_markers if marker.get("following_prose_prefix")], [marker["last_question_han_tail"] for marker in word_markers if marker.get("last_question_han_tail")])
+    for parent in parents:
+        stem=parent["student_stem"]
+        stem=re.sub(r"(?m)^P\.\s*\d+(?:、\s*\d+)*\s*(?:隨堂|內文|例\s*\d+)(?:、\s*P\.\s*\d+(?:、\s*\d+)*\s*(?:隨堂|內文|例\s*\d+))*[ \t]*$", "",stem)
+        # A detached two-sign diagram legend between prose fragments is not a
+        # mathematical response; leave actual number/formula lines intact.
+        stem=re.sub(r"(?<=[\u4e00-\u9fff])\n=\n\+\n(?=[\u4e00-\u9fff])", "\n",stem)
+        parent["student_stem"]=re.sub(r"\n{2,}","\n",stem).strip()
+    # Explicit dialogue tasks may use masked composite raster images, which
+    # the generic visual audit classifies as decorative. Confirm an actual
+    # bounded image group between printed prompt and solution/response rows.
+    with fitz.open(pdf) as document:
+        for parent in parents:
+            stem=parent["student_stem"]
+            is_dialogue=bool(re.search(r"根據以下.{0,20}對話",stem))
+            is_discussion=parent["kind"]=="challenge" and ("說法如下" in stem or "如下的說法" in stem)
+            if not (is_dialogue or is_discussion):continue
+            page=document[parent["pdf_page"]-1]
+            lines=[(fitz.Rect(line["bbox"]),"".join(sp["text"] for sp in line["spans"])) for b in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] for line in b.get("lines",[])]
+            prompt=next((r for r,t in lines if ("對話過程" in t if is_dialogue else ("說法如下" in t or "如下的說法" in t))),None)
+            if prompt is None:continue
+            end=next((r.y0 for r,t in sorted(lines,key=lambda v:v[0].y0) if r.y0>prompt.y1 and (normalize(t)=="解" if is_dialogue else bool(re.fullmatch(r"[\u4e00-\u9fff]{2,4}[:：]",normalize(t))))),page.rect.height-25)
+            candidates=[fitz.Rect(im["bbox"]) for im in page.get_image_info() if page.rect.contains(fitz.Rect(im["bbox"])) and prompt.y1<=im["bbox"][1]<im["bbox"][3]<end and im["bbox"][2]-im["bbox"][0]>(page.rect.width*.25 if is_dialogue else 30)]
+            crop=None
+            if is_dialogue and len(candidates)==1:crop=candidates[0]
+            elif is_discussion and len(candidates)>=2:
+                crop=fitz.Rect(candidates[0]);
+                for rr in candidates[1:]:crop|=rr
+                if crop.width<page.rect.width*.5:crop=None
+                elif crop:
+                    captions=[r for r,t in lines if prompt.y1+8<r.y0<crop.y0 and r.y1<crop.y0+20 and r.x0>=crop.x0-30 and r.x1<=crop.x1+30 and "理由" not in t]
+                    if captions:
+                        crop.x0=min(crop.x0,min(r.x0 for r in captions)-2);crop.x1=max(crop.x1,max(r.x1 for r in captions)+2)
+                    if captions:crop.y0=min(r.y0 for r in captions)-3
+                    crop.y1+=3;crop &= page.rect
+            if crop is not None:
+                parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"explicit_dialogue_source_region"}]
+                if is_dialogue:parent["student_stem"]=stem.splitlines()[0]
+                elif is_discussion:
+                    stem_lines=stem.splitlines();endline=next((i for i,v in enumerate(stem_lines) if v.endswith("理由。")),None)
+                    if endline is not None:parent["student_stem"]="\n".join(stem_lines[:endline+1])
+            elif is_dialogue:parent["required_visual_unresolved"]=True
+    with fitz.open(pdf) as document:
+        for parent in parents:
+            stem=parent["student_stem"];page=document[parent["pdf_page"]-1]
+            if not any(k in stem for k in ("右側短除法","如下表","的說法正確嗎","長方形土地")):continue
+            lines=[(fitz.Rect(line["bbox"]),normalize("".join(sp["text"] for sp in line["spans"]))) for b in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] for line in b.get("lines",[])]
+            crop=None
+            if "右側短除法" in stem:
+                prompt=next((r for r,t in lines if "右側短除法" in t),None)
+                if prompt:
+                    nearby=[r for r,t in lines if re.fullmatch(r"[0-9 ]+",t) and r.x0>prompt.x1 and prompt.y0-3<=r.y0<prompt.y0+38]
+                    if len(nearby)>=4:
+                        crop=fitz.Rect(nearby[0]);
+                        for rr in nearby[1:]:crop|=rr
+                        crop.x0-=3;crop.x1+=7;crop.y0-=2;crop.y1+=2
+                        parent["student_stem"]="\n".join(v for v in stem.splitlines() if not re.fullmatch(r"[0-9 ]+",v) and not v.startswith(r"\(\frac"))
+            elif "如下表" in stem:
+                a=next((r for r,t in lines if t=="天干"),None);b=next((r for r,t in lines if t=="地支"),None)
+                if a and b:
+                    cells=[r for r,t in lines if r.x0>=a.x0-2 and (abs(r.y0-a.y0)<4 or abs(r.y0-b.y0)<4) and 1<=len(t)<=2]
+                    if len(cells)>=20:
+                        crop=fitz.Rect(cells[0]);
+                        for rr in cells[1:]:crop|=rr
+                        crop.x0-=8;crop.x1+=8;crop.y0-=4;crop.y1+=4
+                        values=stem.splitlines();start=next((i for i,v in enumerate(values) if v=="天干"),None);end=next((i for i,v in enumerate(values) if v.startswith("天干在上")),None)
+                        if start is not None and end is not None:parent["student_stem"]="\n".join(values[:start]+values[end:])
+            elif "長方形土地" in stem and parent["kind"]=="textbook_example":
+                prompt=next((r for r,t in lines if "長方形土地" in t or "王伯伯有一塊長" in t),None)
+                if prompt:
+                    imgs=[fitz.Rect(im["bbox"]) for im in page.get_image_info() if page.rect.contains(fitz.Rect(im["bbox"])) and abs(im["bbox"][1]-prompt.y0)<45 and im["bbox"][0]>page.rect.width*.55]
+                    if len(imgs)==1:
+                        crop=imgs[0]
+                        labels=[rr for rr,tt in lines if crop.y0-12<=rr.y0<=crop.y1+20 and rr.x0>=crop.x0-28 and rr.x1<=crop.x1+10 and re.fullmatch(r"(?:\d+\s*(?:公尺)?|公|尺)",tt)]
+                        for rr in labels:crop|=rr
+                        parent["student_stem"]="\n".join(v for v in stem.splitlines() if not re.fullmatch(r"(?:\d+\s*(?:公尺)?|公|尺)",v))
+            elif parent["kind"]=="thinking":
+                ask=next((r for r,t in lines if "的說法正確嗎" in t),None)
+                if ask:
+                    imgs=[fitz.Rect(im["bbox"]) for im in page.get_image_info() if page.rect.contains(fitz.Rect(im["bbox"])) and im["bbox"][2]-im["bbox"][0]>page.rect.width*.20 and abs(im["bbox"][1]-ask.y0)<100]
+                    if len(imgs)==1:
+                        crop=imgs[0];caption=[r for r,t in lines if crop.y0-8<=r.y0<=ask.y0 and r.x0>=crop.x0 and r.x1<=page.rect.width-25]
+                        if caption:crop.x1=max([crop.x1]+[r.x1 for r in caption]);crop.y0=min([crop.y0]+[r.y0 for r in caption])
+            if crop is not None and page.rect.contains(crop):
+                parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"explicit_source_table_or_assertion"}]
+    with fitz.open(pdf) as document:
+        for parent in parents:
+            stem=parent["student_stem"]
+            if parent["kind"]!="challenge" or (stem.count(r"\frac")<6 and sum(stem.count(c) for c in "⁰¹²³⁴⁵⁶⁷⁸⁹")<12) or not any(v in stem for v in ("計算","化簡","方程式")) or "過程" not in stem:continue
+            page=document[parent["pdf_page"]-1]
+            lines=[(fitz.Rect(line["bbox"]),normalize("".join(sp["text"] for sp in line["spans"]))) for b in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] for line in b.get("lines",[])]
+            heads=[r for r,t in lines if re.fullmatch(r"[\u4e00-\u9fff]{2,4}[:：]",t)]
+            heads=sorted(heads,key=lambda r:r.y0)
+            if len(heads)<2 or abs(heads[0].y0-heads[1].y0)>6 or abs(heads[0].x0-heads[1].x0)<page.rect.width*.2:continue
+            low=min(heads[0].y0,heads[1].y0);other=next((r.y0 for r,t in sorted(lines,key=lambda v:v[0].y0) if r.y0>low+20 and re.search(r"正確[;；]|錯誤[，,]理由|學完本章的數學概念後",t)),page.rect.height-28)
+            region=[r for r,t in lines if low-3<=r.y0<other and r.y1<other+2 and t.strip() and (r in heads[:2] or not re.search(r"[\u4e00-\u9fff]",t))]
+            if not region:continue
+            crop=fitz.Rect(region[0]);
+            for rr in region[1:]:crop|=rr
+            crop.x0-=3;crop.x1+=3;crop.y0-=4;crop.y1+=4;crop &= page.rect
+            if crop.height<40 or crop.width<page.rect.width*.4:continue
+            parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"worked_comparison_source_region"}]
+            head_index=next((i for i,v in enumerate(stem.splitlines()) if re.fullmatch(r"[\u4e00-\u9fff]{2,4}[:：]",v)),None)
+            if head_index is not None:parent["student_stem"]="\n".join(stem.splitlines()[:head_index])
+    # Geometric side dialogue, blank-price table and illustrated axis are
+    # original evidence. Text layer mixes these with the prompt; retain crop.
+    with fitz.open(pdf) as document:
+        for parent in parents:
+            stem=parent["student_stem"]
+            page=document[parent["pdf_page"]-1]
+            lines=[(fitz.Rect(line["bbox"]),normalize("".join(sp["text"] for sp in line["spans"]))) for b in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] for line in b.get("lines",[])]
+            if re.search(r"根據右圖中.{0,20}對話",stem):
+                top=next((r for r,t in lines if "根據右圖中" in t and "對話" in t),None)
+                if top:
+                    images=[fitz.Rect(im["bbox"]) for im in page.get_image_info() if im["bbox"][0]>page.rect.width*.55 and im["bbox"][1]>top.y0-20 and im["bbox"][3]<page.rect.height-25]
+                    if len(images)>=2:
+                        crop=fitz.Rect(images[0]);
+                        for rr in images[1:]:crop|=rr
+                        tails=[(r,t) for r,t in lines if r.x0>=crop.x0-5 and crop.y0-8<r.y0<crop.y1+10 and r.y1<page.rect.height-25]
+                        for rr,t in tails:crop|=rr
+                        crop.x0-=3;crop.x1+=3;crop.y0-=3;crop.y1+=3;crop&=page.rect
+                        parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"dialogue_source_region"}]
+                        parent["student_stem"]="\n".join(stem.splitlines()[:2])
+            if "收費如右表" in stem and "項目" in stem and "費用" in stem:
+                headers=[r for r,t in lines if t in ("項目","費用")]
+                if len(headers)==2:
+                    top=min(r.y0 for r in headers);bottom=max(r.y1 for r,t in lines if r.x0>=min(x.x0 for x in headers)-5 and top<r.y0<top+90 and ("元/" in t or "元／" in t or len(t)<=5))
+                    region=[r for r,t in lines if r.x0>=min(x.x0 for x in headers)-5 and top-5<=r.y0<=bottom+3 and (len(t)<=10 or "元" in t)]
+                    if region:
+                        crop=fitz.Rect(region[0]);
+                        for rr in region[1:]:crop|=rr
+                        crop.x0-=9;crop.x1+=9;crop.y0-=8;crop.y1+=6;crop&=page.rect
+                        parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"price_table_source_region"}]
+                        parent["student_stem"]="\n".join(re.sub(r"\s*(?:項目|費用|[0-9]+ 元/[個隻]|魚缸|孔雀魚)$","",v) for v in stem.splitlines() if v not in ("項目 費用","費用 項目","魚缸","孔雀魚"))
+            if "如右圖" in stem and "線段" in stem:
+                labels=[r for r,t in lines if r.x0>page.rect.width*.70 and re.fullmatch(r"[A-Z]|[0-9]+",t)]
+                if len(labels)>=5:
+                    # Restrict figure labels to the question vertically, not worked solution.
+                    prompt=[(r,t) for r,t in lines if "如右圖" in t or "則" in t and "線段" in t and "多少" in t]
+                    if len(prompt)==2:
+                        lo=min(r.y0 for r,t in prompt)-12;hi=max(r.y1 for r,t in prompt)+45
+                        cluster=[r for r in labels if lo<r.y0<hi]
+                        if len(cluster)>=5:
+                            crop=fitz.Rect(cluster[0])
+                            for rr in cluster[1:]:crop|=rr
+                            crop.x0-=5;crop.x1+=5;crop.y0-=7;crop.y1+=5;crop&=page.rect
+                            parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"labeled_geometry_source_region"}]
+                            parent["student_stem"]="\n".join(t for r,t in sorted(prompt,key=lambda v:v[0].y0))
+            if "數線" in stem and "如下圖" in stem:
+                axes=[c for c in parent.get("vector_figure_candidates",[]) if c.get("axis_bbox") and c.get("tick_count",0)>=3]
+                if len(axes)==1:
+                    crop=fitz.Rect(axes[0]["crop_bbox"])
+                    images=[fitz.Rect(im["bbox"]) for im in page.get_image_info() if crop.x0<im["bbox"][0]<im["bbox"][2]<crop.x1 and crop.y0-70<im["bbox"][1]<crop.y0 and im["bbox"][3]<=crop.y1]
+                    if images:
+                        for rr in images:crop|=rr
+                        crop.y0-=4;crop&=page.rect
+                        parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"illustrated_numberline_source_region"}]
+    # Student matching choices and blank answer tables are geometric source
+    # structures. Keep the actual layout as reviewed source crop instead of
+    # flattening distractors or incorrectly treating a table row as a fraction.
+    with fitz.open(pdf) as document:
+        for parent in parents:
+            stem=parent["student_stem"]
+            if not (stem.startswith("連連看") or ("x 值" in stem and "代數式" in stem)):continue
+            page=document[parent["pdf_page"]-1]
+            lines=[(fitz.Rect(line["bbox"]),normalize("".join(sp["text"] for sp in line["spans"]))) for b in page.get_text("dict",flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)["blocks"] for line in b.get("lines",[])]
+            crop=None
+            if stem.startswith("連連看"):
+                prompt=next((r for r,t in lines if t.startswith("連連看") and _compact(t)==_compact(stem.splitlines()[0])),None)
+                if prompt:
+                    dots=[r for r,t in lines if t=="●" and prompt.y1<r.y0<prompt.y1+150 and r.x0>page.rect.width*.18]
+                    if len(dots)>=4 and max(r.y0 for r in dots)-min(r.y0 for r in dots)>15:
+                        lower=max(r.y0 for r in dots);region=[r for r,t in lines if prompt.y1<r.y0<lower+40 and r.x0>page.rect.width*.18 and t.strip()]
+                        if region:
+                            crop=fitz.Rect(region[0]);
+                            for rr in region[1:]:crop|=rr
+                            crop.x0-=3;crop.x1+=3;crop.y0-=2;crop.y1+=4
+            else:
+                a=next((r for r,t in lines if t in {"x 值","x值"}),None);b=next((r for r,t in lines if t=="代數式"),None)
+                if a and b:
+                    boxes=[q["rect"] for q in page.get_drawings() if q.get("fill") is not None and q["rect"].width>page.rect.width*.4 and q["rect"].height>40 and q["rect"].contains(a) and q["rect"].contains(b)]
+                    if boxes:crop=fitz.Rect(min(boxes,key=lambda rect:rect.get_area()))
+                    else:
+                        boxes=[q["rect"] for q in page.get_drawings() if q.get("fill") is not None and q["rect"].width>page.rect.width*.4 and q["rect"].height>40 and q["rect"].x0<=b.x0 and q["rect"].x1>=a.x1 and q["rect"].y0<a.y0+2 and q["rect"].y1>b.y1]
+                        if boxes:crop=fitz.Rect(min(boxes,key=lambda rect:rect.get_area()))
+                    if crop:crop=fitz.Rect(crop.x0-2,crop.y0-2,crop.x1+2,crop.y1+2)
+            if crop is not None and page.rect.contains(crop):
+                parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"source_matching_or_blank_table"}]
+                parent["student_stem"]=stem.splitlines()[0]
+            else:parent["required_visual_unresolved"]=True
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
@@ -1039,7 +1314,7 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
             publisher=PUBLISHER, volume=volume, chapter=str(source["chapter"]), section=section, source_type=item["source_type"], question_number=str(item["type_ordinal"]))
         # Provisional anchor only. Word answers deliberately not leaked into student stems.
         item["notes"] = {"question_anchor": anchor, "source_evidence": {"profile": PROFILE, "pdf_sha256": pdf_sha,
-            "docx_sha256": parsed["sha256"], "pdf_pages": item["pdf_pages"], "word_evidence": item.get("word_evidence"), "word_structural_evidence": item.get("word_structural_evidence")},
+            "docx_sha256": parsed["sha256"], "pdf_pages": item["pdf_pages"], "word_evidence": item.get("word_evidence"), "word_structural_evidence": item.get("word_structural_evidence"), **({"word_label_discrepancy":item["word_label_discrepancy"]} if item.get("word_label_discrepancy") else {})},
             "skill_binding": None, "needs_review": True, "review_required_by_confidence": True,
             "prerequisite_diagnostic": item["kind"] == "pretest", "stage_hint": item["stage_hint"],
             "mastery_scope":item["mastery_scope"], "chapter_assessment_order":item.get("chapter_assessment_order"), "grading_hint":item["grading_hint"]}
@@ -1064,14 +1339,14 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
                 # A required figure still needs explicit stem reference, exact
                 # page and a bounded crop; manual review signs the actual pixels.
                 parent=parents[ordinal-1]
-                if evidence.get("source_visual_class")=="QUESTION_REQUIRED" and re.search(r"如(?:下|右|左)?圖|(?:下|右|左)圖所示",parent["student_stem"]):
+                if evidence.get("source_visual_class")=="QUESTION_REQUIRED" and re.search(r"如(?:下|右|左)?圖|(?:下|右|左)圖所示|根據以下.{0,20}對話",parent["student_stem"]):
                     page_no=(evidence.get("pdf_match") or {}).get("page");bbox=evidence.get("visual_bbox")
                     if isinstance(page_no,int) and page_no in parent["pdf_pages"] and isinstance(bbox,(list,tuple)) and len(bbox)==4:
                         with fitz.open(pdf) as doc:
                             r=fitz.Rect(bbox)
                             if not r.is_empty and doc[page_no-1].rect.contains(r):
                                 existing=parent.setdefault("vector_figure_candidates",[])
-                                if not any(f["pdf_page"]==page_no and fitz.Rect(f["crop_bbox"]).intersects(r) for f in existing):
+                                if not any(f["pdf_page"]==page_no and (fitz.Rect(f["crop_bbox"]).intersects(r) or f.get("kind") in ("illustrated_numberline_source_region","labeled_geometry_source_region")) for f in existing):
                                     existing.append({"pdf_page":page_no,"crop_bbox":list(r),"verified":False,"kind":"v3_required_source_visual"})
                             else:parent["required_visual_unresolved"]=True
                     elif not parent.get("vector_figure_candidates"):parent["required_visual_unresolved"]=True
