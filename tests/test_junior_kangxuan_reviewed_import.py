@@ -128,3 +128,14 @@ def test_exact_notation_review_contract(kind,value,accepted):
     if accepted:mod._validate_fields(item)
     else:
         with pytest.raises(ValueError,match="invalid_field_expected"):mod._validate_fields(item)
+
+
+def test_missing_optional_diagnostic_label_uses_exact_skill_paragraph(tmp_path,monkeypatch):
+    root,path,art,run=fixture(tmp_path,monkeypatch)
+    del art["source_review"]["2"]["diagnostic_concept"]
+    assert run()["source_rows"]==1
+    with sqlite3.connect(path) as c:
+        raw=c.execute("SELECT notes FROM textbook_examples WHERE skill_id=?",(SKILL,)).fetchone()[0]
+    note=json.loads(raw)
+    assert note["skill_binding"]["diagnostic_concept"]=="concept"
+    assert note["skill_binding"]["skill_id"]==SKILL

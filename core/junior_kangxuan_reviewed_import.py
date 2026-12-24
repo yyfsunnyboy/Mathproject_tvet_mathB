@@ -303,7 +303,7 @@ def _row_payload(p,item,scope,paragraph,assets,digest,target_mode="scratch"):
     a=p["notes"]["question_anchor"];fields=item["answer_fields"]
     note={"question_anchor":a,"source_evidence":{k:v for k,v in p["notes"]["source_evidence"].items() if k not in ("word_evidence","word_structural_evidence")},
       "source_type":p["source_type"],"source_kind":p["kind"],"source_order":p["ordinal"],"publisher":"kangxuan",
-      "skill_binding":{"source":"reviewed_kangxuan_scope","skill_id":item["actual_existing_skill_id"],"diagnostic_concept":item["diagnostic_concept"]},
+      "skill_binding":{"source":"reviewed_kangxuan_scope","skill_id":item["actual_existing_skill_id"],"diagnostic_concept":item.get("diagnostic_concept") or paragraph},
       "stage_hint":item["stage_proposal"],"chapter_assessment_order":p.get("chapter_assessment_order"),"mastery_scope":"section",
       "reviewed_answer_contract":{"grading_mode":item["grading_proposal"],"fields":[{k:v for k,v in f.items() if k!="expected"} for f in fields]},
       "needs_image":bool(assets),"image_assets":assets,"needs_review":False,"import_confidence":1.0,
