@@ -73,13 +73,19 @@ def _read_context(app,database_path,user,task_id):
         scope,skills=_scope(con,preview["volume"],preview["grade"],preview["section_code"])
         if artifact.get("scope")!=list(scope):raise ValueError("junior_review_scope_mismatch")
         if target["target_mode"]!="scratch":
-            production_guard(root,dbpath,**production_settings(app),actor=actor,scope=scope,artifact_sha256=digest,expected_digest=target["policy_sha256"])
+            _,_,selected=production_guard(root,dbpath,**production_settings(app),actor=actor,scope=scope,artifact_sha256=digest,expected_digest=target["policy_sha256"])
+        source_mode=target["target_mode"]
         if target["target_mode"]=="production":
-            from core.junior_kangxuan_fresh_review import verify_formal_receipt
-            actual_receipt=verify_formal_receipt(app,root,path,digest,actor,scope,dsha,psha,preview,max_age=86400)
+            if selected["policy"].get("schema_version")==3:
+                from core.junior_ai_source_review import verify_ai_source_evidence
+                actual_receipt=verify_ai_source_evidence(root,artifact,digest,scope,preview,preview_fingerprint(preview),dsha,psha,selected["policy"])
+                source_mode="production_ai_source"
+            else:
+                from core.junior_kangxuan_fresh_review import verify_formal_receipt
+                actual_receipt=verify_formal_receipt(app,root,path,digest,actor,scope,dsha,psha,preview,max_age=86400)
             if (root/"instance"/"junior_review_receipts"/(digest+".json")).exists():
                 raise ValueError("junior_review_already_replaced")
-        formal,diagnostics=_preflight(preview,artifact,scope,skills,target["target_mode"])
+        formal,diagnostics=_preflight(preview,artifact,scope,skills,source_mode)
         old=old_scope_fingerprint(con,scope,skills)
         old_count=con.execute("SELECT COUNT(*) FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchone()[0]
     claims={"task_id":task_id,"actor_id":actor,"scope":list(scope),"docx_sha256":dsha,"pdf_sha256":psha,"artifact_sha256":digest,"old_scope_sha256":old,"preview_sha256":preview_fingerprint(preview),"target_mode":target["target_mode"],"policy_sha256":target["policy_sha256"]}
@@ -160,7 +166,7 @@ def _batch_context(app,database_path,user,task_ids):
     if not getattr(user,"is_admin",False):raise PermissionError("junior_review_admin_required")
     _,_,target=production_guard(app.root_path,database_path,**production_settings(app),actor=actor_id(user))
     policy=target["policy"]
-    if policy.get("schema_version")!=2:raise ValueError("junior_batch_policy_required")
+    if policy.get("schema_version") not in (2,3):raise ValueError("junior_batch_policy_required")
     if not isinstance(task_ids,list) or len(task_ids)!=len(policy["sections"]) or len(set(task_ids))!=len(task_ids):raise ValueError("junior_batch_tasks_mismatch")
     contexts=[_read_context(app,database_path,user,tid) for tid in task_ids]
     claims=[c[6] for c in contexts]
@@ -175,7 +181,7 @@ def batch_review_page(app,database_path,user,task_ids):
     signer=_serializer(app)
     for c in contexts:
         render_review_data(app,c[3],c[6],c[7],c[8],c[9],c[10],c[12],signer)
-    sections=[dict(scope=c[6]["scope"],new_count=len(c[7]),diagnostics=len(c[8]),old_count=c[10],reviewed_at=c[6]["actual_source_review"]["reviewed_at_utc"]) for c in contexts]
+    sections=[dict(scope=c[6]["scope"],new_count=len(c[7]),diagnostics=len(c[8]),old_count=c[10],reviewed_at=c[6]["actual_source_review"]["reviewed_at_utc"],source_mode=c[6]["actual_source_review"].get("mode","human_source_review")) for c in contexts]
     token=signer.dumps({"purpose":"junior_batch_replacement","actor_id":actor_id(user),"tasks":task_ids,"claims":claims,"section_tokens":[signer.dumps(c) for c in claims]})
     return dict(sections=sections,token=token,expires_seconds=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)))
 

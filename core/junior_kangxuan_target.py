@@ -23,7 +23,7 @@ def production_guard(project_root,database_path,policy_path,enabled,service_envi
     if mode not in ("production","production_clone"):_error("unknown_target_mode")
     if mode=="production_clone" and not root.name.startswith("kangxuan-prod-clone-"):_error("clone_target_required")
     if mode=="production" and (root.name.startswith("kangxuan-prod-clone-") or root.name.startswith("kangxuan-reviewed-scratch-")):_error("real_target_required")
-    if policy.get("schema_version") not in (1,2) or Path(policy.get("project_root","")).resolve()!=root or Path(policy.get("database_path","")).resolve()!=db:_error("policy_target_mismatch")
+    if policy.get("schema_version") not in (1,2,3) or Path(policy.get("project_root","")).resolve()!=root or Path(policy.get("database_path","")).resolve()!=db:_error("policy_target_mismatch")
     if not isinstance(policy.get("admin_actor_id"),str) or not policy["admin_actor_id"] or not policy.get("approval_ref"):_error("policy_approval_missing")
     if mode=="production" and str(policy["approval_ref"]).startswith(("clone","scratch","test")):_error("real_approval_required")
     expiry=datetime.fromisoformat(str(policy["expires_at_utc"]).replace("Z","+00:00"))
@@ -36,12 +36,15 @@ def production_guard(project_root,database_path,policy_path,enabled,service_envi
         sha=entry.get("artifact_sha256")
         if not isinstance(sha,str) or len(sha)!=64 or any(c not in "0123456789abcdef" for c in sha):_error("artifact_sha_invalid")
         return tuple(sc)
-    if policy["schema_version"]==2:
+    if policy["schema_version"] in (2,3):
         # A batch is not an unrestricted chapter authorization: each section and
         # candidate digest is pinned, all from one chapter, with a finite expiry.
         if mode!="production" or "scope" in policy or "artifact_sha256" in policy:_error("batch_policy_invalid")
         entries=policy.get("sections")
-        if not isinstance(entries,list) or not 2<=len(entries)<=8 or any(not isinstance(e,dict) or set(e)!={"scope","artifact_sha256"} for e in entries):_error("batch_policy_invalid")
+        entry_fields={"scope","artifact_sha256"} if policy["schema_version"]==2 else {"scope","artifact_sha256","ai_evidence_sha256"}
+        minimum=2 if policy["schema_version"]==2 else 1
+        if not isinstance(entries,list) or not minimum<=len(entries)<=8 or any(not isinstance(e,dict) or set(e)!=entry_fields for e in entries):_error("batch_policy_invalid")
+        if policy["schema_version"]==3 and any(not isinstance(e["ai_evidence_sha256"],str) or len(e["ai_evidence_sha256"])!=64 or any(c not in "0123456789abcdef" for c in e["ai_evidence_sha256"]) for e in entries):_error("ai_evidence_pin_invalid")
         scopes=[validate_entry(e) for e in entries]
         if len(set(scopes))!=len(scopes) or len({x[:3] for x in scopes})!=1 or len({e["artifact_sha256"] for e in entries})!=len(entries):_error("batch_policy_invalid")
         if scope is None:

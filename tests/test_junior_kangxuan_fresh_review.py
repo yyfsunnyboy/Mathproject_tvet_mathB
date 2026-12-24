@@ -258,3 +258,61 @@ def test_batch_requires_all_real_receipts_exact_scope_and_one_explicit_confirmat
     assert len(list((s.root/'instance'/'junior_review_receipts').glob('*.json')))==2
     with pytest.raises(ValueError,match="already_consumed"):
         batch()
+
+
+def test_ai_source_evidence_no_human_parent_signature_real_synthetic_writer(scenario,monkeypatch):
+    from copy import deepcopy
+    from datetime import datetime,timezone,timedelta
+    from core import junior_kangxuan_reviewed_import as writer
+    s=scenario;volume="\u6578\u5b781\u4e0a"
+    s.scope[1]=volume;s.preview["volume"]=volume;s.proposal["scope"]=s.scope
+    for parent in s.preview["parents"]:parent["source_type"]="in_class_practice"
+    with sqlite3.connect(s.db) as cn:
+        cn.execute("UPDATE skill_curriculum SET volume=?",(volume,))
+        cn.execute("DROP TABLE textbook_examples")
+        cn.execute("CREATE TABLE textbook_examples(id INTEGER PRIMARY KEY AUTOINCREMENT,skill_id TEXT,source_curriculum TEXT,source_volume TEXT,source_chapter TEXT,source_section TEXT,source_description TEXT,source_paragraph TEXT,problem_text TEXT,problem_type TEXT,correct_answer TEXT,detailed_solution TEXT,notes TEXT,difficulty_level INTEGER,difficulty_h REAL)")
+        cn.execute("CREATE TABLE progress(user_id INTEGER,skill_id TEXT)")
+        cn.execute("INSERT INTO textbook_examples(skill_id,source_curriculum,source_volume,source_chapter,source_section,problem_text) VALUES ('vh_protected','vocational','B1','1','1-1','untouched')")
+        cn.execute("INSERT INTO progress VALUES (99,'vh_protected')")
+    artifact=deepcopy(s.proposal);artifact["authorization"]="ai_reviewed_production_candidate"
+    for item in artifact["source_review"].values():
+        item["review_status"]="ai_reviewed_candidate"
+        assert item["manual_math_review"]=="not_reviewed"
+        for f in item["reviewed_figures"]:f["review_status"]="ai_reviewed_candidate"
+    raw=json.dumps(artifact,ensure_ascii=False).encode();candidate_sha=s.sha(raw);s.dest.parent.mkdir();s.dest.write_bytes(raw)
+    assert not s.dest.with_suffix('.review').exists()
+    now=datetime.now(timezone.utc).isoformat()
+    manifest_body=dict(scope=s.scope,artifact_sha256=candidate_sha,preview_sha256=writer.preview_fingerprint(s.preview),docx_sha256=s.dsha,pdf_sha256=s.psha)
+    anchors=[p["notes"]["question_anchor"]["anchor_id"] for p in s.preview["parents"]]
+    evidence=s.root/'instance'/'junior_ai_source_evidence';evidence.mkdir();original=s.root/'instance'/'junior_ai_source_reports';original.mkdir()
+    def save(directory,body,suffix):
+        raw=body if isinstance(body,bytes) else json.dumps(body,ensure_ascii=False).encode();pin=s.sha(raw);(directory/(pin+suffix)).write_bytes(raw);return pin
+    gpt_raw=save(original,b"synthetic GPT fixture report only",'.txt');qa_raw=save(original,b"synthetic Antigravity fixture report only",'.txt')
+    def report(role,run,raw,checked,coverage):return dict(schema="junior_ai_source_report.v1",**manifest_body,reviewer=role,run_id=run,original_report_sha256=raw,reviewed_at_utc=now,result="PASS",unresolved_blockers=[],source_anchors_reviewed=checked,coverage=coverage)
+    gpt=save(evidence,report("GPT","fixture-gpt",gpt_raw,anchors,["stem","answer","figure","skill","stage"]),'.json')
+    qa=save(evidence,report("Antigravity","fixture-qa",qa_raw,anchors[:3],["source_reconciliation","math_spotcheck","figure_and_layout","independent_qa"]),'.json')
+    proof=save(evidence,dict(schema="junior_ai_source_evidence.v1",**manifest_body,reports=[gpt,qa],prepared_at_utc=now),'.json')
+    policy=s.root/'instance'/'junior_review_policy.json'
+    data=dict(schema_version=3,target_mode='production',project_root=str(s.root),database_path=str(s.db),admin_actor_id='1001',approval_ref='fixture-only',sections=[dict(scope=s.scope,artifact_sha256=candidate_sha,ai_evidence_sha256=proof)],expires_at_utc=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat())
+    policy.write_text(json.dumps(data),encoding='utf8');s.app.config.update(JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED=True,JUNIOR_FRESH_HUMAN_REVIEW_ENABLED=False,JUNIOR_REVIEWED_POLICY_PATH=str(policy))
+    monkeypatch.setattr(writer,"inspect_pair",lambda *a,**kw:s.preview)
+    tasks=["fixture"];before=s.db.read_bytes()
+    def batch():return web.batch_review_page(s.app,s.db,s.actor,tasks)
+    ready=batch();assert ready["sections"][0]["source_mode"]=="ai_source_evidence"
+    assert not s.dest.with_suffix('.review').exists()
+    with pytest.raises(ValueError,match="actual_confirmation_required"):web.approve_batch_review(s.app,s.db,s.actor,tasks,ready["token"],False)
+    report_path=original/(qa_raw+'.txt');good=report_path.read_bytes();report_path.write_bytes(b"changed")
+    with pytest.raises(ValueError,match="evidence_changed"):web.approve_batch_review(s.app,s.db,s.actor,tasks,ready["token"],True)
+    assert s.db.read_bytes()==before and not list((s.root/'instance'/'junior_review_receipts').glob('*.json'))
+    report_path.write_bytes(good)
+    result=web.approve_batch_review(s.app,s.db,s.actor,tasks,ready["token"],True)
+    assert result["status"]=="complete",result
+    assert result["completed"][0]["result"]["source_rows"]==34
+    rec=json.loads((s.root/'instance'/'junior_review_receipts'/(candidate_sha+'.json')).read_text(encoding='utf8'))
+    assert rec["approval"]["source_review_provenance"]["mode"]=="ai_source_evidence"
+    assert rec["approval"]["reviewer_id"]=="1001" and not s.dest.with_suffix('.review').exists()
+    with sqlite3.connect(s.db) as cn:
+        assert cn.execute("SELECT problem_text FROM textbook_examples WHERE skill_id='vh_protected'").fetchone()==('untouched',)
+        assert cn.execute("SELECT * FROM progress").fetchall()==[(99,'vh_protected')]
+        notes=[json.loads(x[0]) for x in cn.execute("SELECT notes FROM textbook_examples WHERE source_curriculum='junior_high'")]
+        assert len(notes)==34 and all(n['source_review_provenance']['mode']=='ai_source_evidence' for n in notes)

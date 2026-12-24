@@ -118,6 +118,7 @@ def _preflight(preview,artifact,scope,skills,target_mode="scratch"):
         "production":("production_review_candidate","reviewed_candidate","checked_against_original_word_pdf"),
         "production_clone":("production_review_candidate","reviewed_candidate","checked_against_original_word_pdf"),
         "draft":("unreviewed_production_evidence","unreviewed","not_reviewed"),
+        "production_ai_source":("ai_reviewed_production_candidate","ai_reviewed_candidate","not_reviewed"),
     }[target_mode]
     if artifact.get("schema_version")!=1 or artifact.get("authorization")!=expected_authorization:
         _fail("explicit_scratch_review_required")
@@ -299,7 +300,7 @@ def _cleanup_test_scope(connection,scope,skills,old_ids):
     return removed
 
 
-def _row_payload(p,item,scope,paragraph,assets,digest,target_mode="scratch"):
+def _row_payload(p,item,scope,paragraph,assets,digest,target_mode="scratch",source_review_provenance=None):
     a=p["notes"]["question_anchor"];fields=item["answer_fields"]
     note={"question_anchor":a,"source_evidence":{k:v for k,v in p["notes"]["source_evidence"].items() if k not in ("word_evidence","word_structural_evidence")},
       "source_type":p["source_type"],"source_kind":p["kind"],"source_order":p["ordinal"],"publisher":"kangxuan",
@@ -311,6 +312,9 @@ def _row_payload(p,item,scope,paragraph,assets,digest,target_mode="scratch"):
       "reviewed_stem_sha256":_digest(p["student_stem"].encode()),
       # Imported source practice is nonautomatic until Gencode review.
       "auto_grade":False}
+    if source_review_provenance:
+        note["source_review_provenance"]=source_review_provenance
+        note["review_status"]="ai_reviewed_candidate_approved"
     desc=f"{p['label']} [{p['source_type']} | anchor_id={a['anchor_id']}]"
     return (item["actual_existing_skill_id"],*scope,desc,paragraph,p["student_stem"],p["source_type"],
             _json([f["expected"] for f in fields]) if fields else None,_json(item["reference_answer"]) if item.get("reference_answer") is not None else item.get("reviewed_solution"),
@@ -333,8 +337,19 @@ def reviewed_replace_production(*,project_root,database_path,settings,docx,pdf,v
     root,dbpath,target=production_guard(project_root,database_path,**settings,actor=claims["actor_id"],scope=claims["scope"],artifact_sha256=artifact_sha256,expected_digest=claims["policy_sha256"])
     if claims.get("target_mode")!=target["target_mode"]:_fail("production_target_mode_mismatch")
     if _digest(Path(docx).read_bytes())!=claims.get("docx_sha256") or _digest(Path(pdf).read_bytes())!=claims.get("pdf_sha256"):_fail("production_source_changed")
+    if target["policy"].get("schema_version")==3:
+        from core.junior_ai_source_review import verify_ai_source_evidence
+        artifact=json.loads(artifact_bytes);preview=inspect_pair(Path(docx),Path(pdf),volume=volume)
+        proof=verify_ai_source_evidence(root,artifact,artifact_sha256,claims["scope"],preview,preview_fingerprint(preview),claims["docx_sha256"],claims["pdf_sha256"],target["policy"])
+        if claims.get("actual_source_review")!=proof:_fail("ai_source_review_context_changed")
+        approval_context={**approval_context,"source_review_provenance":proof}
+    elif json.loads(artifact_bytes).get("authorization")=="ai_reviewed_production_candidate":_fail("ai_source_policy_required")
     def recheck():
-        return production_guard(root,dbpath,**settings,actor=claims["actor_id"],scope=claims["scope"],artifact_sha256=artifact_sha256,expected_digest=claims["policy_sha256"])
+        checked=production_guard(root,dbpath,**settings,actor=claims["actor_id"],scope=claims["scope"],artifact_sha256=artifact_sha256,expected_digest=claims["policy_sha256"])
+        if checked[2]["policy"].get("schema_version")==3:
+            if _digest(Path(docx).read_bytes())!=claims["docx_sha256"] or _digest(Path(pdf).read_bytes())!=claims["pdf_sha256"]:_fail("production_source_changed")
+            if verify_ai_source_evidence(root,artifact,artifact_sha256,claims["scope"],preview,preview_fingerprint(preview),claims["docx_sha256"],claims["pdf_sha256"],checked[2]["policy"])!=proof:_fail("ai_source_review_context_changed")
+        return checked
     return _reviewed_replace(root=root,dbpath=dbpath,docx=docx,pdf=pdf,volume=volume,grade=grade,artifact_bytes=artifact_bytes,artifact_sha256=artifact_sha256,approval_context=approval_context,target_mode=target["target_mode"],policy_recheck=recheck)
 
 
@@ -350,7 +365,9 @@ def _reviewed_replace(*,root,dbpath,docx,pdf,volume,grade,artifact_bytes,artifac
     try:
         connection.execute("PRAGMA foreign_keys=ON")
         scope,skills=_scope(connection,volume,int(grade),preview["section_code"])
-        formal,diagnostics=_preflight(preview,artifact,scope,skills,target_mode)
+        source_mode=target_mode
+        if target_mode=="production" and approval_context and approval_context.get("source_review_provenance",{}).get("mode")=="ai_source_evidence":source_mode="production_ai_source"
+        formal,diagnostics=_preflight(preview,artifact,scope,skills,source_mode)
         if target_mode!="scratch":
             from core.junior_kangxuan_target import acquire_scope_lock
             if list(scope)!=policy_recheck()[2]["policy"]["scope"]:_fail("production_actual_scope_mismatch")
@@ -390,7 +407,7 @@ def _reviewed_replace(*,root,dbpath,docx,pdf,volume,grade,artifact_bytes,artifac
             current_anchors.add(n.get("question_anchor",{}).get("anchor_id"))
         wanted={p["notes"]["question_anchor"]["anchor_id"] for p,_ in formal}
         if same and len(old)==len(formal) and current_anchors==wanted:
-            expected_rows=[_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[p["notes"]["question_anchor"]["anchor_id"]],artifact_sha256,target_mode) for p,item in formal]
+            expected_rows=[_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[p["notes"]["question_anchor"]["anchor_id"]],artifact_sha256,target_mode,(approval_context or {}).get("source_review_provenance")) for p,item in formal]
             actual_rows=connection.execute(f"SELECT {columns} FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
             if sorted(map(repr,actual_rows))!=sorted(map(repr,expected_rows)):_fail("existing_reviewed_row_drift")
             connection.rollback()
@@ -399,7 +416,7 @@ def _reviewed_replace(*,root,dbpath,docx,pdf,volume,grade,artifact_bytes,artifac
         if force_failure:_fail("injected_after_delete")
         for p,item in formal:
             aid=p["notes"]["question_anchor"]["anchor_id"]
-            payload=_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[aid],artifact_sha256,target_mode)
+            payload=_row_payload(p,item,scope,skills[item["actual_existing_skill_id"]],assets[aid],artifact_sha256,target_mode,(approval_context or {}).get("source_review_provenance"))
             connection.execute(f"INSERT INTO textbook_examples ({columns}) VALUES ({','.join('?' for _ in payload)})",payload)
         new=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
         observed=[json.loads(n)["question_anchor"]["anchor_id"] for _,n in new]
