@@ -104,6 +104,7 @@ try:
   assert before==after,(before,after)
   assert (d['graded'] is not False)==expected_graded,d
   if expected_graded:
+   assert evaluate("!document.querySelector('#chapter-assessment-source') && !document.querySelector('#fixed-practice-scaffold') && !Array.from(document.querySelectorAll('#fixed-practice-tag > span')).some(e=>/\u6559\u6750\u539f\u984c\u6539\u7de8|\u8ab2\u672c\u539f\u984c|\u53ef\u81ea\u52d5\u5224\u5206/.test(e.textContent))"),d
    assert d['reference']==0 and response['status']==403 and response['body'].get('error_code')=='ELECTIVE_GRADED_REFERENCE_UNAVAILABLE', (d,response)
    assert not any(k in response['body'] for k in ('reference_solution','reference_image','correct_answer','answer')),response
   else:

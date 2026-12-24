@@ -3847,7 +3847,11 @@ span[style*="粗細"],
             </div>
             <div class="practice-question-block">
                 <div class="question-content" id="question-container">
-                    {% if chapter_assessment %}<div class="text-muted" id="chapter-assessment-source">{{ chapter_assessment.label }}</div>{% endif %}
+                    {% if chapter_assessment and not (
+                        ((skill_id|default('')).startswith('gh_') or (skill_id|default('')).startswith('jh_'))
+                        and chapter_question is mapping and not chapter_question.get('error')
+                        and chapter_question.get('graded') is not sameas false
+                    ) %}<div class="text-muted" id="chapter-assessment-source">{{ chapter_assessment.label }}</div>{% endif %}
                     <div id="question-text" class="practice-math-surface">
                         {% if manual_review_unavailable %}
                         <div class="manual-review-unavailable" data-manual-review-unavailable="true">
@@ -8894,14 +8898,17 @@ span[style*="粗細"],
                 ? 'display:flex;gap:6px;align-items:center;margin:0;'
                 : 'display:flex;gap:6px;align-items:center;margin:0 0 4px;font-size:0.82em;line-height:1.3;color:#3f5b46;';
             const selfStudy = data.graded === false || pascal;
+            // Normal general/junior practice follows the vocational question-first layout.
+            // Provenance stays in the payload and backend; do not add source labels or coaching steps.
+            const simpleGradedDisplay = !selfStudy && /^(gh_|jh_)/.test(String(data.skill_id || ''));
             const sourceLabel = pascal ? '自學練習' : data.reviewed_practice_adaptation ? '📖 教材原題改編' : '📖 課本原題';
-            (electiveReferenceOnly ? [] : [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']]).forEach(([text, bg]) => {
+            (electiveReferenceOnly || simpleGradedDisplay ? [] : [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']]).forEach(([text, bg]) => {
                 const chip = document.createElement('span');
                 chip.textContent = text;
                 chip.style.cssText = `padding:1px 8px;border-radius:10px;background:${bg};`;
                 tag.appendChild(chip);
             });
-            if (Array.isArray(data.practice_scaffold) && data.practice_scaffold.length) {  // step prompts share the tag line: no extra vertical space
+            if (!simpleGradedDisplay && Array.isArray(data.practice_scaffold) && data.practice_scaffold.length) {  // step prompts share the tag line: no extra vertical space
                 const steps = document.createElement('span');
                 steps.id = 'fixed-practice-scaffold';
                 steps.textContent = '依序完成：' + data.practice_scaffold.map((step, i) => `${'①②③④⑤'[i] || (i + 1) + '.'}${String(step)}`).join(' ');
