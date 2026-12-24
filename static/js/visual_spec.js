@@ -2061,9 +2061,11 @@
                     const textWidth = typeof context.measureText === 'function'
                         ? Number(context.measureText(display).width) || 0
                         : display.length * 7;
-                    const preferLeft = xValue >= 0;
-                    let px = mapX(xValue) + (preferLeft ? 5 : -5);
-                    let py = mapY(yValue) + (yValue >= 0 ? 4 : -3);
+                    const offset = Array.isArray(point.label_offset_px) && point.label_offset_px.length === 2
+                        && point.label_offset_px.every(Number.isFinite) ? point.label_offset_px : null;
+                    const preferLeft = offset ? offset[0] >= 0 : xValue >= 0;
+                    let px = mapX(xValue) + (offset ? offset[0] : (preferLeft ? 5 : -5));
+                    let py = mapY(yValue) + (offset ? offset[1] : (yValue >= 0 ? 4 : -3));
                     // Keep labels inside the clipped plot so edge ticks/points stay readable.
                     if (preferLeft) {
                         px = Math.min(Math.max(px, clipBox.minX + 2), clipBox.maxX - textWidth - 2);

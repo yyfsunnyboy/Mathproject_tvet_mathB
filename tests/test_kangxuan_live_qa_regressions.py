@@ -29,3 +29,16 @@ def test_replaced_legacy_card_is_hidden_only_when_reviewed_replacement_is_comple
     monkeypatch.setattr(runtime,"catalog",lambda _: {s:{"skill_id":s,"graded":True} for s in SKILLS})
     assert runtime.filter_replaced_dashboard_cards(rows,*SCOPE[:3]) == rows[:-1]
     assert runtime.filter_replaced_dashboard_cards(rows,"vocational",*SCOPE[1:3]) == rows
+
+
+def test_geometry_corner_label_is_adjusted_only_in_student_payload():
+    from core.junior_kangxuan_33_candidate import generate, skill_for
+    from core.practice_student_payload import student_question_payload
+    q=generate(9,7)
+    q["skill_id"]=skill_for(9)
+    original=next(p for p in q["visual_spec"]["points"] if p.get("label")=="F")
+    out=student_question_payload(q)
+    point=next(p for p in out["visual_spec"]["points"] if p.get("label")=="F")
+    assert point["label_offset_px"]==[-7,4]
+    assert (point["x"],point["y"])==(original["x"],original["y"])
+    assert "label_offset_px" not in original

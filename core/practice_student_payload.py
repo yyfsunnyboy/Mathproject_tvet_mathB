@@ -1518,6 +1518,14 @@ def student_question_payload(
             and isinstance(source.get("stem_structure"), dict)
             and source["stem_structure"].get("layout") == "lines"):
         out["stem_structure"] = _scrub(source["stem_structure"])
+    # Keep reviewed geometry unchanged; move only the rendered label F to the
+    # exterior of its corner so it does not touch the rectangle edge.
+    if (source.get("problem_type_id") == "junior_kx_33_src09"
+            and skill_id == "jh_數學1上_GeometryProblems"
+            and isinstance(out.get("visual_spec"), dict)):
+        for point in out["visual_spec"].get("points", []):
+            if isinstance(point, dict) and point.get("label") == "F" and not point.get("label_only"):
+                point["label_offset_px"] = [-7, 4]
     meta = out.get("metadata")
     if isinstance(meta, dict):
         out["metadata"] = {k: v for k, v in meta.items() if k in PUBLIC_METADATA}
