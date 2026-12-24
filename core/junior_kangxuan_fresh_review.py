@@ -123,12 +123,13 @@ def record_human_review(app,database_path,user,task_id,token,checked,confirmed):
         return {"status":"fresh_human_review_saved","parent_count":len(anchors),"artifact_sha256":receipt["artifact_sha256"]}
 
 
-def verify_formal_receipt(app,root,path,digest,actor,scope,docx_sha,pdf_sha,preview):
+def verify_formal_receipt(app,root,path,digest,actor,scope,docx_sha,pdf_sha,preview,*,max_age=None):
     try:
         receipt_path=path.with_suffix(".review")
         if not receipt_path.is_file() or receipt_path.resolve()!=receipt_path:
             raise ValueError("junior_fresh_review_receipt_required")
-        claims=_signer(app,"receipt").loads(receipt_path.read_text(encoding="ascii"))
+        raw=receipt_path.read_bytes()
+        claims=_signer(app,"receipt").loads(raw.decode("ascii"),max_age=max_age)
     except (OSError,BadSignature,UnicodeError) as exc:
         raise ValueError("junior_fresh_review_receipt_invalid") from exc
     expected={
@@ -145,3 +146,4 @@ def verify_formal_receipt(app,root,path,digest,actor,scope,docx_sha,pdf_sha,prev
         for r in rows
     ) or {r.get("anchor") for r in rows}!=anchors:
         raise ValueError("junior_fresh_review_receipt_incomplete")
+    return {"sha256":_digest(raw),"reviewed_at_utc":claims["reviewed_at_utc"]}

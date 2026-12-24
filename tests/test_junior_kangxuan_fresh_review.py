@@ -136,3 +136,50 @@ def test_rejects_mixed_or_stale_evidence(scenario,issue,expected):
     with pytest.raises(ValueError,match=expected):
         page(s)
     assert not s.dest.exists()
+
+
+def test_real_receipt_bound_final_replacement_only(scenario,monkeypatch):
+    from datetime import datetime,timedelta,timezone
+    s=scenario
+    p=page(s); anchors=[r['anchor'] for r in p['rows']]
+    result=submit(s,p['token'],anchors)
+    signed=s.dest.with_suffix('.review'); original=signed.read_bytes()
+    claims=review._signer(s.app,'receipt').loads(original.decode('ascii'))
+    policy=s.root/'instance'/'junior_review_policy.json'
+    policy.write_text(json.dumps(dict(schema_version=1,target_mode='production',project_root=str(s.root),database_path=str(s.db),admin_actor_id='1001',approval_ref='fixture-only-not-a-live-policy',scope=s.scope,expires_at_utc=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat(),artifact_sha256=result['artifact_sha256'])),encoding='utf8')
+    s.app.config.update(JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED=True,JUNIOR_FRESH_HUMAN_REVIEW_ENABLED=False,JUNIOR_REVIEWED_POLICY_PATH=str(policy))
+    calls=[]; monkeypatch.setattr(web,'reviewed_replace_production',lambda **kw:calls.append(kw) or {'ok':True})
+    def final():return web.review_page_data(s.app,s.db,s.actor,'fixture')
+    signed.unlink()
+    with pytest.raises(ValueError,match='receipt_required'):final()
+    signed.write_bytes(original)
+    for key,value,error in [('actor_id','999','receipt_mismatch'),('preview_sha256','0'*64,'receipt_mismatch'),('answers',claims['answers'][:-1],'receipt_incomplete')]:
+        forged={**claims,key:value};signed.write_text(review._signer(s.app,'receipt').dumps(forged),encoding='ascii')
+        with pytest.raises(ValueError,match=error):final()
+    now=time.time(); real=time.time
+    monkeypatch.setattr(time,'time',lambda:now-90000)
+    signed.write_text(review._signer(s.app,'receipt').dumps(claims),encoding='ascii')
+    monkeypatch.setattr(time,'time',real)
+    with pytest.raises(ValueError,match='receipt_invalid'):final()
+    signed.write_bytes(original)
+    final_page=final()
+    assert final_page['actual_source_review']['sha256']==s.sha(original)
+    assert len(final_page['rows'])==37
+    token=final_page['token']
+    before=s.db.read_bytes()
+    with pytest.raises(ValueError,match='actual_replacement_confirmation_required'):
+        web.approve_review(s.app,s.db,s.actor,'fixture',token,[],False)
+    with pytest.raises(ValueError,match='actual_replacement_confirmation_required'):
+        web.approve_review(s.app,s.db,s.actor,'fixture',token,anchors,True)
+    with pytest.raises(PermissionError):
+        web.approve_review(s.app,s.db,SimpleNamespace(id=999,is_admin=True),'fixture',token,[],True)
+    reworked={**claims,'evidence_sha256':'9'*64}
+    signed.write_text(review._signer(s.app,'receipt').dumps(reworked),encoding='ascii')
+    with pytest.raises(ValueError,match='context_changed'):
+        web.approve_review(s.app,s.db,s.actor,'fixture',token,[],True)
+    signed.write_bytes(original)
+    assert not calls
+    assert web.approve_review(s.app,s.db,s.actor,'fixture',token,[],True)['ok']
+    assert len(calls)==1 and s.db.read_bytes()==before
+    with pytest.raises(ValueError,match='already_consumed'):
+        web.approve_review(s.app,s.db,s.actor,'fixture',token,[],True)

@@ -68,6 +68,7 @@ def _read_context(app,database_path,user,task_id):
     if not path.is_file() or not path.resolve().is_relative_to(root/"instance"/"junior_review_candidates"):
         raise ValueError("junior_review_server_candidate_pending")
     raw=path.read_bytes();digest=_digest(raw);artifact=json.loads(raw)
+    actual_receipt=None
     with sqlite3.connect(dbpath) as con:
         scope,skills=_scope(con,preview["volume"],preview["grade"],preview["section_code"])
         if artifact.get("scope")!=list(scope):raise ValueError("junior_review_scope_mismatch")
@@ -75,11 +76,14 @@ def _read_context(app,database_path,user,task_id):
             production_guard(root,dbpath,**production_settings(app),actor=actor,scope=scope,artifact_sha256=digest,expected_digest=target["policy_sha256"])
         if target["target_mode"]=="production":
             from core.junior_kangxuan_fresh_review import verify_formal_receipt
-            verify_formal_receipt(app,root,path,digest,actor,scope,dsha,psha,preview)
+            actual_receipt=verify_formal_receipt(app,root,path,digest,actor,scope,dsha,psha,preview,max_age=86400)
+            if (root/"instance"/"junior_review_receipts"/(digest+".json")).exists():
+                raise ValueError("junior_review_already_replaced")
         formal,diagnostics=_preflight(preview,artifact,scope,skills,target["target_mode"])
         old=old_scope_fingerprint(con,scope,skills)
         old_count=con.execute("SELECT COUNT(*) FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchone()[0]
     claims={"task_id":task_id,"actor_id":actor,"scope":list(scope),"docx_sha256":dsha,"pdf_sha256":psha,"artifact_sha256":digest,"old_scope_sha256":old,"preview_sha256":preview_fingerprint(preview),"target_mode":target["target_mode"],"policy_sha256":target["policy_sha256"]}
+    if actual_receipt is not None:claims["actual_source_review"]=actual_receipt
     return root,dbpath,state,preview,artifact,raw,claims,formal,diagnostics,skills,old_count,docx,pdf
 
 
@@ -111,7 +115,7 @@ def render_review_data(app,preview,claims,formal,diagnostics,skills,old_count,pd
                          "figures":images,"grading":i["grading_proposal"],"pages":p["pdf_pages"],
                          "evidence":i.get("verification_evidence"),"chapter_position":p.get("chapter_assessment_order")})
     return {"rows":rows,"scope":claims["scope"],"skills":skills,"old_count":old_count,"formal_count":len(formal),"diagnostic_count":len(diagnostics),
-            "target_mode":claims.get("target_mode","scratch"),"token":signer.dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
+            "target_mode":claims.get("target_mode","scratch"),"actual_source_review":claims.get("actual_source_review"),"token":signer.dumps(claims),"expires_seconds":int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600))}
 
 
 def approve_review(app,database_path,user,task_id,token,checked,replace_confirmed):
@@ -127,9 +131,16 @@ def approve_review(app,database_path,user,task_id,token,checked,replace_confirme
         root,dbpath,state,preview,artifact,raw,recomputed,formal,diagnostics,_,_,docx,pdf=ctx
         if claims!=recomputed:raise ValueError("junior_review_context_changed")
         wanted=[p["notes"]["question_anchor"]["anchor_id"] for p,_ in formal+diagnostics]
-        if not replace_confirmed or len(checked)!=len(wanted) or set(checked)!=set(wanted):
-            raise ValueError("junior_review_all_parents_confirmation_required")
         target=claims.get("target_mode","scratch")
+        if target=="production":
+            # _read_context independently reverified the genuine, complete per-parent
+            # human review and bound its bytes to this fresh replacement token.
+            # The separate user decision is only the actual replacement, never an
+            # agent-supplied list of synthetic selected parents.
+            if not claims.get("actual_source_review") or not replace_confirmed or checked:
+                raise ValueError("junior_review_actual_replacement_confirmation_required")
+        elif not replace_confirmed or len(checked)!=len(wanted) or set(checked)!=set(wanted):
+            raise ValueError("junior_review_all_parents_confirmation_required")
         approval={"mode":"signed_scratch_review" if target=="scratch" else "signed_production_review","reviewer_id":claims["actor_id"],"task_id":task_id,
                   "signed_token_sha256":_digest(token.encode()),"old_scope_sha256":claims["old_scope_sha256"],"preview_sha256":claims["preview_sha256"],"policy_sha256":claims.get("policy_sha256")}
         args=dict(project_root=root,database_path=dbpath,docx=docx,pdf=pdf,volume=preview["volume"],grade=preview["grade"],artifact_bytes=raw,

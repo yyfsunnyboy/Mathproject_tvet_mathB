@@ -28,7 +28,7 @@
 {% for f in row.fields %}<div>{{ f.field_id }} · {{ f.answer_type }}：{{ f.expected }}</div>{% endfor %}
 {% if row.reference %}<div>參考作圖／理由：{{ row.reference }}</div>{% endif %}
 <p class="meta">{{ row.evidence }}</p>
-<label><input type="checkbox" required name="checked_anchor" value="{{ row.anchor }}"> 確認題幹、公式、圖、答案、題型及 Skill 歸屬正確</label>
+{% if review.actual_source_review %}<p class="meta">已完成逐題人工審查；本頁僅確認正式替換。</p>{% else %}<label><input type="checkbox" required name="checked_anchor" value="{{ row.anchor }}"> 確認題幹、公式、圖、答案、題型及 Skill 歸屬正確</label>{% endif %}
 </article>
 {% endfor %}
 {% if review.target_mode == 'formal_evidence_review' %}
