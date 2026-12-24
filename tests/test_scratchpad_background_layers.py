@@ -666,3 +666,96 @@ async function run(drawSuccess, tableVisible, stale) {
 })().catch(error => {console.error(error); process.exitCode = 1;});
 """
     _run_node(js)
+
+
+def test_kangxuan_number_line_spans_full_width_without_connecting_or_relabeling_points():
+    from core.junior_kangxuan_11_candidate import generate
+    wanted = generate(32, 17)["visual_spec"]
+    script = """
+const L=require(process.argv[1]); const given=JSON.parse(process.argv[2]);
+const result=[];
+for (const width of [342,755,966]) {
+ const ops={lines:[],dots:[],labels:[]};
+ const ctx={save(){},restore(){},beginPath(){},stroke(){},fill(){},
+     moveTo(...p){this.start=p;},lineTo(...p){ops.lines.push([this.start,p]);},
+     arc(x,y){ops.dots.push([x,y]);},
+     fillText(label,x,y){ops.labels.push([label,x,y]);}};
+ if (!L.drawKangxuan11NumberLine(ctx,given,width,96)) throw Error('no drawn line');
+ result.push({width,...ops});
+}
+process.stdout.write(JSON.stringify(result));
+"""
+    items = json.loads(_run_node(script, str(SCRATCHPAD_LAYERS_PATH), json.dumps(wanted)))
+    for item in items:
+        assert len(item["lines"]) == len(wanted["lines"])
+        (left, y), (right, again_y) = item["lines"][0]
+        assert right - left == item["width"] - 30 and y == again_y
+        assert all(start[0] == end[0] for start, end in item["lines"][1:])
+        assert len(item["dots"]) == 5
+        labels = [(text, x, sy) for text, x, sy in item["labels"]]
+        assert [text for text, _, _ in labels] == [str(point["label"]) for point in wanted["points"]]
+        assert all(sy < y for text, _, sy in labels if text in "ABCDE")
+        assert all(sy > y for text, _, sy in labels if text not in "ABCDE")
+
+
+def test_kangxuan_integer_movement_axis_marks_zero_and_direction_without_answers():
+    from core.junior_kangxuan_12_candidate import generate
+    script = '''
+const L=require(process.argv[1]), spec=JSON.parse(process.argv[2]);
+const lines=[],labels=[],dots=[];
+const ctx={save(){},restore(){},beginPath(){},stroke(){},fill(){},
+  moveTo(...p){this.p=p;},lineTo(...p){lines.push([this.p,p]);this.p=p;},
+  arc(x,y){dots.push([x,y]);},fillText(label){labels.push(label);}};
+L.drawKangxuan11NumberLine(ctx,{...spec,kangxuan_12_movement_axis:true},342,96);
+process.stdout.write(JSON.stringify({lines,labels,dots}));
+'''
+    axis=generate(1,17)["visual_spec"]
+    out=json.loads(_run_node(script,str(SCRATCHPAD_LAYERS_PATH),json.dumps(axis)))
+    assert "0" in out["labels"] and not out["dots"]
+    assert len(out["lines"])==len(axis["lines"])+2
+    assert out["lines"][-2][1][0] > out["lines"][-2][0][0]
+    assert out["lines"][-1][0][0] > out["lines"][-1][1][0]
+    for order in (1,2,5,6):
+        for seed in range(150):
+            payload=generate(order,seed)
+            frame=payload["visual_spec"]
+            import re
+            signed=[int(value.replace("−","-")) for value in re.findall(r"[-−]?\d+",payload["question_text"])]
+            _,first,second,*_=signed
+            low,high=frame["x_range"]
+            assert all(low<value<high for value in (0,first,first+second))
+            assert all(point["label_only"] for point in frame["points"])
+
+
+def test_kangxuan_33_writable_figures_keep_frog_lanes_and_native_geometry() -> None:
+    from core import junior_kangxuan_33_candidate as domain
+
+    frog = domain._frog_line(-9, 5)
+    geometry = domain._geometry(8, 20, 8)
+    template = INDEX_TEMPLATE_PATH.read_text(encoding="utf-8")
+    assert 'kangxuan_11_writable_number_line:bgInfo.visualSpec.kind === "number_line_canvas"' in template
+    script = r"""
+    const L=require(process.argv[1]);
+    const [frog,geometry]=JSON.parse(process.argv[2]);
+    const labels={}, lines=[];
+    let region=null;
+    const ctx={canvas:{},save(){},restore(){},clearRect(){},fillRect(){},beginPath(){},
+      stroke(){},arc(){},fill(){},moveTo(x,y){lines.push(['m',x,y]);},
+      lineTo(x,y){lines.push(['l',x,y]);},fillText(t,x,y){labels[t]=[x,y];}};
+    const runtime={isVisualSpecRenderable(){return true;},renderToCanvas(c,s,o){region=o.layoutRegion;return s.kind==='diagram';},
+       getLastRenderBounds(){return {x:0};}};
+    const okFrog=L.setVisualSpecBackground({...frog,kangxuan_11_writable_number_line:true,
+       kangxuan_33_frog_axis:true},ctx,342,280,runtime);
+    const okGeometry=L.setVisualSpecBackground({...geometry,kangxuan_33_geometry:true},ctx,342,280,runtime);
+    console.log(JSON.stringify({okFrog,okGeometry,labels,lines,region}));
+    """
+    result = json.loads(_run_node(script, str(SCRATCHPAD_LAYERS_PATH), json.dumps([frog, geometry])))
+    assert result["okFrog"] and result["okGeometry"]
+    labels = result["labels"]
+    assert labels["A"][0] == labels["-9"][0] and labels["B"][0] == labels["5"][0]
+    assert labels["A"][1] + 30 < labels["-9"][1]
+    assert labels["B"][1] + 30 < labels["5"][1]
+    assert labels["B"][0] - labels["A"][0] > 185
+    lines = result["lines"]
+    assert sum(b[0] == "l" and abs(b[2] - a[2]) == 4 for a, b in zip(lines, lines[1:])) >= 4
+    assert result["region"]["width"] == 322 and result["region"]["height"] > 200

@@ -31,7 +31,7 @@ PUBLIC_TOP_LEVEL = frozenset({
     "scenario_id", "scenario_family", "parameter_signature", "variant", "n",
     "requires_handwriting", "requires_listing_or_tree", "requires_teacher_review", "practice_type_rotation",
     "fixed_textbook_practice", "practice_scaffold", "manual_review_unavailable", "reason", "future_path",
-    "reviewed_practice_adaptation", "practice_reflection_reference",
+    "reviewed_practice_adaptation", "practice_reflection_reference", "junior_reviewed_reference_only",
 })
 
 PUBLIC_METADATA = frozenset({
@@ -1513,6 +1513,11 @@ def student_question_payload(
     _elective_a2_u06_fields(out, exact_source)
     _elective_a2_u07_fields(out, exact_source)
 
+    if (str(source.get("skill_id") or "").startswith("jh_")
+            and source.get("problem_type_id") in {"junior_kx_23_src38", "junior_kx_31_src43"}
+            and isinstance(source.get("stem_structure"), dict)
+            and source["stem_structure"].get("layout") == "lines"):
+        out["stem_structure"] = _scrub(source["stem_structure"])
     meta = out.get("metadata")
     if isinstance(meta, dict):
         out["metadata"] = {k: v for k, v in meta.items() if k in PUBLIC_METADATA}

@@ -341,14 +341,96 @@
         return true;
     }
 
+    function drawKangxuan11NumberLine(ctx, spec, width, height) {
+        const span = Number(spec?.x_range?.[1]) - Number(spec?.x_range?.[0]);
+        if (!ctx || !(span > 0) || width < 32 || height < 32) return false;
+        ctx.save();
+        const mapX = x => 15 + (width - 30) * (Number(x) - spec.x_range[0]) / span;
+        const frog = spec.kangxuan_33_frog_axis === true;
+        const middle = Math.min(frog ? 84 : 45, height * (frog ? 0.68 : 0.5));
+        const mapY = y => middle - Number(y) * Math.min(frog ? 12 : 58, height * 0.6);
+        for (const line of spec.lines || []) {
+            if (!Array.isArray(line.through_points) || line.through_points.length !== 2) continue;
+            const [start,end] = line.through_points;
+            ctx.beginPath();
+            ctx.strokeStyle = line.color || '#334155';
+            ctx.lineWidth = start[0] === end[0] ? 1.4 : 2;
+            ctx.moveTo(mapX(start[0]),mapY(start[1]));
+            ctx.lineTo(mapX(end[0]),mapY(end[1]));
+            ctx.stroke();
+        }
+        if (spec.kangxuan_12_movement_axis || frog) {
+            const end = mapX(spec.x_range[1]), y = mapY(0);
+            ctx.beginPath();
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.moveTo(end-8,y-5);
+            ctx.lineTo(end,y);
+            ctx.lineTo(end-8,y+5);
+            ctx.stroke();
+        }
+        if (frog) {
+            for (const arrow of spec.arrows || []) {
+                const x1 = mapX(arrow.start[0]), x2 = mapX(arrow.end[0]);
+                const y = mapY(arrow.start[1]), head = Math.sign(x2 - x1) * 7;
+                ctx.beginPath();
+                ctx.strokeStyle = arrow.color || '#334155';
+                ctx.lineWidth = 2;
+                ctx.moveTo(x1,y);
+                ctx.lineTo(x2,y);
+                ctx.lineTo(x2-head,y-4);
+                ctx.moveTo(x2,y);
+                ctx.lineTo(x2-head,y+4);
+                ctx.stroke();
+            }
+        }
+        const labelStep = spec.kangxuan_12_movement_axis ? Math.max(1,Math.ceil(23*span/(width-30))) : 1;
+        const endpoints = frog ? (spec.points || []).filter(point => /^[AB]$/.test(point.label)).map(point => Number(point.x)) : [];
+        let previousTick = -Infinity;
+        for (const point of spec.points || []) {
+            if (frog && point.label_only && !/^[AB]$/.test(point.label)
+                && !endpoints.includes(Number(point.x)) && Number(point.x) !== 0) {
+                const tick = mapX(point.x);
+                if ([0,...endpoints].some(x => Math.abs(mapX(x)-tick) < 21) || Math.abs(tick-previousTick) < 21) continue;
+                previousTick = tick;
+            }
+            if (point.label_only && labelStep > 1 && Number(point.x)%labelStep !== 0) continue;
+            const x = mapX(point.x);
+            if (!point.label_only) {
+                ctx.fillStyle = '#1e3a8a';
+                ctx.beginPath();
+                ctx.arc(x, mapY(point.y), 3.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            if (!point.label) continue;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = point.label_only ? (width < 480 ? '12px sans-serif' : '14px sans-serif') : '600 15px sans-serif';
+            ctx.fillStyle = point.label_only ? '#334155' : '#1e3a8a';
+            ctx.fillText(String(point.label), x, frog && point.label_only ? (/^[AB]$/.test(point.label) ? middle-20 : middle+22)
+                : point.label_only ? Math.min(height-7,middle+34) : Math.max(12,middle-21));
+        }
+        ctx.restore();
+        return true;
+    }
+
     function drawStoredVisualSpecBackground(ctx, cssWidth, cssHeight, visualRuntime) {
         const runtime = visualRuntime || (root && root.VisualSpecRuntime);
         if (!storedVisualSpec || !runtime || !runtime.renderToCanvas || !ctx) {
             return false;
         }
+        if (storedVisualSpec.kangxuan_11_writable_number_line === true) {
+            const ok = drawKangxuan11NumberLine(ctx, storedVisualSpec, cssWidth, Math.min(storedVisualSpec.kangxuan_33_frog_axis ? 130 : 96, cssHeight));
+            const maxY = storedVisualSpec.kangxuan_33_frog_axis ? Math.min(114,cssHeight) : 84;
+            setLastRenderBounds(ok ? {minX:15,minY:12,maxX:cssWidth-15,maxY,width:cssWidth-30,height:maxY-12} : null);
+            setLastRenderMeta(ok ? {scaleMode:'kangxuan_11_number_line_full_width',equalUnits:true} : null);
+            return ok;
+        }
         const isMulti = runtime.isMultiFigureSpec && runtime.isMultiFigureSpec(storedVisualSpec);
         const region = storedVisualSpec.readable_polar_reference
             ? computePolarFigureRegion(cssWidth, cssHeight)
+            : storedVisualSpec.kangxuan_33_geometry === true
+                ? computeFullCanvasRegion(cssWidth, Math.min(cssHeight, Math.max(200, cssWidth * 0.74), 320), 10)
             : isMulti ? computeFullCanvasRegion(cssWidth, cssHeight)
             : computeQuestionFigureRegion(cssWidth, cssHeight);
         const ok = runtime.renderToCanvas(ctx.canvas, storedVisualSpec, {
@@ -619,6 +701,7 @@
         getStoredBackground: getStoredBackground,
         redrawQuestionBackground: redrawQuestionBackground,
         clearBackgroundCanvas: clearBackgroundCanvas,
+        drawKangxuan11NumberLine: drawKangxuan11NumberLine,
         setVisualSpecBackground: setVisualSpecBackground,
         setImageBackground: setImageBackground,
         setImagesBackground: setImagesBackground,

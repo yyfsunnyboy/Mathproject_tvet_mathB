@@ -157,6 +157,36 @@ def _check_part(
     equivalence_type: str,
     part: dict[str, Any],
 ) -> bool:
+    if part.get("required_form") == "junior_word_equation":
+        # A solved value (x=...) is not the requested formulation, even
+        # when it has the same solution. Accept equivalent expressions on
+        # the two stated sides, including a swap of the sides.
+        from core.checkers.expression_equivalence_checker import check_expression_equivalence_answer
+        from core.checkers.math_input_normalization import latex_to_plain
+        actual = latex_to_plain(student_answer).split("=")
+        target = latex_to_plain(expected_answer).split("=")
+        if len(actual) != 2 or len(target) != 2 or not all(x.strip() for x in actual+target):
+            return False
+        return any(all(check_expression_equivalence_answer(a, b) for a, b in zip(actual, ordered))
+                   for ordered in (target, target[::-1]))
+    if part.get("required_form") == "integer_power_notation":
+        from core.checkers.integer_power_notation_checker import same_integer_power_notation
+        return same_integer_power_notation(student_answer, expected_answer)
+    if part.get("required_form") in {"canonical_prime_factorization", "positive_factor_pairs",
+                                     "ascending_integer_list", "fixed_four_digits"}:
+        from core.checkers.junior_factors_form_checker import check_junior_factors_form
+        return check_junior_factors_form(student_answer, expected_answer, part["required_form"])
+    if part.get("required_form") == "junior_option_label_set":
+        from core.checkers.exact_multi_choice import exact_choice_set_matches
+        return (isinstance(expected_answer, str)
+                and exact_choice_set_matches(student_answer, expected_answer.split(","), part.get("choices")))
+    if part.get("required_form") == "kx31_shorthand":
+        raw = str(student_answer or "")
+        if any(marker in raw for marker in ("×","÷","*","·",r"\times",r"\cdot",r"\div")):
+            return False
+        if re.search(r"[a-zA-Z]\s*\d", raw):
+            return False
+        part = dict(part, required_form="expanded")
     checker_key = checker.strip()
     equiv = equivalence_type.strip()
     if _is_drawing_part(part):

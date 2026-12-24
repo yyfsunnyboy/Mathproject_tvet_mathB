@@ -657,6 +657,33 @@ def _is_expanded_answer(user_raw: str, evaluated: Any) -> bool:
         return False
 
 
+def _is_simplified_linear_fraction(user_raw: str, evaluated: Any) -> bool:
+    # Allow both a combined linear numerator over one integer denominator
+    # and its already-combined affine form. Do not accept the original
+    # subtraction of two rational expressions as its own simplification.
+    if _is_expanded_answer(user_raw,evaluated):
+        return True
+    from core.checkers.math_input_normalization import latex_to_plain
+    text=re.sub(r"\s+","",latex_to_plain(user_raw))
+    match=re.fullmatch(r"[(]([^()]+)[)]/(?:([+-]?[0-9]+)|[(]([+-]?[0-9]+)[)])",text)
+    if not match and text.startswith("(") and text.endswith(")"):
+        match=re.fullmatch(r"[(]([^()]+)[)]/(?:([+-]?[0-9]+)|[(]([+-]?[0-9]+)[)])",text[1:-1])
+    if not match or int(match.group(2) or match.group(3))==0:
+        return False
+    try:
+        from math import gcd
+        from sympy import Poly
+        left = _parse_sympy_unevaluated(match.group(1))
+        if not _is_expanded_answer(match.group(1), left):
+            return False
+        coefficients = Poly(left, *left.free_symbols).coeffs() if left.free_symbols else [left]
+        if any(coefficient.is_Integer is not True for coefficient in coefficients):
+            return False
+        return gcd(abs(int(match.group(2) or match.group(3))), *(int(c) for c in coefficients)) == 1
+    except (TypeError,ValueError,SyntaxError):
+        return False
+
+
 def _parse_sympy_unevaluated(text: str) -> Any:
     """Parse without automatic simplification, so the written form is preserved."""
     from sympy import sqrt, sympify
@@ -880,6 +907,8 @@ def check_expression_equivalence_debug(
             return out
         if (
             (required_form in _FULLY_FACTORIZED_FORMS and not _is_fully_factorized_expression(user_expr))
+            or (required_form == "kx31_simplified_linear_fraction"
+                and not _is_simplified_linear_fraction(ua_raw,user_expr))
             or (required_form == "reduced_rational_expression" and not _is_reduced_rational_expression(ua_raw))
             or (required_form in _EXPANDED_FORMS and not _is_expanded_answer(ua_raw, user_expr))
             or (required_form in _SIMPLEST_RADICAL_FORMS and not _is_simplest_radical_answer(ua_raw, user_expr))

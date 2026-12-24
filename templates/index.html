@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-elective-promoted-27"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-kangxuan-typed-fields"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -2349,12 +2349,13 @@
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=math2-signed-angle-hidpi-5"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
-    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=math2-readable-polar-3"></script>
+    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=kangxuan-writable-33-visual"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
     <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-13-m4a-batch3-labels"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
-    <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-b1-steps-20261217"></script>
+    <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
+    <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/practice_correct_answer_flow.js') }}"></script>
     <style>
         /* Custom Alert Modal Styles */
@@ -4273,7 +4274,12 @@ span[style*="粗細"],
                 scheduleResizeCanvas();
                 const drawnSize = resolveScratchpadCssSize();
                 const ok = layer.setVisualSpecBackground(
-                    bgInfo.visualSpec,
+                    isJuniorKangxuan11WritableNumberLine(payload)
+                        ? {...bgInfo.visualSpec,kangxuan_11_writable_number_line:bgInfo.visualSpec.kind === "number_line_canvas",
+                           kangxuan_33_frog_axis:String(payload?.problem_type_id || payload?.problem_type || "") === "junior_kx_33_src17",
+                           kangxuan_33_geometry:bgInfo.visualSpec.kind === "diagram",
+                           kangxuan_12_movement_axis:/^junior_kx_12_src/.test(String(payload?.problem_type_id || payload?.problem_type || ''))}
+                        : bgInfo.visualSpec,
                     backgroundCtx,
                     drawnSize.cw,
                     drawnSize.ch,
@@ -4373,6 +4379,7 @@ span[style*="粗細"],
         // === 通用函式：呼叫 MathJax 渲染指定元素 ===
         function renderMathContent(element) {
             if (!element) return;
+            if (element.id === "question-text" && element.querySelector("[data-junior-linear-local]")) return;
             // Keep practice surfaces on the shared MathJax typography contract.
             if (element.classList && (
                 element.id === 'question-text'
@@ -5468,12 +5475,30 @@ span[style*="粗細"],
         }
 
         // === 新增：難度選擇器 ===
+        let kangxuan12ChapterNavigationStarted = false;
+        function isKangxuan12ChapterQuestion() {
+            return Boolean(CHAPTER_ASSESSMENT
+                && /^junior_kx_12_src(?:35|36|37|38)$/.test(String(currentQuestion?.problem_type_id || '')));
+        }
+        function goToKangxuan12ChapterNext(nextUrl) {
+            if (!nextUrl || kangxuan12ChapterNavigationStarted) return;
+            kangxuan12ChapterNavigationStarted = true;
+            document.getElementById('next-question-btn').disabled = true;
+            window.location.assign(nextUrl);
+        }
+
         function setupLevelSelector() {
             const nextQuestionBtn = document.getElementById('next-question-btn');
             if (nextQuestionBtn) {
                 nextQuestionBtn.addEventListener('click', async (event) => {
                     event.preventDefault();
                     if (CHAPTER_ASSESSMENT) {
+                        if (isKangxuan12ChapterQuestion()) {
+                            if (!isProcessing && !pendingNextQuestionTimer) {
+                                goToKangxuan12ChapterNext(CHAPTER_ASSESSMENT.next_url || CHAPTER_ASSESSMENT.dashboard_url);
+                            }
+                            return;
+                        }
                         window.location.href = CHAPTER_ASSESSMENT.next_url || CHAPTER_ASSESSMENT.dashboard_url;
                         return;
                     }
@@ -5507,6 +5532,9 @@ span[style*="粗細"],
                 if (pendingNextQuestionTimer) {
                     clearTimeout(pendingNextQuestionTimer);
                     pendingNextQuestionTimer = null;
+                    if (isKangxuan12ChapterQuestion() && !kangxuan12ChapterNavigationStarted) {
+                        document.getElementById('next-question-btn').disabled = false;
+                    }
                 }
                 reference.disabled = true;
                 try {
@@ -5830,10 +5858,13 @@ span[style*="粗細"],
                 // Show the correct verdict before going to the next numbered item.
                 // Leave the final item on screen so the student can finish explicitly.
                 const nextUrl = CHAPTER_ASSESSMENT.next_url;
-                if (nextUrl && !pendingNextQuestionTimer) {
+                const juniorOnce = isKangxuan12ChapterQuestion();
+                if (nextUrl && !pendingNextQuestionTimer && (!juniorOnce || !kangxuan12ChapterNavigationStarted)) {
+                    if (juniorOnce) document.getElementById('next-question-btn').disabled = true;
                     pendingNextQuestionTimer = setTimeout(() => {
                         pendingNextQuestionTimer = null;
-                        window.location.assign(nextUrl);
+                        if (juniorOnce) goToKangxuan12ChapterNext(nextUrl);
+                        else window.location.assign(nextUrl);
                     }, 1200);
                 }
                 return Promise.resolve();
@@ -6188,6 +6219,7 @@ span[style*="粗細"],
                 graded: payload.graded,
                 check_mode: payload.check_mode || '',
                 fixed_textbook_practice: payload.fixed_textbook_practice || '',
+                junior_reviewed_reference_only: payload.junior_reviewed_reference_only === true,
                 ...(typeof payload.source_anchor_id === 'string'
                     && (String(payload.problem_type_id || '').startsWith('elective_a1_u02_')
                         || String(payload.problem_type_id || '').startsWith('elective_a1_u03_')
@@ -7302,11 +7334,12 @@ span[style*="粗細"],
         }
 
         function isJuniorKangxuan11WritableNumberLine(payload) {
-            const skill = String(payload?.skill_id || '');
-            const operation = String(payload?.problem_type_id || '');
-            const spec = payload?.visual_spec;
-            return skill.startsWith('jh_') && spec?.kind === 'number_line_canvas'
-                && /^junior_kx_11_src(?:08|10|11|32)$/.test(operation);
+            const skill = String(payload?.skill_id || getSkillId() || '');
+            const operation = String(payload?.problem_type_id || payload?.problem_type || '');
+            const spec = payload?.visual_spec || payload?.metadata?.visual_spec;
+            return skill.startsWith('jh_') && (
+                (spec?.kind === 'number_line_canvas' && /^junior_kx_(?:11_src(?:08|10|11|32)|12_src(?:01|02|05|06)|33_src17)$/.test(operation))
+                || (spec?.kind === 'diagram' && operation === 'junior_kx_33_src09'));
         }
 
         function isScopedManualPlot(payload) {
@@ -7523,7 +7556,10 @@ span[style*="粗細"],
                     .includes(String((currentQuestion || {}).problem_type_id || ''));
                 // Keep correct cells unchanged and leave incorrect or missing cells editable.
                 const canCorrectElectiveTable = isVerifiedElectiveA2U01Payload(currentQuestion);
-                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable) || row.correct === true;
+                const canCorrectKangxuan31Table = /^junior_kx_31_src(?:14|40)$/.test(String(currentQuestion?.problem_type_id || ''))
+                    && String(currentQuestion?.skill_id || '').startsWith('jh_');
+                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable || canCorrectKangxuan31Table)
+                    || row.correct === true;
                 input.classList.remove('table-fill-correct', 'table-fill-incorrect', 'table-fill-missing');
                 if (cell) {
                     cell.classList.remove('table-fill-cell-correct', 'table-fill-cell-incorrect', 'table-fill-cell-missing');
@@ -7737,10 +7773,12 @@ span[style*="粗細"],
         }
 
         function configureElectiveA2U07MixedMultiChoices(payload) {
-            if (!isVerifiedElectivePayload(payload)) return;
+            const juniorOptions = payload?.skill_id?.startsWith('jh_')
+                && /^junior_kx_22_src(?:05|06|07|13|14|30|31)$/.test(String(payload.problem_type_id || ''));
+            if (!juniorOptions && !isVerifiedElectivePayload(payload)) return;
             const parts = payload?.answer_contract?.parts || [];
-            if (parts.length < 2) return;
-            parts.filter(part => part.checker === 'multi_choice').forEach(part => {
+            if (!juniorOptions && parts.length < 2) return;
+            parts.filter(part => juniorOptions ? part.required_form === 'junior_option_label_set' : part.checker === 'multi_choice').forEach(part => {
                 const select = document.getElementById('multi-part-input-' + part.key);
                 if (!select || select.tagName !== 'SELECT') return;
                 const hidden = document.createElement('input');
@@ -8139,7 +8177,7 @@ span[style*="粗細"],
             const multi = isMultiPartQuestion(payload || currentQuestion);
             const answerBlock = subquestionsContainer && subquestionsContainer.closest('.practice-answer-block');
             const activePayload = payload || currentQuestion || {};
-            const juniorChapterReference = Boolean(CHAPTER_ASSESSMENT && activePayload.skill_id?.startsWith("jh_")
+            const juniorChapterReference = Boolean((CHAPTER_ASSESSMENT || activePayload.junior_reviewed_reference_only) && activePayload.skill_id?.startsWith("jh_")
                 && activePayload.fixed_textbook_practice === "ungraded" && activePayload.check_mode === "ungraded_self_study");
             const manualOriginal = activePayload.graded === false && (isVerifiedElectivePayload(activePayload) || juniorChapterReference);
             const mathHints = document.getElementById("answer-math-hints");
@@ -8929,7 +8967,9 @@ span[style*="粗細"],
             const directReferencePlot = isScopedManualPlot(data);
             const math4aU03Proof = isVerifiedMath4AU03Payload(data) && Number(data.textbook_example_id) === 2101832;
             const electiveReference = isVerifiedElectiveA1U01Payload(data) || isVerifiedElectiveA1U02Payload(data) || isVerifiedElectiveA1U03Payload(data) || isVerifiedElectiveA1U04Payload(data) || isVerifiedElectiveA1U05Payload(data) || isVerifiedElectiveA1U06Payload(data) || isVerifiedElectiveA2U01Payload(data) || isVerifiedElectiveA2U02Payload(data) || isVerifiedElectiveA2U03Payload(data) || isVerifiedElectiveA2U04Payload(data) || isVerifiedElectiveA2U05Payload(data) || isVerifiedElectiveA2U06Payload(data) || isVerifiedElectiveA2U07Payload(data);
-            if ((electiveReference && data.graded === false) || (selfStudy && (directReferencePlot || String(data.skill_id || '').startsWith('vh_數學B4_') || math1NumberLineReference || math4aU03Proof))) {
+            const juniorReviewedReference = data.junior_reviewed_reference_only === true
+                && String(data.skill_id || '').startsWith('jh_') && data.check_mode === 'ungraded_self_study';
+            if ((electiveReference && data.graded === false) || (selfStudy && (juniorReviewedReference || directReferencePlot || String(data.skill_id || '').startsWith('vh_\u6578\u5b78B4_') || math1NumberLineReference || math4aU03Proof))) {
                 const reference = document.createElement('button');
                 reference.type = 'button';
                 reference.id = 'b4-fixed-reference-solution';
@@ -9996,11 +10036,16 @@ span[style*="粗細"],
                 }
                 const itemsWrap = document.createElement('span');
                 itemsWrap.className = 'multipart-stem-items';
+                const juniorChallengeLines = payload.stem_structure?.layout === 'lines'
+                    && String(payload.skill_id || '').startsWith('jh_')
+                    && /^junior_kx_(?:23_src38|31_src43)$/.test(String(payload.problem_type_id || ''));
+
                 wrap.appendChild(itemsWrap);
                 stem.items.forEach((item, index) => {
-                    if (index > 0) itemsWrap.appendChild(createMultipartGap());
+                    if (index > 0 && !juniorChallengeLines) itemsWrap.appendChild(createMultipartGap());
                     const row = document.createElement('span');
                     row.className = 'multipart-stem-item';
+                    if (juniorChallengeLines) row.style.display = 'block';
                     row.dataset.groupLabel = (item && item.group_label) || '';
                     const marker = document.createElement('span');
                     marker.className = 'multipart-stem-marker';
@@ -10041,7 +10086,9 @@ span[style*="粗細"],
             }
             let usedStructuredStem = false;
             try {
-                if (payload.question_layout === 'general_high_math1' && window.GeneralHighCompactStem) {
+                if (window.JuniorLinearStem?.render(questionText, payload)) {
+                    usedStructuredStem = true;
+                } else if (payload.question_layout === 'general_high_math1' && window.GeneralHighCompactStem) {
                     let source = String(payload.question_text || questionMainText);
                     if (isChoiceQuestionPayload(payload) && getChoiceItems(payload).length) {
                         source = stripEmbeddedAbcdChoicesFromStem(source);
@@ -10231,6 +10278,14 @@ span[style*="粗細"],
                         submitBtn.disabled = false;
                         setChoiceOptionsDisabled(false);
                         stopLoadingMessage();
+                        if (!CHAPTER_ASSESSMENT && /^junior_kx_12_src\d{2}$/.test(String(cq.problem_type_id || ''))) {
+                            const inputs = [...subquestionsContainer.querySelectorAll('.multi-part-input')];
+                            if (inputs.length && inputs.every(input => input.tagName === 'SELECT')) {
+                                resultDisplay.setAttribute('aria-live', 'polite');
+                                inputs.find(input => !input.value && !input.disabled)?.focus({preventScroll: true});
+                                resultDisplay.scrollIntoView({block: 'nearest'});
+                            }
+                        }
                         return;
                     }
                 } else if (isTableFillQuestion(currentQuestion)) {
@@ -10339,7 +10394,13 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.correct ? '答對了！' : '請修正標示為錯的空格，再提交一次。';
                         } else if (window.CorrectAnswerFeedback) {
                             try {
-                                await window.CorrectAnswerFeedback.render(resultDisplay, data);
+                                const juniorLinearOperation = /^junior_kx_3[23]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
+                                    && String(currentQuestion?.skill_id || '').startsWith('jh_');
+                                if (juniorLinearOperation && window.CorrectAnswerFeedback.renderNonBlocking) {
+                                    window.CorrectAnswerFeedback.renderNonBlocking(resultDisplay, data);
+                                } else {
+                                    await window.CorrectAnswerFeedback.render(resultDisplay, data);
+                                }
                             } catch (feedbackError) {
                                 console.warn('正確答案回饋顯示失敗，不影響批改結果:', feedbackError);
                                 resultDisplay.textContent = data.result || (data.correct ? '答對了！' : '答錯了。');

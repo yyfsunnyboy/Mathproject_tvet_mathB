@@ -195,5 +195,44 @@
     await typeset(target);
   }
 
-  global.CorrectAnswerFeedback = { render, appendDisplay, typeset, studentGradingMessage };
+
+  // A verdict and retry must not wait for an external math service. The
+  // isolated host belongs to this submission only; a late render from an
+  // earlier answer must never overwrite the next answer's feedback.
+  function readableMathFallback(text) {
+    return String(text)
+      .replace(/\\\(|\\\)|\\\[|\\\]/g, "")
+      .replace(/\\(?:dfrac|tfrac|frac)\{([^{}]+)\}\{([^{}]+)\}/g, "($1)/($2)")
+      .replace(/\\sqrt\{([^{}]+)\}/g, "√($1)")
+      .replace(/\\(?:left|right)\b/g, "")
+      .replace(/\\times\b/g, "×").replace(/\\div\b/g, "÷")
+      .replace(/\\cdot\b/g, "·").replace(/\\pi\b/g, "π")
+      .replace(/\\leq?\b/g, "≤").replace(/\\geq?\b/g, "≥")
+      .replace(/\\neq\b/g, "≠");
+  }
+
+  function renderNonBlocking(target, data, message) {
+    if (!target) return;
+    target.textContent = "";
+    const host = document.createElement("div");
+    target.appendChild(host);
+    function fallback() {
+      if (!host.isConnected || !host.querySelectorAll) return;
+      host.querySelectorAll("[data-math-display]").forEach((node) => {
+        if (node.children.length === 0) node.textContent = readableMathFallback(node.textContent);
+      });
+    }
+    const timer = setTimeout(fallback, 1200);
+    Promise.resolve(render(host, data, message)).then(() => {
+      clearTimeout(timer);
+      // Missing MathJax can resolve without actually rendering the text.
+      fallback();
+    }, (err) => {
+      clearTimeout(timer);
+      fallback();
+      console.warn("Math feedback typesetting unavailable:", err);
+    });
+  }
+
+  global.CorrectAnswerFeedback = { render, renderNonBlocking, readableMathFallback, appendDisplay, typeset, studentGradingMessage };
 })(window);

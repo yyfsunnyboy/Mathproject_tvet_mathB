@@ -271,6 +271,9 @@
     const literalKeys = (...values) => values.map(symbolKey);
     const namedKey = (label, latex, plain) => ({ label, latex, plain });
     const QUESTION_GROUPS = {
+        junior_multiply: [namedKey('×', '\\times', '*')],
+        junior_scientific: [{ label: '×10ⁿ', latex: '\\times 10^{#0}', plain: '*10^{}', plainCaret: 5 }],
+        junior_power: [{ label: '次方 ^', latex: '^{#0}', plain: '^{}', plainCaret: 2 }],
         nth_root: [[3, '∛'], [4, '∜'], [5, '⁵√']].map(([n, label]) => ({
             label, latex: '\\sqrt[' + n + ']{#0}', plain: '\\sqrt[' + n + ']{}', plainCaret: 9,
         })),
@@ -611,6 +614,22 @@
     }
 
     function isYesNoQuestion(inputEl) {
+        const issued = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const fieldKey = inputEl?.dataset?.fieldKey;
+        if (fieldKey && String(issued?.skill_id || '').startsWith('jh_')
+            && /^junior_kx_\d{2}_src\d{2}$/.test(String(issued.problem_type_id || ''))
+            && Array.isArray(issued.answer_contract?.parts)) {
+            const declared = issued.answer_contract.parts.find(part => String(part.key || part.field_key || '') === fieldKey);
+            if (declared) {
+                const control = String(declared.input_type || declared.answer_type || declared.answer_shape || '').trim().toLowerCase();
+                const grader = String(declared.checker_key || declared.checker || declared.equivalence_type || '').trim().toLowerCase();
+                const boolean = /^(?:yes_no|true_false|boolean)(?:_checker)?$/;
+                // The native renderer owns explicit selects. Other declared
+                // controls/checkers must not inherit yes/no from another part's stem.
+                if (control) return boolean.test(control);
+                if (grader) return boolean.test(grader);
+            }
+        }
         const cq = getCurrentQuestionPayload();
         if (cq) {
             const ptid = String(cq.problem_type_id || '').toLowerCase();
@@ -709,7 +728,10 @@
 
     function setQuestionKeyboardGroups(groups) {
         STATE.questionKeyboardGroups = Array.isArray(groups) ? groups : null;
-        if (STATE.drawerOpen) syncJuniorLinePreview();
+        if (STATE.drawerOpen) {
+            syncJuniorLinePreview();
+            syncKangxuan14FractionGuidance();
+        }
         STATE.shortcutsExpanded = false;
         if (STATE.drawerEl && STATE.activeTab !== 'poly') switchDrawerTab('poly');
         refreshSmartBar();
@@ -726,7 +748,17 @@
         const common = new Set(['=', '(', ')', ',', '+', '-', '/', '^', '.', '0','1','2','3','4','5','6','7','8','9']);
         const visibleElectiveKey = item => String(item.label || '').trim() && item.label !== ','
             && !(lowerConic && common.has(item.label));
-        const primary = elective ? rawPrimary.filter(visibleElectiveKey) : rawPrimary;
+        const issued = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const juniorLinear = /^junior_kx_31_src\d{2}$/.test(String(issued?.problem_type_id || ''))
+            && String(issued?.skill_id || '').startsWith('jh_');
+        // Input shortcuts are derived solely from the visible description, never the answer.
+        const stemVariables = juniorLinear
+            ? [...new Set((String(issued.question_text || issued.question || '').replace(/\\[a-zA-Z]+/g, '')
+                .match(/(?<![a-zA-Z])[abcxyz](?![a-zA-Z])/g) || []))]
+            : [];
+        const basePrimary = elective ? rawPrimary.filter(visibleElectiveKey) : rawPrimary;
+        const primary = stemVariables.length ? [...literalKeys(...stemVariables),
+            ...basePrimary.filter(item => !stemVariables.includes(item.label))] : basePrimary;
         const extra = elective ? rawExtra.filter(visibleElectiveKey) : rawExtra;
         const signature = JSON.stringify([Boolean(groups), STATE.shortcutsExpanded, primary, extra]);
         if (STATE.smartKey === signature) return;
@@ -1030,7 +1062,7 @@
                 }
             }
             const electiveUpper = STATE.questionKeyboardGroups?.some(group => /^elective_a1_u0[123]_/.test(group));
-            if (electiveUpper || pane?.classList.contains('math2-chapter-layout')) {
+            if (electiveUpper || pane?.classList.contains('math2-chapter-layout') || kangxuan11ReadingLine()) {
                 const submit = pane.querySelector('#submit-button')?.getBoundingClientRect();
                 if (submit?.height) {
                     const t = Math.min(field.top, submit.top);
@@ -1465,16 +1497,57 @@
 
     // Keep the supplied number line readable even if the drawing surface is
     // below the keyboard. The real scratchpad still owns pen strokes.
-    function syncJuniorLinePreview() {
+    function syncLegacyJuniorLinePreview() {
         const drawer = STATE.drawerEl;
         if (!drawer) return;
         const current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
         const spec = current?.visual_spec;
         const runtime = window.VisualSpecRuntime;
         let preview = drawer.querySelector('#junior-number-line-keyboard-preview');
-        const eligible = STATE.drawerOpen && current?.skill_id?.startsWith('jh_')
-            && /^junior_kx_11_src(?:08|10|32)$/.test(String(current?.problem_type_id || ''))
+        // This particular number line has directional arrows and named endpoints.
+        // Keep enough width for three distinct label lanes even on a phone.
+        let frog = drawer.querySelector('#junior-frog-keyboard-preview');
+        const frogEligible = STATE.drawerOpen && current?.skill_id?.startsWith('jh_')
+            && current?.problem_type_id === 'junior_kx_33_src17'
             && spec?.kind === 'number_line_canvas' && runtime?.isVisualSpecRenderable(spec);
+        if (frogEligible) {
+            preview?.remove();
+            if (!frog) {
+                frog=document.createElement('div');
+                frog.id='junior-frog-keyboard-preview';
+                frog.style.cssText='width:calc(100% - 18px);max-width:660px;margin:0 auto;overflow-x:auto;overflow-y:hidden;background:white;touch-action:pan-x;overscroll-behavior-x:contain';
+                frog.setAttribute('role','region');
+                frog.setAttribute('aria-label','數線與方向參考，可左右捲動');
+                const caption=document.createElement('div');
+                caption.style.cssText='position:sticky;left:0;max-width:100%;font-size:12px;text-align:center;padding:2px 0;color:#334155;white-space:normal';
+                caption.dataset.frogReadout='1';
+                frog.appendChild(caption);
+                const surface=document.createElement('canvas');
+                surface.style.cssText='display:block;height:130px;max-width:none;touch-action:pan-x!important;pointer-events:none';
+                surface.setAttribute('role','img');
+                surface.setAttribute('aria-label','A、B 的數線位置與移動方向；手寫請在原手寫區');
+                frog.appendChild(surface);
+                drawer.prepend(frog);
+            }
+            const endpointA=spec.points?.find(p=>p.label==='A')?.x;
+            const endpointB=spec.points?.find(p=>p.label==='B')?.x;
+            if (Number.isFinite(endpointA)&&Number.isFinite(endpointB)) {
+                frog.querySelector('[data-frog-readout]').textContent='A：'+endpointA+'（向左）　B：'+endpointB+'（向右）';
+            }
+            const span=(Number(spec.x_range?.[1])-Number(spec.x_range?.[0]))||25;
+            const width=Math.max(frog.clientWidth,550,Math.ceil(span*15));
+            const height=130;
+            const surface=frog.querySelector('canvas');
+            surface.style.width=width+'px';
+            runtime.renderToCanvas(surface,spec,{width,height,padding:10,manageCanvasSize:true,
+                devicePixelRatio:window.devicePixelRatio || 1});
+            return;
+        }
+        frog?.remove();
+        const eligible = STATE.drawerOpen && current?.skill_id?.startsWith('jh_')
+            && (/^junior_kx_(?:12_src(?:01|02|05|06))$/.test(String(current?.problem_type_id || '')) && spec?.kind === 'number_line_canvas'
+                || current?.problem_type_id === 'junior_kx_33_src09' && spec?.kind === 'diagram')
+            && runtime?.isVisualSpecRenderable(spec);
         if (!eligible) {
             preview?.remove();
             return;
@@ -1487,10 +1560,154 @@
             preview.style.cssText = 'display:block;width:calc(100% - 18px);max-width:660px;height:74px;margin:0 auto;background:white';
             drawer.prepend(preview);
         }
+        const height = spec?.kind === 'diagram' ? 120 : 74;
+        preview.style.height = height + 'px';
         const width = preview.clientWidth;
         if (width) runtime.renderToCanvas(preview,spec,{
-            width, height:74, padding:10, manageCanvasSize:true, devicePixelRatio:window.devicePixelRatio || 1
+            width, height, padding:10, manageCanvasSize:true, devicePixelRatio:window.devicePixelRatio || 1
         });
+    }
+
+    function kangxuan11ReadingLine(current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null)) {
+        const spec = current?.visual_spec;
+        return current?.skill_id?.startsWith('jh_')
+            && /^junior_kx_(?:11_src(?:08|10|11|32)|12_src(?:01|02|05|06))$/.test(String(current?.problem_type_id || ''))
+            && spec?.kind === 'number_line_canvas' && window.VisualSpecRuntime?.isVisualSpecRenderable(spec)
+            ? spec : null;
+    }
+
+    function renderKangxuan11ReadingLine(canvas, spec) {
+        // Each unit uses the same horizontal length; even tenths remain separable.
+        // No ticks or labels are fabricated, and the rendered copy cannot be drawn on.
+        const span = spec.x_range[1] - spec.x_range[0];
+        const width = Math.max(360, 20 + 86 * span);
+        const height = 96;
+        canvas.style.cssText = 'display:block;max-width:none;background:white;width:'+width+'px;height:'+height+'px';
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(height * ratio);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(ratio,ratio);
+        const current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const movement = /^junior_kx_12_src/.test(String(current?.problem_type_id || ''));
+        window.ScratchpadBackgroundLayer?.drawKangxuan11NumberLine(ctx,{...spec,kangxuan_12_movement_axis:movement},width,height);
+        if (movement) {
+            canvas.parentElement.scrollLeft = 15 - (width - 30) * spec.x_range[0] / span - canvas.parentElement.clientWidth / 2;
+        }
+    }
+
+    function kangxuan11ReadingPanel() {
+        const panel = document.createElement('div');
+        panel.style.cssText = 'background:white;color:#334155;min-width:0';
+        const hint = document.createElement('div');
+        hint.textContent = '左右滑動看完整數線；要標記請用手寫區。';
+        hint.id = 'kx11-line-scroll-hint-' + (STATE.drawerOpen ? 'keyboard' : 'practice');
+        hint.style.cssText = 'font-size:13px;padding:2px 8px';
+        const scroll = document.createElement('div');
+        scroll.style.cssText = 'overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x;max-width:100%;border:1px solid #cbd5e1';
+        scroll.tabIndex = 0;
+        scroll.setAttribute('role','region');
+        scroll.setAttribute('aria-label','放大數線');
+        scroll.setAttribute('aria-describedby',hint.id);
+        const canvas = document.createElement('canvas');
+        canvas.setAttribute('role','img');
+        canvas.setAttribute('aria-label','題目給定的數線、刻度和點');
+        scroll.appendChild(canvas);
+        panel.append(hint,scroll);
+        return panel;
+    }
+
+    function syncJuniorLinePreview() {
+        const current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const spec = kangxuan11ReadingLine(current);
+        const drawer = STATE.drawerEl;
+        const scoped = drawer?.querySelector('#kx11-readable-line-keyboard');
+        if (!spec || !STATE.drawerOpen) {
+            scoped?.remove();
+            syncLegacyJuniorLinePreview();
+            return;
+        }
+        drawer.querySelector('#junior-number-line-keyboard-preview')?.remove();
+        const panel = scoped || kangxuan11ReadingPanel();
+        if (!scoped) {
+            panel.id = 'kx11-readable-line-keyboard';
+            panel.style.cssText += ';width:calc(100% - 18px);max-width:920px;margin:0 auto';
+            drawer.prepend(panel);
+        }
+        if (panel._spec !== spec) {
+            panel._spec = spec;
+            panel.querySelector('canvas').parentElement.scrollLeft = 0;
+            renderKangxuan11ReadingLine(panel.querySelector('canvas'),spec);
+        }
+    }
+
+    function syncKangxuan11ReadingButton() {
+        const current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const spec = kangxuan11ReadingLine(current);
+        const existing = document.getElementById('kx11-readable-line-button');
+        const openDialog = document.getElementById('kx11-readable-line-dialog');
+        if (openDialog && openDialog._spec !== spec) { openDialog.close(); openDialog.remove(); }
+        if (!spec) { existing?.remove(); return; }
+        const tools = document.querySelector('#scratchpad-controls .scratchpad-tools-primary');
+        if (!tools || existing) return;
+        const button = document.createElement('button');
+        button.id = 'kx11-readable-line-button';
+        button.className = 'tool-btn';
+        button.type = 'button';
+        button.textContent = '放大讀圖';
+        button.style.cssText = 'width:auto;min-width:76px;padding:0 8px;white-space:nowrap';
+        button.addEventListener('pointerdown', event => event.stopPropagation());
+        button.addEventListener('click', () => {
+            const fresh = kangxuan11ReadingLine();
+            if (!fresh) return;
+            const dialog = document.createElement('dialog');
+            dialog.id = 'kx11-readable-line-dialog';
+            dialog._spec = fresh;
+            dialog.style.cssText = 'width:min(930px,calc(100% - 16px));max-width:calc(100% - 16px);padding:10px;border:1px solid #94a3b8;border-radius:8px';
+            dialog.setAttribute('aria-label','放大閱讀題目數線');
+            const close = document.createElement('button');
+            close.type = 'button';
+            close.textContent = '回到作答';
+            close.style.cssText = 'min-height:40px;padding:0 12px;margin:0 0 6px';
+            close.onclick = () => dialog.close();
+            const panel = kangxuan11ReadingPanel();
+            panel.querySelector('[id]').id = 'kx11-line-scroll-hint-dialog';
+            panel.querySelector('[aria-describedby]').setAttribute('aria-describedby','kx11-line-scroll-hint-dialog');
+            dialog.append(close,panel);
+            dialog.addEventListener('close', () => { dialog.remove(); button.focus(); });
+            document.body.appendChild(dialog);
+            dialog.showModal();
+            renderKangxuan11ReadingLine(panel.querySelector('canvas'),fresh);
+        });
+        tools.appendChild(button);
+    }
+
+    function syncKangxuan14FractionGuidance() {
+        if (!STATE.drawerEl) return;
+        const current = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
+        const isKangxuanScientificQ4 = String(current?.skill_id || '').startsWith('jh_')
+            && current?.problem_type_id === 'junior_kx_14_src25';
+        let guidance = STATE.drawerEl.querySelector('#kx14-fraction-guidance');
+        if (isKangxuanScientificQ4 && !guidance) {
+            guidance = document.createElement('div');
+            guidance.id = 'kx14-fraction-guidance';
+            guidance.textContent = '先打分子再按 a/b，外框跳到分母後就能輸入。若還在分子，再按 ↓。';
+            guidance.style.cssText = 'color:#334155;background:white;font-size:12px;padding:2px 8px';
+            STATE.drawerEl.prepend(guidance);
+        } else if (!isKangxuanScientificQ4) {
+            guidance?.remove();
+        }
+        for (const key of STATE.drawerEl.querySelectorAll('.ml-key')) {
+            if (key.textContent.trim() !== 'a/b') continue;
+            if (isKangxuanScientificQ4) {
+                key.dataset.kxFractionHint = '1';
+                key.title = '已有分子時按 a/b，再確認分母空格後輸入；若分母未選到，再按 ↓。';
+            } else if (key.dataset.kxFractionHint) {
+                delete key.dataset.kxFractionHint;
+                key.removeAttribute('title');
+            }
+        }
     }
 
     function openDrawer() {
@@ -1498,6 +1715,7 @@
         refreshSmartBar();
         STATE.drawerOpen = true;
         STATE.drawerEl.classList.add('ml-drawer-open');
+        syncKangxuan14FractionGuidance();
         syncJuniorLinePreview();
         syncDrawerSpace();
         updateToolbarState();
@@ -1619,6 +1837,12 @@
         if (kbBtn) {
             kbBtn.style.display = (!STATE.plainMode) ? '' : 'none';
             kbBtn.classList.toggle('ml-btn-active', STATE.drawerOpen);
+            const reading = Boolean(kangxuan11ReadingLine());
+            if (reading || kbBtn.dataset.kx11Reading) {
+                kbBtn.textContent = reading ? (STATE.drawerOpen ? '收起數學鍵盤' : '開啟數學鍵盤') : '⌨ 數學鍵盤';
+                if (reading) kbBtn.dataset.kx11Reading = '1';
+                else delete kbBtn.dataset.kx11Reading;
+            }
         }
         if (modeBtn) {
             modeBtn.style.display = mlReady ? '' : 'none';
@@ -1657,6 +1881,8 @@
         });
 
         refreshSmartBar();
+        syncKangxuan11ReadingButton();
+        syncJuniorLinePreview();
         updateToolbarState();
     }
 

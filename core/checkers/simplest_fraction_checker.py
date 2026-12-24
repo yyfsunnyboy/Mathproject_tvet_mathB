@@ -84,7 +84,11 @@ def check_simplest_fraction_answer(
     if expected is None:
         return {"correct": False, "reason": "expected_answer_unparseable", "system_error": True}
     if isinstance(student_answer, str) and _NEGATIVE_DENOMINATOR.fullmatch(_plain(student_answer)):
-        return {"correct": False, "reason": "denominator_not_positive"}
+        if (answer_contract or {}).get("required_form") != "kx23_reduced_allow_signed_denominator":
+            return {"correct": False, "reason": "denominator_not_positive"}
+        n_text,d_text=_plain(student_answer).split("/")
+        n,d=int(n_text),int(d_text)
+        student_answer=f"{-n if d<0 else n}/{abs(d)}"
     form = parse_fraction_form(student_answer)
     if form is None:
         reason = "fraction_form_required" if _is_other_exact_notation(student_answer) else "unparseable_fraction"

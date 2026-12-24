@@ -820,6 +820,9 @@
         {% for section_group in grouped_sections %}
         <div class="skill-section-group">
             <h4>{{ section_group.section }}</h4>
+            {% if junior_section_self_practice_ready(curriculum, volume, chapter, section_group.section) %}
+                <a class="btn-practice" href="{{ url_for('practice.chapter_self_practice', volume=volume, chapter=chapter, section=section_group.section) }}">本節自我評量</a>
+            {% endif %}
             <div class="skill-grid curriculum-skills">
                 {% for skill in section_group.skills %}
                 {% with skill_card=skill, nav_context=dict(nav_curriculum=curriculum, nav_volume=volume, nav_chapter=chapter) %}{% include 'partials/skill_card.html' %}{% endwith %}

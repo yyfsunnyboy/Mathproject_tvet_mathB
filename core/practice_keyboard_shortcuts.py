@@ -45,6 +45,22 @@ def _leaves(value: Any):
 
 def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     skill = str(question.get("skill_id") or "")
+    if skill.startswith("jh_") and str(question.get("problem_type_id") or "").startswith(("junior_kx_21_src","junior_kx_22_src")):
+        form = {part.get("required_form") for part in (question.get("answer_contract") or {}).get("parts", [])}
+        if "canonical_prime_factorization" in form:
+            return ["junior_multiply","junior_power"]
+        if "positive_factor_pairs" in form:
+            return ["junior_multiply"]
+    if skill.startswith("jh_") and str(question.get("problem_type_id") or "").startswith("junior_kx_14_src"):
+        modes = _response_modes(question)
+        if modes & _NO_KEYBOARD:
+            return []
+        contract = question.get("answer_contract") or {}
+        required = {part.get("required_form") for part in contract.get("parts") or []}
+        if "scientific_notation" in required:
+            return ["junior_scientific","junior_power"]
+        if "integer_power_notation" in required:
+            return ["junior_power"]
     if skill == "gh_RationalExponentsAndLaws":
         raw_contract = question.get("answer_contract")
         contract = raw_contract if isinstance(raw_contract, dict) else {}

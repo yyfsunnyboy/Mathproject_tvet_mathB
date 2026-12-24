@@ -637,6 +637,9 @@ def _build_textbook_example_practice_response(
     if fixed:
         fixed_extra = {"fixed_textbook_practice": fixed["mode"], "reference_solution": list(fixed.get("reference_solution") or []),
                        "practice_scaffold": list(fixed.get("practice_scaffold") or [])}
+        if (fixed.get("junior_reviewed_original") is True and fixed.get("mode") == "ungraded"
+                and getattr(te, "source_curriculum", None) == "junior_high"):
+            fixed_extra["junior_reviewed_reference_only"] = True
         # Ungraded entries may request handwriting canvas (e.g. draw-a-scatter) without inventing a graded contract.
         preferred_input = str(fixed.get("answer_input_type") or (fixed.get("answer_contract") or {}).get("answer_type") or "").strip()
         if preferred_input and not fixed_graded:
@@ -734,7 +737,7 @@ def _build_textbook_example_practice_response(
             "route_reason": "no_generator_serve_textbook_example",
             **({"check_mode": UNGRADED_SELF_STUDY_MODE, "grading_mode": UNGRADED_SELF_STUDY_MODE, "graded": False} if ungraded else {}),
             **{k: v for k, v in fixed_extra.items() if k in ("fixed_textbook_practice", "practice_scaffold", "answer_contract", "presentation_mode",
-                                  "reviewed_practice_adaptation", "practice_reflection_reference", "choices")},
+                                  "reviewed_practice_adaptation", "practice_reflection_reference", "choices", "junior_reviewed_reference_only")},
             **({
                 k: session_data[k]
                 for k in ("table_data", "table_question", "ui_contract", "subquestions")
@@ -1102,13 +1105,19 @@ def inject_chapter_self_practice_readiness():
     def chapter_self_practice_ready(curriculum, volume, chapter):
         from core.chapter_self_practice_legacy import read_chapter
         if curriculum == "junior_high":
-            from core.junior_kangxuan_11_runtime import VOLUME, CHAPTER, worksheet
-            return volume == VOLUME and chapter == CHAPTER and bool(worksheet())
+            from core.junior_kangxuan_11_runtime import worksheet_scope
+            return bool(worksheet_scope(volume, chapter)[1])
         if curriculum == "general":
             from core.general_high_practice_policy import general_high_chapter_preview
             return bool(general_high_chapter_preview(volume, chapter))
         return curriculum == "vocational" and (volume == "數學B4" or bool(read_chapter(volume, chapter)))
-    return {"chapter_self_practice_ready": chapter_self_practice_ready}
+    def junior_section_self_practice_ready(curriculum, volume, chapter, section):
+        if curriculum != "junior_high":
+            return False
+        from core.junior_kangxuan_11_runtime import worksheet_scope
+        return bool(worksheet_scope(volume, chapter, section)[1])
+    return {"chapter_self_practice_ready": chapter_self_practice_ready,
+            "junior_section_self_practice_ready": junior_section_self_practice_ready}
 
 
 @practice_bp.get("/chapter-self-practice-image")
@@ -1146,11 +1155,10 @@ def chapter_self_practice():
     chapter = request.args.get("chapter", "")
     from core.general_high_practice_policy import general_high_chapter_preview
 
-    from core.junior_kangxuan_11_runtime import VOLUME as junior_volume, CHAPTER as junior_chapter, worksheet as junior_worksheet
-    if volume == junior_volume and chapter == junior_chapter:
-        junior_slots = junior_worksheet()
-        if junior_slots:
-            return _junior_11_chapter_worksheet(volume, chapter, junior_slots)
+    from core.junior_kangxuan_11_runtime import worksheet_scope
+    section, junior_slots = worksheet_scope(volume, chapter, request.args.get("section"))
+    if junior_slots:
+        return _junior_11_chapter_worksheet(volume, chapter, junior_slots, section)
     general_unit = general_high_chapter_preview(volume, chapter)
     if general_unit:
         return _general_high_chapter_worksheet(general_unit)
@@ -1321,7 +1329,7 @@ def chapter_self_practice():
                            multi=multi, can_check=can_check, feedback=feedback, solution=solution)
 
 
-def _junior_11_chapter_worksheet(volume, chapter, slots):
+def _junior_11_chapter_worksheet(volume, chapter, slots, section):
     from secrets import randbits
     from core.junior_kangxuan_11_runtime import variant
     from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
@@ -1330,8 +1338,9 @@ def _junior_11_chapter_worksheet(volume, chapter, slots):
 
     pos = min(max(request.args.get("item", 1, type=int),1),len(slots))
     slot = slots[pos-1]
-    here = url_for("practice.chapter_self_practice",volume=volume,chapter=chapter,item=pos)
-    seeds = dict(session.get("junior_11_worksheet_seeds") or {})
+    here = url_for("practice.chapter_self_practice",volume=volume,chapter=chapter,item=pos,section=section)
+    session_key = "junior_worksheet_seeds_" + section.split()[0]
+    seeds = dict(session.get(session_key) or {})
     key = str(pos)
     if request.method=="POST":
         if slot["graded"] and request.form.get("action")=="regenerate":
@@ -1340,14 +1349,14 @@ def _junior_11_chapter_worksheet(volume, chapter, slots):
                 candidate_seed = randbits(32)
                 if old is None or variant(slot,candidate_seed) != old:
                     seeds[key]=candidate_seed
-                    session["junior_11_worksheet_seeds"]=seeds
+                    session[session_key]=seeds
                     break
         return redirect(here,code=303)
-    context=dict(volume=volume,chapter=chapter,pos=pos,total=len(slots),curriculum="junior_high",assessment_can_regenerate=slot["graded"])
+    context=dict(volume=volume,chapter=chapter,pos=pos,total=len(slots),curriculum="junior_high",section=section,assessment_can_regenerate=slot["graded"])
     if slot["graded"]:
         if key not in seeds:
             seeds[key]=randbits(32)
-            session["junior_11_worksheet_seeds"]=seeds
+            session[session_key]=seeds
         generated=variant(slot,seeds[key])
         generated["records_skill_mastery"]=False
         return _render_chapter_practice_index(context,(slot["skill_id"],generated),"評量變題")
@@ -1691,6 +1700,8 @@ def _render_chapter_practice_index(context, prepared, label):
     curriculum = context.get("curriculum", "vocational")
     practice_crumbs = context.get("practice_crumbs") or chapter_breadcrumbs(curriculum, volume, chapter, pos)
     args = {"volume": volume, "chapter": chapter}
+    if context.get("section"):
+        args["section"] = context["section"]
     chapter_mode = {
         "label": label, "pos": pos, "total": total,
         "math2_layout": volume == "數學2" and context.get("curriculum") == "general",
@@ -1804,17 +1815,23 @@ def _grade_chapter_practice(current, student_answer, reference_only):
     options = current.get("choices") or []
     display = _choice_display_label_and_text(answer, options)
     if current["skill_id"].startswith("jh_"):
-        from core.junior_kangxuan_11_runtime import worksheet
-        slot = next((s for s in worksheet() if s["skill_id"] == current["skill_id"] and
-                     s["textbook_example_id"] == current.get("textbook_example_id")), None)
+        from core.junior_kangxuan_11_runtime import chapter_slot, verified_kx14_multiselect
+        slot = chapter_slot(current)
         if slot is None or (slot["graded"] and slot["operation"] != current.get("problem_type_id")):
             return jsonify(correct=None, graded=False, error_code="JUNIOR_CHAPTER_ITEM_NOT_AVAILABLE"), 409
         if not slot["graded"]:
             return jsonify(correct=None, graded=False, result="教材原題不自動評分。",
                            reference_solution=solution if reference_only else [])
         if reference_only:
+            if solution:
+                return jsonify(correct=None, graded=False, reference_solution=solution)
             text = _math3a_u03_chapter_reference_answer(current, display)
             return jsonify(correct=None, graded=False, reference_solution=[text] if text else [])
+        if verified_kx14_multiselect(current):
+            from core.checkers.exact_multi_choice import exact_choice_set_matches
+            correct = exact_choice_set_matches(student_answer, answer, options)
+            return jsonify(correct=correct, is_correct=correct, graded=True, question_uid=current["question_uid"],
+                           result="答對了！" if correct else "請再確認勾選的所有選項。")
         verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
         okay = verdict.get("correct") is True
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
@@ -4392,13 +4409,15 @@ def _generated_skill_assessment_response(skill_id, generated):
     from core.elective_promoted_display import restore_promoted_elective_display_contract
     data = _prepare_runtime_session_payload(_canonicalize_route_payload(generated), skill_id, [])
     if skill_id.startswith("jh_") and generated.get("source_anchor_id"):
-        from core.junior_kangxuan_11_runtime import catalog
-        slot = catalog().get(generated["source_anchor_id"]) or {}
+        from core.junior_kangxuan_11_runtime import card_catalog
+        slot = card_catalog(skill_id).get(generated["source_anchor_id"]) or {}
         if slot.get("graded") and slot.get("skill_id") == skill_id and slot.get("operation") == generated.get("problem_type_id"):
             for field in ("practice_stage", "practice_stage_review", "mastery_problem_type_id",
                           "source_anchor_id", "visual_spec", "handwriting_allowed", "answer_instruction"):
                 if field in generated:
                     data[field] = generated[field]
+            if slot["operation"] in {"junior_kx_23_src38", "junior_kx_31_src43"} and generated.get("stem_structure"):
+                data["stem_structure"] = generated["stem_structure"]
     from core.math3a_u10_candidate_runtime import is_verified_question as is_verified_u10
 
     if is_verified_u10(generated):
@@ -7174,6 +7193,16 @@ def check_answer():
             {"correct": correct_set, "result": "答對了！" if correct_set else "選項不正確，請重新確認。"},
             attempt_context=attempt_ctx,
         )
+
+    if skill_id.startswith("jh_") and current.get("problem_type_id") == "junior_kx_14_src24":
+        from core.checkers.exact_multi_choice import exact_choice_set_matches
+        from core.junior_kangxuan_11_runtime import verified_kx14_multiselect
+        if not verified_kx14_multiselect(current):
+            return jsonify(correct=False, graded=False, error_code="JUNIOR_CHAPTER_ITEM_NOT_AVAILABLE"), 409
+        correct = exact_choice_set_matches(raw_choice_submission, current.get("correct_answer"), current.get("choices"))
+        return _emit_check_result(question_uid, skill_id,
+                                  {"correct":correct,"result":"答對了！" if correct else "請再確認勾選的所有選項。"},
+                                  attempt_context=attempt_ctx, reveal_incorrect_answer=False)
 
     # Choice questions are graded by normalized label (A/B/C/...), not raw string.
     if _is_choice_question(current):
