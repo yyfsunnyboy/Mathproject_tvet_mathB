@@ -165,3 +165,9 @@ core/domain/promoted/elective_a2_u07_hyperbola/figures/*.png -text
 # Elective A lower unit 7 approved report bundle exact bytes
 reports/elective_a2_u07_release/u07/** text eol=lf
 reports/elective_a2_u07_release/u07/package/figures/*.png -text
+
+# Kangxuan chapter 1: preserve exact approved generator package hashes.
+core/domain/promoted/junior_kangxuan_11_numbers/** -text
+core/domain/promoted/junior_kangxuan_12_integer_add_subtract/** -text
+core/domain/promoted/junior_kangxuan_13_signed_four_operations/** -text
+core/domain/promoted/junior_kangxuan_14_power_and_scientific_notation/** -text
