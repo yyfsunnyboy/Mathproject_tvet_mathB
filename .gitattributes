@@ -219,3 +219,9 @@ core/checkers/junior_duet_numberline.py -text
 core/checkers/junior_inequality_checker.py -text
 core/checkers/junior_numberline_stroke_checker.py -text
 static/js/junior_numberline_canvas.js -text
+
+# 1-down chapter 5/6 exact independently reviewed candidate/package bytes.
+core/domain/promoted/junior_kangxuan_1down_51_statistics/** -text
+core/domain/promoted/junior_kangxuan_1down_61_geometry/** -text
+core/junior_kangxuan_1down_51_candidate.py -text
+core/junior_kangxuan_1down_61_candidate.py -text
