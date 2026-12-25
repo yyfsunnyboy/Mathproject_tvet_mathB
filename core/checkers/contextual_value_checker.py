@@ -6,7 +6,7 @@ answer from the learner's text or accept a numeric value for an impossible case.
 import re
 from core.checkers.math_input_normalization import latex_to_plain,parse_exact_number
 
-_NO_SOLUTION={"無解","沒有解","無合理解","不可能","不存在","∅"}
+_NO_SOLUTION={"無解","此題無解","沒有解","無合理解","不可能","不存在","∅"}
 
 
 def _parse(value,kind):

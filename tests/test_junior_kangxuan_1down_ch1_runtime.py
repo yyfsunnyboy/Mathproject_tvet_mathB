@@ -70,4 +70,12 @@ def test_first_chapter_student_runtime(monkeypatch):
                 q=get_current();assert q["chapter_assessment"] and q["component_id"]==s["source_anchor_id"] and q["textbook_example_id"]==s["textbook_example_id"]
                 assert submit(q,{"part_1":"999999999"}).get_json()["correct"] is False
                 assert submit(q,q["correct_answer"]).get_json()["correct"] is True
+        for domain, order, expected_groups in ((domains[0],19,["junior_solution_pairs"]),(domains[2],7,["junior_context_age"]),(domains[2],8,["junior_context_date"])):
+            target=domain.anchor(order); skill=domain.skill_for(order)
+            with monkeypatch.context() as m:
+                m.setattr(down,"_fresh_catalog",lambda d: {target:catalogs[d.DOMAIN_KEY][target]} if d is domain else catalogs[d.DOMAIN_KEY])
+                res=client.get("/get_next_question",query_string={"skill":skill,"mode":"type_rotation"}); assert res.status_code==200
+                issued=res.get_json()
+                assert get_current()["problem_type_id"]==domain.mastery_for(order)
+                assert issued.get("keyboard_groups")==expected_groups,(order,issued.get("keyboard_groups"),issued.get("skill_id"))
         assert StudentProblemTypeMastery.query.filter_by(user_id=int(uid)).count()>=sum(len(d.SKILLS) for d in domains)

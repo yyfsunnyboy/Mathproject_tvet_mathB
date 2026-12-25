@@ -190,3 +190,25 @@ def test_mathlive_single_token_roots_and_division():
     script = 'const m=require('+json.dumps(js.as_posix())+');console.log(JSON.stringify('+json.dumps(samples)+'.map(m.mathliveLatexToPlain)))'
     result = json.loads(subprocess.check_output(['node','-e',script], text=True))
     assert result == ['3sqrt(3)i','3sqrt(3)i','sqrt(1)2','sqrt(12)','(8)^(1/3)','4/5',r'\sqrtfoo']
+
+
+
+def test_junior_context_and_solution_pair_shortcut_groups_are_value_independent():
+    import json
+    import shutil
+    import subprocess
+    from pathlib import Path
+    import pytest
+    node=shutil.which("node")
+    if not node: pytest.skip("Node is required for MathLive bridge")
+    bridge=Path(__file__).resolve().parents[1]/"static/js/mathlive_input.js"
+    code=r"""
+    const k=require(process.argv[1]);
+    const labels=g=>k.splitQuestionShortcuts('jh_數學1下_ApplicationProblems',[g])[0].map(x=>[x.label,x.plain]);
+    console.log(JSON.stringify({age:labels('junior_context_age'),date:labels('junior_context_date'),pair:labels('junior_solution_pairs'),plain:k.mathliveLatexToPlain('1\\text{月}12\\text{日}'),mixed:k.mathliveLatexToPlain('-1\\enspace\\frac{1}{2}')}));
+    """
+    out=json.loads(subprocess.check_output([node,"-e",code,str(bridge)],encoding="utf8"))
+    assert out["age"]==[["無解","無解"]]
+    assert out["date"]==[["月","月"],["日","日"],["無解","無解"]]
+    assert out["pair"]==[["數對 ( , )","(,)"]]
+    assert out["plain"]=="1月12日" and out["mixed"]=="-1 1/2"

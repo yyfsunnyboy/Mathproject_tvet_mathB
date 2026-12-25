@@ -274,6 +274,7 @@ def test_contextual_value_formats_and_shortcuts():
         assert check(answer,"5",kind="age")
         assert not check(answer,"無解",kind="age")
     assert check("沒有解","無解",kind="age")
+    assert check("此題無解","無解",kind="age") and check("此題無解","無解",kind="date")
     assert check(r"\text{無解}","無解",kind="date")
     for answer in ("05月26日","5/26","5月26號",r"5\text{月}26\text{日}"):
         assert check(answer,"5月26日",kind="date")

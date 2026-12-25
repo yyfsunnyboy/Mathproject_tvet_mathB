@@ -4410,6 +4410,9 @@ def _generated_skill_assessment_response(skill_id, generated):
         from core.junior_kangxuan_11_runtime import card_catalog
         slot = card_catalog(skill_id).get(generated["source_anchor_id"]) or {}
         if slot.get("graded") and slot.get("skill_id") == skill_id and slot.get("operation") == generated.get("problem_type_id"):
+            # The trusted catalog determines ownership. Without skill_id the
+            # student payload cannot select the correct per-question keyboard.
+            data["skill_id"] = skill_id
             for field in ("practice_stage", "practice_stage_review", "mastery_problem_type_id",
                           "source_anchor_id", "visual_spec", "handwriting_allowed", "answer_instruction"):
                 if field in generated:

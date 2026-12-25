@@ -271,6 +271,7 @@
     const literalKeys = (...values) => values.map(symbolKey);
     const namedKey = (label, latex, plain) => ({ label, latex, plain });
     const QUESTION_GROUPS = {
+        junior_solution_pairs: [{ label: '數對 ( , )', latex: '\\left(#0,#?\\right)', plain: '(,)', plainCaret: 1, title: '插入一組數對，填入 x、y 坐標' }],
         junior_context_age: [namedKey('無解', '\\text{無解}', '無解')],
         junior_context_date: [namedKey('月', '\\text{月}', '月'), namedKey('日', '\\text{日}', '日'), namedKey('無解', '\\text{無解}', '無解')],
         junior_multiply: [namedKey('×', '\\times', '*')],
@@ -1210,9 +1211,14 @@
                 const carryNumerator = latexSnippet === '\\frac{#@}{#0}'
                     && mf.selectionIsCollapsed === true && mf.position === mf.lastOffset
                     && /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(prior);
+                // Date/age literal keys must be inserted as TeX even after a
+                // previous Chinese text atom switched the editor into text mode.
+                const contextualLiteral = ['無解', '月', '日'].includes(plainSnippet)
+                    && STATE.questionKeyboardGroups?.some(g => g === 'junior_context_age' || g === 'junior_context_date');
                 mf.executeCommand(['insert', carryNumerator ? '\\frac{' + prior + '}{#0}' : latexSnippet, {
                     insertionMode: carryNumerator ? 'replaceAll' : 'replaceSelection',
-                    selectionMode: 'placeholder',
+                    selectionMode: contextualLiteral ? 'after' : 'placeholder',
+                    ...(contextualLiteral ? {format: 'latex', mode: 'math'} : {}),
                 }]);
                 // Sync immediately in case executeCommand doesn't fire input synchronously
                 const plain = mathliveLatexToPlain(mf.value || '');
