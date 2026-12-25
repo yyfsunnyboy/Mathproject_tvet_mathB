@@ -83,3 +83,13 @@
 - Reconstruct fractions and exponent blanks from actual vector rules, glyph baselines/size and source bounds. Do not flatten superscripts in Unicode normalization; preserve typed notation, normalized scientific notation, fraction versus decimal, and exact unordered choices as distinct review contracts for future Gencode.
 - A mandatory referenced raster figure should reuse V3 visual audit exact page/bounds; verify actual crop pixels and SHA before approval. If required crop is missing or outside page, fail closed.
 - Scoped replacement may retire only failed, never-published legacy tracker rows if exact original question ID and the canonical component ID agree, exact Skill ownership matches, no published catalog/telemetry/job/manifest/component files exist. Include tracker and related link hashes in signed stale-review guard; active/pending/usable/verified or cross-scope rows stay blocked. Backup and transactional rollback remain required; protect every other table/section.
+
+## 2026-12-25 正式產線（國一下已驗證，後續國中冊別沿用）
+
+本節為正式產線作業規範，取代上方歷史試作紀錄中的「僅 scratch／不生題／不部署」限制；上方的來源、範圍、備份及簽章安全約束仍然有效。正式流程與普高、技高一致，不為國中額外要求教師逐題真人簽核。
+
+1. **來源與替換範圍**：找到同版 Word + PDF，先核對舊資料範圍、章節、Skill、父題及自評位置。GPT 負責獨立校對原教材、數學答案、公式、圖形、分類與題型覆蓋；Antigravity 完成獨立來源 QA。精確來源雜湊與雙 AI 審查報告存於私有資料夾，不能把原始預覽 BLOCKED、未審核或假報告當成已完成。章前診斷不列分母；正式學生端不另加「教材原題」入口。作圖練習有經核實的變題與清楚參考操作，未有可靠自動判分契約不得計入精熟度。
+2. **生題與審查**：匯入／來源由 GPT；Claude Code Sonnet 依已核實的最小題型契約生 Gencode V3（不得送原始教材、私人 repo 或學生資料）；依正式規格測 20 seeds、正錯與等價答案。Antigravity 獨立以國中生視角完成實際學生頁、手機／平板、輸入、圖、作圖、重抽與評量驗證；發現問題即修正、複驗，通過始合併部署。禁止未授權加購或替代模型、未通過即宣稱完成。模型額度不足時保留工作，待既有額度恢復。
+3. **正式部署**：先凍結通過獨立 QA 的程式與套件 SHA，預檢並晉升 Gencode 能力；跨章合併後跑全冊與普高、技高既有回歸。正式 DB 備份、完整性/FK、舊教材與所屬學生紀錄核對；只替換已授權的章節，其他教材及真人紀錄保留。每節使用單一 Word/PDF 配對建立獨立正式預覽任務，再以同一章的既有批次審查入口確認多節（多配對預覽任務不能直接作單節核准）。正式操作政策一律限制同一章，完成且查證後才切換下一章。使用已驗證的 GPT 與 Antigravity 來源報告作為 schema 3 證據、既有教師全冊授權與真正管理員操作；不偽造真人逐題簽核、不要求教師再逐題點選、不任意解除正式站安全限制。
+4. **上線確認**：實際匯入成功後核對每節新筆數、完整真實收據、分母與 Gencode 能力；立即關閉匯入 WRITE，保留 READ，以 `run_production.bat` 正常啟動，驗證外網 200、學生端章節及自評。最終獨立正式站 QA 若發現缺陷，回到修復、複驗、再部署；僅在真實已部署時回報上線。
+5. **隔離 QA 會話**：相同 hostname 不同 port 的 Flask 預設 session cookie 仍會互相覆蓋。多章並行隔離站須使用各自唯一 cookie 名稱及測試帳號，測試實際課程樹和章末入口；正式站以單一測試學生會話，避免同一帳號多代理並行。遇 409 先比對 request/session Skill、UID、fixture 與實際登入，再判斷產品缺陷；不得因為 fixture 問題跳過真實複驗。重抽後立即提交，逐題驗證只改本題、不寫自評精熟度。
