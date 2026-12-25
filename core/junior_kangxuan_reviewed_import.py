@@ -20,7 +20,7 @@ from core.question_image_assets import build_question_asset_dir
 
 MODES={"objective","mixed_objective_reference","reference_only"}
 STAGES={"basic","advanced","assessment"}
-TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation","factor_pair_list","prime_factorization","fixed_digit_string","reduced_fraction","comparison_chain","algebraic_expression","algebraic_shorthand","algebraic_simplified","equation_expression","matching_expression_set"}
+TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation","factor_pair_list","prime_factorization","fixed_digit_string","reduced_fraction","comparison_chain","algebraic_expression","algebraic_shorthand","algebraic_simplified","equation_expression","matching_expression_set","solution_pairs_predicate"}
 SKILL_TEST_TABLES=("progress","practice_attempts","student_problem_type_mastery","student_abilities","mistake_logs","questions")
 
 
@@ -82,6 +82,14 @@ def _algebraic_expression(value):
     return depth==0 and not re.search(r"(?:[+*/^.-]$|^[*/^]|[*/^]{2,})",value.strip())
 
 
+def _solution_pairs_predicate(value):
+    if not isinstance(value,dict) or set(value)!={"equation","count"}:return False
+    eq=value["equation"];count=value["count"]
+    if not isinstance(eq,dict) or set(eq)!={"a","b","c"}:return False
+    if not all(_numeric(v) for v in eq.values()):return False
+    return isinstance(count,int) and not isinstance(count,bool) and 1<=count<=20 and (Fraction(str(eq["a"]))!=0 or Fraction(str(eq["b"]))!=0)
+
+
 def _validate_fields(item):
     mode=item.get("grading_proposal")
     fields=item.get("answer_fields")
@@ -105,6 +113,7 @@ def _validate_fields(item):
                isinstance(value,str) and bool(re.fullmatch(r"[+-]?\d+/[1-9]\d*",value)) if kind=="fraction_notation" else
                isinstance(value,str) and bool(re.fullmatch(r"[+-]?\d+\.\d+",value)) if kind=="decimal_notation" else
                _factor_pair_list(value) if kind=="factor_pair_list" else
+               (_solution_pairs_predicate(value) and field.get("constraint")==value) if kind=="solution_pairs_predicate" else
                _prime_factorization(value) if kind=="prime_factorization" else
                isinstance(value,str) and bool(re.fullmatch(r"[0-9]+",value)) if kind=="fixed_digit_string" else
                isinstance(value,str) and bool(re.fullmatch(r"-?\d+/[1-9]\d*",value)) and str(Fraction(value))==value if kind=="reduced_fraction" else

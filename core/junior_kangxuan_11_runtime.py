@@ -199,12 +199,16 @@ def catalog(section=SECTION):
             g.junior_kx33_stage_catalog = _fresh_catalog_33()
         return g.junior_kx33_stage_catalog
     if section != SECTION:
-        return {}
+        from core.junior_kangxuan_1down_runtime import catalog as one_down_catalog
+        return one_down_catalog(section)
     if not hasattr(g,"junior_kx11_stage_catalog"):
         g.junior_kx11_stage_catalog=_fresh_catalog()
     return g.junior_kx11_stage_catalog
 
 def card_catalog(skill):
+    if str(skill or "").startswith("jh_數學1下_"):
+        from core.junior_kangxuan_1down_runtime import card_catalog as one_down_cards
+        return one_down_cards(skill)
     from core.junior_kangxuan_12_candidate import SKILLS as second_skills, SCOPE as second_scope
     if skill in SKILLS:
         return catalog()
@@ -267,6 +271,9 @@ def worksheet(section=SECTION):
 
 
 def worksheet_scope(volume, chapter, section=None):
+    if volume=="數學1下":
+        from core.junior_kangxuan_1down_runtime import worksheet_scope as one_down_worksheet
+        return one_down_worksheet(volume,chapter,section)
     from core.junior_kangxuan_12_candidate import SCOPE as u12
     from core.junior_kangxuan_13_candidate import SCOPE as u13
     from core.junior_kangxuan_14_candidate import SCOPE as u14
@@ -324,6 +331,11 @@ def variant(slot,seed):
     selected_domain=next((key for key,skills in (
         (second_domain_key,second_skills),(third_domain_key,third_skills),(fourth_domain_key,fourth_skills),(factors_domain,factors_skills),(cycles_domain,cycles_skills),(fraction_domain,fraction_skills),(exponent_domain,exponent_skills),(linear_domain,linear_skills),(equation_domain,equation_skills),(application_domain,application_skills)
     ) if skill in skills),DOMAIN_KEY)
+    if skill.startswith("jh_數學1下_"):
+        from core.junior_kangxuan_1down_runtime import domain_for_skill
+        domain=domain_for_skill(skill)
+        if domain is None:raise ValueError("junior_1down_domain_unavailable")
+        selected_domain=domain.DOMAIN_KEY
     _,generated=dispatch_registered_operation(selected_domain,slot["operation"],seed=seed)
     if generated.get("component_id")!=slot["source_anchor_id"] or generated.get("problem_type_id")!=slot["operation"]:
         raise ValueError("junior_variant_identity_mismatch")

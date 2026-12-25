@@ -45,6 +45,12 @@ def _leaves(value: Any):
 
 def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
     skill = str(question.get("skill_id") or "")
+    if skill.startswith("jh_數學1下_") and str(question.get("problem_type_id") or "").startswith("junior_kx_1down_"):
+        parts=(question.get("answer_contract") or {}).get("parts") or []
+        if parts and all(p.get("input_type")=="select" for p in parts):return []
+        if any(p.get("context_kind")=="date" for p in parts):return ["junior_context_date"]
+        if any(p.get("context_kind")=="age" for p in parts):return ["junior_context_age"]
+        if any(p.get("checker")=="linear_solution_pairs_checker" for p in parts):return ["coordinates"]
     if skill.startswith("jh_") and str(question.get("problem_type_id") or "").startswith(("junior_kx_21_src","junior_kx_22_src")):
         form = {part.get("required_form") for part in (question.get("answer_contract") or {}).get("parts", [])}
         if "canonical_prime_factorization" in form:

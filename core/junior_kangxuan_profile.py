@@ -837,7 +837,7 @@ def align_word_structure(parents: list[dict], markers: list[dict]) -> int:
 
 
 
-def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict:
+def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict], *, include_embedded_docx: bool = False) -> dict:
     """Read native Office fractions and classify OLE containers without guessing.
 
     Private answer/stem spans remain separate from the student PDF. Exact
@@ -861,6 +861,7 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
             try:media_hashes[rel]=hashlib.sha256(z.read(posixpath.normpath(posixpath.join("word",target)))).hexdigest()
             except KeyError:continue
         shapes=[]
+        embedded_roots={}
         for i,child in enumerate(body):
             for obj in child.xpath('.//*[local-name()="OLEObject"]'):
                 target=rels.get(obj.get(q("r","id")));prog=obj.get("ProgID")
@@ -876,12 +877,19 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
                         elif data.startswith(b"PK"):
                             with ZipFile(io.BytesIO(data)) as embedded:
                                 kind="embedded_word_document" if "word/document.xml" in embedded.namelist() else "unclassified_package"
+                                # Word.Document.12 can contain a real nested DOCX table,
+                                # including native OMML not visible on the outer XML rail.
+                                if include_embedded_docx and kind=="embedded_word_document" and embedded.getinfo("word/document.xml").file_size<=16*1024*1024:
+                                    nested=etree.fromstring(embedded.read("word/document.xml"),parser=etree.XMLParser(resolve_entities=False,no_network=True))
+                                    embedded_roots.setdefault(i,[]).append(nested)
                         else:kind="unclassified_ole"
                     except Exception:kind="unreadable_ole"
                 shapes.append({"body_index":i,"prog_id":prog,"kind":kind,"role_verified":False})
-    all_math=root.xpath(".//m:oMath",namespaces=ns)
+    all_math=root.xpath(".//m:oMath",namespaces=ns)+[x for docs in embedded_roots.values() for doc in docs for x in doc.xpath(".//m:oMath",namespaces=ns)]
     def fraction_value(f):
         numerator="".join(f.xpath("./m:num//m:t/text()",namespaces=ns)).translate(str.maketrans("−－＋","--+"));denominator="".join(f.xpath("./m:den//m:t/text()",namespaces=ns)).translate(str.maketrans("−－＋","--+"))
+        if include_embedded_docx:
+            numerator,denominator=numerator.strip(),denominator.strip()
         return (numerator,denominator) if re.fullmatch(r"[-+]?\d+",numerator) and re.fullmatch(r"[-+]?\d+",denominator) and int(denominator)!=0 else None
     def render(node):
         if node.tag==q("w","t"):return node.text or ""
@@ -889,7 +897,7 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
             pair=fraction_value(node)
             return r"\(\frac{"+pair[0]+"}{"+pair[1]+r"}\)" if pair else "[OMML_REVIEW]"
         return "".join(render(child) for child in node)
-    word_fractions=root.xpath(".//m:f",namespaces=ns)
+    word_fractions=root.xpath(".//m:f",namespaces=ns)+[x for docs in embedded_roots.values() for doc in docs for x in doc.xpath(".//m:f",namespaces=ns)]
     rows=[]
     for i,child in enumerate(body):
         for par in child.iter(q("w","p")):
@@ -903,6 +911,14 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
                 if rel in media_hashes:preview_images.append({"sha256":media_hashes[rel],"extension":Path(rels[rel]).suffix})
             rows.append({"body_index":i,"text":text,"style":style,"contains_teacher_color":"E4007F" in colors,
                          "fraction_count":len(par.xpath(".//m:f",namespaces=ns)),"preview_image_evidence":preview_images})
+        # Keep nested table atoms in their exact outer-body scope, never
+        # expose teacher answer evidence in the student payload.
+        for nested in embedded_roots.get(i,[]):
+            for par in nested.iter(q("w","p")):
+                text=render(par).strip()
+                if text:
+                    rows.append({"body_index":i,"text":text,"style":"embedded_word_document","contains_teacher_color":False,
+                                 "fraction_count":len(par.xpath(".//m:f",namespaces=ns)),"preview_image_evidence":[]})
     # Section assessment starts only after exact self-check table and the whole
     # sequence of standalone numbered question starts agrees with PDF.
     check_index=next((i for i,node in enumerate(body) if node.tag==q("w","tbl") and any(normalize("".join(par.xpath(".//w:t/text()",namespaces=ns)))=="自我檢核" for par in node.iter(q("w","p")))),None)
@@ -977,10 +993,16 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
             # answers, source figures and native inline fraction atoms.
             table=next((i for i in range(lo+1,hi) if body[i].tag==q("w","tbl")),None)
             if table is not None:scope=(table,table+1)
+        elif p["kind"]=="pretest" and include_embedded_docx and p.get("verified_word_pretest_range"):
+            lo,hi=p["verified_word_pretest_range"]
+            if 0<=lo<hi<=len(body):scope=(lo,hi)
         elif p["kind"]=="pretest" and pretest_starts:
             ix=pretests.index(p);scope=(pretest_starts[ix],pretest_starts[ix+1] if ix+1<len(pretest_starts) else first_section)
         elif p["kind"]=="concept_check" and concept_groups:
             ix=concept.index(p);scope=(check_index,check_index+1);specific_rows=concept_groups[ix][1]
+        elif p["kind"] in {"section_assessment","challenge"} and include_embedded_docx and p.get("verified_word_assessment_range"):
+            lo,hi=p["verified_word_assessment_range"]
+            if 0<=lo<hi<=len(body):scope=(lo,hi)
         elif p["kind"]=="section_assessment" and section_starts:
             ix=int(p["label"])-1;lo=section_starts[ix][1]
             hi=section_starts[ix+1][1] if ix+1<len(section_starts) else challenge_start
@@ -988,6 +1010,9 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
                 # No challenge in this section: stop at explicit recap/extension,
                 # not at the end of an entire chapter's supplemental materials.
                 hi=next((row["body_index"] for row in rows if row["body_index"]>lo and normalize(row["text"]).startswith("學完本章的數學概念後")),None)
+            if hi is None and include_embedded_docx and p.get("verified_optional_boundary_body_index") is not None:
+                end=p["verified_optional_boundary_body_index"]
+                if isinstance(end,int) and lo<end<len(body):hi=end
             if hi is not None:scope=(lo,hi)
         elif p["kind"]=="challenge" and challenge_start is not None:scope=(challenge_start,len(body))
         if scope is None:continue
@@ -998,7 +1023,7 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict]) -> dict
             kind="answer_style" if solution or re.search(r"\u89e3|\u7b54",row["style"]) else ("mixed_colored_review" if row["contains_teacher_color"] else "stem_or_unmarked_review")
             private_rows.append({**row,"role_candidate":kind})
         pdf_pairs=Counter(re.findall(r"\\frac\{([-+]?\d+)\}\{([-+]?\d+)\}",p["student_stem"]))
-        word_pairs=Counter(pair for i in range(*scope) for f in body[i].xpath(".//m:f",namespaces=ns) if (pair:=fraction_value(f)))
+        word_pairs=Counter(pair for i in range(*scope) for node in [body[i], *embedded_roots.get(i,[])] for f in node.xpath(".//m:f",namespaces=ns) if (pair:=fraction_value(f)))
         p["private_word_scope_review"]={"body_range":list(scope),"rows":private_rows,"ole_objects":[x for x in shapes if scope[0]<=x["body_index"]<scope[1]],
             "pdf_fraction_count":sum(pdf_pairs.values()),"word_fraction_count":sum(word_pairs.values()),
             "pdf_fraction_atoms_covered":all(word_pairs[k]>=v for k,v in pdf_pairs.items()),"verified":False}
@@ -1302,11 +1327,26 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
                 parent["vector_figure_candidates"]=[{"pdf_page":parent["pdf_page"],"crop_bbox":list(crop),"verified":False,"kind":"source_matching_or_blank_table"}]
                 parent["student_stem"]=stem.splitlines()[0]
             else:parent["required_visual_unresolved"]=True
+    if volume=="數學1下" and section=="1-2":
+        from core.junior_kangxuan_1down_source_layout import repair_12_layout
+        repair_12_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="1-3":
+        from core.junior_kangxuan_1down_source_layout import repair_13_layout
+        repair_13_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="2-1":
+        from core.junior_kangxuan_1down_source_layout import repair_21_layout
+        repair_21_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="2-2":
+        from core.junior_kangxuan_1down_source_layout import repair_22_layout
+        repair_22_layout(docx,pdf,parents)
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
-    native_metrics=inspect_word_native_math_and_shapes(docx,parents)
+    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume=="數學1下"))
     formula_metrics["non_mathtype_ole_review_required"]=parsed["summary"].get("non_mathtype_ole_skipped",0)
+    if volume=="數學1下" and section=="1-1":
+        from core.junior_kangxuan_1down_source_layout import repair_11_layout
+        repair_11_layout(docx,pdf,parents)
     pdf_sha = hashlib.sha256(pdf.read_bytes()).hexdigest()
     rows = []
     for item in parents:

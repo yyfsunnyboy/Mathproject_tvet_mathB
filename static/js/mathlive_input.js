@@ -271,6 +271,8 @@
     const literalKeys = (...values) => values.map(symbolKey);
     const namedKey = (label, latex, plain) => ({ label, latex, plain });
     const QUESTION_GROUPS = {
+        junior_context_age: [namedKey('無解', '\\text{無解}', '無解')],
+        junior_context_date: [namedKey('月', '\\text{月}', '月'), namedKey('日', '\\text{日}', '日'), namedKey('無解', '\\text{無解}', '無解')],
         junior_multiply: [namedKey('×', '\\times', '*')],
         junior_scientific: [{ label: '×10ⁿ', latex: '\\times 10^{#0}', plain: '*10^{}', plainCaret: 5 }],
         junior_power: [{ label: '次方 ^', latex: '^{#0}', plain: '^{}', plainCaret: 2 }],

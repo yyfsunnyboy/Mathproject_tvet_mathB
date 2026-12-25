@@ -35,6 +35,8 @@ SUPPORTED_PART_CHECKERS = frozenset(
         "interval_checker",
         "quadrant_checker",
         "classification_checker",
+        "linear_solution_pairs_checker",
+        "contextual_value_checker",
     }
 )
 
@@ -236,6 +238,16 @@ def _check_part(
         from core.checkers.rational_between_bounds_checker import check_rational_between_bounds_answer
 
         res = check_rational_between_bounds_answer(student_answer, answer_contract=part)
+        if res.get("system_error"):
+            raise RuntimeError(str(res.get("reason") or "grading system error"))
+        return bool(res.get("correct"))
+    if checker_key == "contextual_value_checker":
+        from core.checkers.contextual_value_checker import check_contextual_value_answer
+        return check_contextual_value_answer(student_answer,expected_answer,kind=part.get("context_kind"))
+    if checker_key == "linear_solution_pairs_checker" or equiv == "distinct_linear_solution_pairs":
+        from core.checkers.linear_solution_pairs_checker import check_linear_solution_pairs_answer
+
+        res = check_linear_solution_pairs_answer(student_answer, answer_contract=part)
         if res.get("system_error"):
             raise RuntimeError(str(res.get("reason") or "grading system error"))
         return bool(res.get("correct"))
