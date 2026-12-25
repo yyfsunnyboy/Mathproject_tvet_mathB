@@ -188,3 +188,11 @@ core/domain/promoted/junior_kangxuan_1down_13_system_applications/** -text
 
 core/domain/promoted/junior_kangxuan_1down_21_system_applications/** -text
 core/domain/promoted/junior_kangxuan_1down_22_system_applications/** -text
+
+static/js/visual_spec.js -text
+templates/index.html -text
+static/js/scratchpad_layers.js -text
+static/js/multipart_field_renderer.js -text
+core/junior_kangxuan_1down_21_candidate.py -text
+core/junior_kangxuan_1down_22_candidate.py -text
+core/checkers/junior_coordinate_line_stroke_checker.py -text
