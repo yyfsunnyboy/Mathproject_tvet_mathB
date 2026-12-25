@@ -22,8 +22,11 @@ def test_generated_drawing_study_student_route(monkeypatch):
     with app.test_client() as client:
         with client.session_transaction() as ses:ses["_user_id"]=uid;ses["_fresh"]=True
         page=client.get("/practice/"+c.RC);assert page.status_code==200
+        import re
+        links = re.findall(r'<a\b[^>]*\bhref="([^"]*)"', page.get_data(as_text=True))
         for order in (6,7):
-            a=c.anchor(order);assert a.encode() in page.data
+            a=c.anchor(order);assert not any(a in href for href in links)
+            assert client.get("/practice/"+c.RC, query_string={"component_id":a}).status_code==200
             res=client.get("/get_next_question",query_string={"skill":c.RC,"component_id":a});assert res.status_code==200,res.get_data(as_text=True)[:500]
             q=res.get_json();assert q["graded"] is False and q["check_mode"]=="ungraded_self_study" and q["visual_spec"]["kind"]=="cartesian_canvas"
             assert "correct_answer" not in q and "expected_drawing_spec" not in q

@@ -39,10 +39,18 @@ def test_ch5_actual_flask_practice_34_and_pure_reference(monkeypatch):
     monkeypatch.setattr(dispatch,"resolve_operation_callables",lambda dom,op:dict(handler=d.build,validator=d.validate,payload_adapter=d.adapt) if dom==d.DOMAIN_KEY else orig(dom,op))
     with app.test_client() as client:
         with client.session_transaction() as ses:ses["_user_id"]=uid;ses["_fresh"]=True
+        import re
+        for skill in {d.skill_for(n) for n in (9,12)}:
+            page=client.get("/practice/"+skill);assert page.status_code==200
+            links=re.findall(r'<a\b[^>]*\bhref="([^"]*)"', page.get_data(as_text=True))
+            for n in (9,12):
+                if d.skill_for(n)==skill:assert not any(d.anchor(n) in href for href in links)
         for op,n in d.OPERATIONS.items():
             target[0]=n;skill=d.skill_for(n)
             query={"skill":skill,"mode":"type_rotation"}
-            if n in (9,12):query["component_id"]=d.anchor(n)
+            if n in (9,12):
+                query["component_id"]=d.anchor(n)
+                assert client.get("/practice/"+skill,query_string={"component_id":d.anchor(n)}).status_code==200
             res=client.get("/get_next_question",query_string=query)
             assert res.status_code==200,(op,res.get_data(as_text=True)[:400])
             public=res.get_json();q=get_current();assert q["problem_type_id"]==op

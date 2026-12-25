@@ -3754,9 +3754,6 @@ span[style*="粗細"],
                 {% if math2_original_links %}
                     {% include '_math2_classroom_original_links.html' %}
                 {% endif %}
-                {% for study in junior_coordinate_study_urls or [] %}
-                <div class="small mt-2"><a href="{{ study.url }}">{{ study.label }}（自學，不自動評分）</a></div>
-                {% endfor %}
                 {% if math4a_u01_self_study_url %}
                 <p class="math4a-u01-self-study">
                     <a id="math4a-u01-self-study-link" href="{{ math4a_u01_self_study_url }}">隨堂練習7：三視圖徒手作圖（自學，不自動評分）</a>

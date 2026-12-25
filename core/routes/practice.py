@@ -3900,13 +3900,6 @@ def practice(skill_id):
 
     original_row = next((row for row in textbook_rows if row.id == selected_math2_original), None)
     practice_crumbs = skill_breadcrumbs(skill_id, skill_ch_name, original_row)
-    junior_coordinate_study_urls = []
-    if skill_id.startswith("jh_數學1下_"):
-        from core.junior_kangxuan_11_runtime import card_catalog,drawing_study_label
-        for anchor,slot in card_catalog(skill_id).items():
-            label=drawing_study_label(skill_id,slot.get("operation"))
-            if slot.get("skill_id")==skill_id and not slot.get("graded") and label and not (str(slot.get("operation") or "").startswith("junior_kx_1down_61_src") and slot.get("worksheet_order") is not None):
-                junior_coordinate_study_urls.append(dict(label=label,url=url_for("practice.practice",skill_id=skill_id,component_id=anchor)))
     math4a_u01_self_study_url = None
     if skill_id == "gh_ThreePerpendicularsTheorem":
         from core.math4a_u01_candidate_runtime import catalog as math4a_u01_catalog
@@ -3958,7 +3951,6 @@ def practice(skill_id):
                 "url": url_for("practice.practice", skill_id=skill_id, component_id=f"src_{sid}"),
             })
     return render_template('index.html',
-                           junior_coordinate_study_urls=junior_coordinate_study_urls,
                            elective_a1_u02_self_study_urls=elective_a1_u02_self_study_urls,
                            elective_a1_u06_self_study_urls=elective_a1_u06_self_study_urls,
                            elective_a2_u04_self_study_urls=elective_a2_u04_self_study_urls,
