@@ -188,6 +188,9 @@
     // Grid/axes are a non-interactive background; the answer value is a JSON string
     // {composite, strokes} kept in a hidden .multi-part-input so collectMultiPartAnswers() is unchanged.
     function createCanvasControl(part, index) {
+        if (part.canvas?.junior_number_line === true && globalThis.JuniorNumberLineCanvas?.create) {
+            return globalThis.JuniorNumberLineCanvas.create(part,index);
+        }
         const fieldKey = String(part.key || part.field_key || `part_${index + 1}`);
         const range = (part.canvas && part.canvas.axis_range) || { x_min: -6, x_max: 6, y_min: -6, y_max: 6 };
         const cssW = 300;

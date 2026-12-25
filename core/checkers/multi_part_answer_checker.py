@@ -137,6 +137,17 @@ def _check_drawing_part(student_answer: Any, part: dict[str, Any], context: dict
     """
     from core.checkers.free_response_drawing_checker import check_drawing_answer
 
+    if (str(context.get("skill_id") or "").startswith("jh_數學1下_")
+            and str(context.get("problem_type_id") or "").startswith(("junior_kx_1down_41_src","junior_kx_1down_42_src"))
+            and (part.get("expected_drawing_spec") or {}).get("drawing_type")=="junior_number_line"):
+        from core.checkers.junior_numberline_stroke_checker import grade_exact_numberline,grade_numberline_ink
+        import json
+        spec=part["expected_drawing_spec"]
+        try:obj=json.loads(student_answer) if isinstance(student_answer,str) else student_answer
+        except (ValueError,TypeError):return False
+        if not isinstance(obj,dict):return False
+        if "segments" in obj:return grade_exact_numberline(obj,spec)
+        return grade_numberline_ink(obj.get("strokes"),spec)
     composite, strokes = _drawing_images(student_answer)
     # Exact scope: only the verified Kangxuan 1-down 2-2 line-graph part canvas.
     # Other curricular drawing graders retain their existing independent path.
@@ -169,6 +180,9 @@ def _check_part(
     if part.get("required_form") in {"junior_equivalent_ordered_ratio", "junior_simplest_integer_ratio"}:
         from core.checkers.junior_ratio_proportion_checker import check_ratio
         return check_ratio(student_answer, expected_answer, part["required_form"]=="junior_simplest_integer_ratio")
+    if str(part.get("required_form") or "").startswith("junior_inequality_"):
+        from core.checkers.junior_inequality_checker import check_junior_inequality
+        return check_junior_inequality(student_answer,expected_answer,part["required_form"].removeprefix("junior_inequality_"),part.get("variable","x"))
     if part.get("required_form") == "junior_proportional_equation":
         from core.checkers.junior_ratio_proportion_checker import check_proportional_equation
         return check_proportional_equation(student_answer, expected_answer)
@@ -411,7 +425,16 @@ def check_multi_part_answer(
                 "problem_type_id": str((payload or {}).get("problem_type_id") or ""),
                 "checker_key": "free_response_drawing_checker",
             }
-        missing = student is None or (not is_drawing and _normalize_scalar(student) == "") or (is_drawing and not _drawing_images(student)[0])
+        drawing_present = bool(_drawing_images(student)[0]) if is_drawing else False
+        if is_drawing and (part_contract.get("expected_drawing_spec") or {}).get("drawing_type")=="junior_number_line":
+            # Exact marker mode emits a mathematical interval, not a picture of
+            # fabricated ink. It remains a real student answer, not "missing".
+            import json
+            try:
+                obj=json.loads(student) if isinstance(student,str) else student
+                drawing_present=drawing_present or (isinstance(obj,dict) and isinstance(obj.get("segments"),list) and bool(obj["segments"]))
+            except (ValueError,TypeError):pass
+        missing = student is None or (not is_drawing and _normalize_scalar(student) == "") or (is_drawing and not drawing_present)
         supported = checker in SUPPORTED_PART_CHECKERS or equivalence in {
             "numeric_exact",
             "numeric_equivalence",

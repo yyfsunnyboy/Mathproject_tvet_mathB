@@ -382,6 +382,11 @@ def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | No
                     shown="找出兩組解，描點後連成直線。"
                 items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
                 continue
+            if (skill_id.startswith("jh_數學1下_") and str(ctx.get("problem_type_id") or "").startswith(("junior_kx_1down_41_src","junior_kx_1down_42_src"))
+                    and isinstance(value,dict) and value.get("drawing_type")=="junior_number_line"):
+                shown="數線上標記 "+str(value.get("inequality","")).replace("<=","≤").replace(">=","≥")+" 的解，包含端點用實心，不包含用空心。"
+                items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
+                continue
             if (skill_id.startswith("jh_數學1下_") and str(ctx.get("problem_type_id") or "").startswith(("junior_kx_1down_31_src","junior_kx_1down_32_src"))
                     and part.get("required_form")=="junior_proportional_equation" and isinstance(value,str)):
                 shown=value.replace("pi","π")

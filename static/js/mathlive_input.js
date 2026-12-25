@@ -273,6 +273,7 @@
     const QUESTION_GROUPS = {
         junior_ratio: [namedKey('比號 :', ':', ':')],
         junior_proportion: [symbolKey('x'), symbolKey('y'), namedKey('π', '\\pi', 'π'), namedKey('×', '\\times', '*')],
+        junior_inequality: [...inequalityKeys, ...literalKeys('x','y','a','m','t')],
         junior_solution_pairs: [{ label: '數對 ( , )', latex: '\\left(#0,#?\\right)', plain: '(,)', plainCaret: 1, title: '插入一組數對，填入 x、y 坐標' }],
         junior_context_age: [namedKey('無解', '\\text{無解}', '無解')],
         junior_context_date: [namedKey('月', '\\text{月}', '月'), namedKey('日', '\\text{日}', '日'), namedKey('無解', '\\text{無解}', '無解')],

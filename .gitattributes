@@ -208,3 +208,14 @@ core/junior_kangxuan_1down_runtime.py -text
 core/practice_keyboard_shortcuts.py -text
 static/js/mathlive_input.js -text
 core/gencode/answer_grading.py -text
+
+# 1-down chapter 4 exact independent QA candidate bytes.
+core/domain/promoted/junior_kangxuan_1down_41_inequality_intro/** -text
+core/domain/promoted/junior_kangxuan_1down_42_inequality_solving/** -text
+core/junior_kangxuan_1down_41_candidate.py -text
+core/junior_kangxuan_1down_42_candidate.py -text
+core/junior_kangxuan_1down_ch4_host.py -text
+core/checkers/junior_duet_numberline.py -text
+core/checkers/junior_inequality_checker.py -text
+core/checkers/junior_numberline_stroke_checker.py -text
+static/js/junior_numberline_canvas.js -text

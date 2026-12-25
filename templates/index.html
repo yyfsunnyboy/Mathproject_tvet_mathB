@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=junior-ratio-proportion-20261225"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=junior-inequality-20261225"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -2356,7 +2356,8 @@
     <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-coordinate-mobile-unit-grid-20261225"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-coordinate-integer-ticks-20261225"></script>
+    <script src="{{ url_for('static', filename='js/junior_numberline_canvas.js') }}?v=junior-numberline-marker-20261225"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-numberline-20261225"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
     <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=2"></script>
@@ -7353,9 +7354,10 @@ span[style*="粗細"],
         function isJuniorKangxuan1downGeometry(payload) {
             const operation = String(payload?.problem_type_id || '');
             const spec = payload?.visual_spec;
-            return Boolean(/^junior_kx_1down_2[12]_src\d{2}$/.test(operation)
-                && String(payload?.skill_id || '').startsWith('jh_數學1下_')
-                && ['coordinate_plane', 'cartesian_canvas', 'coordinate_plane_multi_figure'].includes(spec?.kind));
+            if (!String(payload?.skill_id || '').startsWith('jh_數學1下_')) return false;
+            return Boolean((/^junior_kx_1down_2[12]_src\d{2}$/.test(operation)
+                && ['coordinate_plane', 'cartesian_canvas', 'coordinate_plane_multi_figure'].includes(spec?.kind))
+                || (/^junior_kx_1down_41_src(?:19|25)$/.test(operation) && spec?.kind === 'image'));
         }
 
         function isScopedManualPlot(payload) {

@@ -50,6 +50,7 @@ def keyboard_shortcut_groups(question: dict[str, Any]) -> list[str] | None:
         if parts and all(p.get("input_type") in {"select","multi_select"} for p in parts):return []
         if any(p.get("required_form") in {"junior_equivalent_ordered_ratio","junior_simplest_integer_ratio"} for p in parts):return ["junior_ratio"]
         if any(p.get("required_form")=="junior_proportional_equation" for p in parts):return ["junior_proportion"]
+        if any(str(p.get("required_form") or "").startswith("junior_inequality_") for p in parts):return ["junior_inequality"]
         if any(p.get("context_kind")=="date" for p in parts):return ["junior_context_date"]
         if any(p.get("context_kind")=="age" for p in parts):return ["junior_context_age"]
         if any(p.get("checker") in {"linear_solution_pairs_checker", "coordinate_pair_checker"} for p in parts):return ["junior_solution_pairs"]
