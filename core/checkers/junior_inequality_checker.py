@@ -9,7 +9,7 @@ def _normalize(s):
     raw=raw.replace("≤","<=").replace("≥",">=").replace("≦","<=").replace("≧",">=")
     pieces=re.split(r"(<=|>=|<|>)",raw)
     for i in range(0,len(pieces),2):
-        x=pieces[i].strip(); number=parse_exact_number(x,allow_repeating=False)
+        x=pieces[i].strip(); number=parse_exact_number(x,allow_repeating=True)
         if number is not None:pieces[i]=str(number)
         elif re.search(r"\d\s+\d",x):raise ValueError("ambiguous spacing")
     return "".join(pieces)

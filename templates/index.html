@@ -8066,6 +8066,7 @@ span[style*="粗細"],
             if (!area || !questionBlock || !answerBlock || !questionText) return;
             area.classList.remove('question-answer-inline');
             area.style.removeProperty('--question-inline-width');
+            if (/^junior_kx_1down_4[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) return;
             if (getComputedStyle(area).display !== 'grid') return;
             const visible = (node) => Boolean(node && node.offsetParent !== null);
             const media = document.getElementById('question-media-container');
@@ -10408,7 +10409,12 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.message || '題目已過期或已更新，請重新取得題目後再作答。';
                             // Not a student grading failure — avoid the incorrect/wrong style.
                             resultDisplay.className = 'stale-question';
-                            loadQuestion();
+                            if (/^junior_kx_1down_4[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
+                                // A worksheet embeds its question. A fresh page obtains a fresh UID;
+                                // the normal practice route requests a new question instead of resuming.
+                                if (CHAPTER_ASSESSMENT) window.location.reload();
+                                else { window.__practiceFirstLoadDone=true; loadQuestion(); }
+                            } else loadQuestion();
                             return;
                         }
 

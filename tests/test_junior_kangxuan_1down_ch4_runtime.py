@@ -83,3 +83,10 @@ def test_ch4_actual_flask_all_52_wrong_correct(monkeypatch):
                     res=client.post("/check_answer",json={"skill_id":skill,"question_uid":q["question_uid"],"answer":answers})
                     assert res.status_code==200,(op,res.get_data(as_text=True)[:400])
                     assert res.get_json()["correct"] is expect,(op,res.get_json())
+
+
+def test_junior_inequality_repeating_decimal_and_mixed_contract():
+    from core.checkers.junior_inequality_checker import check_junior_inequality
+    assert check_junior_inequality("x<=-1.(6)","x<=-5/3","solution")
+    assert not check_junior_inequality("x<=-1.6","x<=-5/3","solution")
+    assert not check_junior_inequality("x<-1.(6)","x<=-5/3","solution")
