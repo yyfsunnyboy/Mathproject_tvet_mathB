@@ -357,6 +357,31 @@ def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | No
             value = part.get("canonical_answer", part.get("expected_answer", values.get(key)))
             if value is None:
                 continue
+            if (skill_id.startswith("jh_數學1下_") and str(ctx.get("problem_type_id") or "").startswith("junior_kx_1down_22_src")
+                    and isinstance(value, dict) and value.get("drawing_type") == "line_graph"):
+                from fractions import Fraction
+                spec = value
+                try:
+                    raw = spec["expected_line"]["points"]
+                    pts = [tuple(Fraction(str(n)).limit_denominator(1000) for n in pair) for pair in raw]
+                    if len(pts)==2 and pts[0]!=pts[1]:
+                        (x1,y1),(x2,y2)=pts
+                        if x1==x2:
+                            shown=f"畫出通過 ({x1},0) 的鉛直線。"
+                        elif y1==y2:
+                            shown=f"畫出通過 (0,{y1}) 的水平線。"
+                        else:
+                            # Prefer grid intersections with integer coordinates where available.
+                            import math
+                            slope=(y2-y1)/(x2-x1);intercept=y1-slope*x1
+                            lattice=[(Fraction(x),slope*x+intercept) for x in range(math.ceil(min(x1,x2)),math.floor(max(x1,x2))+1) if (slope*x+intercept).denominator==1]
+                            chosen=(lattice[0],lattice[-1]) if len(lattice)>=2 else pts
+                            shown=f"通過 ({chosen[0][0]},{chosen[0][1]})、({chosen[1][0]},{chosen[1][1]}) 的直線。"
+                    else:shown="找出兩組解，描點後連成直線。"
+                except (KeyError,TypeError,ValueError,ZeroDivisionError):
+                    shown="找出兩組解，描點後連成直線。"
+                items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
+                continue
             shown = (_u05_reflection_expression(ctx, part, value)
                      or _u04_sine_form_display(ctx, part, value)
                      or _list_answer_display(ctx, part, value)

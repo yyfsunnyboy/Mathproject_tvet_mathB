@@ -1339,6 +1339,18 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學1下" and section=="2-2":
         from core.junior_kangxuan_1down_source_layout import repair_22_layout
         repair_22_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="3-1":
+        from core.junior_kangxuan_1down_source_layout import repair_31_layout
+        repair_31_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="3-2":
+        from core.junior_kangxuan_1down_source_layout import repair_32_layout
+        repair_32_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="4-1":
+        from core.junior_kangxuan_1down_source_layout import repair_41_layout
+        repair_41_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="4-2":
+        from core.junior_kangxuan_1down_source_layout import repair_42_layout
+        repair_42_layout(docx,pdf,parents)
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
@@ -1386,7 +1398,7 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
                             r=fitz.Rect(bbox)
                             if not r.is_empty and doc[page_no-1].rect.contains(r):
                                 existing=parent.setdefault("vector_figure_candidates",[])
-                                if not any(f["pdf_page"]==page_no and (fitz.Rect(f["crop_bbox"]).intersects(r) or f.get("kind") in ("illustrated_numberline_source_region","labeled_geometry_source_region")) for f in existing):
+                                if not any(f["pdf_page"]==page_no and (fitz.Rect(f["crop_bbox"]).intersects(r) or f.get("kind") in ("illustrated_numberline_source_region","labeled_geometry_source_region","source_sweetness_scale")) for f in existing):
                                     existing.append({"pdf_page":page_no,"crop_bbox":list(r),"verified":False,"kind":"v3_required_source_visual"})
                             else:parent["required_visual_unresolved"]=True
                     elif not parent.get("vector_figure_candidates"):parent["required_visual_unresolved"]=True

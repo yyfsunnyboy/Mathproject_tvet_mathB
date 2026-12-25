@@ -3877,6 +3877,13 @@ def practice(skill_id):
 
     original_row = next((row for row in textbook_rows if row.id == selected_math2_original), None)
     practice_crumbs = skill_breadcrumbs(skill_id, skill_ch_name, original_row)
+    junior_coordinate_study_urls = []
+    if skill_id == "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation":
+        from core.junior_kangxuan_11_runtime import card_catalog
+        for anchor, slot in card_catalog(skill_id).items():
+            if slot.get("skill_id") == skill_id and not slot.get("graded") and slot.get("operation") in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}:
+                junior_coordinate_study_urls.append(dict(label="坐標作圖練習" + (" 1" if slot["operation"].endswith("06") else " 2"),
+                    url=url_for("practice.practice", skill_id=skill_id, component_id=anchor)))
     math4a_u01_self_study_url = None
     if skill_id == "gh_ThreePerpendicularsTheorem":
         from core.math4a_u01_candidate_runtime import catalog as math4a_u01_catalog
@@ -3928,6 +3935,7 @@ def practice(skill_id):
                 "url": url_for("practice.practice", skill_id=skill_id, component_id=f"src_{sid}"),
             })
     return render_template('index.html',
+                           junior_coordinate_study_urls=junior_coordinate_study_urls,
                            elective_a1_u02_self_study_urls=elective_a1_u02_self_study_urls,
                            elective_a1_u06_self_study_urls=elective_a1_u06_self_study_urls,
                            elective_a2_u04_self_study_urls=elective_a2_u04_self_study_urls,
@@ -4409,7 +4417,14 @@ def _generated_skill_assessment_response(skill_id, generated):
     if skill_id.startswith("jh_") and generated.get("source_anchor_id"):
         from core.junior_kangxuan_11_runtime import card_catalog
         slot = card_catalog(skill_id).get(generated["source_anchor_id"]) or {}
-        if slot.get("graded") and slot.get("skill_id") == skill_id and slot.get("operation") == generated.get("problem_type_id"):
+        drawing_study = (slot.get("graded") is False and generated.get("graded") is False
+                         and generated.get("check_mode") == "ungraded_self_study" and slot.get("operation") in
+                         {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"})
+        if (slot.get("graded") or drawing_study) and slot.get("skill_id") == skill_id and slot.get("operation") == generated.get("problem_type_id"):
+            if drawing_study:
+                data.update(graded=False, check_mode="ungraded_self_study", records_skill_mastery=False,
+                            junior_reviewed_reference_only=True, variation_available=True,
+                            reference_solution=generated.get("reference_solution") or [])
             # The trusted catalog determines ownership. Without skill_id the
             # student payload cannot select the correct per-question keyboard.
             data["skill_id"] = skill_id
@@ -5003,6 +5018,16 @@ def next_question():
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
     requested_original = request.args.get("textbook_example_id", type=int)
+    if requested_component_id and skill_id == "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation":
+        from core.junior_kangxuan_11_runtime import card_catalog, variant
+        slot = card_catalog(skill_id).get(requested_component_id) or {}
+        if slot.get("skill_id") == skill_id and slot.get("graded") is False and slot.get("operation") in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}:
+            try:
+                generated = variant(slot, random.randrange(1_000_000_000), allow_drawing_study=True)
+                visible = _generated_skill_assessment_response(skill_id, generated)
+                return visible if visible is not None else _question_delivery_failure_response(skill_id, 0)
+            except (ValueError, RuntimeError, LookupError, TypeError):
+                return _question_delivery_failure_response(skill_id, 0)
     if requested_original and skill_id.startswith("jh_") and not is_guest_demo():
         from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
         from models import TextbookExample
@@ -6684,6 +6709,12 @@ def check_answer():
             if isinstance(current.get("reference_image"), str) and current["reference_image"].startswith("data:image/png;base64,"):
                 payload["reference_image"] = current["reference_image"]
             return jsonify(payload)
+    if check_mode == UNGRADED_SELF_STUDY_MODE and current.get("problem_type_id") in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}:
+        from core.junior_kangxuan_11_runtime import is_coordinate_drawing_study
+        if is_coordinate_drawing_study(current):
+            return jsonify(correct=None, graded=False, check_mode=check_mode,
+                           result="本題為坐標作圖練習，不自動評分，也不計入答題紀錄。",
+                           reference_solution=current.get("reference_solution") or [] if body.get("reference_only") is True else [])
     if check_mode == UNGRADED_SELF_STUDY_MODE:
         # Nothing reliable to grade against: no verdict, no attempt record (emits before any progress / mistake bookkeeping).
         reference_steps: list[str] = []

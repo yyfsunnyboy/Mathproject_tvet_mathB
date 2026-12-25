@@ -196,3 +196,12 @@ def test_b4_irregular_x_spacing_does_not_break_closed_polygon():
             [step[0] for step in path] == ["M"] + ["L"] * n and path[0][1:] == path[-1][1:]
             for path in result["paths"]
         )
+
+def test_junior_point_only_canvas_actual_js_render():
+    from core.junior_kangxuan_1down_21_candidate import generate
+    for order in (9,10):
+        for seed in range(4):
+            spec=generate(order,seed)["visual_spec"]
+            captured=_capture_fill_texts(spec)
+            assert captured["ok"],(order,seed)
+            assert all(p["label"] in captured["texts"] for p in spec["points"]),(order,seed,captured["texts"])

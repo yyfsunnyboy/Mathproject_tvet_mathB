@@ -1875,7 +1875,7 @@
         });
 
         candidates.forEach((inp) => {
-            const hiddenByPage = inp.style.display === 'none' || inp.disabled;
+            const hiddenByPage = inp.type === 'hidden' || inp.style.display === 'none' || inp.disabled;
             if (hiddenByPage) {
                 unmountMathField(inp);
                 unmountYesNoButtons(inp);

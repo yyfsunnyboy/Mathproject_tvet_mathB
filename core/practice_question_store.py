@@ -655,6 +655,10 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         worked = b1_worked_solution({**data, "skill_id": stored["skill_id"]})
         if worked:
             stored["worked_solution"] = worked
+    if stored.get("problem_type_id") in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}:
+        from core.junior_kangxuan_11_runtime import is_coordinate_drawing_study
+        if is_coordinate_drawing_study(stored) and isinstance(data.get("reference_solution"), list):
+            stored["reference_solution"] = [str(line)[:1000] for line in data["reference_solution"][:12]]
     if data.get("chapter_assessment") is True:
         stored["chapter_assessment"] = True
         stored["chapter_historical"] = data.get("chapter_historical") is True

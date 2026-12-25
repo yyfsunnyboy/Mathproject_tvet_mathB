@@ -138,6 +138,13 @@ def _check_drawing_part(student_answer: Any, part: dict[str, Any], context: dict
     from core.checkers.free_response_drawing_checker import check_drawing_answer
 
     composite, strokes = _drawing_images(student_answer)
+    # Exact scope: only the verified Kangxuan 1-down 2-2 line-graph part canvas.
+    # Other curricular drawing graders retain their existing independent path.
+    if (str(context.get("skill_id") or "").startswith("jh_數學1下_")
+            and str(context.get("problem_type_id") or "").startswith("junior_kx_1down_22_src")
+            and (part.get("expected_drawing_spec") or {}).get("drawing_type") == "line_graph"):
+        from core.checkers.junior_coordinate_line_stroke_checker import grade_line_strokes
+        return grade_line_strokes(strokes, part["expected_drawing_spec"])
     result = check_drawing_answer(
         image_data_url=composite or None,
         question_text=str(part.get("prompt") or part.get("label") or ""),

@@ -173,7 +173,7 @@
                         ...(visualSpec.diagram_role === 'signed_angle_pair' ? {color: line.color, style: line.style} : {})
                     });
                 });
-            } else {
+            } else if (visualSpec.diagram_role !== 'junior_coordinate_practice_pair') {
                 const endpoints = points.filter(function (point) {
                     return point.label !== 'O';
                 });
@@ -212,6 +212,10 @@
                 panelSpec.render_explicit_line_styles = true;
                 panelSpec.show_cartesian_axes = false;
                 panelSpec.arrows = Array.isArray(fig.arrows) ? fig.arrows : [];
+            }
+            if (visualSpec.diagram_role === 'junior_coordinate_practice_pair' && fixedRange) {
+                panelSpec.point_only_question = fig.point_only_question === true;
+                panelSpec.blank_drawing_plane = fig.blank_drawing_plane === true;
             }
             if (fig.show_grid === false) {
                 panelSpec.show_grid = false;
@@ -821,12 +825,20 @@
             return false;
         }
         const scaleMode = normalized.scale_mode || resolveScaleMode(normalized);
+        // Labelled coordinate givens (seat maps, points to read) need no line.
+        // Only explicit authored point-only question specs, never infer that
+        // an answer-coordinate array is a displayable figure.
+        if (kind === 'coordinate_plane' && visualSpec.point_only_question === true) {
+            const pts = normalized.points;
+            return Array.isArray(pts) && pts.length > 0 && pts.every(p =>
+                Number.isFinite(p.x) && Number.isFinite(p.y) && typeof p.label === 'string');
+        }
         if (scaleMode === SCALE_MODE.CHART_INDEPENDENT_AXES && chartSpecIsRenderable(normalized)) {
             return true;
         }
         if (scaleMode === SCALE_MODE.CARTESIAN_EQUAL_UNITS && isMultiFigureSpec(normalized)) {
             const panels = buildMultiFigurePanels(normalized);
-            return (normalized.diagram_role === 'signed_angle_pair' ? panels.length === 2 : panels.length >= 6) && panels.every(function (panel) {
+            return (['signed_angle_pair', 'junior_coordinate_practice_pair'].includes(normalized.diagram_role) ? panels.length === 2 : panels.length >= 6) && panels.every(function (panel) {
                 return panelSpecIsRenderable(panel.spec);
             });
         }
@@ -848,7 +860,7 @@
         }
         if (isMultiFigureSpec(normalized)) {
             const panels = buildMultiFigurePanels(normalized);
-            return (normalized.diagram_role === 'signed_angle_pair' ? panels.length === 2 : panels.length >= 6) && panels.every(function (panel) {
+            return (['signed_angle_pair', 'junior_coordinate_practice_pair'].includes(normalized.diagram_role) ? panels.length === 2 : panels.length >= 6) && panels.every(function (panel) {
                 return panelSpecIsRenderable(panel.spec);
             });
         }
@@ -935,6 +947,13 @@
         const lines = []
             .concat(Array.isArray(panelSpec.lines) ? panelSpec.lines : [])
             .concat(Array.isArray(panelSpec.segments) ? panelSpec.segments : []);
+        if (panelSpec.point_only_question === true) {
+            return points.length > 0 && points.every(p => Number.isFinite(p.x) && Number.isFinite(p.y) && typeof p.label === 'string');
+        }
+        if (panelSpec.blank_drawing_plane === true) {
+            return points.length === 0 && lines.length === 0 && [panelSpec.x_range, panelSpec.y_range].every(r =>
+                Array.isArray(r) && r.length === 2 && r.every(Number.isFinite) && r[0] < r[1]);
+        }
         if (curvesAreDrawable(panelSpec.curves)) {
             return true;
         }
@@ -1413,7 +1432,7 @@
                 top: baseline === 'bottom' ? py - th : (baseline === 'middle' ? py - th / 2 : py),
                 bottom: baseline === 'bottom' ? py : (baseline === 'middle' ? py + th / 2 : py + th)
             };
-            const overlaps = labelsDrawn.some(function (prev) {
+            const overlaps = labelsDrawn.concat(opts.avoidPointBoxes || []).some(function (prev) {
                 return box.left < prev.right + 2 && box.right > prev.left - 2
                     && box.top < prev.bottom + 1 && box.bottom > prev.top - 1;
             });
@@ -1437,7 +1456,9 @@
             if (hasOrigin && Math.abs(value) < xStep * 1e-9) {
                 return; // Origin uses "O" instead of dual zeros.
             }
-            placeLabel(formatTickNumber(value), px, py + tickLen + 1, 'center', 'top');
+            if (!placeLabel(formatTickNumber(value), px, py + tickLen + 2, 'center', 'top') && opts.avoidPointBoxes) {
+                placeLabel(formatTickNumber(value), px, py - tickLen - 3, 'center', 'bottom');
+            }
         });
 
         yTicks.forEach(function (value) {
@@ -1450,7 +1471,9 @@
             if (hasOrigin && Math.abs(value) < yStep * 1e-9) {
                 return;
             }
-            placeLabel(formatTickNumber(value), px - tickLen - 2, py, 'right', 'middle');
+            if (!placeLabel(formatTickNumber(value), px - tickLen - 3, py, 'right', 'middle') && opts.avoidPointBoxes) {
+                placeLabel(formatTickNumber(value), px + tickLen + 3, py, 'left', 'middle');
+            }
         });
 
         if (hasOrigin) {
@@ -1786,8 +1809,9 @@
         const xTickStep = chooseNiceTickStep(xMax - xMin, plot.unitScaleX, width < 220 ? 22 : 28);
         const yTickStep = chooseNiceTickStep(yMax - yMin, plot.unitScaleY, width < 220 ? 20 : 26);
         // Minor grid follows major tick spacing when the plane is dense.
-        const xGridStep = showGrid ? (xTickStep >= 2 ? xTickStep : 1) : 0;
-        const yGridStep = showGrid ? (yTickStep >= 2 ? yTickStep : 1) : 0;
+        const unitQuestionGrid = visualSpec.point_only_question === true || visualSpec.blank_drawing_plane === true;
+        const xGridStep = showGrid ? (unitQuestionGrid ? 1 : (xTickStep >= 2 ? xTickStep : 1)) : 0;
+        const yGridStep = showGrid ? (unitQuestionGrid ? 1 : (yTickStep >= 2 ? yTickStep : 1)) : 0;
         if (xGridStep > 0) {
             enumerateTicks(xMin, xMax, xGridStep).forEach(function (value) {
                 context.beginPath();
@@ -1805,6 +1829,7 @@
             });
         }
 
+        const points = Array.isArray(visualSpec.points) ? visualSpec.points : [];
         let axisDecor = {labels: []};
         if (visualSpec.show_cartesian_axes !== false) {
             context.strokeStyle = applyFadedColor('#374151', opacity);
@@ -1832,6 +1857,10 @@
                 unitScaleX: plot.unitScaleX,
                 unitScaleY: plot.unitScaleY,
                 compact: width < 220,
+                avoidPointBoxes: visualSpec.point_only_question === true ? points.filter(p=>!p.label_only).map(p=>{
+                    const px=mapX(Number(Array.isArray(p)?p[0]:p.x)),py=mapY(Number(Array.isArray(p)?p[1]:p.y));
+                    return {left:px-5,right:px+5,top:py-5,bottom:py+5};
+                }) : undefined,
                 showTicks: showAxisTicks
             });
 
@@ -1852,7 +1881,6 @@
             .concat(primitives.filter(function (item) {
                 return item && item.type === 'line';
             }));
-        const points = Array.isArray(visualSpec.points) ? visualSpec.points : [];
         const lineColors = ['#1565c0', '#c2410c'];
         const circleColors = ['#0f766e', '#7c3aed', '#b45309'];
         lines.forEach(function (line, lineIndex) {
@@ -2038,6 +2066,16 @@
         drawArrows(context, mapX, mapY, visualSpec, points, clipBox, opacity);
 
         const hideUnlabeled = visualSpec.hide_unlabeled_points === true;
+        const pointLabelBoxes = (axisDecor.labels || []).slice();
+        if (visualSpec.point_only_question === true) {
+            points.forEach(point => {
+                const x=mapX(Number(Array.isArray(point)?point[0]:point.x));
+                const y=mapY(Number(Array.isArray(point)?point[1]:point.y));
+                if (Number.isFinite(x) && Number.isFinite(y) && !point.label_only) {
+                    pointLabelBoxes.push({left:x-4,right:x+4,top:y-4,bottom:y+4});
+                }
+            });
+        }
         points.forEach(function (point) {
             const xValue = Number(Array.isArray(point) ? point[0] : point.x);
             const yValue = Number(Array.isArray(point) ? point[1] : point.y);
@@ -2065,12 +2103,33 @@
                     // label even if a transport adapter drops per-point styling.
                     const isKangxuanCorner = visualSpec.kangxuan_33_geometry === true
                         && label === 'F' && !point.label_only;
+                    const juniorAxisOffset = visualSpec.point_only_question === true && visualSpec.show_cartesian_axes !== false
+                        ? (Math.abs(yValue) < 1e-9 ? [xValue < 0 ? -7 : 7, -9]
+                            : Math.abs(xValue) < 1e-9 ? [9, -4] : null) : null;
                     const offset = isKangxuanCorner ? [-9, 4]
-                        : Array.isArray(point.label_offset_px) && point.label_offset_px.length === 2
-                        && point.label_offset_px.every(Number.isFinite) ? point.label_offset_px : null;
-                    const preferLeft = offset ? offset[0] >= 0 : xValue >= 0;
+                        : juniorAxisOffset || (Array.isArray(point.label_offset_px) && point.label_offset_px.length === 2
+                        && point.label_offset_px.every(Number.isFinite) ? point.label_offset_px : null);
+                    let preferLeft = offset ? offset[0] >= 0 : xValue >= 0;
                     let px = mapX(xValue) + (offset ? offset[0] : (preferLeft ? 5 : -5));
                     let py = mapY(yValue) + (offset ? offset[1] : (yValue >= 0 ? 4 : -3));
+                    if (visualSpec.point_only_question === true && visualSpec.show_cartesian_axes !== false) {
+                        const used = pointLabelBoxes;
+                        const baseX=mapX(xValue), baseY=mapY(yValue);
+                        // Pick a measured label box, not merely a fixed
+                        // offset; avoid the actual tick/name labels at this
+                        // viewport and earlier point labels.
+                        const offsets=[[8,-7],[-8,-7],[8,19],[-8,19],[12,-14],[-12,-14],[12,23],[-12,23],[18,-9],[-18,-9],[18,20],[-18,20]];
+                        for (const [ox,oy] of offsets) {
+                            const align=ox>=0;
+                            const xx=align ? Math.min(Math.max(baseX+ox,clipBox.minX+2),clipBox.maxX-textWidth-2)
+                                : Math.max(Math.min(baseX+ox,clipBox.maxX-2),clipBox.minX+textWidth+2);
+                            const yy=Math.min(Math.max(baseY+oy,clipBox.minY+12),clipBox.maxY-2);
+                            const box={left:align?xx:xx-textWidth,right:align?xx+textWidth:xx,top:yy-13,bottom:yy};
+                            if (!used.some(o=>box.left<o.right+3 && box.right>o.left-3 && box.top<o.bottom+3 && box.bottom>o.top-3)) {
+                                preferLeft=align;px=xx;py=yy;used.push(box);break;
+                            }
+                        }
+                    }
                     // Keep labels inside the clipped plot so edge ticks/points stay readable.
                     if (preferLeft) {
                         px = Math.min(Math.max(px, clipBox.minX + 2), clipBox.maxX - textWidth - 2);
@@ -2117,7 +2176,9 @@
         const opts = normalizeOptions(options);
         const offsetX = Number.isFinite(opts.offsetX) ? opts.offsetX : 0;
         const offsetY = Number.isFinite(opts.offsetY) ? opts.offsetY : 0;
-        const grid = computeMultiFigureGrid(panels.length, width, height, opts.padding);
+        const grid = (visualSpec.diagram_role === 'junior_coordinate_practice_pair' && width < 500 && panels.length === 2)
+            ? {cells:[0,1].map(i => ({x:5,y:5+i*(height/2),width:width-10,height:height/2-10}))}
+            : computeMultiFigureGrid(panels.length, width, height, opts.padding);
         let bounds = null;
         panels.forEach(function (panel, index) {
             const cell = grid.cells[index];

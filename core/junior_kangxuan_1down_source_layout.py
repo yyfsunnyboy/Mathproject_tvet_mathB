@@ -163,3 +163,125 @@ def repair_22_layout(docx,pdf,parents):
     for n,scope in ((25,[184,186]),(26,[186,188]),(27,[188,190]),(28,[190,206]),(29,[206,213]),(30,[213,222])):
         d[n]["verified_word_assessment_range"]=scope
     return True
+
+
+_PAIR_31=("9237448adc183ecddad3637e9eea4ef7ff7146b777f0457f85de15375e435e8e", "3b6b0b37166d840bbfd85871a6386168e830943a62e91a572d80dc461a928b6c")
+
+
+def repair_31_layout(docx,pdf,parents):
+    if (sha256(docx.read_bytes()).hexdigest(),sha256(pdf.read_bytes()).hexdigest())!=_PAIR_31:return False
+    d={p["ordinal"]:p for p in parents}
+    if len(d)!=35 or d[9]["pdf_page"]!=8 or d[35]["kind"]!="challenge":raise ValueError("kx1down_31_parent_layout_changed")
+    def crop(n,bbox,kind):
+        p=d[n];p["vector_figure_candidates"]=[{"pdf_page":p["pdf_page"],"crop_bbox":list(bbox),"verified":False,"kind":kind}];p.pop("required_visual_unresolved",None)
+    crop(1,(437,101,548,273),"source_recipe_materials")
+    d[8]["student_stem"]="在下列各 □ 中填入適當的數值。\n(1) 8:18=4:□\n(2) 2:(-7)=(-12):□"
+    d[9]["student_stem"]="在下列各 □ 中填入適當的數值。\n(1) (-15):20=3:□\n(2) 3:7=□:(-14)"
+    # The printed map's graphical scale has a physical length of 2 cm per
+    # 100 km; preserve that source premise explicitly in the digital crop.
+    d[23]["student_stem"]="右圖是臺灣鐵道路線圖，比例尺表示地圖上 2 公分對應實際 100 公里。小妍用尺量得花蓮站到臺東站的距離約為 3 公分，則這兩站的實際距離約為多少公里？"
+    crop(23,(391,87,535,330),"source_rail_map_scale")
+    crop(30,(399,98,518,242),"source_sweetness_scale")
+    crop(35,(49,505,532,575),"explicit_dialogue_source_region")
+    return True
+
+
+_PAIR_32=("2d7c41ff20cf1e46f7e3d9b85ff2eb08f8de307a29d2c74cbbecbfead7e4cbd7", "69222df7190d295f16a151abeeba50007ea48f558d33ac52ee3d187e3a40ee5f")
+
+
+def repair_32_layout(docx,pdf,parents):
+    if (sha256(docx.read_bytes()).hexdigest(),sha256(pdf.read_bytes()).hexdigest())!=_PAIR_32:return False
+    d={p["ordinal"]:p for p in parents}
+    if len(d)!=30 or d[25]["pdf_page"]!=13 or d[30]["kind"]!="challenge":raise ValueError("kx1down_32_parent_layout_changed")
+    def crop(n,bbox,kind):
+        p=d[n];p["vector_figure_candidates"]=[{"pdf_page":p["pdf_page"],"crop_bbox":list(bbox),"verified":False,"kind":kind}];p.pop("required_visual_unresolved",None)
+    d[1]["student_stem"]="(1) 小俐記錄游泳池注水時間 x 分鐘與深度 y 公分的數據如表 1，判斷 y 與 x 是否成正比。\n(2) 某服飾店週年慶推出優惠活動，購買件數 x 件與總價 y 元的數據如表 2，判斷 y 與 x 是否成正比。"
+    d[2]["student_stem"]="(1) 小翊記錄蠟燭燃燒過程如表 1。設燃燒時間為 x 分鐘，蠟燭剩餘長度為 y 公分，判斷 y 與 x 是否成正比。\n(2) 承(1)，已知蠟燭原長度為 10 公分，蠟燭燒掉的長度為 z 公分，由表 2 判斷 z 與 x 是否成正比。"
+    d[4]["student_stem"]="\n".join(d[4]["student_stem"].splitlines()[:3])
+    d[10]["student_stem"]="(1) 若原子筆單價為 x 元，用 600 元可買的數量為 y 枝，其中 x 與 y 的關係如表 1，判斷 y 與 x 是否成反比。\n(2) 承(1)，若每買 20 枝原子筆加送 1 枝，此時 x 與 y 的關係如表 2，判斷 y 與 x 是否成反比。"
+    d[11]["student_stem"]="判斷下列各敘述中，y 與 x 是否成反比。\n(1) 彤彤每個月存 x 元，存了 y 個月可達成目標 1000 元，此時 x 與 y 的關係如表 1。\n(2) 一天 24 小時中，設晝長為 x 小時，夜長為 y 小時，此時 x 與 y 的關係如表 2。"
+    d[19]["student_stem"]="\n".join(d[19]["student_stem"].splitlines()[:4])
+    for n,b in ((1,(383,92,545,222)),(2,(397,431,543,565)),(10,(393,92,525,222)),(11,(404,440,542,568))):crop(n,b,"source_proportionality_table_pair")
+    crop(30,(98,519,526,590),"explicit_dialogue_source_region")
+    for n,b in ((25,[127,129]),(26,[129,135]),(27,[135,143]),(28,[143,149]),(29,[149,156]),(30,[156,166])):d[n]["verified_word_assessment_range"]=b
+    return True
+
+
+_PAIR_41=("49f21d65307efe0863b7078eb723cd50f72b49020ec659785c7f5fae7e7b62b9", "3379266aaa159aefc408475af9ddc736196633345c5ea1eb8bc9596e3938cc64")
+
+
+def repair_41_layout(docx,pdf,parents):
+    if (sha256(docx.read_bytes()).hexdigest(),sha256(pdf.read_bytes()).hexdigest())!=_PAIR_41:return False
+    d={p["ordinal"]:p for p in parents}
+    if len(d)!=25 or d[4]["pdf_page"]!=5 or d[25]["kind"]!="challenge":raise ValueError("kx1down_41_parent_layout_changed")
+    def crops(n,boxes,kind):
+        p=d[n];p["vector_figure_candidates"]=[{"pdf_page":p["pdf_page"],"crop_bbox":list(b),"verified":False,"kind":kind} for b in boxes];p.pop("required_visual_unresolved",None)
+    d[4]["student_stem"]="將下面的敘述改寫成不等式。\n(1) 3x 不超過 18\n(2) 4y−9 超過 36\n(3) 2x−3 不低於 40\n(4) 5x+3 未滿 23。"
+    d[7]["student_stem"]="下表為環境部空氣品質指標（AQI）所採用的等級對照表。\n(1) 若某日臺北市的空氣品質代表顏色是橘色，且當時的空氣品質指標值為 x，試以不等式表示 x 的範圍。\n(2) 若某日臺中市的空氣品質是對所有族群不健康，且當時的空氣品質指標值為 y，試以不等式表示 y 的範圍。"
+    crops(7,[(143,211,531,306)],"source_aqi_table")
+    d[8]["student_stem"]="右表為某商店美式咖啡的容量及咖啡因含量。小賢某日喝一杯該店的中杯美式咖啡，其咖啡因含量為 x 毫克，試以不等式表示 x 的範圍。"
+    crops(8,[(396,554,540,640)],"source_coffee_table")
+    d[9]["student_stem"]=r"下列各選項中，哪些是不等式 3x−7≤9 的解？ A −2；B 8；C \(5\frac{1}{3}\)。"
+    d[11]["student_stem"]="在數線上圖示下列各不等式的解。\n(1) x<1\n(2) x≥−2。"
+    crops(11,[],"source_text_only_drawing")
+    d[12]["student_stem"]=r"在數線上圖示下列各不等式的解。 (1) x>−3 (2) \(x\leq\frac{2}{3}\)。"
+    crops(12,[(172,145,339,170),(370,145,540,170)],"source_blank_numberline")
+    d[13]["student_stem"]="在數線上圖示不等式 −3<x≤2 的解。"
+    crops(13,[],"source_text_only_drawing")
+    d[14]["student_stem"]="在數線上圖示下列各不等式的解。\n(1) −4≤x≤1\n(2) 3>x>−2。"
+    crops(14,[(172,588,339,615),(370,588,540,615)],"source_blank_numberline")
+    d[16]["student_stem"]="「5x+6 至多 19 可列式為 5x+6≤19」這個說法是否正確？ □是 □否。"
+    d[18]["student_stem"]="「不等式 −4<x≤5 的正整數解共有 6 個」這個說法是否正確？ □是 □否。"
+    d[19]["student_stem"]="「不等式 −3≤x<2 的解可圖示為下圖」這個說法是否正確？ □是 □否。"
+    crops(19,[(432,577,540,600)],"source_given_inequality_graph")
+    crops(21,[(422,404,540,533)],"source_printing_price_poster")
+    d[23]["student_stem"]=r"下列各選項中，哪些是不等式 5x+16≥88 的解？ A 20；B \(14\frac{2}{5}\)；C −3.1。"
+    d[24]["student_stem"]=r"在數線上圖示下列各不等式的解。 (1) \(x\leq5\frac{1}{2}\) (2) \(-2\frac{1}{2}\leq x<2\)。"
+    crops(24,[(78,571,253,601),(313,571,492,601)],"source_blank_numberline")
+    crops(25,[(72,184,500,434)],"explicit_dialogue_source_region")
+    for n,r in ((1,[9,17]),(2,[17,23]),(3,[23,33])):d[n]["verified_word_pretest_range"]=r
+    for n,r in ((20,[131,143]),(21,[143,152]),(22,[152,159]),(23,[159,163]),(24,[163,168]),(25,[168,183])):d[n]["verified_word_assessment_range"]=r
+    return True
+
+
+_PAIR_42=("06fb2be1bd536ddbdd54ae1970100de2dcd4d8be87f7495bd929ec55a4724f69", "7c06000ea03e09560859570041b48e61280ae44cee9229f7acc9bbe867c8633c")
+
+
+def repair_42_layout(docx,pdf,parents):
+    if (sha256(docx.read_bytes()).hexdigest(),sha256(pdf.read_bytes()).hexdigest())!=_PAIR_42:return False
+    d={p["ordinal"]:p for p in parents}
+    if len(d)!=30 or d[4]["pdf_page"]!=5 or d[30]["kind"]!="challenge":raise ValueError("kx1down_42_parent_layout_changed")
+    def crop(n,b,kind):
+        p=d[n];p["vector_figure_candidates"]=[{"pdf_page":p["pdf_page"],"crop_bbox":list(b),"verified":False,"kind":kind}];p.pop("required_visual_unresolved",None)
+    d[1]["student_stem"]="在空格中填入正確的不等號。\n(1) 若 x+3<−9，則 x+3−3 □ −9−3。\n(2) 若 2x−7≥11，則 2x−7+7 □ 11+7。\n(3) 若 a>b，則 a−b □ b−b，可得 a−b □ 0。"
+    d[2]["student_stem"]=r"在空格中填入正確的不等號。 (1) 已知 \(\frac{1}{2}x<8\)，在不等號兩邊同乘以2，可得 x □ 16。 (2) 已知 3x>7，在不等號兩邊同除以3，可得 x □ \(\frac{7}{3}\)。 (3) 已知 \(\frac{1}{4}x+1\leq-2\)，則可得 \((\frac{1}{4}x+1)\times4\) □ (−2)×4。"
+    d[3]["student_stem"]=r"在空格中填入正確的不等號。 (1) 已知 −x>−6，在不等號兩邊同乘以(−1)，可得 x □ 6。 (2) 已知 −3x<8，在不等號兩邊同除以(−3)，可得 x □ \(-\frac{8}{3}\)。 (3) 已知 \(-\frac{1}{5}x+2\geq-3\)，則可得 \((-\frac{1}{5}x+2)\times(-5)\) □ (−3)×(−5)。"
+    d[4]["student_stem"]="解一元一次不等式 x−3<10。"
+    d[5]["student_stem"]="解下列各一元一次不等式。\n(1) x−11≤19\n(2) x+3≥8。"
+    d[6]["student_stem"]="解一元一次不等式 −2x>6。"
+    d[7]["student_stem"]=r"解下列各一元一次不等式。 (1) \(\frac{1}{2}x>-4\) (2) −5x≤7。"
+    d[8]["student_stem"]="解一元一次不等式 2x+4<6。"
+    d[9]["student_stem"]="解下列各一元一次不等式。\n(1) 4x−5≥11\n(2) −6−5x>−31。"
+    d[10]["student_stem"]="解一元一次不等式 4x+3>−x+8。"
+    d[11]["student_stem"]="解下列各一元一次不等式。\n(1) 7x−5<4x+1\n(2) −3x+1≥2x−4。"
+    d[12]["student_stem"]="解一元一次不等式 −4x−33≥3(2x−1)。"
+    d[13]["student_stem"]="解下列各一元一次不等式。\n(1) 3x−5≤−2(x−3)\n(2) 2(1−5x)<5−11x。"
+    d[14]["student_stem"]=r"解一元一次不等式 \(\frac{x-5}{3}\leq\frac{-x+5}{2}\)，並在數線上圖示其解。"
+    d[15]["student_stem"]=r"解一元一次不等式 \(\frac{x-2}{2}\leq\frac{3}{4}x\)，並在數線上圖示其解。"
+    for n in (14,15,27):d[n]["vector_figure_candidates"]=[];d[n].pop("required_visual_unresolved",None)
+    d[18]["student_stem"]="右圖為 90 度 F 的蛋糕價目表，因適逢週年慶，每片蛋糕的價錢均享有九折優惠。珊珊買了 1 片黑森林、2 片法式草莓後，想再買 1 片不同品項的蛋糕，且總花費不超過 245 元，則珊珊第 4 片蛋糕最多有幾種選擇？"
+    crop(18,(414,82,545,236),"source_cake_prices")
+    crop(19,(384,464,540,581),"source_lunch_prices")
+    crop(20,(440,69,545,191),"source_book_discount")
+    crop(21,(449,527,549,589),"source_drink_discount")
+    d[25]["student_stem"]="「不等式 −7x<42 的解為 x<−6」這個說法是否正確？ □是 □否。"
+    d[26]["student_stem"]="「不等式 2x−7≥4x−3 的解為 x≤−2」這個說法是否正確？ □是 □否。"
+    d[27]["student_stem"]=r"解下列各不等式，並在數線上圖示其解。 (1) 3x−2≥−5 (2) x+3>3x−5 (3) 11(4x+5)≤2(−x+16) (4) \(\frac{3x-5}{2}+1\leq\frac{2x-3}{3}+2\)。"
+    d[28]["student_stem"]="右圖是某飲料店週年慶的宣傳單，若小瑋想購買招牌特調與芒果冰沙共 8 杯，則他至少需訂多少杯芒果冰沙，才可以符合免費外送的條件？"
+    crop(28,(410,494,540,639),"source_drink_delivery_prices")
+    d[29]["student_stem"]="下圖是估測彈珠體積的過程。\n(1) 若一顆彈珠體積為 x 立方公分，根據步驟一、二的估測過程，求 x 的範圍為何？\n(2) 承(1)，根據步驟三的估測過程，求 x 的範圍為何？\n(3) 下列哪一個選項不可能是一顆彈珠的體積？ A 26；B 30；C 35；D 49。（單位：立方公分；1 毫升=1 立方公分。）"
+    crop(29,(79,130,528,257),"source_marble_displacement_steps")
+    d[30]["student_stem"]="以下是小翊和小妍解一元一次不等式 −2x≤5x+7 的過程。判斷他們的解法是否正確？若不正確，請標出開始發生錯誤的部分，並寫出正確的解法。"
+    crop(30,(113,494,490,625),"explicit_dialogue_source_region")
+    for n,r in ((27,[174,176]),(28,[176,185]),(29,[185,195]),(30,[195,204])):d[n]["verified_word_assessment_range"]=r
+    return True

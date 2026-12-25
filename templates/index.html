@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-kangxuan-question-shortcuts-20261225"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-kangxuan-drawing-hidden-20261225"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -1872,6 +1872,10 @@
             min-height: 500px;
         }
 
+        @media (max-width: 600px) {
+            #scratchpad-container.scratchpad-coordinate-pair .canvas-wrap { min-height: 680px; }
+            #scratchpad-container.scratchpad-coordinate-pair { min-height: 740px; }
+        }
         #scratchpad-container.scratchpad-polar-reading .canvas-wrap {
             min-height: 360px;
         }
@@ -2347,12 +2351,12 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-10-math2-mobile">
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
-    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=math2-signed-angle-hidpi-7"></script>
+    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=junior-coordinate-point-order-20261225"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
-    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=kangxuan-writable-33-visual"></script>
+    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-coordinate-mobile-unit-grid-20261225"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=answer-strip-13-m4a-batch3-labels"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-coordinate-integer-ticks-20261225"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
     <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=2"></script>
@@ -3738,6 +3742,9 @@ span[style*="粗細"],
                 {% if math2_original_links %}
                     {% include '_math2_classroom_original_links.html' %}
                 {% endif %}
+                {% for study in junior_coordinate_study_urls or [] %}
+                <div class="small mt-2"><a href="{{ study.url }}">{{ study.label }}（自學，不自動評分）</a></div>
+                {% endfor %}
                 {% if math4a_u01_self_study_url %}
                 <p class="math4a-u01-self-study">
                     <a id="math4a-u01-self-study-link" href="{{ math4a_u01_self_study_url }}">隨堂練習7：三視圖徒手作圖（自學，不自動評分）</a>
@@ -4131,7 +4138,7 @@ span[style*="粗細"],
             const layer = getScratchpadBackgroundLayer();
             if (layer) layer.resetQuestionBackground();
             const scratchpad = document.getElementById('scratchpad-container');
-            if (scratchpad) scratchpad.classList.remove('scratchpad-has-figures', 'scratchpad-polar-reading');
+            if (scratchpad) scratchpad.classList.remove('scratchpad-has-figures', 'scratchpad-polar-reading', 'scratchpad-coordinate-pair');
             const cw = currentGeometry.cssWidth || canvas.clientWidth || 300;
             const ch = currentGeometry.cssHeight || canvas.clientHeight || 200;
             if (layer && backgroundCtx) {
@@ -4241,7 +4248,7 @@ span[style*="粗細"],
                 || (isVerifiedElectiveA2U07Payload(payload) && Number(payload.textbook_example_id) === 2102659);
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
-                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload) || isJuniorKangxuan11WritableNumberLine(payload)
+                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload) || isJuniorKangxuan11WritableNumberLine(payload) || isJuniorKangxuan1downGeometry(payload)
                     || (isMath3AU03ScratchpadFigure(payload)
                         && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
                         && (payload.answer_contract?.parts || []).some(part => part.checker === 'angle_set_checker'))
@@ -4269,6 +4276,7 @@ span[style*="粗細"],
                 const scratchpad = document.getElementById('scratchpad-container');
                 if (scratchpad) {
                     scratchpad.classList.toggle('scratchpad-has-figures', !!isMulti);
+                    scratchpad.classList.toggle('scratchpad-coordinate-pair', bgInfo.visualSpec?.diagram_role === 'junior_coordinate_practice_pair');
                     scratchpad.style.display = '';
                 }
                 scheduleResizeCanvas();
@@ -7342,6 +7350,14 @@ span[style*="粗細"],
                 || (spec?.kind === 'diagram' && operation === 'junior_kx_33_src09'));
         }
 
+        function isJuniorKangxuan1downGeometry(payload) {
+            const operation = String(payload?.problem_type_id || '');
+            const spec = payload?.visual_spec;
+            return Boolean(/^junior_kx_1down_2[12]_src\d{2}$/.test(operation)
+                && String(payload?.skill_id || '').startsWith('jh_數學1下_')
+                && ['coordinate_plane', 'cartesian_canvas', 'coordinate_plane_multi_figure'].includes(spec?.kind));
+        }
+
         function isScopedManualPlot(payload) {
             return Boolean(isMath3AU05ManualPlot(payload) || isMath3AU07ManualPlot(payload) || isMath3AU08Manual(payload) || isMath3AU09Proof(payload));
         }
@@ -8540,6 +8556,11 @@ span[style*="粗細"],
                 submitBtn.removeAttribute("aria-disabled");
             }
 
+            if (cq.junior_reviewed_reference_only === true && cq.graded === false
+                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07'].includes(cq.problem_type_id)) {
+                answerInput.placeholder = '請在下方作圖，完成後查看參考解法';
+                answerInput.title = '本題不自動評分';
+            }
             if (isScopedManualPlot(cq)) {
                 answerInput.placeholder = isMath3AU09Proof(cq)
                     ? '\u8acb\u5728\u4e0b\u65b9\u624b\u5beb\u8b49\u660e\uff08\u4e0d\u81ea\u52d5\u8a55\u5206\uff09'
@@ -8929,7 +8950,11 @@ span[style*="粗細"],
                 && data.problem_type_id === 'pascal_triangle_handwriting';
             const electiveReferenceOnly = Boolean(data && (isVerifiedElectiveA1U01Payload(data) || isVerifiedElectiveA1U02Payload(data) || isVerifiedElectiveA1U03Payload(data) || isVerifiedElectiveA1U04Payload(data) || isVerifiedElectiveA1U05Payload(data) || isVerifiedElectiveA1U06Payload(data) || isVerifiedElectiveA2U01Payload(data) || isVerifiedElectiveA2U02Payload(data) || isVerifiedElectiveA2U03Payload(data) || isVerifiedElectiveA2U04Payload(data) || isVerifiedElectiveA2U05Payload(data) || isVerifiedElectiveA2U06Payload(data) || isVerifiedElectiveA2U07Payload(data))
                 && !data.fixed_textbook_practice && !pascal && !CHAPTER_ASSESSMENT);
-            if (!host || !data || (!data.fixed_textbook_practice && !pascal && !electiveReferenceOnly)) return;
+            const juniorCoordinateStudy = Boolean(data && data.junior_reviewed_reference_only === true
+                && data.graded === false && data.check_mode === 'ungraded_self_study'
+                && data.skill_id === 'jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation'
+                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07'].includes(data.problem_type_id));
+            if (!host || !data || (!data.fixed_textbook_practice && !pascal && !electiveReferenceOnly && !juniorCoordinateStudy)) return;
             const tag = document.createElement('div');
             tag.id = 'fixed-practice-tag';
             tag.style.cssText = electiveReferenceOnly
@@ -8940,7 +8965,7 @@ span[style*="粗細"],
             // Provenance stays in the payload and backend; do not add source labels or coaching steps.
             const simpleGradedDisplay = !selfStudy && /^(gh_|jh_)/.test(String(data.skill_id || ''));
             const sourceLabel = pascal ? '自學練習' : data.reviewed_practice_adaptation ? '📖 教材原題改編' : '📖 課本原題';
-            (electiveReferenceOnly || simpleGradedDisplay ? [] : [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']]).forEach(([text, bg]) => {
+            (electiveReferenceOnly || simpleGradedDisplay || juniorCoordinateStudy ? [] : [[sourceLabel, '#e4efe6'], [selfStudy ? '不自動評分' : '可自動判分', selfStudy ? '#fdf3d0' : '#dcecf8']]).forEach(([text, bg]) => {
                 const chip = document.createElement('span');
                 chip.textContent = text;
                 chip.style.cssText = `padding:1px 8px;border-radius:10px;background:${bg};`;
@@ -9300,7 +9325,7 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (isJuniorKangxuan11WritableNumberLine(data) || isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
+                    if (isJuniorKangxuan11WritableNumberLine(data) || isJuniorKangxuan1downGeometry(data) || isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
                         || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data) || isMath4AU04WritableGivenFigure(data) || isMath4AU05WritableGivenFigure(data) || isMath4AU06WritableGivenFigure(data) || isMath4AU07WritableGivenFigure(data) || isMath4AU08WritableGivenFigure(data) || isMath4AU10WritableGivenFigure(data) || isElectiveA1U01WritableGivenFigure(data) || isElectiveA1U02WritableGivenFigure(data) || isElectiveA1U03WritableGivenFigure(data) || isElectiveA1U04WritableGivenFigure(data) || isElectiveA1U05WritableGivenFigure(data) || isElectiveA1U06WritableGivenFigure(data) || isElectiveA2U01WritableGivenFigure(data) || isElectiveA2U02WritableGivenFigure(data) || isElectiveA2U03WritableGivenFigure(data) || isElectiveA2U04WritableGivenFigure(data) || isElectiveA2U05WritableGivenFigure(data) || isElectiveA2U06WritableGivenFigure(data) || isElectiveA2U07WritableGivenFigure(data)) {
@@ -10100,6 +10125,10 @@ span[style*="粗細"],
                     window.GeneralHighCompactStem.render(
                         questionText, source, isMultiPartQuestion(payload) && !isTableFillQuestion(payload), glueStemText,
                     );
+                    usedStructuredStem = true;
+                } else if (payload.skill_id?.startsWith('jh_數學1下_') && /^junior_kx_1down_2[12]_src/.test(payload.problem_type_id || '') && /\n/.test(questionMainText)) {
+                    questionText.style.whiteSpace = 'pre-wrap';
+                    questionText.textContent = questionMainText;
                     usedStructuredStem = true;
                 } else if (CHAPTER_ASSESSMENT?.grouped_statements ||
                     (CHAPTER_ASSESSMENT?.math2_layout && payload.component_id === 'src_2101276')) {

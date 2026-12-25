@@ -9,7 +9,9 @@ from flask import g, has_request_context
 
 _MODULES=("core.junior_kangxuan_1down_11_candidate",
           "core.junior_kangxuan_1down_12_candidate",
-          "core.junior_kangxuan_1down_13_candidate")
+          "core.junior_kangxuan_1down_13_candidate",
+          "core.junior_kangxuan_1down_21_candidate",
+          "core.junior_kangxuan_1down_22_candidate")
 
 
 def domains():

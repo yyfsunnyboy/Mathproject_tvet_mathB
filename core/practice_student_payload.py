@@ -1453,6 +1453,26 @@ def student_question_payload(
     out = _scrub({k: v for k, v in source.items() if k in PUBLIC_TOP_LEVEL and k not in _PROGRESS_KEYS})
     out.update({k: source[k] for k in _PROGRESS_KEYS if k in source})
     skill_id = str(source.get("skill_id") or "")
+    if skill_id.startswith("jh_數學1下_") and source.get("problem_type_id") in {
+        "junior_kx_1down_21_src25", "junior_kx_1down_22_src01", "junior_kx_1down_22_src02",
+        "junior_kx_1down_22_src16", "junior_kx_1down_22_src17", "junior_kx_1down_22_src18",
+        "junior_kx_1down_22_src19", "junior_kx_1down_22_src29",
+    } and isinstance(source.get("visual_spec"), dict):
+        notice = ("作圖請在下方第 (2) 圖完成；自動評分只檢查填答欄。" if source["problem_type_id"] == "junior_kx_1down_21_src25"
+                  else "作圖請在下方坐標格完成；自動評分只檢查填答欄。")
+        for stem_key in ("question_text", "new_question_text"):
+            if isinstance(out.get(stem_key), str) and out[stem_key].strip():
+                out[stem_key] += "\n" + notice
+    if skill_id.startswith("jh_數學1下_") and source.get("problem_type_id") in {
+        "junior_kx_1down_22_src03", "junior_kx_1down_22_src06", "junior_kx_1down_22_src07",
+    } and any(p.get("input_type")=="canvas" for p in (source.get("answer_contract") or {}).get("parts", [])):
+        for stem_key in ("question_text", "new_question_text"):
+            if isinstance(out.get(stem_key), str) and out[stem_key].strip():
+                out[stem_key] += "\n填答欄與作圖格都要完成，再按提交。"
+    if skill_id.startswith("jh_數學1下_") and source.get("problem_type_id") == "junior_kx_1down_22_src30":
+        for stem_key in ("question_text", "new_question_text"):
+            if isinstance(out.get(stem_key), str) and out[stem_key].strip():
+                out[stem_key] += "\n理由請寫在下方計算紙；自動評分只檢查填答欄。"
     if skill_id.startswith("gh_"):
         from core.general_high_practice_policy import _profiles
 

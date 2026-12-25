@@ -20,7 +20,7 @@ from core.question_image_assets import build_question_asset_dir
 
 MODES={"objective","mixed_objective_reference","reference_only"}
 STAGES={"basic","advanced","assessment"}
-TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation","factor_pair_list","prime_factorization","fixed_digit_string","reduced_fraction","comparison_chain","algebraic_expression","algebraic_shorthand","algebraic_simplified","equation_expression","matching_expression_set","solution_pairs_predicate"}
+TYPES={"number","boolean","relation","short_text","unordered_numeric_set","ordered_numeric_list","unordered_choice_set","scientific_notation","power_notation","fraction_notation","decimal_notation","factor_pair_list","prime_factorization","fixed_digit_string","reduced_fraction","comparison_chain","algebraic_expression","algebraic_shorthand","algebraic_simplified","equation_expression","matching_expression_set","solution_pairs_predicate","linear_inequality_expression","inequality_relation"}
 SKILL_TEST_TABLES=("progress","practice_attempts","student_problem_type_mastery","student_abilities","mistake_logs","questions")
 
 
@@ -82,6 +82,15 @@ def _algebraic_expression(value):
     return depth==0 and not re.search(r"(?:[+*/^.-]$|^[*/^]|[*/^]{2,})",value.strip())
 
 
+def _linear_inequality_expression(value):
+    # Structural source contract only: one or two real inequality operators,
+    # exactly one variable symbol across reviewed algebraic sides; no eval.
+    if not isinstance(value,str) or not 1<=len(value)<=200:return False
+    parts=re.split(r"(<=|>=|<|>|≤|≥)",value)
+    return (len(parts) in (3,5) and all(_algebraic_expression(x.strip()) for x in parts[::2])
+            and len(set(re.findall(r"[a-z]",value)))==1)
+
+
 def _solution_pairs_predicate(value):
     if not isinstance(value,dict) or set(value)!={"equation","count"}:return False
     eq=value["equation"];count=value["count"]
@@ -106,7 +115,8 @@ def _validate_fields(item):
         labels.add(label)
         notation_match=re.fullmatch(r"([0-9]+(?:\.[0-9]+)?)\*10\^([+-]?\d+)",value) if isinstance(value,str) else None
         valid=(_numeric(value) if kind=="number" else isinstance(value,bool) if kind=="boolean" else
-               value in ("<",">","=") if kind=="relation" else isinstance(value,str) and bool(value.strip()) if kind=="short_text" else
+               value in ("<",">","=") if kind=="relation" else
+               value in ("<",">","<=",">=","≤","≥") if kind=="inequality_relation" else isinstance(value,str) and bool(value.strip()) if kind=="short_text" else
                isinstance(value,list) and bool(value) and all(isinstance(v,str) and re.fullmatch(r"[A-Z]",v) for v in value) and len(set(value))==len(value) if kind=="unordered_choice_set" else
                bool(notation_match) and 1<=Fraction(notation_match[1])<10 if kind=="scientific_notation" else
                isinstance(value,str) and bool(re.fullmatch(r"(?:\d+|\(-\d+\))\^[1-9]\d*",value)) if kind=="power_notation" else
@@ -118,6 +128,7 @@ def _validate_fields(item):
                isinstance(value,str) and bool(re.fullmatch(r"[0-9]+",value)) if kind=="fixed_digit_string" else
                isinstance(value,str) and bool(re.fullmatch(r"-?\d+/[1-9]\d*",value)) and str(Fraction(value))==value if kind=="reduced_fraction" else
                _comparison_chain(value) if kind=="comparison_chain" else
+               _linear_inequality_expression(value) if kind=="linear_inequality_expression" else
                _algebraic_expression(value) if kind in ("algebraic_expression","algebraic_shorthand","algebraic_simplified") else
                isinstance(value,str) and value.count("=")==1 and all(_algebraic_expression(v) for v in value.split("=")) if kind=="equation_expression" else
                isinstance(value,list) and bool(value) and all(_algebraic_expression(v) for v in value) and len(set(value))==len(value) if kind=="matching_expression_set" else

@@ -17,7 +17,7 @@ def test_first_chapter_student_runtime(monkeypatch):
     from core.practice_type_mastery import get_skill_type_progress
     from core.b1_practice_stages import pick_stage
     assert "pytest_isolated" in str(app.config["SQLALCHEMY_DATABASE_URI"])
-    domains=down.domains(); assert len(domains)==3
+    domains=tuple(d for d in down.domains() if d.SCOPE[2].startswith("1 ")); assert len(domains)==3
     with app.app_context():
         user=User(username="kx1down_ch1_fixture",email="kx1down_ch1_fixture@example.org",role="student",password_hash="unused-fixture")
         db.session.add(user)

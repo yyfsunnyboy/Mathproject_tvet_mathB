@@ -239,8 +239,22 @@
         if (yMin <= 0 && yMax >= 0) line(bctx, 0, mapY(0), cssW, mapY(0));
         bctx.fillStyle = "#374151";
         bctx.font = "10px sans-serif";
+        if (part.canvas?.junior_coordinate_grid === true) {
+        // Label each integer on compact junior graphs, not just every other
+        // tick measured from an odd minimum. A student can locate -4 / +5
+        // directly rather than mistaking an unlabelled gridline.
+        const xStep = xMax-xMin <= 12 ? 1 : 2, yStep = yMax-yMin <= 12 ? 1 : 2;
+        for (let x = Math.ceil(xMin/xStep)*xStep; x <= Math.floor(xMax); x += xStep) {
+            if (x !== 0) bctx.fillText(String(x), Math.max(2, Math.min(cssW-15,mapX(x)-4)), Math.min(cssH-2,mapY(0)+12));
+        }
+        for (let y = Math.ceil(yMin/yStep)*yStep; y <= Math.floor(yMax); y += yStep) {
+            if (y !== 0 && mapY(y)>12 && mapY(y)<cssH-1) bctx.fillText(String(y), Math.max(2,mapX(0)+4), mapY(y)-2);
+        }
+        bctx.fillText("0", Math.max(2,mapX(0)-10), Math.min(cssH-2,mapY(0)+12));
+        } else {
         for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x += 2) { if (x !== 0) bctx.fillText(String(x), mapX(x) + 2, Math.min(cssH - 2, mapY(0) + 11)); }
         for (let y = Math.ceil(yMin); y <= Math.floor(yMax); y += 2) { if (y !== 0 && mapY(y) > 22) bctx.fillText(String(y), Math.max(2, mapX(0) + 3), mapY(y) - 2); }
+        }
         bctx.fillText("x", cssW - 10, Math.min(cssH - 3, mapY(0) - 3));
         bctx.fillText("y", Math.min(cssW - 8, mapX(0) + 4), 10);
 
@@ -312,6 +326,35 @@
         }
         const fieldKey = String(part.key || part.field_key || `part_${index + 1}`);
         const choices = Array.isArray(part.choices) ? part.choices : [];
+        if (part.input_type === "multi_select") {
+            // Native tap-friendly check boxes; one hidden field preserves the
+            // existing exact set checker and multipart answer serialization.
+            const wrap = document.createElement("div");
+            wrap.className = "multi-part-multi-select";
+            wrap.setAttribute("role", "group");
+            wrap.setAttribute("aria-label", part.label || "可複選");
+            wrap.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;";
+            const hidden = document.createElement("input");
+            hidden.type = "hidden"; hidden.id = `multi-part-input-${fieldKey}`;
+            hidden.className = "multi-part-input"; hidden.dataset.fieldKey = fieldKey;
+            hidden.dataset.partIndex = String(index); hidden.dataset.answerOrder = String(part.answer_order == null ? index : part.answer_order);
+            const checks = [];
+            choices.forEach(item => {
+                const obj = item && typeof item === "object";
+                const value = String(obj ? (item.value ?? item.label ?? item.text ?? "") : item);
+                const label = document.createElement("label");
+                label.style.cssText = "display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:3px 7px;border:1px solid #aebcb0;border-radius:6px;cursor:pointer;text-align:left;";
+                const checkbox = document.createElement("input"); checkbox.type = "checkbox"; checkbox.value = value;
+                checkbox.style.cssText = "width:18px;height:18px;accent-color:#3f6b48;";
+                const caption = document.createElement("span"); caption.textContent = obj ? `${value} ${item.text ?? item.value ?? ""}`.trim() : value;
+                label.append(checkbox, caption); wrap.appendChild(label); checks.push(checkbox);
+                checkbox.addEventListener("change", () => {
+                    hidden.value = checks.filter(c => c.checked).map(c => c.value).join(",");
+                    hidden.dispatchEvent(new Event("input", {bubbles:true}));
+                });
+            });
+            wrap.appendChild(hidden); return wrap;
+        }
         const useSelect = part.input_type === "select" || choices.length > 0
             || /^fig\d+$/i.test(fieldKey) || /^cmp\d+$/i.test(fieldKey);
         let input;

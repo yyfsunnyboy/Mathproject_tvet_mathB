@@ -311,13 +311,15 @@ def verified_kx14_multiselect(current):
             and current.get("answer_type") == "multi_choice")
 
 
-def variant(slot,seed):
+def variant(slot,seed,*,allow_drawing_study=False):
     from core.gencode.registered_operation_dispatch import dispatch_registered_operation
     from core.junior_kangxuan_12_candidate import DOMAIN_KEY as second_domain_key, SKILLS as second_skills
 
     skill=slot["skill_id"]
     current=card_catalog(skill).get(slot["source_anchor_id"])
-    if current != slot or not slot["graded"]:
+    drawing_study = (allow_drawing_study and not slot["graded"] and slot.get("operation") in
+                     {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"})
+    if current != slot or (not slot["graded"] and not drawing_study):
         raise ValueError("junior_source_binding_unavailable")
     from core.junior_kangxuan_13_candidate import DOMAIN_KEY as third_domain_key, SKILLS as third_skills
     from core.junior_kangxuan_14_candidate import DOMAIN_KEY as fourth_domain_key, SKILLS as fourth_skills
@@ -339,7 +341,23 @@ def variant(slot,seed):
     _,generated=dispatch_registered_operation(selected_domain,slot["operation"],seed=seed)
     if generated.get("component_id")!=slot["source_anchor_id"] or generated.get("problem_type_id")!=slot["operation"]:
         raise ValueError("junior_variant_identity_mismatch")
+    if drawing_study:
+        if generated.get("graded") is not False or generated.get("answer_type") != "drawing":
+            raise ValueError("junior_drawing_study_contract_mismatch")
+        generated.update(check_mode="ungraded_self_study", records_skill_mastery=False,
+                         junior_reviewed_reference_only=True)
     return dict(generated,textbook_example_id=slot["textbook_example_id"],source_anchor_id=slot["source_anchor_id"])
+
+
+def is_coordinate_drawing_study(question):
+    if (question.get("skill_id") != "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+            or question.get("problem_type_id") not in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}
+            or question.get("check_mode") != "ungraded_self_study"):
+        return False
+    slot = card_catalog(question["skill_id"]).get(question.get("component_id")) or {}
+    return (slot.get("graded") is False and slot.get("skill_id") == question["skill_id"]
+            and slot.get("operation") == question["problem_type_id"]
+            and slot.get("textbook_example_id") == question.get("textbook_example_id"))
 
 
 def stages_for_card_variant(skill,operation,seed):
