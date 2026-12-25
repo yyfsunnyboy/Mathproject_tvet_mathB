@@ -151,6 +151,8 @@ def extract_word_markers(docx: Path) -> list[dict]:
     # Only accept source-derived exact Chinese prefixes rather than page-specific
     # coordinates or numerical guesses.
     children=list(root.find("w:body",ns))
+    from core.junior_kangxuan_1down_ch56_layout import recover_verified_caption_markers
+    recover_verified_caption_markers(docx,children,markers)
     for index,marker in enumerate(markers):
         if marker["kind"]!="in_class_practice":continue
         boundary=markers[index+1]["body_index"] if index+1<len(markers) else len(children)
@@ -979,7 +981,7 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict], *, incl
         if heading is not None:check_rows=check_rows[heading+1:]
         current=None
         for row in check_rows:
-            number=re.match(r"^(\d+)\.?\s*[「『]",normalize(row["text"]))
+            number=re.match(r"^(\d+)\.?\s*(?:[「『]|承上題)",normalize(row["text"]))
             if number:
                 current=[int(number[1]),[]];concept_groups.append(current)
             if current is not None:current[1].append(row)
@@ -1351,6 +1353,12 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學1下" and section=="4-2":
         from core.junior_kangxuan_1down_source_layout import repair_42_layout
         repair_42_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="5-1":
+        from core.junior_kangxuan_1down_ch56_layout import repair_51_layout
+        repair_51_layout(docx,pdf,parents)
+    if volume=="數學1下" and section=="6-1":
+        from core.junior_kangxuan_1down_ch56_layout import repair_61_layout
+        repair_61_layout(docx,pdf,parents)
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)

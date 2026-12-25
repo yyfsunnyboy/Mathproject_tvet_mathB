@@ -311,14 +311,23 @@ def verified_kx14_multiselect(current):
             and current.get("answer_type") == "multi_choice")
 
 
+_GENERATED_DRAWING_STUDIES={
+    "junior_kx_1down_21_src06":("jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation","坐標作圖練習 1"),
+    "junior_kx_1down_21_src07":("jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation","坐標作圖練習 2"),
+    "junior_kx_1down_51_src09":("jh_數學1下_GroupedFrequencyDistributionAndCharts","直方圖作圖練習"),
+    "junior_kx_1down_51_src12":("jh_數學1下_GroupedFrequencyDistributionAndCharts","次數分配折線圖作圖練習"),
+}
+def drawing_study_label(skill,operation):
+    entry=_GENERATED_DRAWING_STUDIES.get(operation)
+    return entry[1] if entry and entry[0]==skill else None
+
 def variant(slot,seed,*,allow_drawing_study=False):
     from core.gencode.registered_operation_dispatch import dispatch_registered_operation
     from core.junior_kangxuan_12_candidate import DOMAIN_KEY as second_domain_key, SKILLS as second_skills
 
     skill=slot["skill_id"]
     current=card_catalog(skill).get(slot["source_anchor_id"])
-    drawing_study = (allow_drawing_study and not slot["graded"] and slot.get("operation") in
-                     {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"})
+    drawing_study = (allow_drawing_study and not slot["graded"] and drawing_study_label(skill,slot.get("operation")))
     if current != slot or (not slot["graded"] and not drawing_study):
         raise ValueError("junior_source_binding_unavailable")
     from core.junior_kangxuan_13_candidate import DOMAIN_KEY as third_domain_key, SKILLS as third_skills
@@ -350,8 +359,7 @@ def variant(slot,seed,*,allow_drawing_study=False):
 
 
 def is_coordinate_drawing_study(question):
-    if (question.get("skill_id") != "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
-            or question.get("problem_type_id") not in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}
+    if (not drawing_study_label(question.get("skill_id"),question.get("problem_type_id"))
             or question.get("check_mode") != "ungraded_self_study"):
         return False
     slot = card_catalog(question["skill_id"]).get(question.get("component_id")) or {}

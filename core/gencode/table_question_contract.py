@@ -193,7 +193,10 @@ def normalize_table_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
         field_key = str(blank.get("field_key") or part.get("key") or f"field_{index + 1}").strip()
         existing_label = str(blank.get("label") or "").strip()
         part_label = str(part.get("label") or part.get("key") or "").strip()
-        if _is_student_facing_label(existing_label):
+        if (out.get("problem_type_id") == "junior_kx_1down_51_src07"
+                and str(out.get("skill_id") or "").startswith("jh_數學1下_") and existing_label):
+            student_label = existing_label
+        elif _is_student_facing_label(existing_label):
             student_label = existing_label
         elif _is_student_facing_label(part_label):
             student_label = part_label

@@ -1008,6 +1008,17 @@
             vertical-align: middle;
             line-height: 1.35;
         }
+        #question-media-container table.junior-statistics-contingency th,
+        #question-media-container table.junior-statistics-contingency td {
+            padding: 5px 4px;
+            white-space: nowrap;
+        }
+        #question-media-container table.junior-statistics-contingency math-field.ml-variant-table {
+            width: 3.1rem;
+            min-width: 0;
+            min-height: 40px;
+            padding: 3px 4px;
+        }
         #question-media-container table.math-table-fill thead th,
         #question-media-container table.math-table-readonly thead th {
             background: #f1f5f9;
@@ -6456,6 +6467,9 @@ span[style*="粗細"],
 
             const table = document.createElement('table');
             table.className = 'math-table-fill';
+            const juniorContingency = String(payload?.problem_type_id || '') === 'junior_kx_1down_51_src07'
+                && String(payload?.skill_id || '').startsWith('jh_數學1下_');
+            if (juniorContingency) table.classList.add('junior-statistics-contingency');
 
             if (model.showCaption && model.title) {
                 const caption = document.createElement('caption');
@@ -6488,7 +6502,9 @@ span[style*="粗細"],
                         tdCell.className = 'table-fill-cell';
                         tdCell.dataset.fieldKey = String(spec.field_key || spec.label || '');
                         const colHeader = Array.isArray(model.headers) ? model.headers[colIdx] : '';
-                        tdCell.appendChild(renderBlankCellInput(spec, model.showBlankLabels, colHeader));
+                        const editor = renderBlankCellInput(spec, model.showBlankLabels, colHeader);
+                        if (juniorContingency) editor.querySelector('input')?.setAttribute('aria-label', spec.label);
+                        tdCell.appendChild(editor);
                     } else {
                         setReadonlyTableCellContent(tdCell, cell);
                     }
@@ -6512,6 +6528,25 @@ span[style*="粗細"],
 
             container.appendChild(table);
             addQuestionTableScroller(container, table);
+            // Kangxuan 5-1 contingency table: type directly in cells, then choose the largest category.
+            if (juniorContingency) {
+                const spec = model.blankCells.find(cell => cell.row === 3 && cell.col === 0 && cell.input_type === 'select');
+                const part = payload.answer_contract?.parts?.find(part => part.key === spec?.field_key);
+                if (spec && Array.isArray(part?.choices)) {
+                    const row = document.createElement('label');
+                    row.className = 'table-fill-fallback-row';
+                    row.textContent = part.label + ' ';
+                    const select = document.createElement('select');
+                    select.className = 'table-fill-input';
+                    select.style.width = 'auto';
+                    select.dataset.fieldKey = spec.field_key;
+                    select.setAttribute('aria-label', part.label);
+                    select.add(new Option('請選擇', ''));
+                    part.choices.forEach(option => select.add(new Option(option.text, option.value)));
+                    row.appendChild(select);
+                    container.appendChild(row);
+                }
+            }
             container.style.display = 'block';
             typesetTableFillMath(container);
         }
@@ -7357,7 +7392,8 @@ span[style*="粗細"],
             if (!String(payload?.skill_id || '').startsWith('jh_數學1下_')) return false;
             return Boolean((/^junior_kx_1down_2[12]_src\d{2}$/.test(operation)
                 && ['coordinate_plane', 'cartesian_canvas', 'coordinate_plane_multi_figure'].includes(spec?.kind))
-                || (/^junior_kx_1down_41_src(?:19|25)$/.test(operation) && spec?.kind === 'image'));
+                || (/^junior_kx_1down_41_src(?:19|25)$/.test(operation) && spec?.kind === 'image')
+                || (/^junior_kx_1down_51_src\d{2}$/.test(operation) && spec?.kind === 'image'));
         }
 
         function isScopedManualPlot(payload) {
@@ -7576,7 +7612,9 @@ span[style*="粗細"],
                 const canCorrectElectiveTable = isVerifiedElectiveA2U01Payload(currentQuestion);
                 const canCorrectKangxuan31Table = /^junior_kx_31_src(?:14|40)$/.test(String(currentQuestion?.problem_type_id || ''))
                     && String(currentQuestion?.skill_id || '').startsWith('jh_');
-                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable || canCorrectKangxuan31Table)
+                const canCorrectKangxuan51Table = String(currentQuestion?.problem_type_id || '') === 'junior_kx_1down_51_src07'
+                    && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_');
+                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable || canCorrectKangxuan31Table || canCorrectKangxuan51Table)
                     || row.correct === true;
                 input.classList.remove('table-fill-correct', 'table-fill-incorrect', 'table-fill-missing');
                 if (cell) {
@@ -8560,7 +8598,7 @@ span[style*="粗細"],
             }
 
             if (cq.junior_reviewed_reference_only === true && cq.graded === false
-                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07'].includes(cq.problem_type_id)) {
+                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07','junior_kx_1down_51_src09','junior_kx_1down_51_src12'].includes(cq.problem_type_id)) {
                 answerInput.placeholder = '請在下方作圖，完成後查看參考解法';
                 answerInput.title = '本題不自動評分';
             }
@@ -8955,8 +8993,8 @@ span[style*="粗細"],
                 && !data.fixed_textbook_practice && !pascal && !CHAPTER_ASSESSMENT);
             const juniorCoordinateStudy = Boolean(data && data.junior_reviewed_reference_only === true
                 && data.graded === false && data.check_mode === 'ungraded_self_study'
-                && data.skill_id === 'jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation'
-                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07'].includes(data.problem_type_id));
+                && ['jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation','jh_數學1下_GroupedFrequencyDistributionAndCharts'].includes(data.skill_id)
+                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07','junior_kx_1down_51_src09','junior_kx_1down_51_src12'].includes(data.problem_type_id));
             if (!host || !data || (!data.fixed_textbook_practice && !pascal && !electiveReferenceOnly && !juniorCoordinateStudy)) return;
             const tag = document.createElement('div');
             tag.id = 'fixed-practice-tag';
@@ -9014,7 +9052,7 @@ span[style*="粗細"],
                         const result = await response.json();
                         if (!currentQuestion || currentQuestion.question_uid !== uid) return;
                         if (response.ok && result.graded === false) {
-                            showUngradedResult(result, { showPlotReferenceImage: directReferencePlot || electiveReference });
+                            showUngradedResult(result, { showPlotReferenceImage: directReferencePlot || electiveReference || juniorReviewedReference });
                         } else {
                             resultDisplay.textContent = result.message || '目前無法載入參考解法，請重試。';
                         }
@@ -9153,7 +9191,7 @@ span[style*="粗細"],
             }
             if (showPlotReferenceImage && typeof data.reference_image === 'string'
                     && data.reference_image.length < 1500000
-                    && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)) {
+                    && (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image) || (currentQuestion?.junior_reviewed_reference_only === true && /^junior_kx_1down_51_src(?:09|12)$/.test(String(currentQuestion.problem_type_id || '')) && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)))) {
                 const image = document.createElement('img');
                 image.src = data.reference_image;
                 image.alt = '\u53c3\u8003\u5716\u5f62\uff08\u8acb\u81ea\u884c\u6bd4\u5c0d\uff09';
@@ -10428,7 +10466,9 @@ span[style*="粗細"],
                         const tableVerdict = Array.isArray(data.per_part_results) && isTableFillQuestion(currentQuestion);
                         if (tableVerdict) applyTableGradingResult(data.per_part_results);
                         const frequencyWorksheet = tableVerdict
-                            && getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction';
+                            && (getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction'
+                                || (String(currentQuestion?.problem_type_id || '') === 'junior_kx_1down_51_src07'
+                                    && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')));
                         if (isMath3AU08Partial(currentQuestion)) {
                             const title = Number(currentQuestion.textbook_example_id) === 2101629
                                 ? '\u9762\u7a4d\u6b63\u78ba\u3002' : '\u4fc2\u6578\u6b63\u78ba\u3002';
@@ -10456,6 +10496,15 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.result || (data.correct ? '正確！' : '錯誤');
                         }
                         resultDisplay.className = data.correct ? 'correct' : 'incorrect';
+                        if (data.correct && /^junior_kx_1down_51_src(?:06|35)$/.test(String(currentQuestion?.problem_type_id || ''))
+                            && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')
+                            && typeof data.reference_image === 'string' && data.reference_image.length < 500000
+                            && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)) {
+                            const label=document.createElement('p'); label.textContent='作圖參考（請自行對照，不計分）';
+                            const image=document.createElement('img'); image.alt='作圖參考'; image.src=data.reference_image;
+                            image.style.maxWidth='100%'; image.style.height='auto';
+                            resultDisplay.append(label,image);
+                        }
                         if (data.mistake_notebook_review_completed && data.mistake_notebook_message) {
                             const reviewNotice = document.createElement('div');
                             reviewNotice.className = 'correct';

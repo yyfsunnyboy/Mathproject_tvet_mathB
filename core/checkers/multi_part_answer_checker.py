@@ -183,6 +183,15 @@ def _check_part(
     if str(part.get("required_form") or "").startswith("junior_inequality_"):
         from core.checkers.junior_inequality_checker import check_junior_inequality
         return check_junior_inequality(student_answer,expected_answer,part["required_form"].removeprefix("junior_inequality_"),part.get("variable","x"))
+    if part.get("required_form") == "junior_statistics_percentage":
+        from core.checkers.math_input_normalization import parse_exact_number
+        import re
+        raw=str("" if student_answer is None else student_answer).strip().replace("％","%")
+        if raw.endswith("%"):raw=raw[:-1].strip()
+        if "%" in raw:return False
+        left=parse_exact_number(raw,allow_repeating=False)
+        right=parse_exact_number(expected_answer,allow_repeating=False)
+        return left is not None and right is not None and left==right
     if part.get("required_form") == "junior_proportional_equation":
         from core.checkers.junior_ratio_proportion_checker import check_proportional_equation
         return check_proportional_equation(student_answer, expected_answer)
