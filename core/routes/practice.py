@@ -6735,7 +6735,8 @@ def check_answer():
         from core.junior_kangxuan_11_runtime import is_coordinate_drawing_study
         if is_coordinate_drawing_study(current):
             reference=body.get("reference_only") is True
-            result=dict(correct=None,graded=False,check_mode=check_mode,result="本題為作圖練習，不自動評分，也不計入答題紀錄。",
+            coordinate_study = current.get("problem_type_id") in {"junior_kx_1down_21_src06", "junior_kx_1down_21_src07"}
+            result=dict(correct=None,graded=False,check_mode=check_mode,result="本題為坐標作圖練習，不自動評分，也不計入答題紀錄。" if coordinate_study else "本題為作圖練習，不自動評分，也不計入答題紀錄。",
                         reference_solution=(current.get("reference_solution") or []) if reference else [])
             ref=current.get("reference_image")
             if reference and isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):result["reference_image"]=ref
