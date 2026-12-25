@@ -3848,9 +3848,8 @@ def practice(skill_id):
         if skill_id.startswith("gh_") and not is_guest_demo() and not chapter_review
         else []
     )
-    if skill_id.startswith("jh_") and not is_guest_demo() and not chapter_review:
-        from core.junior_kangxuan_originals import junior_original_links
-        math2_original_links=junior_original_links(skill_id,textbook_rows)
+    # Junior-high students practice Gencode variants through the established staged route.
+    # Source originals remain available for teacher-side review; do not list them here.
     selected_math2_original = request.args.get("textbook_example_id", type=int) if math2_original_links else None
     from core.b1_practice_stages import is_staged_skill, pick_stage
 

@@ -97,6 +97,17 @@ def test_authenticated_student_2_1_chapter_and_readiness(monkeypatch):
         with client.session_transaction() as session:
             session["_user_id"]=uid
             session["_fresh"]=True
+        # Keep the source records and graded variants, but do not render the
+        # extra original-textbook list on the junior student practice page.
+        from core import junior_kangxuan_originals
+        monkeypatch.setattr(junior_kangxuan_originals, "junior_original_links",
+                            lambda skill, rows: [{"id": 21004, "label": "original-fixture"}])
+        skill_id=next(iter(c.SKILLS))
+        for params in ({}, {"classroom": "1"}, {"textbook_example_id": 21004}):
+            page=client.get("/practice/"+skill_id,query_string=params)
+            assert page.status_code==200
+            assert b'<details id="math2-classroom-originals"' not in page.data
+            assert b'data-textbook-original="21004"' not in page.data
         query={"volume":c.SCOPE[1],"chapter":c.SCOPE[2],"section":c.SCOPE[3]}
         for pos in range(1,8):
             response=client.get("/chapter-self-practice",query_string=dict(query,item=pos))
