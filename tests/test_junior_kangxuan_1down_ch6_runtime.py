@@ -70,6 +70,15 @@ def test_ch6_actual_flask_practice_24_and_pure_reference(monkeypatch):
             res=client.get("/chapter-self-practice",query_string={"volume":d.SCOPE[1],"chapter":d.SCOPE[2],"section":d.SCOPE[3],"item":pos})
             assert res.status_code==200,(n,res.status_code)
             q=get_current();assert q["problem_type_id"]==d.operation_id(n)
+            before_uid=q["question_uid"]
+            with client.session_transaction() as ses:before_seeds=dict(ses["junior_worksheet_seeds_6-1"])
+            # A real form POST followed by the 303 GET must yield an immediately gradable new UID.
+            res=client.post("/chapter-self-practice",query_string={"volume":d.SCOPE[1],"chapter":d.SCOPE[2],"section":d.SCOPE[3],"item":pos},data={"action":"regenerate"},follow_redirects=True)
+            assert res.status_code==200 and len(res.history)==1 and res.history[0].status_code==303
+            q=get_current();assert q["problem_type_id"]==d.operation_id(n) and q["question_uid"]!=before_uid
+            with client.session_transaction() as ses:
+                after_seeds=ses["junior_worksheet_seeds_6-1"]
+                assert all(after_seeds[k]==v for k,v in before_seeds.items() if k!=str(pos))
             if n in d.PURE:
                 assert q["check_mode"]=="ungraded_self_study"
                 res=client.post("/check_answer",json={"skill_id":d.skill_for(n),"question_uid":q["question_uid"],"answer":"","reference_only":True})

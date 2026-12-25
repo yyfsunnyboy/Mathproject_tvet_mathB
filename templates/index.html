@@ -8621,7 +8621,7 @@ span[style*="粗細"],
             }
 
             if (cq.junior_reviewed_reference_only === true && cq.graded === false
-                && (/^(?:junior_kx_1down_21_src0[67]|junior_kx_1down_51_src(?:09|12)|junior_kx_1down_61_src(?:03|07|16|17|18|19|20|22|23|31|34))$/.test(String(cq.problem_type_id || '')))) {
+                && cq.check_mode === 'ungraded_self_study' && drawingSurface) {
                 answerInput.placeholder = '請在下方作圖，完成後查看參考解法';
                 answerInput.title = '本題不自動評分';
             }
@@ -8966,7 +8966,12 @@ span[style*="粗細"],
             currentQuestion = snapshot;
             if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {
                 const reference = document.getElementById("chapter-assessment-reference");
-                if (reference) reference.style.display = currentQuestion?.graded === false ? "" : "none";
+                // Reviewed junior drawing questions already render their reference control in the question surface.
+                const hasReviewedJuniorReference = CHAPTER_ASSESSMENT?.junior_layout
+                    && currentQuestion?.junior_reviewed_reference_only === true
+                    && currentQuestion?.check_mode === 'ungraded_self_study'
+                    && String(currentQuestion?.skill_id || '').startsWith('jh_');
+                if (reference) reference.style.display = currentQuestion?.graded === false && !hasReviewedJuniorReference ? '' : 'none';
             }
             window.PracticeMathLive?.setQuestionKeyboardGroups(currentQuestion?.keyboard_groups);
             window.currentProblemTypeId = currentQuestion ? currentQuestion.problem_type_id : '';
@@ -10470,8 +10475,9 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.message || '題目已過期或已更新，請重新取得題目後再作答。';
                             // Not a student grading failure — avoid the incorrect/wrong style.
                             resultDisplay.className = 'stale-question';
-                            // Worksheet HTML embeds a question: issue a fresh page for expired chapter 3/4 UIDs.
-                            if (CHAPTER_ASSESSMENT && /^junior_kx_1down_[34][12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
+                            // A chapter worksheet embeds its question in the HTML. Fetching the same
+                            // stale embedded payload repeatedly cannot refresh an expired UID.
+                            if (CHAPTER_ASSESSMENT && /^junior_kx_1down_(?:3[12]|4[12]|51|61)_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
                                 window.location.reload();
                             } else if (/^junior_kx_1down_4[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
                                 window.__practiceFirstLoadDone=true; loadQuestion();
