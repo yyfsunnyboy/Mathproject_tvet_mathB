@@ -9835,6 +9835,10 @@ span[style*="粗細"],
         const MATH_THEN_PUNCT = /\$([^$\n]+)\$([，。、；：？！])?|\\\(([\s\S]+?)\\\)([，。、；：？！])?/g;
 
         function splitAtTopLevelEquals(body) {
+            // TeX environments (cases, arrays, aligned, matrices, etc.) are
+            // one syntactic math object. Splitting at an equation's = would
+            // detach the opening/closing environment and corrupt MathJax.
+            if (/\\(?:begin|end)\s*\{/.test(body)) return [body];
             const pieces = [];
             let depth = 0;
             let last = 0;

@@ -304,6 +304,8 @@ Stage 1 封板、Capability Promotion、正式 Publish 仍執行所有必要 Gat
     - 正常計算不要求學生固定格式。若題幹明確要求最簡分數、循環小數、指定精度或其他形式，仍依獨立 required-form／tolerance 契約，不能把格式要求取消來取得 PASS。
     - 共用數值正規化、checker 或輸入序列化修正，必須掃描影響面：單欄、多欄、表格、座標、解集合、算式與不等式／區間；分別驗正確等值和不等值，跨三學制跑既有回歸。QA 記錄 seed、題型／欄名、實際 MathLive／純文字送出的值、canonical、正誤結果，另列真實手寫 OCR 與未測項。任何正確等值被拒或錯值被接受皆為發布阻斷，修正後由獨立 QA 複驗再上線。
 
+16. **先以學生真正看到的畫面驗收，再上線（國中、普高、技高共同；2026-12-25）。** 使用指定測試學生帳號，在隔離站正常進入每個新增／修改 Skill 的基礎、進階、評量與章節自我評量；逐題型／component 至少一個實際變題，等待 MathJax 排版完成再檢查。題幹、雙式聯立、分式、矩陣、表格、圖形與小題位置須清楚完整；掃描 `mjx-merror`、`data-mjx-error`、未完成 TeX（如 Missing end、Missing brace）、被裁切圖形、文字重疊等，任何公式或必要資訊不可讀均為發布阻斷。不能以 Python/JSON、Flask 路由測試或生成器 PASS 替代實際瀏覽器驗收。以學生視角在手機 390×844、平板 1024×768 與桌機確認可讀，再做錯答／漏答→正答、動態鍵盤、手寫與 AI 助教、單題重抽；獨立 QA 記錄題型、版本、seed、裝置、實際畫面與結果。共用渲染器改動須跨三學制掃描同類公式，修正後重新實測。正式部署後再用測試帳號複驗，不讓使用者逐題簽核。
+
 ## 8. 依需求查閱的詳細契約
 
 - [Specification](./SOP_Gencode_AgentSkillV3_Specification.md) §2–§10：component、Domain、正式 Answer Type、Checker、Gate。

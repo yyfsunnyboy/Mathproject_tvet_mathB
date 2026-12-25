@@ -110,3 +110,48 @@ def test_stem_sanitizer_keeps_generator_text_without_inserted_breaks() -> None:
     assert sanitize_student_math_display_text(stem, break_multipart_items=False) == stem
     # Non-stem display text keeps its existing formatting contract.
     assert sanitize_student_math_display_text("(1) 3 (2) 5") == "(1) 3 \n(2) 5"
+
+
+# Actual frontend question renderer: equations inside a TeX environment are
+# not independent inline formulas and must remain in their original group.
+_CASES_HELPER = r"""
+const fs = require('fs');
+const html = fs.readFileSync(process.argv[1], 'utf8');
+const start = html.indexOf('        const MULTIPART_MARKER =');
+const end = html.indexOf('        function setQuestionDisplayText', start);
+const api = new Function('const currentQuestion = {skill_id:"jh_數學1下_SystemOfLinearEquationsInTwoVariables"}; const getSkillId = () => "";\n' + html.slice(start,end) + '\nreturn {glueStemText};')();
+process.stdout.write(JSON.stringify(JSON.parse(process.argv[2]).map(t => api.glueStemText(t))));
+"""
+
+
+def _glue(values):
+    return json.loads(subprocess.run([_node(), "-e", _CASES_HELPER, str(INDEX), json.dumps(values, ensure_ascii=False)], check=True, capture_output=True, text=True, encoding="utf-8").stdout)
+
+
+def test_math_environments_stay_atomic_in_student_stem():
+    cases = [r"\(\begin{cases}x+2y=6\\-3x+4y=12\end{cases}\)",
+             r"\(\begin{cases}\frac{x}{2}-\frac{y}{3}=3\\3x+4y=7\end{cases}\)",
+             r"\(\begin{aligned}a&=b+c\\c&=3d-4\end{aligned}\)",
+             r"$\begin{array}{cc}x=12&y=6\\z=8&w=-10\end{array}$"]
+    stems = ["解這個聯立方程式 " + c + " 的解？" for c in cases]
+    assert _glue(stems) == stems
+    ordinary = r"\(f(x)=1234567890+9876543210=1122334455\)"
+    assert "\u200b" in _glue([ordinary])[0]
+
+
+def test_every_kangxuan_1down_chapter1_cases_span_stays_atomic():
+    from core import junior_kangxuan_1down_12_candidate as domain
+    stems = []
+    for order in domain.OPERATIONS.values():
+        for seed in range(20):
+            q = domain.generate(order, seed)
+            stems.append(q["question_text"])
+            stems.extend(str(item["text"]) for item in (q.get("stem_structure") or {}).get("items", []) if isinstance(item, dict))
+    intended = []
+    for stem in stems:
+        intended.extend(re.findall(r"\\\(\\begin\{cases\}.*?\\end\{cases\}\\\)", stem, flags=re.S))
+    assert len(intended) >= 520
+    # Windows's command line is bounded; batch cases while testing every span.
+    for i in range(0, len(intended), 50):
+        batch = intended[i:i+50]
+        assert _glue(batch) == batch
