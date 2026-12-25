@@ -1833,10 +1833,14 @@ def _grade_chapter_practice(current, student_answer, reference_only):
                            result="答對了！" if correct else "請再確認勾選的所有選項。")
         verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
         okay = verdict.get("correct") is True
+        extra={}
+        if okay and current.get("problem_type_id")=="junior_kx_1down_51_src35" and current["skill_id"].startswith("jh_數學1下_"):
+            ref=current.get("reference_image")
+            if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):extra["reference_image"]=ref
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=[{k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
                                          for p in verdict.get("per_part_results") or []],
-                       result=verdict.get("result") or ("答對了！" if okay else "再試一次。"))
+                       result=verdict.get("result") or ("答對了！" if okay else "再試一次。"),**extra)
     general_question = current["skill_id"].startswith("gh_")
     if str(current.get("problem_type_id") or "").startswith("elective_a1_u02_") and current.get("graded") is False:
         from core.elective_a1_u02_candidate_runtime import is_verified_question as is_verified_elective_u02_chapter

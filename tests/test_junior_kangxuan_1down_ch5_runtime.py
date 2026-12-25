@@ -69,3 +69,18 @@ def test_ch5_actual_flask_practice_34_and_pure_reference(monkeypatch):
                     assert result["correct"] is expect,(op,result)
                     if n in (6,35):assert ("reference_image" in result) is expect
                     if n==7 and not expect:assert not result.get("correct_answer_feedback")
+
+        # Five actual chapter-assessment positions, no student progress writes.
+        target[0]=None
+        with app.app_context():before=PracticeAttempt.query.filter_by(student_id=int(uid)).count()
+        for pos,n in enumerate(range(35,40),1):
+            res=client.get("/chapter-self-practice",query_string={"volume":d.SCOPE[1],"chapter":d.SCOPE[2],"section":d.SCOPE[3],"item":pos})
+            assert res.status_code==200,(n,res.status_code)
+            q=get_current();assert q["problem_type_id"]==d.operation_id(n)
+            right=dict(q["correct_answer"]);wrong=dict(right);wrong[next(iter(wrong))]="wrong_value"
+            for answer,expect in ((wrong,False),(right,True)):
+                res=client.post("/check_answer",json={"skill_id":d.skill_for(n),"question_uid":q["question_uid"],"answer":answer})
+                assert res.status_code==200,(n,res.status_code)
+                result=res.get_json();assert result["correct"] is expect,(n,result)
+                if n==35:assert ("reference_image" in result) is expect
+        with app.app_context():assert PracticeAttempt.query.filter_by(student_id=int(uid)).count()==before
