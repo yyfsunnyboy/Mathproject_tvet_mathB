@@ -166,6 +166,12 @@ def _check_part(
     equivalence_type: str,
     part: dict[str, Any],
 ) -> bool:
+    if part.get("required_form") in {"junior_equivalent_ordered_ratio", "junior_simplest_integer_ratio"}:
+        from core.checkers.junior_ratio_proportion_checker import check_ratio
+        return check_ratio(student_answer, expected_answer, part["required_form"]=="junior_simplest_integer_ratio")
+    if part.get("required_form") == "junior_proportional_equation":
+        from core.checkers.junior_ratio_proportion_checker import check_proportional_equation
+        return check_proportional_equation(student_answer, expected_answer)
     if part.get("required_form") == "junior_word_equation":
         # A solved value (x=...) is not the requested formulation, even
         # when it has the same solution. Accept equivalent expressions on

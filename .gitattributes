@@ -196,3 +196,15 @@ static/js/multipart_field_renderer.js -text
 core/junior_kangxuan_1down_21_candidate.py -text
 core/junior_kangxuan_1down_22_candidate.py -text
 core/checkers/junior_coordinate_line_stroke_checker.py -text
+
+# 1-down chapter 3 independent QA exact artifact pins.
+core/domain/promoted/junior_kangxuan_1down_31_ratio_proportion/** -text
+core/domain/promoted/junior_kangxuan_1down_32_direct_inverse_proportion/** -text
+core/junior_kangxuan_1down_31_candidate.py -text
+core/junior_kangxuan_1down_32_candidate.py -text
+core/checkers/junior_ratio_proportion_checker.py -text
+core/checkers/multi_part_answer_checker.py -text
+core/junior_kangxuan_1down_runtime.py -text
+core/practice_keyboard_shortcuts.py -text
+static/js/mathlive_input.js -text
+core/gencode/answer_grading.py -text

@@ -382,6 +382,14 @@ def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | No
                     shown="找出兩組解，描點後連成直線。"
                 items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
                 continue
+            if (skill_id.startswith("jh_數學1下_") and str(ctx.get("problem_type_id") or "").startswith(("junior_kx_1down_31_src","junior_kx_1down_32_src"))
+                    and part.get("required_form")=="junior_proportional_equation" and isinstance(value,str)):
+                shown=value.replace("pi","π")
+                import re
+                shown=re.sub(r"(\d+|π)/(\d+)\*x",r"\1x/\2",shown)
+                shown=shown.replace("*","")
+                items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
+                continue
             shown = (_u05_reflection_expression(ctx, part, value)
                      or _u04_sine_form_display(ctx, part, value)
                      or _list_answer_display(ctx, part, value)

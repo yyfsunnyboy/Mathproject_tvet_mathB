@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='vendor/mathlive/mathlive-static.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/mathlive_drawer.css') }}?v=ml-drawer-8">
     <script defer src="{{ url_for('static', filename='vendor/mathlive/mathlive.min.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=ml-drawer-kangxuan-drawing-hidden-20261225"></script>
+    <script defer src="{{ url_for('static', filename='js/mathlive_input.js') }}?v=junior-ratio-proportion-20261225"></script>
     <script src="{{ url_for('static', filename='js/general_high_compact_stem.js') }}?v=2"></script>
     <script src="{{ url_for('static', filename='js/vocational_stem_layout.js') }}?v=1"></script>
     {% if chapter_assessment and chapter_assessment.math2_layout %}
@@ -9431,6 +9431,12 @@ span[style*="粗細"],
                     // Multipart / choice UI hides #answer-input; drawing UI disables it.
                     // Re-apply after the generic enable above so the formal contract wins.
                     applyMultiPartUiContract(data);
+                    // Junior proportional equations should open in math mode even if a
+                    // preceding choice/ratio exercise used plain input.
+                    if (/^junior_kx_1down_3[12]_src\d{2}$/.test(String(data.problem_type_id || ''))
+                        && data.answer_contract?.parts?.some(p => p.required_form === 'junior_proportional_equation')) {
+                        window.PracticeMathLive?.setPlainMode?.(false);
+                    }
                     // Answer labels are inserted after the stem typeset. Typeset them
                     // too, so \(\alpha^2+\beta^2\) does not stay as raw TeX.
                     if (subquestionsContainer) renderMathContent(subquestionsContainer);
@@ -10427,7 +10433,7 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.correct ? '答對了！' : '請修正標示為錯的空格，再提交一次。';
                         } else if (window.CorrectAnswerFeedback) {
                             try {
-                                const juniorLinearOperation = /^junior_kx_3[23]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
+                                const juniorLinearOperation = /^junior_kx_(?:3[23]|1down_3[12])_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
                                     && String(currentQuestion?.skill_id || '').startsWith('jh_');
                                 if (juniorLinearOperation && window.CorrectAnswerFeedback.renderNonBlocking) {
                                     window.CorrectAnswerFeedback.renderNonBlocking(resultDisplay, data);
