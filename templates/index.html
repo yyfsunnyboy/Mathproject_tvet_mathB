@@ -7599,7 +7599,9 @@ span[style*="粗細"],
                 if (!input && subquestionsContainer) {
                     input = subquestionsContainer.querySelector(`.table-fill-input[data-field-key="${CSS.escape(String(fieldKey))}"]`);
                 }
-                const value = input ? String(input.value || '').trim() : '';
+                const isJuniorStatTable=String(currentQuestion?.problem_type_id || '')==='junior_kx_1down_51_src07'
+                    && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_');
+                const value = input ? String((isJuniorStatTable && input.tagName==='INPUT' ? window.PracticeMathLive?.getInputAnswer(input,currentQuestion) : undefined) ?? input.value ?? '').trim() : '';
                 answers[String(fieldKey)] = value;
                 ordered.push(value);
             });
@@ -8125,7 +8127,7 @@ span[style*="粗細"],
             if (!area || !questionBlock || !answerBlock || !questionText) return;
             area.classList.remove('question-answer-inline');
             area.style.removeProperty('--question-inline-width');
-            if (/^junior_kx_1down_4[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) return;
+            if (/^junior_kx_1down_(?:4[12]|51)_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) return;
             if (getComputedStyle(area).display !== 'grid') return;
             const visible = (node) => Boolean(node && node.offsetParent !== null);
             const media = document.getElementById('question-media-container');

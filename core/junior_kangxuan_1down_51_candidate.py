@@ -669,7 +669,7 @@ def _g12(rng, seed):
     name, xl = rng.choice(_HCTX)
     edges = _edges(rng.choice((30, 40, 50)), 10, 5)
     fr = [rng.randint(2, 14) for _ in range(5)]
-    title = f"{name}次數分配折線圖"
+    title = f"{name}的次數分配折線圖"
     xs = _poly_labels(edges)
     blank = _poly_svg(title, xs, [("次數", [0] + fr + [0])], "組中點", "人數", blank=True, scale_max=max(fr))
     full = _poly_svg(title, xs, [("次數", [0] + fr + [0])], "組中點", "人數")
@@ -706,7 +706,7 @@ def _g13(rng, seed):
     q = f"下圖是兩班「{name}」的次數分配折線圖，橫軸為組中點、縱軸為人數。{RULE}"
     sol = f"各組差：{'、'.join(map(str, d))}；未滿{edges[t]}：甲{sum(a[:t])}人、乙{sum(c[:t])}人。"
     xs = _poly_labels(edges)
-    fig = _fig("fig_1", name, _poly_svg(f"{name}次數分配折線圖", xs,
+    fig = _fig("fig_1", name, _poly_svg(f"{name}的次數分配折線圖", xs,
                                         [("甲班", [0] + a + [0]), ("乙班", [0] + c + [0])], "組中點", "人數"))
     return _finish(13, seed, b, q, sol, {"edges": edges, "a": a, "b": c, "t": t, "names": names},
                    [_mid_table(edges)], [fig])
@@ -730,7 +730,7 @@ def _g14(rng, seed):
     q = f"下圖是兩班「{name}」的次數分配折線圖，橫軸為組中點、縱軸為人數。{RULE}"
     sol = f"{labs[g]}：|{a[g]}－{c[g]}|＝{abs(a[g] - c[g])}；{edges[t]}以上：甲{sum(a[t:])}人、乙{sum(c[t:])}人。"
     xs = _poly_labels(edges)
-    fig = _fig("fig_1", name, _poly_svg(f"{name}次數分配折線圖", xs,
+    fig = _fig("fig_1", name, _poly_svg(f"{name}的次數分配折線圖", xs,
                                         [("甲班", [0] + a + [0]), ("乙班", [0] + c + [0])], "組中點", "人數"))
     return _finish(14, seed, b, q, sol, {"edges": edges, "a": a, "b": c, "g": g, "t": t, "names": names},
                    [_mid_table(edges)], [fig])
@@ -836,7 +836,7 @@ def _g22(rng, seed):
     b.num("part_1", "以組中點估計的平均數", m)
     q = f"下圖是「{name}」的次數分配折線圖，橫軸為組中點、縱軸為人數。{RULE}先讀出各組人數，再求平均數。"
     sol = f"讀圖得各組人數 {'、'.join(map(str, fr))}（共 {N}）；平均數＝{fmt(m)}。"
-    fig = _fig("fig_1", name, _poly_svg(f"{name}次數分配折線圖", _poly_labels(edges),
+    fig = _fig("fig_1", name, _poly_svg(f"{name}的次數分配折線圖", _poly_labels(edges),
                                         [("次數", [0] + fr + [0])], "組中點", "人數"))
     return _finish(22, seed, b, q, sol, {"edges": edges, "freqs": fr}, [_mid_table(edges)], [fig])
 
@@ -926,7 +926,7 @@ def _g28(rng, seed):
     b.choice("part_1", "中位數落在哪一組？", labs, g)
     q = f"下圖是「{name}」的次數分配折線圖，橫軸為組中點、縱軸為人數。{RULE}先讀出各組人數，再求中位數所在的組別。"
     sol = f"總人數 {sum(fr)}，中位數位置在第 {(sum(fr) + 1) // 2} 筆，落在「{labs[g]}」。"
-    fig = _fig("fig_1", name, _poly_svg(f"{name}次數分配折線圖", _poly_labels(edges),
+    fig = _fig("fig_1", name, _poly_svg(f"{name}的次數分配折線圖", _poly_labels(edges),
                                         [("次數", [0] + fr + [0])], "組中點", "人數"))
     return _finish(28, seed, b, q, sol, {"edges": edges, "freqs": fr}, [_mid_table(edges)], [fig])
 
