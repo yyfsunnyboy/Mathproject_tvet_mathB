@@ -6195,7 +6195,8 @@ span[style*="粗細"],
             if (!payload || typeof payload !== 'object') {
                 return null;
             }
-            const choices = getChoiceItems(payload);
+            // Keep the stored multipart choice source; do not turn a UI-only fallback into native choices.
+            const choices = juniorStandaloneLetterChoicePart(payload) ? [] : getChoiceItems(payload);
             const questionTextValue = resolveQuestionText(payload);
             const responseLevel = resolvePracticeResponseLevel(payload);
             const skillId = payload.skill_id || getSkillId() || '';
@@ -7687,7 +7688,7 @@ span[style*="粗細"],
 
         function isMultiPartQuestion(payload) {
             const cq = payload || currentQuestion || {};
-            if (math3ALiteralNativeChoicePart(cq)) return false;
+            if (math3ALiteralNativeChoicePart(cq) || juniorStandaloneLetterChoicePart(cq)) return false;
             if (isTableFillQuestion(cq)) return true;
             return resolveMultiPartFields(cq).length > 0;
         }
@@ -8259,7 +8260,7 @@ span[style*="粗細"],
             const manualOriginal = activePayload.graded === false && (isVerifiedElectivePayload(activePayload) || juniorChapterReference);
             const mathHints = document.getElementById("answer-math-hints");
             if (mathHints) mathHints.classList.toggle("junior-no-answer-keyboard", juniorChapterReference);
-            if (submitBtn) submitBtn.hidden = Boolean(manualOriginal);
+            if (submitBtn) submitBtn.hidden = Boolean(manualOriginal || juniorStandaloneLetterChoicePart(activePayload));
             if (manualOriginal) {
                 clearSubquestionInputs();
                 if (answerInput) {
@@ -8768,6 +8769,11 @@ span[style*="粗細"],
                 payload.answers = collected.ordered;
                 payload.answer = collected.ordered;
                 payload.table_answers = collected.answers;
+            } else if (juniorStandaloneLetterChoicePart(cq)) {
+                const collected = { [juniorStandaloneLetterChoicePart(cq).key]: userAnswer };
+                payload.answer = collected;
+                payload.answers = collected;
+                payload.user_answer = collected;
             } else if (isMultiPartQuestion(cq) && !isTableFillQuestion(cq)) {
                 const collected = collectMultiPartAnswers();
                 payload.answer = collected;
@@ -9530,6 +9536,28 @@ span[style*="粗細"],
                 });
         }
 
+        // A standalone junior multiple-choice question can retain its original
+        // one-field multipart grading contract while using the native choice UI.
+        // Never convert mixed fields, multi-select, or non-letter select controls.
+        function juniorStandaloneLetterChoicePart(payload) {
+            if (!String(payload?.skill_id || '').startsWith('jh_') || payload.graded === false
+                || [payload.choices, payload.options, payload.choices_display].some(v => Array.isArray(v) && v.length)) return null;
+            const contract = payload.answer_contract;
+            const parts = contract?.parts;
+            if (contract?.answer_type !== 'multi_part' || parts?.length !== 1) return null;
+            const part = parts[0];
+            const choices = part?.choices;
+            if (!part?.key || part.input_type !== 'select' || !Array.isArray(choices)
+                || choices.length < 2 || choices.length > 6) return null;
+            if (!choices.every((choice, i) => {
+                const letter = String.fromCharCode(65 + i);
+                return typeof choice === 'string' ? choice === letter
+                    : choice && String(choice.value ?? choice.label ?? '') === letter
+                        && String(choice.label ?? letter) === letter;
+            })) return null;
+            return part;
+        }
+
         function getChoiceItems(payload) {
             const choices = payload && payload.choices;
             if (Array.isArray(choices) && choices.length > 0) return choices;
@@ -9537,7 +9565,7 @@ span[style*="粗細"],
             if (Array.isArray(options) && options.length > 0) return options;
             const choicesDisplay = payload && payload.choices_display;
             if (Array.isArray(choicesDisplay) && choicesDisplay.length > 0) return choicesDisplay;
-            return [];
+            return juniorStandaloneLetterChoicePart(payload)?.choices || [];
         }
 
         function choiceLabelAt(index) {
@@ -9710,6 +9738,7 @@ span[style*="粗細"],
             questionChoices.style.display = '';
             questionChoices.classList.add('choice-list');
             const literalPart = math3ALiteralNativeChoicePart(payload);
+            const juniorPart = juniorStandaloneLetterChoicePart(payload);
             const multiSelect = literalPart?.checker === 'multi_choice'
                 || String((payload && payload.presentation_mode) || '') === 'multi_choice';
             const selected = new Set();
@@ -9723,8 +9752,11 @@ span[style*="粗細"],
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.className = 'choice-option';
-                if (multiSelect) button.setAttribute('aria-pressed', 'false');
-                if (literalPart?.checker === 'true_false') button.textContent = rawText;
+                if (multiSelect || juniorPart) button.setAttribute('aria-pressed', 'false');
+                if (juniorPart) {
+                    const caption = typeof choice === 'object' ? String(choice.text ?? choice.display ?? '').trim() : '';
+                    button.textContent = caption && caption !== label ? `(${label}) ${caption}` : label;
+                } else if (literalPart?.checker === 'true_false') button.textContent = rawText;
                 else if (literalPart && nativeLabel && (isVerifiedElectiveA1U01Payload(payload) || isVerifiedElectiveA1U02Payload(payload) || isVerifiedElectiveA1U03Payload(payload) || isVerifiedElectiveA1U04Payload(payload) || isVerifiedElectiveA1U05Payload(payload) || isVerifiedElectiveA1U06Payload(payload) || isVerifiedElectiveA2U01Payload(payload) || isVerifiedElectiveA2U02Payload(payload) || isVerifiedElectiveA2U03Payload(payload) || isVerifiedElectiveA2U04Payload(payload) || isVerifiedElectiveA2U05Payload(payload) || isVerifiedElectiveA2U06Payload(payload) || isVerifiedElectiveA2U07Payload(payload))) {
                     button.innerHTML = `<span class="choice-text">${escapeHtml(nativeLabel)}</span>`;
                 }
@@ -9750,8 +9782,12 @@ span[style*="粗細"],
                     if (answerInput) {
                         answerInput.value = electiveChoiceValue;
                     }
-                    Array.from(questionChoices.querySelectorAll('.choice-option')).forEach((node) => node.classList.remove('selected'));
+                    Array.from(questionChoices.querySelectorAll('.choice-option')).forEach((node) => {
+                        node.classList.remove('selected');
+                        if (juniorPart) node.setAttribute('aria-pressed', 'false');
+                    });
                     button.classList.add('selected');
+                    if (juniorPart) button.setAttribute('aria-pressed', 'true');
                     button.blur();
                     resetQuestionScroll();
                     if (submitBtn && !submitBtn.disabled && typeof submitBtn.onclick === 'function') {
@@ -9841,7 +9877,7 @@ span[style*="粗細"],
                     lines.push(`${item.group_label} ${item.text}`.trim());
                 });
                 let resolved = lines.join('\n');
-                if (isChoiceQuestionPayload(payload) && getChoiceItems(payload).length > 0) {
+                if (!juniorStandaloneLetterChoicePart(payload) && isChoiceQuestionPayload(payload) && getChoiceItems(payload).length > 0) {
                     resolved = stripEmbeddedAbcdChoicesFromStem(resolved);
                 }
                 return resolved;
@@ -9876,7 +9912,7 @@ span[style*="粗細"],
                 return '';
             }
 
-            if (isChoiceQuestionPayload(payload) && getChoiceItems(payload).length > 0) {
+            if (!juniorStandaloneLetterChoicePart(payload) && isChoiceQuestionPayload(payload) && getChoiceItems(payload).length > 0) {
                 resolved = stripEmbeddedAbcdChoicesFromStem(resolved);
             }
             return resolved;
