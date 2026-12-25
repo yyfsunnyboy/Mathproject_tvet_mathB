@@ -231,7 +231,15 @@ class _ExactNumberParser:
         return Fraction(m.group(0))
 
 
-def parse_exact_number(text: object) -> Fraction | None:
+def is_special_rational_notation(text: object) -> bool:
+    """Recognize a standalone mixed-number or marked recurring-decimal token."""
+    s = latex_to_plain(text)
+    return bool(re.fullmatch(r"[+-]?\s*\d+(?:\s+|\s*又\s*)\d+\s*/\s*\d+", s)
+                or re.fullmatch(r"[+-]?\s*\d+\s*\(\(\s*[+-]?\d+\s*\)\s*/\s*\(\s*[+-]?\d+\s*\)\)", s)
+                or re.fullmatch(r"[+-]?\s*\d*\.\d*\s*(?:\(\s*\d+\s*\)|\\overline\s*(?:\{\s*\d+\s*\}|\d))", s))
+
+
+def parse_exact_number(text: object, *, allow_repeating: bool = True) -> Fraction | None:
     """Parse a single exact rational written as int / decimal / fraction / LaTeX fraction.
 
     Accepts `22/7`, `\\frac{22}{7}`, `-\\frac{5}{3}`, `\\frac{-5}{3}`, `2/-3`, `3.5`,
@@ -245,6 +253,29 @@ def parse_exact_number(text: object) -> Fraction | None:
     if isinstance(text, Fraction):
         return text
     s = latex_to_plain(text)
+    # Conventional mixed numbers have a whole number and a proper fraction.
+    # Match BEFORE stripping spaces: "1 2/3" is 5/3, not 12/3. MathLive
+    # serializes the same notation as 1\\frac{2}{3}, normalized to 1((2)/(3)).
+    mixed = re.fullmatch(r"([+-]?)\s*(\d+)(?:\s+|\s*又\s*)(\d+)\s*/\s*(\d+)", s)
+    if not mixed:
+        mixed = re.fullmatch(r"([+-]?)\s*(\d+)\s*\(\(\s*(\d+)\s*\)\s*/\s*\(\s*(\d+)\s*\)\)", s)
+    if mixed:
+        sign, whole, numerator, denominator = mixed.groups()
+        n, d = int(numerator), int(denominator)
+        if not 0 < n < d:
+            return None
+        value = int(whole) + Fraction(n, d)
+        return -value if sign == "-" else value
+    # Do not silently concatenate distinct numeric tokens.
+    if re.search(r"\d\s+\d", s):
+        return None
+    # An explicitly marked recurring decimal is also an exact rational.
+    # Import lazily: the decimal-format checker itself imports this module.
+    if allow_repeating and len(s) <= 200 and "." in s and ("(" in s or "\\overline" in s):
+        from core.checkers.repeating_decimal_checker import parse_decimal_expansion
+        expansion = parse_decimal_expansion(s)
+        if expansion is not None and expansion.cycle:
+            return expansion.value
     s = re.sub(r"\s+", "", s)
     if not s:
         return None

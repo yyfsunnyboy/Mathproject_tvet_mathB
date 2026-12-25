@@ -80,7 +80,8 @@ def check_simplest_fraction_answer(
 ) -> dict[str, Any]:
     from core.checkers.math_input_normalization import parse_exact_number
 
-    expected = parse_exact_number(expected_answer)
+    # This contract stores a canonical fraction value, not a repeating-decimal oracle.
+    expected = parse_exact_number(expected_answer, allow_repeating=False)
     if expected is None:
         return {"correct": False, "reason": "expected_answer_unparseable", "system_error": True}
     if isinstance(student_answer, str) and _NEGATIVE_DENOMINATOR.fullmatch(_plain(student_answer)):

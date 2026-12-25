@@ -113,7 +113,8 @@ def parse_numeric_endpoint(token: object) -> Any:
     fraction) -> real radical expression.  Never returns a value containing a
     free symbol, so variables are never mistaken for endpoints.
     """
-    t = latex_to_plain(token).replace(" ", "").replace("∞", "inf")
+    raw = latex_to_plain(token)
+    t = raw.replace(" ", "").replace("∞", "inf")
     if not t:
         return None
     low = t.lower()
@@ -124,7 +125,7 @@ def parse_numeric_endpoint(token: object) -> Any:
         return oo
     if low in _NEG_INF_TOKENS:
         return -oo
-    frac = parse_exact_number(t)
+    frac = parse_exact_number(raw)
     if frac is not None:
         return Rational(frac.numerator, frac.denominator)
     return _parse_radical_endpoint(t)
@@ -298,7 +299,7 @@ def _parse_bracket_interval(part: str) -> Set | None:
 
 
 def _parse_relational(part: str) -> Set | None:
-    expr = part.replace(" ", "")
+    expr = part.strip()
     if not expr:
         return None
     ops = _find_rel_ops(expr)
@@ -306,8 +307,8 @@ def _parse_relational(part: str) -> Set | None:
         return None
     if len(ops) == 1:
         idx, op = ops[0]
-        left = expr[:idx]
-        right = expr[idx + len(op) :]
+        left = expr[:idx].strip()
+        right = expr[idx + len(op) :].strip()
         if _is_var(left) and _is_num_token(right):
             return _rel_set(op, _parse_num(right), var_on_left=True)
         if _is_num_token(left) and _is_var(right):
@@ -316,9 +317,9 @@ def _parse_relational(part: str) -> Set | None:
     if len(ops) == 2:
         i1, op1 = ops[0]
         i2, op2 = ops[1]
-        a = expr[:i1]
-        b = expr[i1 + len(op1) : i2]
-        c = expr[i2 + len(op2) :]
+        a = expr[:i1].strip()
+        b = expr[i1 + len(op1) : i2].strip()
+        c = expr[i2 + len(op2) :].strip()
         pieces = [(a, None), (b, op1), (c, op2)]
         tokens = [a, b, c]
         var_idx = [i for i, tok in enumerate(tokens) if _is_var(tok)]

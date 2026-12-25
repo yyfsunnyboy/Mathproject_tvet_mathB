@@ -216,3 +216,20 @@ for (const spec of JSON.parse(fs.readFileSync(0,'utf8'))) {
 """
     done=subprocess.run([node,"-e",code],input=json.dumps(specs),cwd=root,text=True,capture_output=True)
     assert done.returncode==0,done.stderr
+
+
+def test_number_line_mixed_number_equivalence_regression():
+    # The exact reported number-line problem: F=5/3 and G=-9/5.
+    from core.domain.promoted.junior_kangxuan_11_numbers.domain import generate as promoted_generate
+    q = promoted_generate(10, 0)
+    expected = q["correct_answer"]
+    assert expected == {"part_1": "5/3", "part_2": "-9/5"}
+    def grade(f, g):
+        return check_multi_part_answer({"part_1": f, "part_2": g}, expected, answer_contract=q["answer_contract"])
+    for f, g in [(r"1\frac{2}{3}", r"-1\frac{4}{5}"), ("1 2/3", "−1 4/5"), ("5/3", "-9/5"), ("1((2)/(3))", "-1((4)/(5))"), ("1.(6)", "-1.8"), (r"1.\overline{6}", "−1.8"), ("1又2/3", "−1又4/5")]:
+        assert grade(f, g)["is_correct"]
+    assert not grade("12/3", "-14/5")["is_correct"]
+    result = grade(r"1\frac{2}{3}", "-1/5")
+    assert result["failed_parts"] == ["part_2"]
+    assert not grade("1 3/2", "-1 4/5")["is_correct"]
+    assert not grade("1.67", "-1.8")["is_correct"]

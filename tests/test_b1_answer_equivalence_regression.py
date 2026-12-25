@@ -69,13 +69,20 @@ def test_latex_in_does_not_eat_infty() -> None:
         (r"-\frac{2}{3}", Fraction(-2, 3)),
         (r"\frac{-2}{3}", Fraction(-2, 3)),
         ("((−5)/(3))", Fraction(-5, 3)),
+        (r"1\frac{2}{3}", Fraction(5, 3)),
+        (r"-1\frac{4}{5}", Fraction(-9, 5)),
+        (r"−1\dfrac{4}{5}", Fraction(-9, 5)),
+        ("1 2/3", Fraction(5, 3)),
+        ("-1 4/5", Fraction(-9, 5)),
+        ("1((2)/(3))", Fraction(5, 3)),
+        ("-1((4)/(5))", Fraction(-9, 5)),
     ],
 )
 def test_parse_exact_number_accepts_rational_forms(raw: str, value: Fraction) -> None:
     assert parse_exact_number(raw) == value
 
 
-@pytest.mark.parametrize("raw", ["1+2", "x", "1/0", "", "2x", "sqrt(2)"])
+@pytest.mark.parametrize("raw", ["1+2", "x", "1/0", "", "2x", "sqrt(2)", "1 3/2", "1 2/0", "1 2", r"1\frac{3}{2}", r"1\times\frac{2}{3}"])
 def test_parse_exact_number_rejects_non_literals(raw: str) -> None:
     assert parse_exact_number(raw) is None
 
@@ -405,3 +412,39 @@ def test_closed_bracket_value_list_is_not_hijacked_as_interval() -> None:
         assert _grade(stored, skill, answer).get("correct") is True, answer
     for answer in ["-9≤k≤3", "-9<=x<=3", "-9<k<3", "-9", "(-9,3)"]:
         assert _grade(stored, skill, answer).get("correct") is not True, answer
+
+
+@pytest.mark.parametrize("raw", ["1 2/3", r"1\frac{2}{3}", "1又2/3", "1.(6)", r"1.\overline{6}"])
+def test_equivalent_rational_all_checker_entry_points(raw):
+    from core.checkers.coordinate_pair_checker import check_coordinate_pair_answer
+    from core.checkers.inequality_solution_checker import check_inequality_solution_answer
+    assert parse_exact_number(raw) == Fraction(5, 3)
+    for checker in ("numeric_checker", "rational_checker", "fraction_checker"):
+        ac = {"answer_type": "rational", "equivalence_type": "numeric_exact"}
+        assert grade_numeric_contract_answer(raw, "5/3", ac, checker=checker)["correct"]
+        assert not grade_numeric_contract_answer(raw, "4", ac, checker=checker)["correct"]
+    assert _check_numeric_equivalent(raw, "5/3")
+    assert not _check_numeric_equivalent(raw, "4")
+    assert check_coordinate_pair_answer(f"({raw}, -1.8)", "(5/3, -9/5)")
+    assert not check_coordinate_pair_answer(f"({raw}, -1.8)", "(4, -9/5)")
+    assert check_expression_equivalence_answer(raw, "5/3")
+    assert not check_expression_equivalence_answer(raw, "4")
+    assert not check_expression_equivalence_answer(raw, "2/3")
+    assert parse_numeric_endpoint(raw) == parse_numeric_endpoint("5/3")
+    assert check_inequality_solution_answer(f"x < {raw}", "x<5/3") is True
+    assert check_inequality_solution_answer(f"x < {raw}", "x<4") is False
+
+
+def test_decimal_equivalence_requires_exact_value_not_rounded_or_wrong_form():
+    from core.checkers.simplest_fraction_checker import check_simplest_fraction_answer
+    from core.checkers.repeating_decimal_checker import check_decimal_expansion_answer
+    from core.checkers.coordinate_pair_checker import check_coordinate_pair_answer
+    assert _check_numeric_equivalent("-1.8", "-9/5")
+    assert _check_numeric_equivalent("- 1 4/5", "-9/5")
+    assert not _check_numeric_equivalent("1.67", "5/3")
+    assert not _check_numeric_equivalent("1 2.(3)", "37/3")
+    assert not check_coordinate_pair_answer("(1 2/3,4)", "(4,4)")
+    assert not check_simplest_fraction_answer("-1.8", "-9/5")["correct"]
+    assert not check_simplest_fraction_answer("1.(6)", "5/3")["correct"]
+    assert not check_decimal_expansion_answer("5/3", "1.(6)")["correct"]
+    assert check_decimal_expansion_answer("1.(6)", "1.(6)")["correct"]

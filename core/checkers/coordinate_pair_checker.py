@@ -49,15 +49,9 @@ def _parse_scalar(value: Any) -> Fraction | None:
     text = _normalize_text(value)
     if not text:
         return None
-    text = text.replace(" ", "")
-    if not re.fullmatch(_NUM_TOKEN, text):
-        from core.checkers.math_input_normalization import parse_exact_number
-
-        return parse_exact_number(text)
-    try:
-        return Fraction(text)
-    except (ValueError, ZeroDivisionError):
-        return None
+    # Preserve the separator in a mixed number until exact parsing.
+    from core.checkers.math_input_normalization import parse_exact_number
+    return parse_exact_number(text)
 
 
 def _strip_wrapping_pair(text: str) -> str:

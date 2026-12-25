@@ -645,6 +645,7 @@ def grade_numeric_contract_answer(
         allow_decimal = bool(ac.get("allow_decimal")) or equiv in {
             "numeric_equivalence",
             "numeric_equal",
+            "numeric_exact",
             "decimal_tolerance",
             "rational_equivalent",
         }

@@ -41,6 +41,14 @@ def normalize_math_expression(text: object) -> str:
     s = unicodedata.normalize("NFKC", latex_to_plain(text))
     if not s:
         return ""
+    # A standalone mixed number/repeating decimal is a literal, not implicit
+    # multiplication or concatenated digits. Leave ordinary algebra unchanged.
+    from core.checkers.math_input_normalization import is_special_rational_notation, parse_exact_number
+    if is_special_rational_notation(s):
+        exact = parse_exact_number(s)
+        return str(exact) if exact is not None else ""
+    if re.search(r"\d\s+\d", s):
+        return ""
     # Degree marks are dropped below (degree-valued answers); trig arguments in
     # degrees must become radians first or `tan20°` would mean tan(20 rad).
     s = _TRIG_DEGREE_PAREN.sub(r"\1((\2)*pi/180)", s)
@@ -785,6 +793,12 @@ def check_expression_equivalence_debug(
     }
     if not ua_raw or not ca_raw:
         out["parser_error"] = "empty_answer"
+        out["error_code"] = "ANSWER_PARSE_FAILED"
+        return out
+
+    from core.checkers.math_input_normalization import is_special_rational_notation, parse_exact_number
+    if is_special_rational_notation(ua_raw) and parse_exact_number(ua_raw) is None:
+        out["parser_error"] = "invalid_rational_notation"
         out["error_code"] = "ANSWER_PARSE_FAILED"
         return out
 
