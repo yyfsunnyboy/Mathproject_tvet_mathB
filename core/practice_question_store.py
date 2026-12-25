@@ -659,14 +659,16 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
         from core.junior_kangxuan_11_runtime import is_coordinate_drawing_study
         if is_coordinate_drawing_study(stored) and isinstance(data.get("reference_solution"),list):
             stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:12]]
-            if str(stored.get("problem_type_id") or "").startswith("junior_kx_1down_51_src"):
+            if str(stored.get("problem_type_id") or "").startswith(("junior_kx_1down_51_src","junior_kx_1down_61_src")):
                 ref=data.get("reference_image")
                 if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):stored["reference_image"]=ref
     if (str(stored.get("skill_id") or "").startswith("jh_數學1下_")
-            and stored.get("problem_type_id") in {"junior_kx_1down_51_src06", "junior_kx_1down_51_src35"}):
+            and stored.get("problem_type_id") in {"junior_kx_1down_51_src06", "junior_kx_1down_51_src35", *[f"junior_kx_1down_61_src{n:02d}" for n in (5,12,13,14,15,33,37)]}):
         ref=data.get("reference_image")
         if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):
             stored["reference_image"]=ref
+        if str(stored.get("problem_type_id") or "").startswith("junior_kx_1down_61_src") and isinstance(data.get("reference_solution"),list):
+            stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:12]]
     if data.get("chapter_assessment") is True:
         stored["chapter_assessment"] = True
         stored["chapter_historical"] = data.get("chapter_historical") is True

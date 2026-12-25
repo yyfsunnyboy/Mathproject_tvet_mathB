@@ -316,6 +316,17 @@ _GENERATED_DRAWING_STUDIES={
     "junior_kx_1down_21_src07":("jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation","坐標作圖練習 2"),
     "junior_kx_1down_51_src09":("jh_數學1下_GroupedFrequencyDistributionAndCharts","直方圖作圖練習"),
     "junior_kx_1down_51_src12":("jh_數學1下_GroupedFrequencyDistributionAndCharts","次數分配折線圖作圖練習"),
+    "junior_kx_1down_61_src03":("jh_數學1下_PointsLinesAnglesAndNotation","線段、射線、直線作圖"),
+    "junior_kx_1down_61_src07":("jh_數學1下_Polygons","六邊形對角線作圖"),
+    "junior_kx_1down_61_src16":("jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures","垂直軸鏡射作圖"),
+    "junior_kx_1down_61_src17":("jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures","水平、垂直軸鏡射作圖"),
+    "junior_kx_1down_61_src18":("jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures","斜向對稱軸作圖"),
+    "junior_kx_1down_61_src19":("jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures","斜向鏡射圖形練習"),
+    "junior_kx_1down_61_src20":("jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures","摺紙、剪紙展開作圖"),
+    "junior_kx_1down_61_src22":("jh_數學1下_ThreeViewDrawings","積木三視圖作圖 1"),
+    "junior_kx_1down_61_src23":("jh_數學1下_ThreeViewDrawings","積木三視圖作圖 2"),
+    "junior_kx_1down_61_src31":("jh_數學1下_Polygons","五邊形對角線作圖"),
+    "junior_kx_1down_61_src34":("jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures","對稱圖形作圖"),
 }
 def drawing_study_label(skill,operation):
     entry=_GENERATED_DRAWING_STUDIES.get(operation)

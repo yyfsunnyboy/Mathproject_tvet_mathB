@@ -16,7 +16,8 @@ _MODULES=("core.junior_kangxuan_1down_11_candidate",
           "core.junior_kangxuan_1down_32_candidate",
           "core.junior_kangxuan_1down_41_candidate",
           "core.junior_kangxuan_1down_42_candidate",
-          "core.junior_kangxuan_1down_51_candidate")
+          "core.junior_kangxuan_1down_51_candidate",
+          "core.junior_kangxuan_1down_61_candidate")
 
 
 def domains():

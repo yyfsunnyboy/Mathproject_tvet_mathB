@@ -1331,7 +1331,7 @@ def chapter_self_practice():
 
 def _junior_11_chapter_worksheet(volume, chapter, slots, section):
     from secrets import randbits
-    from core.junior_kangxuan_11_runtime import variant
+    from core.junior_kangxuan_11_runtime import variant,drawing_study_label
     from core.junior_kangxuan_originals import entry_for_junior_reviewed_row
     from core.question_image_assets import list_student_image_assets_from_notes
     from models import TextbookExample
@@ -1342,24 +1342,27 @@ def _junior_11_chapter_worksheet(volume, chapter, slots, section):
     session_key = "junior_worksheet_seeds_" + section.split()[0]
     seeds = dict(session.get(session_key) or {})
     key = str(pos)
+    generated_drawing = bool(not slot["graded"] and str(slot.get("operation") or "").startswith("junior_kx_1down_61_src")
+                             and drawing_study_label(slot["skill_id"],slot["operation"]))
     if request.method=="POST":
-        if slot["graded"] and request.form.get("action")=="regenerate":
-            old = variant(slot,seeds[key]) if key in seeds else None
+        if (slot["graded"] or generated_drawing) and request.form.get("action")=="regenerate":
+            old = variant(slot,seeds[key],allow_drawing_study=generated_drawing) if key in seeds else None
             for _ in range(8):
                 candidate_seed = randbits(32)
-                if old is None or variant(slot,candidate_seed) != old:
+                if old is None or variant(slot,candidate_seed,allow_drawing_study=generated_drawing) != old:
                     seeds[key]=candidate_seed
                     session[session_key]=seeds
                     break
         return redirect(here,code=303)
-    context=dict(volume=volume,chapter=chapter,pos=pos,total=len(slots),curriculum="junior_high",section=section,assessment_can_regenerate=slot["graded"])
-    if slot["graded"]:
+    context=dict(volume=volume,chapter=chapter,pos=pos,total=len(slots),curriculum="junior_high",section=section,assessment_can_regenerate=slot["graded"] or generated_drawing)
+    if slot["graded"] or generated_drawing:
         if key not in seeds:
             seeds[key]=randbits(32)
             session[session_key]=seeds
-        generated=variant(slot,seeds[key])
+        generated=variant(slot,seeds[key],allow_drawing_study=generated_drawing)
         generated["records_skill_mastery"]=False
-        return _render_chapter_practice_index(context,(slot["skill_id"],generated),"評量變題")
+        if generated_drawing:generated["fixed_textbook_practice"]="ungraded"
+        return _render_chapter_practice_index(context,(slot["skill_id"],generated),"作圖練習｜不自動評分" if generated_drawing else "評量變題")
     row=db.session.get(TextbookExample,slot["textbook_example_id"])
     reference=entry_for_junior_reviewed_row(row)
     if not reference:
@@ -1822,6 +1825,13 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         if slot is None or (slot["graded"] and slot["operation"] != current.get("problem_type_id")):
             return jsonify(correct=None, graded=False, error_code="JUNIOR_CHAPTER_ITEM_NOT_AVAILABLE"), 409
         if not slot["graded"]:
+            if str(slot.get("operation") or "").startswith("junior_kx_1down_61_src"):
+                from core.junior_kangxuan_11_runtime import is_coordinate_drawing_study
+                if not is_coordinate_drawing_study(current):return jsonify(correct=None,graded=False,error_code="JUNIOR_CHAPTER_ITEM_NOT_AVAILABLE"),409
+                extra={}
+                ref=current.get("reference_image")
+                if reference_only and isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):extra["reference_image"]=ref
+                return jsonify(correct=None,graded=False,result="本題為作圖練習，不自動評分。",reference_solution=(solution or current.get("reference_solution") or []) if reference_only else [],**extra)
             return jsonify(correct=None, graded=False, result="教材原題不自動評分。",
                            reference_solution=(solution or current.get("reference_solution") or []) if reference_only else [])
         if reference_only:
@@ -1834,9 +1844,10 @@ def _grade_chapter_practice(current, student_answer, reference_only):
         verdict = grade_answer_for_current_question(student_answer, current, current["skill_id"]) or {}
         okay = verdict.get("correct") is True
         extra={}
-        if okay and current.get("problem_type_id")=="junior_kx_1down_51_src35" and current["skill_id"].startswith("jh_數學1下_"):
+        if okay and current.get("problem_type_id") in {"junior_kx_1down_51_src35","junior_kx_1down_61_src33","junior_kx_1down_61_src37"} and current["skill_id"].startswith("jh_數學1下_"):
             ref=current.get("reference_image")
             if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):extra["reference_image"]=ref
+            if str(current.get("problem_type_id") or "").startswith("junior_kx_1down_61_src"):extra["geometry_reference_solution"]=solution or current.get("reference_solution") or []
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=[{k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
                                          for p in verdict.get("per_part_results") or []],
@@ -2733,10 +2744,11 @@ def _emit_check_result(
             # Correct/incorrect status and diagnostic fields are public; the
             # shared answer display would expose the solution before a retry.
             out.setdefault("all_correct", out.get("correct") is True)
-        if kx51_op in {"junior_kx_1down_51_src06", "junior_kx_1down_51_src35"} and out.get("correct") is True:
+        if kx51_op in {"junior_kx_1down_51_src06", "junior_kx_1down_51_src35", *[f"junior_kx_1down_61_src{n:02d}" for n in (5,12,13,14,15,33,37)]} and out.get("correct") is True:
             ref=current_question.get("reference_image")
             if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):
                 out["reference_image"]=ref
+            if kx51_op.startswith("junior_kx_1down_61_src"):out["geometry_reference_solution"]=current_question.get("reference_solution") or []
         worked = current_question.get("worked_solution") or {}
         if worked.get("kind") == "b1_remainder_factor":
             if (type(out.get("correct")) is bool and not out.get("system_error")
@@ -3893,7 +3905,7 @@ def practice(skill_id):
         from core.junior_kangxuan_11_runtime import card_catalog,drawing_study_label
         for anchor,slot in card_catalog(skill_id).items():
             label=drawing_study_label(skill_id,slot.get("operation"))
-            if slot.get("skill_id")==skill_id and not slot.get("graded") and label:
+            if slot.get("skill_id")==skill_id and not slot.get("graded") and label and not (str(slot.get("operation") or "").startswith("junior_kx_1down_61_src") and slot.get("worksheet_order") is not None):
                 junior_coordinate_study_urls.append(dict(label=label,url=url_for("practice.practice",skill_id=skill_id,component_id=anchor)))
     math4a_u01_self_study_url = None
     if skill_id == "gh_ThreePerpendicularsTheorem":

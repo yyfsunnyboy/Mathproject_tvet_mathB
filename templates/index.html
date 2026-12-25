@@ -4150,7 +4150,14 @@ span[style*="粗細"],
             const layer = getScratchpadBackgroundLayer();
             if (layer) layer.resetQuestionBackground();
             const scratchpad = document.getElementById('scratchpad-container');
-            if (scratchpad) scratchpad.classList.remove('scratchpad-has-figures', 'scratchpad-polar-reading', 'scratchpad-coordinate-pair');
+            if (scratchpad) {
+                scratchpad.classList.remove('scratchpad-has-figures', 'scratchpad-polar-reading', 'scratchpad-coordinate-pair');
+                if (scratchpad.dataset.juniorGeometryRatio) {
+                    scratchpad.style.removeProperty('min-height');
+                    scratchpad.querySelector('.canvas-wrap')?.style.removeProperty('min-height');
+                    delete scratchpad.dataset.juniorGeometryRatio;
+                }
+            }
             const cw = currentGeometry.cssWidth || canvas.clientWidth || 300;
             const ch = currentGeometry.cssHeight || canvas.clientHeight || 200;
             if (layer && backgroundCtx) {
@@ -5139,6 +5146,20 @@ span[style*="粗細"],
             const container = canvas.parentElement;
             if (!container) return;
 
+            const scratchpad = document.getElementById('scratchpad-container');
+            if (scratchpad && /^junior_kx_1down_61_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
+                && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')) {
+                const ratio=Number(currentQuestion.visual_spec?.junior_geometry_ratio);
+                if (ratio>0 && ratio<10) {
+                    const width=container.getBoundingClientRect().width;
+                    if (width>0) {
+                        const target=Math.max(280,Math.ceil((width-24)*ratio+28));
+                        scratchpad.dataset.juniorGeometryRatio=String(ratio);
+                        if (container.style.minHeight!==target+'px') container.style.minHeight=target+'px';
+                        if (scratchpad.style.minHeight!==(target+80)+'px') scratchpad.style.minHeight=(target+80)+'px';
+                    }
+                }
+            }
             const geometry = computeCanvasGeometry(container);
 
             // 只有在 CSS 尺寸或物理像素尺寸真正改變時才重設畫布
@@ -7393,7 +7414,7 @@ span[style*="粗細"],
             return Boolean((/^junior_kx_1down_2[12]_src\d{2}$/.test(operation)
                 && ['coordinate_plane', 'cartesian_canvas', 'coordinate_plane_multi_figure'].includes(spec?.kind))
                 || (/^junior_kx_1down_41_src(?:19|25)$/.test(operation) && spec?.kind === 'image')
-                || (/^junior_kx_1down_51_src\d{2}$/.test(operation) && spec?.kind === 'image'));
+                || (/^junior_kx_1down_[56]1_src\d{2}$/.test(operation) && spec?.kind === 'image'));
         }
 
         function isScopedManualPlot(payload) {
@@ -8598,7 +8619,7 @@ span[style*="粗細"],
             }
 
             if (cq.junior_reviewed_reference_only === true && cq.graded === false
-                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07','junior_kx_1down_51_src09','junior_kx_1down_51_src12'].includes(cq.problem_type_id)) {
+                && (/^(?:junior_kx_1down_21_src0[67]|junior_kx_1down_51_src(?:09|12)|junior_kx_1down_61_src(?:03|07|16|17|18|19|20|22|23|31|34))$/.test(String(cq.problem_type_id || '')))) {
                 answerInput.placeholder = '請在下方作圖，完成後查看參考解法';
                 answerInput.title = '本題不自動評分';
             }
@@ -8993,8 +9014,8 @@ span[style*="粗細"],
                 && !data.fixed_textbook_practice && !pascal && !CHAPTER_ASSESSMENT);
             const juniorCoordinateStudy = Boolean(data && data.junior_reviewed_reference_only === true
                 && data.graded === false && data.check_mode === 'ungraded_self_study'
-                && ['jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation','jh_數學1下_GroupedFrequencyDistributionAndCharts'].includes(data.skill_id)
-                && ['junior_kx_1down_21_src06', 'junior_kx_1down_21_src07','junior_kx_1down_51_src09','junior_kx_1down_51_src12'].includes(data.problem_type_id));
+                && String(data.skill_id || '').startsWith('jh_數學1下_')
+                && /^(?:junior_kx_1down_21_src0[67]|junior_kx_1down_51_src(?:09|12)|junior_kx_1down_61_src(?:03|07|16|17|18|19|20|22|23|31|34))$/.test(String(data.problem_type_id || '')));
             if (!host || !data || (!data.fixed_textbook_practice && !pascal && !electiveReferenceOnly && !juniorCoordinateStudy)) return;
             const tag = document.createElement('div');
             tag.id = 'fixed-practice-tag';
@@ -9191,7 +9212,7 @@ span[style*="粗細"],
             }
             if (showPlotReferenceImage && typeof data.reference_image === 'string'
                     && data.reference_image.length < 1500000
-                    && (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image) || (currentQuestion?.junior_reviewed_reference_only === true && /^junior_kx_1down_51_src(?:09|12)$/.test(String(currentQuestion.problem_type_id || '')) && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)))) {
+                    && (/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image) || (currentQuestion?.junior_reviewed_reference_only === true &&  /^(?:junior_kx_1down_51_src(?:09|12)|junior_kx_1down_61_src(?:03|07|16|17|18|19|20|22|23|31|34))$/.test(String(currentQuestion.problem_type_id || '')) && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)))) {
                 const image = document.createElement('img');
                 image.src = data.reference_image;
                 image.alt = '\u53c3\u8003\u5716\u5f62\uff08\u8acb\u81ea\u884c\u6bd4\u5c0d\uff09';
@@ -10447,11 +10468,11 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.message || '題目已過期或已更新，請重新取得題目後再作答。';
                             // Not a student grading failure — avoid the incorrect/wrong style.
                             resultDisplay.className = 'stale-question';
-                            if (/^junior_kx_1down_4[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
-                                // A worksheet embeds its question. A fresh page obtains a fresh UID;
-                                // the normal practice route requests a new question instead of resuming.
-                                if (CHAPTER_ASSESSMENT) window.location.reload();
-                                else { window.__practiceFirstLoadDone=true; loadQuestion(); }
+                            // Worksheet HTML embeds a question: issue a fresh page for expired chapter 3/4 UIDs.
+                            if (CHAPTER_ASSESSMENT && /^junior_kx_1down_[34][12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
+                                window.location.reload();
+                            } else if (/^junior_kx_1down_4[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) {
+                                window.__practiceFirstLoadDone=true; loadQuestion();
                             } else loadQuestion();
                             return;
                         }
@@ -10477,6 +10498,7 @@ span[style*="粗細"],
                         } else if (CHAPTER_ASSESSMENT) {
                             // Chapter choice verdicts are plain text; don't wait for external MathJax.
                             resultDisplay.textContent = data.result || (data.correct ? '答對了！' : '還不對，可以再試一次。');
+                            if (/^junior_kx_1down_3[12]_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) renderMathContent(resultDisplay);
                         } else if (frequencyWorksheet) {
                             resultDisplay.textContent = data.correct ? '答對了！' : '請修正標示為錯的空格，再提交一次。';
                         } else if (window.CorrectAnswerFeedback) {
@@ -10496,7 +10518,7 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.result || (data.correct ? '正確！' : '錯誤');
                         }
                         resultDisplay.className = data.correct ? 'correct' : 'incorrect';
-                        if (data.correct && /^junior_kx_1down_51_src(?:06|35)$/.test(String(currentQuestion?.problem_type_id || ''))
+                        if (data.correct && /^(?:junior_kx_1down_51_src(?:06|35)|junior_kx_1down_61_src(?:05|12|13|14|15|33|37))$/.test(String(currentQuestion?.problem_type_id || ''))
                             && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')
                             && typeof data.reference_image === 'string' && data.reference_image.length < 500000
                             && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)) {
@@ -10504,6 +10526,11 @@ span[style*="粗細"],
                             const image=document.createElement('img'); image.alt='作圖參考'; image.src=data.reference_image;
                             image.style.maxWidth='100%'; image.style.height='auto';
                             resultDisplay.append(label,image);
+                        }
+                        if (data.correct && /^junior_kx_1down_61_src(?:05|12|13|14|15|33|37)$/.test(String(currentQuestion?.problem_type_id || ''))
+                            && Array.isArray(data.geometry_reference_solution)) {
+                            const reference=document.createElement('div'); reference.textContent='參考理由：'+data.geometry_reference_solution.join(' ');
+                            resultDisplay.appendChild(reference);
                         }
                         if (data.mistake_notebook_review_completed && data.mistake_notebook_message) {
                             const reviewNotice = document.createElement('div');
