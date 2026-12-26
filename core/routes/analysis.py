@@ -3696,6 +3696,7 @@ def analyze_handwriting():
         print("image length:", len(b64) if b64 else 0)
         from core.handwriting_ai_check import (
             RECOGNITION_INCOMPLETE_REPLY,
+            is_ellipse_equation_transcript,
             is_math2_handwriting_component,
             ink_band_count,
             join_recognized_work,
@@ -3736,7 +3737,10 @@ def analyze_handwriting():
                 image_bytes=img_data, submission_id=handwriting_submission_id,
                 correct_answer=expected_answer, teaching_round=teaching_round,
             )
-        if recognition_is_last_line_only(student_work, ink_band_count(img_data)):
+        if recognition_is_last_line_only(
+            student_work, ink_band_count(img_data),
+            problem_type_id=str(trusted_question.get("problem_type_id") or ""),
+        ):
             if temp_path and os.path.exists(temp_path):
                 os.unlink(temp_path)
             result = {
@@ -3811,6 +3815,39 @@ def analyze_handwriting():
             f" - final grading input: (expr='{expr}', expected_answer='{expected_answer}', question_text='{question_text}', family_id='{family_id}')"
         )
 
+        # This exercise contains two different ellipse equations. An unlabeled
+        # single equation must not be attributed to (1) just because it appears
+        # first in the transcript (the student may be working on (2)).
+        if (
+            trusted_question.get("problem_type_id") == "elective_a2_u06_origin_foci_axis_equation"
+            and len((trusted_question.get("answer_contract") or {}).get("parts") or []) == 2
+            and not fields
+            and len([line for line in re.split(r"[\n;；]+", expr) if line.strip()]) == 1
+            and is_ellipse_equation_transcript(expr)
+            and not re.search(r"(?:^|\s)(?:[（(]\s*[12]\s*[）)]|[①②]|第\s*[12一二]\s*小?題)", expr)
+        ):
+            if temp_path and os.path.exists(temp_path):
+                os.unlink(temp_path)
+            result = {
+                "reply": (
+                    "我已辨識到你寫的橢圓方程式。若你正在做第 (2) 小題，先把短軸長除以 2 得到 b，"
+                    "焦點距原點為 c，再用 a²=b²+c²；別把 c 當作 b。若是第 (1) 小題，焦點在 x 軸，"
+                    "較大的分母應在 x² 下。標註題號後就能逐題核對。"
+                ),
+                "success": True, "correct": False, "is_process_correct": False,
+                "next_question": False, "auto_next": False, "follow_up_prompts": [],
+                "error_type": "handwriting_unknown", "handwriting_status": "unknown",
+                "handwriting_analysis": {
+                    "status": "unknown", "recognized_expression": expr,
+                    "analysis_source": "ellipse_unlabeled_equation",
+                },
+                "handwriting_submission_id": handwriting_submission_id,
+            }
+            return _finish_handwriting_tutor_result(
+                result, question_uid=requested_uid, question_text=question_text,
+                image_bytes=img_data, submission_id=handwriting_submission_id,
+                correct_answer=expected_answer, teaching_round=teaching_round,
+            )
         analysis_result = _handwriting_structured_analysis(
             expr,
             expected_answer,

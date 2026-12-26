@@ -239,7 +239,7 @@ def _login(app):
     return client
 
 
-def _issue_question(app, question_text: str, correct_answer: str) -> str:
+def _issue_question(app, question_text: str, correct_answer: str, *, skill_id="test", problem_type_id="") -> str:
     from core.practice_question_store import _STORE
 
     with app.app_context():
@@ -247,7 +247,8 @@ def _issue_question(app, question_text: str, correct_answer: str) -> str:
     question_uid = f"hw-life-{len(_STORE.get(f'user:{user_id}', {}))}"
     _STORE.setdefault(f"user:{user_id}", {})[question_uid] = {
         "question_uid": question_uid,
-        "skill_id": "test",
+        "skill_id": skill_id,
+        "problem_type_id": problem_type_id,
         "question_text": question_text,
         "correct_answer": correct_answer,
         "status": "generated",
@@ -317,3 +318,145 @@ def _run_node(script: str) -> None:
     node = _node_binary()
     completed = subprocess.run([node, "-e", script], check=False, capture_output=True, text=True)
     assert completed.returncode == 0, completed.stderr or completed.stdout
+
+ELLIPSE_OPERATION = "elective_a2_u06_origin_foci_axis_equation"
+ELLIPSE_SKILL = "gh_EllipseEquationCenteredAtOrigin"
+
+
+@pytest.mark.parametrize("work", [
+    "(x^2)/(2916)+(y^2)/(8100)=1",
+    r"\frac{x^2}{2916}+\frac{y^2}{8100}=1",
+    "8100x²+2916y²=23619600",
+])
+def test_ellipse_diagram_and_fraction_bands_do_not_block_transcription(work):
+    assert recognition_is_last_line_only(work, 4, problem_type_id=ELLIPSE_OPERATION) is False
+    assert recognition_is_last_line_only("x=4", 4, problem_type_id=ELLIPSE_OPERATION) is True
+    assert recognition_is_last_line_only("x^2+y^2=", 4, problem_type_id=ELLIPSE_OPERATION) is True
+    assert recognition_is_last_line_only("", 4, problem_type_id=ELLIPSE_OPERATION) is False
+    assert recognition_is_last_line_only(work, 4) is True
+
+
+def _ellipse_fraction_and_diagram_png():
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (640, 360), "white")
+    d = ImageDraw.Draw(im)
+    d.ellipse((65, 20, 185, 160), outline="black", width=3)
+    d.line((20, 90, 220, 90), fill="black", width=3)
+    d.line((125, 10, 125, 170), fill="black", width=3)
+    for x, den, var in ((300, "2916", "x^2"), (420, "8100", "y^2")):
+        d.text((x + 10, 86), var, fill="black")
+        d.line((x, 105, x + 85, 105), fill="black", width=3)
+        d.text((x + 10, 120), den, fill="black")
+    d.text((395, 103), "+", fill="black")
+    d.text((520, 103), "=1", fill="black")
+    d.line((280, 220, 535, 220), fill="black", width=3)
+    return _png_bytes(im)
+
+
+def test_ellipse_actual_analyze_route_retains_recognized_equation(tutor_app, monkeypatch):
+    client = _login(tutor_app)
+    question_uid = _issue_question(tutor_app, "Find an ellipse equation.", "x^2/5184+y^2/8100=1",
+                                   skill_id=ELLIPSE_SKILL, problem_type_id=ELLIPSE_OPERATION)
+    image = _ellipse_fraction_and_diagram_png()
+    assert ink_band_count(image) >= 2
+    work = "(x^2)/(2916)+(y^2)/(8100)=1"
+    calls = []
+    from core.routes import analysis
+    original = analysis._handwriting_structured_analysis
+    def spy(expr, *args, **kwargs):
+        calls.append(expr)
+        return original(expr, *args, **kwargs)
+    monkeypatch.setattr(analysis, "_handwriting_structured_analysis", spy)
+    class Reply:
+        text = json.dumps({"reply": "先確認短半軸，再代入平方關係。", "correct": False})
+    monkeypatch.setattr(analysis, "call_ai", lambda *a, **k: Reply())
+    monkeypatch.setattr(analysis, "call_google_model", lambda *a, **k: Reply())
+    response = client.post("/analyze_handwriting", json={"image_data_url": "data:image/png;base64," + _png_b64(image),
+        "normalized_answer": work, "recognized_steps": [work], "question_uid": question_uid})
+    assert response.status_code == 200, response.get_json()
+    body = response.get_json()
+    assert calls == [work], body
+    assert not body.get("recognition_incomplete"), body
+    assert body["correct"] is False
+    assert body["reply"] != RECOGNITION_INCOMPLETE_REPLY
+
+def test_ellipse_exact_reported_variant_ocr_and_tutor(tutor_app, monkeypatch):
+    """Use the reported production seed with synthetic ink and a captured OCR-shaped response."""
+    from core.domain.promoted.elective_a2_u06_ellipse import domain
+    from core.practice_question_store import _STORE
+    from core.routes import adaptive_api, analysis
+    client = _login(tutor_app)
+    question_uid = _issue_question(tutor_app, "ellipse", "", skill_id=ELLIPSE_SKILL, problem_type_id=ELLIPSE_OPERATION)
+    sid = 2102631
+    payload = domain.build_source(seed=17, domain_operation=ELLIPSE_OPERATION, constraints={"source_id": sid})["payload"]
+    assert "144" in payload["question_text"] and "(0,54)" in payload["question_text"]
+    correct = dict(payload["correct_answer"])
+    assert "5184" in correct["p2"]
+    work = "(x^2)/(2916)+(y^2)/(8100)=1"
+    wrong = dict(correct, p2=work)
+    ok, details = domain.grade_verified_details(payload, wrong)
+    assert ok is False and [row["correct"] for row in details] == [True, False]
+    assert domain.grade_verified_details(payload, correct)[0] is True
+    with tutor_app.app_context():
+        uid = User.query.filter_by(username="hw_life").one().id
+    stored = _STORE[f"user:{uid}"][question_uid]
+    stored.update(payload, question_uid=question_uid, status="generated", skill=ELLIPSE_SKILL)
+    with client.session_transaction() as ses:
+        ses.update(current_data=stored, current_question_uid=question_uid, current_skill_id=ELLIPSE_SKILL)
+    picture = "data:image/png;base64," + _png_b64(_ellipse_fraction_and_diagram_png())
+    monkeypatch.setattr(adaptive_api, "_call_ai_handwriting_checker", lambda *a, **k: {
+        "recognized_answer": work, "recognized_steps": [work], "mode": "final_answer_only", "confidence": 0.99,
+    })
+    recognition = client.post("/api/practice/ai-check-handwriting", json={"image_data_url": picture, "question_uid": question_uid})
+    assert recognition.status_code == 200, recognition.get_json()
+    rec = recognition.get_json()
+    assert not rec["recognition_incomplete"], rec
+    assert rec["recognized_answer"] == work and rec["is_correct"] is False
+    assert rec["completion_state"] == "in_progress"
+    original = analysis._handwriting_structured_analysis
+    seen = []
+    def spy(expr, *a, **k):
+        seen.append(expr)
+        return original(expr, *a, **k)
+    monkeypatch.setattr(analysis, "_handwriting_structured_analysis", spy)
+    class Reply:
+        text = json.dumps({"reply": "先確認短半軸，再代入平方關係。", "correct": False})
+    monkeypatch.setattr(analysis, "call_ai", lambda *a, **k: Reply())
+    monkeypatch.setattr(analysis, "call_google_model", lambda *a, **k: Reply())
+    response = client.post("/analyze_handwriting", json={"image_data_url": picture,
+        "normalized_answer": rec["normalized_answer"], "recognized_steps": rec["recognized_steps"],
+        "question_uid": question_uid})
+    assert response.status_code == 200, response.get_json()
+    result = response.get_json()
+    assert seen == [], result  # Do not let the tutor guess which subquestion an unlabeled equation belongs to.
+    assert not result.get("recognition_incomplete") and not result["correct"], result
+    assert result["handwriting_analysis"]["recognized_expression"] == work
+    assert result["handwriting_analysis"]["analysis_source"] == "ellipse_unlabeled_equation"
+    assert "若你正在做第 (2) 小題" in result["reply"] and "短軸長除以 2" in result["reply"]
+    assert "5184" not in result["reply"]  # No final answer disclosure.
+
+
+def test_ellipse_no_transcript_allows_image_recognition(tutor_app, monkeypatch):
+    client = _login(tutor_app)
+    work = "x^2/5184+y^2/8100=1"
+    question_uid = _issue_question(tutor_app, "Find the ellipse equation.", work,
+        skill_id=ELLIPSE_SKILL, problem_type_id=ELLIPSE_OPERATION)
+    from core.routes import analysis
+    vision = []
+    class Reply:
+        text = json.dumps({"expression": work})
+    def recognize(*a, **k):
+        if k.get("image_path"):
+            vision.append(True)
+            return Reply()
+        # This synthetic single-equation envelope is not an issued multipart
+        # checker contract. Only test the actual image retry, not its grade.
+        return type("Feedback", (), {"text": json.dumps({"reply": "已讀到方程式。", "correct": False})})()
+    monkeypatch.setattr(analysis, "call_ai", recognize)
+    monkeypatch.setattr(analysis, "call_google_model", recognize)
+    response = client.post("/analyze_handwriting", json={"image_data_url": "data:image/png;base64," + _png_b64(_ellipse_fraction_and_diagram_png()),
+        "normalized_answer": "", "recognized_steps": [], "question_uid": question_uid})
+    assert response.status_code == 200, response.get_json()
+    assert vision == [True]
+    assert not response.get_json().get("recognition_incomplete")
+    assert response.get_json()["handwriting_analysis"]["recognized_expression"] == work

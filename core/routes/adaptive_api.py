@@ -817,7 +817,7 @@ def ai_check_handwriting():
     except Exception:
         image_bytes = b""
     response["recognition_incomplete"] = recognition_is_last_line_only(
-        recognized_work, ink_band_count(image_bytes)
+        recognized_work, ink_band_count(image_bytes), problem_type_id=ctx.problem_type_id
     )
     response["image_payload_nonempty"] = True
     response["vision_invoked"] = True if response.get("vision_invoked") is None else response.get("vision_invoked")
