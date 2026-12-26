@@ -229,3 +229,7 @@ core/junior_kangxuan_1down_61_candidate.py -text
 # 2-up exact independently reviewed candidate and promoted package bytes.
 core/junior_kangxuan_2up_*_candidate.py -text
 core/domain/promoted/kangxuan_2up_*/** -text
+
+# 2-down exact reviewed candidate and promoted package bytes.
+core/junior_kangxuan_2down_*_candidate.py -text
+core/domain/promoted/kangxuan_2down_*/** -text
