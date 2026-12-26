@@ -1213,6 +1213,14 @@
             border-radius: 6px;
         }
         #subquestions-container.kx2up-factor-fields .multi-part-row { width:100%; max-width:100%; min-width:0; flex-wrap:wrap; }
+        #subquestions-container.kx2up-root-fields .multi-part-row { width:100%; max-width:100%; min-width:0; flex-wrap:wrap; }
+        #subquestions-container.kx2up-root-fields .ml-field-wrap,
+        #subquestions-container.kx2up-root-fields math-field { width:min(240px,100%); min-width:min(160px,100%) !important; max-width:100%; flex:1 1 160px; }
+        #subquestions-container.kx2up-root-fields .junior-no-solution-btn { padding:6px 12px; flex:0 0 auto; border:1px solid #64748b; border-radius:6px; background:#fff; color:#334155; font-size:14px; }
+        @media(max-width:600px) {
+            #subquestions-container.kx2up-root-fields .multi-part-row { display:flex!important; width:100%; }
+            #subquestions-container.kx2up-root-fields .multi-part-row .multi-part-input { min-width:min(160px,100%); flex:1 1 160px; max-width:100%; }
+        }
         #subquestions-container.kx2up-factor-fields .ml-field-wrap,
         #subquestions-container.kx2up-factor-fields math-field { width:min(240px,100%); min-width:min(160px,100%) !important; max-width:100%; flex:1 1 160px; }
         @media (max-width: 600px) {
@@ -8036,6 +8044,8 @@ span[style*="粗細"],
                 /^junior_kx_2up_2[123]_src\d{2}$/.test(String(payload?.problem_type_id || '')));
             if (subquestionsContainer) subquestionsContainer.classList.toggle('kx2up-factor-fields',
                 /^junior_kx_2up_3[12]_src\d{2}$/.test(String(payload?.problem_type_id || '')));
+            if (subquestionsContainer) subquestionsContainer.classList.toggle('kx2up-root-fields',
+                /^junior_kx_2up_4[123]_src\d{2}$/.test(String(payload?.problem_type_id || '')));
             if (isTableFillQuestion(payload)) {
                 if (answerInput) {
                     answerInput.style.display = 'none';
