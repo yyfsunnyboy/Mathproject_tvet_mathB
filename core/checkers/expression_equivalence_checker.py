@@ -610,7 +610,7 @@ def _is_factorized_expression(expr: Any) -> bool:
         return False
 
 
-def _is_fully_factorized_expression(expr: Any) -> bool:
+def _is_fully_factorized_expression(expr: Any, *, require_primitive: bool = False) -> bool:
     """Factorized and every non-constant factor is irreducible over the rationals."""
     if not _is_factorized_expression(expr):
         return False
@@ -621,7 +621,9 @@ def _is_fully_factorized_expression(expr: Any) -> bool:
             base = factor.base if factor.is_Pow else factor
             if not base.free_symbols:
                 continue
-            _, factors = factor_list(base)
+            content, factors = factor_list(base)
+            if require_primitive and abs(content) != 1:
+                return False
             if len(factors) != 1 or factors[0][1] != 1:
                 return False
         return True
@@ -723,12 +725,24 @@ def _is_simplest_radical_answer(user_raw: str, evaluated: Any) -> bool:
         from sympy import Add, Rational, factorint, preorder_traversal
 
         tree = _parse_sympy_unevaluated(user_raw)
-        if len(Add.make_args(tree)) != len(Add.make_args(evaluated)):
+        # A single common *rational* denominator / unary sign is already
+        # a simplified radical sum.  Do not force pupils to distribute it.
+        # Still reject products of sums, radical multipliers or denominators.
+        from sympy import Mul
+        combined = None
+        if tree.is_Mul:
+            factors=Mul.make_args(tree)
+            sums=[a for a in factors if a.is_Add]
+            if len(sums)==1 and all(a.is_Add or a.is_Rational or
+                    (a.is_Pow and a.args[0].is_Integer and a.args[1]==-1 and a.args[0]!=0)
+                    for a in factors):
+                combined=sums[0]
+        if len(Add.make_args(combined if combined is not None else tree)) != len(Add.make_args(evaluated)):
             return False
         for node in preorder_traversal(tree):
             if not (node.is_Mul or node.is_Pow):
                 continue
-            if any(arg.is_Add for arg in node.args):
+            if any(arg.is_Add for arg in node.args) and not (node is tree and combined is not None):
                 return False
             if not node.is_Pow:
                 continue
@@ -920,7 +934,7 @@ def check_expression_equivalence_debug(
             out["simplify_result"] = "required_form_failed"
             return out
         if (
-            (required_form in _FULLY_FACTORIZED_FORMS and not _is_fully_factorized_expression(user_expr))
+            (required_form in _FULLY_FACTORIZED_FORMS and not _is_fully_factorized_expression(_parse_sympy_unevaluated(ua_raw) if (answer_contract or {}).get("primitive_factors") else user_expr, require_primitive=bool((answer_contract or {}).get("primitive_factors"))))
             or (required_form == "kx31_simplified_linear_fraction"
                 and not _is_simplified_linear_fraction(ua_raw,user_expr))
             or (required_form == "reduced_rational_expression" and not _is_reduced_rational_expression(ua_raw))

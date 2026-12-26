@@ -243,18 +243,28 @@ def check(user_answer, correct_answer):
         # 雙向清理：剝除 LaTeX 符號與空格
         return str(s).strip().replace(" ", "").replace("，", ",").replace("$", "").replace("\\", "").lower()
     
-    u = _clean(user_answer)
+    # The question explicitly asks for a polynomial in descending power order.
+    # Older sessions stored coefficient CSV; retain compatibility for those
+    # expected answers, not the wrong answer format shown to students.
+    from core.checkers.junior_polynomial_order_checker import check_ordered_polynomial
+    from fractions import Fraction
     c_raw = _format_ans(correct_answer)
-    c = _clean(c_raw)
-    
-    if u == c: return {"correct": True, "result": "正確！"}
-    
     try:
-        import math
-        if math.isclose(float(u), float(c), abs_tol=1e-6): return {"correct": True, "result": "正確！"}
-    except: pass
-    
-    return {"correct": False, "result": r"答案錯誤。正確答案為：{ans}".replace("{ans}", c_raw)}
+        if "," in c_raw:
+            coefficients = [Fraction(v.strip()) for v in c_raw.split(",")]
+            degree = len(coefficients)-1
+            terms = []
+            for i, coefficient in enumerate(coefficients):
+                if coefficient:
+                    power=degree-i
+                    prefix="+" if coefficient>0 and terms else ""
+                    terms.append(prefix+str(coefficient)+(("*x"+("^"+str(power) if power>1 else "")) if power else ""))
+            c_raw="".join(terms) or "0"
+        ok=check_ordered_polynomial(user_answer,c_raw,False)
+    except (ValueError,TypeError,ZeroDivisionError):
+        ok=False
+    return {"correct":ok,"result":"正確！" if ok else "答案有誤，請將多項式展開並依降冪排列。"}
+
 
 
 import re
@@ -578,7 +588,7 @@ def generate(level=1):
         # Round to integer if very close to integer, otherwise keep float
         final_correct_coeffs = [int(round(c)) if abs(c - round(c)) < 1e-9 else c for c in correct_coeffs_raw[first_nonzero:]]
 
-    correct_answer_str = ",".join(map(str, final_correct_coeffs))
+    correct_answer_str = _generate_polynomial_latex(final_correct_coeffs)
 
     return {
         "question_text": question_text,

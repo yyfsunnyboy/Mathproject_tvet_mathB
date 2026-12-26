@@ -1019,6 +1019,34 @@
             min-height: 40px;
             padding: 3px 4px;
         }
+
+        /* Only the new junior polynomial tables need a compact six-column
+           layout. Keep the existing horizontal scroller for narrow phones. */
+        #question-media-container table.junior-polynomial-coefficients {
+            table-layout: fixed; width: 100%; min-width: 520px;
+        }
+        #question-media-container table.junior-polynomial-coefficients th,
+        #question-media-container table.junior-polynomial-coefficients td {
+            padding: 5px 3px; overflow-wrap: anywhere; min-width:0;
+        }
+        #question-media-container table.junior-polynomial-coefficients th:first-child,
+        #question-media-container table.junior-polynomial-coefficients td:first-child { width: 35%; }
+        #question-media-container table.junior-polynomial-coefficients math-field.ml-variant-table {
+            width: 100%; min-width:0; padding:3px 4px;
+        }
+        @media(max-width:600px) {
+            body.junior-kx2up-practice #question-text {overflow-x:auto; max-width:100%; padding-bottom:2px;}
+            body.junior-kx2up-practice .practice-compact-header {grid-template-columns:minmax(0,1fr);}
+            body.junior-kx2up-practice .practice-compact-header #skill-title {grid-column:1;grid-row:1;}
+            body.junior-kx2up-practice .practice-compact-header .level-selector {grid-column:1;grid-row:2;margin-left:0!important;}
+            body.junior-kx2up-practice .practice-compact-header .b1-stage-toolbar {grid-column:1;grid-row:3;}
+        }
+        body.junior-kx2up-practice math-field.ml-variant-multipart {padding-inline-end:10px;min-width:0;}
+        body.junior-kx2up-practice #question-media-container { max-width:100%; min-width:0; overflow-x:auto; }
+        body.junior-kx2up-practice #question-media-container img { max-width:100%; height:auto; object-fit:contain; }
+        body.junior-kx2up-practice #question-media-container table.math-table-fill td .table-fill-input:not(.table-fill-input-wide),
+        body.junior-kx2up-practice #question-media-container table.math-table-fill td math-field { min-width:3.65rem; width:100%; box-sizing:border-box; }
+        body.junior-kx2up-practice #question-media-container table.math-table-fill { table-layout:auto; }
         #question-media-container table.math-table-fill thead th,
         #question-media-container table.math-table-readonly thead th {
             background: #f1f5f9;
@@ -1183,6 +1211,20 @@
             padding: 4px 8px;
             border: 1px solid #334155;
             border-radius: 6px;
+        }
+        #subquestions-container.kx2up-factor-fields .multi-part-row { width:100%; max-width:100%; min-width:0; flex-wrap:wrap; }
+        #subquestions-container.kx2up-factor-fields .ml-field-wrap,
+        #subquestions-container.kx2up-factor-fields math-field { width:min(240px,100%); min-width:min(160px,100%) !important; max-width:100%; flex:1 1 160px; }
+        @media (max-width: 600px) {
+            #subquestions-container.kx2up-factor-fields .multi-part-row { width:100%; }
+            body.junior-kx2up-practice .practice-header-block #skill-title { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+        }
+        @media (max-width: 600px) {
+            #subquestions-container.kx2up-radical-fields { display:block !important; width:100%; max-width:100%; min-width:0; }
+            #subquestions-container.kx2up-radical-fields .multi-part-row { display:flex !important; width:100%; flex-wrap:wrap; min-width:0; }
+            #subquestions-container.kx2up-radical-fields .multi-part-row .mq-editable-field,
+            #subquestions-container.kx2up-radical-fields .multi-part-row math-field,
+            #subquestions-container.kx2up-radical-fields .multi-part-input { min-width: min(160px,100%); max-width:100%; flex: 1 1 160px; box-sizing:border-box; }
         }
         @media (max-width: 479px) {
             .multi-part-group,
@@ -1892,6 +1934,8 @@
         }
 
         .canvas-wrap {
+            min-width: 0;
+            max-width: 100%;
             position: relative;
             width: 100%;
             min-height: 160px;
@@ -2019,6 +2063,10 @@
         .student-navbar {
             flex: 0 0 auto;
         }
+        body[data-practice-skill-id^="jh_數學2上_"], body[data-practice-skill-id^="jh_數學2上_"] .container {
+            width:100%; max-width:100%; min-width:0;
+        }
+
 
         /* ===== Desktop: lock main stage to viewport ===== */
         @media (min-width: 900px) {
@@ -5144,8 +5192,8 @@ span[style*="粗細"],
             if (!container) return;
 
             const scratchpad = document.getElementById('scratchpad-container');
-            if (scratchpad && /^junior_kx_1down_61_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
-                && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')) {
+            if (scratchpad && ((/^junior_kx_1down_61_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
+                && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')) || (/^junior_kx_2up_51_src(?:03|07|09|10)$/.test(String(currentQuestion?.problem_type_id || '')) && String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_')))) {
                 const ratio=Number(currentQuestion.visual_spec?.junior_geometry_ratio);
                 if (ratio>0 && ratio<10) {
                     const width=container.getBoundingClientRect().width;
@@ -5156,6 +5204,12 @@ span[style*="粗細"],
                         if (scratchpad.style.minHeight!==(target+80)+'px') scratchpad.style.minHeight=(target+80)+'px';
                     }
                 }
+            }
+            if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_') && window.innerWidth <= 600 && container.getBoundingClientRect().width > window.innerWidth) {
+                // Wait for the responsive layout to settle rather than allocating
+                // a desktop-size canvas to a narrow student screen.
+                container.style.maxWidth = 'min(100%, calc(100vw - 48px))';
+                return;
             }
             const geometry = computeCanvasGeometry(container);
 
@@ -5892,6 +5946,13 @@ span[style*="粗細"],
         }
 
         function handleCorrectAnswer(checkPayload) {
+            if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_')
+                && ((Array.isArray(checkPayload?.junior_reference_solution) && checkPayload.junior_reference_solution.length) || checkPayload?.reference_image)) {
+                // Keep this same-card reference visible until the student chooses next.
+                const next=document.getElementById('next-question-btn');
+                if (next) {next.disabled=false;next.removeAttribute('aria-disabled');}
+                return Promise.resolve();
+            }
             if (CHAPTER_ASSESSMENT) {
                 // Show the correct verdict before going to the next numbered item.
                 // Leave the final item on screen so the student can finish explicitly.
@@ -6378,6 +6439,7 @@ span[style*="粗細"],
             const input = document.createElement('input');
             input.type = numericCell ? 'number' : 'text';
             input.className = 'table-fill-input';
+            if (inputType === 'percent') input.classList.add('control-text');
             input.dataset.fieldKey = fieldKey;
             if (label) input.dataset.studentLabel = label;
             input.setAttribute(
@@ -6489,6 +6551,10 @@ span[style*="粗細"],
             const juniorContingency = String(payload?.problem_type_id || '') === 'junior_kx_1down_51_src07'
                 && String(payload?.skill_id || '').startsWith('jh_數學1下_');
             if (juniorContingency) table.classList.add('junior-statistics-contingency');
+            if (String(payload?.skill_id || '').startsWith('jh_數學2上_') && /^junior_kx_2up_12_src(?:01|21)$/.test(String(payload?.problem_type_id || ''))) {
+                table.classList.add('junior-polynomial-table');
+                if (String(payload?.problem_type_id || '') === 'junior_kx_2up_12_src01') table.classList.add('junior-polynomial-coefficients');
+            }
 
             if (model.showCaption && model.title) {
                 const caption = document.createElement('caption');
@@ -6585,6 +6651,7 @@ span[style*="粗細"],
                 input.type = fallbackNumeric ? 'number' : 'text';
                 input.id = `table-fill-fallback-${index}`;
                 input.className = 'table-fill-input';
+                if (fallbackType === 'percent') input.classList.add('control-text');
                 input.dataset.fieldKey = String(cell.field_key || cell.label || '');
                 if (fallbackNumeric) input.inputMode = 'numeric';
                 else input.autocomplete = 'off';
@@ -7408,6 +7475,9 @@ span[style*="粗細"],
         function isJuniorKangxuan1downGeometry(payload) {
             const operation = String(payload?.problem_type_id || '');
             const spec = payload?.visual_spec;
+            if (String(payload?.skill_id || '').startsWith('jh_數學2上_')) {
+                return Boolean((/^junior_kx_2up_11_src(?:01|15|16|25)$/.test(operation) || /^junior_kx_2up_13_src(?:23|24|34)$/.test(operation) || /^junior_kx_2up_23_src\d{2}$/.test(operation) || /^junior_kx_2up_43_src(?:05|06|14)$/.test(operation) || /^junior_kx_2up_51_src(?:03|07|09|10)$/.test(operation)) && spec?.kind === 'image');
+            }
             if (!String(payload?.skill_id || '').startsWith('jh_數學1下_')) return false;
             return Boolean((/^junior_kx_1down_2[12]_src\d{2}$/.test(operation)
                 && ['coordinate_plane', 'cartesian_canvas', 'coordinate_plane_multi_figure'].includes(spec?.kind))
@@ -7599,7 +7669,8 @@ span[style*="粗細"],
                 }
                 const isJuniorStatTable=String(currentQuestion?.problem_type_id || '')==='junior_kx_1down_51_src07'
                     && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_');
-                const value = input ? String((isJuniorStatTable && input.tagName==='INPUT' ? window.PracticeMathLive?.getInputAnswer(input,currentQuestion) : undefined) ?? input.value ?? '').trim() : '';
+                const isJuniorPolyTable=/^junior_kx_2up_12_src(?:01|21)$/.test(String(currentQuestion?.problem_type_id || '')) && String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_');
+                const value = input ? String(((isJuniorStatTable || isJuniorPolyTable) && input.tagName==='INPUT' ? window.PracticeMathLive?.getInputAnswer(input,currentQuestion) : undefined) ?? input.value ?? '').trim() : '';
                 answers[String(fieldKey)] = value;
                 ordered.push(value);
             });
@@ -7635,7 +7706,9 @@ span[style*="粗細"],
                     && String(currentQuestion?.skill_id || '').startsWith('jh_');
                 const canCorrectKangxuan51Table = String(currentQuestion?.problem_type_id || '') === 'junior_kx_1down_51_src07'
                     && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_');
-                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable || canCorrectKangxuan31Table || canCorrectKangxuan51Table)
+                const canCorrectKangxuan2upTable = /^(?:junior_kx_2up_12_src(?:01|21)|junior_kx_2up_51_src(?:03|07|08|09|10|19))$/.test(String(currentQuestion?.problem_type_id || ''))
+                    && String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_');
+                input.disabled = !(canCorrectFrequency || canCorrectMath4ATable || canCorrectElectiveTable || canCorrectKangxuan31Table || canCorrectKangxuan51Table || canCorrectKangxuan2upTable)
                     || row.correct === true;
                 input.classList.remove('table-fill-correct', 'table-fill-incorrect', 'table-fill-missing');
                 if (cell) {
@@ -7671,6 +7744,8 @@ span[style*="粗細"],
                     group_label: String(part.group_label || ''),
                     input_type: String(part.input_type || 'text'),
                     choices: Array.isArray(part.choices) ? part.choices : [],
+                    mode: String(part.mode || ""),
+                    required_form: String(part.required_form || ""),
                     answer_order: part.answer_order == null ? index : part.answer_order,
                 }));
             if (fromParts.length > 0) return fromParts;
@@ -7827,6 +7902,21 @@ span[style*="粗細"],
                 row.appendChild(label);
             }
             row.appendChild(input);
+            if (part.required_form === 'junior_quadratic_root_set' || part.required_form === 'junior_no_solution' || part.mode === 'no_solution') {
+                const noReal = document.createElement('button');
+                noReal.type = 'button';
+                noReal.className = 'btn btn-outline-secondary btn-sm';
+                noReal.textContent = '無解';
+                noReal.addEventListener('click', () => {
+                    if (input.disabled) return;
+                    input.value = '無解';
+                    const mf = row.querySelector('math-field');
+                    if (mf && typeof mf.setValue === 'function') mf.setValue('\\text{無解}');
+                    input.dispatchEvent(new Event('input', {bubbles:true}));
+                    input.dispatchEvent(new Event('change', {bubbles:true}));
+                });
+                row.appendChild(noReal);
+            }
             container.appendChild(row);
         }
 
@@ -7851,7 +7941,7 @@ span[style*="粗細"],
 
         function configureElectiveA2U07MixedMultiChoices(payload) {
             const juniorOptions = payload?.skill_id?.startsWith('jh_')
-                && /^junior_kx_22_src(?:05|06|07|13|14|30|31)$/.test(String(payload.problem_type_id || ''));
+                && (/^junior_kx_22_src(?:05|06|07|13|14|30|31)$/.test(String(payload.problem_type_id || '')) || /^junior_kx_2up_31_src(?:10|30)$/.test(String(payload.problem_type_id || '')));
             if (!juniorOptions && !isVerifiedElectivePayload(payload)) return;
             const parts = payload?.answer_contract?.parts || [];
             if (!juniorOptions && parts.length < 2) return;
@@ -7942,6 +8032,10 @@ span[style*="粗細"],
 
         function renderSubquestionInputs(payload) {
             clearSubquestionInputs();
+            if (subquestionsContainer) subquestionsContainer.classList.toggle('kx2up-radical-fields',
+                /^junior_kx_2up_2[123]_src\d{2}$/.test(String(payload?.problem_type_id || '')));
+            if (subquestionsContainer) subquestionsContainer.classList.toggle('kx2up-factor-fields',
+                /^junior_kx_2up_3[12]_src\d{2}$/.test(String(payload?.problem_type_id || '')));
             if (isTableFillQuestion(payload)) {
                 if (answerInput) {
                     answerInput.style.display = 'none';
@@ -8126,6 +8220,7 @@ span[style*="粗細"],
             area.classList.remove('question-answer-inline');
             area.style.removeProperty('--question-inline-width');
             if (/^junior_kx_1down_(?:4[12]|51)_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) return;
+            if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_') && window.innerWidth <= 600) return;
             if (getComputedStyle(area).display !== 'grid') return;
             const visible = (node) => Boolean(node && node.offsetParent !== null);
             const media = document.getElementById('question-media-container');
@@ -8967,6 +9062,7 @@ span[style*="粗細"],
                 return;
             }
             currentQuestion = snapshot;
+            document.body.classList.toggle('junior-kx2up-practice', /^junior_kx_2up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2上_'));
             if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {
                 const reference = document.getElementById("chapter-assessment-reference");
                 // Reviewed junior drawing questions already render their reference control in the question surface.
@@ -9547,7 +9643,7 @@ span[style*="粗細"],
             if (contract?.answer_type !== 'multi_part' || parts?.length !== 1) return null;
             const part = parts[0];
             const choices = part?.choices;
-            if (!part?.key || part.input_type !== 'select' || !Array.isArray(choices)
+            if (!part?.key || part.required_form === 'junior_option_label_set' || part.input_type !== 'select' || !Array.isArray(choices)
                 || choices.length < 2 || choices.length > 6) return null;
             if (!choices.every((choice, i) => {
                 const letter = String.fromCharCode(65 + i);
@@ -10528,7 +10624,8 @@ span[style*="粗細"],
                         const tableVerdict = Array.isArray(data.per_part_results) && isTableFillQuestion(currentQuestion);
                         if (tableVerdict) applyTableGradingResult(data.per_part_results);
                         const frequencyWorksheet = tableVerdict
-                            && (getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction'
+                            && ((/^junior_kx_2up_12_src(?:01|21)$/.test(String(currentQuestion?.problem_type_id || '')) && String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_'))
+                                || getSkillId() === 'vh_數學B4_FrequencyDistributionTableConstruction'
                                 || (String(currentQuestion?.problem_type_id || '') === 'junior_kx_1down_51_src07'
                                     && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')));
                         if (isMath3AU08Partial(currentQuestion)) {
@@ -10559,8 +10656,8 @@ span[style*="粗細"],
                             resultDisplay.textContent = data.result || (data.correct ? '正確！' : '錯誤');
                         }
                         resultDisplay.className = data.correct ? 'correct' : 'incorrect';
-                        if (data.correct && /^(?:junior_kx_1down_51_src(?:06|35)|junior_kx_1down_61_src(?:05|12|13|14|15|33|37))$/.test(String(currentQuestion?.problem_type_id || ''))
-                            && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')
+                        if (data.correct && ((/^(?:junior_kx_1down_51_src(?:06|35)|junior_kx_1down_61_src(?:05|12|13|14|15|33|37))$/.test(String(currentQuestion?.problem_type_id || ''))
+                            && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')) || (/^junior_kx_2up_51_src(?:03|07|09|10)$/.test(String(currentQuestion?.problem_type_id || '')) && String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_')))
                             && typeof data.reference_image === 'string' && data.reference_image.length < 500000
                             && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(data.reference_image)) {
                             const label=document.createElement('p'); label.textContent='作圖參考（請自行對照，不計分）';
@@ -10572,6 +10669,13 @@ span[style*="粗細"],
                             && Array.isArray(data.geometry_reference_solution)) {
                             const reference=document.createElement('div'); reference.textContent='參考理由：'+data.geometry_reference_solution.join(' ');
                             resultDisplay.appendChild(reference);
+                        }
+                        if (data.correct && Array.isArray(data.junior_reference_solution) && data.junior_reference_solution.length) {
+                            const heading=document.createElement('p');heading.textContent='參考解法';
+                            const list=document.createElement('ol');
+                            data.junior_reference_solution.forEach(step=>{const li=document.createElement('li');li.textContent=String(step);list.appendChild(li);});
+                            resultDisplay.append(heading,list);
+                            renderMathContent(resultDisplay);
                         }
                         if (data.mistake_notebook_review_completed && data.mistake_notebook_message) {
                             const reviewNotice = document.createElement('div');

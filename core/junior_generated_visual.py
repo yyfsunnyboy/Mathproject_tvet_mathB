@@ -23,4 +23,4 @@ def data_url(figures):
     for r,w,h in zip(roots,widths,heights):
         r.set("x","0");r.set("y",f"{y:g}");r.set("width",f"{width:g}");r.set("height",f"{h*width/w:g}")
         out.append(r);y+=h*width/w
-    return "data:image/svg+xml;base64,"+base64.b64encode(ET.tostring(out,encoding="utf8")).decode()
+    return "data:image/svg+xml;base64,"+base64.b64encode(ET.tostring(out,encoding="utf-8")).decode()

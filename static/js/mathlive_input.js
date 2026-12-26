@@ -191,6 +191,8 @@
             .replace(/(?:\\right\s*)?\\\}/g, VISIBLE_CLOSE_BRACE);
         s = s.replace(/\\left\s*\./g, '').replace(/\\right\s*\./g, '');
 
+        // Normalize plus/minus before root conversion joins the command to sqrt.
+        s = s.replace(/\\pm(?=\\sqrt|\b)/g, '+-');
         // Recursively handle fractions, roots, exponents
         s = replaceFractions(s);
         s = replaceRoots(s);
@@ -627,7 +629,7 @@
         const issued = getCurrentQuestionPayload() || (typeof currentQuestion !== 'undefined' ? currentQuestion : null);
         const fieldKey = inputEl?.dataset?.fieldKey;
         if (fieldKey && String(issued?.skill_id || '').startsWith('jh_')
-            && /^junior_kx_(?:\d{2}|1down_\d{2})_src\d{2}$/.test(String(issued.problem_type_id || ''))
+            && /^junior_kx_(?:\d{2}|1down_\d{2}|2up_\d{2})_src\d{2}$/.test(String(issued.problem_type_id || ''))
             && Array.isArray(issued.answer_contract?.parts)) {
             const declared = issued.answer_contract.parts.find(part => String(part.key || part.field_key || '') === fieldKey);
             if (declared) {

@@ -184,6 +184,22 @@ def normalize_table_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
             }
             for key in keys
         ]
+    junior_poly_table = (
+        str(out.get("skill_id") or "").startswith("jh_數學2上_")
+        and out.get("problem_type_id") in {"junior_kx_2up_12_src01", "junior_kx_2up_12_src21"}
+    )
+    junior_stats_table = (
+        str(out.get("skill_id") or "").startswith("jh_數學2上_")
+        and out.get("problem_type_id") in {f"junior_kx_2up_51_src{n:02d}" for n in (3,7,8,9,10,19)}
+    )
+    if junior_poly_table or junior_stats_table:
+        # Column-major answer contracts and row-major cells describe the same
+        # question; bind by exact issued field keys, never by their positions.
+        by_key = {str(part.get("field_key") or part.get("key")): part for part in parts}
+        keys = [cell["field_key"] for cell in sorted_blanks]
+        if (junior_poly_table and len(parts) != 15) or len(parts)!=len(by_key) or len(parts)!=len(keys) or len(keys)!=len(set(keys)) or set(by_key)!=set(keys):
+            raise ValueError("Kangxuan table unmatched response fields")
+        parts = [by_key[key] for key in keys]
     auto_labels = _student_label_sequence(len(sorted_blanks))
     enriched_blanks: list[dict[str, Any]] = []
     answer_order: list[str] = []
@@ -193,7 +209,9 @@ def normalize_table_question_payload(payload: dict[str, Any]) -> dict[str, Any]:
         field_key = str(blank.get("field_key") or part.get("key") or f"field_{index + 1}").strip()
         existing_label = str(blank.get("label") or "").strip()
         part_label = str(part.get("label") or part.get("key") or "").strip()
-        if (out.get("problem_type_id") == "junior_kx_1down_51_src07"
+        if (junior_poly_table or junior_stats_table) and existing_label:
+            student_label = existing_label
+        elif (out.get("problem_type_id") == "junior_kx_1down_51_src07"
                 and str(out.get("skill_id") or "").startswith("jh_數學1下_") and existing_label):
             student_label = existing_label
         elif _is_student_facing_label(existing_label):

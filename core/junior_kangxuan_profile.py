@@ -982,13 +982,18 @@ def inspect_word_native_math_and_shapes(docx: Path, parents: list[dict], *, incl
         current=None
         for row in check_rows:
             number=re.match(r"^(\d+)\.?\s*(?:[「『]|承上題)",normalize(row["text"]))
+            if not number and any(p.get("verified_missing_concept_open_quote") for p in concept):
+                number=re.match(r"^(4)\s*解方程式",normalize(row["text"]))
             if number:
                 current=[int(number[1]),[]];concept_groups.append(current)
             if current is not None:current[1].append(row)
         if [n for n,_ in concept_groups]!=list(range(1,len(concept)+1)):concept_groups=[]
     for p in parents:
         scope=None;struct=p.get("word_structural_evidence");specific_rows=None
-        if struct:
+        if include_embedded_docx and p.get("verified_word_task_range"):
+            lo,hi=p["verified_word_task_range"]
+            if 0<=lo<hi<=len(body):scope=(lo,hi)
+        elif struct:
             lo=struct["body_index"];hi=struct.get("next_marker_body_index") or len(body)
             # Source table immediately follows heading: exclude narrative and
             # following supplementary textbook prose. It contains explicit
@@ -1353,16 +1358,55 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學1下" and section=="4-2":
         from core.junior_kangxuan_1down_source_layout import repair_42_layout
         repair_42_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="5-1":
+        from core.junior_kangxuan_2up_source_layout import repair_51_layout
+        repair_51_layout(docx,pdf,parents)
     if volume=="數學1下" and section=="5-1":
         from core.junior_kangxuan_1down_ch56_layout import repair_51_layout
         repair_51_layout(docx,pdf,parents)
     if volume=="數學1下" and section=="6-1":
         from core.junior_kangxuan_1down_ch56_layout import repair_61_layout
         repair_61_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="1-1":
+        from core.junior_kangxuan_2up_source_layout import repair_11_layout as repair_2up_11_layout
+        repair_2up_11_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="1-2":
+        from core.junior_kangxuan_2up_source_layout import repair_12_layout as repair_2up_12_layout
+        repair_2up_12_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="1-3":
+        from core.junior_kangxuan_2up_source_layout import repair_13_layout as repair_2up_13_layout
+        repair_2up_13_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="2-1":
+        from core.junior_kangxuan_2up_source_layout import repair_21_layout
+        repair_21_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="2-2":
+        from core.junior_kangxuan_2up_source_layout import repair_22_layout
+        repair_22_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="2-3":
+        from core.junior_kangxuan_2up_source_layout import repair_23_layout
+        repair_23_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="3-1":
+        from core.junior_kangxuan_2up_source_layout import repair_31_layout
+        repair_31_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="3-2":
+        from core.junior_kangxuan_2up_source_layout import repair_32_layout
+        repair_32_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="4-3":
+        from core.junior_kangxuan_2up_source_layout import repair_43_layout
+        repair_43_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="4-1":
+        from core.junior_kangxuan_2up_source_layout import repair_41_layout
+        repair_41_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="4-2":
+        from core.junior_kangxuan_2up_source_layout import repair_42_layout
+        repair_42_layout(docx,pdf,parents)
+    if volume=="數學2上" and section=="5-1":
+        from core.junior_kangxuan_2up_source_layout import repair_51_layout
+        repair_51_layout(docx,pdf,parents)
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
-    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume=="數學1下"))
+    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume in ("數學1下","數學2上")))
     formula_metrics["non_mathtype_ole_review_required"]=parsed["summary"].get("non_mathtype_ole_skipped",0)
     if volume=="數學1下" and section=="1-1":
         from core.junior_kangxuan_1down_source_layout import repair_11_layout
@@ -1413,6 +1457,24 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     except Exception as exc:
         visual={"errors":1,"questions_scanned":len(parents),"questions_matched":0,"rows":[]}
         visual_error=type(exc).__name__
+    if volume=="數學2上" and section=="1-1":
+        from core.junior_kangxuan_2up_source_layout import finalize_11_visuals
+        finalize_11_visuals(docx,pdf,parents)
+    if volume=="數學2上" and section=="2-3":
+        from core.junior_kangxuan_2up_source_layout import finalize_23_visuals
+        finalize_23_visuals(docx,pdf,parents)
+    if volume=="數學2上" and section=="4-3":
+        from core.junior_kangxuan_2up_source_layout import finalize_43_visuals
+        finalize_43_visuals(docx,pdf,parents)
+    if volume=="數學2上" and section=="4-1":
+        from core.junior_kangxuan_2up_source_layout import finalize_41_visuals
+        finalize_41_visuals(docx,pdf,parents)
+    if volume=="數學2上" and section=="4-2":
+        from core.junior_kangxuan_2up_source_layout import finalize_42_visuals
+        finalize_42_visuals(docx,pdf,parents)
+    if volume=="數學2上" and section=="5-1":
+        from core.junior_kangxuan_2up_source_layout import finalize_51_visuals
+        finalize_51_visuals(docx,pdf,parents)
     visual_metrics={key:value for key,value in visual.items() if key!="rows"}
     gate = evaluate_stage1_gate(rows)
     # The lexical preview deliberately cannot certify the required formula,

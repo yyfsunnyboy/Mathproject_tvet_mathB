@@ -669,6 +669,17 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
             stored["reference_image"]=ref
         if str(stored.get("problem_type_id") or "").startswith("junior_kx_1down_61_src") and isinstance(data.get("reference_solution"),list):
             stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:12]]
+    if (str(stored.get("skill_id") or "").startswith("jh_數學2上_")
+            and stored.get("problem_type_id") in {f"junior_kx_2up_51_src{n:02d}" for n in (3,7,9,10)}):
+        ref=data.get("reference_image")
+        if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):
+            stored["reference_image"]=ref
+        if isinstance(data.get("reference_solution"),list):
+            stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:20]]
+    if (str(stored.get("skill_id") or "").startswith("jh_數學2上_")
+            and stored.get("problem_type_id") in {"junior_kx_2up_31_src35","junior_kx_2up_32_src19","junior_kx_2up_41_src11","junior_kx_2up_41_src18","junior_kx_2up_41_src31","junior_kx_2up_42_src30","junior_kx_2up_51_src21"}):
+        if isinstance(data.get("reference_solution"),list):
+            stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:20]]
     if data.get("chapter_assessment") is True:
         stored["chapter_assessment"] = True
         stored["chapter_historical"] = data.get("chapter_historical") is True

@@ -35,6 +35,9 @@
                 canvas: part.canvas && typeof part.canvas === "object" ? part.canvas : null,
                 choices: Array.isArray(part.choices) ? part.choices : [],
                 checker: String(part.checker || part.checker_key || ""),
+                ...(/^junior_kx_2up_4[123]_src\d{2}$/.test(String(cq.problem_type_id || "")) ? {
+                    mode: String(part.mode || ""), required_form: String(part.required_form || "")
+                } : {}),
                 expected_answer: part.expected_answer == null ? "" : String(part.expected_answer),
                 answer_order: part.answer_order == null ? index : part.answer_order,
                 ...(/^m4a_u(?:09|10)_/.test(String(cq.problem_type_id || "")) ? {
@@ -148,6 +151,7 @@
 
     function controlKind(part) {
         const checker = String((part && (part.checker || part.checker_key)) || "").toLowerCase();
+        if (part?.input_type === "percent") return "text";
         if (part?.input_type === "math_expression") return "expression";
         if (["text_checker", "text_short_checker", "event_text"].includes(checker)) return "text";
         const expected = String((part && part.expected_answer) || "");
@@ -431,6 +435,22 @@
             row.appendChild(label);
         }
         row.appendChild(control);
+        if (part.required_form === "junior_quadratic_root_set" || part.required_form === "junior_no_solution" || part.mode === "no_solution") {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "junior-no-solution-btn";
+            button.textContent = "無解";
+            button.setAttribute("aria-label", "填入無解");
+            button.addEventListener("click", () => {
+                if (control.disabled || control.readOnly) return;
+                const field = row.querySelector("math-field");
+                if (field && typeof field.setValue === "function") field.setValue("\\text{無解}");
+                control.value = "無解";
+                control.dispatchEvent(new Event("input", {bubbles: true}));
+                control.dispatchEvent(new Event("change", {bubbles: true}));
+            });
+            row.appendChild(button);
+        }
         container.appendChild(row);
     }
 

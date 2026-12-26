@@ -206,6 +206,9 @@ def catalog(section=SECTION):
     return g.junior_kx11_stage_catalog
 
 def card_catalog(skill):
+    if str(skill or "").startswith("jh_數學2上_"):
+        from core.junior_kangxuan_2up_runtime import card_catalog as two_up_cards
+        return two_up_cards(skill)
     if str(skill or "").startswith("jh_數學1下_"):
         from core.junior_kangxuan_1down_runtime import card_catalog as one_down_cards
         return one_down_cards(skill)
@@ -271,6 +274,9 @@ def worksheet(section=SECTION):
 
 
 def worksheet_scope(volume, chapter, section=None):
+    if volume=="數學2上":
+        from core.junior_kangxuan_2up_runtime import worksheet_scope as two_up_worksheet
+        return two_up_worksheet(volume,chapter,section)
     if volume=="數學1下":
         from core.junior_kangxuan_1down_runtime import worksheet_scope as one_down_worksheet
         return one_down_worksheet(volume,chapter,section)
@@ -353,6 +359,11 @@ def variant(slot,seed,*,allow_drawing_study=False):
     selected_domain=next((key for key,skills in (
         (second_domain_key,second_skills),(third_domain_key,third_skills),(fourth_domain_key,fourth_skills),(factors_domain,factors_skills),(cycles_domain,cycles_skills),(fraction_domain,fraction_skills),(exponent_domain,exponent_skills),(linear_domain,linear_skills),(equation_domain,equation_skills),(application_domain,application_skills)
     ) if skill in skills),DOMAIN_KEY)
+    if skill.startswith("jh_數學2上_"):
+        from core.junior_kangxuan_2up_runtime import domain_for_skill
+        domain=domain_for_skill(skill)
+        if domain is None:raise ValueError("junior_2up_domain_unavailable")
+        selected_domain=domain.DOMAIN_KEY
     if skill.startswith("jh_數學1下_"):
         from core.junior_kangxuan_1down_runtime import domain_for_skill
         domain=domain_for_skill(skill)

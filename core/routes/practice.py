@@ -1848,6 +1848,8 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             ref=current.get("reference_image")
             if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):extra["reference_image"]=ref
             if str(current.get("problem_type_id") or "").startswith("junior_kx_1down_61_src"):extra["geometry_reference_solution"]=solution or current.get("reference_solution") or []
+        if okay and current["skill_id"].startswith("jh_數學2上_") and current.get("problem_type_id") in {"junior_kx_2up_31_src35","junior_kx_2up_32_src19","junior_kx_2up_41_src11","junior_kx_2up_41_src18","junior_kx_2up_41_src31","junior_kx_2up_42_src30","junior_kx_2up_51_src21"}:
+            extra["junior_reference_solution"]=solution or current.get("reference_solution") or []
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=[{k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
                                          for p in verdict.get("per_part_results") or []],
@@ -2736,7 +2738,9 @@ def _emit_check_result(
         from core.gencode.answer_grading import attach_correct_answer_feedback
 
         kx51_op = str(current_question.get("problem_type_id") or "") if skill_id.startswith("jh_數學1下_") else ""
-        if kx51_op == "junior_kx_1down_51_src07" and out.get("correct") is False:
+        kx2up_table=(skill_id.startswith("jh_數學2上_") and current_question.get("problem_type_id") in {"junior_kx_2up_12_src01","junior_kx_2up_12_src21"})
+        kx2up_stats=(skill_id.startswith("jh_數學2上_") and str(current_question.get("problem_type_id") or "").startswith("junior_kx_2up_51_src"))
+        if (kx51_op == "junior_kx_1down_51_src07" or (skill_id.startswith("jh_數學2上_") and str(current_question.get("problem_type_id") or "").startswith("junior_kx_2up_"))) and out.get("correct") is False:
             reveal_incorrect_answer = False
         if reveal_incorrect_answer:
             out = attach_correct_answer_feedback(out, current_question)
@@ -2744,11 +2748,22 @@ def _emit_check_result(
             # Correct/incorrect status and diagnostic fields are public; the
             # shared answer display would expose the solution before a retry.
             out.setdefault("all_correct", out.get("correct") is True)
+            if skill_id.startswith("jh_數學2上_") and out.get("correct") is False:
+                out.pop("expected_answer", None)
+                out["per_part_results"] = [
+                    {k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
+                    for p in out.get("per_part_results") or [] if isinstance(p, dict)
+                ]
         if kx51_op in {"junior_kx_1down_51_src06", "junior_kx_1down_51_src35", *[f"junior_kx_1down_61_src{n:02d}" for n in (5,12,13,14,15,33,37)]} and out.get("correct") is True:
             ref=current_question.get("reference_image")
             if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):
                 out["reference_image"]=ref
             if kx51_op.startswith("junior_kx_1down_61_src"):out["geometry_reference_solution"]=current_question.get("reference_solution") or []
+        if kx2up_stats and current_question.get("problem_type_id") in {f"junior_kx_2up_51_src{n:02d}" for n in (3,7,9,10)} and out.get("correct") is True:
+            ref=current_question.get("reference_image")
+            if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):out["reference_image"]=ref
+        if out.get("correct") is True and skill_id.startswith("jh_數學2上_") and current_question.get("problem_type_id") in {"junior_kx_2up_31_src35","junior_kx_2up_32_src19","junior_kx_2up_41_src11","junior_kx_2up_41_src18","junior_kx_2up_41_src31","junior_kx_2up_42_src30","junior_kx_2up_51_src21"}:
+            out["junior_reference_solution"]=current_question.get("reference_solution") or []
         worked = current_question.get("worked_solution") or {}
         if worked.get("kind") == "b1_remainder_factor":
             if (type(out.get("correct")) is bool and not out.get("system_error")

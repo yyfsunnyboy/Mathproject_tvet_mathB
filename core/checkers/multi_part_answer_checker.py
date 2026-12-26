@@ -177,12 +177,27 @@ def _check_part(
     equivalence_type: str,
     part: dict[str, Any],
 ) -> bool:
+    if part.get("required_form")=="junior_square_root_pair":
+        from core.checkers.junior_square_root_pair_checker import check_square_root_pair
+        return check_square_root_pair(student_answer,expected_answer)
+    if part.get("required_form") in {"junior_polynomial_ascending", "junior_polynomial_descending"}:
+        from core.checkers.junior_polynomial_order_checker import check_ordered_polynomial
+        return check_ordered_polynomial(student_answer,expected_answer,part["required_form"]=="junior_polynomial_ascending")
     if part.get("required_form") in {"junior_equivalent_ordered_ratio", "junior_simplest_integer_ratio"}:
         from core.checkers.junior_ratio_proportion_checker import check_ratio
         return check_ratio(student_answer, expected_answer, part["required_form"]=="junior_simplest_integer_ratio")
     if str(part.get("required_form") or "").startswith("junior_inequality_"):
         from core.checkers.junior_inequality_checker import check_junior_inequality
         return check_junior_inequality(student_answer,expected_answer,part["required_form"].removeprefix("junior_inequality_"),part.get("variable","x"))
+    if part.get("required_form") == "junior_statistics_percentage_equivalent":
+        from core.checkers.math_input_normalization import parse_exact_number,latex_to_plain
+        raw=latex_to_plain(student_answer).strip().replace("％","%")
+        explicit=raw.endswith("%")
+        if explicit:raw=raw[:-1].strip()
+        if "%" in raw:return False
+        left=parse_exact_number(raw,allow_repeating=False)
+        right=parse_exact_number(expected_answer,allow_repeating=False)
+        return left is not None and right is not None and (left==right or (not explicit and left*100==right))
     if part.get("required_form") == "junior_statistics_percentage":
         from core.checkers.math_input_normalization import parse_exact_number
         import re
@@ -214,6 +229,9 @@ def _check_part(
                                      "ascending_integer_list", "fixed_four_digits"}:
         from core.checkers.junior_factors_form_checker import check_junior_factors_form
         return check_junior_factors_form(student_answer, expected_answer, part["required_form"])
+    if part.get("required_form") == "junior_quadratic_root_set":
+        from core.checkers.junior_quadratic_root_set_checker import check_quadratic_root_set
+        return check_quadratic_root_set(student_answer,expected_answer)
     if part.get("required_form") == "junior_option_label_set":
         from core.checkers.exact_multi_choice import exact_choice_set_matches
         return (isinstance(expected_answer, str)
@@ -543,6 +561,24 @@ def check_multi_part_answer(
                     row["reason"] = "correct" if correct else "incorrect"
                 if not correct:
                     failed_parts.append(row["key"])
+
+    # A single digest-bound square-difference task has two interchangeable
+    # factor blanks among other independent fields.  Apply a bijection only
+    # to those two fields, so repeating the same factor can never pass.
+    if (str((payload or {}).get("problem_type_id") or "")=="junior_kx_2up_31_src15"
+            and str((payload or {}).get("skill_id") or "").startswith("jh_數學2上_")
+            and len(parts)==len(per_part_results)==4):
+        indices=[i for i,p in enumerate(parts) if p.get("commutative_pair")=="factor_pair_15"]
+        if indices==[2,3]:
+            pair=[per_part_results[i] for i in indices]
+            swapped=[row["reason"]!="missing_part" and _check_part(student_answer=row["student_answer"],expected_answer=other["expected_answer"],checker=row["checker"],equivalence_type=row["equivalence_type"],part=parts[i]) for i,row,other in zip(indices,pair,reversed(pair))]
+            if sum(swapped)>sum(row["correct"] for row in pair):
+                expected_values=[row["expected_answer"] for row in reversed(pair)]
+                for row,ok,expected in zip(pair,swapped,expected_values):
+                    row["expected_answer"]=normalized_correct[row["key"]]=expected
+                    row["correct"]=ok
+                    if row["reason"]!="missing_part":row["reason"]="correct" if ok else "incorrect"
+                failed_parts=[row["key"] for row in per_part_results if not row["correct"]]
 
     overall_correct = bool(parts) and not failed_parts and len(per_part_results) == len(parts)
     return {
