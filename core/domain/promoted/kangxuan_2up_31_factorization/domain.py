@@ -4,6 +4,7 @@ stdlib only; exact int/Fraction algebra; original randomized items; no network.
 Public API: SCOPE, SKILLS, OPERATIONS, generate, anchor, skill_for, stage, student_view,
 grade, check_part, build/Build, validate, adapt.
 """
+import json
 import math
 import random
 import re

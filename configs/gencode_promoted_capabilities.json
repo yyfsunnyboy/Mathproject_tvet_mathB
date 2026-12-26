@@ -50902,8 +50902,8 @@
       }
     },
     "junior_high.kangxuan_2up_31_factorization": {
-      "approved_by": "Project owner 葉士瑋 explicit third-volume automatic release authorization Sentinel_adfba9a499808191b3706f694ab1cea0, reaffirmed 11:12 and final independent Claude QA substitution Sentinel_fa19c553bad8819190f01d786be27027; GPT math review + genuine Antigravity source and initial independent QA + actual Claude student browser closure independent_claude_final_ch3_recheck.md SHA256 942a5d19fdde0fe651947e959f3926c802f467401c5887a1c86cd2ef6bd5b308; no per-question human review claimed",
-      "bundle_sha256": "38279eef5fda1821d17ff83d5a4ea0757e68ec304e7c173584c88db678f67b1e",
+      "approved_by": "Project owner 葉士瑋 explicit third-volume automatic release authorization Sentinel_adfba9a499808191b3706f694ab1cea0, reaffirmed 11:12 and final independent Claude QA substitution Sentinel_fa19c553bad8819190f01d786be27027; GPT math review + genuine Antigravity source and initial independent QA + actual Claude student browser closure independent_claude_final_ch3_recheck.md SHA256 942a5d19fdde0fe651947e959f3926c802f467401c5887a1c86cd2ef6bd5b308; no per-question human review claimed; exact one-line missing json import post-deploy repair, actual 329/329 formal receipt-bound catalogs / 67 positions PASS; independent Claude independent_claude_live_catalog_hotfix.md SHA256 b18697dfefe94ffc1a916dc3518e1ea6de77623b551255a281c85c8165915d5d",
+      "bundle_sha256": "8d489651508accdb8c4c494b8f2ea40eca4a03e51fa6b9b926150688c453309e",
       "capabilities": [
         "junior_kx_2up_31_src04",
         "junior_kx_2up_31_src05",
@@ -51552,13 +51552,13 @@
       },
       "package_files": {
         "__init__.py": "fed86c37afc19c3241638e924623483bb2097b34dda8480f2a4bb46aa287a301",
-        "domain.py": "19e150128c70bb3c63255b5ee06575bb76b136e9002d033d2b5eb2e3f8554415"
+        "domain.py": "493803820209ccae7887d4ea0b74276c93457e76ea177d6ad164e5dc2563ea1c"
       },
       "package_import": "core.domain.promoted.kangxuan_2up_31_factorization",
       "package_name": "kangxuan_2up_31_factorization",
       "proposal_id": "junior_kangxuan_2up_31_review",
-      "proposal_revision": "19e150128c70bb3c63255b5ee06575bb76b136e9002d033d2b5eb2e3f8554415",
-      "registry_revision": "promoted-38279eef5fda",
+      "proposal_revision": "493803820209ccae7887d4ea0b74276c93457e76ea177d6ad164e5dc2563ea1c",
+      "registry_revision": "promoted-8d489651508a",
       "skill_bindings": {
         "jh_數學2上_FactorizationByMultiplicationFormulas": {
           "allowed_operations": [

@@ -49,3 +49,24 @@ def test_actual_generated_practice_wrong_correct_and_private_refs(code,targets,m
                     assert "expected_answer" not in result and all("expected_answer" not in part for part in result.get("per_part_results", [])),(op,result)
                 if code=="51" and n in (3,7,9,10):assert ("reference_image" in result)==expect,(op,result)
                 if (code,n) in (("31",35),("32",19),("42",30),("51",21)):assert bool(result.get("junior_reference_solution"))==expect,(op,result)
+
+
+def test_reviewed_catalog_reads_anchor_json_in_every_section(monkeypatch):
+    import importlib, json
+    from types import SimpleNamespace
+    from core import junior_kangxuan_originals
+    # Only the expensive receipt file check is mocked; every domain's real
+    # reviewed_order / resolve_catalog must parse actual anchor JSON.
+    monkeypatch.setattr(junior_kangxuan_originals, "entry_for_junior_reviewed_row", lambda row: {"junior_reviewed_original": True})
+    count = assessment = 0
+    for code in ("11", "12", "13", "21", "22", "23", "31", "32", "41", "42", "43", "51"):
+        d = importlib.import_module("core.junior_kangxuan_2up_" + code + "_candidate")
+        rows = []
+        for n in d.OPERATIONS.values():
+            curriculum, volume, chapter, section = d.SCOPE
+            rows.append(SimpleNamespace(id=n, source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section, skill_id=d.skill_for(n), notes=json.dumps({"question_anchor": {"publisher":"kangxuan", "source_order":n, "anchor_id":d.anchor(n)}})))
+        catalog = d.resolve_catalog(rows)
+        assert len(catalog) == len(rows), code
+        count += len(catalog)
+        assessment += sum(r["worksheet_order"] is not None for r in catalog.values())
+    assert (count, assessment) == (329, 67)
