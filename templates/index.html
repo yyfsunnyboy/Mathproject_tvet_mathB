@@ -4306,6 +4306,12 @@ span[style*="粗細"],
             return paintSpec(visualSpec, '', 0.62);
         }
 
+        function isJuniorKangxuan2upStatsChart(payload) {
+            return /^junior_kx_2up_51_src\d{2}$/.test(String(payload?.problem_type_id || ''))
+                && String(payload?.skill_id || '').startsWith('jh_數學2上_')
+                && payload?.visual_spec?.kind === 'image';
+        }
+
         function applyQuestionScratchpadBackground(payload, { keepQuestionMedia = false } = {}) {
             scheduleResizeCanvas();
             const layer = getScratchpadBackgroundLayer();
@@ -4320,7 +4326,7 @@ span[style*="粗細"],
                 || (isVerifiedElectiveA2U07Payload(payload) && Number(payload.textbook_example_id) === 2102659);
             if (typeof layer.setCompactQuestionFigure === 'function') {
                 layer.setCompactQuestionFigure(!(readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
-                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload) || isJuniorKangxuan11WritableNumberLine(payload) || isJuniorKangxuan1downGeometry(payload)
+                    || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload) || isJuniorKangxuan11WritableNumberLine(payload) || isJuniorKangxuan1downGeometry(payload) || isJuniorKangxuan2upStatsChart(payload)
                     || (isMath3AU03ScratchpadFigure(payload)
                         && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
                         && (payload.answer_contract?.parts || []).some(part => part.checker === 'angle_set_checker'))
@@ -5200,9 +5206,14 @@ span[style*="粗細"],
             if (!container) return;
 
             const scratchpad = document.getElementById('scratchpad-container');
+            const isJuniorStatsChart = isJuniorKangxuan2upStatsChart(currentQuestion);
             if (scratchpad && ((/^junior_kx_1down_61_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
-                && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')) || (/^junior_kx_2up_51_src(?:03|07|09|10)$/.test(String(currentQuestion?.problem_type_id || '')) && String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_')))) {
-                const ratio=Number(currentQuestion.visual_spec?.junior_geometry_ratio);
+                && String(currentQuestion?.skill_id || '').startsWith('jh_數學1下_')) || isJuniorStatsChart)) {
+                // All single generated 2up statistics charts have a 640×420 viewBox.
+                // Composite drawing tasks carry their own explicit aspect ratio.
+                // The default scratchpad height shrinks read-only charts to tiny
+                // labels on landscape iPads; reserve width-proportional height.
+                const ratio=Number(currentQuestion.visual_spec?.junior_geometry_ratio || (isJuniorStatsChart ? 420 / 640 : 0));
                 if (ratio>0 && ratio<10) {
                     const width=container.getBoundingClientRect().width;
                     if (width>0) {

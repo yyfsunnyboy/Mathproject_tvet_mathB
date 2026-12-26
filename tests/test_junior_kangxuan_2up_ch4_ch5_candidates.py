@@ -81,3 +81,36 @@ def test_geometry_nested_panel_no_duplicate_visible_heading():
     from core import junior_kangxuan_1down_51_candidate as stats
     root=ET.fromstring(base64.b64decode(stats.generate(35,0)["image_base64"].split(",",1)[1]))
     assert ["".join(el.itertext()) for el in root.iter(ns+"text")].count("0")>=2
+
+
+def test_statistics_chart_readable_scope_and_actual_aspect_ratios():
+    import base64,json,shutil,subprocess
+    from pathlib import Path
+    from xml.etree import ElementTree as ET
+    from core import junior_kangxuan_2up_51_candidate as d
+    html=(Path(__file__).resolve().parents[1]/"templates/index.html").read_text(encoding="utf-8")
+    start=html.index("function isJuniorKangxuan2upStatsChart(")
+    end=html.index("function applyQuestionScratchpadBackground(",start)
+    cases=[];expected=[];image_count=0
+    for n in range(1,22):
+        op=d.mastery_for(n);p=d.adapt(d.build(seed=1,domain_operation=op),domain_operation=op)
+        is_image=bool(p.get("image_base64"))
+        cases.append({"skill_id":d.skill_for(n),"problem_type_id":op,"visual_spec":p.get("visual_spec")})
+        expected.append(is_image)
+        if is_image:
+            image_count+=1
+            root=ET.fromstring(base64.b64decode(p["image_base64"].split(",",1)[1]))
+            assert int(root.attrib["width"])==640
+            assert int(root.attrib["height"])==(840 if n==10 else 420)
+            assert p["visual_spec"].get("junior_geometry_ratio",420/640)==int(root.attrib["height"])/640
+    assert image_count==15
+    cases.extend([{"skill_id":"gh_EllipseEquationCenteredAtOrigin","problem_type_id":"elective_a2_u06_origin_foci_axis_equation","visual_spec":{"kind":"image"}},
+                  {"skill_id":"jh_數學1下_ThreeViewDrawings","problem_type_id":"junior_kx_1down_61_src24","visual_spec":{"kind":"image"}}])
+    expected.extend([False,False])
+    node=shutil.which("node")
+    if node:
+        script=html[start:end]+"\nconsole.log(JSON.stringify(JSON.parse(process.argv[1]).map(isJuniorKangxuan2upStatsChart)));"
+        actual=json.loads(subprocess.check_output([node,"-e",script,json.dumps(cases,ensure_ascii=True)],text=True))
+        assert actual==expected
+    assert "|| isJuniorKangxuan2upStatsChart(payload)" in html
+    assert "currentQuestion.visual_spec?.junior_geometry_ratio || (isJuniorStatsChart ? 420 / 640 : 0)" in html
