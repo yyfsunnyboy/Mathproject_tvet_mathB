@@ -63,3 +63,21 @@ def test_actual_mathlive_conversion_root_and_percent():
     values=json.loads(subprocess.check_output([node,"-e",script,json.dumps(inputs)],cwd=Path(__file__).resolve().parents[1],text=True))
     assert values==["+-sqrt(53)","(-5+-sqrt(33))/(2)","20%","3/4"]
     assert root(values[0],"±sqrt(53)") and root(values[1],"(-5±sqrt(33))/2")
+
+
+def test_geometry_nested_panel_no_duplicate_visible_heading():
+    import base64
+    from xml.etree import ElementTree as ET
+    from core import junior_kangxuan_1down_61_candidate as geometry
+    ns="{http://www.w3.org/2000/svg}"
+    for n in (24,25):
+        for seed in range(20):
+            q=geometry.generate(n,seed)
+            root=ET.fromstring(base64.b64decode(q["image_base64"].split(",",1)[1]))
+            labels=["".join(el.itertext()) for el in root.iter(ns+"text")]
+            for name in ("視圖(一)","視圖(二)"):
+                assert labels.count(name)==1,(n,seed,name,labels)
+    # Same axis ticks in two distinct stacked charts are correct and retained.
+    from core import junior_kangxuan_1down_51_candidate as stats
+    root=ET.fromstring(base64.b64decode(stats.generate(35,0)["image_base64"].split(",",1)[1]))
+    assert ["".join(el.itertext()) for el in root.iter(ns+"text")].count("0")>=2
