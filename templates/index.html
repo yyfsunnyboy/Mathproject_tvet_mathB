@@ -4510,6 +4510,8 @@ span[style*="粗細"],
         window.currentProblemTypeId = "";
         let currentQuestion = null;
         let practiceQuestionEpoch = 0;
+        let kx2upReferenceCompletedEpoch = -1;
+        function isKx2upReferenceCompleted() { return kx2upReferenceCompletedEpoch === practiceQuestionEpoch; }
         let practiceCheckLoadingInterval = null;
         let handwritingTransientState = null;
 
@@ -5926,7 +5928,7 @@ span[style*="粗細"],
             return true;
         }
 
-        function updateB1PracticeStages(data) {
+        function updateB1PracticeStages(data, displayOnly = false) {
             const panel = document.getElementById('b1-stage-panel');
             if (!panel || !Array.isArray(data?.practice_stages)) return false;
             const previous = JSON.parse(panel.dataset.stages);
@@ -5945,7 +5947,7 @@ span[style*="粗細"],
                     .find(el => el.dataset.b1ReviewLink === stage.id);
                 if (link) link.hidden = !stage.unlocked;
             }
-            if (panel.dataset.review || !data.correct) return false;
+            if (displayOnly || panel.dataset.review || !data.correct) return false;
             const finished = stages.find(s => s.complete && previous.some(p => p.id === s.id && !p.complete));
             const next = stages.find(s => s.total > 0 && !s.complete);
             if (!finished || !next) return false;
@@ -5968,6 +5970,19 @@ span[style*="粗細"],
             if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_')
                 && ((Array.isArray(checkPayload?.junior_reference_solution) && checkPayload.junior_reference_solution.length) || checkPayload?.reference_image)) {
                 // Keep this same-card reference visible until the student chooses next.
+                // The correct response is final: update the stage counters without a modal
+                // and prevent duplicate grading while the reference remains visible.
+                kx2upReferenceCompletedEpoch = practiceQuestionEpoch;
+                updateB1PracticeStages(checkPayload, true);
+                const submit = document.getElementById('submit-button');
+                if (submit) submit.disabled = true;
+                setChoiceOptionsDisabled(true);
+                const fields = document.getElementById('subquestions-container');
+                if (fields) fields.querySelectorAll('input,select,textarea,math-field,button').forEach(el => {
+                    if (el.tagName === 'MATH-FIELD') el.readOnly = true;
+                    else el.disabled = true;
+                });
+                if (window.PracticeMathLive?.closeDrawer) window.PracticeMathLive.closeDrawer();
                 const next=document.getElementById('next-question-btn');
                 if (next) {next.disabled=false;next.removeAttribute('aria-disabled');}
                 return Promise.resolve();
@@ -10504,7 +10519,7 @@ span[style*="粗細"],
                     return;
                 }
 
-                if (isProcessing) return;
+                if (isProcessing || isKx2upReferenceCompleted()) return;
                 const cq = currentQuestion || {};
                 if (isDrawingQuestion(cq) && !isMath3AU08Partial(cq)) {
                     submitDrawingAnswerFromCanvas('submit-button');
@@ -10751,8 +10766,9 @@ span[style*="粗細"],
                     .finally(() => {
                         if (checkTimeout !== null) clearTimeout(checkTimeout);
                         isProcessing = false;
-                        submitBtn.disabled = false;
-                        setChoiceOptionsDisabled(false);
+                        const referenceComplete = isKx2upReferenceCompleted();
+                        submitBtn.disabled = referenceComplete;
+                        setChoiceOptionsDisabled(referenceComplete);
                     });
             };
         }

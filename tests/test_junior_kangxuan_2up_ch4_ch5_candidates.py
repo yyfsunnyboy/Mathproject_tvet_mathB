@@ -114,3 +114,13 @@ def test_statistics_chart_readable_scope_and_actual_aspect_ratios():
         assert actual==expected
     assert "|| isJuniorKangxuan2upStatsChart(payload)" in html
     assert "currentQuestion.visual_spec?.junior_geometry_ratio || (isJuniorStatsChart ? 420 / 640 : 0)" in html
+
+def test_statistics_quiz_score_intervals_do_not_exceed_100():
+    import random
+    from core import junior_kangxuan_2up_51_candidate as candidate
+    ctx = next(c for c in candidate.CONTEXTS if c["subject"] == "數學小考成績")
+    for count in (4, 5, 6, 8):
+        for seed in range(100):
+            bounds = candidate._bounds(random.Random(seed), ctx, count)
+            assert 0 <= bounds[0] < bounds[-1] <= 100
+            assert all(b-a == ctx["w"] for a,b in zip(bounds,bounds[1:]))

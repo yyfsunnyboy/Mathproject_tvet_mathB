@@ -186,6 +186,9 @@ CTX_WORK = dict(subject="員工每月加班時數", unit="小時", w=5, starts=[
 
 def _bounds(rng, ctx, n):
     lo = rng.choice(ctx["starts"])
+    # A regular quiz score is out of 100; keep every populated bin plausible.
+    if ctx["subject"] == "數學小考成績":
+        lo = min(lo, 100 - n * ctx["w"])
     return [lo + i * ctx["w"] for i in range(n + 1)]
 
 
