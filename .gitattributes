@@ -225,3 +225,7 @@ core/domain/promoted/junior_kangxuan_1down_51_statistics/** -text
 core/domain/promoted/junior_kangxuan_1down_61_geometry/** -text
 core/junior_kangxuan_1down_51_candidate.py -text
 core/junior_kangxuan_1down_61_candidate.py -text
+
+# 2-up exact independently reviewed candidate and promoted package bytes.
+core/junior_kangxuan_2up_*_candidate.py -text
+core/domain/promoted/kangxuan_2up_*/** -text
