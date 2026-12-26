@@ -74,9 +74,25 @@ def ink_band_count(image_bytes: bytes) -> int:
     return bands
 
 
-def recognition_is_last_line_only(work: str, ink_bands: int) -> bool:
-    """True only when the transcript is a single line but the image has several ink bands."""
+def is_ellipse_equation_transcript(work: str) -> bool:
+    """Recognize the shape of a transcribed equation, not its correctness."""
+    equation = re.sub(r"\s+|[{}]", "", str(work or "")).replace("²", "^2").lower()
+    return bool(re.search(r"x\^2", equation) and re.search(r"y\^2", equation)
+                and re.search(r"=[^=]+$", equation))
+
+def recognition_is_last_line_only(work: str, ink_bands: int, *, problem_type_id: str = "") -> bool:
+    """Conservatively identify a likely lost calculation line, not visual rows of a formula."""
     parts = [part.strip() for part in re.split(r"[\n;；]+", str(work or "")) if part.strip()]
+    if str(problem_type_id or "").startswith("elective_a2_u06_"):
+        # Ellipse work commonly includes a coordinate sketch and vertically stacked
+        # fractions. Their separated ink bands are NOT evidence of missing steps.
+        # A complete transcribed x/y quadratic equation can be checked for correctness
+        # as written; this only removes the pixel heuristic, never changes the grade.
+        if not parts:
+            # The tutor's image-recognition pass must be allowed to try first.
+            return False
+        if len(parts) == 1 and is_ellipse_equation_transcript(parts[0]):
+            return False
     return len(parts) <= 1 and int(ink_bands or 0) >= 2
 
 
