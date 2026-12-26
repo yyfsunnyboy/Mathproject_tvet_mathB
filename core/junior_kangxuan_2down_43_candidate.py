@@ -632,11 +632,8 @@ def _gen_01(seed: int, rng: random.Random) -> dict[str, Any]:
     ]
 
     # Original rectangle diagram
-    aspect = min(max(b / a, 0.55), 1.85)
-    rw = 180.0 if aspect >= 1.0 else 180.0 * aspect
-    rh = 180.0 / aspect if aspect >= 1.0 else 130.0
-    rh = min(max(rh, 95.0), 145.0)
-    rw = min(max(rw, 120.0), 210.0)
+    scale=min(228.0/b,138.0/a)
+    rw,rh=b*scale,a*scale
     x0, y0 = (360.0 - rw) / 2.0, (220.0 - rh) / 2.0
     A, B, C, D = (x0, y0), (x0, y0 + rh), (x0 + rw, y0 + rh), (x0 + rw, y0)
     O = (x0 + rw / 2.0, y0 + rh / 2.0)
@@ -687,7 +684,8 @@ def _gen_02(seed: int, rng: random.Random) -> dict[str, Any]:
         f"長方形對角線將長方形分成四個面積相等的三角形，故 $\\triangle BOC$ 的面積 $= \\frac{{1}}{{4}} \\times {a} \\times {b} = {_fmt_frac_latex(area)}$。",
     ]
 
-    rw, rh = 200.0, 125.0
+    scale=min(228.0/b,138.0/a)
+    rw,rh=b*scale,a*scale
     x0, y0 = (360.0 - rw) / 2.0, (220.0 - rh) / 2.0
     A, B, C, D = (x0, y0), (x0, y0 + rh), (x0 + rw, y0 + rh), (x0 + rw, y0)
     O = (x0 + rw / 2.0, y0 + rh / 2.0)
@@ -760,8 +758,8 @@ def _gen_03(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(C[0] + 12, C[1] + 15, "C", weight="bold"),
         _svg_text(D[0] + 12, D[1] - 6, "D", weight="bold"),
         _svg_text(O[0], O[1] - 12, "O", weight="bold"),
-        _svg_text((O[0] + A[0]) / 2 - 12, (O[1] + A[1]) / 2, str(r), size=13, fill="#0369a1"),
-        _svg_text((O[0] + D[0]) / 2 + 12, (O[1] + D[1]) / 2, str(r), size=13, fill="#0369a1"),
+        _svg_text((O[0] + A[0]) / 2 - 18, (O[1] + A[1]) / 2 - 8, str(r), size=13, fill="#0369a1"),
+        _svg_text((O[0] + D[0]) / 2 + 18, (O[1] + D[1]) / 2 - 8, str(r), size=13, fill="#0369a1"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
 
@@ -813,9 +811,9 @@ def _gen_04(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_line(L2a[0], L2a[1], L2b[0], L2b[1], "#64748b", 1.5),
         _svg_poly([A, B, C, D], fill="none", stroke="#1d4ed8", width=2.2),
         _svg_circle(cx, cy, 3.0, fill="#0f172a"),
-        _svg_text(A[0] + 12, A[1] - 4, "A", weight="bold"),
-        _svg_text(B[0] + 4, B[1] - 10, "B", weight="bold"),
-        _svg_text(C[0] - 14, C[1] + 12, "C", weight="bold"),
+        _svg_text(A[0] + 16, A[1] + 12, "A", weight="bold"),
+        _svg_text(B[0] - 15, B[1] - 6, "B", weight="bold"),
+        _svg_text(C[0] - 15, C[1] - 4, "C", weight="bold"),
         _svg_text(D[0] - 8, D[1] + 16, "D", weight="bold"),
         _svg_text(cx + 12, cy + 14, "O", weight="bold"),
         _svg_text(L1a[0] + 10, L1a[1], "L1", size=12, fill="#475569"),
@@ -985,7 +983,8 @@ def _gen_07(seed: int, rng: random.Random) -> dict[str, Any]:
     ]
 
     cx, cy = 180.0, 114.0
-    rx, ry = 105.0, 74.0
+    scale=min(112.0/p,78.0/q_len)
+    rx,ry=p*scale,q_len*scale
     A, C = (cx - rx, cy), (cx + rx, cy)
     B, D = (cx, cy + ry), (cx, cy - ry)
     svg = _svg_wrap(360, 228, [
@@ -1003,7 +1002,7 @@ def _gen_07(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(D[0], D[1] - 10, "D", weight="bold"),
         _svg_text(cx - 12, cy + 16, "O", weight="bold"),
         _svg_text(cx - rx / 2, cy - 10, str(p), size=13, fill="#0369a1"),
-        _svg_text(cx + 16, cy - ry / 2, str(q_len), size=13, fill="#0369a1"),
+        _svg_text(cx + 16, cy + ry / 2, str(q_len), size=13, fill="#0369a1"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
 
@@ -1014,7 +1013,7 @@ def _gen_08(seed: int, rng: random.Random) -> dict[str, Any]:
     correct_opt, options = _place_abc(
         "對角線交於 Q 且互相垂直平分，四條邊長皆相等，因此必為菱形",
         "因為兩直線互相垂直，所以四個內角必定都是 90°",
-        "因為 p 與 q 不相等，四邊形對邊不會相等，故不是菱形",
+        "因為 QA 與 QB 不相等，四邊形對邊不會相等，故不是菱形",
         seed,
         1,
         rng,
@@ -1038,7 +1037,8 @@ def _gen_08(seed: int, rng: random.Random) -> dict[str, Any]:
     ]
 
     cx, cy = 180.0, 114.0
-    rx, ry = 92.0, 68.0
+    scale=min(112.0/p,78.0/q_len)
+    rx,ry=p*scale,q_len*scale
     A, C = (cx - rx, cy), (cx + rx, cy)
     B, D = (cx, cy + ry), (cx, cy - ry)
     svg = _svg_wrap(360, 228, [
@@ -1055,7 +1055,7 @@ def _gen_08(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(D[0] + 12, D[1] - 6, "D", weight="bold"),
         _svg_text(cx - 12, cy + 16, "Q", weight="bold"),
         _svg_text(328, cy + 4, "L1", size=12, fill="#475569"),
-        _svg_text(cx + 14, 24, "L2", size=12, fill="#475569"),
+        _svg_text(cx - 16, 18, "L2", size=12, fill="#475569"),
         _svg_text(cx - rx / 2, cy - 8, str(p), size=13, fill="#0369a1"),
         _svg_text(cx + 14, cy + ry / 2, str(q_len), size=13, fill="#0369a1"),
     ])
@@ -1369,7 +1369,7 @@ def _gen_14(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(D[0] + 12, D[1] + 12, "D", weight="bold"),
         _svg_text(cx - 12, cy + 16, "O", weight="bold"),
         _svg_text(328, cy + 4, "L1", size=12, fill="#475569"),
-        _svg_text(cx + 14, 24, "L2", size=12, fill="#475569"),
+        _svg_text(cx - 20, 20, "L2", size=12, fill="#475569"),
         _svg_text(cx - 36, cy - 8, str(r), size=13, fill="#0369a1"),
         _svg_text(cx + 14, cy - 22, str(p), size=13, fill="#0369a1"),
         _svg_text(cx + 14, cy + 52, str(q_len), size=13, fill="#0369a1"),
@@ -1479,8 +1479,8 @@ def _gen_16(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_line(pax, pay, pcx, pcy, "#2563eb", 2.0, "4,3"),
         _svg_circle(pax, pay, 4.0, fill="#dc2626"),
         _svg_circle(pcx, pcy, 4.0, fill="#dc2626"),
-        _svg_text(pax - 6, pay - 10, f"A({ax},{ay})", size=12, fill="#dc2626", weight="bold"),
-        _svg_text(pcx + 6, pcy + 16, f"C({cx},{cy})", size=12, fill="#dc2626", weight="bold"),
+        _svg_text(pax-12 if horizontal else pax+12,pay-10,f"A({ax},{ay})",size=12,fill="#dc2626",anchor="end" if horizontal else "start",weight="bold"),
+        _svg_text(pcx+12,pcy+16,f"C({cx},{cy})",size=12,fill="#dc2626",anchor="start",weight="bold"),
     ])
     svg = _svg_wrap(360, 236, svg_elems)
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
@@ -1646,8 +1646,9 @@ def _gen_20(seed: int, rng: random.Random) -> dict[str, Any]:
         f"因為 $\\overline{{AD}} \\parallel \\overline{{BC}}$，同側內角互補，所以 $\\angle B = 180^\\circ - {ang_a}^\\circ = {ang_b}^\\circ$。",
     ]
 
-    A, D = (120.0, 48.0), (240.0, 48.0)
-    B, C = (70.0, 170.0), (290.0, 170.0)
+    dx=105.0/math.tan(math.radians(ang_b))
+    B,C=(50.0,170.0),(310.0,170.0)
+    A,D=(B[0]+dx,65.0),(C[0]-dx,65.0)
     svg = _svg_wrap(360, 206, [
         _svg_poly([A, B, C, D], fill="#f8fafc"),
         _svg_tick(A[0], A[1], B[0], B[1], 1),
@@ -1712,7 +1713,7 @@ def _gen_21(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(E[0], E[1] + 15, "E", size=13, fill="#dc2626", weight="bold"),
         _svg_text(180, A[1] - 10, str(a), fill="#0369a1", weight="bold"),
         _svg_text(180, B[1] + 28, f"BC = {b}", size=13, fill="#0369a1", weight="bold"),
-        _svg_text(E[0] - 16, (A[1] + E[1]) / 2 + 4, str(h), size=13, fill="#dc2626", weight="bold"),
+        _svg_text(E[0] + 9, (A[1] + E[1]) / 2 + 4, f"AE={h}", size=12, fill="#dc2626", anchor="start", weight="bold"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
 
@@ -1743,8 +1744,9 @@ def _gen_22(seed: int, rng: random.Random) -> dict[str, Any]:
         f"又 $\\overline{{EC}} = {b} - {h} = {r}$，在直角三角形 $\\triangle AEC$ 中，$\\overline{{AC}} = \\sqrt{{{r}^2 + {h}^2}} = \\sqrt{{{r*r + h*h}}} = {diag_expr}$。",
     ]
 
-    A, D = (122.0, 62.0), (238.0, 62.0)
-    B, C = (58.0, 164.0), (302.0, 164.0)
+    scale=min(244.0/b,104.0/h)
+    A,D=(180-a*scale/2,164-h*scale),(180+a*scale/2,164-h*scale)
+    B,C=(180-b*scale/2,164.0),(180+b*scale/2,164.0)
     svg = _svg_wrap(360, 206, [
         _svg_poly([A, B, C, D], fill="#f8fafc"),
         _svg_line(A[0], A[1], C[0], C[1], "#2563eb", 1.8, "5,3"),
@@ -2014,7 +2016,8 @@ def _gen_30(seed: int, rng: random.Random) -> dict[str, Any]:
     ]
 
     cx, cy = 180.0, 110.0
-    rx, ry = 104.0, 72.0
+    scale=min(114.0/u,76.0/v)
+    rx,ry=u*scale,v*scale
     A, C = (cx - rx, cy), (cx + rx, cy)
     B, D = (cx, cy + ry), (cx, cy - ry)
     svg = _svg_wrap(360, 220, [
@@ -2030,7 +2033,7 @@ def _gen_30(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(B[0], B[1] + 17, "B", weight="bold"),
         _svg_text(C[0] + 14, C[1] + 5, "C", weight="bold"),
         _svg_text(D[0], D[1] - 10, "D", weight="bold"),
-        _svg_text(cx - 56, cy - 42, str(s), fill="#0369a1", weight="bold"),
+        _svg_text((A[0]+D[0])/2-11,(A[1]+D[1])/2-8,str(s),size=13,fill="#0369a1",weight="bold"),
         _svg_text(cx + 38, cy + 16, f"AC={d1}", size=12, fill="#2563eb", weight="bold"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
@@ -2053,8 +2056,8 @@ def _gen_31(seed: int, rng: random.Random) -> dict[str, Any]:
         f"又兩腰中點連線長為上底與下底之和的一半，故上底與下底之和 $= 2m = 2 \\times {k} = {base_sum}$。",
     ]
 
-    A, D = (120.0, 44.0), (236.0, 44.0)
-    B, C = (70.0, 174.0), (294.0, 174.0)
+    A,D=(138.0,44.0),(222.0,44.0)
+    B,C=(90.0,176.0),(270.0,176.0)
     E = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
     F = ((D[0] + C[0]) / 2, (D[1] + C[1]) / 2)
     H = (A[0], B[1])

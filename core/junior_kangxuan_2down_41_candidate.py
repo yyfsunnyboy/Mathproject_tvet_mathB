@@ -639,6 +639,8 @@ def _draw_two_lines_transversal_8angles(
                 els.append(_svg_arc(cx, cy, rad_arc, a1, a2, arc_map[key], 2.0))
             if key in labels:
                 dist = 27.0 if span >= 65 else 33.0
+                if labels[key].endswith('°'):
+                    dist += 10.0  # keep numeric text clear of the angle arc
                 lx, ly = _sector_label_pos(cx, cy, a1, a2, dist)
                 color = arc_map.get(key, "#0f172a")
                 els.append(_svg_text(lx, ly, labels[key], 12, color))
@@ -1223,8 +1225,8 @@ def _gen_op10(order: int, seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_line(m2x1, m2y1, m2x2, m2y2, "#7c3aed", 2.2),
         _svg_text(349, y1, "L₁", 13, "#1e293b"),
         _svg_text(349, y2, "L₂", 13, "#1e293b"),
-        _svg_text((m1x1 if m1y1 < m1y2 else m1x2) + 12, 14, "M₁", 12, "#0f766e"),
-        _svg_text((m2x1 if m2y1 < m2y2 else m2x2) - 12, 14, "M₂", 12, "#7c3aed"),
+        _svg_text((m1x1 if m1y1 > m1y2 else m1x2) - 13, 215, "M₁", 12, "#0f766e"),
+        _svg_text((m2x1 if m2y1 > m2y2 else m2x2) + 13, 215, "M₂", 12, "#7c3aed"),
     ]
 
     def sec(td: float) -> dict[str, tuple[float, float]]:
@@ -1468,7 +1470,7 @@ def _gen_op13(order: int, seed: int, rng: random.Random) -> dict[str, Any]:
     els.append(_svg_text(lx, ly, f"{b}°", 12, "#059669"))
     # Central angle ∠ABC at B: between B->A (180-a) and B->C (180+b)
     els.append(_svg_arc(xb, yb, 20, 180 - a, 180 + b, "#dc2626", 2.0))
-    lx, ly = _sector_label_pos(xb, yb, 180 - a, 180 + b, 36)
+    lx, ly = _sector_label_pos(xb, yb, 180 - a, 180 + b, 54)
     els.append(_svg_text(lx, ly, "∠ABC", 12, "#dc2626"))
 
     svg = _svg_wrap(w, h, els)
@@ -1815,7 +1817,7 @@ def _gen_op18(order: int, seed: int, rng: random.Random) -> dict[str, Any]:
     els: list[str] = [
         # Fixed ruler bar
         f'<rect x="{_r(x_ruler - 18)}" y="20" width="18" height="175" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>',
-        _svg_text(x_ruler - 9, 108, "直尺", 11, "#475569"),
+        _svg_text(x_ruler - 32, 108, "直尺", 11, "#475569"),
         # Original line
         _svg_line(x_ruler, y_orig, 326, y_orig, "#1e293b", 2.4),
         _svg_text(338, y_orig, line_nm, 13, "#1e293b"),
@@ -2289,7 +2291,7 @@ def _gen_op26(order: int, seed: int, rng: random.Random) -> dict[str, Any]:
     els.append(_svg_text(lx, ly, f"{center}°", 12, "#dc2626"))
     # Lower acute angle ∠2 at B (between B->P 180-w_ang and B->left 180)
     els.append(_svg_arc(xb, y2, 22, 180 - w_ang, 180, "#059669", 2.0))
-    lx, ly = _sector_label_pos(xb, y2, 180 - w_ang, 180, 36)
+    lx, ly = _sector_label_pos(xb, y2, 180 - w_ang, 180, 46)
     els.append(_svg_text(lx, ly, "∠1", 12, "#059669"))
 
     svg = _svg_wrap(w, h, els)
@@ -2602,66 +2604,37 @@ def _gen_op30(order: int, seed: int, rng: random.Random) -> dict[str, Any]:
     ang_d = rng.randint(98, 116)
     swap_order = _balanced_bool(order, seed, 0)
 
-    # Panel 1: Translation along AD; Panel 2: Reflection across vertical axis perpendicular to AD
-    w, h = 380, 170
+    # Two stacked, full-width panels: exact geometry and all vertex labels.
+    w, h = 360, 322
     els: list[str] = []
-    # Panel boxes
-    for i, title in enumerate(("操作一：沿直線 AD 平移", "操作二：沿垂直 AD 的直線翻摺")):
-        ox = 8.0 + i * 186.0
-        els.append(
-            f'<rect x="{_r(ox)}" y="8" width="178" height="154" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="6"/>'
-        )
-        els.append(_svg_text(ox + 89, 22, title, 11, "#0f172a"))
-
-    # Base asymmetric quad local coords (origin at A on y=132)
-    # A=(0,0), D=(52,0), B=(len1*cos(ang_a), -len1*sin(ang_a)), C=(52+len2*cos(180-ang_d), -len2*sin(180-ang_d))
-    l1, l2 = 56.0, 44.0
-    dx_b = l1 * math.cos(math.radians(ang_a))
-    dy_b = -l1 * math.sin(math.radians(ang_a))
-    dx_c = 52.0 - l2 * math.cos(math.radians(180 - ang_d))
-    dy_c = -l2 * math.sin(math.radians(180 - ang_d))
-
-    # Panel 1 (Translation)
-    y_base = 132.0
-    ox1 = 22.0
-    els.append(_svg_line(14, y_base, 180, y_base, "#64748b", 1.5, "4,3"))
-    q1 = [(ox1, y_base), (ox1 + dx_b, y_base + dy_b), (ox1 + dx_c, y_base + dy_c), (ox1 + 52, y_base)]
-    shift = 72.0
-    q1t = [(x + shift, y) for x, y in q1]
-    els.append(
-        f'<polygon points="{" ".join(f"{_r(x)},{_r(y)}" for x, y in q1)}" fill="#dbeafe" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.6"/>'
-    )
-    els.append(
-        f'<polygon points="{" ".join(f"{_r(x)},{_r(y)}" for x, y in q1t)}" fill="#dcfce7" fill-opacity="0.55" stroke="#059669" stroke-width="1.6"/>'
-    )
-    els.append(_svg_line(q1[0][0], q1[0][1], q1[1][0], q1[1][1], "#2563eb", 2.6))
-    els.append(_svg_line(q1t[0][0], q1t[0][1], q1t[1][0], q1t[1][1], "#2563eb", 2.6))
-    els.append(_svg_text(q1[0][0] - 4, y_base + 12, "A", 11))
-    els.append(_svg_text(q1[1][0] - 6, q1[1][1] - 8, "B", 11, "#2563eb"))
-    els.append(_svg_text(q1[3][0] + 2, y_base + 12, "D", 11))
-    els.append(_svg_text(q1t[0][0] - 2, y_base + 12, "A'", 11, "#059669"))
-    els.append(_svg_text(q1t[1][0] - 4, q1t[1][1] - 8, "B'", 11, "#2563eb"))
-
-    # Panel 2 (Reflection across axis x_mid = 283)
-    ox2 = 212.0
-    x_mid = 284.0
-    els.append(_svg_line(200, y_base, 366, y_base, "#64748b", 1.5, "4,3"))
-    els.append(_svg_line(x_mid, 38, x_mid, 148, "#dc2626", 1.4, "4,3"))
-    q2 = [(ox2, y_base), (ox2 + dx_b, y_base + dy_b), (ox2 + dx_c, y_base + dy_c), (ox2 + 52, y_base)]
-    q2r = [(2 * x_mid - x, y) for x, y in q2]
-    els.append(
-        f'<polygon points="{" ".join(f"{_r(x)},{_r(y)}" for x, y in q2)}" fill="#dbeafe" fill-opacity="0.55" stroke="#1e293b" stroke-width="1.6"/>'
-    )
-    els.append(
-        f'<polygon points="{" ".join(f"{_r(x)},{_r(y)}" for x, y in q2r)}" fill="#fef3c7" fill-opacity="0.65" stroke="#d97706" stroke-width="1.6"/>'
-    )
-    els.append(_svg_line(q2[0][0], q2[0][1], q2[1][0], q2[1][1], "#2563eb", 2.6))
-    els.append(_svg_line(q2r[0][0], q2r[0][1], q2r[1][0], q2r[1][1], "#dc2626", 2.6))
-    els.append(_svg_text(q2[0][0] - 4, y_base + 12, "A", 11))
-    els.append(_svg_text(q2[1][0] - 6, q2[1][1] - 8, "B", 11, "#2563eb"))
-    els.append(_svg_text(q2r[0][0] + 6, y_base + 12, "A''", 11, "#d97706"))
-    els.append(_svg_text(q2r[1][0] + 6, q2r[1][1] - 8, "B''", 11, "#dc2626"))
-
+    for y,title in ((8,"操作一：沿直線 AD 平移"),(164,"操作二：沿垂直 AD 的直線翻摺")):
+        els.append(f'<rect x="8" y="{y}" width="344" height="150" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" rx="6"/>')
+        els.append(_svg_text(180, y+15, title, 12, "#0f172a"))
+    l1,l2,base_len = 70.0,60.0,78.0
+    dx_b=l1*math.cos(math.radians(ang_a))
+    dy_b=-l1*math.sin(math.radians(ang_a))
+    # At D the ray to A points left, so C lies up-right for an obtuse ADC.
+    dx_c=base_len+l2*math.cos(math.radians(180-ang_d))
+    dy_c=-l2*math.sin(math.radians(180-ang_d))
+    def quad(x,y):
+        return [(x,y),(x+dx_b,y+dy_b),(x+dx_c,y+dy_c),(x+base_len,y)]
+    def draw(q,suffix,fill,col,reflected=False):
+        els.append(f'<polygon points="{" ".join(f"{_r(x)},{_r(y)}" for x,y in q)}" fill="{fill}" fill-opacity="0.6" stroke="{col}" stroke-width="1.6"/>')
+        els.append(_svg_line(q[0][0],q[0][1],q[1][0],q[1][1],col,2.8))
+        for (x,y),name,offset in zip(q,("A","B","C","D"),((-7,14),(-7,-9),(8,-9),(6,14))):
+            dx,dy=offset
+            if reflected:dx=-dx
+            els.append(_svg_text(x+dx,y+dy,name+suffix,12,col))
+    q=quad(28.0,125.0);qt=[(x+166,y) for x,y in q]
+    els.append(_svg_line(16,125,344,125,"#94a3b8",1.2,"4,3"))
+    draw(q,"","#dbeafe","#2563eb")
+    draw(qt,"'","#dcfce7","#059669")
+    q=quad(34.0,281.0);axis=180.0
+    qr=[(2*axis-x,y) for x,y in q]
+    els.append(_svg_line(16,281,344,281,"#94a3b8",1.2,"4,3"))
+    els.append(_svg_line(axis,184,axis,301,"#dc2626",1.4,"4,3"))
+    draw(q,"","#dbeafe","#2563eb")
+    draw(qr,"''","#fef3c7","#d97706",True)
     svg = _svg_wrap(w, h, els)
 
     # Build translation question block and reflection question block

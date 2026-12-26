@@ -112,3 +112,46 @@ def test_diagonal_classification_real_table_contract_order():
     assert 'junior_kx_2down_43_src32' in js and 'layoutKangxuan2downDiagonalTable(container, payload);' in js
     assert 'createTHead()' in js and 'createTBody()' in js and 'cell.appendChild(e.row)' in js
     assert 'select.kx2down-hidden-choice' in css and 'min-width:0!important; max-width:1px!important' in css
+
+
+def test_geometry_independent_visual_math_regressions():
+    import math
+    import re
+    from core import junior_kangxuan_2down_41_candidate as p41
+    from core import junior_kangxuan_2down_42_candidate as p42
+    from core import junior_kangxuan_2down_43_candidate as p43
+
+    def root(payload):
+        return ElementTree.fromstring(base64.b64decode(payload['image_base64'].split(',',1)[1],validate=True))
+
+    def polygons(svg):
+        return [tuple(tuple(float(x) for x in v.split(',')) for v in el.attrib['points'].split())
+                for el in svg.iter() if el.tag.endswith('}polygon')]
+
+    def angle(a,b,c):
+        u=(a[0]-b[0],a[1]-b[1]);v=(c[0]-b[0],c[1]-b[1])
+        return math.degrees(math.acos(max(-1,min(1,(u[0]*v[0]+u[1]*v[1])/(math.hypot(*u)*math.hypot(*v))))))
+
+    for seed in range(100):
+        p=p41.generate(30,seed); svg=root(p); q,qt,r,rr=polygons(svg)
+        aa,dd=map(int,re.search(r'BAD = (\d+)\D+ADC = (\d+)',p['question']).groups())
+        for poly in (q,qt,r,rr):
+            assert abs(angle(poly[1],poly[0],poly[3])-aa)<0.3
+            assert abs(angle(poly[0],poly[3],poly[2])-dd)<0.3
+        assert all(abs(x2-x-166)<0.15 and y==y2 for (x,y),(x2,y2) in zip(q,qt))
+        assert all(abs(x2+x-360)<0.15 and y==y2 for (x,y),(x2,y2) in zip(r,rr))
+        labels=[el.text for el in svg.iter() if el.tag.endswith('}text')]
+        for name in 'ABCD':
+            assert labels.count(name)==2
+            assert labels.count(name+"'")==1 and labels.count(name+"''")==1
+        assert 'image_base64' not in p42.generate(18,seed)
+        assert '**' not in p42.generate(20,seed)['question']
+        p=p43.generate(8,seed); q=polygons(root(p))[0]
+        nums=[int(x) for x in re.findall(r'= (\d+)\\\)',p['question'])[:2]]
+        assert len(nums)==2
+        assert abs((q[2][0]-q[0][0])*nums[1]-(q[1][1]-q[3][1])*nums[0])<3
+        assert 'p 與 q' not in p['question']
+        p=p43.generate(22,seed); q=polygons(root(p))[0]
+        assert abs(angle(q[0],q[1],q[2])-45)<0.3
+        p=p43.generate(31,seed); q=polygons(root(p))[0]
+        assert abs((q[2][0]-q[1][0]+q[3][0]-q[0][0])/2-(q[1][1]-q[0][1]))<0.2

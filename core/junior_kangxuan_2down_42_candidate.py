@@ -895,7 +895,8 @@ def _gen_04(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
     e_cd = _fmt_affine(a2, b2)
     e_bc = _fmt_affine(a3, Fraction(b3_int))
 
-    A, B, C, D = _parallelogram_coords(angle_b_deg=68.0, base_len=175.0, side_len=112.0)
+    scale=min(230.0/(float(side_bc)+float(side_ab)*math.cos(math.radians(68))), 130.0/(float(side_ab)*math.sin(math.radians(68))))
+    A, B, C, D = _parallelogram_coords(angle_b_deg=68.0, base_len=float(side_bc)*scale, side_len=float(side_ab)*scale)
     body = [
         _svg_polygon([A, B, C, D]),
         *_label_vertices([A, B, C, D], ["A", "B", "C", "D"], 18.0),
@@ -931,10 +932,8 @@ def _gen_05(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
 
     # Rhombus centered at (180, 120)
     cx, cy = 180.0, 120.0
-    rx = 110.0 if p >= q_len else 110.0 * p / q_len
-    ry = 80.0 if q_len >= p else 80.0 * q_len / p
-    rx = max(55.0, min(125.0, rx))
-    ry = max(45.0, min(85.0, ry))
+    scale=min(118.0/p,84.0/q_len)
+    rx,ry=p*scale,q_len*scale
     A = (cx - rx, cy)
     B = (cx, cy + ry)
     C = (cx + rx, cy)
@@ -948,8 +947,8 @@ def _gen_05(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
         _svg_dot(O, 3.0),
         *_label_vertices([A, B, C, D], ["A", "B", "C", "D"], 16.0),
         _svg_text(cx - 12, cy - 8, "O", 13, "#0f172a"),
-        _svg_text((A[0] + O[0]) / 2, cy - 8, str(p), 13, "#1d4ed8"),
-        _svg_text(cx + 14, (B[1] + O[1]) / 2 + 4, str(q_len), 13, "#1d4ed8"),
+        _svg_text((A[0] + O[0]) / 2, cy - 9, f'OA={p}', 12, "#1d4ed8"),
+        _svg_text(cx + 24, (B[1] + O[1]) / 2 + 4, f'OB={q_len}', 12, "#1d4ed8"),
     ]
     svg = _svg_wrap(360, 240, body)
 
@@ -1449,8 +1448,8 @@ def _gen_14(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
     ans_letter, opts = _shuffle_abc(rng, correct_reason, distractors, seed_balance=seed)
 
     cx, cy = 180.0, 120.0
-    r1 = 105.0
-    r2 = max(55.0, min(95.0, 105.0 * half2 / max(half1, half2)))
+    scale=min(106.0/half1,90.0/half2)
+    r1,r2=half1*scale,half2*scale
     rad = math.radians(phi)
     A = (cx - r1, cy)
     C = (cx + r1, cy)
@@ -1467,7 +1466,7 @@ def _gen_14(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
         _svg_tick(O, D, 2, "#dc2626"),
         _svg_dot(O, 4.0, "#0f172a"),
         *_label_vertices([A, B, C, D], ["A", "B", "C", "D"], 16.0),
-        _svg_text(cx + 12, cy - 10, "O", 13, "#0f172a"),
+        _svg_text(cx + 10, cy + 18, "O", 13, "#0f172a"),
     ]
     svg = _svg_wrap(360, 240, body)
 
@@ -1698,7 +1697,7 @@ def _gen_18(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
     ans = {"part_1": verdict}
     parts = [_make_part("part_1", "敘述是否正確", "yes_no")]
     sol = [reason_text, f"因此答案為「{verdict}」。"]
-    return _assemble_payload(meta, q, ans, parts, sol, svg)
+    return _assemble_payload(meta, q, ans, parts, sol, None)
 
 
 def _gen_19(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
@@ -1818,13 +1817,13 @@ def _gen_20(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
     s_str = "、".join(str(x) for x in sticks)
     if is_fixed:
         q = (
-            f"有四根長度依序為 {s_str} 公分的木棒，若**不可調換順序**，"
+            f"有四根長度依序為 {s_str} 公分的木棒，若不可調換順序，"
             f"依序作為四邊形 $ABCD$ 的 $\\overline{{AB}}, \\overline{{BC}}, \\overline{{CD}}, \\overline{{DA}}$，"
             f"請問能否圍成一個平行四邊形？"
         )
     else:
         q = (
-            f"有四根長度分別為 {s_str} 公分的木棒，若**可任意重新排列順序**，"
+            f"有四根長度分別為 {s_str} 公分的木棒，若可任意重新排列順序，"
             f"請問這四根木棒能否圍成一個平行四邊形？"
         )
     ans = {"part_1": verdict}
@@ -1967,6 +1966,11 @@ def _gen_23(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
         return (p[0] + ox, oy - p[1])
 
     A, B, C, D, E = (to_svg(pts_math[k]) for k in ["A", "B", "C", "D", "E"])
+    u=(C[0]-E[0],C[1]-E[1]);v=(D[0]-E[0],D[1]-E[1])
+    nu,nv=math.hypot(*u),math.hypot(*v)
+    bx,by=u[0]/nu+v[0]/nv,u[1]/nu+v[1]/nv
+    bn=math.hypot(bx,by)
+    gl=(E[0]+40*bx/bn,E[1]+40*by/bn)
     body = [
         _svg_polygon([A, B, C, E], fill="#eff6ff", stroke="#1e293b", width=2.0),
         _svg_polygon([A, C, D, E], fill="#fef9c3", stroke="#1e293b", width=1.8, opacity=0.45),
@@ -1985,7 +1989,7 @@ def _gen_23(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
         _svg_text(D[0] + 12, D[1] + 18, "D", 14, "#0f172a", "middle", "700"),
         _svg_text(E[0] + 10, E[1] - 10, "E", 14, "#0f172a", "middle", "700"),
         _svg_text(B[0] + 32, B[1] - 10, f"{beta}°", 12, "#1d4ed8"),
-        _svg_text(E[0] + 10, E[1] + 32, f"{gamma}°", 12, "#15803d"),
+        _svg_text(gl[0], gl[1], f"{gamma}°", 12, "#15803d"),
         _svg_text(D[0] - 32, D[1] - 10, "?", 13, "#dc2626"),
     ]
     svg = _svg_wrap(w, h, body)
@@ -2047,7 +2051,7 @@ def _gen_24(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
         return (v[0] + dx / ln * d, v[1] + dy / ln * d)
 
     l1 = inward(A, ((O[0] + D[0]) / 2.0, (O[1] + D[1]) / 2.0), 26.0)
-    l2 = inward(E, O, 26.0)
+    l2 = inward(E, O, 34.0)
     l3 = inward(F, O, 24.0)
 
     body = [
@@ -2112,8 +2116,6 @@ def _gen_25(meta: Dict[str, Any], seed: int) -> Dict[str, Any]:
     body = [
         _svg_polygon([A, B, C, D], fill="#f8fafc"),
         _svg_polygon([A, F, C, E], fill="#dbeafe", stroke="#1d4ed8", width=2.0, opacity=0.85),
-        _svg_tick(A, E, 1, "#dc2626"),
-        _svg_tick(F, C, 1, "#dc2626"),
         _svg_dot(E, 3.5, "#1d4ed8"),
         _svg_dot(F, 3.5, "#1d4ed8"),
         *_label_vertices([A, B, C, D], ["A", "B", "C", "D"], 18.0),
