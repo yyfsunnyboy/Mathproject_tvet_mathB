@@ -470,6 +470,82 @@
         appendField(strip, part, index, groupLabel, singleAnswer);
     }
 
+    // Fourth-volume objective construction/choice practice: visible large
+    // native buttons, with an exact hidden select for the existing keyed checker.
+    // Keep this restricted to approved Kangxuan 2-down operation IDs.
+    function renderKangxuan2downChoiceButtons(container, payload) {
+        if (!/^junior_kx_2down_\d{2}_src\d{2}$/.test(String(payload?.problem_type_id || "")) ||
+            !String(payload?.skill_id || "").startsWith("jh_數學2下_")) return;
+        Array.from(container.querySelectorAll("select.multi-part-input[data-field-key]")).forEach(select => {
+            const values = Array.from(select.options).map(o => String(o.value)).filter(Boolean);
+            if (!(values.length >= 2 && values.length <= 5 && values.every(v => /^[A-E]$/.test(v) || v === "是" || v === "否"))) return;
+            const row = select.closest(".multi-part-row"); if (!row) return;
+            const wrap = document.createElement("div");
+            wrap.className = "kx2down-choice-buttons";
+            wrap.setAttribute("role", "group");
+            wrap.setAttribute("aria-label", row.querySelector("label")?.textContent || select.getAttribute("aria-label") || "選擇答案");
+            wrap.dataset.kx2downChoice = select.dataset.fieldKey;
+            select.classList.add("kx2down-hidden-choice");
+            select.tabIndex = -1; select.setAttribute("aria-hidden", "true");
+            const buttons = values.map(value => {
+                const button = document.createElement("button"); button.type = "button";
+                button.className = "kx2down-choice-button"; button.textContent = value;
+                button.dataset.choiceValue = value;
+                button.addEventListener("click", () => {
+                    if (select.disabled) return;
+                    select.value = value;
+                    select.dispatchEvent(new Event("input", {bubbles:true}));
+                    select.dispatchEvent(new Event("change", {bubbles:true}));
+                });
+                wrap.appendChild(button); return button;
+            });
+            const refresh = () => buttons.forEach(button => {
+                button.setAttribute("aria-pressed", String(button.dataset.choiceValue === select.value));
+                button.disabled = select.disabled;
+            });
+            select.addEventListener("input", refresh); select.addEventListener("change", refresh);
+            row.appendChild(wrap); refresh();
+        });
+    }
+
+    // Preserve the original keyed inputs and button handlers while displaying
+    // the 6×3 diagonals classification as an actual student-facing table.
+    function layoutKangxuan2downDiagonalTable(container, payload) {
+        if (String(payload?.problem_type_id || "") !== "junior_kx_2down_43_src32" ||
+            !String(payload?.skill_id || "").startsWith("jh_數學2下_")) return;
+        const rows = Array.from(container.querySelectorAll(".multi-part-row"));
+        if (rows.length !== 18) return;
+        const entries = rows.map(row => {
+            const label = row.querySelector("label");
+            const group = row.querySelector("[data-kx2down-choice]");
+            const pieces = String(label?.textContent || "").split("：");
+            return {row, label, group, shape:pieces[0], property:pieces[1]};
+        });
+        const columns = entries.slice(0,3).map(e => e.property);
+        const shapes = entries.filter((_,i) => i%3===0).map(e => e.shape);
+        if (new Set(columns).size !== 3 || new Set(shapes).size !== 6 ||
+            entries.some((e,i) => !e.label || !e.group || !e.shape ||
+                e.property !== columns[i%3] || e.shape !== shapes[Math.floor(i/3)])) return;
+        const table = document.createElement("table");
+        table.className = "kx2down-diagonal-table";
+        table.setAttribute("aria-label","四邊形對角線性質");
+        const thead = table.createTHead(), head = thead.insertRow();
+        ["四邊形",...columns].forEach(text => {
+            const th=document.createElement("th"); th.scope="col"; th.textContent=text; head.appendChild(th);
+        });
+        const body=table.createTBody();
+        shapes.forEach((shape,r) => {
+            const tr=body.insertRow();
+            const th=document.createElement("th"); th.scope="row"; th.textContent=shape; tr.appendChild(th);
+            for (let c=0;c<3;c++) {
+                const e=entries[r*3+c], cell=tr.insertCell();
+                e.label.classList.add("kx2down-table-cell-label");
+                cell.appendChild(e.row);
+            }
+        });
+        container.replaceChildren(table);
+    }
+
     function render(container, payload) {
         if (!container) {
             return { fields: [], groups: [] };
@@ -515,6 +591,8 @@
         } else {
             parts.forEach((part, index) => appendPartField(container, part, index, "", singleAnswer));
         }
+        renderKangxuan2downChoiceButtons(container, payload);
+        layoutKangxuan2downDiagonalTable(container, payload);
         if (/^m4a_u(?:09|10)_/.test(String((payload && payload.problem_type_id) || ""))) {
             layoutMatrixGrids(container, parts);
         }

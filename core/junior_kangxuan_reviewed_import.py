@@ -160,6 +160,21 @@ def _scratch_guard(project_root, database_path, configured_root):
     return root,db
 
 
+def _target_source_scope(scope):
+    """Only the verified legacy alias of Kangxuan eighth-grade 2-down chapter 3.
+
+    Include both source chapter spellings in the fingerprint, protection and
+    replacement transaction, never in another volume or section. New rows
+    retain the exact canonical catalog chapter from _scope.
+    """
+    curriculum,volume,chapter,section=scope
+    if (curriculum,volume,chapter)==("junior_high","數學2下","3 三角形的基本性質") and section in {
+        "3-1 三角形與多邊形的內角與外角","3-2 尺規作圖","3-3 三角形的全等性質",
+        "3-4 中垂線與角平分線的性質","3-5 三角形的邊角關係"}:
+        return "source_curriculum=? AND source_volume=? AND source_chapter IN (?,?) AND source_section=?",(curriculum,volume,chapter,"單元3 三角形的基本性質",section)
+    return "source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",tuple(scope)
+
+
 def _scope(connection, volume, grade, section_code):
     rows=connection.execute("SELECT skill_id,chapter,section,paragraph FROM skill_curriculum WHERE curriculum=? AND volume=? AND grade=?",
                             ("junior_high",volume,grade)).fetchall()
@@ -172,10 +187,10 @@ def _scope(connection, volume, grade, section_code):
     if len(all_links)!=len(skills) or any(tuple(r[1:])!=("junior_high",volume,grade,chapter,section) for r in all_links):
         _fail("cross_scope_skill_id")
     scope=("junior_high",volume,chapter,section)
-    scope_sql="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
-    if connection.execute(f"SELECT COUNT(*) FROM textbook_examples WHERE skill_id IN ({marks}) AND NOT ({scope_sql})",tuple(skills)+scope).fetchone()[0]:
+    scope_sql,scope_args=_target_source_scope(scope)
+    if connection.execute(f"SELECT COUNT(*) FROM textbook_examples WHERE skill_id IN ({marks}) AND NOT ({scope_sql})",tuple(skills)+scope_args).fetchone()[0]:
         _fail("skill_used_by_other_textbook_scope")
-    if connection.execute(f"SELECT COUNT(*) FROM textbook_examples WHERE {scope_sql} AND skill_id NOT IN ({marks})",scope+tuple(skills)).fetchone()[0]:
+    if connection.execute(f"SELECT COUNT(*) FROM textbook_examples WHERE {scope_sql} AND skill_id NOT IN ({marks})",scope_args+tuple(skills)).fetchone()[0]:
         _fail("old_section_skill_scope_mismatch")
     return scope,skills
 
@@ -285,10 +300,10 @@ def _protect_scope(connection,scope,skills):
     marks=",".join("?" for _ in skills);args=tuple(skills)
     predicates={t:(f"skill_id NOT IN ({marks}) OR skill_id IS NULL",args) for t in SKILL_TEST_TABLES if _table_exists(connection,t)}
     # Source coordinates—not skill membership—define textbook scope.
-    target="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
-    predicates["textbook_examples"]=("NOT ("+target+")",scope)
+    target,target_args=_target_source_scope(scope)
+    predicates["textbook_examples"]=("NOT ("+target+")",target_args)
     if _table_exists(connection,"gencode_component_tracker"):
-        predicates["gencode_component_tracker"]=(f"NOT (gencode_status='failed' AND skill_id IN ({marks}) AND textbook_example_id IN (SELECT id FROM textbook_examples WHERE {target}))",args+scope)
+        predicates["gencode_component_tracker"]=(f"NOT (gencode_status='failed' AND skill_id IN ({marks}) AND textbook_example_id IN (SELECT id FROM textbook_examples WHERE {target}))",args+target_args)
     # Explicit coordinates on these records must be absent or match this scope.
     for t in ("mistake_notebook_entries","exam_analysis"):
         if not _table_exists(connection,t):continue
@@ -311,15 +326,15 @@ def preview_fingerprint(preview):
 def old_scope_fingerprint(connection,scope,skills):
     """Bind review to current exact section and its test rows, not other users."""
     marks=",".join("?" for _ in skills);args=tuple(skills)
-    target="source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?"
-    bound={"textbook_examples":_hash_rows(connection,"textbook_examples",target,scope),
+    target,target_args=_target_source_scope(scope)
+    bound={"textbook_examples":_hash_rows(connection,"textbook_examples",target,target_args),
            "skill_curriculum":_hash_rows(connection,"skill_curriculum",f"skill_id IN ({marks})",args)}
     for t in (*SKILL_TEST_TABLES,"mistake_notebook_entries","exam_analysis"):
         if _table_exists(connection,t):bound[t]=_hash_rows(connection,t,f"skill_id IN ({marks})",args)
     # A review token also pins legacy tracker/job/cross-catalog links. A failed
     # tracker cannot silently become usable or acquire references after review.
     for t in ("gencode_component_tracker","gencode_v3_healer_telemetry_events","b4_textbook_catalog_members"):
-        if _table_exists(connection,t):bound[t]=_hash_rows(connection,t,f"textbook_example_id IN (SELECT id FROM textbook_examples WHERE {target})",scope)
+        if _table_exists(connection,t):bound[t]=_hash_rows(connection,t,f"textbook_example_id IN (SELECT id FROM textbook_examples WHERE {target})",target_args)
     if _table_exists(connection,"gencode_v3_orchestrator_jobs"):
         bound["gencode_v3_orchestrator_jobs"]=_hash_rows(connection,"gencode_v3_orchestrator_jobs",f"skill_id IN ({marks})",args)
     if _table_exists(connection,"b4_textbook_catalog_generator_sources"):
@@ -364,7 +379,8 @@ def _cleanup_test_scope(connection,scope,skills,old_ids):
     delete("quiz_attempts",f"question_id IN (SELECT id FROM questions WHERE skill_id IN ({marks}))",args)
     delete("exam_analysis",f"skill_id IN ({marks})",args)
     for t in SKILL_TEST_TABLES:delete(t,f"skill_id IN ({marks})",args)
-    delete("textbook_examples","source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope)
+    target,target_args=_target_source_scope(scope)
+    delete("textbook_examples",target,target_args)
     return removed
 
 
@@ -466,7 +482,8 @@ def _reviewed_replace(*,root,dbpath,docx,pdf,volume,grade,artifact_bytes,artifac
                 if any(prior.get(k)!=receipt[k] for k in ("artifact_sha256","scope","anchors","target_mode")):_fail("receipt_drift")
             else:_persist_bytes(root,receipt_rel,_json(receipt).encode(),created)
         columns="skill_id,source_curriculum,source_volume,source_chapter,source_section,source_description,source_paragraph,problem_text,problem_type,correct_answer,detailed_solution,notes,difficulty_level,difficulty_h"
-        old=connection.execute("SELECT id,notes FROM textbook_examples WHERE source_curriculum=? AND source_volume=? AND source_chapter=? AND source_section=?",scope).fetchall()
+        target,target_args=_target_source_scope(scope)
+        old=connection.execute(f"SELECT id,notes FROM textbook_examples WHERE {target}",target_args).fetchall()
         current_anchors=set();same=True
         for _,raw in old:
             try:n=json.loads(raw or "{}")

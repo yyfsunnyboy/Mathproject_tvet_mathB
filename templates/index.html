@@ -1041,6 +1041,32 @@
             body.junior-kx2up-practice .practice-compact-header .level-selector {grid-column:1;grid-row:2;margin-left:0!important;}
             body.junior-kx2up-practice .practice-compact-header .b1-stage-toolbar {grid-column:1;grid-row:3;}
         }
+        @media(max-width:600px) {
+            body.junior-kx2down-practice .multi-part-input.ml-source-hidden {
+                position:absolute!important; width:1px!important; min-width:0!important;
+                max-width:1px!important; height:1px!important; inset-inline-start:0!important;
+                overflow:hidden!important; padding:0!important; border:0!important;
+            }
+            body.junior-kx2down-practice #ml-math-drawer { width:100vw; max-width:100vw; box-sizing:border-box; }
+            body.junior-kx2down-practice .student-navbar__brand strong { min-width:0; max-width:45vw; display:inline-block; overflow:hidden; text-overflow:ellipsis; vertical-align:bottom; white-space:nowrap; }
+        }
+        .kx2down-choice-buttons { display:flex; flex-wrap:wrap; gap:6px; align-items:center; max-width:100%; }
+        .kx2down-choice-button { min-width:44px; min-height:40px; padding:5px 12px; border:1.5px solid #536d59; border-radius:8px; background:#fff; color:#304b38; font-weight:700; font-size:1rem; cursor:pointer; }
+        .kx2down-choice-button[aria-pressed="true"] { color:#fff; background:#3e6849; border-color:#294e35; }
+        .kx2down-diagonal-table { width:100%; max-width:100%; table-layout:fixed; border-collapse:collapse; margin:8px 0; }
+        .kx2down-diagonal-table th, .kx2down-diagonal-table td { border:1px solid #b9c9bf; padding:5px 3px; text-align:center; vertical-align:middle; overflow-wrap:anywhere; }
+        .kx2down-diagonal-table th { background:#eef4ef; font-weight:600; }
+        .kx2down-diagonal-table th:first-child { width:24%; }
+        .kx2down-diagonal-table .multi-part-row { margin:0; padding:0; min-width:0; display:block; }
+        .kx2down-diagonal-table .kx2down-choice-buttons { justify-content:center; gap:4px; }
+        .kx2down-diagonal-table .kx2down-choice-button { padding:5px 6px; min-width:44px; }
+        .kx2down-diagonal-table .kx2down-table-cell-label { position:absolute!important; width:1px!important; height:1px!important; overflow:hidden!important; clip:rect(0,0,0,0); white-space:nowrap; }
+        @media (max-width:600px) {
+            .kx2down-diagonal-table .kx2down-choice-buttons { flex-direction:column; align-items:center; }
+            .kx2down-diagonal-table th { font-size:.9rem; }
+        }
+        .kx2down-choice-button:focus-visible { outline:3px solid #e5b13d; outline-offset:2px; }
+        select.kx2down-hidden-choice { position:absolute!important; width:1px!important; min-width:0!important; max-width:1px!important; height:1px!important; min-height:0!important; opacity:0!important; pointer-events:none!important; padding:0!important; margin:0!important; }
         body.junior-kx2up-practice math-field.ml-variant-multipart {padding-inline-end:10px;min-width:0;}
         body.junior-kx2up-practice #question-media-container { max-width:100%; min-width:0; overflow-x:auto; }
         body.junior-kx2up-practice #question-media-container img { max-width:100%; height:auto; object-fit:contain; }
@@ -2071,7 +2097,8 @@
         .student-navbar {
             flex: 0 0 auto;
         }
-        body[data-practice-skill-id^="jh_數學2上_"], body[data-practice-skill-id^="jh_數學2上_"] .container {
+        body[data-practice-skill-id^="jh_數學2上_"], body[data-practice-skill-id^="jh_數學2上_"] .container,
+        body[data-practice-skill-id^="jh_數學2下_"], body[data-practice-skill-id^="jh_數學2下_"] .container {
             width:100%; max-width:100%; min-width:0;
         }
 
@@ -5226,7 +5253,7 @@ span[style*="粗細"],
                     }
                 }
             }
-            if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_') && window.innerWidth <= 600 && container.getBoundingClientRect().width > window.innerWidth) {
+            if (/^jh_數學2[上下]_/.test(String(currentQuestion?.skill_id || '')) && window.innerWidth <= 600 && container.getBoundingClientRect().width > window.innerWidth) {
                 // Wait for the responsive layout to settle rather than allocating
                 // a desktop-size canvas to a narrow student screen.
                 container.style.maxWidth = 'min(100%, calc(100vw - 48px))';
@@ -5967,7 +5994,7 @@ span[style*="粗細"],
         }
 
         function handleCorrectAnswer(checkPayload) {
-            if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_')
+            if (/^jh_數學2[上下]_/.test(String(currentQuestion?.skill_id || ''))
                 && ((Array.isArray(checkPayload?.junior_reference_solution) && checkPayload.junior_reference_solution.length) || checkPayload?.reference_image)) {
                 // Keep this same-card reference visible until the student chooses next.
                 // The correct response is final: update the stage counters without a modal
@@ -7509,6 +7536,10 @@ span[style*="粗細"],
         function isJuniorKangxuan1downGeometry(payload) {
             const operation = String(payload?.problem_type_id || '');
             const spec = payload?.visual_spec;
+            if (String(payload?.skill_id || '').startsWith('jh_數學2下_')) {
+                if (/^junior_kx_2down_(?:32_src\d{2}|41_src(?:20|29))$/.test(operation) && spec?.choice_panels === true) return false;
+                return Boolean((/^junior_kx_2down_11_src(?:16|17|27|28)$/.test(operation) || /^junior_kx_2down_12_src(?:10|25|26)$/.test(operation) || /^junior_kx_2down_13_src(?:11|23)$/.test(operation) || /^junior_kx_2down_21_src(?:26|27|28|29)$/.test(operation) || /^junior_kx_2down_[34]\d_src\d{2}$/.test(operation)) && spec?.kind === 'image');
+            }
             if (String(payload?.skill_id || '').startsWith('jh_數學2上_')) {
                 return Boolean((/^junior_kx_2up_11_src(?:01|15|16|25)$/.test(operation) || /^junior_kx_2up_13_src(?:23|24|34)$/.test(operation) || /^junior_kx_2up_23_src\d{2}$/.test(operation) || /^junior_kx_2up_43_src(?:05|06|14)$/.test(operation) || /^junior_kx_2up_51_src(?:03|07|09|10)$/.test(operation)) && spec?.kind === 'image');
             }
@@ -8256,7 +8287,7 @@ span[style*="粗細"],
             area.classList.remove('question-answer-inline');
             area.style.removeProperty('--question-inline-width');
             if (/^junior_kx_1down_(?:4[12]|51)_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))) return;
-            if (String(currentQuestion?.skill_id || '').startsWith('jh_數學2上_') && window.innerWidth <= 600) return;
+            if (/^jh_數學2[上下]_/.test(String(currentQuestion?.skill_id || '')) && window.innerWidth <= 600) return;
             if (getComputedStyle(area).display !== 'grid') return;
             const visible = (node) => Boolean(node && node.offsetParent !== null);
             const media = document.getElementById('question-media-container');
@@ -9098,7 +9129,8 @@ span[style*="粗細"],
                 return;
             }
             currentQuestion = snapshot;
-            document.body.classList.toggle('junior-kx2up-practice', /^junior_kx_2up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2上_'));
+            document.body.classList.toggle('junior-kx2up-practice', (/^junior_kx_2up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2上_')) || (/^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_')));
+            document.body.classList.toggle('junior-kx2down-practice', /^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_'));
             if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {
                 const reference = document.getElementById("chapter-assessment-reference");
                 // Reviewed junior drawing questions already render their reference control in the question surface.
@@ -9529,7 +9561,12 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (isJuniorKangxuan11WritableNumberLine(data) || isJuniorKangxuan1downGeometry(data) || isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
+                    if (/^junior_kx_2down_(?:32_src\d{2}|41_src(?:20|29))$/.test(String(data.problem_type_id || '')) && data.visual_spec?.choice_panels === true && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
+                        const img=document.createElement('img');
+                        img.src=data.image_base64; img.alt='題目附圖及各小題選項';
+                        img.style.cssText='display:block;width:min(100%,'+(/^junior_kx_2down_41_src/.test(String(data.problem_type_id||''))?'220px':'320px')+');min-width:0;max-width:100%;height:auto;max-height:none;margin:0 auto';
+                        _qmcEl.appendChild(img);_qmcEl.style.display='block';saveState();
+                    } else if (isJuniorKangxuan11WritableNumberLine(data) || isJuniorKangxuan1downGeometry(data) || isMath3ARadianScratchpadFigure(data) || isMath3AU02CandidateScratchpadFigure(data)
                         || isMath3AU02ReadableComparisonFigure(data) || isMath3AU03ScratchpadFigure(data)
                         || isMath3AU04ScratchpadFigure(data) || isScopedManualPlot(data)
                         || isMath3AU07WritableGivenFigure(data) || isMath3AU08WritableGivenFigure(data) || isMath3AU09WritableGivenFigure(data) || isMath3AU10WritableGivenFigure(data) || isMath4AU01WritableGivenFigure(data) || isMath4AU02WritableGivenFigure(data) || isMath4AU03WritableGivenFigure(data) || isMath4AU04WritableGivenFigure(data) || isMath4AU05WritableGivenFigure(data) || isMath4AU06WritableGivenFigure(data) || isMath4AU07WritableGivenFigure(data) || isMath4AU08WritableGivenFigure(data) || isMath4AU10WritableGivenFigure(data) || isElectiveA1U01WritableGivenFigure(data) || isElectiveA1U02WritableGivenFigure(data) || isElectiveA1U03WritableGivenFigure(data) || isElectiveA1U04WritableGivenFigure(data) || isElectiveA1U05WritableGivenFigure(data) || isElectiveA1U06WritableGivenFigure(data) || isElectiveA2U01WritableGivenFigure(data) || isElectiveA2U02WritableGivenFigure(data) || isElectiveA2U03WritableGivenFigure(data) || isElectiveA2U04WritableGivenFigure(data) || isElectiveA2U05WritableGivenFigure(data) || isElectiveA2U06WritableGivenFigure(data) || isElectiveA2U07WritableGivenFigure(data)) {

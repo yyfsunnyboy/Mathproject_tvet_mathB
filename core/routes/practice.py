@@ -1850,6 +1850,8 @@ def _grade_chapter_practice(current, student_answer, reference_only):
             if str(current.get("problem_type_id") or "").startswith("junior_kx_1down_61_src"):extra["geometry_reference_solution"]=solution or current.get("reference_solution") or []
         if okay and current["skill_id"].startswith("jh_數學2上_") and current.get("problem_type_id") in {"junior_kx_2up_31_src35","junior_kx_2up_32_src19","junior_kx_2up_41_src11","junior_kx_2up_41_src18","junior_kx_2up_41_src31","junior_kx_2up_42_src30","junior_kx_2up_51_src21"}:
             extra["junior_reference_solution"]=solution or current.get("reference_solution") or []
+        if okay and current["skill_id"].startswith("jh_數學2下_") and current.get("problem_type_id") in {'junior_kx_2down_11_src29','junior_kx_2down_12_src27','junior_kx_2down_13_src08','junior_kx_2down_13_src17','junior_kx_2down_13_src26','junior_kx_2down_21_src18','junior_kx_2down_21_src19','junior_kx_2down_21_src20','junior_kx_2down_21_src21','junior_kx_2down_21_src37','junior_kx_2down_21_src40','junior_kx_2down_31_src05','junior_kx_2down_31_src14','junior_kx_2down_31_src16','junior_kx_2down_31_src19','junior_kx_2down_31_src36'}:
+            extra["junior_reference_solution"]=solution or current.get("reference_solution") or []
         return jsonify(correct=okay, is_correct=okay, graded=True, question_uid=current["question_uid"],
                        per_part_results=[{k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
                                          for p in verdict.get("per_part_results") or []],
@@ -2740,7 +2742,8 @@ def _emit_check_result(
         kx51_op = str(current_question.get("problem_type_id") or "") if skill_id.startswith("jh_數學1下_") else ""
         kx2up_table=(skill_id.startswith("jh_數學2上_") and current_question.get("problem_type_id") in {"junior_kx_2up_12_src01","junior_kx_2up_12_src21"})
         kx2up_stats=(skill_id.startswith("jh_數學2上_") and str(current_question.get("problem_type_id") or "").startswith("junior_kx_2up_51_src"))
-        if (kx51_op == "junior_kx_1down_51_src07" or (skill_id.startswith("jh_數學2上_") and str(current_question.get("problem_type_id") or "").startswith("junior_kx_2up_"))) and out.get("correct") is False:
+        kx2down = (skill_id.startswith("jh_數學2下_") and str(current_question.get("problem_type_id") or "").startswith("junior_kx_2down_"))
+        if (kx51_op == "junior_kx_1down_51_src07" or (skill_id.startswith("jh_數學2上_") and str(current_question.get("problem_type_id") or "").startswith("junior_kx_2up_")) or kx2down) and out.get("correct") is False:
             reveal_incorrect_answer = False
         if reveal_incorrect_answer:
             out = attach_correct_answer_feedback(out, current_question)
@@ -2748,7 +2751,7 @@ def _emit_check_result(
             # Correct/incorrect status and diagnostic fields are public; the
             # shared answer display would expose the solution before a retry.
             out.setdefault("all_correct", out.get("correct") is True)
-            if skill_id.startswith("jh_數學2上_") and out.get("correct") is False:
+            if (skill_id.startswith("jh_數學2上_") or kx2down) and out.get("correct") is False:
                 out.pop("expected_answer", None)
                 out["per_part_results"] = [
                     {k: p[k] for k in ("key", "label", "correct", "reason") if k in p}
@@ -2763,6 +2766,8 @@ def _emit_check_result(
             ref=current_question.get("reference_image")
             if isinstance(ref,str) and len(ref)<500000 and ref.startswith("data:image/svg+xml;base64,"):out["reference_image"]=ref
         if out.get("correct") is True and skill_id.startswith("jh_數學2上_") and current_question.get("problem_type_id") in {"junior_kx_2up_31_src35","junior_kx_2up_32_src19","junior_kx_2up_41_src11","junior_kx_2up_41_src18","junior_kx_2up_41_src31","junior_kx_2up_42_src30","junior_kx_2up_51_src21"}:
+            out["junior_reference_solution"]=current_question.get("reference_solution") or []
+        if out.get("correct") is True and kx2down and current_question.get("problem_type_id") in {'junior_kx_2down_11_src29','junior_kx_2down_12_src27','junior_kx_2down_13_src08','junior_kx_2down_13_src17','junior_kx_2down_13_src26','junior_kx_2down_21_src18','junior_kx_2down_21_src19','junior_kx_2down_21_src20','junior_kx_2down_21_src21','junior_kx_2down_21_src37','junior_kx_2down_21_src40','junior_kx_2down_31_src05','junior_kx_2down_31_src14','junior_kx_2down_31_src16','junior_kx_2down_31_src19','junior_kx_2down_31_src36'}:
             out["junior_reference_solution"]=current_question.get("reference_solution") or []
         worked = current_question.get("worked_solution") or {}
         if worked.get("kind") == "b1_remainder_factor":
