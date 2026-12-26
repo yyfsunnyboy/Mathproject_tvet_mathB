@@ -151,6 +151,13 @@ def test_geometry_independent_visual_math_regressions():
         assert len(nums)==2
         assert abs((q[2][0]-q[0][0])*nums[1]-(q[1][1]-q[3][1])*nums[0])<3
         assert 'p 與 q' not in p['question']
+        labs={el.text for el in root(p).iter() if el.tag.endswith('}text')}
+        assert {f'QA={nums[0]}',f'QB={nums[1]}'} <= labs
+        p=p43.generate(14,seed); svg=root(p); q=polygons(svg)[0]
+        labs={el.text for el in svg.iter() if el.tag.endswith('}text')}
+        rr,pp,qq=(int(next(x.split('=')[1] for x in labs if x.startswith(k+'='))) for k in ('OA','OB','OD'))
+        oa=(q[2][0]-q[0][0])/2; ob=q[0][1]-q[1][1]; od=q[3][1]-q[0][1]
+        assert abs(oa*pp-ob*rr)<2 and abs(oa*qq-od*rr)<2
         p=p43.generate(22,seed); q=polygons(root(p))[0]
         assert abs(angle(q[0],q[1],q[2])-45)<0.3
         p=p43.generate(31,seed); q=polygons(root(p))[0]

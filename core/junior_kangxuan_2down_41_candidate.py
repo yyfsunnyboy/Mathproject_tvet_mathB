@@ -1462,7 +1462,7 @@ def _gen_op13(order: int, seed: int, rng: random.Random) -> dict[str, Any]:
     ]
     # Angle a at A: between ray A->B (360-a) and ray A->right (0/360)
     els.append(_svg_arc(xa, y1, 22, 360 - a, 360, "#2563eb", 1.8))
-    lx, ly = _sector_label_pos(xa, y1, 360 - a, 360, 38)
+    lx, ly = _sector_label_pos(xa, y1, 360 - a, 360, max(42, 12 / math.sin(math.radians(a/2))))
     els.append(_svg_text(lx, ly, f"{a}°", 12, "#2563eb"))
     # Angle b at C: between ray C->right (0) and ray C->B (b)
     els.append(_svg_arc(xc, y2, 22, 0, b, "#059669", 1.8))

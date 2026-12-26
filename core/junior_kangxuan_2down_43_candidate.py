@@ -758,8 +758,8 @@ def _gen_03(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(C[0] + 12, C[1] + 15, "C", weight="bold"),
         _svg_text(D[0] + 12, D[1] - 6, "D", weight="bold"),
         _svg_text(O[0], O[1] - 12, "O", weight="bold"),
-        _svg_text((O[0] + A[0]) / 2 - 18, (O[1] + A[1]) / 2 - 8, str(r), size=13, fill="#0369a1"),
-        _svg_text((O[0] + D[0]) / 2 + 18, (O[1] + D[1]) / 2 - 8, str(r), size=13, fill="#0369a1"),
+        _svg_text(92, 24, f"OA={r}", size=13, fill="#0369a1"),
+        _svg_text(268, 24, f"OD={r}", size=13, fill="#0369a1"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
 
@@ -1056,8 +1056,8 @@ def _gen_08(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(cx - 12, cy + 16, "Q", weight="bold"),
         _svg_text(328, cy + 4, "L1", size=12, fill="#475569"),
         _svg_text(cx - 16, 18, "L2", size=12, fill="#475569"),
-        _svg_text(cx - rx / 2, cy - 8, str(p), size=13, fill="#0369a1"),
-        _svg_text(cx + 14, cy + ry / 2, str(q_len), size=13, fill="#0369a1"),
+        _svg_text(65, 86, f"QA={p}", size=13, fill="#0369a1"),
+        _svg_text(291, 164, f"QB={q_len}", size=13, fill="#0369a1"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
 
@@ -1351,9 +1351,10 @@ def _gen_14(seed: int, rng: random.Random) -> dict[str, Any]:
         f"理由選 ({correct_opt})。",
     ]
 
-    cx, cy = 180.0, 82.0
-    A, C = (cx - 72, cy), (cx + 72, cy)
-    B, D = (cx, cy - 44), (cx, cy + 102)
+    scale=min(98.0/r,152.0/(p+q_len))
+    cx,cy=180.0,36.0+p*scale
+    A,C=(cx-r*scale,cy),(cx+r*scale,cy)
+    B,D=(cx,cy-p*scale),(cx,cy+q_len*scale)
     svg = _svg_wrap(360, 224, [
         _svg_line(40, cy, 320, cy, "#94a3b8", 1.4),
         _svg_line(cx, 18, cx, 206, "#94a3b8", 1.4),
@@ -1370,9 +1371,9 @@ def _gen_14(seed: int, rng: random.Random) -> dict[str, Any]:
         _svg_text(cx - 12, cy + 16, "O", weight="bold"),
         _svg_text(328, cy + 4, "L1", size=12, fill="#475569"),
         _svg_text(cx - 20, 20, "L2", size=12, fill="#475569"),
-        _svg_text(cx - 36, cy - 8, str(r), size=13, fill="#0369a1"),
-        _svg_text(cx + 14, cy - 22, str(p), size=13, fill="#0369a1"),
-        _svg_text(cx + 14, cy + 52, str(q_len), size=13, fill="#0369a1"),
+        _svg_text(65, cy-25, f"OA={r}", size=13, fill="#0369a1"),
+        _svg_text(291, 46, f"OB={p}", size=13, fill="#0369a1"),
+        _svg_text(291, 160, f"OD={q_len}", size=13, fill="#0369a1"),
     ])
     return {"question": q, "answer": ans, "parts": parts, "solution": sol, "svg": svg}
 
