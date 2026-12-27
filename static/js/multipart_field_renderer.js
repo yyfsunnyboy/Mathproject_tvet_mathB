@@ -475,7 +475,7 @@
     // Keep this restricted to Kangxuan 2-down and 3-up operation IDs.
     function renderKangxuan2downChoiceButtons(container, payload) {
         const op = String(payload?.problem_type_id || ""), sid = String(payload?.skill_id || "");
-        if (!((/^junior_kx_2down_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學2下_")) || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學3上_")))) return;
+        if (!((/^junior_kx_2down_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學2下_")) || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學3上_")) || (/^junior_kx_3down_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學3下_")))) return;
         Array.from(container.querySelectorAll("select.multi-part-input[data-field-key]")).forEach(select => {
             const values = Array.from(select.options).map(o => String(o.value)).filter(Boolean);
             if (!(values.length >= 2 && values.length <= 5 && values.every(v => /^[A-E]$/.test(v) || v === "是" || v === "否"))) return;

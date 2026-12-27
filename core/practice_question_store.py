@@ -684,8 +684,10 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
             and str(stored.get("problem_type_id") or "").startswith("junior_kx_2down_")):
         if isinstance(data.get("reference_solution"), list):
             stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:20]]
-    if (str(stored.get("skill_id") or "").startswith("jh_數學3上_")
-            and str(stored.get("problem_type_id") or "").startswith("junior_kx_3up_")):
+    if ((str(stored.get("skill_id") or "").startswith("jh_數學3上_")
+            and str(stored.get("problem_type_id") or "").startswith("junior_kx_3up_")) or
+        (str(stored.get("skill_id") or "").startswith("jh_數學3下_")
+            and str(stored.get("problem_type_id") or "").startswith("junior_kx_3down_"))):
         if isinstance(data.get("reference_solution"), list):
             stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:20]]
     if data.get("chapter_assessment") is True:
