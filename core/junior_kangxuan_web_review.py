@@ -106,12 +106,14 @@ def review_page_data(app,database_path,user,task_id):
 
 def render_review_data(app,preview,claims,formal,diagnostics,skills,old_count,pdf,signer):
     import fitz
+    from core.junior_kangxuan_reviewed_import import _reviewed_crop_scale
+    scale = _reviewed_crop_scale(claims["scope"])
     rows=[]
     with fitz.open(pdf) as doc:
         for p,i in sorted(formal+diagnostics,key=lambda pair:pair[0]["ordinal"]):
             images=[]
             for f in i["reviewed_figures"]:
-                pix=doc[int(f["pdf_page"])-1].get_pixmap(matrix=fitz.Matrix(3,3),clip=fitz.Rect(f["bbox"]),alpha=False)
+                pix=doc[int(f["pdf_page"])-1].get_pixmap(matrix=fitz.Matrix(scale,scale),clip=fitz.Rect(f["bbox"]),alpha=False)
                 data=pix.tobytes("png")
                 if _digest(data)!=f["sha256"]:raise ValueError("junior_review_crop_changed")
                 images.append("data:image/png;base64,"+base64.b64encode(data).decode("ascii"))
