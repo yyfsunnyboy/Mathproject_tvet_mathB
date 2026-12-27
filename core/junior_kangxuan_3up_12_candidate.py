@@ -376,9 +376,9 @@ def g07(r, seed):
     cv = tri_cv()
     cv.line(D, E)
     tri_pts(cv, (("D", D), ("E", E)))
-    cv.side(TA, D, "AD=%d" % a, TCEN)
+    cv.txt(((TA[0]+D[0])/2-60,(TA[1]+D[1])/2+6), "AD=%d" % a,14)
     cv.side(D, TB, "DB=%d" % b, TCEN)
-    cv.side(TA, E, "AE=%d" % c, TCEN)
+    cv.txt(((TA[0]+E[0])/2+60,(TA[1]+E[1])/2+6), "AE=%d" % c,14)
     cv.side(E, TC, "EC=%d" % d, TCEN)
     if which == "B":
         cv.txt((TB[0] + 48, 278), "∠B=%d°" % th, 14)

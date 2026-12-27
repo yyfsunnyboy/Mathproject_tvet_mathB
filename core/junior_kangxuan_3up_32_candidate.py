@@ -1418,6 +1418,8 @@ def generate(order,seed):
         svg=_host_b64.b64decode(uri.split(",",1)[1],validate=True).decode("utf8")
         payload["image_base64"]=data_url([{"svg":svg}])
         payload["visual_spec"]={"kind":"image","placement":"stem","handwriting_allowed":True,"alt":visual.get("alt","本題原創示意圖")}
+    if order in (4, 10, 35) and payload.get("visual_spec"):
+        payload["visual_spec"]["choice_panels"]=True
     return payload
 def build(*,seed,domain_operation,constraints=None):
     if domain_operation not in OPERATIONS:raise ValueError("unknown operation")

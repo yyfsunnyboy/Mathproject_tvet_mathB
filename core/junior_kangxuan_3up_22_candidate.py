@@ -840,7 +840,7 @@ def b21(rng, seed):
         expl = "只有對直徑的圓周角才一定是直角；" + M("AB") + " 不是直徑，所以 " + M(AN("ACB")) + " 不是直角，說法不正確。"
     cv.seg(pp["A"], pp["C"], "AC")
     cv.seg(pp["C"], pp["B"], "CB")
-    cv.pt("O", O0, vec=(0.7, -0.7))
+    cv.pt("O", O0, vec=(-pp["A"][1],pp["A"][0]))
     _lab_all(cv, pp)
     svg, H = _fig(cv)
     stem = "\n".join([base + claim, "小安的說法是否正確？"])
@@ -1009,7 +1009,10 @@ def b27(rng, seed):
         cv.seg(pp[e[0]], pp[e[1]], e)
     Pp = _inter(pp["A"], pp["B"], pp["C"], pp["D"])[2]
     _lab_all(cv, pp)
-    cv.pt("P", Pp, vec=(0.5, 0.9))
+    rays=sorted(math.atan2(q[1]-Pp[1],q[0]-Pp[0])%(2*math.pi) for q in pp.values())
+    gaps=[((rays[(i+1)%4]-rays[i])%(2*math.pi),rays[i]) for i in range(4)]
+    gap,start=max(gaps);mid=start+gap/2
+    cv.pt("P", Pp, vec=(math.cos(mid),math.sin(mid)))
     svg, H = _fig(cv)
     first = rng.choice((1, 2))
     l1, a1 = mc(rng, "同一個圓中，" + M(AN("CAB")) + " 與 " + M(AN("CDB")) + " 都是對同一條弧 " + M(AR("CB")) + " 的圓周角，同弧所對的圓周角相等",
@@ -1205,6 +1208,8 @@ def generate(order,seed):
         svg=_host_b64.b64decode(uri.split(",",1)[1],validate=True).decode("utf8")
         payload["image_base64"]=data_url([{"svg":svg}])
         payload["visual_spec"]={"kind":"image","placement":"stem","handwriting_allowed":True,"alt":visual.get("alt","本題原創示意圖")}
+    if order in (10,) and payload.get("visual_spec"):
+        payload["visual_spec"]["choice_panels"]=True
     return payload
 def build(*,seed,domain_operation,constraints=None):
     if domain_operation not in OPERATIONS:raise ValueError("unknown operation")

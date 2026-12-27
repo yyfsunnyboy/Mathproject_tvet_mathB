@@ -520,7 +520,7 @@ def _op07(r, seed):
     h1, h2, known, Sk, Su = pick
     lam = r.choice([0.3, 0.4, 0.6, 0.7])
     sv, pts = _two_tris(h1, h2, 1.3 * h1, 1.3 * h2, lam, ("A", "B", "C"), ("D", "E", "F"),
-                        str(h1), str(h2), "", "",
+                        str(h1), str(h2),
                         "S=%d" % Sk if known == 1 else "S=?", "S=%d" % Sk if known == 2 else "S=?")
     kn, un = ("ABC", "DEF") if known == 1 else ("DEF", "ABC")
     stem = ("已知 %s ∼ %s，AH、DK 分別是 BC、EF 邊上的高，AH = %d 公分，DK = %d 公分（如圖）。"
@@ -787,12 +787,12 @@ def _op17(r, seed):
     hf = float(h)
     Pp, Qp, Rp = (0.0, 0.0), (hf * math.sqrt(3), 0.0), (hf * math.sqrt(3), hf)
     pts = {"P": Pp, "Q": Qp, "R": Rp}
-    sv = _Svg([Pp, Qp, Rp])
+    sv = _Svg([Pp, Qp, Rp], margin=64)
     sv.poly([Pp, Qp, Rp])
     sv.rightangle(Qp, Pp, Rp)
     sv.arc(Pp, Qp, Rp, "30°", r=40)
     _label_all(sv, pts, center=(hf * 1.2, hf * 0.3))
-    sv.slabel(Qp, Rp, "%s m" % _fnum(h), dx=30, dy=5)
+    sv.slabel(Qp, Rp, "%s m" % _fnum(h), dx=29, dy=5)
     sv.slabel(Pp, Rp, "?", dx=-14, dy=-8)
     stem = ("一座手扶梯與水平面的夾角為 30°，從 P 到 R 的垂直上升高度 QR = %s 公尺（如圖）。\n"
             "求手扶梯的斜線長度 PR（公尺），可用整數、小數或分數作答。" % _fnum(h))

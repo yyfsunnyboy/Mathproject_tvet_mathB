@@ -3,6 +3,7 @@ import base64
 import importlib
 import math
 from fractions import Fraction
+from pathlib import Path
 from xml.etree import ElementTree as ET
 import pytest
 from core.checkers.multi_part_answer_checker import _check_part
@@ -74,3 +75,14 @@ def test_independent_similarity_graph_scale_and_labels():
             assert "題目並未給定" not in domain.generate(order,seed)["question"]
         root=ET.fromstring(base64.b64decode(domain.generate(23,seed)["image_base64"].split(",")[1]))
         assert any(x.tag.endswith("text") and x.text=="O" for x in root.iter())
+
+
+def test_exact_long_comparison_panels_keep_readable_question_media():
+    expected={"13":{1,18,23},"21":{4},"22":{10},"31":{11,12},"32":{4,10,35}}
+    for code,_ in CODES:
+        domain=importlib.import_module("core.junior_kangxuan_3up_"+code+"_candidate")
+        for order in domain.OPERATIONS.values():
+            p=domain.generate(order,0)
+            assert bool((p.get("visual_spec") or {}).get("choice_panels")) == (order in expected.get(code,set()))
+    source=Path(__file__).resolve().parents[1]/"templates"/"index.html"
+    assert "13_src(?:01|18|23)|21_src04|22_src10|31_src(?:11|12)|32_src(?:04|10|35)" in source.read_text(encoding="utf8")

@@ -9561,7 +9561,7 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (/^junior_kx_2down_(?:32_src\d{2}|41_src(?:20|29))$/.test(String(data.problem_type_id || '')) && data.visual_spec?.choice_panels === true && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
+                    if ((/^junior_kx_2down_(?:32_src\d{2}|41_src(?:20|29))$/.test(String(data.problem_type_id || '')) || (String(data.skill_id || '').startsWith('jh_數學3上_') && /^junior_kx_3up_(?:13_src(?:01|18|23)|21_src04|22_src10|31_src(?:11|12)|32_src(?:04|10|35))$/.test(String(data.problem_type_id || '')))) && data.visual_spec?.choice_panels === true && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
                         const img=document.createElement('img');
                         img.src=data.image_base64; img.alt='題目附圖及各小題選項';
                         img.style.cssText='display:block;width:min(100%,'+(/^junior_kx_2down_41_src/.test(String(data.problem_type_id||''))?'220px':'320px')+');min-width:0;max-width:100%;height:auto;max-height:none;margin:0 auto';

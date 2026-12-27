@@ -274,10 +274,19 @@ def _grid_panel(cv, x0, y0, n, s, title, O, ghost=None, shape=None, closed=False
     cv.circle(g(O), 4.5, "#dc2626")
     if names and not any(nm=="O" for nm,_ in names):
         q=g(O);cv.text((q[0]-11,q[1]+15),"O")
+    labelled_shape=[g(p) for nm,p in (names or []) if nm!="O"]
+    center=centroid(labelled_shape) if labelled_shape else g(O)
     for nm, p in (names or []):
         q = g(p)
         cv.circle(q, 3.5)
-        cv.text((q[0] + 11, q[1] - 8), nm)
+        if nm=="O":
+            cv.text((q[0]-11,q[1]+15),nm)
+        else:
+            dx,dy=q[0]-center[0],q[1]-center[1]
+            length=math.hypot(dx,dy) or 1.
+            lx,ly=q[0]+14*dx/length,q[1]+14*dy/length+5
+            if ly<y0+3:lx,ly=q[0]+(15 if dx>=0 else -15),q[1]+12
+            cv.text((lx,ly),nm)
 
 
 def _grid_svg(O, orig, opts_by_letter, closed, names, desc):
@@ -1449,6 +1458,8 @@ def generate(order,seed):
         svg=_host_b64.b64decode(uri.split(",",1)[1],validate=True).decode("utf8")
         payload["image_base64"]=data_url([{"svg":svg}])
         payload["visual_spec"]={"kind":"image","placement":"stem","handwriting_allowed":True,"alt":visual.get("alt","本題原創示意圖")}
+    if order in (1, 18, 23) and payload.get("visual_spec"):
+        payload["visual_spec"]["choice_panels"]=True
     return payload
 def build(*,seed,domain_operation,constraints=None):
     if domain_operation not in OPERATIONS:raise ValueError("unknown operation")

@@ -467,7 +467,7 @@ def _chord_fig(r, d, h, sgn, lab_om="", lab_ab="", lab_r="", shade=False):
     fig.pt("A", A, out=O)
     fig.pt("B", B, out=O)
     fig.pt("M", M, off=(11, -13 * sgn))
-    fig.seglabel(O, M, lab_om, ref=A)
+    fig.seglabel(O, M, lab_om, ref=A, d=28)
     fig.seglabel(A, B, lab_ab, ref=(0.0, y + sgn * 100.0), t=0.22)
     fig.seglabel(O, B, lab_r, ref=A)
     return fig, {"circle": [0.0, 0.0, float(r)], "draws_circle": True, "on_circle": ["A", "B"],
@@ -950,11 +950,11 @@ def g23(rng, seed):
     fig.pt("O", O, off=(-12, 15))
     for n, p in (("A", A), ("B", B), ("C", C), ("D", D)):
         fig.pt(n, p, out=O)
-    fig.pt("M", M, off=(11, 14 if d1 > d2 else -13))
-    fig.pt("N", N, off=(11, 14 if d2 > d1 else -13))
-    fig.seglabel(A, B, "%d cm" % (2 * h1), ref=O, t=0.2)
-    fig.seglabel(C, D, "%d cm" % (2 * h2), ref=O, t=0.2)
-    fig.seglabel(O, M, "%d cm" % d1, ref=A, t=0.5) if d1 < d2 or True else None
+    fig.pt("M", M, off=(-13, 16 if d1 > d2 else -13))
+    fig.pt("N", N, off=(-13, 16 if d2 > d1 else -13))
+    fig.seglabel(A, B, "%d cm" % (2 * h1), ref=O, d=20, t=0.5 if h1<h2 else 0.25)
+    fig.seglabel(C, D, "%d cm" % (2 * h2), ref=O, d=20, t=0.5 if h2<h1 else 0.25)
+    fig.seglabel(O, M, "%d cm" % d1, ref=A, d=38, t=0.5)
     intro = ("如圖，圓 O 中，AB ∥ CD，且兩弦在圓心 O 的同一側，兩弦的中點 M、N 與圓心 O 在同一條直線上。"
              "AB = %d cm，CD = %d cm，O 到 AB 的距離 OM = %d cm。" % (2 * h1, 2 * h2, d1))
     return _S(intro, [_num("兩弦 AB 與 CD 之間的距離（單位：cm）", abs(d1 - d2))], fig=fig,
@@ -1225,7 +1225,7 @@ def g38(rng, seed):
     for n, p in (("A", A), ("B", B), ("C", C), ("D", D)):
         fig.pt(n, p, out=O)
     fig.pt("M", M, off=(11, -12))
-    fig.pt("N", N, off=(11, 14))
+    fig.pt("N", N, off=(-14, -12))
     c1 = rng.choice(["＞", "＝"]) if err1 else "＜"
     s2 = rng.choice(["＞", "＜"]) if err2 else "＝"
     intro = ("如圖，圓 O 的半徑為 %d cm，弦 AB = %d cm，弦 CD = %d cm，OM ⟂ AB，ON ⟂ CD，M、N 為垂足。" % (r, 2 * h1, 2 * h2))
@@ -1409,6 +1409,8 @@ def generate(order,seed):
         svg=_host_b64.b64decode(uri.split(",",1)[1],validate=True).decode("utf8")
         payload["image_base64"]=data_url([{"svg":svg}])
         payload["visual_spec"]={"kind":"image","placement":"stem","handwriting_allowed":True,"alt":visual.get("alt","本題原創示意圖")}
+    if order in (4,) and payload.get("visual_spec"):
+        payload["visual_spec"]["choice_panels"]=True
     return payload
 def build(*,seed,domain_operation,constraints=None):
     if domain_operation not in OPERATIONS:raise ValueError("unknown operation")
