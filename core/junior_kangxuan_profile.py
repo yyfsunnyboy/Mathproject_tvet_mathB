@@ -1472,10 +1472,13 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學3上" and section=="3-2":
         from core.junior_kangxuan_3up_source_layout import repair_32_layout as repair_3up_32_layout
         repair_3up_32_layout(docx,pdf,parents)
+    if volume=="數學3下":
+        from core.junior_kangxuan_3down_source_layout import repair_layout
+        repair_layout(docx,pdf,section,parents)
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
-    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume in ("數學1下","數學2上","數學2下") or (volume=="數學3上" and section in ("1-2","1-3","1-4","2-1","2-2","3-1","3-2"))))
+    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume in ("數學1下","數學2上","數學2下","數學3下") or (volume=="數學3上" and section in ("1-2","1-3","1-4","2-1","2-2","3-1","3-2"))))
     formula_metrics["non_mathtype_ole_review_required"]=parsed["summary"].get("non_mathtype_ole_skipped",0)
     if volume=="數學1下" and section=="1-1":
         from core.junior_kangxuan_1down_source_layout import repair_11_layout
@@ -1604,6 +1607,9 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學3上" and section=="3-2":
         from core.junior_kangxuan_3up_source_layout import finalize_32_visuals as finalize_3up_32_visuals
         finalize_3up_32_visuals(docx,pdf,parents)
+    if volume=="數學3下":
+        from core.junior_kangxuan_3down_source_layout import finalize_visuals
+        finalize_visuals(docx,pdf,section,parents)
     visual_metrics={key:value for key,value in visual.items() if key!="rows"}
     gate = evaluate_stage1_gate(rows)
     # The lexical preview deliberately cannot certify the required formula,
