@@ -1144,6 +1144,9 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學2下" and section=="3-2":
         from core.junior_kangxuan_2down_source_layout import reconcile_32_markers
         reconcile_32_markers(docx,pdf,word_markers)
+    if volume=="數學3上" and section=="2-1":
+        from core.junior_kangxuan_3up_source_layout import reconcile_21_markers
+        reconcile_21_markers(docx,pdf,word_markers)
     side_regions=[];fraction_regions=[]
     with fitz.open(pdf) as document:
         pages = [pdf_layout_lines(page,word_markers=word_markers,side_regions=side_regions,fraction_regions=fraction_regions) for page in document]
@@ -1445,10 +1448,34 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學2下" and section=="4-3":
         from core.junior_kangxuan_2down_source_layout import repair_43_layout as repair_2down_43_layout
         repair_2down_43_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-1":
+        from core.junior_kangxuan_3up_source_layout import repair_11_layout as repair_3up_11_layout
+        repair_3up_11_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-2":
+        from core.junior_kangxuan_3up_source_layout import repair_12_layout as repair_3up_12_layout
+        repair_3up_12_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-3":
+        from core.junior_kangxuan_3up_source_layout import repair_13_layout as repair_3up_13_layout
+        repair_3up_13_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-4":
+        from core.junior_kangxuan_3up_source_layout import repair_14_layout as repair_3up_14_layout
+        repair_3up_14_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="2-1":
+        from core.junior_kangxuan_3up_source_layout import repair_21_layout as repair_3up_21_layout
+        repair_3up_21_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="2-2":
+        from core.junior_kangxuan_3up_source_layout import repair_22_layout as repair_3up_22_layout
+        repair_3up_22_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="3-1":
+        from core.junior_kangxuan_3up_source_layout import repair_31_layout as repair_3up_31_layout
+        repair_3up_31_layout(docx,pdf,parents)
+    if volume=="數學3上" and section=="3-2":
+        from core.junior_kangxuan_3up_source_layout import repair_32_layout as repair_3up_32_layout
+        repair_3up_32_layout(docx,pdf,parents)
     align_word_evidence(parents, paragraphs)
     structure_matches=align_word_structure(parents,word_markers)
     formula_metrics = extract_formula_and_answer_evidence(docx, parents)
-    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume in ("數學1下","數學2上","數學2下")))
+    native_metrics=inspect_word_native_math_and_shapes(docx,parents,include_embedded_docx=(volume in ("數學1下","數學2上","數學2下") or (volume=="數學3上" and section in ("1-2","1-3","1-4","2-1","2-2","3-1","3-2"))))
     formula_metrics["non_mathtype_ole_review_required"]=parsed["summary"].get("non_mathtype_ole_skipped",0)
     if volume=="數學1下" and section=="1-1":
         from core.junior_kangxuan_1down_source_layout import repair_11_layout
@@ -1553,6 +1580,30 @@ def inspect_pair(docx: Path, pdf: Path, *, volume: str, publisher: str = PUBLISH
     if volume=="數學2下" and section=="4-3":
         from core.junior_kangxuan_2down_source_layout import finalize_43_visuals as finalize_2down_43_visuals
         finalize_2down_43_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-1":
+        from core.junior_kangxuan_3up_source_layout import finalize_11_visuals as finalize_3up_11_visuals
+        finalize_3up_11_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-2":
+        from core.junior_kangxuan_3up_source_layout import finalize_12_visuals as finalize_3up_12_visuals
+        finalize_3up_12_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-3":
+        from core.junior_kangxuan_3up_source_layout import finalize_13_visuals as finalize_3up_13_visuals
+        finalize_3up_13_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="1-4":
+        from core.junior_kangxuan_3up_source_layout import finalize_14_visuals as finalize_3up_14_visuals
+        finalize_3up_14_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="2-1":
+        from core.junior_kangxuan_3up_source_layout import finalize_21_visuals as finalize_3up_21_visuals
+        finalize_3up_21_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="2-2":
+        from core.junior_kangxuan_3up_source_layout import finalize_22_visuals as finalize_3up_22_visuals
+        finalize_3up_22_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="3-1":
+        from core.junior_kangxuan_3up_source_layout import finalize_31_visuals as finalize_3up_31_visuals
+        finalize_3up_31_visuals(docx,pdf,parents)
+    if volume=="數學3上" and section=="3-2":
+        from core.junior_kangxuan_3up_source_layout import finalize_32_visuals as finalize_3up_32_visuals
+        finalize_3up_32_visuals(docx,pdf,parents)
     visual_metrics={key:value for key,value in visual.items() if key!="rows"}
     gate = evaluate_stage1_gate(rows)
     # The lexical preview deliberately cannot certify the required formula,
