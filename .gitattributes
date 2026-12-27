@@ -233,3 +233,7 @@ core/domain/promoted/kangxuan_2up_*/** -text
 # 2-down exact reviewed candidate and promoted package bytes.
 core/junior_kangxuan_2down_*_candidate.py -text
 core/domain/promoted/kangxuan_2down_*/** -text
+
+# 3-up exact reviewed candidate and promoted package bytes.
+core/junior_kangxuan_3up_*_candidate.py -text
+core/domain/promoted/kangxuan_3up_*/** -text

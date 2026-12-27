@@ -9130,7 +9130,7 @@ span[style*="粗細"],
             }
             currentQuestion = snapshot;
             document.body.classList.toggle('junior-kx2up-practice', (/^junior_kx_2up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2上_')) || (/^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_')));
-            document.body.classList.toggle('junior-kx2down-practice', /^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_'));
+            document.body.classList.toggle('junior-kx2down-practice', /^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_') || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學3上_')));
             if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {
                 const reference = document.getElementById("chapter-assessment-reference");
                 // Reviewed junior drawing questions already render their reference control in the question surface.
@@ -10404,6 +10404,13 @@ span[style*="粗細"],
                     );
                     usedStructuredStem = true;
                 } else if (payload.skill_id?.startsWith('jh_數學1下_') && /^junior_kx_1down_2[12]_src/.test(payload.problem_type_id || '') && /\n/.test(questionMainText)) {
+                    questionText.style.whiteSpace = 'pre-wrap';
+                    questionText.textContent = questionMainText;
+                    usedStructuredStem = true;
+                } else if (String(payload.skill_id || '').startsWith('jh_數學3上_')
+                    && /^junior_kx_3up_\d{2}_src\d{2}$/.test(String(payload.problem_type_id || ''))
+                    && /(?:^|\n)\s*\(\d+\)\s*\([A-E]\)/.test(questionMainText)) {
+                    // Long objective proof options remain on separate lines, so a phone student can compare them.
                     questionText.style.whiteSpace = 'pre-wrap';
                     questionText.textContent = questionMainText;
                     usedStructuredStem = true;

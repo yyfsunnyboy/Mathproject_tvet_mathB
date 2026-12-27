@@ -470,12 +470,12 @@
         appendField(strip, part, index, groupLabel, singleAnswer);
     }
 
-    // Fourth-volume objective construction/choice practice: visible large
+    // Fourth- and fifth-volume objective construction/choice practice: visible large
     // native buttons, with an exact hidden select for the existing keyed checker.
-    // Keep this restricted to approved Kangxuan 2-down operation IDs.
+    // Keep this restricted to Kangxuan 2-down and 3-up operation IDs.
     function renderKangxuan2downChoiceButtons(container, payload) {
-        if (!/^junior_kx_2down_\d{2}_src\d{2}$/.test(String(payload?.problem_type_id || "")) ||
-            !String(payload?.skill_id || "").startsWith("jh_數學2下_")) return;
+        const op = String(payload?.problem_type_id || ""), sid = String(payload?.skill_id || "");
+        if (!((/^junior_kx_2down_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學2下_")) || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學3上_")))) return;
         Array.from(container.querySelectorAll("select.multi-part-input[data-field-key]")).forEach(select => {
             const values = Array.from(select.options).map(o => String(o.value)).filter(Boolean);
             if (!(values.length >= 2 && values.length <= 5 && values.every(v => /^[A-E]$/.test(v) || v === "是" || v === "否"))) return;
