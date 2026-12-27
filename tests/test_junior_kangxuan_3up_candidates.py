@@ -86,3 +86,13 @@ def test_exact_long_comparison_panels_keep_readable_question_media():
             assert bool((p.get("visual_spec") or {}).get("choice_panels")) == (order in expected.get(code,set()))
     source=Path(__file__).resolve().parents[1]/"templates"/"index.html"
     assert "13_src(?:01|18|23)|21_src04|22_src10|31_src(?:11|12)|32_src(?:04|10|35)" in source.read_text(encoding="utf8")
+
+
+def test_source_crop_resolution_is_exact_and_scope_limited():
+    from core.junior_kangxuan_reviewed_import import _reviewed_crop_scale
+    for code,_ in CODES:
+        domain=importlib.import_module("core.junior_kangxuan_3up_"+code+"_candidate")
+        assert _reviewed_crop_scale(domain.SCOPE)==(3 if code=="11" else 2)
+        assert _reviewed_crop_scale(("junior_high","數學2下",*domain.SCOPE[2:]))==3
+        assert _reviewed_crop_scale(("general_high",*domain.SCOPE[1:]))==3
+    assert _reviewed_crop_scale(("junior_high","數學3上","other","1-2 比例線段"))==3

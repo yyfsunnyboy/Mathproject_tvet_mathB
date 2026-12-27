@@ -263,8 +263,26 @@ def _persist_bytes(root, relative, data, created):
     return dest
 
 
+def _reviewed_crop_scale(scope):
+    # Fifth-volume source reviews explicitly inspected these original PDF crop
+    # frames at 144 dpi. Preserve the exact reviewed bytes, rather than silently
+    # rerendering at 216 dpi. Every scope retains strict candidate SHA checks.
+    # All earlier volumes and 3-up 1-1 keep their established 216 dpi.
+    known_144_dpi = {
+        ("1 相似形", "1-2 比例線段"),
+        ("1 相似形", "1-3 縮放與相似"),
+        ("1 相似形", "1-4 相似三角形的應用"),
+        ("2 圓", "2-1 點、直線與圓之間的位置關係"),
+        ("2 圓", "2-2 圓心角、圓周角與弧的關係"),
+        ("3 幾何與證明", "3-1 證明與推理"),
+        ("3 幾何與證明", "3-2 三角形的外心、內心與重心"),
+    }
+    return 2 if tuple(scope[:2]) == ("junior_high", "數學3上") and tuple(scope[2:]) in known_144_dpi else 3
+
+
 def _render_approved_assets(root,pdf,formal,diagnostics,scope,created):
     import fitz
+    scale = _reviewed_crop_scale(scope)
     assetdir=build_question_asset_dir(scope[0],"kangxuan",scope[1],scope[2],scope[3])
     mapped={}
     with fitz.open(pdf) as doc:
@@ -273,7 +291,7 @@ def _render_approved_assets(root,pdf,formal,diagnostics,scope,created):
             for i,f in enumerate(item["reviewed_figures"]):
                 pg=int(f["pdf_page"]);bbox=fitz.Rect(f["bbox"])
                 if pg<1 or pg>len(doc) or bbox.is_empty or not doc[pg-1].rect.contains(bbox):_fail("invalid_crop")
-                pix=doc[pg-1].get_pixmap(matrix=fitz.Matrix(3,3),clip=bbox,alpha=False)
+                pix=doc[pg-1].get_pixmap(matrix=fitz.Matrix(scale,scale),clip=bbox,alpha=False)
                 data=pix.tobytes("png");sha=_digest(data)
                 if sha!=f["sha256"]:_fail("crop_digest_mismatch")
                 relative=f"{assetdir}/{aid}_{i+1}_{sha[:16]}.png"
@@ -281,7 +299,7 @@ def _render_approved_assets(root,pdf,formal,diagnostics,scope,created):
                 assets.append({"asset_type":"pdf_visual_crop","asset_slot":f"pdf_visual_{i+1:02d}","source":"pdf","path":relative,
                     "display_path":relative,"page_index":pg-1,"source_page":pg,"bbox":list(bbox),"needs_crop_review":False,"needs_image_conversion":False,
                     "visual_classification":"required","visual_status":"accepted","visual_review_reasons":[],"question_anchor":aid,"width":pix.width,
-                    "height":pix.height,"file_size":len(data),"sha256":sha,"dpi":216})
+                    "height":pix.height,"file_size":len(data),"sha256":sha,"dpi":72*scale})
             mapped[aid]=assets
     return mapped
 
