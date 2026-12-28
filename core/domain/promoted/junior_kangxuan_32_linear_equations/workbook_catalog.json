@@ -1,0 +1,173 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_32_b01",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-001",
+      "component_id": "kx115-wb-1up-3-2-section_basic-001-32_b01",
+      "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b02a",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-002",
+      "component_id": "kx115-wb-1up-3-2-section_basic-002-32_b02a",
+      "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b02b",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-002",
+      "component_id": "kx115-wb-1up-3-2-section_basic-002-32_b02b",
+      "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b02c",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-002",
+      "component_id": "kx115-wb-1up-3-2-section_basic-002-32_b02c",
+      "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b03",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-003",
+      "component_id": "kx115-wb-1up-3-2-section_basic-003-32_b03",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b04a",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-004",
+      "component_id": "kx115-wb-1up-3-2-section_basic-004-32_b04a",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b04b",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-004",
+      "component_id": "kx115-wb-1up-3-2-section_basic-004-32_b04b",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b05a",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-005",
+      "component_id": "kx115-wb-1up-3-2-section_basic-005-32_b05a",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b05b",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-005",
+      "component_id": "kx115-wb-1up-3-2-section_basic-005-32_b05b",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b05c",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-005",
+      "component_id": "kx115-wb-1up-3-2-section_basic-005-32_b05c",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b05d",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-005",
+      "component_id": "kx115-wb-1up-3-2-section_basic-005-32_b05d",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b05d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b05e",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-005",
+      "component_id": "kx115-wb-1up-3-2-section_basic-005-32_b05e",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b05e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_b05f",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_basic-005",
+      "component_id": "kx115-wb-1up-3-2-section_basic-005-32_b05f",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_b05f"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_m01",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_mastery-001",
+      "component_id": "kx115-wb-1up-3-2-section_mastery-001-32_m01",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_32_m02",
+      "source_anchor_id": "kx115-wb-1up-3-2-section_mastery-002",
+      "component_id": "kx115-wb-1up-3-2-section_mastery-002-32_m02",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_32_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_c03",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_check-003",
+      "component_id": "kx115-wb-1up-3-C-concept_check-003-ch3_c03",
+      "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_c04",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_check-004",
+      "component_id": "kx115-wb-1up-3-C-concept_check-004-ch3_c04",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u04",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-004",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-004-ch3_u04",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u05",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-005",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-005-ch3_u05",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u06",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-006",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-006-ch3_u06",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_u06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u07",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-007",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-007-ch3_u07",
+      "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_u07"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_k02",
+      "source_anchor_id": "kx115-wb-1up-3-C-computation-002",
+      "component_id": "kx115-wb-1up-3-C-computation-002-ch3_k02",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_k02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_k03",
+      "source_anchor_id": "kx115-wb-1up-3-C-computation-003",
+      "component_id": "kx115-wb-1up-3-C-computation-003-ch3_k03",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_k04",
+      "source_anchor_id": "kx115-wb-1up-3-C-computation-004",
+      "component_id": "kx115-wb-1up-3-C-computation-004-ch3_k04",
+      "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations",
+      "mastery_type": "junior_kx_wb_1up_ch3_k04"
+    }
+  ]
+}

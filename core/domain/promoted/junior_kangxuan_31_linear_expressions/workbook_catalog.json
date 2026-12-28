@@ -1,0 +1,403 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_31_b01a",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-001",
+      "component_id": "kx115-wb-1up-3-1-section_basic-001-31_b01a",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b01b",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-001",
+      "component_id": "kx115-wb-1up-3-1-section_basic-001-31_b01b",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b01c",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-001",
+      "component_id": "kx115-wb-1up-3-1-section_basic-001-31_b01c",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b01d",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-001",
+      "component_id": "kx115-wb-1up-3-1-section_basic-001-31_b01d",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b01e",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-001",
+      "component_id": "kx115-wb-1up-3-1-section_basic-001-31_b01e",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b01e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b01f",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-001",
+      "component_id": "kx115-wb-1up-3-1-section_basic-001-31_b01f",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b01f"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b02a",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-002",
+      "component_id": "kx115-wb-1up-3-1-section_basic-002-31_b02a",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b02b",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-002",
+      "component_id": "kx115-wb-1up-3-1-section_basic-002-31_b02b",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b02c",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-002",
+      "component_id": "kx115-wb-1up-3-1-section_basic-002-31_b02c",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b03",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-003",
+      "component_id": "kx115-wb-1up-3-1-section_basic-003-31_b03",
+      "skill_id": "jh_數學1上_EvaluatingAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b04",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-004",
+      "component_id": "kx115-wb-1up-3-1-section_basic-004-31_b04",
+      "skill_id": "jh_數學1上_EvaluatingAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05a",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05a",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05b",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05b",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05c",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05c",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05d",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05d",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05e",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05e",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05f",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05f",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05f"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05g",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05g",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05g"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b05h",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-005",
+      "component_id": "kx115-wb-1up-3-1-section_basic-005-31_b05h",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_31_b05h"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b06a",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-006",
+      "component_id": "kx115-wb-1up-3-1-section_basic-006-31_b06a",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b06b",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-006",
+      "component_id": "kx115-wb-1up-3-1-section_basic-006-31_b06b",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b06c",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-006",
+      "component_id": "kx115-wb-1up-3-1-section_basic-006-31_b06c",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b06c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_b07",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_basic-007",
+      "component_id": "kx115-wb-1up-3-1-section_basic-007-31_b07",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_m01",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_mastery-001",
+      "component_id": "kx115-wb-1up-3-1-section_mastery-001-31_m01",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_31_m02",
+      "source_anchor_id": "kx115-wb-1up-3-1-section_mastery-002",
+      "component_id": "kx115-wb-1up-3-1-section_mastery-002-31_m02",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_31_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_c01",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_check-001",
+      "component_id": "kx115-wb-1up-3-C-concept_check-001-ch3_c01",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_ch3_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_c02",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_check-002",
+      "component_id": "kx115-wb-1up-3-C-concept_check-002-ch3_c02",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_ch3_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_c05",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_check-005",
+      "component_id": "kx115-wb-1up-3-C-concept_check-005-ch3_c05",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_ch3_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_c06",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_check-006",
+      "component_id": "kx115-wb-1up-3-C-concept_check-006-ch3_c06",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_ch3_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u01",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-001",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-001-ch3_u01",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_ch3_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u02",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-002",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-002-ch3_u02",
+      "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions",
+      "mastery_type": "junior_kx_wb_1up_ch3_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_u03",
+      "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-003",
+      "component_id": "kx115-wb-1up-3-C-concept_understanding-003-ch3_u03",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_ch3_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch3_k01",
+      "source_anchor_id": "kx115-wb-1up-3-C-computation-001",
+      "component_id": "kx115-wb-1up-3-C-computation-001-ch3_k01",
+      "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable",
+      "mastery_type": "junior_kx_wb_1up_ch3_k01"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1up-3-C-concept_check-001",
+      "kx115-wb-1up-3-C-concept_check-002",
+      "kx115-wb-1up-3-C-concept_check-003",
+      "kx115-wb-1up-3-C-concept_check-004",
+      "kx115-wb-1up-3-C-concept_check-005",
+      "kx115-wb-1up-3-C-concept_check-006",
+      "kx115-wb-1up-3-C-concept_understanding-001",
+      "kx115-wb-1up-3-C-concept_understanding-002",
+      "kx115-wb-1up-3-C-concept_understanding-003",
+      "kx115-wb-1up-3-C-concept_understanding-004",
+      "kx115-wb-1up-3-C-concept_understanding-005",
+      "kx115-wb-1up-3-C-concept_understanding-006",
+      "kx115-wb-1up-3-C-concept_understanding-007",
+      "kx115-wb-1up-3-C-computation-001",
+      "kx115-wb-1up-3-C-computation-002",
+      "kx115-wb-1up-3-C-computation-003",
+      "kx115-wb-1up-3-C-computation-004",
+      "kx115-wb-1up-3-C-computation-005",
+      "kx115-wb-1up-3-C-computation-006",
+      "kx115-wb-1up-3-C-computation-007",
+      "kx115-wb-1up-3-C-exam_variant-001",
+      "kx115-wb-1up-3-C-literacy-001",
+      "kx115-wb-1up-3-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_c01",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_check-001",
+        "component_id": "kx115-wb-1up-3-C-concept_check-001-ch3_c01",
+        "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_c02",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_check-002",
+        "component_id": "kx115-wb-1up-3-C-concept_check-002-ch3_c02",
+        "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_c03",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_check-003",
+        "component_id": "kx115-wb-1up-3-C-concept_check-003-ch3_c03",
+        "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_c04",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_check-004",
+        "component_id": "kx115-wb-1up-3-C-concept_check-004-ch3_c04",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_c05",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_check-005",
+        "component_id": "kx115-wb-1up-3-C-concept_check-005-ch3_c05",
+        "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_c06",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_check-006",
+        "component_id": "kx115-wb-1up-3-C-concept_check-006-ch3_c06",
+        "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u01",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-001",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-001-ch3_u01",
+        "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u02",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-002",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-002-ch3_u02",
+        "skill_id": "jh_數學1上_RepresentingQuantitiesWithAlgebraicExpressions"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u03",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-003",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-003-ch3_u03",
+        "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u04",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-004",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-004-ch3_u04",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u05",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-005",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-005-ch3_u05",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u06",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-006",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-006-ch3_u06",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_u07",
+        "source_anchor_id": "kx115-wb-1up-3-C-concept_understanding-007",
+        "component_id": "kx115-wb-1up-3-C-concept_understanding-007-ch3_u07",
+        "skill_id": "jh_數學1上_FormulatingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k01",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-001",
+        "component_id": "kx115-wb-1up-3-C-computation-001-ch3_k01",
+        "skill_id": "jh_數學1上_OperationsOfLinearExpressionsInOneVariable"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k02",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-002",
+        "component_id": "kx115-wb-1up-3-C-computation-002-ch3_k02",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k03",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-003",
+        "component_id": "kx115-wb-1up-3-C-computation-003-ch3_k03",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k04",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-004",
+        "component_id": "kx115-wb-1up-3-C-computation-004-ch3_k04",
+        "skill_id": "jh_數學1上_SolvingOneVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k05",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-005",
+        "component_id": "kx115-wb-1up-3-C-computation-005-ch3_k05",
+        "skill_id": "jh_數學1上_DiscountProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k06",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-006",
+        "component_id": "kx115-wb-1up-3-C-computation-006-ch3_k06",
+        "skill_id": "jh_數學1上_NumberProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_k07",
+        "source_anchor_id": "kx115-wb-1up-3-C-computation-007",
+        "component_id": "kx115-wb-1up-3-C-computation-007-ch3_k07",
+        "skill_id": "jh_數學1上_CostProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_e01",
+        "source_anchor_id": "kx115-wb-1up-3-C-exam_variant-001",
+        "component_id": "kx115-wb-1up-3-C-exam_variant-001-ch3_e01",
+        "skill_id": "jh_數學1上_CostProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_l01",
+        "source_anchor_id": "kx115-wb-1up-3-C-literacy-001",
+        "component_id": "kx115-wb-1up-3-C-literacy-001-ch3_l01",
+        "skill_id": "jh_數學1上_CostProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch3_l02",
+        "source_anchor_id": "kx115-wb-1up-3-C-literacy-002",
+        "component_id": "kx115-wb-1up-3-C-literacy-002-ch3_l02",
+        "skill_id": "jh_數學1上_CostProblems"
+      }
+    ]
+  }
+}
