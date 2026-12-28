@@ -1,0 +1,357 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_11_b01a",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-001",
+      "component_id": "kx115-wb-2up-1-1-section_basic-001-p01",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b01b",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-001",
+      "component_id": "kx115-wb-2up-1-1-section_basic-001-p02",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b02a",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-002",
+      "component_id": "kx115-wb-2up-1-1-section_basic-002-p01",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b02b",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-002",
+      "component_id": "kx115-wb-2up-1-1-section_basic-002-p02",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b03a",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-003",
+      "component_id": "kx115-wb-2up-1-1-section_basic-003-p01",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b03b",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-003",
+      "component_id": "kx115-wb-2up-1-1-section_basic-003-p02",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04a",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p01",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04b",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p02",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04c",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p03",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04d",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p04",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04e",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p05",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04e"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04f",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p06",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04f"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b04g",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-004",
+      "component_id": "kx115-wb-2up-1-1-section_basic-004-p07",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b04g"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_b05",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_basic-005",
+      "component_id": "kx115-wb-2up-1-1-section_basic-005",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_11_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_m01a",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-1-1-section_mastery-001-p01",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_11_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_m01b",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-1-1-section_mastery-001-p02",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_11_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_m01c",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-1-1-section_mastery-001-p03",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_11_m01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_11_m02",
+      "source_anchor_id": "kx115-wb-2up-1-1-section_mastery-002",
+      "component_id": "kx115-wb-2up-1-1-section_mastery-002",
+      "skill_id": "jh_數學2上_ComprehensiveApplications",
+      "mastery_type": "junior_kx_wb_2up_11_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_u01",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_understanding-001",
+      "component_id": "kx115-wb-2up-1-C-concept_understanding-001",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_u02",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_understanding-002",
+      "component_id": "kx115-wb-2up-1-C-concept_understanding-002",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k01a",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-001",
+      "component_id": "kx115-wb-2up-1-C-computation-001-p01",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_k01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k01b",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-001",
+      "component_id": "kx115-wb-2up-1-C-computation-001-p02",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_k01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k01c",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-001",
+      "component_id": "kx115-wb-2up-1-C-computation-001-p03",
+      "skill_id": "jh_數學2上_SquareOfSumFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_k01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k02",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-002",
+      "component_id": "kx115-wb-2up-1-C-computation-002",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_k02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k03",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-003",
+      "component_id": "kx115-wb-2up-1-C-computation-003",
+      "skill_id": "jh_數學2上_SquareOfDifferenceFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_e01",
+      "source_anchor_id": "kx115-wb-2up-1-C-exam_variant-001",
+      "component_id": "kx115-wb-2up-1-C-exam_variant-001",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_l01",
+      "source_anchor_id": "kx115-wb-2up-1-C-literacy-001",
+      "component_id": "kx115-wb-2up-1-C-literacy-001",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_l02",
+      "source_anchor_id": "kx115-wb-2up-1-C-literacy-002",
+      "component_id": "kx115-wb-2up-1-C-literacy-002",
+      "skill_id": "jh_數學2上_DifferenceOfSquaresFormula",
+      "mastery_type": "junior_kx_wb_2up_ch1_l02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-2up-1-C-concept_check-001",
+      "kx115-wb-2up-1-C-concept_check-002",
+      "kx115-wb-2up-1-C-concept_check-003",
+      "kx115-wb-2up-1-C-concept_check-004",
+      "kx115-wb-2up-1-C-concept_check-005",
+      "kx115-wb-2up-1-C-concept_understanding-001",
+      "kx115-wb-2up-1-C-concept_understanding-002",
+      "kx115-wb-2up-1-C-concept_understanding-003",
+      "kx115-wb-2up-1-C-computation-001",
+      "kx115-wb-2up-1-C-computation-002",
+      "kx115-wb-2up-1-C-computation-003",
+      "kx115-wb-2up-1-C-computation-004",
+      "kx115-wb-2up-1-C-computation-005",
+      "kx115-wb-2up-1-C-computation-006",
+      "kx115-wb-2up-1-C-computation-007",
+      "kx115-wb-2up-1-C-exam_variant-001",
+      "kx115-wb-2up-1-C-literacy-001",
+      "kx115-wb-2up-1-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_c01",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_check-001",
+        "component_id": "kx115-wb-2up-1-C-concept_check-001",
+        "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_c02",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_check-002",
+        "component_id": "kx115-wb-2up-1-C-concept_check-002",
+        "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_c03",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_check-003",
+        "component_id": "kx115-wb-2up-1-C-concept_check-003",
+        "skill_id": "jh_數學2上_PolynomialDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_c04",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_check-004",
+        "component_id": "kx115-wb-2up-1-C-concept_check-004",
+        "skill_id": "jh_數學2上_PolynomialDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_c05",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_check-005",
+        "component_id": "kx115-wb-2up-1-C-concept_check-005",
+        "skill_id": "jh_數學2上_PolynomialDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_u01",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_understanding-001",
+        "component_id": "kx115-wb-2up-1-C-concept_understanding-001",
+        "skill_id": "jh_數學2上_SquareOfSumFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_u02",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_understanding-002",
+        "component_id": "kx115-wb-2up-1-C-concept_understanding-002",
+        "skill_id": "jh_數學2上_DifferenceOfSquaresFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_u03",
+        "source_anchor_id": "kx115-wb-2up-1-C-concept_understanding-003",
+        "component_id": "kx115-wb-2up-1-C-concept_understanding-003",
+        "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k01a",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-001",
+        "component_id": "kx115-wb-2up-1-C-computation-001-p01",
+        "skill_id": "jh_數學2上_DifferenceOfSquaresFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k01b",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-001",
+        "component_id": "kx115-wb-2up-1-C-computation-001-p02",
+        "skill_id": "jh_數學2上_SquareOfDifferenceFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k01c",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-001",
+        "component_id": "kx115-wb-2up-1-C-computation-001-p03",
+        "skill_id": "jh_數學2上_SquareOfSumFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k02",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-002",
+        "component_id": "kx115-wb-2up-1-C-computation-002",
+        "skill_id": "jh_數學2上_DifferenceOfSquaresFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k03",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-003",
+        "component_id": "kx115-wb-2up-1-C-computation-003",
+        "skill_id": "jh_數學2上_SquareOfDifferenceFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k04",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-004",
+        "component_id": "kx115-wb-2up-1-C-computation-004",
+        "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k05",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-005",
+        "component_id": "kx115-wb-2up-1-C-computation-005",
+        "skill_id": "jh_數學2上_PolynomialMultiplication"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k06a",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-006",
+        "component_id": "kx115-wb-2up-1-C-computation-006-p01",
+        "skill_id": "jh_數學2上_PolynomialDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k06b",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-006",
+        "component_id": "kx115-wb-2up-1-C-computation-006-p02",
+        "skill_id": "jh_數學2上_PolynomialDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k07a",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-007",
+        "component_id": "kx115-wb-2up-1-C-computation-007-p01",
+        "skill_id": "jh_數學2上_PolynomialMultiplication"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_k07b",
+        "source_anchor_id": "kx115-wb-2up-1-C-computation-007",
+        "component_id": "kx115-wb-2up-1-C-computation-007-p02",
+        "skill_id": "jh_數學2上_PolynomialMultiplication"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_e01",
+        "source_anchor_id": "kx115-wb-2up-1-C-exam_variant-001",
+        "component_id": "kx115-wb-2up-1-C-exam_variant-001",
+        "skill_id": "jh_數學2上_DifferenceOfSquaresFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_l01",
+        "source_anchor_id": "kx115-wb-2up-1-C-literacy-001",
+        "component_id": "kx115-wb-2up-1-C-literacy-001",
+        "skill_id": "jh_數學2上_DifferenceOfSquaresFormula"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch1_l02",
+        "source_anchor_id": "kx115-wb-2up-1-C-literacy-002",
+        "component_id": "kx115-wb-2up-1-C-literacy-002",
+        "skill_id": "jh_數學2上_DifferenceOfSquaresFormula"
+      }
+    ]
+  }
+}

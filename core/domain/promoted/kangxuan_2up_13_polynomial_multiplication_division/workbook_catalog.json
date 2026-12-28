@@ -1,0 +1,173 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_13_b01a",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-001",
+      "component_id": "kx115-wb-2up-1-3-section_basic-001-p01",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_13_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b01b",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-001",
+      "component_id": "kx115-wb-2up-1-3-section_basic-001-p02",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_13_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b01c",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-001",
+      "component_id": "kx115-wb-2up-1-3-section_basic-001-p03",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_13_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b01d",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-001",
+      "component_id": "kx115-wb-2up-1-3-section_basic-001-p04",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_13_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b02a",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-002",
+      "component_id": "kx115-wb-2up-1-3-section_basic-002-p01",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b02b",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-002",
+      "component_id": "kx115-wb-2up-1-3-section_basic-002-p02",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b03a",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-003",
+      "component_id": "kx115-wb-2up-1-3-section_basic-003-p01",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b03b",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-003",
+      "component_id": "kx115-wb-2up-1-3-section_basic-003-p02",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b04",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-004",
+      "component_id": "kx115-wb-2up-1-3-section_basic-004",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b05",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-005",
+      "component_id": "kx115-wb-2up-1-3-section_basic-005",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b06a",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-006",
+      "component_id": "kx115-wb-2up-1-3-section_basic-006-p01",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v2",
+      "mastery_type": "junior_kx_wb_2up_13_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b06b",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-006",
+      "component_id": "kx115-wb-2up-1-3-section_basic-006-p02",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v2",
+      "mastery_type": "junior_kx_wb_2up_13_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b06c",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-006",
+      "component_id": "kx115-wb-2up-1-3-section_basic-006-p03",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v2",
+      "mastery_type": "junior_kx_wb_2up_13_b06c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_b06d",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_basic-006",
+      "component_id": "kx115-wb-2up-1-3-section_basic-006-p04",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v2",
+      "mastery_type": "junior_kx_wb_2up_13_b06d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_m01",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_mastery-001",
+      "component_id": "kx115-wb-2up-1-3-section_mastery-001",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_13_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_13_m02",
+      "source_anchor_id": "kx115-wb-2up-1-3-section_mastery-002",
+      "component_id": "kx115-wb-2up-1-3-section_mastery-002",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v2",
+      "mastery_type": "junior_kx_wb_2up_13_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_c03",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_check-003",
+      "component_id": "kx115-wb-2up-1-C-concept_check-003",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_ch1_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_c04",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_check-004",
+      "component_id": "kx115-wb-2up-1-C-concept_check-004",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_ch1_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_c05",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_check-005",
+      "component_id": "kx115-wb-2up-1-C-concept_check-005",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_ch1_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k05",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-005",
+      "component_id": "kx115-wb-2up-1-C-computation-005",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_ch1_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k06a",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-006",
+      "component_id": "kx115-wb-2up-1-C-computation-006-p01",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_ch1_k06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k06b",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-006",
+      "component_id": "kx115-wb-2up-1-C-computation-006-p02",
+      "skill_id": "jh_數學2上_PolynomialDivision",
+      "mastery_type": "junior_kx_wb_2up_ch1_k06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k07a",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-007",
+      "component_id": "kx115-wb-2up-1-C-computation-007-p01",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_ch1_k07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k07b",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-007",
+      "component_id": "kx115-wb-2up-1-C-computation-007-p02",
+      "skill_id": "jh_數學2上_PolynomialMultiplication",
+      "mastery_type": "junior_kx_wb_2up_ch1_k07b"
+    }
+  ]
+}

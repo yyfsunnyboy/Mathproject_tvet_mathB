@@ -1,0 +1,152 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_12_b01a",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-001",
+      "component_id": "kx115-wb-2up-1-2-section_basic-001-p01",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_12_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b01b",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-001",
+      "component_id": "kx115-wb-2up-1-2-section_basic-001-p02",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_12_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b01c",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-001",
+      "component_id": "kx115-wb-2up-1-2-section_basic-001-p03",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_12_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b01d",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-001",
+      "component_id": "kx115-wb-2up-1-2-section_basic-001-p04",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_12_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b02a",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-002",
+      "component_id": "kx115-wb-2up-1-2-section_basic-002-p01",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_12_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b02b",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-002",
+      "component_id": "kx115-wb-2up-1-2-section_basic-002-p02",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_12_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b03a",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-003",
+      "component_id": "kx115-wb-2up-1-2-section_basic-003-p01",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b03b",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-003",
+      "component_id": "kx115-wb-2up-1-2-section_basic-003-p02",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b03c",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-003",
+      "component_id": "kx115-wb-2up-1-2-section_basic-003-p03",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b03d",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-003",
+      "component_id": "kx115-wb-2up-1-2-section_basic-003-p04",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b03d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b04a",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-004",
+      "component_id": "kx115-wb-2up-1-2-section_basic-004-p01",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b04b",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-004",
+      "component_id": "kx115-wb-2up-1-2-section_basic-004-p02",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b05",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-005",
+      "component_id": "kx115-wb-2up-1-2-section_basic-005",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b06",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-006",
+      "component_id": "kx115-wb-2up-1-2-section_basic-006",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_b07",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_basic-007",
+      "component_id": "kx115-wb-2up-1-2-section_basic-007",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_m01",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_mastery-001",
+      "component_id": "kx115-wb-2up-1-2-section_mastery-001",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_12_m02",
+      "source_anchor_id": "kx115-wb-2up-1-2-section_mastery-002",
+      "component_id": "kx115-wb-2up-1-2-section_mastery-002",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_12_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_c01",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_check-001",
+      "component_id": "kx115-wb-2up-1-C-concept_check-001",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_ch1_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_c02",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_check-002",
+      "component_id": "kx115-wb-2up-1-C-concept_check-002",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_ch1_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_u03",
+      "source_anchor_id": "kx115-wb-2up-1-C-concept_understanding-003",
+      "component_id": "kx115-wb-2up-1-C-concept_understanding-003",
+      "skill_id": "jh_數學2上_PolynomialDefinitionAndTerms",
+      "mastery_type": "junior_kx_wb_2up_ch1_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch1_k04",
+      "source_anchor_id": "kx115-wb-2up-1-C-computation-004",
+      "component_id": "kx115-wb-2up-1-C-computation-004",
+      "skill_id": "jh_數學2上_PolynomialAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_2up_ch1_k04"
+    }
+  ]
+}

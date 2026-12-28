@@ -9571,10 +9571,10 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (/^junior_kx_wb_1down_(?:51_|ch5_|61_|ch6_)/.test(String(data.problem_type_id || ''))
+                    if (/^junior_kx_wb_(?:1down_(?:51_|ch5_|61_|ch6_)|2up_(?:11_|12_|13_|ch1_))/.test(String(data.problem_type_id || ''))
                         && data.visual_spec?.kind === 'image' && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
                         const img=document.createElement('img');
-                        img.src=data.image_base64;img.alt='題目統計圖';
+                        img.src=data.image_base64;img.alt=/^junior_kx_wb_1down_(?:51_|ch5_)/.test(String(data.problem_type_id || ''))?'題目統計圖':'題目示意圖';
                         img.style.cssText='display:block;width:min(100%,calc(100vw - 48px),620px);min-width:0;max-width:100%;height:auto;max-height:none;margin:0 auto';
                         _qmcEl.appendChild(img);_qmcEl.style.display='block';saveState();
                     } else if ((/^junior_kx_2down_(?:32_src\d{2}|41_src(?:20|29))$/.test(String(data.problem_type_id || '')) || (String(data.skill_id || '').startsWith('jh_數學3上_') && /^junior_kx_3up_(?:13_src(?:01|18|23)|21_src04|22_src10|31_src(?:11|12)|32_src(?:04|10|35))$/.test(String(data.problem_type_id || ''))) || (String(data.skill_id || '').startsWith('jh_數學3下_') && /^junior_kx_3down_\d{2}_src\d{2}$/.test(String(data.problem_type_id || '')))) && data.visual_spec?.choice_panels === true && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
