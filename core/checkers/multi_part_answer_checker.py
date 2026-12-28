@@ -200,7 +200,6 @@ def _check_part(
         return left is not None and right is not None and (left==right or (not explicit and left*100==right))
     if part.get("required_form") == "junior_statistics_percentage":
         from core.checkers.math_input_normalization import parse_exact_number
-        import re
         raw=str("" if student_answer is None else student_answer).strip().replace("％","%")
         if raw.endswith("%"):raw=raw[:-1].strip()
         if "%" in raw:return False
