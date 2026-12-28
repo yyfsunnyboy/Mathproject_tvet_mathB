@@ -1,0 +1,380 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_31_b01",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-001",
+      "component_id": "kx115-wb-1down-3-1-section_basic-001-31_b01",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_31_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b02",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-002",
+      "component_id": "kx115-wb-1down-3-1-section_basic-002-31_b02",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_31_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b03a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-003",
+      "component_id": "kx115-wb-1down-3-1-section_basic-003-31_b03a",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_31_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b03b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-003",
+      "component_id": "kx115-wb-1down-3-1-section_basic-003-31_b03b",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_31_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b04a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-004",
+      "component_id": "kx115-wb-1down-3-1-section_basic-004-31_b04a",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b04b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-004",
+      "component_id": "kx115-wb-1down-3-1-section_basic-004-31_b04b",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b05",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-005",
+      "component_id": "kx115-wb-1down-3-1-section_basic-005-31_b05",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_31_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b06a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-006",
+      "component_id": "kx115-wb-1down-3-1-section_basic-006-31_b06a",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b06b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-006",
+      "component_id": "kx115-wb-1down-3-1-section_basic-006-31_b06b",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b07a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-007",
+      "component_id": "kx115-wb-1down-3-1-section_basic-007-31_b07a",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b07b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-007",
+      "component_id": "kx115-wb-1down-3-1-section_basic-007-31_b07b",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b08a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-008",
+      "component_id": "kx115-wb-1down-3-1-section_basic-008-31_b08a",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_31_b08a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b08b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-008",
+      "component_id": "kx115-wb-1down-3-1-section_basic-008-31_b08b",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_31_b08b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_b09",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_basic-009",
+      "component_id": "kx115-wb-1down-3-1-section_basic-009-31_b09",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_31_b09"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_m01a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-3-1-section_mastery-001-31_m01a",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_31_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_m01b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-3-1-section_mastery-001-31_m01b",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_31_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_m02a",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-3-1-section_mastery-002-31_m02a",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_31_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_31_m02b",
+      "source_anchor_id": "kx115-wb-1down-3-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-3-1-section_mastery-002-31_m02b",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_31_m02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_c01",
+      "source_anchor_id": "kx115-wb-1down-3-C-concept_check-001",
+      "component_id": "kx115-wb-1down-3-C-concept_check-001-ch3_c01",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_ch3_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_c02",
+      "source_anchor_id": "kx115-wb-1down-3-C-concept_check-002",
+      "component_id": "kx115-wb-1down-3-C-concept_check-002-ch3_c02",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_ch3_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_c03",
+      "source_anchor_id": "kx115-wb-1down-3-C-concept_check-003",
+      "component_id": "kx115-wb-1down-3-C-concept_check-003-ch3_c03",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_ch3_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_u01",
+      "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-001",
+      "component_id": "kx115-wb-1down-3-C-concept_understanding-001-ch3_u01",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_ch3_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_u02",
+      "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-002",
+      "component_id": "kx115-wb-1down-3-C-concept_understanding-002-ch3_u02",
+      "skill_id": "jh_數學1下_RatioAndRatioValue",
+      "mastery_type": "junior_kx_wb_1down_ch3_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_u03",
+      "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-003",
+      "component_id": "kx115-wb-1down-3-C-concept_understanding-003-ch3_u03",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_ch3_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_k01",
+      "source_anchor_id": "kx115-wb-1down-3-C-computation-001",
+      "component_id": "kx115-wb-1down-3-C-computation-001-ch3_k01",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_ch3_k01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_k02a",
+      "source_anchor_id": "kx115-wb-1down-3-C-computation-002",
+      "component_id": "kx115-wb-1down-3-C-computation-002-ch3_k02a",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_ch3_k02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_k02b",
+      "source_anchor_id": "kx115-wb-1down-3-C-computation-002",
+      "component_id": "kx115-wb-1down-3-C-computation-002-ch3_k02b",
+      "skill_id": "jh_數學1下_Proportion",
+      "mastery_type": "junior_kx_wb_1down_ch3_k02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_k04",
+      "source_anchor_id": "kx115-wb-1down-3-C-computation-004",
+      "component_id": "kx115-wb-1down-3-C-computation-004-ch3_k04",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_ch3_k04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_k05",
+      "source_anchor_id": "kx115-wb-1down-3-C-computation-005",
+      "component_id": "kx115-wb-1down-3-C-computation-005-ch3_k05",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_ch3_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_k06",
+      "source_anchor_id": "kx115-wb-1down-3-C-computation-006",
+      "component_id": "kx115-wb-1down-3-C-computation-006-ch3_k06",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_ch3_k06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch3_e01",
+      "source_anchor_id": "kx115-wb-1down-3-C-exam_variant-001",
+      "component_id": "kx115-wb-1down-3-C-exam_variant-001-ch3_e01",
+      "skill_id": "jh_數學1下_ApplicationProblems_v2",
+      "mastery_type": "junior_kx_wb_1down_ch3_e01"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1down-3-C-concept_check-001",
+      "kx115-wb-1down-3-C-concept_check-002",
+      "kx115-wb-1down-3-C-concept_check-003",
+      "kx115-wb-1down-3-C-concept_check-004",
+      "kx115-wb-1down-3-C-concept_check-005",
+      "kx115-wb-1down-3-C-concept_understanding-001",
+      "kx115-wb-1down-3-C-concept_understanding-002",
+      "kx115-wb-1down-3-C-concept_understanding-003",
+      "kx115-wb-1down-3-C-concept_understanding-004",
+      "kx115-wb-1down-3-C-concept_understanding-005",
+      "kx115-wb-1down-3-C-computation-001",
+      "kx115-wb-1down-3-C-computation-002",
+      "kx115-wb-1down-3-C-computation-003",
+      "kx115-wb-1down-3-C-computation-004",
+      "kx115-wb-1down-3-C-computation-005",
+      "kx115-wb-1down-3-C-computation-006",
+      "kx115-wb-1down-3-C-computation-007",
+      "kx115-wb-1down-3-C-exam_variant-001",
+      "kx115-wb-1down-3-C-literacy-001",
+      "kx115-wb-1down-3-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_c01",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_check-001",
+        "component_id": "kx115-wb-1down-3-C-concept_check-001-ch3_c01",
+        "skill_id": "jh_數學1下_RatioAndRatioValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_c02",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_check-002",
+        "component_id": "kx115-wb-1down-3-C-concept_check-002-ch3_c02",
+        "skill_id": "jh_數學1下_Proportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_c03",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_check-003",
+        "component_id": "kx115-wb-1down-3-C-concept_check-003-ch3_c03",
+        "skill_id": "jh_數學1下_Proportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_c04",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_check-004",
+        "component_id": "kx115-wb-1down-3-C-concept_check-004-ch3_c04",
+        "skill_id": "jh_數學1下_DirectProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_c05",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_check-005",
+        "component_id": "kx115-wb-1down-3-C-concept_check-005-ch3_c05",
+        "skill_id": "jh_數學1下_InverseProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_u01",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-001",
+        "component_id": "kx115-wb-1down-3-C-concept_understanding-001-ch3_u01",
+        "skill_id": "jh_數學1下_RatioAndRatioValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_u02",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-002",
+        "component_id": "kx115-wb-1down-3-C-concept_understanding-002-ch3_u02",
+        "skill_id": "jh_數學1下_RatioAndRatioValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_u03",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-003",
+        "component_id": "kx115-wb-1down-3-C-concept_understanding-003-ch3_u03",
+        "skill_id": "jh_數學1下_Proportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_u04",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-004",
+        "component_id": "kx115-wb-1down-3-C-concept_understanding-004-ch3_u04",
+        "skill_id": "jh_數學1下_DirectProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_u05",
+        "source_anchor_id": "kx115-wb-1down-3-C-concept_understanding-005",
+        "component_id": "kx115-wb-1down-3-C-concept_understanding-005-ch3_u05",
+        "skill_id": "jh_數學1下_InverseProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k01",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-001",
+        "component_id": "kx115-wb-1down-3-C-computation-001-ch3_k01",
+        "skill_id": "jh_數學1下_Proportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k02a",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-002",
+        "component_id": "kx115-wb-1down-3-C-computation-002-ch3_k02a",
+        "skill_id": "jh_數學1下_Proportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k02b",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-002",
+        "component_id": "kx115-wb-1down-3-C-computation-002-ch3_k02b",
+        "skill_id": "jh_數學1下_Proportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k03a",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-003",
+        "component_id": "kx115-wb-1down-3-C-computation-003-ch3_k03a",
+        "skill_id": "jh_數學1下_DirectProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k03b",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-003",
+        "component_id": "kx115-wb-1down-3-C-computation-003-ch3_k03b",
+        "skill_id": "jh_數學1下_InverseProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k04",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-004",
+        "component_id": "kx115-wb-1down-3-C-computation-004-ch3_k04",
+        "skill_id": "jh_數學1下_ApplicationProblems_v2"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k05",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-005",
+        "component_id": "kx115-wb-1down-3-C-computation-005-ch3_k05",
+        "skill_id": "jh_數學1下_ApplicationProblems_v2"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k06",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-006",
+        "component_id": "kx115-wb-1down-3-C-computation-006-ch3_k06",
+        "skill_id": "jh_數學1下_ApplicationProblems_v2"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_k07",
+        "source_anchor_id": "kx115-wb-1down-3-C-computation-007",
+        "component_id": "kx115-wb-1down-3-C-computation-007-ch3_k07",
+        "skill_id": "jh_數學1下_InverseProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_e01",
+        "source_anchor_id": "kx115-wb-1down-3-C-exam_variant-001",
+        "component_id": "kx115-wb-1down-3-C-exam_variant-001-ch3_e01",
+        "skill_id": "jh_數學1下_ApplicationProblems_v2"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_l01",
+        "source_anchor_id": "kx115-wb-1down-3-C-literacy-001",
+        "component_id": "kx115-wb-1down-3-C-literacy-001-ch3_l01",
+        "skill_id": "jh_數學1下_DirectProportion"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch3_l02",
+        "source_anchor_id": "kx115-wb-1down-3-C-literacy-002",
+        "component_id": "kx115-wb-1down-3-C-literacy-002-ch3_l02",
+        "skill_id": "jh_數學1下_InverseProportion"
+      }
+    ]
+  }
+}

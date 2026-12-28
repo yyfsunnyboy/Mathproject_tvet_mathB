@@ -727,7 +727,9 @@ def grade_answer_for_current_question(
                 any_filled = any(str(row.get("reason") or "") != "missing_part" for row in per_part)
                 # Single-field contracts must not use the multipart error template.
                 if len(per_part) <= 1:
-                    if any_filled:
+                    if ratio_groups_seen:
+                        msg = ratio_hint + ratio_action
+                    elif any_filled:
                         msg = "答錯了。"
                     else:
                         msg = "尚未填寫答案。請在文字欄輸入答案後再按「提交」；若已在白板作答，請改按「AI檢查」。"

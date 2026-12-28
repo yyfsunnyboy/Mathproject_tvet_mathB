@@ -576,6 +576,13 @@ def check_multi_part_answer(
             "student_answer": "[drawing]" if is_drawing else student,
             "expected_answer": "[expected_drawing_spec]" if is_drawing else expected,
         }
+        # Explicit single-field simplest-integer ratios retain their score
+        # but distinguish a correct proportional value from a wrong ratio.
+        if reason == "incorrect" and part_contract.get("required_form") == "junior_simplest_integer_ratio":
+            from core.checkers.junior_ratio_proportion_checker import check_ratio
+            if check_ratio(student, expected, simplest=False):
+                row["reason"] = "ratio_equivalent_not_simplest"
+                row["ratio_group"] = -(index + 1)
         per_part_results.append(row)
         if not correct:
             failed_parts.append(key)
