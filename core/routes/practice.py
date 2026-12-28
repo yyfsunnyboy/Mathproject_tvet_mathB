@@ -1116,8 +1116,14 @@ def inject_chapter_self_practice_readiness():
             return False
         from core.junior_kangxuan_11_runtime import worksheet_scope
         return bool(worksheet_scope(volume, chapter, section)[1])
+    def junior_workbook_chapter_ready(curriculum, volume, chapter):
+        if curriculum != "junior_high":
+            return False
+        from core.junior_kangxuan_11_runtime import workbook_chapter_slots
+        return bool(workbook_chapter_slots(volume, chapter))
     return {"chapter_self_practice_ready": chapter_self_practice_ready,
-            "junior_section_self_practice_ready": junior_section_self_practice_ready}
+            "junior_section_self_practice_ready": junior_section_self_practice_ready,
+            "junior_workbook_chapter_ready": junior_workbook_chapter_ready}
 
 
 @practice_bp.get("/chapter-self-practice-image")
