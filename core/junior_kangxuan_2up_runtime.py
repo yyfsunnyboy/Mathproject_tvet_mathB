@@ -19,11 +19,12 @@ def domain_for_skill(skill):
 
 
 def _fresh_catalog(domain):
-    from core.junior_kangxuan_11_runtime import _approved_runtime
+    from core.junior_kangxuan_11_runtime import _approved_runtime, _extend_approved_catalog
     from models import TextbookExample
     if not _approved_runtime(domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS):return {}
     curriculum,volume,chapter,section=domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(source_curriculum=curriculum,source_volume=volume,source_chapter=chapter,source_section=section).all())
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(source_curriculum=curriculum,source_volume=volume,source_chapter=chapter,source_section=section).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def catalog(section):

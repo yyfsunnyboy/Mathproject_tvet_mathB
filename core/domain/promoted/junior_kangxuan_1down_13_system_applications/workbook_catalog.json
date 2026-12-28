@@ -1,0 +1,82 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_13_b01",
+      "source_anchor_id": "kx115-wb-1down-1-3-section_basic-001",
+      "component_id": "kx115-wb-1down-1-3-section_basic-001-13_b01",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_13_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_13_b02",
+      "source_anchor_id": "kx115-wb-1down-1-3-section_basic-002",
+      "component_id": "kx115-wb-1down-1-3-section_basic-002-13_b02",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_13_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_13_b03",
+      "source_anchor_id": "kx115-wb-1down-1-3-section_basic-003",
+      "component_id": "kx115-wb-1down-1-3-section_basic-003-13_b03",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_13_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_13_b04",
+      "source_anchor_id": "kx115-wb-1down-1-3-section_basic-004",
+      "component_id": "kx115-wb-1down-1-3-section_basic-004-13_b04",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_13_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_13_m01",
+      "source_anchor_id": "kx115-wb-1down-1-3-section_mastery-001",
+      "component_id": "kx115-wb-1down-1-3-section_mastery-001-13_m01",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_13_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_13_m02",
+      "source_anchor_id": "kx115-wb-1down-1-3-section_mastery-002",
+      "component_id": "kx115-wb-1down-1-3-section_mastery-002-13_m02",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_13_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_k04",
+      "source_anchor_id": "kx115-wb-1down-1-C-computation-004",
+      "component_id": "kx115-wb-1down-1-C-computation-004-ch1_k04",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_ch1_k04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_k05",
+      "source_anchor_id": "kx115-wb-1down-1-C-computation-005",
+      "component_id": "kx115-wb-1down-1-C-computation-005-ch1_k05",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_ch1_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_e01",
+      "source_anchor_id": "kx115-wb-1down-1-C-exam_variant-001",
+      "component_id": "kx115-wb-1down-1-C-exam_variant-001-ch1_e01",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_ch1_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_l01",
+      "source_anchor_id": "kx115-wb-1down-1-C-literacy-001",
+      "component_id": "kx115-wb-1down-1-C-literacy-001-ch1_l01",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_ch1_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_l02",
+      "source_anchor_id": "kx115-wb-1down-1-C-literacy-002",
+      "component_id": "kx115-wb-1down-1-C-literacy-002-ch1_l02",
+      "skill_id": "jh_數學1下_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1down_ch1_l02"
+    }
+  ]
+}

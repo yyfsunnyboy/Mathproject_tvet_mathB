@@ -1,0 +1,93 @@
+
+"""Candidate-only chapter 3 Gencode adapter. Abstract contracts, no publisher text."""
+import json
+from pathlib import Path
+from random import SystemRandom
+from fractions import Fraction
+import sys
+from . import chapter1_13_generators as _source
+BINDINGS={'junior_kx_wb_1down_13_b01': {'operation_id': 'junior_kx_wb_1down_13_b01', 'source_anchor_id': 'kx115-wb-1down-1-3-section_basic-001', 'component_id': 'kx115-wb-1down-1-3-section_basic-001-13_b01', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_13_b02': {'operation_id': 'junior_kx_wb_1down_13_b02', 'source_anchor_id': 'kx115-wb-1down-1-3-section_basic-002', 'component_id': 'kx115-wb-1down-1-3-section_basic-002-13_b02', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_13_b03': {'operation_id': 'junior_kx_wb_1down_13_b03', 'source_anchor_id': 'kx115-wb-1down-1-3-section_basic-003', 'component_id': 'kx115-wb-1down-1-3-section_basic-003-13_b03', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_13_b04': {'operation_id': 'junior_kx_wb_1down_13_b04', 'source_anchor_id': 'kx115-wb-1down-1-3-section_basic-004', 'component_id': 'kx115-wb-1down-1-3-section_basic-004-13_b04', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_13_m01': {'operation_id': 'junior_kx_wb_1down_13_m01', 'source_anchor_id': 'kx115-wb-1down-1-3-section_mastery-001', 'component_id': 'kx115-wb-1down-1-3-section_mastery-001-13_m01', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_13_m02': {'operation_id': 'junior_kx_wb_1down_13_m02', 'source_anchor_id': 'kx115-wb-1down-1-3-section_mastery-002', 'component_id': 'kx115-wb-1down-1-3-section_mastery-002-13_m02', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_ch1_k04': {'operation_id': 'junior_kx_wb_1down_ch1_k04', 'source_anchor_id': 'kx115-wb-1down-1-C-computation-004', 'component_id': 'kx115-wb-1down-1-C-computation-004-ch1_k04', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_ch1_k05': {'operation_id': 'junior_kx_wb_1down_ch1_k05', 'source_anchor_id': 'kx115-wb-1down-1-C-computation-005', 'component_id': 'kx115-wb-1down-1-C-computation-005-ch1_k05', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_ch1_e01': {'operation_id': 'junior_kx_wb_1down_ch1_e01', 'source_anchor_id': 'kx115-wb-1down-1-C-exam_variant-001', 'component_id': 'kx115-wb-1down-1-C-exam_variant-001-ch1_e01', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_ch1_l01': {'operation_id': 'junior_kx_wb_1down_ch1_l01', 'source_anchor_id': 'kx115-wb-1down-1-C-literacy-001', 'component_id': 'kx115-wb-1down-1-C-literacy-001-ch1_l01', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}, 'junior_kx_wb_1down_ch1_l02': {'operation_id': 'junior_kx_wb_1down_ch1_l02', 'source_anchor_id': 'kx115-wb-1down-1-C-literacy-002', 'component_id': 'kx115-wb-1down-1-C-literacy-002-ch1_l02', 'skill_id': 'jh_數學1下_ApplicationProblems', 'owner_section': '13'}}
+def source(owner):
+    if owner!='13': raise KeyError(owner)
+    return _source
+def generate(op,seed):
+    row=BINDINGS[op];kind=op.replace("junior_kx_wb_1down_","");src=source(row["owner_section"])
+    q=src.generate(kind,seed)
+    stem=q["stem"];a=q["answer"];mode=q["answer_mode"]
+    if q.get("table_data"):
+        # Native readonly table display, not a duplicate raw pipe table in stem.
+        stem="\n".join(line for line in stem.splitlines() if " | " not in line)
+    result=dict(question=stem,question_text=stem,component_id=row["component_id"],source_anchor_id=row["component_id"],
+      problem_type_id=op,skill_id=row["skill_id"],source_kind="assessment",variation_available=True,graded=True,
+      handwriting_allowed=True,reference_solution=q.get("reference_steps",[]),metadata={"givens":q["givens"]})
+    if q.get("visual_spec"):result["visual_spec"]=q["visual_spec"]
+    if mode in ("true_false","single_choice"):
+        choices=q.get("choices") if mode=="single_choice" else [{"label":"A","text":"是"},{"label":"B","text":"否"}]
+        answer=a if mode=="single_choice" else {"是":"A","否":"B"}[a]
+        result.update(answer_type="single_choice",presentation_mode="single_choice",choices=choices,answer=answer,correct_answer=answer,
+          checker="choice_label_checker",equivalence="choice_label",answer_contract={"answer_type":"single_choice","checker":"choice_label_checker"})
+        return result
+    parts=[];answers={}
+    def add(field,value):
+        key=field["key"];label=field.get("label",key);mode=field["mode"]
+        part={"key":key,"label":label}
+        if mode in ("numeric","number","rational"):
+            checker,eq="rational_checker","numeric_exact"
+        elif mode in ("simplest_fraction","simplest","reduced"):
+            checker,eq="simplest_fraction_checker","simplest_fraction_exact"
+        elif mode in ("expression","algebraic_expression"):
+            checker,eq="expression_equivalence_checker","algebraic_equivalent"
+            part.update(input_type="math_expression")
+        elif mode in ("equation","linear_equation"):
+            checker,eq="linear_equation_equivalent_checker","linear_equation_equivalent"
+            part.update(required_form="junior_word_equation",input_type="math_expression")
+        elif mode=="factorization":
+            checker,eq="text_short_checker","normalized_string"
+            part.update(required_form="canonical_prime_factorization",input_type="math_expression")
+        elif mode=="set":
+            checker,eq="solution_set_checker","unordered_solution_set";part.update(solution_members="exact_rational",reject_duplicate_members=True)
+            value=",".join(map(str,value)) if isinstance(value,(list,tuple)) else str(value)
+        elif mode in ("label_set","multi_choice","multi_select"):
+            checker,eq="text_short_checker","normalized_string"
+            choices=field["choices"]
+            labels=[o.get("label") if isinstance(o,dict) else str(o) for o in choices]
+            part.update(required_form="junior_option_label_set",input_type="select",choices=[dict(label=l,value=l) for l in labels])
+            value=",".join(value) if isinstance(value,(list,tuple)) or (isinstance(value,str) and value.isalpha() and len(value)>1) else str(value)
+        elif mode in ("select","choice"):
+            checker,eq="text_short_checker","normalized_string"
+            part.update(input_type="select",choices=field["choices"])
+        else:raise ValueError((kind,mode))
+        part.update(checker=checker,checker_key=checker,equivalence_type=eq)
+        parts.append(part);answers[key]=str(value)
+    if mode in ("numeric","number","rational"):add(dict(key="part_1",label="答案",mode="numeric"),a)
+    elif mode=="set":add(dict(key="part_1",label="列出所有可能值（以逗號分隔）",mode="set"),a)
+    elif mode in ("label_set","multi_choice","multi_select"):
+        choices=q["choices"]
+        result["question"]=result["question_text"]=stem+"\n"+"\n".join(f"{c['label']}：{c['text']}" for c in choices)
+        add(dict(key="part_1",label="請選出所有正確選項",mode="label_set",choices=choices),a)
+    elif mode=="multi_field":
+        for field in q["fields"]:add(field,a[field["key"]])
+    else:raise ValueError((kind,mode))
+    if q.get("table_data"):
+        t=q["table_data"]
+        if t.get("columns") and t["rows"] and isinstance(t["rows"][0],dict):
+            headers=["項目"]+t["columns"]
+            rows=[[str(rr["label"])]+["□" if v is None or v=="?" else str(v) for v in rr["cells"]] for rr in t["rows"]]
+        else:
+            headers=t.get("headers",t.get("header",[]))
+            rows=[["□" if v is None or v=="?" else str(v) for v in rr] for rr in t["rows"]]
+        result["table_data"]={"interaction_mode":"readonly","headers":headers,"rows":rows}
+    result.update(answer_type="multi_part",presentation_mode="multiple_inputs",answer=answers,correct_answer=answers,
+                  answer_contract={"answer_type":"multi_part","checker":"multi_part_answer_checker","parts":parts})
+    return result
+def build(*,seed,domain_operation,constraints=None):
+    if constraints:raise ValueError("unsupported constraints")
+    if seed is None:seed=SystemRandom().getrandbits(32)
+    q=generate(domain_operation,seed)
+    return dict(domain_operation=domain_operation,seed=seed,source_anchor_id=q["component_id"],answer=q["correct_answer"],givens=q["metadata"]["givens"],validation_facts={"scope":"workbook/1down/chapter1"})
+def validate(matrix):
+    try:return matrix==build(seed=matrix["seed"],domain_operation=matrix["domain_operation"])
+    except (KeyError,ValueError,TypeError):return False
+def adapt(matrix,*,domain_operation,**kwargs):
+    if matrix.get("domain_operation")!=domain_operation or not validate(matrix):raise ValueError("invalid workbook matrix")
+    return generate(domain_operation,matrix["seed"])

@@ -77,9 +77,18 @@ def _extend_approved_catalog(legacy, domain_key, operations, skills):
 def _workbook_chapter_domains():
     # The first section of each volume-one chapter holds the chapter manifest.
     from core import junior_kangxuan_21_candidate as ch2, junior_kangxuan_31_candidate as ch3
-    return [(VOLUME,CHAPTER,DOMAIN_KEY,OPERATIONS,SKILLS),
+    result=[(VOLUME,CHAPTER,DOMAIN_KEY,OPERATIONS,SKILLS),
             (ch2.SCOPE[1],ch2.SCOPE[2],ch2.DOMAIN_KEY,ch2.OPERATIONS,ch2.SKILLS),
             (ch3.SCOPE[1],ch3.SCOPE[2],ch3.DOMAIN_KEY,ch3.OPERATIONS,ch3.SKILLS)]
+    # The remaining runtimes already enumerate the fixed, reviewed taxonomy.
+    from importlib import import_module
+    for code in ("1down","2up","2down","3up","3down"):
+        runtime=import_module("core.junior_kangxuan_"+code+"_runtime")
+        for d in runtime.domains():
+            curriculum,volume,chapter,section=d.SCOPE
+            if curriculum=="junior_high" and section.split()[0]==chapter.split()[0]+"-1":
+                result.append((volume,chapter,d.DOMAIN_KEY,d.OPERATIONS,d.SKILLS))
+    return result
 
 def workbook_chapter_slots(volume=VOLUME,chapter=CHAPTER):
     """Whole chapter is exposed only when all promoted identities resolve."""
@@ -94,8 +103,17 @@ def workbook_chapter_slots(volume=VOLUME,chapter=CHAPTER):
     if not block:
         return []
     try:
-        expected_prefix=f"kx115-wb-1up-{chapter.split()[0]}-"
+        volume_code={"數學1上":"1up","數學1下":"1down","數學2上":"2up","數學2下":"2down","數學3上":"3up","數學3下":"3down"}.get(volume)
+        if not volume_code:
+            return []
+        expected_prefix=f"kx115-wb-{volume_code}-{chapter.split()[0]}-"
+        operation_prefix=f"junior_kx_wb_{volume_code}_"
         if not all(str(x).startswith(expected_prefix) for x in block["parents"]):
+            return []
+        if not all(str(r["component_id"]).startswith(expected_prefix)
+                   and r["operation_id"].startswith(operation_prefix)
+                   and r["skill_id"].startswith(f"jh_{volume}_")
+                   for r in block["operations"]):
             return []
         return ordered_chapter_slots(block["parents"],block["operations"],card_catalog)
     except (KeyError,TypeError,ValueError,IndexError):
@@ -369,7 +387,7 @@ def worksheet(section=SECTION):
 
 
 def worksheet_scope(volume, chapter, section=None):
-    if volume==VOLUME and not section:
+    if not section:
         complete=workbook_chapter_slots(volume,chapter)
         if complete:
             return None,complete

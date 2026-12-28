@@ -1,0 +1,302 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_11_b01a",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-001",
+      "component_id": "kx115-wb-1down-1-1-section_basic-001-11_b01a",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b01b",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-001",
+      "component_id": "kx115-wb-1down-1-1-section_basic-001-11_b01b",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b02",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-002",
+      "component_id": "kx115-wb-1down-1-1-section_basic-002-11_b02",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b03a",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-003",
+      "component_id": "kx115-wb-1down-1-1-section_basic-003-11_b03a",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b03b",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-003",
+      "component_id": "kx115-wb-1down-1-1-section_basic-003-11_b03b",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b03c",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-003",
+      "component_id": "kx115-wb-1down-1-1-section_basic-003-11_b03c",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b03d",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-003",
+      "component_id": "kx115-wb-1down-1-1-section_basic-003-11_b03d",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b03d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b03e",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-003",
+      "component_id": "kx115-wb-1down-1-1-section_basic-003-11_b03e",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b03e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b03f",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-003",
+      "component_id": "kx115-wb-1down-1-1-section_basic-003-11_b03f",
+      "skill_id": "jh_數學1下_LinearExpressionInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b03f"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b04",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-004",
+      "component_id": "kx115-wb-1down-1-1-section_basic-004-11_b04",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b05a",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-005",
+      "component_id": "kx115-wb-1down-1-1-section_basic-005-11_b05a",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b05b",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-005",
+      "component_id": "kx115-wb-1down-1-1-section_basic-005-11_b05b",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_b06",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_basic-006",
+      "component_id": "kx115-wb-1down-1-1-section_basic-006-11_b06",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_m01",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-1-1-section_mastery-001-11_m01",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_m02a",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-1-1-section_mastery-002-11_m02a",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_11_m02b",
+      "source_anchor_id": "kx115-wb-1down-1-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-1-1-section_mastery-002-11_m02b",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_11_m02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_c01",
+      "source_anchor_id": "kx115-wb-1down-1-C-concept_check-001",
+      "component_id": "kx115-wb-1down-1-C-concept_check-001-ch1_c01",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_ch1_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_c02",
+      "source_anchor_id": "kx115-wb-1down-1-C-concept_check-002",
+      "component_id": "kx115-wb-1down-1-C-concept_check-002-ch1_c02",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_ch1_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_c04",
+      "source_anchor_id": "kx115-wb-1down-1-C-concept_check-004",
+      "component_id": "kx115-wb-1down-1-C-concept_check-004-ch1_c04",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_ch1_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_u02",
+      "source_anchor_id": "kx115-wb-1down-1-C-concept_understanding-002",
+      "component_id": "kx115-wb-1down-1-C-concept_understanding-002-ch1_u02",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_ch1_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_k01a",
+      "source_anchor_id": "kx115-wb-1down-1-C-computation-001",
+      "component_id": "kx115-wb-1down-1-C-computation-001-ch1_k01a",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_ch1_k01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch1_k01b",
+      "source_anchor_id": "kx115-wb-1down-1-C-computation-001",
+      "component_id": "kx115-wb-1down-1-C-computation-001-ch1_k01b",
+      "skill_id": "jh_數學1下_LinearEquationInTwoVariables",
+      "mastery_type": "junior_kx_wb_1down_ch1_k01b"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1down-1-C-concept_check-001",
+      "kx115-wb-1down-1-C-concept_check-002",
+      "kx115-wb-1down-1-C-concept_check-003",
+      "kx115-wb-1down-1-C-concept_check-004",
+      "kx115-wb-1down-1-C-concept_understanding-001",
+      "kx115-wb-1down-1-C-concept_understanding-002",
+      "kx115-wb-1down-1-C-concept_understanding-003",
+      "kx115-wb-1down-1-C-concept_understanding-004",
+      "kx115-wb-1down-1-C-concept_understanding-005",
+      "kx115-wb-1down-1-C-computation-001",
+      "kx115-wb-1down-1-C-computation-002",
+      "kx115-wb-1down-1-C-computation-003",
+      "kx115-wb-1down-1-C-computation-004",
+      "kx115-wb-1down-1-C-computation-005",
+      "kx115-wb-1down-1-C-exam_variant-001",
+      "kx115-wb-1down-1-C-literacy-001",
+      "kx115-wb-1down-1-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_c01",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_check-001",
+        "component_id": "kx115-wb-1down-1-C-concept_check-001-ch1_c01",
+        "skill_id": "jh_數學1下_LinearEquationInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_c02",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_check-002",
+        "component_id": "kx115-wb-1down-1-C-concept_check-002-ch1_c02",
+        "skill_id": "jh_數學1下_LinearEquationInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_c03",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_check-003",
+        "component_id": "kx115-wb-1down-1-C-concept_check-003-ch1_c03",
+        "skill_id": "jh_數學1下_SystemOfLinearEquationsInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_c04",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_check-004",
+        "component_id": "kx115-wb-1down-1-C-concept_check-004-ch1_c04",
+        "skill_id": "jh_數學1下_LinearEquationInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_u01",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_understanding-001",
+        "component_id": "kx115-wb-1down-1-C-concept_understanding-001-ch1_u01",
+        "skill_id": "jh_數學1下_SystemOfLinearEquationsInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_u02",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_understanding-002",
+        "component_id": "kx115-wb-1down-1-C-concept_understanding-002-ch1_u02",
+        "skill_id": "jh_數學1下_LinearEquationInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_u03",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_understanding-003",
+        "component_id": "kx115-wb-1down-1-C-concept_understanding-003-ch1_u03",
+        "skill_id": "jh_數學1下_SystemOfLinearEquationsInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_u04",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_understanding-004",
+        "component_id": "kx115-wb-1down-1-C-concept_understanding-004-ch1_u04",
+        "skill_id": "jh_數學1下_SubstitutionMethod"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_u05",
+        "source_anchor_id": "kx115-wb-1down-1-C-concept_understanding-005",
+        "component_id": "kx115-wb-1down-1-C-concept_understanding-005-ch1_u05",
+        "skill_id": "jh_數學1下_EliminationMethod"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k01a",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-001",
+        "component_id": "kx115-wb-1down-1-C-computation-001-ch1_k01a",
+        "skill_id": "jh_數學1下_LinearEquationInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k01b",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-001",
+        "component_id": "kx115-wb-1down-1-C-computation-001-ch1_k01b",
+        "skill_id": "jh_數學1下_LinearEquationInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k02a",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-002",
+        "component_id": "kx115-wb-1down-1-C-computation-002-ch1_k02a",
+        "skill_id": "jh_數學1下_SubstitutionMethod"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k02b",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-002",
+        "component_id": "kx115-wb-1down-1-C-computation-002-ch1_k02b",
+        "skill_id": "jh_數學1下_EliminationMethod"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k02c",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-002",
+        "component_id": "kx115-wb-1down-1-C-computation-002-ch1_k02c",
+        "skill_id": "jh_數學1下_EliminationMethod"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k03",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-003",
+        "component_id": "kx115-wb-1down-1-C-computation-003-ch1_k03",
+        "skill_id": "jh_數學1下_SystemOfLinearEquationsInTwoVariables"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k04",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-004",
+        "component_id": "kx115-wb-1down-1-C-computation-004-ch1_k04",
+        "skill_id": "jh_數學1下_ApplicationProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_k05",
+        "source_anchor_id": "kx115-wb-1down-1-C-computation-005",
+        "component_id": "kx115-wb-1down-1-C-computation-005-ch1_k05",
+        "skill_id": "jh_數學1下_ApplicationProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_e01",
+        "source_anchor_id": "kx115-wb-1down-1-C-exam_variant-001",
+        "component_id": "kx115-wb-1down-1-C-exam_variant-001-ch1_e01",
+        "skill_id": "jh_數學1下_ApplicationProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_l01",
+        "source_anchor_id": "kx115-wb-1down-1-C-literacy-001",
+        "component_id": "kx115-wb-1down-1-C-literacy-001-ch1_l01",
+        "skill_id": "jh_數學1下_ApplicationProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch1_l02",
+        "source_anchor_id": "kx115-wb-1down-1-C-literacy-002",
+        "component_id": "kx115-wb-1down-1-C-literacy-002-ch1_l02",
+        "skill_id": "jh_數學1下_ApplicationProblems"
+      }
+    ]
+  }
+}

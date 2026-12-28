@@ -8006,7 +8006,7 @@ span[style*="粗細"],
 
         function configureElectiveA2U07MixedMultiChoices(payload) {
             const juniorOptions = payload?.skill_id?.startsWith('jh_')
-                && (/^junior_kx_22_src(?:05|06|07|13|14|30|31)$/.test(String(payload.problem_type_id || '')) || /^junior_kx_2up_31_src(?:10|30)$/.test(String(payload.problem_type_id || '')) || /^junior_kx_wb_1up_/.test(String(payload.problem_type_id || '')));
+                && (/^junior_kx_22_src(?:05|06|07|13|14|30|31)$/.test(String(payload.problem_type_id || '')) || /^junior_kx_2up_31_src(?:10|30)$/.test(String(payload.problem_type_id || '')) || /^junior_kx_wb_/.test(String(payload.problem_type_id || '')));
             if (!juniorOptions && !isVerifiedElectivePayload(payload)) return;
             const parts = payload?.answer_contract?.parts || [];
             if (!juniorOptions && parts.length < 2) return;
@@ -10723,7 +10723,7 @@ span[style*="粗細"],
                             try {
                                 const juniorLinearOperation = /^junior_kx_(?:3[23]|1down_3[12])_src\d{2}$/.test(String(currentQuestion?.problem_type_id || ''))
                                     && String(currentQuestion?.skill_id || '').startsWith('jh_');
-                                const juniorWorkbookOperation = /^junior_kx_wb_1up_/.test(String(currentQuestion?.problem_type_id || ''))
+                                const juniorWorkbookOperation = /^junior_kx_wb_/.test(String(currentQuestion?.problem_type_id || ''))
                                     && String(currentQuestion?.skill_id || '').startsWith('jh_');
                                 if ((juniorLinearOperation || juniorWorkbookOperation) && window.CorrectAnswerFeedback.renderNonBlocking) {
                                     window.CorrectAnswerFeedback.renderNonBlocking(resultDisplay, data);
