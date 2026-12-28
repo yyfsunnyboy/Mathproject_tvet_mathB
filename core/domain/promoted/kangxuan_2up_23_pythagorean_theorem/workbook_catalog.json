@@ -1,0 +1,131 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_23_b01",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-001",
+      "component_id": "kx115-wb-2up-2-3-section_basic-001",
+      "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b02",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-002",
+      "component_id": "kx115-wb-2up-2-3-section_basic-002",
+      "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b03a",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-003",
+      "component_id": "kx115-wb-2up-2-3-section_basic-003-p01",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b03b",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-003",
+      "component_id": "kx115-wb-2up-2-3-section_basic-003-p02",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b04",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-004",
+      "component_id": "kx115-wb-2up-2-3-section_basic-004",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b05",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-005",
+      "component_id": "kx115-wb-2up-2-3-section_basic-005",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b06",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-006",
+      "component_id": "kx115-wb-2up-2-3-section_basic-006",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b07",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-007",
+      "component_id": "kx115-wb-2up-2-3-section_basic-007",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_b08",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_basic-008",
+      "component_id": "kx115-wb-2up-2-3-section_basic-008",
+      "skill_id": "jh_數學2上_DistanceFormulaOnCartesianPlane",
+      "mastery_type": "junior_kx_wb_2up_23_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_m01",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_mastery-001",
+      "component_id": "kx115-wb-2up-2-3-section_mastery-001",
+      "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_23_m02",
+      "source_anchor_id": "kx115-wb-2up-2-3-section_mastery-002",
+      "component_id": "kx115-wb-2up-2-3-section_mastery-002",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_23_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c08",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-008",
+      "component_id": "kx115-wb-2up-2-C-concept_check-008",
+      "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_ch2_c08"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_u04",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-004",
+      "component_id": "kx115-wb-2up-2-C-concept_understanding-004",
+      "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_ch2_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_u05",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-005",
+      "component_id": "kx115-wb-2up-2-C-concept_understanding-005",
+      "skill_id": "jh_數學2上_DistanceFormulaOnCartesianPlane",
+      "mastery_type": "junior_kx_wb_2up_ch2_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_k05",
+      "source_anchor_id": "kx115-wb-2up-2-C-computation-005",
+      "component_id": "kx115-wb-2up-2-C-computation-005",
+      "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_ch2_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_l01",
+      "source_anchor_id": "kx115-wb-2up-2-C-literacy-001",
+      "component_id": "kx115-wb-2up-2-C-literacy-001",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_ch2_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_l02",
+      "source_anchor_id": "kx115-wb-2up-2-C-literacy-002",
+      "component_id": "kx115-wb-2up-2-C-literacy-002",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_ch2_l02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_l03",
+      "source_anchor_id": "kx115-wb-2up-2-C-literacy-003",
+      "component_id": "kx115-wb-2up-2-C-literacy-003",
+      "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem",
+      "mastery_type": "junior_kx_wb_2up_ch2_l03"
+    }
+  ]
+}

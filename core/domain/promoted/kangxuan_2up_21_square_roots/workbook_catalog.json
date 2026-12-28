@@ -1,0 +1,435 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_21_b01",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-001",
+      "component_id": "kx115-wb-2up-2-1-section_basic-001",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b02a",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-002",
+      "component_id": "kx115-wb-2up-2-1-section_basic-002-p01",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b02b",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-002",
+      "component_id": "kx115-wb-2up-2-1-section_basic-002-p02",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b03a",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-003",
+      "component_id": "kx115-wb-2up-2-1-section_basic-003-p01",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_21_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b03b",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-003",
+      "component_id": "kx115-wb-2up-2-1-section_basic-003-p02",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_21_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b03c",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-003",
+      "component_id": "kx115-wb-2up-2-1-section_basic-003-p03",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_21_b03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b03d",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-003",
+      "component_id": "kx115-wb-2up-2-1-section_basic-003-p04",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_21_b03d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b04",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-004",
+      "component_id": "kx115-wb-2up-2-1-section_basic-004",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b05a",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-005",
+      "component_id": "kx115-wb-2up-2-1-section_basic-005-p01",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b05b",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-005",
+      "component_id": "kx115-wb-2up-2-1-section_basic-005-p02",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b05c",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-005",
+      "component_id": "kx115-wb-2up-2-1-section_basic-005-p03",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b06a",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-006",
+      "component_id": "kx115-wb-2up-2-1-section_basic-006-p01",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b06b",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-006",
+      "component_id": "kx115-wb-2up-2-1-section_basic-006-p02",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b06c",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-006",
+      "component_id": "kx115-wb-2up-2-1-section_basic-006-p03",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b06c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b07a",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-007",
+      "component_id": "kx115-wb-2up-2-1-section_basic-007-p01",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b07b",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-007",
+      "component_id": "kx115-wb-2up-2-1-section_basic-007-p02",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b07c",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-007",
+      "component_id": "kx115-wb-2up-2-1-section_basic-007-p03",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b07c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b07d",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-007",
+      "component_id": "kx115-wb-2up-2-1-section_basic-007-p04",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b07d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b07e",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-007",
+      "component_id": "kx115-wb-2up-2-1-section_basic-007-p05",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_21_b07e"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b07f",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-007",
+      "component_id": "kx115-wb-2up-2-1-section_basic-007-p06",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b07f"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_b08",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_basic-008",
+      "component_id": "kx115-wb-2up-2-1-section_basic-008",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_m01a",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-2-1-section_mastery-001-p01",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_m01b",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-2-1-section_mastery-001-p02",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_21_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_21_m02",
+      "source_anchor_id": "kx115-wb-2up-2-1-section_mastery-002",
+      "component_id": "kx115-wb-2up-2-1-section_mastery-002",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_21_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c01",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-001",
+      "component_id": "kx115-wb-2up-2-C-concept_check-001",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_ch2_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c02",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-002",
+      "component_id": "kx115-wb-2up-2-C-concept_check-002",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_ch2_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c03",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-003",
+      "component_id": "kx115-wb-2up-2-C-concept_check-003",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_ch2_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c04",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-004",
+      "component_id": "kx115-wb-2up-2-C-concept_check-004",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_ch2_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c05",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-005",
+      "component_id": "kx115-wb-2up-2-C-concept_check-005",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_ch2_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c06",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-006",
+      "component_id": "kx115-wb-2up-2-C-concept_check-006",
+      "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol",
+      "mastery_type": "junior_kx_wb_2up_ch2_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_c07",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_check-007",
+      "component_id": "kx115-wb-2up-2-C-concept_check-007",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_ch2_c07"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_u01",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-001",
+      "component_id": "kx115-wb-2up-2-C-concept_understanding-001",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_ch2_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_u02",
+      "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-002",
+      "component_id": "kx115-wb-2up-2-C-concept_understanding-002",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_ch2_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_k01",
+      "source_anchor_id": "kx115-wb-2up-2-C-computation-001",
+      "component_id": "kx115-wb-2up-2-C-computation-001",
+      "skill_id": "jh_數學2上_MeaningOfSquareRoots",
+      "mastery_type": "junior_kx_wb_2up_ch2_k01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_k03",
+      "source_anchor_id": "kx115-wb-2up-2-C-computation-003",
+      "component_id": "kx115-wb-2up-2-C-computation-003",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_ch2_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch2_k04",
+      "source_anchor_id": "kx115-wb-2up-2-C-computation-004",
+      "component_id": "kx115-wb-2up-2-C-computation-004",
+      "skill_id": "jh_數學2上_ValueOfSquareRootA",
+      "mastery_type": "junior_kx_wb_2up_ch2_k04"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-2up-2-C-concept_check-001",
+      "kx115-wb-2up-2-C-concept_check-002",
+      "kx115-wb-2up-2-C-concept_check-003",
+      "kx115-wb-2up-2-C-concept_check-004",
+      "kx115-wb-2up-2-C-concept_check-005",
+      "kx115-wb-2up-2-C-concept_check-006",
+      "kx115-wb-2up-2-C-concept_check-007",
+      "kx115-wb-2up-2-C-concept_check-008",
+      "kx115-wb-2up-2-C-concept_understanding-001",
+      "kx115-wb-2up-2-C-concept_understanding-002",
+      "kx115-wb-2up-2-C-concept_understanding-003",
+      "kx115-wb-2up-2-C-concept_understanding-004",
+      "kx115-wb-2up-2-C-concept_understanding-005",
+      "kx115-wb-2up-2-C-computation-001",
+      "kx115-wb-2up-2-C-computation-002",
+      "kx115-wb-2up-2-C-computation-003",
+      "kx115-wb-2up-2-C-computation-004",
+      "kx115-wb-2up-2-C-computation-005",
+      "kx115-wb-2up-2-C-exam_variant-001",
+      "kx115-wb-2up-2-C-literacy-001",
+      "kx115-wb-2up-2-C-literacy-002",
+      "kx115-wb-2up-2-C-literacy-003"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c01",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-001",
+        "component_id": "kx115-wb-2up-2-C-concept_check-001",
+        "skill_id": "jh_數學2上_MeaningOfSquareRoots"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c02",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-002",
+        "component_id": "kx115-wb-2up-2-C-concept_check-002",
+        "skill_id": "jh_數學2上_MeaningOfSquareRoots"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c03",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-003",
+        "component_id": "kx115-wb-2up-2-C-concept_check-003",
+        "skill_id": "jh_數學2上_MeaningOfSquareRoots"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c04",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-004",
+        "component_id": "kx115-wb-2up-2-C-concept_check-004",
+        "skill_id": "jh_數學2上_MeaningOfSquareRoots"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c05",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-005",
+        "component_id": "kx115-wb-2up-2-C-concept_check-005",
+        "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c06",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-006",
+        "component_id": "kx115-wb-2up-2-C-concept_check-006",
+        "skill_id": "jh_數學2上_MeaningOfSquareRootSymbol"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c07",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-007",
+        "component_id": "kx115-wb-2up-2-C-concept_check-007",
+        "skill_id": "jh_數學2上_ValueOfSquareRootA"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_c08",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_check-008",
+        "component_id": "kx115-wb-2up-2-C-concept_check-008",
+        "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_u01",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-001",
+        "component_id": "kx115-wb-2up-2-C-concept_understanding-001",
+        "skill_id": "jh_數學2上_ValueOfSquareRootA"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_u02",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-002",
+        "component_id": "kx115-wb-2up-2-C-concept_understanding-002",
+        "skill_id": "jh_數學2上_MeaningOfSquareRoots"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_u03",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-003",
+        "component_id": "kx115-wb-2up-2-C-concept_understanding-003",
+        "skill_id": "jh_數學2上_FourOperationsOfRadicals"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_u04",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-004",
+        "component_id": "kx115-wb-2up-2-C-concept_understanding-004",
+        "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_u05",
+        "source_anchor_id": "kx115-wb-2up-2-C-concept_understanding-005",
+        "component_id": "kx115-wb-2up-2-C-concept_understanding-005",
+        "skill_id": "jh_數學2上_DistanceFormulaOnCartesianPlane"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k01",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-001",
+        "component_id": "kx115-wb-2up-2-C-computation-001",
+        "skill_id": "jh_數學2上_MeaningOfSquareRoots"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k02a",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-002",
+        "component_id": "kx115-wb-2up-2-C-computation-002-p01",
+        "skill_id": "jh_數學2上_FourOperationsOfRadicals"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k02b",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-002",
+        "component_id": "kx115-wb-2up-2-C-computation-002-p02",
+        "skill_id": "jh_數學2上_FourOperationsOfRadicals"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k02c",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-002",
+        "component_id": "kx115-wb-2up-2-C-computation-002-p03",
+        "skill_id": "jh_數學2上_FourOperationsOfRadicals"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k02d",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-002",
+        "component_id": "kx115-wb-2up-2-C-computation-002-p04",
+        "skill_id": "jh_數學2上_FourOperationsOfRadicals"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k03",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-003",
+        "component_id": "kx115-wb-2up-2-C-computation-003",
+        "skill_id": "jh_數學2上_ValueOfSquareRootA"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k04",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-004",
+        "component_id": "kx115-wb-2up-2-C-computation-004",
+        "skill_id": "jh_數學2上_ValueOfSquareRootA"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_k05",
+        "source_anchor_id": "kx115-wb-2up-2-C-computation-005",
+        "component_id": "kx115-wb-2up-2-C-computation-005",
+        "skill_id": "jh_數學2上_DiscoveringPythagoreanTheorem"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_e01",
+        "source_anchor_id": "kx115-wb-2up-2-C-exam_variant-001",
+        "component_id": "kx115-wb-2up-2-C-exam_variant-001",
+        "skill_id": "jh_數學2上_FourOperationsOfRadicals"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_l01",
+        "source_anchor_id": "kx115-wb-2up-2-C-literacy-001",
+        "component_id": "kx115-wb-2up-2-C-literacy-001",
+        "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_l02",
+        "source_anchor_id": "kx115-wb-2up-2-C-literacy-002",
+        "component_id": "kx115-wb-2up-2-C-literacy-002",
+        "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch2_l03",
+        "source_anchor_id": "kx115-wb-2up-2-C-literacy-003",
+        "component_id": "kx115-wb-2up-2-C-literacy-003",
+        "skill_id": "jh_數學2上_ApplicationsOfPythagoreanTheorem"
+      }
+    ]
+  }
+}
