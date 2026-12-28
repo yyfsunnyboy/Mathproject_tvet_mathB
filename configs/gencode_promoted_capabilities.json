@@ -73155,8 +73155,8 @@
       }
     },
     "junior_high.kangxuan_2up_41_quadratic_equations": {
-      "approved_by": "Project owner 葉士瑋 explicit third-volume automatic release authorization Sentinel_adfba9a499808191b3706f694ab1cea0, reaffirmed 11:12 and final independent Claude QA substitution Sentinel_fa19c553bad8819190f01d786be27027; GPT math review + genuine Antigravity source and initial independent QA + actual Claude student browser closure independent_claude_final_ch4.md SHA256 caad77c57b896fbb7d588b717205e796a995297adc7ce7ecfebd1a5b610fa949; no per-question human review claimed",
-      "bundle_sha256": "5abf8ddf6862e89930471cc58022d756279d845781d4e57f18b06d468841351e",
+      "approved_by": "owner_standing_release_after_independent_qa",
+      "bundle_sha256": "af93d20665454c2c50fdc5bae6168d43426cdacbc321dc57678446b0ff9bfcbb",
       "capabilities": [
         "junior_kx_2up_41_src01",
         "junior_kx_2up_41_src02",
@@ -73188,7 +73188,30 @@
         "junior_kx_2up_41_src28",
         "junior_kx_2up_41_src29",
         "junior_kx_2up_41_src30",
-        "junior_kx_2up_41_src31"
+        "junior_kx_2up_41_src31",
+        "junior_kx_wb_2up_41_b01",
+        "junior_kx_wb_2up_41_b02",
+        "junior_kx_wb_2up_41_b03",
+        "junior_kx_wb_2up_41_b04",
+        "junior_kx_wb_2up_41_b05a",
+        "junior_kx_wb_2up_41_b05b",
+        "junior_kx_wb_2up_41_b05c",
+        "junior_kx_wb_2up_41_b05d",
+        "junior_kx_wb_2up_41_b05e",
+        "junior_kx_wb_2up_41_b05f",
+        "junior_kx_wb_2up_41_b06",
+        "junior_kx_wb_2up_41_m01",
+        "junior_kx_wb_2up_41_m02",
+        "junior_kx_wb_2up_ch4_c01",
+        "junior_kx_wb_2up_ch4_c02",
+        "junior_kx_wb_2up_ch4_c03",
+        "junior_kx_wb_2up_ch4_c04",
+        "junior_kx_wb_2up_ch4_k01a",
+        "junior_kx_wb_2up_ch4_k01b",
+        "junior_kx_wb_2up_ch4_k02",
+        "junior_kx_wb_2up_ch4_u01",
+        "junior_kx_wb_2up_ch4_u02",
+        "junior_kx_wb_2up_ch4_u05"
       ],
       "domain_module": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain",
       "entrypoint": "build",
@@ -73781,17 +73804,434 @@
             "table_fill"
           ],
           "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b04": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b05a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b05a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b05b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b05b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b05c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b05c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b05d": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b05d"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b05e": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b05e"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b05f": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b05f"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_b06": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_b06"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_m01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_m01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_41_m02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_41_m02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_c01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_c01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_c02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_c02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_c03": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_c03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_c04": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_c04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k01a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k01a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k01b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k01b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_u01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_u01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_u02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_u02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_u05": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_41_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_u05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
         }
       },
       "package_files": {
         "__init__.py": "fed86c37afc19c3241638e924623483bb2097b34dda8480f2a4bb46aa287a301",
-        "domain.py": "988c528f15abdc666a30724266ef161f6c4f92489027d17476154af7e65822f6"
+        "chapter4_41_generators.py": "0885e2ef3300a74c6604f72c5cfb04c075966902ed3143cdddb0730157985711",
+        "domain.py": "1acf430b11a3dd5a3b7c4b7d9a70807bfef5d4a95afff8a332780517e545b660",
+        "workbook_adapter.py": "903f2ee13083a17f534831f49826713ca59f28cb8101aea465603fa57b562503",
+        "workbook_catalog.json": "a06acf667ec128c886c354744d72473c66d42ad2288db27947b427e8efdf4191"
       },
       "package_import": "core.domain.promoted.kangxuan_2up_41_quadratic_equations",
       "package_name": "kangxuan_2up_41_quadratic_equations",
-      "proposal_id": "junior_kangxuan_2up_41_review",
-      "proposal_revision": "988c528f15abdc666a30724266ef161f6c4f92489027d17476154af7e65822f6",
-      "registry_revision": "promoted-5abf8ddf6862",
+      "proposal_id": "junior_kangxuan_2up_41_workbook_combined_pending_v1",
+      "proposal_revision": "3e984625c2b702a0039cd414c7e4ff891cd85202244d730f23412bbd894e95a3",
+      "registry_revision": "promoted-af93d2066545",
       "skill_bindings": {
         "jh_數學2上_ComprehensiveApplications_v4": {
           "allowed_operations": [
@@ -73802,7 +74242,10 @@
             "junior_kx_2up_41_src20",
             "junior_kx_2up_41_src21",
             "junior_kx_2up_41_src22",
-            "junior_kx_2up_41_src30"
+            "junior_kx_2up_41_src30",
+            "junior_kx_wb_2up_41_b06",
+            "junior_kx_wb_2up_41_m02",
+            "junior_kx_wb_2up_ch4_k02"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -73813,7 +74256,14 @@
             "junior_kx_2up_41_src03",
             "junior_kx_2up_41_src23",
             "junior_kx_2up_41_src24",
-            "junior_kx_2up_41_src28"
+            "junior_kx_2up_41_src28",
+            "junior_kx_wb_2up_41_b01",
+            "junior_kx_wb_2up_41_b02",
+            "junior_kx_wb_2up_41_b03",
+            "junior_kx_wb_2up_ch4_c01",
+            "junior_kx_wb_2up_ch4_c02",
+            "junior_kx_wb_2up_ch4_u01",
+            "junior_kx_wb_2up_ch4_u02"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -73835,15 +74285,28 @@
             "junior_kx_2up_41_src26",
             "junior_kx_2up_41_src27",
             "junior_kx_2up_41_src29",
-            "junior_kx_2up_41_src31"
+            "junior_kx_2up_41_src31",
+            "junior_kx_wb_2up_41_b04",
+            "junior_kx_wb_2up_41_b05a",
+            "junior_kx_wb_2up_41_b05b",
+            "junior_kx_wb_2up_41_b05c",
+            "junior_kx_wb_2up_41_b05d",
+            "junior_kx_wb_2up_41_b05e",
+            "junior_kx_wb_2up_41_b05f",
+            "junior_kx_wb_2up_41_m01",
+            "junior_kx_wb_2up_ch4_c03",
+            "junior_kx_wb_2up_ch4_c04",
+            "junior_kx_wb_2up_ch4_u05",
+            "junior_kx_wb_2up_ch4_k01a",
+            "junior_kx_wb_2up_ch4_k01b"
           ],
           "default_curriculum_profile": "junior_high"
         }
       }
     },
     "junior_high.kangxuan_2up_42_quadratic_equations": {
-      "approved_by": "Project owner 葉士瑋 explicit third-volume automatic release authorization Sentinel_adfba9a499808191b3706f694ab1cea0, reaffirmed 11:12 and final independent Claude QA substitution Sentinel_fa19c553bad8819190f01d786be27027; GPT math review + genuine Antigravity source and initial independent QA + actual Claude student browser closure independent_claude_final_ch4.md SHA256 caad77c57b896fbb7d588b717205e796a995297adc7ce7ecfebd1a5b610fa949; no per-question human review claimed",
-      "bundle_sha256": "1888f6deefca7ff993c09e2edc691782b51cf9feebbb9bd09063b14eee6a43a9",
+      "approved_by": "owner_standing_release_after_independent_qa",
+      "bundle_sha256": "44b6e5c3b494474f774587d3d48e9cb75bf1bc1b4742f8a865b96dbf8c053d77",
       "capabilities": [
         "junior_kx_2up_42_src01",
         "junior_kx_2up_42_src02",
@@ -73874,7 +74337,37 @@
         "junior_kx_2up_42_src27",
         "junior_kx_2up_42_src28",
         "junior_kx_2up_42_src29",
-        "junior_kx_2up_42_src30"
+        "junior_kx_2up_42_src30",
+        "junior_kx_wb_2up_42_b01a",
+        "junior_kx_wb_2up_42_b01b",
+        "junior_kx_wb_2up_42_b01c",
+        "junior_kx_wb_2up_42_b01d",
+        "junior_kx_wb_2up_42_b02",
+        "junior_kx_wb_2up_42_b03a",
+        "junior_kx_wb_2up_42_b03b",
+        "junior_kx_wb_2up_42_b04a",
+        "junior_kx_wb_2up_42_b04b",
+        "junior_kx_wb_2up_42_b04c",
+        "junior_kx_wb_2up_42_b04d",
+        "junior_kx_wb_2up_42_b05a",
+        "junior_kx_wb_2up_42_b05b",
+        "junior_kx_wb_2up_42_b05c",
+        "junior_kx_wb_2up_42_b06a",
+        "junior_kx_wb_2up_42_b06b",
+        "junior_kx_wb_2up_42_b06c",
+        "junior_kx_wb_2up_42_b06d",
+        "junior_kx_wb_2up_42_b07",
+        "junior_kx_wb_2up_42_m01",
+        "junior_kx_wb_2up_42_m02",
+        "junior_kx_wb_2up_ch4_c05",
+        "junior_kx_wb_2up_ch4_c06",
+        "junior_kx_wb_2up_ch4_e01",
+        "junior_kx_wb_2up_ch4_k01c",
+        "junior_kx_wb_2up_ch4_k01d",
+        "junior_kx_wb_2up_ch4_k03",
+        "junior_kx_wb_2up_ch4_k04",
+        "junior_kx_wb_2up_ch4_u03",
+        "junior_kx_wb_2up_ch4_u04"
       ],
       "domain_module": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain",
       "entrypoint": "build",
@@ -74448,17 +74941,560 @@
             "table_fill"
           ],
           "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b01a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b01a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b01b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b01b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b01c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b01c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b01d": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b01d"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b03a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b03a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b03b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b03b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b04a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b04a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b04b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b04b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b04c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b04c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b04d": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b04d"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b05a": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b05a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b05b": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b05b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b05c": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b05c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b06a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b06a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b06b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b06b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b06c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b06c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b06d": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b06d"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_b07": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_b07"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_m01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_m01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_42_m02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_42_m02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_c05": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_c05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_c06": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_c06"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_e01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_e01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k01c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k01c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k01d": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k01d"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k04": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_u03": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_u03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_u04": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_42_quadratic_equations.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_u04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
         }
       },
       "package_files": {
         "__init__.py": "fed86c37afc19c3241638e924623483bb2097b34dda8480f2a4bb46aa287a301",
-        "domain.py": "fdb7db97cd8a44c3ca5a2edd606350d2b52d9724ad29d1b8dca6002af02f5cfe"
+        "chapter4_42_generators.py": "3c61dfcabaf215b98724f23c5f96f2fb3a2cd3d5850164350f98e8d2ba03ccec",
+        "domain.py": "3e8aeae88d250c5634902f43515e87841d85d8e8c16e9a7e32ecc60e1185d8bb",
+        "workbook_adapter.py": "00e1c95c94d0ca26fdc1ce44af69ed4e7e5f863f594770ab64f96909acc63ca0",
+        "workbook_catalog.json": "40534ab725f12970de9577ecd2ae87c242f071580ed13e9cad05b51c2937931c"
       },
       "package_import": "core.domain.promoted.kangxuan_2up_42_quadratic_equations",
       "package_name": "kangxuan_2up_42_quadratic_equations",
-      "proposal_id": "junior_kangxuan_2up_42_review",
-      "proposal_revision": "fdb7db97cd8a44c3ca5a2edd606350d2b52d9724ad29d1b8dca6002af02f5cfe",
-      "registry_revision": "promoted-1888f6deefca",
+      "proposal_id": "junior_kangxuan_2up_42_workbook_combined_pending_v1",
+      "proposal_revision": "91341efafb9d989378a67581135634db86df83a0c960178e8e6af7bb0ccc3623",
+      "registry_revision": "promoted-44b6e5c3b494",
       "skill_bindings": {
         "jh_數學2上_SolvingEquationsUsingSquareRootConcept": {
           "allowed_operations": [
@@ -74466,7 +75502,15 @@
             "junior_kx_2up_42_src02",
             "junior_kx_2up_42_src03",
             "junior_kx_2up_42_src04",
-            "junior_kx_2up_42_src22"
+            "junior_kx_2up_42_src22",
+            "junior_kx_wb_2up_42_b01a",
+            "junior_kx_wb_2up_42_b01b",
+            "junior_kx_wb_2up_42_b01c",
+            "junior_kx_wb_2up_42_b01d",
+            "junior_kx_wb_2up_42_b02",
+            "junior_kx_wb_2up_ch4_c06",
+            "junior_kx_wb_2up_ch4_k01c",
+            "junior_kx_wb_2up_ch4_k03"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -74482,7 +75526,17 @@
             "junior_kx_2up_42_src12",
             "junior_kx_2up_42_src23",
             "junior_kx_2up_42_src24",
-            "junior_kx_2up_42_src27"
+            "junior_kx_2up_42_src27",
+            "junior_kx_wb_2up_42_b03a",
+            "junior_kx_wb_2up_42_b03b",
+            "junior_kx_wb_2up_42_b04a",
+            "junior_kx_wb_2up_42_b04b",
+            "junior_kx_wb_2up_42_b04c",
+            "junior_kx_wb_2up_42_b04d",
+            "junior_kx_wb_2up_42_m01",
+            "junior_kx_wb_2up_ch4_u03",
+            "junior_kx_wb_2up_ch4_k04",
+            "junior_kx_wb_2up_ch4_e01"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -74501,15 +75555,27 @@
             "junior_kx_2up_42_src26",
             "junior_kx_2up_42_src28",
             "junior_kx_2up_42_src29",
-            "junior_kx_2up_42_src30"
+            "junior_kx_2up_42_src30",
+            "junior_kx_wb_2up_42_b05a",
+            "junior_kx_wb_2up_42_b05b",
+            "junior_kx_wb_2up_42_b05c",
+            "junior_kx_wb_2up_42_b06a",
+            "junior_kx_wb_2up_42_b06b",
+            "junior_kx_wb_2up_42_b06c",
+            "junior_kx_wb_2up_42_b06d",
+            "junior_kx_wb_2up_42_b07",
+            "junior_kx_wb_2up_42_m02",
+            "junior_kx_wb_2up_ch4_c05",
+            "junior_kx_wb_2up_ch4_u04",
+            "junior_kx_wb_2up_ch4_k01d"
           ],
           "default_curriculum_profile": "junior_high"
         }
       }
     },
     "junior_high.kangxuan_2up_43_quadratic_word_problems": {
-      "approved_by": "Project owner 葉士瑋 explicit third-volume automatic release authorization Sentinel_adfba9a499808191b3706f694ab1cea0, reaffirmed 11:12 and final independent Claude QA substitution Sentinel_fa19c553bad8819190f01d786be27027; GPT math review + genuine Antigravity source and initial independent QA + actual Claude student browser closure independent_claude_final_ch4.md SHA256 caad77c57b896fbb7d588b717205e796a995297adc7ce7ecfebd1a5b610fa949; no per-question human review claimed",
-      "bundle_sha256": "7bc84987f66381de64f407bffd72ef17f989479571b27dcd1746471a924700c2",
+      "approved_by": "owner_standing_release_after_independent_qa",
+      "bundle_sha256": "7a2f0885f6c9d7e20bca40729deb5d6f2efbaa99b95233b855d108552ddb64d2",
       "capabilities": [
         "junior_kx_2up_43_src01",
         "junior_kx_2up_43_src02",
@@ -74526,7 +75592,17 @@
         "junior_kx_2up_43_src13",
         "junior_kx_2up_43_src14",
         "junior_kx_2up_43_src15",
-        "junior_kx_2up_43_src16"
+        "junior_kx_2up_43_src16",
+        "junior_kx_wb_2up_43_b01",
+        "junior_kx_wb_2up_43_b02",
+        "junior_kx_wb_2up_43_b03",
+        "junior_kx_wb_2up_43_b04",
+        "junior_kx_wb_2up_43_m01",
+        "junior_kx_wb_2up_43_m02",
+        "junior_kx_wb_2up_ch4_k05",
+        "junior_kx_wb_2up_ch4_l01",
+        "junior_kx_wb_2up_ch4_l02",
+        "junior_kx_wb_2up_ch4_l03"
       ],
       "domain_module": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain",
       "entrypoint": "build",
@@ -74834,17 +75910,200 @@
             "table_fill"
           ],
           "validator": "validate"
+        },
+        "junior_kx_wb_2up_43_b01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_43_b01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_43_b02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_43_b02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_43_b03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_43_b03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_43_b04": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_43_b04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_43_m01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_43_m01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_43_m02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_43_m02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_k05": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_k05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_l01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_l01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_l02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_l02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_2up_ch4_l03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_2up_ch4_l03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
         }
       },
       "package_files": {
         "__init__.py": "fed86c37afc19c3241638e924623483bb2097b34dda8480f2a4bb46aa287a301",
-        "domain.py": "1ffd52ecb9a0c4874c3175b6acc6f9a4424fd836b51f90a744734c027f7c3779"
+        "chapter4_43_generators.py": "a69923e576a54edb83dd4843628ffd8690fef09a6024329b84c7ca21d8591d79",
+        "domain.py": "7846bfbdb6afee03772ce2b335e476089077360ed3139a3411e0d4b855c7c4d2",
+        "workbook_adapter.py": "8223b4acdc3afaa7ac599efe4d7cc1b3265b3f057ac45e6e59e2ba5b70f6828a",
+        "workbook_catalog.json": "cdf64acb08beb717f776a645de888ff24a2717b745d1f98a8e28403d0888ce97"
       },
       "package_import": "core.domain.promoted.kangxuan_2up_43_quadratic_word_problems",
       "package_name": "kangxuan_2up_43_quadratic_word_problems",
-      "proposal_id": "junior_kangxuan_2up_43_review",
-      "proposal_revision": "1ffd52ecb9a0c4874c3175b6acc6f9a4424fd836b51f90a744734c027f7c3779",
-      "registry_revision": "promoted-7bc84987f663",
+      "proposal_id": "junior_kangxuan_2up_43_workbook_combined_pending_v1",
+      "proposal_revision": "95258cb9be863fec3b714dafb9763820be6c3b71aeca55760cda43be6307a417",
+      "registry_revision": "promoted-7a2f0885f6c9",
       "skill_bindings": {
         "jh_數學2上_WordProblems": {
           "allowed_operations": [
@@ -74863,7 +76122,17 @@
             "junior_kx_2up_43_src13",
             "junior_kx_2up_43_src14",
             "junior_kx_2up_43_src15",
-            "junior_kx_2up_43_src16"
+            "junior_kx_2up_43_src16",
+            "junior_kx_wb_2up_43_b01",
+            "junior_kx_wb_2up_43_b02",
+            "junior_kx_wb_2up_43_b03",
+            "junior_kx_wb_2up_43_b04",
+            "junior_kx_wb_2up_43_m01",
+            "junior_kx_wb_2up_43_m02",
+            "junior_kx_wb_2up_ch4_k05",
+            "junior_kx_wb_2up_ch4_l01",
+            "junior_kx_wb_2up_ch4_l02",
+            "junior_kx_wb_2up_ch4_l03"
           ],
           "default_curriculum_profile": "junior_high"
         }

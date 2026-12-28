@@ -1,0 +1,215 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_42_b01a",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-001",
+      "component_id": "kx115-wb-2up-4-2-section_basic-001-p01",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_42_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b01b",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-001",
+      "component_id": "kx115-wb-2up-4-2-section_basic-001-p02",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_42_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b01c",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-001",
+      "component_id": "kx115-wb-2up-4-2-section_basic-001-p03",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_42_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b01d",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-001",
+      "component_id": "kx115-wb-2up-4-2-section_basic-001-p04",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_42_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b02",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-002",
+      "component_id": "kx115-wb-2up-4-2-section_basic-002",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_42_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b03a",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-003",
+      "component_id": "kx115-wb-2up-4-2-section_basic-003-p01",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b03b",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-003",
+      "component_id": "kx115-wb-2up-4-2-section_basic-003-p02",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b04a",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-004",
+      "component_id": "kx115-wb-2up-4-2-section_basic-004-p01",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b04b",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-004",
+      "component_id": "kx115-wb-2up-4-2-section_basic-004-p02",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b04c",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-004",
+      "component_id": "kx115-wb-2up-4-2-section_basic-004-p03",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b04d",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-004",
+      "component_id": "kx115-wb-2up-4-2-section_basic-004-p04",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_b04d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b05a",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-005",
+      "component_id": "kx115-wb-2up-4-2-section_basic-005-p01",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b05b",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-005",
+      "component_id": "kx115-wb-2up-4-2-section_basic-005-p02",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b05c",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-005",
+      "component_id": "kx115-wb-2up-4-2-section_basic-005-p03",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b06a",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-006",
+      "component_id": "kx115-wb-2up-4-2-section_basic-006-p01",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b06b",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-006",
+      "component_id": "kx115-wb-2up-4-2-section_basic-006-p02",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b06c",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-006",
+      "component_id": "kx115-wb-2up-4-2-section_basic-006-p03",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b06c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b06d",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-006",
+      "component_id": "kx115-wb-2up-4-2-section_basic-006-p04",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b06d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_b07",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_basic-007",
+      "component_id": "kx115-wb-2up-4-2-section_basic-007",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_m01",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_mastery-001",
+      "component_id": "kx115-wb-2up-4-2-section_mastery-001",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_42_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_42_m02",
+      "source_anchor_id": "kx115-wb-2up-4-2-section_mastery-002",
+      "component_id": "kx115-wb-2up-4-2-section_mastery-002",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_42_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_c05",
+      "source_anchor_id": "kx115-wb-2up-4-C-concept_check-005",
+      "component_id": "kx115-wb-2up-4-C-concept_check-005",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_ch4_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_c06",
+      "source_anchor_id": "kx115-wb-2up-4-C-concept_check-006",
+      "component_id": "kx115-wb-2up-4-C-concept_check-006",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_ch4_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_u03",
+      "source_anchor_id": "kx115-wb-2up-4-C-concept_understanding-003",
+      "component_id": "kx115-wb-2up-4-C-concept_understanding-003",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_ch4_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_u04",
+      "source_anchor_id": "kx115-wb-2up-4-C-concept_understanding-004",
+      "component_id": "kx115-wb-2up-4-C-concept_understanding-004",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_ch4_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_k01c",
+      "source_anchor_id": "kx115-wb-2up-4-C-computation-001",
+      "component_id": "kx115-wb-2up-4-C-computation-001-p03",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_ch4_k01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_k01d",
+      "source_anchor_id": "kx115-wb-2up-4-C-computation-001",
+      "component_id": "kx115-wb-2up-4-C-computation-001-p04",
+      "skill_id": "jh_數學2上_TheQuadraticFormula",
+      "mastery_type": "junior_kx_wb_2up_ch4_k01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_k03",
+      "source_anchor_id": "kx115-wb-2up-4-C-computation-003",
+      "component_id": "kx115-wb-2up-4-C-computation-003",
+      "skill_id": "jh_數學2上_SolvingEquationsUsingSquareRootConcept",
+      "mastery_type": "junior_kx_wb_2up_ch4_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_k04",
+      "source_anchor_id": "kx115-wb-2up-4-C-computation-004",
+      "component_id": "kx115-wb-2up-4-C-computation-004",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_ch4_k04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_e01",
+      "source_anchor_id": "kx115-wb-2up-4-C-exam_variant-001",
+      "component_id": "kx115-wb-2up-4-C-exam_variant-001",
+      "skill_id": "jh_數學2上_SolvingQuadraticEquationsByCompletingTheSquare",
+      "mastery_type": "junior_kx_wb_2up_ch4_e01"
+    }
+  ]
+}

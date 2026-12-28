@@ -1,0 +1,75 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_43_b01",
+      "source_anchor_id": "kx115-wb-2up-4-3-section_basic-001",
+      "component_id": "kx115-wb-2up-4-3-section_basic-001",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_43_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_43_b02",
+      "source_anchor_id": "kx115-wb-2up-4-3-section_basic-002",
+      "component_id": "kx115-wb-2up-4-3-section_basic-002",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_43_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_43_b03",
+      "source_anchor_id": "kx115-wb-2up-4-3-section_basic-003",
+      "component_id": "kx115-wb-2up-4-3-section_basic-003",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_43_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_43_b04",
+      "source_anchor_id": "kx115-wb-2up-4-3-section_basic-004",
+      "component_id": "kx115-wb-2up-4-3-section_basic-004",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_43_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_43_m01",
+      "source_anchor_id": "kx115-wb-2up-4-3-section_mastery-001",
+      "component_id": "kx115-wb-2up-4-3-section_mastery-001",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_43_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_43_m02",
+      "source_anchor_id": "kx115-wb-2up-4-3-section_mastery-002",
+      "component_id": "kx115-wb-2up-4-3-section_mastery-002",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_43_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_k05",
+      "source_anchor_id": "kx115-wb-2up-4-C-computation-005",
+      "component_id": "kx115-wb-2up-4-C-computation-005",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_ch4_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_l01",
+      "source_anchor_id": "kx115-wb-2up-4-C-literacy-001",
+      "component_id": "kx115-wb-2up-4-C-literacy-001",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_ch4_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_l02",
+      "source_anchor_id": "kx115-wb-2up-4-C-literacy-002",
+      "component_id": "kx115-wb-2up-4-C-literacy-002",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_ch4_l02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch4_l03",
+      "source_anchor_id": "kx115-wb-2up-4-C-literacy-003",
+      "component_id": "kx115-wb-2up-4-C-literacy-003",
+      "skill_id": "jh_數學2上_WordProblems",
+      "mastery_type": "junior_kx_wb_2up_ch4_l03"
+    }
+  ]
+}

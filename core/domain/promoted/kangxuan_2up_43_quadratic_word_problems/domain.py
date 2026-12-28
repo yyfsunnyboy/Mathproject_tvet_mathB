@@ -591,3 +591,17 @@ def resolve_catalog(rows):
         mapped[n]=row.id
     if set(mapped)!=set(OPERATIONS.values()):return {}
     return {anchor(n):dict(textbook_example_id=mapped[n],source_anchor_id=anchor(n),skill_id=skill_for(n),operation=mastery_for(n),mastery_type=mastery_for(n),stage=stage(n),worksheet_order=FORMAL[mastery_for(n)]["assessment_position"],graded=True) for n in sorted(mapped)}
+
+
+from . import workbook_adapter as _workbook_adapter
+WORKBOOK_OPERATIONS = dict(_workbook_adapter.BINDINGS)
+_legacy_build, _legacy_validate, _legacy_adapt = build, validate, adapt
+def build(seed,domain_operation,constraints=None):
+    if domain_operation in WORKBOOK_OPERATIONS:return _workbook_adapter.build(seed=seed,domain_operation=domain_operation,constraints=constraints)
+    return _legacy_build(seed=seed,domain_operation=domain_operation,constraints=constraints)
+def validate(matrix):
+    if matrix.get("domain_operation") in WORKBOOK_OPERATIONS:return _workbook_adapter.validate(matrix)
+    return _legacy_validate(matrix)
+def adapt(matrix,*,domain_operation,**kwargs):
+    if domain_operation in WORKBOOK_OPERATIONS:return _workbook_adapter.adapt(matrix,domain_operation=domain_operation,**kwargs)
+    return _legacy_adapt(matrix,domain_operation=domain_operation,**kwargs)
