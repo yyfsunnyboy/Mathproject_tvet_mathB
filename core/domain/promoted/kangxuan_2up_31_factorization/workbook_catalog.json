@@ -1,0 +1,349 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_31_b01",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-001",
+      "component_id": "kx115-wb-2up-3-1-section_basic-001",
+      "skill_id": "jh_數學2上_PolynomialFactorAndMultiple",
+      "mastery_type": "junior_kx_wb_2up_31_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b02a",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-002",
+      "component_id": "kx115-wb-2up-3-1-section_basic-002-p01",
+      "skill_id": "jh_數學2上_PolynomialFactorAndMultiple",
+      "mastery_type": "junior_kx_wb_2up_31_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b02b",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-002",
+      "component_id": "kx115-wb-2up-3-1-section_basic-002-p02",
+      "skill_id": "jh_數學2上_PolynomialFactorAndMultiple",
+      "mastery_type": "junior_kx_wb_2up_31_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b03",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-003",
+      "component_id": "kx115-wb-2up-3-1-section_basic-003",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_31_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b04",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-004",
+      "component_id": "kx115-wb-2up-3-1-section_basic-004",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_31_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b05",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-005",
+      "component_id": "kx115-wb-2up-3-1-section_basic-005",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_31_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b06a",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-006",
+      "component_id": "kx115-wb-2up-3-1-section_basic-006-p01",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b06b",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-006",
+      "component_id": "kx115-wb-2up-3-1-section_basic-006-p02",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b07a",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-007",
+      "component_id": "kx115-wb-2up-3-1-section_basic-007-p01",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b07b",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-007",
+      "component_id": "kx115-wb-2up-3-1-section_basic-007-p02",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b07c",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-007",
+      "component_id": "kx115-wb-2up-3-1-section_basic-007-p03",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_b07c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b08a",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-008",
+      "component_id": "kx115-wb-2up-3-1-section_basic-008-p01",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_b08a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b08b",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-008",
+      "component_id": "kx115-wb-2up-3-1-section_basic-008-p02",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_b08b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b08c",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-008",
+      "component_id": "kx115-wb-2up-3-1-section_basic-008-p03",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_b08c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b08d",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-008",
+      "component_id": "kx115-wb-2up-3-1-section_basic-008-p04",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_b08d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b08e",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-008",
+      "component_id": "kx115-wb-2up-3-1-section_basic-008-p05",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_b08e"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_b08f",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_basic-008",
+      "component_id": "kx115-wb-2up-3-1-section_basic-008-p06",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_b08f"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_m01a",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-3-1-section_mastery-001-p01",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_m01b",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_mastery-001",
+      "component_id": "kx115-wb-2up-3-1-section_mastery-001-p02",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_31_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_31_m02",
+      "source_anchor_id": "kx115-wb-2up-3-1-section_mastery-002",
+      "component_id": "kx115-wb-2up-3-1-section_mastery-002",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_31_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_c01",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_check-001",
+      "component_id": "kx115-wb-2up-3-C-concept_check-001",
+      "skill_id": "jh_數學2上_PolynomialFactorAndMultiple",
+      "mastery_type": "junior_kx_wb_2up_ch3_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_c02",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_check-002",
+      "component_id": "kx115-wb-2up-3-C-concept_check-002",
+      "skill_id": "jh_數學2上_PolynomialFactorAndMultiple",
+      "mastery_type": "junior_kx_wb_2up_ch3_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_c03",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_check-003",
+      "component_id": "kx115-wb-2up-3-C-concept_check-003",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_ch3_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_c04",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_check-004",
+      "component_id": "kx115-wb-2up-3-C-concept_check-004",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_ch3_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_u01",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-001",
+      "component_id": "kx115-wb-2up-3-C-concept_understanding-001",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_ch3_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_u03",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-003",
+      "component_id": "kx115-wb-2up-3-C-concept_understanding-003",
+      "skill_id": "jh_數學2上_PolynomialFactorization",
+      "mastery_type": "junior_kx_wb_2up_ch3_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k01",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-001",
+      "component_id": "kx115-wb-2up-3-C-computation-001",
+      "skill_id": "jh_數學2上_PolynomialFactorAndMultiple",
+      "mastery_type": "junior_kx_wb_2up_ch3_k01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k02a",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+      "component_id": "kx115-wb-2up-3-C-computation-002-p01",
+      "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors",
+      "mastery_type": "junior_kx_wb_2up_ch3_k02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k02d",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+      "component_id": "kx115-wb-2up-3-C-computation-002-p04",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_ch3_k02d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k02f",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+      "component_id": "kx115-wb-2up-3-C-computation-002-p06",
+      "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas",
+      "mastery_type": "junior_kx_wb_2up_ch3_k02f"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-2up-3-C-concept_check-001",
+      "kx115-wb-2up-3-C-concept_check-002",
+      "kx115-wb-2up-3-C-concept_check-003",
+      "kx115-wb-2up-3-C-concept_check-004",
+      "kx115-wb-2up-3-C-concept_understanding-001",
+      "kx115-wb-2up-3-C-concept_understanding-002",
+      "kx115-wb-2up-3-C-concept_understanding-003",
+      "kx115-wb-2up-3-C-concept_understanding-004",
+      "kx115-wb-2up-3-C-concept_understanding-005",
+      "kx115-wb-2up-3-C-computation-001",
+      "kx115-wb-2up-3-C-computation-002",
+      "kx115-wb-2up-3-C-exam_variant-001",
+      "kx115-wb-2up-3-C-literacy-001",
+      "kx115-wb-2up-3-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_c01",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_check-001",
+        "component_id": "kx115-wb-2up-3-C-concept_check-001",
+        "skill_id": "jh_數學2上_PolynomialFactorAndMultiple"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_c02",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_check-002",
+        "component_id": "kx115-wb-2up-3-C-concept_check-002",
+        "skill_id": "jh_數學2上_PolynomialFactorAndMultiple"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_c03",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_check-003",
+        "component_id": "kx115-wb-2up-3-C-concept_check-003",
+        "skill_id": "jh_數學2上_PolynomialFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_c04",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_check-004",
+        "component_id": "kx115-wb-2up-3-C-concept_check-004",
+        "skill_id": "jh_數學2上_PolynomialFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_u01",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-001",
+        "component_id": "kx115-wb-2up-3-C-concept_understanding-001",
+        "skill_id": "jh_數學2上_PolynomialFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_u02",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-002",
+        "component_id": "kx115-wb-2up-3-C-concept_understanding-002",
+        "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_u03",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-003",
+        "component_id": "kx115-wb-2up-3-C-concept_understanding-003",
+        "skill_id": "jh_數學2上_PolynomialFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_u04",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-004",
+        "component_id": "kx115-wb-2up-3-C-concept_understanding-004",
+        "skill_id": "jh_數學2上_ComprehensiveApplications_v3"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_u05",
+        "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-005",
+        "component_id": "kx115-wb-2up-3-C-concept_understanding-005",
+        "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k01",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-001",
+        "component_id": "kx115-wb-2up-3-C-computation-001",
+        "skill_id": "jh_數學2上_PolynomialFactorAndMultiple"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k02a",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+        "component_id": "kx115-wb-2up-3-C-computation-002-p01",
+        "skill_id": "jh_數學2上_FactorizationByTakingCommonFactors"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k02b",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+        "component_id": "kx115-wb-2up-3-C-computation-002-p02",
+        "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k02c",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+        "component_id": "kx115-wb-2up-3-C-computation-002-p03",
+        "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k02d",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+        "component_id": "kx115-wb-2up-3-C-computation-002-p04",
+        "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k02e",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+        "component_id": "kx115-wb-2up-3-C-computation-002-p05",
+        "skill_id": "jh_數學2上_ComprehensiveApplications_v3"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_k02f",
+        "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+        "component_id": "kx115-wb-2up-3-C-computation-002-p06",
+        "skill_id": "jh_數學2上_FactorizationByMultiplicationFormulas"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_e01",
+        "source_anchor_id": "kx115-wb-2up-3-C-exam_variant-001",
+        "component_id": "kx115-wb-2up-3-C-exam_variant-001",
+        "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_l01",
+        "source_anchor_id": "kx115-wb-2up-3-C-literacy-001",
+        "component_id": "kx115-wb-2up-3-C-literacy-001",
+        "skill_id": "jh_數學2上_ComprehensiveApplications_v3"
+      },
+      {
+        "operation_id": "junior_kx_wb_2up_ch3_l02",
+        "source_anchor_id": "kx115-wb-2up-3-C-literacy-002",
+        "component_id": "kx115-wb-2up-3-C-literacy-002",
+        "skill_id": "jh_數學2上_ComprehensiveApplications_v3"
+      }
+    ]
+  }
+}

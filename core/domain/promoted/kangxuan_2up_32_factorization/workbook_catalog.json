@@ -1,0 +1,145 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2up_32_b01a",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-001",
+      "component_id": "kx115-wb-2up-3-2-section_basic-001-p01",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientOne",
+      "mastery_type": "junior_kx_wb_2up_32_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b01b",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-001",
+      "component_id": "kx115-wb-2up-3-2-section_basic-001-p02",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_32_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b02",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-002",
+      "component_id": "kx115-wb-2up-3-2-section_basic-002",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_32_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b03a",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-003",
+      "component_id": "kx115-wb-2up-3-2-section_basic-003-p01",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientOne",
+      "mastery_type": "junior_kx_wb_2up_32_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b03b",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-003",
+      "component_id": "kx115-wb-2up-3-2-section_basic-003-p02",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_32_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b03c",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-003",
+      "component_id": "kx115-wb-2up-3-2-section_basic-003-p03",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_32_b03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b03d",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-003",
+      "component_id": "kx115-wb-2up-3-2-section_basic-003-p04",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_32_b03d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_b04",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_basic-004",
+      "component_id": "kx115-wb-2up-3-2-section_basic-004",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_32_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_m01a",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_mastery-001",
+      "component_id": "kx115-wb-2up-3-2-section_mastery-001-p01",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_32_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_m01b",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_mastery-001",
+      "component_id": "kx115-wb-2up-3-2-section_mastery-001-p02",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_32_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_32_m02",
+      "source_anchor_id": "kx115-wb-2up-3-2-section_mastery-002",
+      "component_id": "kx115-wb-2up-3-2-section_mastery-002",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_32_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_u02",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-002",
+      "component_id": "kx115-wb-2up-3-C-concept_understanding-002",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_ch3_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_u04",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-004",
+      "component_id": "kx115-wb-2up-3-C-concept_understanding-004",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_ch3_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_u05",
+      "source_anchor_id": "kx115-wb-2up-3-C-concept_understanding-005",
+      "component_id": "kx115-wb-2up-3-C-concept_understanding-005",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_ch3_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k02b",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+      "component_id": "kx115-wb-2up-3-C-computation-002-p02",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_ch3_k02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k02c",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+      "component_id": "kx115-wb-2up-3-C-computation-002-p03",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_ch3_k02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_k02e",
+      "source_anchor_id": "kx115-wb-2up-3-C-computation-002",
+      "component_id": "kx115-wb-2up-3-C-computation-002-p05",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_ch3_k02e"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_e01",
+      "source_anchor_id": "kx115-wb-2up-3-C-exam_variant-001",
+      "component_id": "kx115-wb-2up-3-C-exam_variant-001",
+      "skill_id": "jh_數學2上_FactoringQuadraticsWithLeadingCoefficientNotOne",
+      "mastery_type": "junior_kx_wb_2up_ch3_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_l01",
+      "source_anchor_id": "kx115-wb-2up-3-C-literacy-001",
+      "component_id": "kx115-wb-2up-3-C-literacy-001",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_ch3_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2up_ch3_l02",
+      "source_anchor_id": "kx115-wb-2up-3-C-literacy-002",
+      "component_id": "kx115-wb-2up-3-C-literacy-002",
+      "skill_id": "jh_數學2上_ComprehensiveApplications_v3",
+      "mastery_type": "junior_kx_wb_2up_ch3_l02"
+    }
+  ]
+}
