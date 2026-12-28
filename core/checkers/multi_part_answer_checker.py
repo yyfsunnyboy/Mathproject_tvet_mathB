@@ -385,6 +385,57 @@ def _check_part(
     return False
 
 
+# These reviewed, digest-bound operations explicitly request simplest integer
+# ratios in separate numeric blanks. Group only the corresponding fields;
+# lengths, variable values and unrelated subquestions are never ratio groups.
+_JUNIOR_RATIO_GROUPS = {
+    "11_src01": ((1, 2, 3), (4, 5), (6, 7)),
+    **{f"11_src{n:02d}": ((1, 2, 3),) for n in (3, 4, 5, 6, 8, 23)},
+    "11_src25": ((1, 2),),
+    "11_src07": ((1, 2), (3, 4), (5, 6, 7)),
+    **{f"11_src{n:02d}": ((1, 2, 3), (4, 5, 6)) for n in (12, 13, 22)},
+    "12_src01": ((1, 2), (3, 4)),
+    "12_src02": ((1, 2, 3),),
+    "12_src20": ((1, 2),),
+    "14_src08": ((3, 4),),
+    "14_src23": ((1, 2),),
+    "14_src26": ((3, 4),),
+}
+
+
+def _annotate_junior_ratio_feedback(rows: list[dict[str, Any]], payload: dict[str, Any]) -> None:
+    """Annotate equivalent but noncanonical ratio answers without changing scores."""
+    if not str(payload.get("skill_id") or "").startswith("jh_\u6578\u5b783\u4e0a_"):
+        return
+    operation = str(payload.get("problem_type_id") or "")
+    prefix = "junior_kx_3up_"
+    if not operation.startswith(prefix):
+        return
+    groups = _JUNIOR_RATIO_GROUPS.get(operation[len(prefix):], ())
+    by_key = {row["key"]: row for row in rows}
+    for group_number, indices in enumerate(groups, 1):
+        members = [by_key.get(f"part_{i}") for i in indices]
+        if any(row is None or row["reason"] not in {"correct", "incorrect"} for row in members):
+            continue
+        if all(row["correct"] for row in members):
+            continue
+        actual = [_exact_part_number(row["student_answer"]) for row in members]
+        expected = [_exact_part_number(row["expected_answer"]) for row in members]
+        if any(v is None for v in actual + expected):
+            continue
+        pivot = next((i for i, v in enumerate(expected) if v), None)
+        if pivot is None:
+            continue
+        factor = actual[pivot] / expected[pivot]
+        # Positive proportionality only; an all-zero or negative multiple is
+        # not an acceptable positive ratio and must not receive this hint.
+        if factor <= 0 or factor == 1 or any(a != factor * b for a, b in zip(actual, expected)):
+            continue
+        for row in members:
+            row["reason"] = "ratio_equivalent_not_simplest"
+            row["ratio_group"] = group_number
+
+
 def check_multi_part_answer(
     student_answer: Any,
     correct_answer: Any,
@@ -579,6 +630,8 @@ def check_multi_part_answer(
                     row["correct"]=ok
                     if row["reason"]!="missing_part":row["reason"]="correct" if ok else "incorrect"
                 failed_parts=[row["key"] for row in per_part_results if not row["correct"]]
+
+    _annotate_junior_ratio_feedback(per_part_results, payload or {})
 
     overall_correct = bool(parts) and not failed_parts and len(per_part_results) == len(parts)
     return {

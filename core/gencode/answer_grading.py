@@ -703,8 +703,19 @@ def grade_answer_for_current_question(
                 msg = "尚未填寫答案。請在文字欄輸入答案後再按「提交」；若已在白板作答，請改按「AI檢查」。"
             else:
                 lines = []
+                ratio_groups_seen = set()
+                ratio_only = all(row.get("correct") or row.get("reason") == "ratio_equivalent_not_simplest" for row in per_part)
+                ratio_hint = "比例正確，尚未化成最簡整數比。"
+                ratio_action = "請先化成整數比，再將各項同除以最大公因數。"
                 for row in per_part:
                     reason = str(row.get("reason") or "")
+                    if reason == "ratio_equivalent_not_simplest":
+                        group = row.get("ratio_group")
+                        if group not in ratio_groups_seen:
+                            ratio_groups_seen.add(group)
+                            cells = "、".join(str(i + 1) for i, other in enumerate(per_part) if other.get("ratio_group") == group)
+                            lines.append(f"第{cells}格：{ratio_hint}{ratio_action}")
+                        continue
                     if row.get("correct"):
                         mark = "正確"
                     elif reason == "missing_part":
@@ -722,7 +733,13 @@ def grade_answer_for_current_question(
                         msg = "尚未填寫答案。請在文字欄輸入答案後再按「提交」；若已在白板作答，請改按「AI檢查」。"
                 else:
                     prefix = "部分小題答錯。" if any_filled else "尚未填寫完整答案。"
-                    msg = prefix + "\n" + "\n".join(lines)
+                    if ratio_groups_seen and len(ratio_groups_seen) == 1 and all(row.get("reason") == "ratio_equivalent_not_simplest" for row in per_part):
+                        msg = ratio_hint + ratio_action
+                    elif ratio_groups_seen:
+                        prefix = "答案尚需修正。" if ratio_only else prefix
+                        msg = prefix + "\n" + "\n".join(lines)
+                    else:
+                        msg = prefix + "\n" + "\n".join(lines)
         else:
             msg = "答錯了。"
         log_check_answer_debug(
