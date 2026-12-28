@@ -197,7 +197,8 @@
         const fieldKey=String(part.key || part.field_key || `part_${index+1}`);
         const view=part.canvas.axis_range;
         const lo=Number(view.x_min),hi=Number(view.x_max),bottom=Number(view.y_min),top=Number(view.y_max);
-        const valid=[lo,hi,bottom,top].every(Number.isInteger) && lo<hi && bottom<top && hi-lo<=24 && top-bottom<=24;
+        const halfY=part.canvas.junior_half_y===true,yStep=halfY?0.5:1;
+        const valid=(!halfY||top-bottom<=16)&&[lo,hi,bottom,top].every(Number.isInteger) && lo<hi && bottom<top && hi-lo<=24 && top-bottom<=24;
         if(!valid) throw new Error("Invalid exact line grid");
         const wrap=document.createElement("div");wrap.className="multi-part-canvas-wrap junior-exact-line";
         wrap.style.cssText="width:100%;max-width:330px;margin:auto;display:flex;flex-direction:column;align-items:center;";
@@ -214,12 +215,12 @@
         for(let x=lo;x<=hi;x++){
             add("line",{x1:X(x),x2:X(x),y1:Y(bottom),y2:Y(top),stroke:x===0?"#475569":"#d4e2e9","stroke-width":x===0?1.6:.7});
             if(x!==0&&(x===lo||x===hi||scale>=17||x%2===0)){
-                const t=add("text",{x:X(x),y:Y(Math.max(bottom,Math.min(top,0)))+12,"font-size":10,"text-anchor":"middle",fill:"#475569"});t.textContent=x;
+                const t=add("text",{x:X(x),y:(halfY?Y(bottom):Y(Math.max(bottom,Math.min(top,0))))+12,"font-size":10,"text-anchor":"middle",fill:"#475569"});t.textContent=x;
             }
         }
-        for(let y=bottom;y<=top;y++){
-            add("line",{x1:X(lo),x2:X(hi),y1:Y(y),y2:Y(y),stroke:y===0?"#475569":"#d4e2e9","stroke-width":y===0?1.6:.7});
-            if(y!==0&&(y===bottom||y===top||scale>=17||y%2===0)){
+        for(let y=bottom;y<=top;y+=yStep){
+            add("line",{x1:X(lo),x2:X(hi),y1:Y(y),y2:Y(y),stroke:y===0?"#475569":Number.isInteger(y)?"#d4e2e9":"#e7eff5","stroke-width":y===0?1.6:.7});
+            if(y!==0&&Number.isInteger(y)&&(y===bottom||y===top||scale>=17||y%2===0)){
                 const t=add("text",{x:X(Math.max(lo,Math.min(hi,0)))-5,y:Y(y)+3,"font-size":10,"text-anchor":"end",fill:"#475569"});t.textContent=y;
             }
         }
@@ -253,16 +254,17 @@
         svg.addEventListener("click",ev=>{
             if(hidden.disabled)return;const rect=svg.getBoundingClientRect();
             const ix=Math.round(lo+(320*(ev.clientX-rect.left)/rect.width-left)/scale);
-            const iy=Math.round(top-(320*(ev.clientY-rect.top)/rect.height-upper)/scale);
+            const iy=Math.round((top-(320*(ev.clientY-rect.top)/rect.height-upper)/scale)/yStep)*yStep;
             if(ix<lo||ix>hi||iy<bottom||iy>top)return;
             keyboard=false;cursor=[ix,iy];choose(cursor);
         });
         svg.addEventListener("keydown",ev=>{
-            const map={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+            const map={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,yStep],ArrowDown:[0,-yStep]};
             if(map[ev.key]){ev.preventDefault();keyboard=true;cursor=[Math.max(lo,Math.min(hi,cursor[0]+map[ev.key][0])),Math.max(bottom,Math.min(top,cursor[1]+map[ev.key][1]))];draw();}
             else if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();choose(cursor);}
         });
         clear.addEventListener("click",()=>{if(!hidden.disabled){selected=[];draw();}});
+        if(halfY){const guide=document.createElement("div");guide.textContent="x 軸每格 1，y 軸每半格 0.5，請點選直線上的兩個不同點。";guide.style.cssText="font-size:14px;line-height:1.4;padding:4px 0;";wrap.append(guide);}
         wrap.append(svg,status,clear,hidden);draw();return wrap;
     }
 

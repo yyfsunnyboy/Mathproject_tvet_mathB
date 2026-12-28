@@ -29,7 +29,31 @@
         m.setAttribute("aria-label", expr.replace(/\\(?:frac|dfrac|tfrac)\{([^{}]+)\}\{([^{}]+)\}/g,"($1)/($2)"));
         return m;
     }
+    function workbookFunctionFractions(host,payload) {
+        if (!host || !payload || !/^junior_kx_wb_2down_(?:21_|ch2_)/.test(String(payload.problem_type_id||""))) return false;
+        const text=String(payload.question_text||payload.question||"");
+        const re=/(?:-)?\d+\s*\/\s*\d+/g;
+        if (!re.test(text)) return false;
+        re.lastIndex=0;
+        const container=document.createElement("div");
+        container.setAttribute("data-junior-linear-local","1");
+        container.style.whiteSpace="pre-wrap";
+        let end=0;
+        for(const match of text.matchAll(re)){
+            container.appendChild(document.createTextNode(text.slice(end,match.index)));
+            const [a,b]=match[0].split("/").map(v=>v.trim());
+            const m=node("math"),frac=node("mfrac");
+            frac.appendChild(node("mn",a));frac.appendChild(node("mn",b));
+            m.appendChild(frac);m.setAttribute("aria-label",a+"/"+b);
+            m.style.verticalAlign="middle";container.appendChild(m);
+            end=match.index+match[0].length;
+        }
+        container.appendChild(document.createTextNode(text.slice(end)));
+        host.replaceChildren(container);
+        return true;
+    }
     function render(host, payload) {
+        if (workbookFunctionFractions(host,payload)) return true;
         if (!host || !payload || payload.problem_type_id !== "junior_kx_32_src28" ||
             !String(payload.skill_id || "").startsWith("jh_")) return false;
         const lines = String(payload.question_text || "").split(/\r?\n/);

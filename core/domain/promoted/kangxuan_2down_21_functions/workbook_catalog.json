@@ -1,0 +1,263 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2down_21_b01a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-001",
+      "component_id": "kx115-wb-2down-2-1-section_basic-001-p01",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b01b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-001",
+      "component_id": "kx115-wb-2down-2-1-section_basic-001-p02",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b01c",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-001",
+      "component_id": "kx115-wb-2down-2-1-section_basic-001-p03",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b01d",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-001",
+      "component_id": "kx115-wb-2down-2-1-section_basic-001-p04",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b01e",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-001",
+      "component_id": "kx115-wb-2down-2-1-section_basic-001-p05",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b01e"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b02a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-002",
+      "component_id": "kx115-wb-2down-2-1-section_basic-002-p01",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b02b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-002",
+      "component_id": "kx115-wb-2down-2-1-section_basic-002-p02",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b03",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-003",
+      "component_id": "kx115-wb-2down-2-1-section_basic-003",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b04",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-004",
+      "component_id": "kx115-wb-2down-2-1-section_basic-004",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b05a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-005",
+      "component_id": "kx115-wb-2down-2-1-section_basic-005-p01",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b05b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-005",
+      "component_id": "kx115-wb-2down-2-1-section_basic-005-p02",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b05c",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-005",
+      "component_id": "kx115-wb-2down-2-1-section_basic-005-p03",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b05d",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-005",
+      "component_id": "kx115-wb-2down-2-1-section_basic-005-p04",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b05d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b06a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-006",
+      "component_id": "kx115-wb-2down-2-1-section_basic-006-p01",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_21_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b06b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-006",
+      "component_id": "kx115-wb-2down-2-1-section_basic-006-p02",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_21_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b07a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-007",
+      "component_id": "kx115-wb-2down-2-1-section_basic-007-p01",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_21_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b07b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-007",
+      "component_id": "kx115-wb-2down-2-1-section_basic-007-p02",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b08a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-008",
+      "component_id": "kx115-wb-2down-2-1-section_basic-008-p01",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b08a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b08b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-008",
+      "component_id": "kx115-wb-2down-2-1-section_basic-008-p02",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b08b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b09a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-009",
+      "component_id": "kx115-wb-2down-2-1-section_basic-009-p01",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_21_b09a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b09b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-009",
+      "component_id": "kx115-wb-2down-2-1-section_basic-009-p02",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b09b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b09c",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-009",
+      "component_id": "kx115-wb-2down-2-1-section_basic-009-p03",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_b09c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b10a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-010",
+      "component_id": "kx115-wb-2down-2-1-section_basic-010-p01",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_21_b10a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_b10b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_basic-010",
+      "component_id": "kx115-wb-2down-2-1-section_basic-010-p02",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_21_b10b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_m01a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_mastery-001",
+      "component_id": "kx115-wb-2down-2-1-section_mastery-001-p01",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_m01b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_mastery-001",
+      "component_id": "kx115-wb-2down-2-1-section_mastery-001-p02",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_m01c",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_mastery-001",
+      "component_id": "kx115-wb-2down-2-1-section_mastery-001-p03",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_m01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_m02a",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_mastery-002",
+      "component_id": "kx115-wb-2down-2-1-section_mastery-002-p01",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_m02b",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_mastery-002",
+      "component_id": "kx115-wb-2down-2-1-section_mastery-002-p02",
+      "skill_id": "jh_數學2下_RecognizingFunctions",
+      "mastery_type": "junior_kx_wb_2down_21_m02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_21_m02c",
+      "source_anchor_id": "kx115-wb-2down-2-1-section_mastery-002",
+      "component_id": "kx115-wb-2down-2-1-section_mastery-002-p03",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_21_m02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch2_e01",
+      "source_anchor_id": "kx115-wb-2down-2-C-exam_variant-001",
+      "component_id": "kx115-wb-2down-2-C-exam_variant-001",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_ch2_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch2_l01",
+      "source_anchor_id": "kx115-wb-2down-2-C-literacy-001",
+      "component_id": "kx115-wb-2down-2-C-literacy-001",
+      "skill_id": "jh_數學2下_FunctionGraph",
+      "mastery_type": "junior_kx_wb_2down_ch2_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch2_l02",
+      "source_anchor_id": "kx115-wb-2down-2-C-literacy-002",
+      "component_id": "kx115-wb-2down-2-C-literacy-002",
+      "skill_id": "jh_數學2下_FunctionValue",
+      "mastery_type": "junior_kx_wb_2down_ch2_l02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-2down-2-C-exam_variant-001",
+      "kx115-wb-2down-2-C-literacy-001",
+      "kx115-wb-2down-2-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_2down_ch2_e01",
+        "source_anchor_id": "kx115-wb-2down-2-C-exam_variant-001",
+        "component_id": "kx115-wb-2down-2-C-exam_variant-001",
+        "skill_id": "jh_數學2下_FunctionValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch2_l01",
+        "source_anchor_id": "kx115-wb-2down-2-C-literacy-001",
+        "component_id": "kx115-wb-2down-2-C-literacy-001",
+        "skill_id": "jh_數學2下_FunctionGraph"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch2_l02",
+        "source_anchor_id": "kx115-wb-2down-2-C-literacy-002",
+        "component_id": "kx115-wb-2down-2-C-literacy-002",
+        "skill_id": "jh_數學2下_FunctionValue"
+      }
+    ]
+  }
+}
