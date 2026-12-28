@@ -1279,6 +1279,61 @@ def _elective_a1_u01_grouped(text: str) -> list[tuple[int, str]]:
     ]
 
 
+def _series_area_handwriting(value, keys):
+    """Extract explicit final assignments; S means total only for this rubric.
+    Never infer a missing value from the expected answer.
+    """
+    from core.checkers.math_input_normalization import latex_to_plain
+    from core.domain.promoted.elective_a1_u01_sequence_limits.candidates.checkers import equivalent
+    aliases = {"a2":"a2","a3":"a3","an":"an","s":"sum","sum":"sum","總和":"sum",
+               "面積總和":"sum","黑色三角形面積的總和":"sum"}
+    trans = str.maketrans("₂₃ₙ","23n")
+    def key_of(label):
+        return aliases.get(re.sub(r"[\s_{}\\()]","",str(label).translate(trans)).lower())
+    def last(expr):
+        text = "" if expr is None else str(expr).strip()
+        # Preserve the final term of an explicitly labelled equality chain.
+        text = text.rsplit("=",1)[-1].strip(" ,，、。;；")
+        return text
+    found = {k:[] for k in keys}
+    def put(k,v):
+        if k in found and v is not None:
+            expr=last(v)
+            if expr: found[k].append(expr)
+    if isinstance(value,dict):
+        for label,v in value.items():
+            if isinstance(v,(str,int,float)) and not isinstance(v,bool):
+                put(key_of(label),v)
+        if not any(found.values()):
+            return None
+    else:
+        if isinstance(value,(list,tuple)):
+            if len(value)==len(keys):
+                for key,v in zip(keys,value):
+                    put(key,v)
+            else:
+                return None
+        else:
+            text=_elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value,keys)).translate(trans)
+            label=re.compile(r"(?<![A-Za-z0-9_])(?P<label>[aA]\s*_?\s*(?:2|3|n)|[Ss](?![A-Za-z0-9_])|黑色三角形面積的總和|面積總和|總和)\s*[=:：]")
+            marks=list(label.finditer(text))
+            for i,m in enumerate(marks):
+                segment=text[m.end():marks[i+1].start() if i+1<len(marks) else len(text)]
+                segment=re.split(r"[\n;；]|[①②③④⑤⑥⑦⑧⑨⑩]",segment)[0]
+                segment=re.sub(r"\s*\([1-4]\)\s*$","",segment)
+                put(key_of(m["label"]),segment)
+            if not marks:
+                return None
+    result=dict.fromkeys(keys,"")
+    for key,values in found.items():
+        if values:
+            first=latex_to_plain(values[0])
+            # Repeated equivalent assignments are not conflicting OCR.
+            if all(latex_to_plain(v)==first or equivalent(latex_to_plain(v),first) for v in values):
+                result[key]=values[-1]
+    return result
+
+
 def _elective_a1_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCheckContext) -> dict[str, str] | None:
     contract = ctx.answer_contract if isinstance(ctx.answer_contract, dict) else {}
     elective = (
@@ -1288,6 +1343,10 @@ def _elective_a1_u01_handwriting(value: Any, keys: list[str], ctx: HandwritingCh
     )
     if not elective or not keys:
         return None
+    if keys == ["a2", "a3", "an", "sum"]:
+        mapped = _series_area_handwriting(_coerce_multipart_ocr_value(value), keys)
+        if mapped is not None:
+            return mapped
     if isinstance(value, dict) and set(map(str, value)) & set(keys) and keys != ["solution_1", "solution_2"]:
         return None
     text = _elective_a1_u01_plain(_elective_a1_u01_handwriting_text(value, keys))
@@ -2285,9 +2344,35 @@ def build_handwriting_check_response(
                 scaling_status = "complete" if all(combined.values()) else "incomplete"
         if scaling_status == "complete" and normalized.get("mode") == "process_only":
             normalized["mode"] = "solution_with_steps"
+    # Series area: join independently labelled OCR channels without replacing conflicting values.
+    series_area = (multi_part_keys == ["a2", "a3", "an", "sum"]
+                   and str(ctx.problem_type_id or "").startswith("elective_a1_u01_"))
+    if series_area:
+        from core.checkers.math_input_normalization import latex_to_plain
+        from core.domain.promoted.elective_a1_u01_sequence_limits.candidates.checkers import equivalent
+        current = normalized.get("normalized_answer")
+        combined = dict(current) if isinstance(current, dict) else dict.fromkeys(multi_part_keys, "")
+        conflict = set()
+        for source in (normalized.get("recognized_latex"), "\n".join(normalized.get("recognized_steps") or [])):
+            recovered = _series_area_handwriting(source, multi_part_keys)
+            for key, value in (recovered or {}).items():
+                if not _clean_text(value) or key in conflict:
+                    continue
+                previous = combined.get(key)
+                if not _clean_text(previous):
+                    combined[key] = value
+                elif latex_to_plain(previous) != latex_to_plain(value) and not equivalent(latex_to_plain(previous), latex_to_plain(value)):
+                    combined[key] = ""
+                    conflict.add(key)
+        normalized["normalized_answer"] = combined
+        if conflict:
+            ai_result = dict(ai_result or {}, recognition_uncertain=True)
+            normalized["feedback"] = "這次手寫辨識的部分欄位不一致，並非判定你算錯。請確認答題欄或重寫末答。"
+        elif _is_complete_multipart_dict(combined, multi_part_keys) and normalized.get("mode") == "process_only":
+            normalized["mode"] = "solution_with_steps"
     # Multi-part fallback: when VLM puts only the last item in recognized_answer (e.g. "b=3")
     # while recognized_latex ("a=-1, b=3") or recognized_steps has all parts, recover full mapping.
-    if len(multi_part_keys) > 1 and not scaling_square and not _is_complete_multipart_dict(
+    if not series_area and len(multi_part_keys) > 1 and not scaling_square and not _is_complete_multipart_dict(
         normalized.get("normalized_answer"), multi_part_keys
     ):
         candidates: list[str] = []

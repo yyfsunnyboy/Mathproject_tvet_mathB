@@ -3714,8 +3714,30 @@ def analyze_handwriting():
         else:
             supplied_normalized_answer = str(supplied_answer or "").strip()
         student_work = join_recognized_work(supplied_normalized_answer, recognized_steps)
+        # For this verified multipart series, trust a matching authoritative
+        # checker receipt rather than asking a language model to invent an error.
+        series_area = (str(trusted_question.get("problem_type_id") or "").startswith("elective_a1_u01_")
+                       and [p.get("key") for p in (trusted_question.get("answer_contract") or {}).get("parts", [])]
+                       == ["a2", "a3", "an", "sum"])
+        if series_area and handwriting_submission_id and authoritative_result.get("status") == "correct":
+            result = {
+                "reply": "已辨識的四個末答都正確。", "success": True, "correct": True,
+                "is_process_correct": None, "next_question": True, "auto_next": True,
+                "error_type": "handwriting_ok", "handwriting_status": "correct",
+                "handwriting_submission_id": handwriting_submission_id,
+                "handwriting_analysis": {"status": "correct", "recognized_expression": student_work,
+                                         "analysis_source": "verified_series_area_final_answers"},
+            }
+            return _finish_handwriting_tutor_result(
+                result, question_uid=requested_uid, question_text=question_text,
+                image_bytes=img_data, submission_id=handwriting_submission_id,
+                correct_answer=expected_answer, teaching_round=teaching_round,
+            )
         partial_reply = _handwriting_missing_part_feedback(fields, trusted_question)
         if partial_reply:
+            if series_area:
+                partial_reply += " 這是辨識結果，不代表你原本寫錯；請確認答題欄，或再辨識一次。"
+
             result = {
                 "reply": partial_reply,
                 "success": True,

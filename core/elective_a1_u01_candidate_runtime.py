@@ -215,9 +215,42 @@ def is_verified_question(question):
     )
 
 
+def _normalize_series_area_answers(question, submitted):
+    """Representation-only normalization for verified area-series fields."""
+    parts = (question.get("answer_contract") or {}).get("parts") or []
+    keys = [p.get("key") for p in parts]
+    if keys != ["a2", "a3", "an", "sum"]:
+        return submitted
+    from core.checkers.math_input_normalization import latex_to_plain
+    from fractions import Fraction
+    import re
+    if isinstance(submitted,str):
+        try:
+            submitted=json.loads(submitted)
+        except (ValueError,TypeError):
+            return submitted
+    if isinstance(submitted,(list,tuple)) and len(submitted)==len(keys):
+        submitted=dict(zip(keys,submitted))
+    if not isinstance(submitted,dict):
+        return submitted
+    result=dict(submitted)
+    # The question asks for a value, not specifically a fraction.
+    for key in ("a2","a3"):
+        value=result.get(key)
+        if isinstance(value,(str,float)) and len(str(value))<=100:
+            plain=latex_to_plain(value)
+            if re.fullmatch(r"[+-]?\d+\.\d+",plain):
+                result[key]=str(Fraction(plain))
+    value=result.get("an")
+    if isinstance(value,str) and len(value)<=400:
+        result["an"]=latex_to_plain(value)
+    return result
+
+
 def grade(question, submitted):
     if not is_verified_question(question):
         return None
+    submitted = _normalize_series_area_answers(question, submitted)
     from agent_domains_candidate.elective_a1_u01_sequence_limits.checkers import grade_details
 
     if question.get("source_kind") == "gencode_promoted":

@@ -642,3 +642,44 @@ def test_dashboard_scope_preserves_stages_before_visiting_practice(student):
         assert elective_a1_u01_request_scope() is False # no grading-scope relaxation
     with app.test_request_context("/dashboard?"+urlencode({**CHAPTER, "chapter":"other"})):
         assert elective_a1_u01_request_scope() is False
+
+def test_area_series_rescan_uses_all_current_fields(student, monkeypatch):
+    """Exercise the actual AI-check API with synthetic recognition, no model charge."""
+    _app, client, _uid = student
+    from core.routes import adaptive_api
+    from core.domain.promoted.elective_a1_u01_sequence_limits.candidates.checkers import parse_expression
+    question = _direct(client, "ex11", seed=5)
+    answer = _stored_answer(question)
+    area = int(parse_expression(answer["sum"])/2)
+    expr = rf"\frac{{{area}}}{{2^{{n-1}}}}"
+    image = _ink_image()
+    def send(rec, steps):
+        monkeypatch.setattr(adaptive_api,"_call_ai_handwriting_checker",lambda *_: {
+            "mode":"final_answer_only", "confidence":0.98, "recognized_answer":rec,
+            "recognized_steps":steps,"process_correct":True,
+        })
+        return client.post("/api/practice/ai-check-handwriting",json={
+            "question_uid":question["question_uid"],"image_base64":image,"skill_id":question["skill_id"],
+        }).get_json()
+    # Model returns partial structured values, explicit a_n and S are in the current transcript.
+    result=send({"a2":str(area/2),"a3":str(area/4)}, [rf"a_n={expr}",f"S={area}/(1-1/2)={area*2}"])
+    assert result.get("final_answer_correct") is True, result
+    # Conflicting OCR must not automatically penalize or reuse previous values.
+    question = _direct(client, "ex11", seed=5)
+    result=send({"a2":answer["a2"],"a3":answer["a3"],"an":expr,"sum":answer["sum"]},["S=999"])
+    assert result.get("final_answer_correct") is None, result
+    assert result.get("should_record_attempt") is False, result
+
+def test_area_series_tutor_does_not_overrule_verified_final(student, monkeypatch):
+    _app, client, _uid = student
+    question = _direct(client, "ex11", seed=5)
+    answer = _stored_answer(question)
+    from core.routes import analysis
+    monkeypatch.setattr(analysis,"_handwriting_structured_analysis",lambda *args,**kw: pytest.fail("verified final must not go through the probabilistic tutor"))
+    with client.session_transaction() as state:
+        state["chat_tutor_authoritative_result"]={"question_uid":question["question_uid"],"handwriting_submission_id":"series-area-test-current", "status":"correct"}
+    reply=client.post("/analyze_handwriting",json={"question_uid":question["question_uid"],"handwriting_submission_id":"series-area-test-current",
+        "image_base64":_ink_image(),"normalized_answer":answer,"recognized_steps":[],"skill_id":question["skill_id"]})
+    assert reply.status_code==200,reply.get_json()
+    result=reply.get_json()
+    assert result["correct"] is True and result["handwriting_analysis"]["analysis_source"]=="verified_series_area_final_answers",result

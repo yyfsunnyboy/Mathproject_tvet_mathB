@@ -144,8 +144,17 @@ def _call_ai_handwriting_checker(payload: dict[str, object], ctx: HandwritingChe
     from core.handwriting_ai_check import is_math2_handwriting_component
 
     # A rescan replaces the previous ink even when question_uid is unchanged.
-    shared_context = "" if is_math2_handwriting_component(ctx.skill_id, ctx.component_id) else format_ai_context_for_prompt(ctx.question_uid)
+    parts = (ctx.answer_contract or {}).get("parts") or []
+    series_area = (str(ctx.problem_type_id or "").startswith("elective_a1_u01_")
+                   and [p.get("key") for p in parts] == ["a2", "a3", "an", "sum"])
+    shared_context = "" if series_area or is_math2_handwriting_component(ctx.skill_id, ctx.component_id) else format_ai_context_for_prompt(ctx.question_uid)
     checker_context = ctx.question_text
+    if series_area:
+        checker_context += ("\n【辨識要求】只抄錄本次筆跡，不參考先前對話。"
+                            "recognized_answer 使用 a2、a3、an、sum 四個欄位。"
+                            "抄錄各自最後明確寫出的值，S 或面積總和對應 sum。"
+                            "分數的分母及指數範圍必須完整保留，分辨 2^(n-1) 與 2^n-1。"
+                            "看不清或沒寫的欄位留空，不自行推算，不把中間計算當作末答。")
     if shared_context:
         checker_context = f"{checker_context}\n\n{shared_context}"
     return analyze(
