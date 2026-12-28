@@ -6,16 +6,23 @@ import re
 from core.checkers.math_input_normalization import latex_to_plain, parse_exact_number
 
 def check_ratio(student, expected, simplest=False):
-    def pair(v):
+    def parts(v):
         raw=latex_to_plain(v).strip().replace("：",":")
-        if raw.count(":")!=1:return None
-        a,b=(parse_exact_number(x.strip(),allow_repeating=False) for x in raw.split(":"))
-        if a is None or b is None or b==0:return None
-        if simplest and not all(re.fullmatch(r"[+-]?\d+", x.strip()) for x in raw.split(":")):return None
-        if simplest and gcd(abs(a.numerator),abs(b.numerator))!=1:return None
-        return a,b
-    a,b=pair(student),pair(expected)
-    return bool(a and b and a[0]*b[1]==a[1]*b[0])
+        terms=raw.split(":")
+        if len(terms) not in (2,3):return None
+        vals=tuple(parse_exact_number(x.strip(),allow_repeating=False) for x in terms)
+        if any(x is None for x in vals) or vals[-1]==0:return None
+        if simplest:
+            if not all(re.fullmatch(r"[+-]?\d+", x.strip()) for x in terms):return None
+            common=0
+            for v in vals:common=gcd(common,abs(v.numerator))
+            if common!=1:return None
+        return vals
+    a,b=parts(student),parts(expected)
+    if not a or not b or len(a)!=len(b):return False
+    if len(a)==3 and all(x>0 for x in b) and not all(x>0 for x in a):return False
+    return all(x*b[-1]==y*a[-1] for x,y in zip(a,b))
+
 
 def check_proportional_equation(student, expected):
     """Compare exact polynomials; allow inverse variables as denominators only.

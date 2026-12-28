@@ -1,0 +1,228 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3up_11_b01a",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-001",
+      "component_id": "kx115-wb-3up-1-1-section_basic-001-p01",
+      "skill_id": "jh_數學3上_ContinuousRatio",
+      "mastery_type": "junior_kx_wb_3up_11_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b01b",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-001",
+      "component_id": "kx115-wb-3up-1-1-section_basic-001-p02",
+      "skill_id": "jh_數學3上_ContinuousRatio",
+      "mastery_type": "junior_kx_wb_3up_11_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b02",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-002",
+      "component_id": "kx115-wb-3up-1-1-section_basic-002",
+      "skill_id": "jh_數學3上_ContinuousRatio",
+      "mastery_type": "junior_kx_wb_3up_11_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b03a",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-003",
+      "component_id": "kx115-wb-3up-1-1-section_basic-003-p01",
+      "skill_id": "jh_數學3上_ContinuousProportionAndApplication",
+      "mastery_type": "junior_kx_wb_3up_11_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b03b",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-003",
+      "component_id": "kx115-wb-3up-1-1-section_basic-003-p02",
+      "skill_id": "jh_數學3上_ContinuousProportionAndApplication",
+      "mastery_type": "junior_kx_wb_3up_11_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b03c",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-003",
+      "component_id": "kx115-wb-3up-1-1-section_basic-003-p03",
+      "skill_id": "jh_數學3上_ContinuousProportionAndApplication",
+      "mastery_type": "junior_kx_wb_3up_11_b03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b04",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-004",
+      "component_id": "kx115-wb-3up-1-1-section_basic-004",
+      "skill_id": "jh_數學3上_ContinuousProportionAndApplication",
+      "mastery_type": "junior_kx_wb_3up_11_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_b05",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_basic-005",
+      "component_id": "kx115-wb-3up-1-1-section_basic-005",
+      "skill_id": "jh_數學3上_ContinuousProportionAndApplication",
+      "mastery_type": "junior_kx_wb_3up_11_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_11_m01",
+      "source_anchor_id": "kx115-wb-3up-1-1-section_mastery-001",
+      "component_id": "kx115-wb-3up-1-1-section_mastery-001",
+      "skill_id": "jh_數學3上_ContinuousProportionAndApplication",
+      "mastery_type": "junior_kx_wb_3up_11_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_c01",
+      "source_anchor_id": "kx115-wb-3up-1-C-concept_check-001",
+      "component_id": "kx115-wb-3up-1-C-concept_check-001",
+      "skill_id": "jh_數學3上_ContinuousRatio",
+      "mastery_type": "junior_kx_wb_3up_ch1_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_c02",
+      "source_anchor_id": "kx115-wb-3up-1-C-concept_check-002",
+      "component_id": "kx115-wb-3up-1-C-concept_check-002",
+      "skill_id": "jh_數學3上_ContinuousRatio",
+      "mastery_type": "junior_kx_wb_3up_ch1_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_u01",
+      "source_anchor_id": "kx115-wb-3up-1-C-concept_understanding-001",
+      "component_id": "kx115-wb-3up-1-C-concept_understanding-001",
+      "skill_id": "jh_數學3上_ContinuousRatio",
+      "mastery_type": "junior_kx_wb_3up_ch1_u01"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-3up-1-C-concept_check-001",
+      "kx115-wb-3up-1-C-concept_check-002",
+      "kx115-wb-3up-1-C-concept_check-003",
+      "kx115-wb-3up-1-C-concept_check-004",
+      "kx115-wb-3up-1-C-concept_check-005",
+      "kx115-wb-3up-1-C-concept_understanding-001",
+      "kx115-wb-3up-1-C-concept_understanding-002",
+      "kx115-wb-3up-1-C-concept_understanding-003",
+      "kx115-wb-3up-1-C-concept_understanding-004",
+      "kx115-wb-3up-1-C-concept_understanding-005",
+      "kx115-wb-3up-1-C-computation-001",
+      "kx115-wb-3up-1-C-computation-002",
+      "kx115-wb-3up-1-C-computation-003",
+      "kx115-wb-3up-1-C-computation-004",
+      "kx115-wb-3up-1-C-computation-005",
+      "kx115-wb-3up-1-C-computation-006",
+      "kx115-wb-3up-1-C-exam_variant-001",
+      "kx115-wb-3up-1-C-literacy-001",
+      "kx115-wb-3up-1-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_c01",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_check-001",
+        "component_id": "kx115-wb-3up-1-C-concept_check-001",
+        "skill_id": "jh_數學3上_ContinuousRatio"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_c02",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_check-002",
+        "component_id": "kx115-wb-3up-1-C-concept_check-002",
+        "skill_id": "jh_數學3上_ContinuousRatio"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_c03",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_check-003",
+        "component_id": "kx115-wb-3up-1-C-concept_check-003",
+        "skill_id": "jh_數學3上_ApplicationOfParallelLinesProportionalSegmentsProperty"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_c04",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_check-004",
+        "component_id": "kx115-wb-3up-1-C-concept_check-004",
+        "skill_id": "jh_數學3上_ScalingFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_c05",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_check-005",
+        "component_id": "kx115-wb-3up-1-C-concept_check-005",
+        "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_u01",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_understanding-001",
+        "component_id": "kx115-wb-3up-1-C-concept_understanding-001",
+        "skill_id": "jh_數學3上_ContinuousRatio"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_u02",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_understanding-002",
+        "component_id": "kx115-wb-3up-1-C-concept_understanding-002",
+        "skill_id": "jh_數學3上_SimilarPolygons"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_u03",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_understanding-003",
+        "component_id": "kx115-wb-3up-1-C-concept_understanding-003",
+        "skill_id": "jh_數學3上_TriangleSimilarityProperties"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_u04",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_understanding-004",
+        "component_id": "kx115-wb-3up-1-C-concept_understanding-004",
+        "skill_id": "jh_數學3上_SimilarPolygons"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_u05",
+        "source_anchor_id": "kx115-wb-3up-1-C-concept_understanding-005",
+        "component_id": "kx115-wb-3up-1-C-concept_understanding-005",
+        "skill_id": "jh_數學3上_TriangleSimilarityProperties"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_k01",
+        "source_anchor_id": "kx115-wb-3up-1-C-computation-001",
+        "component_id": "kx115-wb-3up-1-C-computation-001",
+        "skill_id": "jh_數學3上_ScalingFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_k02",
+        "source_anchor_id": "kx115-wb-3up-1-C-computation-002",
+        "component_id": "kx115-wb-3up-1-C-computation-002",
+        "skill_id": "jh_數學3上_ParallelLinesProportionalSegmentsProperty"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_k03",
+        "source_anchor_id": "kx115-wb-3up-1-C-computation-003",
+        "component_id": "kx115-wb-3up-1-C-computation-003",
+        "skill_id": "jh_數學3上_SimpleMeasurement"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_k04",
+        "source_anchor_id": "kx115-wb-3up-1-C-computation-004",
+        "component_id": "kx115-wb-3up-1-C-computation-004",
+        "skill_id": "jh_數學3上_TriangleSimilarityProperties"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_k05",
+        "source_anchor_id": "kx115-wb-3up-1-C-computation-005",
+        "component_id": "kx115-wb-3up-1-C-computation-005",
+        "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_k06",
+        "source_anchor_id": "kx115-wb-3up-1-C-computation-006",
+        "component_id": "kx115-wb-3up-1-C-computation-006",
+        "skill_id": "jh_數學3上_SimilarRightTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_e01",
+        "source_anchor_id": "kx115-wb-3up-1-C-exam_variant-001",
+        "component_id": "kx115-wb-3up-1-C-exam_variant-001",
+        "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_l01",
+        "source_anchor_id": "kx115-wb-3up-1-C-literacy-001",
+        "component_id": "kx115-wb-3up-1-C-literacy-001",
+        "skill_id": "jh_數學3上_ScalingFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch1_l02",
+        "source_anchor_id": "kx115-wb-3up-1-C-literacy-002",
+        "component_id": "kx115-wb-3up-1-C-literacy-002",
+        "skill_id": "jh_數學3上_SimpleMeasurement"
+      }
+    ]
+  }
+}

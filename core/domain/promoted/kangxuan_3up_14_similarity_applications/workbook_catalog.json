@@ -1,0 +1,117 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3up_14_b01",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-001",
+      "component_id": "kx115-wb-3up-1-4-section_basic-001",
+      "skill_id": "jh_數學3上_SimpleMeasurement",
+      "mastery_type": "junior_kx_wb_3up_14_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b02",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-002",
+      "component_id": "kx115-wb-3up-1-4-section_basic-002",
+      "skill_id": "jh_數學3上_SimpleMeasurement",
+      "mastery_type": "junior_kx_wb_3up_14_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b03",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-003",
+      "component_id": "kx115-wb-3up-1-4-section_basic-003",
+      "skill_id": "jh_數學3上_SimpleMeasurement",
+      "mastery_type": "junior_kx_wb_3up_14_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b04",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-004",
+      "component_id": "kx115-wb-3up-1-4-section_basic-004",
+      "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles",
+      "mastery_type": "junior_kx_wb_3up_14_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b05",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-005",
+      "component_id": "kx115-wb-3up-1-4-section_basic-005",
+      "skill_id": "jh_數學3上_SimilarRightTriangles",
+      "mastery_type": "junior_kx_wb_3up_14_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b06",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-006",
+      "component_id": "kx115-wb-3up-1-4-section_basic-006",
+      "skill_id": "jh_數學3上_SimilarRightTriangles",
+      "mastery_type": "junior_kx_wb_3up_14_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b07",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-007",
+      "component_id": "kx115-wb-3up-1-4-section_basic-007",
+      "skill_id": "jh_數學3上_SimilarRightTriangles",
+      "mastery_type": "junior_kx_wb_3up_14_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_b08",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_basic-008",
+      "component_id": "kx115-wb-3up-1-4-section_basic-008",
+      "skill_id": "jh_數學3上_SimilarRightTriangles",
+      "mastery_type": "junior_kx_wb_3up_14_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_m01",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_mastery-001",
+      "component_id": "kx115-wb-3up-1-4-section_mastery-001",
+      "skill_id": "jh_數學3上_SimpleMeasurement",
+      "mastery_type": "junior_kx_wb_3up_14_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_14_m02",
+      "source_anchor_id": "kx115-wb-3up-1-4-section_mastery-002",
+      "component_id": "kx115-wb-3up-1-4-section_mastery-002",
+      "skill_id": "jh_數學3上_SimilarRightTriangles",
+      "mastery_type": "junior_kx_wb_3up_14_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_c05",
+      "source_anchor_id": "kx115-wb-3up-1-C-concept_check-005",
+      "component_id": "kx115-wb-3up-1-C-concept_check-005",
+      "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles",
+      "mastery_type": "junior_kx_wb_3up_ch1_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_k03",
+      "source_anchor_id": "kx115-wb-3up-1-C-computation-003",
+      "component_id": "kx115-wb-3up-1-C-computation-003",
+      "skill_id": "jh_數學3上_SimpleMeasurement",
+      "mastery_type": "junior_kx_wb_3up_ch1_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_k05",
+      "source_anchor_id": "kx115-wb-3up-1-C-computation-005",
+      "component_id": "kx115-wb-3up-1-C-computation-005",
+      "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles",
+      "mastery_type": "junior_kx_wb_3up_ch1_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_k06",
+      "source_anchor_id": "kx115-wb-3up-1-C-computation-006",
+      "component_id": "kx115-wb-3up-1-C-computation-006",
+      "skill_id": "jh_數學3上_SimilarRightTriangles",
+      "mastery_type": "junior_kx_wb_3up_ch1_k06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_e01",
+      "source_anchor_id": "kx115-wb-3up-1-C-exam_variant-001",
+      "component_id": "kx115-wb-3up-1-C-exam_variant-001",
+      "skill_id": "jh_數學3上_AreaAndSideLengthOfSimilarTriangles",
+      "mastery_type": "junior_kx_wb_3up_ch1_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_l02",
+      "source_anchor_id": "kx115-wb-3up-1-C-literacy-002",
+      "component_id": "kx115-wb-3up-1-C-literacy-002",
+      "skill_id": "jh_數學3上_SimpleMeasurement",
+      "mastery_type": "junior_kx_wb_3up_ch1_l02"
+    }
+  ]
+}

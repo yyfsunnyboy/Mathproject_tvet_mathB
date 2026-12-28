@@ -1,0 +1,75 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3up_12_b01",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-001",
+      "component_id": "kx115-wb-3up-1-2-section_basic-001",
+      "skill_id": "jh_數學3上_ParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_b02",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-002",
+      "component_id": "kx115-wb-3up-1-2-section_basic-002",
+      "skill_id": "jh_數學3上_ParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_b03",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-003",
+      "component_id": "kx115-wb-3up-1-2-section_basic-003",
+      "skill_id": "jh_數學3上_ParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_b04",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-004",
+      "component_id": "kx115-wb-3up-1-2-section_basic-004",
+      "skill_id": "jh_數學3上_ApplicationOfParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_b05",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-005",
+      "component_id": "kx115-wb-3up-1-2-section_basic-005",
+      "skill_id": "jh_數學3上_ApplicationOfParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_b06",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-006",
+      "component_id": "kx115-wb-3up-1-2-section_basic-006",
+      "skill_id": "jh_數學3上_ParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_b07",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_basic-007",
+      "component_id": "kx115-wb-3up-1-2-section_basic-007",
+      "skill_id": "jh_數學3上_ApplicationOfParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_12_m01",
+      "source_anchor_id": "kx115-wb-3up-1-2-section_mastery-001",
+      "component_id": "kx115-wb-3up-1-2-section_mastery-001",
+      "skill_id": "jh_數學3上_ApplicationOfParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_12_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_c03",
+      "source_anchor_id": "kx115-wb-3up-1-C-concept_check-003",
+      "component_id": "kx115-wb-3up-1-C-concept_check-003",
+      "skill_id": "jh_數學3上_ApplicationOfParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_ch1_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch1_k02",
+      "source_anchor_id": "kx115-wb-3up-1-C-computation-002",
+      "component_id": "kx115-wb-3up-1-C-computation-002",
+      "skill_id": "jh_數學3上_ParallelLinesProportionalSegmentsProperty",
+      "mastery_type": "junior_kx_wb_3up_ch1_k02"
+    }
+  ]
+}
