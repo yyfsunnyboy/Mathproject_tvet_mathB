@@ -1,0 +1,124 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3up_22_b01",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-001",
+      "component_id": "kx115-wb-3up-2-2-section_basic-001",
+      "skill_id": "jh_數學3上_RelationshipBetweenCentralAngleAndArc",
+      "mastery_type": "junior_kx_wb_3up_22_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b02",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-002",
+      "component_id": "kx115-wb-3up-2-2-section_basic-002",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b03",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-003",
+      "component_id": "kx115-wb-3up-2-2-section_basic-003",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b04",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-004",
+      "component_id": "kx115-wb-3up-2-2-section_basic-004",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b05",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-005",
+      "component_id": "kx115-wb-3up-2-2-section_basic-005",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b06",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-006",
+      "component_id": "kx115-wb-3up-2-2-section_basic-006",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b07",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-007",
+      "component_id": "kx115-wb-3up-2-2-section_basic-007",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_b08",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_basic-008",
+      "component_id": "kx115-wb-3up-2-2-section_basic-008",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_m01",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_mastery-001",
+      "component_id": "kx115-wb-3up-2-2-section_mastery-001",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_22_m02",
+      "source_anchor_id": "kx115-wb-3up-2-2-section_mastery-002",
+      "component_id": "kx115-wb-3up-2-2-section_mastery-002",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_22_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_c06",
+      "source_anchor_id": "kx115-wb-3up-2-C-concept_check-006",
+      "component_id": "kx115-wb-3up-2-C-concept_check-006",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_ch2_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_c07",
+      "source_anchor_id": "kx115-wb-3up-2-C-concept_check-007",
+      "component_id": "kx115-wb-3up-2-C-concept_check-007",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_ch2_c07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_c08",
+      "source_anchor_id": "kx115-wb-3up-2-C-concept_check-008",
+      "component_id": "kx115-wb-3up-2-C-concept_check-008",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_ch2_c08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_c10",
+      "source_anchor_id": "kx115-wb-3up-2-C-concept_check-010",
+      "component_id": "kx115-wb-3up-2-C-concept_check-010",
+      "skill_id": "jh_數學3上_RelationshipBetweenCentralAngleAndArc",
+      "mastery_type": "junior_kx_wb_3up_ch2_c10"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_u05",
+      "source_anchor_id": "kx115-wb-3up-2-C-concept_understanding-005",
+      "component_id": "kx115-wb-3up-2-C-concept_understanding-005",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_ch2_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_k04",
+      "source_anchor_id": "kx115-wb-3up-2-C-computation-004",
+      "component_id": "kx115-wb-3up-2-C-computation-004",
+      "skill_id": "jh_數學3上_InscribedAngleParallelChordsAndCyclicQuadrilateral",
+      "mastery_type": "junior_kx_wb_3up_ch2_k04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch2_k07",
+      "source_anchor_id": "kx115-wb-3up-2-C-computation-007",
+      "component_id": "kx115-wb-3up-2-C-computation-007",
+      "skill_id": "jh_數學3上_RelationshipBetweenCentralAngleAndArc",
+      "mastery_type": "junior_kx_wb_3up_ch2_k07"
+    }
+  ]
+}
