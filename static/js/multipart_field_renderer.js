@@ -272,31 +272,32 @@
     function createWorkbookChartControl(part,index) {
         const spec=part.canvas.junior_workbook_chart;
         const labels=spec.labels.map(String), top=Number(spec.ymax), kind=spec.kind;
-        if(labels.length<2||labels.length>10||!Number.isInteger(top)||top<1||top>30||!["histogram","polygon"].includes(kind))throw new Error("Invalid workbook chart");
+        const percent=spec.percent_mode===true, tick=percent?Number(spec.tick_step):1;
+        if(labels.length<2||labels.length>10||!Number.isInteger(top)||top<1||top>(percent?100:30)||!["histogram","polygon"].includes(kind)|| (percent&&(kind!=="polygon"||!Number.isInteger(tick)||tick<5||tick>20||top%tick!==0)))throw new Error("Invalid workbook chart");
         const key=String(part.key||part.field_key||("part_"+(index+1)));
         const wrapper=document.createElement("div");wrapper.className="multi-part-canvas-wrap junior-workbook-chart";
         wrapper.style.cssText="width:100%;max-width:420px;margin:auto;display:flex;flex-direction:column;gap:8px;";
         const hidden=document.createElement("input");hidden.type="hidden";hidden.id="multi-part-input-"+key;hidden.className="multi-part-input";
         hidden.dataset.fieldKey=key;hidden.dataset.partIndex=String(index);hidden.dataset.answerOrder=String(part.answer_order??index);
-        const NS="http://www.w3.org/2000/svg", W=340,H=292,l=34,r=332,t=28,b=246,slot=(r-l)/labels.length;
-        const X=i=>l+(i+.5)*slot,Y=v=>b-(b-t)*v/top;
+        const NS="http://www.w3.org/2000/svg", W=340,H=292,l=percent?42:34,r=percent?320:332,t=28,b=246,slot=(r-l)/labels.length;
+        const X=i=>percent?l+i*(r-l)/(labels.length-1):l+(i+.5)*slot,Y=v=>b-(b-t)*v/top;
         const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.setAttribute("role","img");
         svg.setAttribute("aria-label",(kind==="histogram"?"直方圖":"次數分配折線圖")+"作圖區");
         svg.style.cssText="display:block;width:100%;touch-action:manipulation;background:white;border:1px solid #cbd5e1;border-radius:8px";
         const add=(tag,attrs,parent=svg)=>{const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));parent.appendChild(e);return e;};
         function txt(x,y,str,anchor="middle",size=12,parent=svg){const e=add("text",{x,y,"font-size":size,"text-anchor":anchor,fill:"#334155"},parent);e.textContent=String(str);return e;}
         txt(l,14,spec.ylabel||"人數","start",12);
-        for(let v=0;v<=top;v++){add("line",{x1:l,x2:r,y1:Y(v),y2:Y(v),stroke:v===0?"#334155":"#d9e4eb","stroke-width":v===0?1.7:.6});if(v===0||v===top||top<=12||v%2===0)txt(l-5,Y(v)+4,v,"end",11);}
+        for(let v=0;v<=top;v+=tick){add("line",{x1:l,x2:r,y1:Y(v),y2:Y(v),stroke:v===0?"#334155":"#d9e4eb","stroke-width":v===0?1.7:.6});if(percent||v===0||v===top||top<=12||v%2===0)txt(l-5,Y(v)+4,v,"end",11);}
         add("line",{x1:l,x2:l,y1:t,y2:b,stroke:"#334155","stroke-width":1.7});
-        labels.forEach((lab,i)=>{add("line",{x1:l+i*slot,x2:l+i*slot,y1:t,y2:b,stroke:"#d9e4eb","stroke-width":.6});txt(X(i),b+16,lab);});
+        labels.forEach((lab,i)=>{add("line",{x1:percent?X(i):l+i*slot,x2:percent?X(i):l+i*slot,y1:t,y2:b,stroke:"#d9e4eb","stroke-width":.6});txt(X(i),b+16,lab);});
         txt((l+r)/2,H-5,spec.xlabel||"組別");
         const layer=add("g",{"aria-hidden":"true","pointer-events":"none"}),inputs=[],values=labels.map(()=>null);
         const guide=document.createElement("div");guide.style.cssText="font-size:14px;color:#334155";
-        guide.textContent="點選各組高度，或在下方直接填入次數。";
+        guide.textContent=percent?"點選各點高度，或在下方直接填入百分比整數。":"點選各組高度，或在下方直接填入次數。";
         const cells=document.createElement("div");cells.style.cssText="display:grid;grid-template-columns:repeat("+labels.length+",minmax(0,1fr));gap:3px;";
         labels.forEach((lab,i)=>{const box=document.createElement("label");box.style.cssText="display:flex;flex-direction:column;text-align:center;font-size:13px;min-width:0;gap:3px;";box.textContent=lab;
             const e=document.createElement("input");e.type="number";e.min="0";e.max=String(top);e.step="1";e.inputMode="numeric";e.placeholder="?";e.style.cssText="min-width:0;width:100%;height:38px;text-align:center;font-size:16px;";
-            e.setAttribute("aria-label",lab+"次數");e.dataset.chartIndex=String(i);inputs.push(e);box.append(e);cells.append(box);
+            e.setAttribute("aria-label",lab+(percent?"百分比":"次數"));e.dataset.chartIndex=String(i);inputs.push(e);box.append(e);cells.append(box);
             e.addEventListener("input",()=>{if(hidden.disabled)return;const n=e.value===""?null:Number(e.value);values[i]=Number.isInteger(n)&&n>=0&&n<=top?n:null;draw();});
         });
         const status=document.createElement("small");status.setAttribute("aria-live","polite");status.style.cssText="color:#334155;text-align:center;";
@@ -308,7 +309,7 @@
             hidden.dispatchEvent(new Event("input",{bubbles:true}));hidden.dispatchEvent(new Event("change",{bubbles:true}));
         }
         svg.addEventListener("click",ev=>{if(hidden.disabled)return;const rect=svg.getBoundingClientRect(),px=(ev.clientX-rect.left)*W/rect.width,py=(ev.clientY-rect.top)*H/rect.height;
-            if(px<l||px>=r||py<t-3||py>b+3)return;const i=Math.floor((px-l)/slot),v=Math.min(top,Math.max(0,Math.round((b-py)*top/(b-t))));values[i]=v;inputs[i].value=String(v);draw();});
+            if(px<l-(percent?8:0)||px>(percent?r+8:r-0.001)||py<t-3||py>b+3)return;const i=percent?Math.min(labels.length-1,Math.max(0,Math.round((px-l)*(labels.length-1)/(r-l)))):Math.floor((px-l)/slot),v=Math.min(top,Math.max(0,Math.round((b-py)*top/(b-t))));values[i]=v;inputs[i].value=String(v);draw();});
         const clear=document.createElement("button");clear.type="button";clear.className="multi-part-canvas-clear";clear.textContent="清除重畫";clear.addEventListener("click",()=>{if(hidden.disabled)return;values.fill(null);inputs.forEach(e=>e.value="");draw();});
         wrapper.append(guide,svg,cells,status,clear,hidden);draw();return wrapper;
     }
