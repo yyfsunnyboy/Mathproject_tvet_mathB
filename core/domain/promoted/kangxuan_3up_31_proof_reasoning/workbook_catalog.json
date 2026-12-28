@@ -1,0 +1,298 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3up_31_b01",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-001",
+      "component_id": "kx115-wb-3up-3-1-section_basic-001",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b02a",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-002",
+      "component_id": "kx115-wb-3up-3-1-section_basic-002-p01",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b02b",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-002",
+      "component_id": "kx115-wb-3up-3-1-section_basic-002-p02",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b03",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-003",
+      "component_id": "kx115-wb-3up-3-1-section_basic-003",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b04a",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-004",
+      "component_id": "kx115-wb-3up-3-1-section_basic-004-p01",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b04b",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-004",
+      "component_id": "kx115-wb-3up-3-1-section_basic-004-p02",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b05a",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-005",
+      "component_id": "kx115-wb-3up-3-1-section_basic-005-p01",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b05b",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-005",
+      "component_id": "kx115-wb-3up-3-1-section_basic-005-p02",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b06",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-006",
+      "component_id": "kx115-wb-3up-3-1-section_basic-006",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b07",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-007",
+      "component_id": "kx115-wb-3up-3-1-section_basic-007",
+      "skill_id": "jh_數學3上_AlgebraicProof",
+      "mastery_type": "junior_kx_wb_3up_31_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_b08",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_basic-008",
+      "component_id": "kx115-wb-3up-3-1-section_basic-008",
+      "skill_id": "jh_數學3上_AlgebraicProof",
+      "mastery_type": "junior_kx_wb_3up_31_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_m01a",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_mastery-001",
+      "component_id": "kx115-wb-3up-3-1-section_mastery-001-p01",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_m01b",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_mastery-001",
+      "component_id": "kx115-wb-3up-3-1-section_mastery-001-p02",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_31_m02",
+      "source_anchor_id": "kx115-wb-3up-3-1-section_mastery-002",
+      "component_id": "kx115-wb-3up-3-1-section_mastery-002",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_31_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch3_c01",
+      "source_anchor_id": "kx115-wb-3up-3-C-concept_check-001",
+      "component_id": "kx115-wb-3up-3-C-concept_check-001",
+      "skill_id": "jh_數學3上_AlgebraicProof",
+      "mastery_type": "junior_kx_wb_3up_ch3_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch3_c02",
+      "source_anchor_id": "kx115-wb-3up-3-C-concept_check-002",
+      "component_id": "kx115-wb-3up-3-C-concept_check-002",
+      "skill_id": "jh_數學3上_AlgebraicProof",
+      "mastery_type": "junior_kx_wb_3up_ch3_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch3_c03",
+      "source_anchor_id": "kx115-wb-3up-3-C-concept_check-003",
+      "component_id": "kx115-wb-3up-3-C-concept_check-003",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_ch3_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3up_ch3_k06",
+      "source_anchor_id": "kx115-wb-3up-3-C-computation-006",
+      "component_id": "kx115-wb-3up-3-C-computation-006",
+      "skill_id": "jh_數學3上_GeometricProof",
+      "mastery_type": "junior_kx_wb_3up_ch3_k06"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-3up-3-C-concept_check-001",
+      "kx115-wb-3up-3-C-concept_check-002",
+      "kx115-wb-3up-3-C-concept_check-003",
+      "kx115-wb-3up-3-C-concept_check-004",
+      "kx115-wb-3up-3-C-concept_check-005",
+      "kx115-wb-3up-3-C-concept_check-006",
+      "kx115-wb-3up-3-C-concept_check-007",
+      "kx115-wb-3up-3-C-concept_check-008",
+      "kx115-wb-3up-3-C-concept_understanding-001",
+      "kx115-wb-3up-3-C-concept_understanding-002",
+      "kx115-wb-3up-3-C-concept_understanding-003",
+      "kx115-wb-3up-3-C-concept_understanding-004",
+      "kx115-wb-3up-3-C-concept_understanding-005",
+      "kx115-wb-3up-3-C-computation-001",
+      "kx115-wb-3up-3-C-computation-002",
+      "kx115-wb-3up-3-C-computation-003",
+      "kx115-wb-3up-3-C-computation-004",
+      "kx115-wb-3up-3-C-computation-005",
+      "kx115-wb-3up-3-C-computation-006",
+      "kx115-wb-3up-3-C-exam_variant-001",
+      "kx115-wb-3up-3-C-literacy-001",
+      "kx115-wb-3up-3-C-literacy-002",
+      "kx115-wb-3up-3-C-literacy-003"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c01",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-001",
+        "component_id": "kx115-wb-3up-3-C-concept_check-001",
+        "skill_id": "jh_數學3上_AlgebraicProof"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c02",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-002",
+        "component_id": "kx115-wb-3up-3-C-concept_check-002",
+        "skill_id": "jh_數學3上_AlgebraicProof"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c03",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-003",
+        "component_id": "kx115-wb-3up-3-C-concept_check-003",
+        "skill_id": "jh_數學3上_GeometricProof"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c04",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-004",
+        "component_id": "kx115-wb-3up-3-C-concept_check-004",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c05",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-005",
+        "component_id": "kx115-wb-3up-3-C-concept_check-005",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c06",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-006",
+        "component_id": "kx115-wb-3up-3-C-concept_check-006",
+        "skill_id": "jh_數學3上_IncenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c07",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-007",
+        "component_id": "kx115-wb-3up-3-C-concept_check-007",
+        "skill_id": "jh_數學3上_CentroidOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_c08",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_check-008",
+        "component_id": "kx115-wb-3up-3-C-concept_check-008",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_u01",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_understanding-001",
+        "component_id": "kx115-wb-3up-3-C-concept_understanding-001",
+        "skill_id": "jh_數學3上_CentroidOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_u02",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_understanding-002",
+        "component_id": "kx115-wb-3up-3-C-concept_understanding-002",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_u03",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_understanding-003",
+        "component_id": "kx115-wb-3up-3-C-concept_understanding-003",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_u04",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_understanding-004",
+        "component_id": "kx115-wb-3up-3-C-concept_understanding-004",
+        "skill_id": "jh_數學3上_CentroidOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_u05",
+        "source_anchor_id": "kx115-wb-3up-3-C-concept_understanding-005",
+        "component_id": "kx115-wb-3up-3-C-concept_understanding-005",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_k01",
+        "source_anchor_id": "kx115-wb-3up-3-C-computation-001",
+        "component_id": "kx115-wb-3up-3-C-computation-001",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_k02",
+        "source_anchor_id": "kx115-wb-3up-3-C-computation-002",
+        "component_id": "kx115-wb-3up-3-C-computation-002",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_k03",
+        "source_anchor_id": "kx115-wb-3up-3-C-computation-003",
+        "component_id": "kx115-wb-3up-3-C-computation-003",
+        "skill_id": "jh_數學3上_CentroidOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_k04",
+        "source_anchor_id": "kx115-wb-3up-3-C-computation-004",
+        "component_id": "kx115-wb-3up-3-C-computation-004",
+        "skill_id": "jh_數學3上_CentroidOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_k05",
+        "source_anchor_id": "kx115-wb-3up-3-C-computation-005",
+        "component_id": "kx115-wb-3up-3-C-computation-005",
+        "skill_id": "jh_數學3上_IncenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_k06",
+        "source_anchor_id": "kx115-wb-3up-3-C-computation-006",
+        "component_id": "kx115-wb-3up-3-C-computation-006",
+        "skill_id": "jh_數學3上_GeometricProof"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_e01",
+        "source_anchor_id": "kx115-wb-3up-3-C-exam_variant-001",
+        "component_id": "kx115-wb-3up-3-C-exam_variant-001",
+        "skill_id": "jh_數學3上_CentroidOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_l01",
+        "source_anchor_id": "kx115-wb-3up-3-C-literacy-001",
+        "component_id": "kx115-wb-3up-3-C-literacy-001",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_l02",
+        "source_anchor_id": "kx115-wb-3up-3-C-literacy-002",
+        "component_id": "kx115-wb-3up-3-C-literacy-002",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      },
+      {
+        "operation_id": "junior_kx_wb_3up_ch3_l03",
+        "source_anchor_id": "kx115-wb-3up-3-C-literacy-003",
+        "component_id": "kx115-wb-3up-3-C-literacy-003",
+        "skill_id": "jh_數學3上_CircumcenterOfTriangle"
+      }
+    ]
+  }
+}
