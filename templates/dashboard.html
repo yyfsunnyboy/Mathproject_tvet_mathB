@@ -831,11 +831,6 @@
             {% endif %}
         </div>
         {% endfor %}
-        {% if curriculum == 'junior_high' and chapter_self_practice_ready(curriculum, volume, chapter) %}
-        <div class="skill-section-group junior-chapter-assessment-footer">
-            <a class="btn-practice" href="{{ url_for('practice.chapter_self_practice', volume=volume, chapter=chapter) }}">本章自我評量{% if junior_workbook_chapter_ready(curriculum, volume, chapter) %}（習作）{% endif %}</a>
-        </div>
-        {% endif %}
         {% endif %}
         {% else %}
         <!-- 顯示所有 -->
