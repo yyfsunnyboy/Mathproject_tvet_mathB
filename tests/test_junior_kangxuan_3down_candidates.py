@@ -76,3 +76,24 @@ def test_quartile_rule_and_histogram_labels():
             for e in root.iter(NS+"g"):
                 if e.get("data-kind")=="boxplot":
                     assert 0<=Fraction(e.get("data-min"))<=Fraction(e.get("data-max"))<=100
+
+def test_cylinder_net_oblique_seam():
+    """Kangxuan accepts oblique-seam parallelogram lateral nets."""
+    import math
+    m=import_module("core.junior_kangxuan_3down_31_candidate")
+    observed=set()
+    for seed in range(1,101):
+        q=m.generate(13,seed)
+        model=m._chunk_a_instance(13,seed)["params"]
+        radius=model["radius"]
+        for i,p in enumerate(model["panels"]):
+            if p["shape"]!="parallelogram":
+                continue
+            a,b,c,d=p["poly"]
+            top=math.dist(a,b);bottom=math.dist(c,d)
+            valid=math.isclose(top,2*math.pi*radius) and math.isclose(bottom,2*math.pi*radius)
+            assert math.isclose(abs(p["circles"][0][1]-d[1]),radius)
+            assert math.isclose(abs(p["circles"][1][1]-a[1]),radius)
+            assert q["answer"][f"part_{i+1}"]==("\u5426" if valid else "\u662f")
+            observed.add(valid)
+    assert observed=={True,False}

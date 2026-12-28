@@ -614,8 +614,7 @@ def _chunk_a__op12(rng):
 def _chunk_a__op13(rng):
     r = rng.choice([2, 3, 4])
     pi = math.pi
-    nvalid = rng.choice([1, 2])
-    kinds = rng.sample(['ok_land', 'ok_port'], nvalid) + rng.sample(['wrong_edge', 'wrong_len', 'para'], 4 - nvalid)
+    kinds = [rng.choice(['ok_land', 'ok_port']), 'wrong_edge', 'wrong_len', rng.choice(['para_ok', 'para_wrong'])]
     rng.shuffle(kinds)
     hs = rng.sample([4, 6, 7, 8, 9], 4)
     panels = []
@@ -648,15 +647,15 @@ def _chunk_a__op13(rng):
         else:
             q = rng.choice([1, 2])
             u, v, s = (3 * q, 4 * q, 5 * q)
-            W = circ
+            cc = 2 * r if kind == 'para_ok' else 3 * r
+            W = cc * pi
             poly = [(0, v), (W, v), (W + u, 0), (u, 0)]
             circles = [(u + W / 2, -r), (W / 2, v + r)]
-            attached, shape = ((0, 2 * r), 'parallelogram')
-            cap = f'橫邊 {2 * r}π cm\u3000斜邊 {s} cm'
-        valid = shape == 'rect' and attached == (0, 2 * r)
+            attached, shape = ((0, cc), 'parallelogram')
+            cap = f'底邊 {cc}π cm\u3000斜邊 {s} cm'
+        valid = shape in ('rect', 'parallelogram') and attached == (0, 2 * r)
         panels.append({'kind': kind, 'shape': shape, 'poly': poly, 'circles': circles, 'r': r, 'attached': attached, 'caption': cap, 'valid': valid})
-    k = 5.0
-    PWD, PHT = (360, 228)
+    PWD, PHT = (360, 174)
     body = [_chunk_a__txt(190, 23, f'每個圓的半徑 r = {r} cm', 17, 'middle', '#111827', 'bold')]
     for i, p in enumerate(panels):
         px, py = (10, 40 + PHT * i)
@@ -665,7 +664,8 @@ def _chunk_a__op13(rng):
         allx = [x for x, _ in p['poly']] + [c[0] + s for c in p['circles'] for s in (-r, r)]
         ally = [y for _, y in p['poly']] + [c[1] + s for c in p['circles'] for s in (-r, r)]
         cx0, cy0 = ((min(allx) + max(allx)) / 2, (min(ally) + max(ally)) / 2)
-        mx, my = (px + PWD / 2, py + 100)
+        mx, my = (px + PWD / 2, py + 77)
+        k = min(10.0, 270 / max(1.0, max(allx) - min(allx)), 120 / max(1.0, max(ally) - min(ally)))
 
         def T(x, y):
             return (mx + k * (x - cx0), my + k * (y - cy0))
@@ -673,13 +673,13 @@ def _chunk_a__op13(rng):
         for cx, cy in p['circles']:
             ccx, ccy = T(cx, cy)
             body.append(f'<circle cx="{ccx:.1f}" cy="{ccy:.1f}" r="{k * r:.1f}" fill="#fde68a" fill-opacity="0.8" stroke="#1f2937" stroke-width="2.2"/>')
-        body.append(_chunk_a__txt(px + PWD / 2, py + 211, p['caption'], 17, 'middle', '#111827', 'normal'))
+        body.append(_chunk_a__txt(px + PWD / 2, py + 156, p['caption'], 17, 'middle', '#111827', 'normal'))
     svg = _chunk_a__svg(380, 40 + 4 * PHT, body, '圓柱展開圖選擇題')
     ans = {f'part_{i + 1}': _chunk_a_NO if p['valid'] else _chunk_a_YES for i, p in enumerate(panels)}
-    lines = [f'下面四張圖都是想要摺成底面半徑 {r} cm 的直圓柱的展開圖（兩個圓分別與側面的一邊相切）。', '判斷方式：側面展開後是長方形，與圓相接的那一邊長必須等於圓周長 2πr。', '請注意題目的問法是「不是」：回答「是」表示該圖不是圓柱的展開圖；回答「否」表示該圖是圓柱的展開圖。']
+    lines = [f'下列四圖中，每個圓的半徑為 {r} cm。依圖中標示的長度，判斷哪些不是圓柱的展開圖。', '請選是／否：回答「是」表示該圖不是圓柱的展開圖；回答「否」表示是展開圖。']
     for i in range(4):
-        lines.append(f"({i + 1}) 圖 {'ABCD'[i]} 不是圓柱的展開圖嗎？（請選：是／否）")
-    sol = [f'圓周長 = 2π × {r} = {2 * r}π（cm）。', '只有側面為長方形、且與兩圓相接的邊長等於圓周長者，才是圓柱的展開圖。']
+        lines.append(f"({i + 1}) 圖 {'ABCD'[i]} 不是圓柱的展開圖？")
+    sol = [f'圓周長 = 2π × {r} = {2 * r}π（cm）。', '側面為長方形或平行四邊形且兩個相對接邊長等於底圓周長，才是有效的圓柱展開圖。']
     return {'lines': lines, 'parts': [_chunk_a__part(f'part_{i}', 'yes_no') for i in range(1, 5)], 'answer': ans, 'solution': sol, 'svg': svg, 'params': {'radius': r, 'panels': panels}}
 _chunk_a__OPS = {'junior_kx_3down_31_src03': _chunk_a__op03, 'junior_kx_3down_31_src04': _chunk_a__op04, 'junior_kx_3down_31_src05': _chunk_a__op05, 'junior_kx_3down_31_src06': _chunk_a__op06, 'junior_kx_3down_31_src07': _chunk_a__op07, 'junior_kx_3down_31_src08': _chunk_a__op08, 'junior_kx_3down_31_src09': _chunk_a__op09, 'junior_kx_3down_31_src10': _chunk_a__op10, 'junior_kx_3down_31_src11': _chunk_a__op11, 'junior_kx_3down_31_src12': _chunk_a__op12, 'junior_kx_3down_31_src13': _chunk_a__op13}
 
