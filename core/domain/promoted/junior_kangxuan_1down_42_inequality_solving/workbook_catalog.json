@@ -1,0 +1,222 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_42_b01a",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-001",
+      "component_id": "kx115-wb-1down-4-2-section_basic-001-p01",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b01b",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-001",
+      "component_id": "kx115-wb-1down-4-2-section_basic-001-p02",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b01c",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-001",
+      "component_id": "kx115-wb-1down-4-2-section_basic-001-p03",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b01d",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-001",
+      "component_id": "kx115-wb-1down-4-2-section_basic-001-p04",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b02a",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-002",
+      "component_id": "kx115-wb-1down-4-2-section_basic-002-p01",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b02b",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-002",
+      "component_id": "kx115-wb-1down-4-2-section_basic-002-p02",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b02c",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-002",
+      "component_id": "kx115-wb-1down-4-2-section_basic-002-p03",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b02d",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-002",
+      "component_id": "kx115-wb-1down-4-2-section_basic-002-p04",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b02d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b02e",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-002",
+      "component_id": "kx115-wb-1down-4-2-section_basic-002-p05",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b02e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b02f",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-002",
+      "component_id": "kx115-wb-1down-4-2-section_basic-002-p06",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_b02f"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b03",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-003",
+      "component_id": "kx115-wb-1down-4-2-section_basic-003",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_42_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b04",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-004",
+      "component_id": "kx115-wb-1down-4-2-section_basic-004",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_42_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b05a",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-005",
+      "component_id": "kx115-wb-1down-4-2-section_basic-005-p01",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_42_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b05b",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-005",
+      "component_id": "kx115-wb-1down-4-2-section_basic-005-p02",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_42_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_b05c",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_basic-005",
+      "component_id": "kx115-wb-1down-4-2-section_basic-005-p03",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_42_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_m01",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_mastery-001",
+      "component_id": "kx115-wb-1down-4-2-section_mastery-001",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_42_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_42_m02",
+      "source_anchor_id": "kx115-wb-1down-4-2-section_mastery-002",
+      "component_id": "kx115-wb-1down-4-2-section_mastery-002",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_42_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_c04",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_check-004",
+      "component_id": "kx115-wb-1down-4-C-concept_check-004",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_c06",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_check-006",
+      "component_id": "kx115-wb-1down-4-C-concept_check-006",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_u03",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-003",
+      "component_id": "kx115-wb-1down-4-C-concept_understanding-003",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_u04",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-004",
+      "component_id": "kx115-wb-1down-4-C-concept_understanding-004",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k01c",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-001",
+      "component_id": "kx115-wb-1down-4-C-computation-001-p03",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_ch4_k01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k02a",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+      "component_id": "kx115-wb-1down-4-C-computation-002-p01",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_k02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k02b",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+      "component_id": "kx115-wb-1down-4-C-computation-002-p02",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_k02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k02c",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+      "component_id": "kx115-wb-1down-4-C-computation-002-p03",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_k02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k02d",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+      "component_id": "kx115-wb-1down-4-C-computation-002-p04",
+      "skill_id": "jh_數學1下_PropertiesOfInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_k02d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k03",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-003",
+      "component_id": "kx115-wb-1down-4-C-computation-003",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_ch4_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k04",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-004",
+      "component_id": "kx115-wb-1down-4-C-computation-004",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_ch4_k04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k05",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-005",
+      "component_id": "kx115-wb-1down-4-C-computation-005",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_ch4_k05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_e01",
+      "source_anchor_id": "kx115-wb-1down-4-C-exam_variant-001",
+      "component_id": "kx115-wb-1down-4-C-exam_variant-001",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_ch4_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_l02",
+      "source_anchor_id": "kx115-wb-1down-4-C-literacy-002",
+      "component_id": "kx115-wb-1down-4-C-literacy-002",
+      "skill_id": "jh_數學1下_WordProblems",
+      "mastery_type": "junior_kx_wb_1down_ch4_l02"
+    }
+  ]
+}

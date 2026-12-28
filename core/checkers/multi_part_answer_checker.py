@@ -148,6 +148,18 @@ def _check_drawing_part(student_answer: Any, part: dict[str, Any], context: dict
         if not isinstance(obj,dict):return False
         if "segments" in obj:return grade_exact_numberline(obj,spec)
         return grade_numberline_ink(obj.get("strokes"),spec)
+    # Workbook drawing uses explicit, exact semantic endpoints, never OCR.
+    if (str(context.get("skill_id") or "").startswith("jh_\u6578\u5b781\u4e0b_")
+            and str(context.get("problem_type_id") or "").startswith(("junior_kx_wb_1down_41_", "junior_kx_wb_1down_42_"))
+            and (part.get("expected_drawing_spec") or {}).get("drawing_type") == "junior_number_line"
+            and (part.get("canvas") or {}).get("precise_only") is True):
+        from core.checkers.junior_numberline_stroke_checker import grade_exact_numberline
+        import json
+        try:
+            obj = json.loads(student_answer) if isinstance(student_answer, str) else student_answer
+        except (ValueError, TypeError):
+            return False
+        return bool(isinstance(obj, dict) and "segments" in obj and grade_exact_numberline(obj, part["expected_drawing_spec"]))
     composite, strokes = _drawing_images(student_answer)
     # Exact scope: only the verified Kangxuan 1-down 2-2 line-graph part canvas.
     # Other curricular drawing graders retain their existing independent path.

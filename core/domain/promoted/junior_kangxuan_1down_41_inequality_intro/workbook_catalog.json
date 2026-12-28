@@ -1,0 +1,398 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_41_b01a",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-001",
+      "component_id": "kx115-wb-1down-4-1-section_basic-001-p01",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b01b",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-001",
+      "component_id": "kx115-wb-1down-4-1-section_basic-001-p02",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b01c",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-001",
+      "component_id": "kx115-wb-1down-4-1-section_basic-001-p03",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b01d",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-001",
+      "component_id": "kx115-wb-1down-4-1-section_basic-001-p04",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b02a",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-002",
+      "component_id": "kx115-wb-1down-4-1-section_basic-002-p01",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b02b",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-002",
+      "component_id": "kx115-wb-1down-4-1-section_basic-002-p02",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b03",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-003",
+      "component_id": "kx115-wb-1down-4-1-section_basic-003",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b04a",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-004",
+      "component_id": "kx115-wb-1down-4-1-section_basic-004-p01",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b04b",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-004",
+      "component_id": "kx115-wb-1down-4-1-section_basic-004-p02",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b04c",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-004",
+      "component_id": "kx115-wb-1down-4-1-section_basic-004-p03",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b04d",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-004",
+      "component_id": "kx115-wb-1down-4-1-section_basic-004-p04",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b04d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b04e",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-004",
+      "component_id": "kx115-wb-1down-4-1-section_basic-004-p05",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b04e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b05",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-005",
+      "component_id": "kx115-wb-1down-4-1-section_basic-005",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b06a",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-006",
+      "component_id": "kx115-wb-1down-4-1-section_basic-006-p01",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b06b",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-006",
+      "component_id": "kx115-wb-1down-4-1-section_basic-006-p02",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b06c",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-006",
+      "component_id": "kx115-wb-1down-4-1-section_basic-006-p03",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b06c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_b06d",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_basic-006",
+      "component_id": "kx115-wb-1down-4-1-section_basic-006-p04",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_b06d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_m01a",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-4-1-section_mastery-001-p01",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_m01b",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-4-1-section_mastery-001-p02",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_m02a",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-4-1-section_mastery-002-p01",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_m02b",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-4-1-section_mastery-002-p02",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_m02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_41_m02c",
+      "source_anchor_id": "kx115-wb-1down-4-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-4-1-section_mastery-002-p03",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_41_m02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_c01",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_check-001",
+      "component_id": "kx115-wb-1down-4-C-concept_check-001",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_c02",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_check-002",
+      "component_id": "kx115-wb-1down-4-C-concept_check-002",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_c03",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_check-003",
+      "component_id": "kx115-wb-1down-4-C-concept_check-003",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_c05",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_check-005",
+      "component_id": "kx115-wb-1down-4-C-concept_check-005",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_u01",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-001",
+      "component_id": "kx115-wb-1down-4-C-concept_understanding-001",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_u02",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-002",
+      "component_id": "kx115-wb-1down-4-C-concept_understanding-002",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_u05",
+      "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-005",
+      "component_id": "kx115-wb-1down-4-C-concept_understanding-005",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k01a",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-001",
+      "component_id": "kx115-wb-1down-4-C-computation-001-p01",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_k01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_k01b",
+      "source_anchor_id": "kx115-wb-1down-4-C-computation-001",
+      "component_id": "kx115-wb-1down-4-C-computation-001-p02",
+      "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_k01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch4_l01",
+      "source_anchor_id": "kx115-wb-1down-4-C-literacy-001",
+      "component_id": "kx115-wb-1down-4-C-literacy-001",
+      "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities",
+      "mastery_type": "junior_kx_wb_1down_ch4_l01"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1down-4-C-concept_check-001",
+      "kx115-wb-1down-4-C-concept_check-002",
+      "kx115-wb-1down-4-C-concept_check-003",
+      "kx115-wb-1down-4-C-concept_check-004",
+      "kx115-wb-1down-4-C-concept_check-005",
+      "kx115-wb-1down-4-C-concept_check-006",
+      "kx115-wb-1down-4-C-concept_understanding-001",
+      "kx115-wb-1down-4-C-concept_understanding-002",
+      "kx115-wb-1down-4-C-concept_understanding-003",
+      "kx115-wb-1down-4-C-concept_understanding-004",
+      "kx115-wb-1down-4-C-concept_understanding-005",
+      "kx115-wb-1down-4-C-computation-001",
+      "kx115-wb-1down-4-C-computation-002",
+      "kx115-wb-1down-4-C-computation-003",
+      "kx115-wb-1down-4-C-computation-004",
+      "kx115-wb-1down-4-C-computation-005",
+      "kx115-wb-1down-4-C-exam_variant-001",
+      "kx115-wb-1down-4-C-literacy-001",
+      "kx115-wb-1down-4-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_c01",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_check-001",
+        "component_id": "kx115-wb-1down-4-C-concept_check-001",
+        "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_c02",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_check-002",
+        "component_id": "kx115-wb-1down-4-C-concept_check-002",
+        "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_c03",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_check-003",
+        "component_id": "kx115-wb-1down-4-C-concept_check-003",
+        "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_c04",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_check-004",
+        "component_id": "kx115-wb-1down-4-C-concept_check-004",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_c05",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_check-005",
+        "component_id": "kx115-wb-1down-4-C-concept_check-005",
+        "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_c06",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_check-006",
+        "component_id": "kx115-wb-1down-4-C-concept_check-006",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_u01",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-001",
+        "component_id": "kx115-wb-1down-4-C-concept_understanding-001",
+        "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_u02",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-002",
+        "component_id": "kx115-wb-1down-4-C-concept_understanding-002",
+        "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_u03",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-003",
+        "component_id": "kx115-wb-1down-4-C-concept_understanding-003",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_u04",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-004",
+        "component_id": "kx115-wb-1down-4-C-concept_understanding-004",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_u05",
+        "source_anchor_id": "kx115-wb-1down-4-C-concept_understanding-005",
+        "component_id": "kx115-wb-1down-4-C-concept_understanding-005",
+        "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k01a",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-001",
+        "component_id": "kx115-wb-1down-4-C-computation-001-p01",
+        "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k01b",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-001",
+        "component_id": "kx115-wb-1down-4-C-computation-001-p02",
+        "skill_id": "jh_數學1下_SolutionsAndGraphicalRepresentationOfOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k01c",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-001",
+        "component_id": "kx115-wb-1down-4-C-computation-001-p03",
+        "skill_id": "jh_數學1下_WordProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k02a",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+        "component_id": "kx115-wb-1down-4-C-computation-002-p01",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k02b",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+        "component_id": "kx115-wb-1down-4-C-computation-002-p02",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k02c",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+        "component_id": "kx115-wb-1down-4-C-computation-002-p03",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k02d",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-002",
+        "component_id": "kx115-wb-1down-4-C-computation-002-p04",
+        "skill_id": "jh_數學1下_PropertiesOfInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k03",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-003",
+        "component_id": "kx115-wb-1down-4-C-computation-003",
+        "skill_id": "jh_數學1下_WordProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k04",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-004",
+        "component_id": "kx115-wb-1down-4-C-computation-004",
+        "skill_id": "jh_數學1下_WordProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_k05",
+        "source_anchor_id": "kx115-wb-1down-4-C-computation-005",
+        "component_id": "kx115-wb-1down-4-C-computation-005",
+        "skill_id": "jh_數學1下_WordProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_e01",
+        "source_anchor_id": "kx115-wb-1down-4-C-exam_variant-001",
+        "component_id": "kx115-wb-1down-4-C-exam_variant-001",
+        "skill_id": "jh_數學1下_WordProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_l01",
+        "source_anchor_id": "kx115-wb-1down-4-C-literacy-001",
+        "component_id": "kx115-wb-1down-4-C-literacy-001",
+        "skill_id": "jh_數學1下_IntroductionToOneVariableLinearInequalities"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch4_l02",
+        "source_anchor_id": "kx115-wb-1down-4-C-literacy-002",
+        "component_id": "kx115-wb-1down-4-C-literacy-002",
+        "skill_id": "jh_數學1下_WordProblems"
+      }
+    ]
+  }
+}

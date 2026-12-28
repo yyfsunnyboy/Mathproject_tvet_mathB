@@ -384,6 +384,25 @@
                 ctx.stroke();
             }
         }
+        if (spec.junior_workbook_read_numberline) {
+            const segment = spec.junior_workbook_read_numberline;
+            const lo = Number(segment.lower), hi = Number(segment.upper);
+            if (Number.isFinite(lo) && Number.isFinite(hi) && hi > lo) {
+                ctx.strokeStyle = '#1d4ed8';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                ctx.moveTo(mapX(lo), middle);
+                ctx.lineTo(mapX(hi), middle);
+                ctx.stroke();
+                for (const [value, closed] of [[lo, segment.lower_closed], [hi, segment.upper_closed]]) {
+                    ctx.beginPath();
+                    ctx.arc(mapX(value), middle, 5.0, 0, Math.PI * 2);
+                    ctx.fillStyle = closed ? '#1d4ed8' : '#fff';
+                    ctx.fill();
+                    ctx.stroke();
+                }
+            }
+        }
         const labelStep = spec.kangxuan_12_movement_axis ? Math.max(1,Math.ceil(23*span/(width-30))) : 1;
         const endpoints = frog ? (spec.points || []).filter(point => /^[AB]$/.test(point.label)).map(point => Number(point.x)) : [];
         let previousTick = -Infinity;
