@@ -243,6 +243,23 @@ def _check_part(
     if part.get("required_form") == "junior_quadratic_root_set":
         from core.checkers.junior_quadratic_root_set_checker import check_quadratic_root_set
         return check_quadratic_root_set(student_answer,expected_answer)
+    if part.get("required_form") == "junior_workbook_ordered_frequencies":
+        # The chart sends exact frequency heights ordered by group, not pixels.
+        # Missing, noninteger, permuted, or extra heights cannot pass.
+        from fractions import Fraction
+        def heights(value):
+            if not isinstance(value, str) or len(value) > 160:
+                return None
+            chunks=value.split(",")
+            if not 1 <= len(chunks) <= 10:
+                return None
+            try:
+                parsed=[Fraction(v.strip()) for v in chunks]
+            except (ValueError, ZeroDivisionError):
+                return None
+            return parsed if all(v.denominator==1 and 0<=v<=100 for v in parsed) else None
+        a,b=heights(student_answer),heights(expected_answer)
+        return a is not None and b is not None and a==b
     if part.get("required_form") == "junior_option_label_set":
         from core.checkers.exact_multi_choice import exact_choice_set_matches
         return (isinstance(expected_answer, str)

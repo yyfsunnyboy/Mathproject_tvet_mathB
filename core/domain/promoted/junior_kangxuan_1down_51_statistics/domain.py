@@ -1365,3 +1365,17 @@ def resolve_catalog(rows):
     for x in result.values():
         if OPERATIONS[x["operation"]] in (9,12):x.update(graded=False,needs_drawing_review=True)
     return result
+
+
+from . import workbook_adapter as _workbook_adapter
+WORKBOOK_OPERATIONS = dict(_workbook_adapter.BINDINGS)
+_legacy_build, _legacy_validate, _legacy_adapt = build, validate, adapt
+def build(seed,domain_operation,constraints=None):
+    if domain_operation in WORKBOOK_OPERATIONS:return _workbook_adapter.build(seed=seed,domain_operation=domain_operation,constraints=constraints)
+    return _legacy_build(seed=seed,domain_operation=domain_operation,constraints=constraints)
+def validate(matrix):
+    if matrix.get("domain_operation") in WORKBOOK_OPERATIONS:return _workbook_adapter.validate(matrix)
+    return _legacy_validate(matrix)
+def adapt(matrix,*,domain_operation,**kwargs):
+    if domain_operation in WORKBOOK_OPERATIONS:return _workbook_adapter.adapt(matrix,domain_operation=domain_operation,**kwargs)
+    return _legacy_adapt(matrix,domain_operation=domain_operation,**kwargs)
