@@ -1,0 +1,123 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3down_31_b01",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-001",
+      "component_id": "kx115-wb-3down-3-1-section_basic-001",
+      "skill_id": "jh_數學3下_SpatialVerticalParallelAndSkewRelationships",
+      "mastery_type": "junior_kx_wb_3down_31_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b02",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-002",
+      "component_id": "kx115-wb-3down-3-1-section_basic-002",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b03",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-003",
+      "component_id": "kx115-wb-3down-3-1-section_basic-003",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b04",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-004",
+      "component_id": "kx115-wb-3down-3-1-section_basic-004",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b05",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-005",
+      "component_id": "kx115-wb-3down-3-1-section_basic-005",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b06",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-006",
+      "component_id": "kx115-wb-3down-3-1-section_basic-006",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b07",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-007",
+      "component_id": "kx115-wb-3down-3-1-section_basic-007",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_b08",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_basic-008",
+      "component_id": "kx115-wb-3down-3-1-section_basic-008",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_m01",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_mastery-001",
+      "component_id": "kx115-wb-3down-3-1-section_mastery-001",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_31_m02",
+      "source_anchor_id": "kx115-wb-3down-3-1-section_mastery-002",
+      "component_id": "kx115-wb-3down-3-1-section_mastery-002",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_31_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch3_e01",
+      "source_anchor_id": "kx115-wb-3down-3-C-exam_variant-001",
+      "component_id": "kx115-wb-3down-3-C-exam_variant-001",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_ch3_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch3_l01",
+      "source_anchor_id": "kx115-wb-3down-3-C-literacy-001",
+      "component_id": "kx115-wb-3down-3-C-literacy-001",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_ch3_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch3_l02",
+      "source_anchor_id": "kx115-wb-3down-3-C-literacy-002",
+      "component_id": "kx115-wb-3down-3-C-literacy-002",
+      "skill_id": "jh_數學3下_SolidFigures",
+      "mastery_type": "junior_kx_wb_3down_ch3_l02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-3down-3-C-exam_variant-001",
+      "kx115-wb-3down-3-C-literacy-001",
+      "kx115-wb-3down-3-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_3down_ch3_e01",
+        "source_anchor_id": "kx115-wb-3down-3-C-exam_variant-001",
+        "component_id": "kx115-wb-3down-3-C-exam_variant-001",
+        "skill_id": "jh_數學3下_SolidFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_3down_ch3_l01",
+        "source_anchor_id": "kx115-wb-3down-3-C-literacy-001",
+        "component_id": "kx115-wb-3down-3-C-literacy-001",
+        "skill_id": "jh_數學3下_SolidFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_3down_ch3_l02",
+        "source_anchor_id": "kx115-wb-3down-3-C-literacy-002",
+        "component_id": "kx115-wb-3down-3-C-literacy-002",
+        "skill_id": "jh_數學3下_SolidFigures"
+      }
+    ]
+  }
+}

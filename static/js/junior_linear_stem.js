@@ -30,7 +30,7 @@
         return m;
     }
     function workbookFunctionFractions(host,payload) {
-        if (!host || !payload || !/^junior_kx_wb_(?:2down_(?:21_|ch2_|31_|32_|33_|34_|35_|ch3_|41_|42_|43_|ch4_)|3up_(?:11_|12_|13_|14_|ch1_|21_|22_|ch2_)|3down_(?:11_|ch1_))/.test(String(payload.problem_type_id||""))) return false;
+        if (!host || !payload || !/^junior_kx_wb_(?:2down_(?:21_|ch2_|31_|32_|33_|34_|35_|ch3_|41_|42_|43_|ch4_)|3up_(?:11_|12_|13_|14_|ch1_|21_|22_|ch2_)|3down_(?:11_|ch1_|31_|ch3_))/.test(String(payload.problem_type_id||""))) return false;
         const text=String(payload.question_text||payload.question||"");
         const re=/\\\((?:\\frac\{(-?\d+)\}\{(\d+)\}|\\sqrt\{(\d+)\})\\\)|(-?\d+)\s*\/\s*(\d+)|√(\d+)/g;
         if (!re.test(text)) return false;
