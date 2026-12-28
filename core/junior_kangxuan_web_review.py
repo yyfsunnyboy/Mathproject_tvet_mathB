@@ -183,7 +183,7 @@ def batch_review_page(app,database_path,user,task_ids):
     signer=_serializer(app)
     for c in contexts:
         render_review_data(app,c[3],c[6],c[7],c[8],c[9],c[10],c[12],signer)
-    sections=[dict(scope=c[6]["scope"],new_count=len(c[7]),diagnostics=len(c[8]),old_count=c[10],reviewed_at=c[6]["actual_source_review"]["reviewed_at_utc"],source_mode=c[6]["actual_source_review"].get("mode","human_source_review")) for c in contexts]
+    sections=[dict(scope=c[6]["scope"],new_count=len(c[7]),diagnostics=len(c[8]),old_count=c[10],reviewed_at=c[6]["actual_source_review"]["reviewed_at_utc"],source_mode=c[6]["actual_source_review"].get("mode","human_source_review"),source_reviewers=c[6]["actual_source_review"].get("reviewers",[])) for c in contexts]
     token=signer.dumps({"purpose":"junior_batch_replacement","actor_id":actor_id(user),"tasks":task_ids,"claims":claims,"section_tokens":[signer.dumps(c) for c in claims]})
     return dict(sections=sections,token=token,expires_seconds=int(app.config.get("JUNIOR_REVIEW_TOKEN_MAX_AGE",600)))
 

@@ -298,7 +298,7 @@ def test_ai_source_evidence_no_human_parent_signature_real_synthetic_writer(scen
     monkeypatch.setattr(writer,"inspect_pair",lambda *a,**kw:s.preview)
     tasks=["fixture"];before=s.db.read_bytes()
     def batch():return web.batch_review_page(s.app,s.db,s.actor,tasks)
-    ready=batch();assert ready["sections"][0]["source_mode"]=="ai_source_evidence"
+    ready=batch();assert ready["sections"][0]["source_mode"]=="ai_source_evidence";assert ready["sections"][0]["source_reviewers"]==["Antigravity","GPT"]
     assert not s.dest.with_suffix('.review').exists()
     with pytest.raises(ValueError,match="actual_confirmation_required"):web.approve_batch_review(s.app,s.db,s.actor,tasks,ready["token"],False)
     report_path=original/(qa_raw+'.txt');good=report_path.read_bytes();report_path.write_bytes(b"changed")
