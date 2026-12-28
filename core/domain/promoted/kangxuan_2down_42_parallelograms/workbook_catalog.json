@@ -1,0 +1,124 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2down_42_b01",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_basic-001",
+      "component_id": "kx115-wb-2down-4-2-section_basic-001",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_b02",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_basic-002",
+      "component_id": "kx115-wb-2down-4-2-section_basic-002",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_b03",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_basic-003",
+      "component_id": "kx115-wb-2down-4-2-section_basic-003",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_b04",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_basic-004",
+      "component_id": "kx115-wb-2down-4-2-section_basic-004",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_b05",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_basic-005",
+      "component_id": "kx115-wb-2down-4-2-section_basic-005",
+      "skill_id": "jh_數學2下_IdentificationAndConstructionOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_b06",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_basic-006",
+      "component_id": "kx115-wb-2down-4-2-section_basic-006",
+      "skill_id": "jh_數學2下_IdentificationAndConstructionOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_m01",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_mastery-001",
+      "component_id": "kx115-wb-2down-4-2-section_mastery-001",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_42_m02",
+      "source_anchor_id": "kx115-wb-2down-4-2-section_mastery-002",
+      "component_id": "kx115-wb-2down-4-2-section_mastery-002",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_42_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_c04",
+      "source_anchor_id": "kx115-wb-2down-4-C-concept_check-004",
+      "component_id": "kx115-wb-2down-4-C-concept_check-004",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_c05",
+      "source_anchor_id": "kx115-wb-2down-4-C-concept_check-005",
+      "component_id": "kx115-wb-2down-4-C-concept_check-005",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_c06",
+      "source_anchor_id": "kx115-wb-2down-4-C-concept_check-006",
+      "component_id": "kx115-wb-2down-4-C-concept_check-006",
+      "skill_id": "jh_數學2下_IdentificationAndConstructionOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_u02",
+      "source_anchor_id": "kx115-wb-2down-4-C-concept_understanding-002",
+      "component_id": "kx115-wb-2down-4-C-concept_understanding-002",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_u03",
+      "source_anchor_id": "kx115-wb-2down-4-C-concept_understanding-003",
+      "component_id": "kx115-wb-2down-4-C-concept_understanding-003",
+      "skill_id": "jh_數學2下_IdentificationAndConstructionOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_u04",
+      "source_anchor_id": "kx115-wb-2down-4-C-concept_understanding-004",
+      "component_id": "kx115-wb-2down-4-C-concept_understanding-004",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_e01",
+      "source_anchor_id": "kx115-wb-2down-4-C-exam_variant-001",
+      "component_id": "kx115-wb-2down-4-C-exam_variant-001",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_l01",
+      "source_anchor_id": "kx115-wb-2down-4-C-literacy-001",
+      "component_id": "kx115-wb-2down-4-C-literacy-001",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch4_l02",
+      "source_anchor_id": "kx115-wb-2down-4-C-literacy-002",
+      "component_id": "kx115-wb-2down-4-C-literacy-002",
+      "skill_id": "jh_數學2下_MeaningAndPropertiesOfParallelogram",
+      "mastery_type": "junior_kx_wb_2down_ch4_l02"
+    }
+  ]
+}
