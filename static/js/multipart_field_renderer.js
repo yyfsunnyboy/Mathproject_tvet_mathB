@@ -191,7 +191,83 @@
     // Independent drawing canvas for a part (answer_contract part with input_type "canvas").
     // Grid/axes are a non-interactive background; the answer value is a JSON string
     // {composite, strokes} kept in a hidden .multi-part-input so collectMultiPartAnswers() is unchanged.
+    // Exact junior line construction: select two distinct integer grid points.
+    // The submitted value is a pair of exact coordinates, not an AI image.
+    function createExactLineControl(part,index) {
+        const fieldKey=String(part.key || part.field_key || `part_${index+1}`);
+        const view=part.canvas.axis_range;
+        const lo=Number(view.x_min),hi=Number(view.x_max),bottom=Number(view.y_min),top=Number(view.y_max);
+        const valid=[lo,hi,bottom,top].every(Number.isInteger) && lo<hi && bottom<top && hi-lo<=24 && top-bottom<=24;
+        if(!valid) throw new Error("Invalid exact line grid");
+        const wrap=document.createElement("div");wrap.className="multi-part-canvas-wrap junior-exact-line";
+        wrap.style.cssText="width:100%;max-width:330px;margin:auto;display:flex;flex-direction:column;align-items:center;";
+        const hidden=document.createElement("input");hidden.type="hidden";hidden.id=`multi-part-input-${fieldKey}`;
+        hidden.className="multi-part-input";hidden.dataset.fieldKey=fieldKey;hidden.dataset.partIndex=String(index);
+        hidden.dataset.answerOrder=String(part.answer_order==null?index:part.answer_order);
+        const NS="http://www.w3.org/2000/svg";
+        const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 320 320");
+        svg.setAttribute("role","application");svg.setAttribute("aria-label","坐標平面：點選兩個不同格點畫出直線；也可用方向鍵移動，Enter 選取");
+        svg.setAttribute("tabindex","0");svg.style.cssText="display:block;width:100%;max-width:320px;touch-action:manipulation;background:#fff;border:1px solid #cbd5e1;border-radius:8px;";
+        const scale=Math.min(272/(hi-lo),272/(top-bottom)),left=(320-(hi-lo)*scale)/2,upper=(320-(top-bottom)*scale)/2;
+        const X=x=>left+(x-lo)*scale,Y=y=>upper+(top-y)*scale;
+        const add=(type,attrs,parent=svg)=>{const n=document.createElementNS(NS,type);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));parent.appendChild(n);return n;};
+        for(let x=lo;x<=hi;x++){
+            add("line",{x1:X(x),x2:X(x),y1:Y(bottom),y2:Y(top),stroke:x===0?"#475569":"#d4e2e9","stroke-width":x===0?1.6:.7});
+            if(x!==0&&(x===lo||x===hi||scale>=17||x%2===0)){
+                const t=add("text",{x:X(x),y:Y(Math.max(bottom,Math.min(top,0)))+12,"font-size":10,"text-anchor":"middle",fill:"#475569"});t.textContent=x;
+            }
+        }
+        for(let y=bottom;y<=top;y++){
+            add("line",{x1:X(lo),x2:X(hi),y1:Y(y),y2:Y(y),stroke:y===0?"#475569":"#d4e2e9","stroke-width":y===0?1.6:.7});
+            if(y!==0&&(y===bottom||y===top||scale>=17||y%2===0)){
+                const t=add("text",{x:X(Math.max(lo,Math.min(hi,0)))-5,y:Y(y)+3,"font-size":10,"text-anchor":"end",fill:"#475569"});t.textContent=y;
+            }
+        }
+        if(lo<=0&&hi>=0&&bottom<=0&&top>=0){const t=add("text",{x:X(0)-5,y:Y(0)+12,"font-size":10,"text-anchor":"end",fill:"#475569"});t.textContent="0";}
+        const tx=add("text",{x:X(hi)+10,y:Y(Math.max(bottom,Math.min(top,0)))-5,"font-size":13,fill:"#334155"});tx.textContent="x";
+        const ty=add("text",{x:X(Math.max(lo,Math.min(hi,0)))+6,y:Y(top)-9,"font-size":13,fill:"#334155"});ty.textContent="y";
+        const layer=add("g",{"aria-hidden":"true","pointer-events":"none"});let selected=[],cursor=[Math.max(lo,Math.min(hi,0)),Math.max(bottom,Math.min(top,0))],keyboard=false;
+        const status=document.createElement("div");status.style.cssText="font-size:14px;min-height:24px;color:#334155;text-align:center;";status.setAttribute("aria-live","polite");
+        const clear=document.createElement("button");clear.type="button";clear.className="multi-part-canvas-clear";clear.textContent="清除重畫";
+        function draw(){
+            layer.replaceChildren();
+            if(selected.length===2){
+                const [a,b]=selected,dx=b[0]-a[0],dy=b[1]-a[1],hits=[];
+                for(const x of [lo,hi])if(dx!==0){const y=a[1]+(x-a[0])*dy/dx;if(y>=bottom-1e-8&&y<=top+1e-8)hits.push([x,y]);}
+                for(const y of [bottom,top])if(dy!==0){const x=a[0]+(y-a[1])*dx/dy;if(x>=lo-1e-8&&x<=hi+1e-8)hits.push([x,y]);}
+                hits.sort((p,q)=>p[0]-q[0]||p[1]-q[1]);
+                if(hits.length>=2){const a=hits[0],b=hits[hits.length-1];add("line",{x1:X(a[0]),y1:Y(a[1]),x2:X(b[0]),y2:Y(b[1]),stroke:"#2563eb","stroke-width":2.5},layer);}
+            }
+            for(const p of selected)add("circle",{cx:X(p[0]),cy:Y(p[1]),r:4.5,fill:"#2563eb",stroke:"#fff","stroke-width":1},layer);
+            if(keyboard)add("circle",{cx:X(cursor[0]),cy:Y(cursor[1]),r:6,fill:"none",stroke:"#b45309","stroke-width":2},layer);
+            hidden.value=selected.length===2?selected.map(p=>`(${p[0]},${p[1]})`).join(","):"";
+            status.textContent=(selected.length===0?"請點選第一個格點":selected.length===1?`已選 (${selected[0].join(",")})，再選另一點`:`已繪線：${hidden.value}`)+(keyboard?`；游標 (${cursor.join(",")})`:"");
+            hidden.dispatchEvent(new Event("input",{bubbles:true}));hidden.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+        function choose(p){
+            if(hidden.disabled)return;
+            if(selected.length===2)selected=[];
+            if(selected.length===1&&selected[0][0]===p[0]&&selected[0][1]===p[1]){status.textContent="請選不同的第二個格點";return;}
+            selected.push(p.slice());draw();
+        }
+        svg.addEventListener("click",ev=>{
+            if(hidden.disabled)return;const rect=svg.getBoundingClientRect();
+            const ix=Math.round(lo+(320*(ev.clientX-rect.left)/rect.width-left)/scale);
+            const iy=Math.round(top-(320*(ev.clientY-rect.top)/rect.height-upper)/scale);
+            if(ix<lo||ix>hi||iy<bottom||iy>top)return;
+            keyboard=false;cursor=[ix,iy];choose(cursor);
+        });
+        svg.addEventListener("keydown",ev=>{
+            const map={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+            if(map[ev.key]){ev.preventDefault();keyboard=true;cursor=[Math.max(lo,Math.min(hi,cursor[0]+map[ev.key][0])),Math.max(bottom,Math.min(top,cursor[1]+map[ev.key][1]))];draw();}
+            else if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();choose(cursor);}
+        });
+        clear.addEventListener("click",()=>{if(!hidden.disabled){selected=[];draw();}});
+        wrap.append(svg,status,clear,hidden);draw();return wrap;
+    }
+
     function createCanvasControl(part, index) {
+        if (part.canvas?.junior_exact_line === true) return createExactLineControl(part,index);
         if (part.canvas?.junior_number_line === true && globalThis.JuniorNumberLineCanvas?.create) {
             return globalThis.JuniorNumberLineCanvas.create(part,index);
         }

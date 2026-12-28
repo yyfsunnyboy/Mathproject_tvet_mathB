@@ -2445,13 +2445,13 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/practice_answer_layout.css') }}?v=answer-strip-10-math2-mobile">
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
-    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=junior-coordinate-point-order-20261225"></script>
+    <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=junior-workbook-integer-grid-20261228"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
-    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-coordinate-mobile-unit-grid-20261225"></script>
+    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-workbook-readable-diagram-20261228"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
     <script src="{{ url_for('static', filename='js/junior_numberline_canvas.js') }}?v=junior-numberline-marker-20261225"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-numberline-20261225"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-workbook-exact-line-20261228"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
     <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=2"></script>
@@ -5251,6 +5251,16 @@ span[style*="粗細"],
                         if (container.style.minHeight!==target+'px') container.style.minHeight=target+'px';
                         if (scratchpad.style.minHeight!==(target+80)+'px') scratchpad.style.minHeight=(target+80)+'px';
                     }
+                }
+            }
+            if (currentQuestion?.visual_spec?.junior_workbook_readable_diagram === true
+                    && /^junior_kx_wb_/.test(String(currentQuestion?.problem_type_id || ''))) {
+                const width = container.getBoundingClientRect().width;
+                if (width > 0) {
+                    const target = Math.min(400, Math.max(280, Math.ceil(width * 0.75)));
+                    scratchpad.dataset.juniorGeometryRatio = "workbook";
+                    if (container.style.minHeight !== target+'px') container.style.minHeight = target+'px';
+                    if (scratchpad.style.minHeight !== (target+80)+'px') scratchpad.style.minHeight = (target+80)+'px';
                 }
             }
             if (/^jh_數學2[上下]_/.test(String(currentQuestion?.skill_id || '')) && window.innerWidth <= 600 && container.getBoundingClientRect().width > window.innerWidth) {

@@ -1806,8 +1806,10 @@
         // Measured-figure questions set show_grid=false so lengths cannot be read off unit squares.
         const showGrid = visualSpec.show_grid !== false;
         const showAxisTicks = visualSpec.show_axis_ticks !== false;
-        const xTickStep = chooseNiceTickStep(xMax - xMin, plot.unitScaleX, width < 220 ? 22 : 28);
-        const yTickStep = chooseNiceTickStep(yMax - yMin, plot.unitScaleY, width < 220 ? 20 : 26);
+        const xNiceStep = chooseNiceTickStep(xMax - xMin, plot.unitScaleX, width < 220 ? 22 : 28);
+        const yNiceStep = chooseNiceTickStep(yMax - yMin, plot.unitScaleY, width < 220 ? 20 : 26);
+        const xTickStep = visualSpec.junior_workbook_readable_diagram === true ? Math.max(1, Math.ceil(xNiceStep)) : xNiceStep;
+        const yTickStep = visualSpec.junior_workbook_readable_diagram === true ? Math.max(1, Math.ceil(yNiceStep)) : yNiceStep;
         // Minor grid follows major tick spacing when the plane is dense.
         const unitQuestionGrid = visualSpec.point_only_question === true || visualSpec.blank_drawing_plane === true;
         const xGridStep = showGrid ? (unitQuestionGrid ? 1 : (xTickStep >= 2 ? xTickStep : 1)) : 0;

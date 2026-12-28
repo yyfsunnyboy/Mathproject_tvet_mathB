@@ -41599,8 +41599,8 @@
       }
     },
     "junior_high.kangxuan_1down_21_coordinate_plane": {
-      "approved_by": "Project owner 葉士瑋 explicit whole-volume automatic release authorization (Sentinel_15f702cb3ba48191b39dbcb65a8a8bdd); GPT mathematical review + independent Antigravity Gemini Neon Medium final closure 2026-12-25 14:05 Taiwan; independent finalclosure SHA256 dae62d749e5dfeb9611dd30c214757ffe55c5b04249add72ad4ad63ae1aa1b6d; preceding final SHA256 a479161c120f6af418720b2236da8a6139b65fd7ec016d7b7133f0133aebbb33; no per-question human review claimed",
-      "bundle_sha256": "1d2898b49dccb5391a20a379c3979d4b023306fa90a0b8ee400ad4f590eb15ea",
+      "approved_by": "owner_standing_release_after_independent_qa",
+      "bundle_sha256": "c801dbf91c27491a25e32d3e910a9b010eef7dc1afb92fe0c2de9da8a7792841",
       "capabilities": [
         "junior_kx_1down_21_src04",
         "junior_kx_1down_21_src05",
@@ -41627,7 +41627,31 @@
         "junior_kx_1down_21_src26",
         "junior_kx_1down_21_src27",
         "junior_kx_1down_21_src28",
-        "junior_kx_1down_21_src29"
+        "junior_kx_1down_21_src29",
+        "junior_kx_wb_1down_21_b01a",
+        "junior_kx_wb_1down_21_b01b1",
+        "junior_kx_wb_1down_21_b01b2",
+        "junior_kx_wb_1down_21_b01b3",
+        "junior_kx_wb_1down_21_b01b4",
+        "junior_kx_wb_1down_21_b02a",
+        "junior_kx_wb_1down_21_b02b",
+        "junior_kx_wb_1down_21_b02c",
+        "junior_kx_wb_1down_21_b03",
+        "junior_kx_wb_1down_21_b04",
+        "junior_kx_wb_1down_21_b05",
+        "junior_kx_wb_1down_21_m01",
+        "junior_kx_wb_1down_21_m02",
+        "junior_kx_wb_1down_ch2_c01",
+        "junior_kx_wb_1down_ch2_c02",
+        "junior_kx_wb_1down_ch2_c03",
+        "junior_kx_wb_1down_ch2_e01",
+        "junior_kx_wb_1down_ch2_k01a",
+        "junior_kx_wb_1down_ch2_k01b",
+        "junior_kx_wb_1down_ch2_k02",
+        "junior_kx_wb_1down_ch2_l01",
+        "junior_kx_wb_1down_ch2_l02",
+        "junior_kx_wb_1down_ch2_u01",
+        "junior_kx_wb_1down_ch2_u02"
       ],
       "domain_module": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain",
       "entrypoint": "build",
@@ -42099,17 +42123,452 @@
             "multiple_inputs"
           ],
           "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b01a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b01a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b01b1": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b01b1"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b01b2": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b01b2"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b01b3": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b01b3"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b01b4": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b01b4"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b02a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b02a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b02b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b02b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b02c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b02c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b04": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_b05": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_b05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_m01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_m01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_21_m02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_21_m02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_c01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_c01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_c02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_c02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_c03": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_c03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_e01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_e01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_k01a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_k01a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_k01b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_k01b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_k02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_k02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_l01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_l01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_l02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_l02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_u01": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_u01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_u02": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_21_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_u02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
         }
       },
       "package_files": {
         "__init__.py": "8b2de89ebc0b3cdacc69b5eca092c365fef275525fca5b34b05ad758ab75c053",
-        "domain.py": "68aeda559e501b635e36392a923d941dc54dccac91ede5d1318d551eb4d114b9"
+        "chapter2_21_generators.py": "f8544d096b886f257d29cd0dc03b4f2a4d24d5c7dc092f2f7bc109428865762a",
+        "domain.py": "aed321d79dfd092da4fee5a0cd55bac3a77ef13d48e478e6f7ac67cfb46646d4",
+        "workbook_adapter.py": "53ea8e017bf0f546a3bc226ce403fab99b081ca053608a6da8eea6c9821bd79b",
+        "workbook_catalog.json": "e83004698de5322229178914e32cc85538e983d24100f6be190d92f29dbdb12a"
       },
       "package_import": "core.domain.promoted.junior_kangxuan_1down_21_system_applications",
       "package_name": "junior_kangxuan_1down_21_system_applications",
-      "proposal_id": "junior_kangxuan_1down_21_review",
-      "proposal_revision": "68aeda559e501b635e36392a923d941dc54dccac91ede5d1318d551eb4d114b9",
-      "registry_revision": "promoted-1d2898b49dcc",
+      "proposal_id": "junior_kangxuan_1down_21_workbook_combined_pending_v1",
+      "proposal_revision": "dfdd5532ebeb0d0342e3af134e4e71791a40e4deac61495131b5ff54ea8a9b93",
+      "registry_revision": "promoted-c801dbf91c27",
       "skill_bindings": {
         "jh_數學1下_QuadrantsOnTheCoordinatePlane": {
           "allowed_operations": [
@@ -42119,7 +42578,13 @@
             "junior_kx_1down_21_src20",
             "junior_kx_1down_21_src24",
             "junior_kx_1down_21_src27",
-            "junior_kx_1down_21_src28"
+            "junior_kx_1down_21_src28",
+            "junior_kx_wb_1down_21_b03",
+            "junior_kx_wb_1down_21_b04",
+            "junior_kx_wb_1down_21_b05",
+            "junior_kx_wb_1down_21_m02",
+            "junior_kx_wb_1down_ch2_c03",
+            "junior_kx_wb_1down_ch2_k02"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -42143,15 +42608,33 @@
             "junior_kx_1down_21_src23",
             "junior_kx_1down_21_src25",
             "junior_kx_1down_21_src26",
-            "junior_kx_1down_21_src29"
+            "junior_kx_1down_21_src29",
+            "junior_kx_wb_1down_21_b01a",
+            "junior_kx_wb_1down_21_b01b1",
+            "junior_kx_wb_1down_21_b01b2",
+            "junior_kx_wb_1down_21_b01b3",
+            "junior_kx_wb_1down_21_b01b4",
+            "junior_kx_wb_1down_21_b02a",
+            "junior_kx_wb_1down_21_b02b",
+            "junior_kx_wb_1down_21_b02c",
+            "junior_kx_wb_1down_21_m01",
+            "junior_kx_wb_1down_ch2_c01",
+            "junior_kx_wb_1down_ch2_c02",
+            "junior_kx_wb_1down_ch2_u01",
+            "junior_kx_wb_1down_ch2_u02",
+            "junior_kx_wb_1down_ch2_k01a",
+            "junior_kx_wb_1down_ch2_k01b",
+            "junior_kx_wb_1down_ch2_e01",
+            "junior_kx_wb_1down_ch2_l01",
+            "junior_kx_wb_1down_ch2_l02"
           ],
           "default_curriculum_profile": "junior_high"
         }
       }
     },
     "junior_high.kangxuan_1down_22_linear_graph": {
-      "approved_by": "Project owner 葉士瑋 explicit whole-volume automatic release authorization (Sentinel_15f702cb3ba48191b39dbcb65a8a8bdd); GPT mathematical review + independent Antigravity Gemini Neon Medium final closure 2026-12-25 14:05 Taiwan; independent finalclosure SHA256 dae62d749e5dfeb9611dd30c214757ffe55c5b04249add72ad4ad63ae1aa1b6d; preceding final SHA256 a479161c120f6af418720b2236da8a6139b65fd7ec016d7b7133f0133aebbb33; no per-question human review claimed",
-      "bundle_sha256": "0a4573f21c26949f2799e88ede1865d7142c21cdb2882ef7f5e652699c590d9d",
+      "approved_by": "owner_standing_release_after_independent_qa",
+      "bundle_sha256": "1e4d9764e959aab7dd252926f7f4b864237c4bbdcfca12256fa575fe02e78c99",
       "capabilities": [
         "junior_kx_1down_22_src01",
         "junior_kx_1down_22_src02",
@@ -42182,7 +42665,33 @@
         "junior_kx_1down_22_src27",
         "junior_kx_1down_22_src28",
         "junior_kx_1down_22_src29",
-        "junior_kx_1down_22_src30"
+        "junior_kx_1down_22_src30",
+        "junior_kx_wb_1down_22_b01a",
+        "junior_kx_wb_1down_22_b01b",
+        "junior_kx_wb_1down_22_b01c",
+        "junior_kx_wb_1down_22_b01d",
+        "junior_kx_wb_1down_22_b02a",
+        "junior_kx_wb_1down_22_b02b",
+        "junior_kx_wb_1down_22_b02c",
+        "junior_kx_wb_1down_22_b03",
+        "junior_kx_wb_1down_22_b04a",
+        "junior_kx_wb_1down_22_b04b",
+        "junior_kx_wb_1down_22_b05a",
+        "junior_kx_wb_1down_22_b05b",
+        "junior_kx_wb_1down_22_b05c",
+        "junior_kx_wb_1down_22_b06a",
+        "junior_kx_wb_1down_22_b06b",
+        "junior_kx_wb_1down_22_m01",
+        "junior_kx_wb_1down_22_m02",
+        "junior_kx_wb_1down_ch2_c04",
+        "junior_kx_wb_1down_ch2_c05",
+        "junior_kx_wb_1down_ch2_c06",
+        "junior_kx_wb_1down_ch2_k03",
+        "junior_kx_wb_1down_ch2_k04",
+        "junior_kx_wb_1down_ch2_k05",
+        "junior_kx_wb_1down_ch2_u03",
+        "junior_kx_wb_1down_ch2_u04",
+        "junior_kx_wb_1down_ch2_u05"
       ],
       "domain_module": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain",
       "entrypoint": "build",
@@ -42726,17 +43235,488 @@
             "multiple_inputs"
           ],
           "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b01a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b01a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b01b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b01b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b01c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b01c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b01d": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b01d"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b02a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b02a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b02b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b02b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b02c": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b02c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b04a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b04a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b04b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b04b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b05a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b05a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b05b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b05b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b05c": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b05c"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b06a": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b06a"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_b06b": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_b06b"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_m01": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_m01"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_22_m02": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_22_m02"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_c04": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_c04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_c05": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_c05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_c06": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_c06"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_k03": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_k03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_k04": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_k04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_k05": {
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_k05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "multi_part"
+          ],
+          "supported_presentation_modes": [
+            "multiple_inputs"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_u03": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_u03"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_u04": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_u04"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
+        },
+        "junior_kx_wb_1down_ch2_u05": {
+          "checker_keys": [
+            "choice_label_checker"
+          ],
+          "handler": "build",
+          "payload_adapter": "core.domain.promoted.junior_kangxuan_1down_22_system_applications.domain.adapt",
+          "provided_capabilities": [
+            "junior_kx_wb_1down_ch2_u05"
+          ],
+          "runtime_contract": null,
+          "supported_answer_types": [
+            "single_choice"
+          ],
+          "supported_presentation_modes": [
+            "single_choice"
+          ],
+          "validator": "validate"
         }
       },
       "package_files": {
         "__init__.py": "d048c159e6790b7e0e3ac291ffc00c00647f0aeb384adcd95edd2d616a484ee7",
-        "domain.py": "3139a2c63e1b4f2cb4d4e174c7128d7ceef1a4e5feea5406bc20dac42277a863"
+        "chapter2_22_generators.py": "51f2e67c2c9296bed714ef599966dc26d7bfe9321080739657e0903e712ab314",
+        "domain.py": "ee43341f186a13e019049eee1aea0937eef18883849c4e7471b371a2a1c783e1",
+        "workbook_adapter.py": "daff9690b5c43c205331801dc64de2580b1b229c404f8f650393773cdf1128ff",
+        "workbook_catalog.json": "5c010b0d25f2fbbf438684a13cc0559081bc4d51b9f3bd8a667f458018d1ba5f"
       },
       "package_import": "core.domain.promoted.junior_kangxuan_1down_22_system_applications",
       "package_name": "junior_kangxuan_1down_22_system_applications",
-      "proposal_id": "junior_kangxuan_1down_22_review",
-      "proposal_revision": "3139a2c63e1b4f2cb4d4e174c7128d7ceef1a4e5feea5406bc20dac42277a863",
-      "registry_revision": "promoted-0a4573f21c26",
+      "proposal_id": "junior_kangxuan_1down_22_workbook_combined_pending_v1",
+      "proposal_revision": "27898c2ced387623ebc0ce3d0a24c682e32a5820a3acce6c8fa2a71e206991a7",
+      "registry_revision": "promoted-1e4d9764e959",
       "skill_bindings": {
         "jh_數學1下_DrawingGraphsOfTwoVariableLinearEquations": {
           "allowed_operations": [
@@ -42759,7 +43739,11 @@
             "junior_kx_1down_22_src25",
             "junior_kx_1down_22_src26",
             "junior_kx_1down_22_src27",
-            "junior_kx_1down_22_src28"
+            "junior_kx_1down_22_src28",
+            "junior_kx_wb_1down_22_b01a",
+            "junior_kx_wb_1down_22_b01b",
+            "junior_kx_wb_1down_22_b01c",
+            "junior_kx_wb_1down_22_b01d"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -42771,7 +43755,15 @@
             "junior_kx_1down_22_src19",
             "junior_kx_1down_22_src24",
             "junior_kx_1down_22_src29",
-            "junior_kx_1down_22_src30"
+            "junior_kx_1down_22_src30",
+            "junior_kx_wb_1down_22_b06a",
+            "junior_kx_wb_1down_22_b06b",
+            "junior_kx_wb_1down_22_m02",
+            "junior_kx_wb_1down_ch2_c06",
+            "junior_kx_wb_1down_ch2_u05",
+            "junior_kx_wb_1down_ch2_k03",
+            "junior_kx_wb_1down_ch2_k04",
+            "junior_kx_wb_1down_ch2_k05"
           ],
           "default_curriculum_profile": "junior_high"
         },
@@ -42779,7 +43771,21 @@
           "allowed_operations": [
             "junior_kx_1down_22_src01",
             "junior_kx_1down_22_src02",
-            "junior_kx_1down_22_src03"
+            "junior_kx_1down_22_src03",
+            "junior_kx_wb_1down_22_b02a",
+            "junior_kx_wb_1down_22_b02b",
+            "junior_kx_wb_1down_22_b02c",
+            "junior_kx_wb_1down_22_b03",
+            "junior_kx_wb_1down_22_b04a",
+            "junior_kx_wb_1down_22_b04b",
+            "junior_kx_wb_1down_22_b05a",
+            "junior_kx_wb_1down_22_b05b",
+            "junior_kx_wb_1down_22_b05c",
+            "junior_kx_wb_1down_22_m01",
+            "junior_kx_wb_1down_ch2_c04",
+            "junior_kx_wb_1down_ch2_c05",
+            "junior_kx_wb_1down_ch2_u03",
+            "junior_kx_wb_1down_ch2_u04"
           ],
           "default_curriculum_profile": "junior_high"
         }

@@ -432,6 +432,8 @@
             : storedVisualSpec.kangxuan_33_geometry === true
                 ? computeFullCanvasRegion(cssWidth, Math.min(cssHeight, Math.max(200, cssWidth * 0.74), 320), 10)
             : isMulti ? computeFullCanvasRegion(cssWidth, cssHeight)
+            : storedVisualSpec.junior_workbook_readable_diagram === true
+                ? computeFullCanvasRegion(cssWidth, Math.min(cssHeight, Math.max(240, cssWidth * 0.82)), 10)
             : (storedVisualSpec.point_only_question === true || storedVisualSpec.blank_drawing_plane === true) && cssWidth < 500
                 ? computeFullCanvasRegion(cssWidth, Math.min(cssHeight, Math.max(240, cssWidth * 0.82)), 10)
             : computeQuestionFigureRegion(cssWidth, cssHeight);

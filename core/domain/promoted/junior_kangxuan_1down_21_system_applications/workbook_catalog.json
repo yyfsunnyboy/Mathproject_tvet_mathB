@@ -1,0 +1,318 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_21_b01a",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-001",
+      "component_id": "kx115-wb-1down-2-1-section_basic-001-21_b01a",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b01b1",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-001",
+      "component_id": "kx115-wb-1down-2-1-section_basic-001-21_b01b1",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b01b1"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b01b2",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-001",
+      "component_id": "kx115-wb-1down-2-1-section_basic-001-21_b01b2",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b01b2"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b01b3",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-001",
+      "component_id": "kx115-wb-1down-2-1-section_basic-001-21_b01b3",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b01b3"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b01b4",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-001",
+      "component_id": "kx115-wb-1down-2-1-section_basic-001-21_b01b4",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b01b4"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b02a",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-002",
+      "component_id": "kx115-wb-1down-2-1-section_basic-002-21_b02a",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b02b",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-002",
+      "component_id": "kx115-wb-1down-2-1-section_basic-002-21_b02b",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b02c",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-002",
+      "component_id": "kx115-wb-1down-2-1-section_basic-002-21_b02c",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_b02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b03",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-003",
+      "component_id": "kx115-wb-1down-2-1-section_basic-003-21_b03",
+      "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane",
+      "mastery_type": "junior_kx_wb_1down_21_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b04",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-004",
+      "component_id": "kx115-wb-1down-2-1-section_basic-004-21_b04",
+      "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane",
+      "mastery_type": "junior_kx_wb_1down_21_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_b05",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_basic-005",
+      "component_id": "kx115-wb-1down-2-1-section_basic-005-21_b05",
+      "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane",
+      "mastery_type": "junior_kx_wb_1down_21_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_m01",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-2-1-section_mastery-001-21_m01",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_21_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_21_m02",
+      "source_anchor_id": "kx115-wb-1down-2-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-2-1-section_mastery-002-21_m02",
+      "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane",
+      "mastery_type": "junior_kx_wb_1down_21_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_c01",
+      "source_anchor_id": "kx115-wb-1down-2-C-concept_check-001",
+      "component_id": "kx115-wb-1down-2-C-concept_check-001-ch2_c01",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_c02",
+      "source_anchor_id": "kx115-wb-1down-2-C-concept_check-002",
+      "component_id": "kx115-wb-1down-2-C-concept_check-002-ch2_c02",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_c03",
+      "source_anchor_id": "kx115-wb-1down-2-C-concept_check-003",
+      "component_id": "kx115-wb-1down-2-C-concept_check-003-ch2_c03",
+      "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane",
+      "mastery_type": "junior_kx_wb_1down_ch2_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_u01",
+      "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-001",
+      "component_id": "kx115-wb-1down-2-C-concept_understanding-001-ch2_u01",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_u02",
+      "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-002",
+      "component_id": "kx115-wb-1down-2-C-concept_understanding-002-ch2_u02",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_k01a",
+      "source_anchor_id": "kx115-wb-1down-2-C-computation-001",
+      "component_id": "kx115-wb-1down-2-C-computation-001-ch2_k01a",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_k01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_k01b",
+      "source_anchor_id": "kx115-wb-1down-2-C-computation-001",
+      "component_id": "kx115-wb-1down-2-C-computation-001-ch2_k01b",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_k01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_k02",
+      "source_anchor_id": "kx115-wb-1down-2-C-computation-002",
+      "component_id": "kx115-wb-1down-2-C-computation-002-ch2_k02",
+      "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane",
+      "mastery_type": "junior_kx_wb_1down_ch2_k02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_e01",
+      "source_anchor_id": "kx115-wb-1down-2-C-exam_variant-001",
+      "component_id": "kx115-wb-1down-2-C-exam_variant-001-ch2_e01",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_l01",
+      "source_anchor_id": "kx115-wb-1down-2-C-literacy-001",
+      "component_id": "kx115-wb-1down-2-C-literacy-001-ch2_l01",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch2_l02",
+      "source_anchor_id": "kx115-wb-1down-2-C-literacy-002",
+      "component_id": "kx115-wb-1down-2-C-literacy-002-ch2_l02",
+      "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation",
+      "mastery_type": "junior_kx_wb_1down_ch2_l02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1down-2-C-concept_check-001",
+      "kx115-wb-1down-2-C-concept_check-002",
+      "kx115-wb-1down-2-C-concept_check-003",
+      "kx115-wb-1down-2-C-concept_check-004",
+      "kx115-wb-1down-2-C-concept_check-005",
+      "kx115-wb-1down-2-C-concept_check-006",
+      "kx115-wb-1down-2-C-concept_understanding-001",
+      "kx115-wb-1down-2-C-concept_understanding-002",
+      "kx115-wb-1down-2-C-concept_understanding-003",
+      "kx115-wb-1down-2-C-concept_understanding-004",
+      "kx115-wb-1down-2-C-concept_understanding-005",
+      "kx115-wb-1down-2-C-computation-001",
+      "kx115-wb-1down-2-C-computation-002",
+      "kx115-wb-1down-2-C-computation-003",
+      "kx115-wb-1down-2-C-computation-004",
+      "kx115-wb-1down-2-C-computation-005",
+      "kx115-wb-1down-2-C-exam_variant-001",
+      "kx115-wb-1down-2-C-literacy-001",
+      "kx115-wb-1down-2-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_c01",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_check-001",
+        "component_id": "kx115-wb-1down-2-C-concept_check-001-ch2_c01",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_c02",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_check-002",
+        "component_id": "kx115-wb-1down-2-C-concept_check-002-ch2_c02",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_c03",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_check-003",
+        "component_id": "kx115-wb-1down-2-C-concept_check-003-ch2_c03",
+        "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_c04",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_check-004",
+        "component_id": "kx115-wb-1down-2-C-concept_check-004-ch2_c04",
+        "skill_id": "jh_數學1下_GraphOfTwoVariableLinearEquation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_c05",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_check-005",
+        "component_id": "kx115-wb-1down-2-C-concept_check-005-ch2_c05",
+        "skill_id": "jh_數學1下_GraphOfTwoVariableLinearEquation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_c06",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_check-006",
+        "component_id": "kx115-wb-1down-2-C-concept_check-006-ch2_c06",
+        "skill_id": "jh_數學1下_GeometricMeaningOfSystemOfTwoVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_u01",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-001",
+        "component_id": "kx115-wb-1down-2-C-concept_understanding-001-ch2_u01",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_u02",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-002",
+        "component_id": "kx115-wb-1down-2-C-concept_understanding-002-ch2_u02",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_u03",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-003",
+        "component_id": "kx115-wb-1down-2-C-concept_understanding-003-ch2_u03",
+        "skill_id": "jh_數學1下_GraphOfTwoVariableLinearEquation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_u04",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-004",
+        "component_id": "kx115-wb-1down-2-C-concept_understanding-004-ch2_u04",
+        "skill_id": "jh_數學1下_GraphOfTwoVariableLinearEquation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_u05",
+        "source_anchor_id": "kx115-wb-1down-2-C-concept_understanding-005",
+        "component_id": "kx115-wb-1down-2-C-concept_understanding-005-ch2_u05",
+        "skill_id": "jh_數學1下_GeometricMeaningOfSystemOfTwoVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_k01a",
+        "source_anchor_id": "kx115-wb-1down-2-C-computation-001",
+        "component_id": "kx115-wb-1down-2-C-computation-001-ch2_k01a",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_k01b",
+        "source_anchor_id": "kx115-wb-1down-2-C-computation-001",
+        "component_id": "kx115-wb-1down-2-C-computation-001-ch2_k01b",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_k02",
+        "source_anchor_id": "kx115-wb-1down-2-C-computation-002",
+        "component_id": "kx115-wb-1down-2-C-computation-002-ch2_k02",
+        "skill_id": "jh_數學1下_QuadrantsOnTheCoordinatePlane"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_k03",
+        "source_anchor_id": "kx115-wb-1down-2-C-computation-003",
+        "component_id": "kx115-wb-1down-2-C-computation-003-ch2_k03",
+        "skill_id": "jh_數學1下_GeometricMeaningOfSystemOfTwoVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_k04",
+        "source_anchor_id": "kx115-wb-1down-2-C-computation-004",
+        "component_id": "kx115-wb-1down-2-C-computation-004-ch2_k04",
+        "skill_id": "jh_數學1下_GeometricMeaningOfSystemOfTwoVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_k05",
+        "source_anchor_id": "kx115-wb-1down-2-C-computation-005",
+        "component_id": "kx115-wb-1down-2-C-computation-005-ch2_k05",
+        "skill_id": "jh_數學1下_GeometricMeaningOfSystemOfTwoVariableLinearEquations"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_e01",
+        "source_anchor_id": "kx115-wb-1down-2-C-exam_variant-001",
+        "component_id": "kx115-wb-1down-2-C-exam_variant-001-ch2_e01",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_l01",
+        "source_anchor_id": "kx115-wb-1down-2-C-literacy-001",
+        "component_id": "kx115-wb-1down-2-C-literacy-001-ch2_l01",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch2_l02",
+        "source_anchor_id": "kx115-wb-1down-2-C-literacy-002",
+        "component_id": "kx115-wb-1down-2-C-literacy-002-ch2_l02",
+        "skill_id": "jh_數學1下_RectangularCoordinatePlaneAndCoordinateRepresentation"
+      }
+    ]
+  }
+}
