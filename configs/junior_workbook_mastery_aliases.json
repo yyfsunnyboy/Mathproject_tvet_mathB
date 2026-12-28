@@ -1,0 +1,168 @@
+{
+  "domains": {
+    "junior_high.kangxuan_13_signed_four_operations": {
+      "aliases": {
+        "junior_kx_wb_1up_ch1_c05c": "junior_kx_wb_1up_ch1_c05b"
+      },
+      "bundle_sha256": "e7809588811bb068c7f70eb24c88bc227b62bb4629341616d257c064746c6d67",
+      "catalog_sha256": "bc73457be2108a406fe8962819dd09540430612d17f15f5a0562d9fc2d19bb4d"
+    },
+    "junior_high.kangxuan_1down_21_coordinate_plane": {
+      "aliases": {
+        "junior_kx_wb_1down_21_b01b2": "junior_kx_wb_1down_21_b01b1",
+        "junior_kx_wb_1down_21_b01b3": "junior_kx_wb_1down_21_b01b1",
+        "junior_kx_wb_1down_21_b01b4": "junior_kx_wb_1down_21_b01b1",
+        "junior_kx_wb_1down_21_b02b": "junior_kx_wb_1down_21_b02a"
+      },
+      "bundle_sha256": "c801dbf91c27491a25e32d3e910a9b010eef7dc1afb92fe0c2de9da8a7792841",
+      "catalog_sha256": "e83004698de5322229178914e32cc85538e983d24100f6be190d92f29dbdb12a"
+    },
+    "junior_high.kangxuan_1down_22_linear_graph": {
+      "aliases": {
+        "junior_kx_wb_1down_22_b06b": "junior_kx_wb_1down_22_b06a"
+      },
+      "bundle_sha256": "1e4d9764e959aab7dd252926f7f4b864237c4bbdcfca12256fa575fe02e78c99",
+      "catalog_sha256": "5c010b0d25f2fbbf438684a13cc0559081bc4d51b9f3bd8a667f458018d1ba5f"
+    },
+    "junior_high.kangxuan_1down_31_ratio_proportion": {
+      "aliases": {
+        "junior_kx_wb_1down_31_b04b": "junior_kx_wb_1down_31_b04a"
+      },
+      "bundle_sha256": "1663778c086c6125d03fd21a202ad8f658085599ffea0fb75868b22c094df4f1",
+      "catalog_sha256": "13249aa403799ac08c4e6d8cba46a49e0c50616cf83c1bec998a76565424cba2"
+    },
+    "junior_high.kangxuan_1down_41_inequality_intro": {
+      "aliases": {
+        "junior_kx_wb_1down_41_b04b": "junior_kx_wb_1down_41_b04a",
+        "junior_kx_wb_1down_41_b04e": "junior_kx_wb_1down_41_b04d"
+      },
+      "bundle_sha256": "5e32d92f7b64fbc85262c776227f5db1ad6d0169429219aaa30d3eaecca13462",
+      "catalog_sha256": "de93f840e1cef3962794be3eb23fbe3d7a7a819620466bf7d4d6cdf225a391ba"
+    },
+    "junior_high.kangxuan_1down_42_inequality_solving": {
+      "aliases": {
+        "junior_kx_wb_1down_42_b05b": "junior_kx_wb_1down_42_b05a"
+      },
+      "bundle_sha256": "8b989b7d46aef43c2223867a08ea9aa6cfc47f04ffe58b0eefa6212f43e34cc6",
+      "catalog_sha256": "da5aba566a62cef704769749165218b834991275da2945e252afb2d69fcc2f90"
+    },
+    "junior_high.kangxuan_1down_61_geometry": {
+      "aliases": {
+        "junior_kx_wb_1down_61_b04f": "junior_kx_wb_1down_61_b04a",
+        "junior_kx_wb_1down_61_b08b": "junior_kx_wb_1down_61_b08a"
+      },
+      "bundle_sha256": "f93a7c9f834386e50d017633a25a9759bdc57994448aa9f264dc192b10c4b962",
+      "catalog_sha256": "d2754e5b530024a0230d1b2ba5c01a899681f70811a02c3317680a91bad21f35"
+    },
+    "junior_high.kangxuan_21_factors_and_multiples": {
+      "aliases": {
+        "junior_kx_wb_1up_21_b04b": "junior_kx_wb_1up_21_b04a"
+      },
+      "bundle_sha256": "3d143533edb20fc14207b10dc167e2a785cda36d05ade993393bdeb0ede572eb",
+      "catalog_sha256": "990976409224be420b6b8ec6a1537df660158657d7a769077c3ecf021a875fdc"
+    },
+    "junior_high.kangxuan_22_gcd_lcm": {
+      "aliases": {
+        "junior_kx_wb_1up_22_b03b": "junior_kx_wb_1up_22_b03a",
+        "junior_kx_wb_1up_22_b03e": "junior_kx_wb_1up_22_b03c",
+        "junior_kx_wb_1up_22_b05b": "junior_kx_wb_1up_22_b05a",
+        "junior_kx_wb_1up_22_b05d": "junior_kx_wb_1up_22_b05c"
+      },
+      "bundle_sha256": "f8303a0a70cd1c19092957dfcf44cfd4eea079abe4c1fb6b4c93f19138c22ee2",
+      "catalog_sha256": "228e8fce40b119d40d5cdc6f87b14a6898c0609cda98767086ca75a629944093"
+    },
+    "junior_high.kangxuan_2down_13_geometric_sequences": {
+      "aliases": {
+        "junior_kx_wb_2down_13_b03b": "junior_kx_wb_2down_13_b03a"
+      },
+      "bundle_sha256": "89420e558b63f89e4cecca418739807bd81afae557f379ccfe1804da28dd5a18",
+      "catalog_sha256": "687fa14c990fcc81f647beb53ef3ab2996fef8d1702ac46a09d420bec00ac3c8"
+    },
+    "junior_high.kangxuan_2down_21_functions": {
+      "aliases": {
+        "junior_kx_wb_2down_21_b01b": "junior_kx_wb_2down_21_b01a",
+        "junior_kx_wb_2down_21_b01c": "junior_kx_wb_2down_21_b01a",
+        "junior_kx_wb_2down_21_b01d": "junior_kx_wb_2down_21_b01a",
+        "junior_kx_wb_2down_21_b01e": "junior_kx_wb_2down_21_b01a",
+        "junior_kx_wb_2down_21_b02b": "junior_kx_wb_2down_21_b02a",
+        "junior_kx_wb_2down_21_b08b": "junior_kx_wb_2down_21_b08a"
+      },
+      "bundle_sha256": "8d94cbcb1cf7a5aab70ef0d89d6ad957b489f47b373163ca4b0bbf99c4b40873",
+      "catalog_sha256": "fbdbf15973e8cf28d39d12116a93c9db7dc8ed1ce110ad5daedd0721d4cfcfee"
+    },
+    "junior_high.kangxuan_2up_12_polynomial_add_subtract": {
+      "aliases": {
+        "junior_kx_wb_2up_12_b01b": "junior_kx_wb_2up_12_b01a",
+        "junior_kx_wb_2up_12_b01c": "junior_kx_wb_2up_12_b01a",
+        "junior_kx_wb_2up_12_b01d": "junior_kx_wb_2up_12_b01a",
+        "junior_kx_wb_2up_12_b02b": "junior_kx_wb_2up_12_b02a",
+        "junior_kx_wb_2up_12_b03b": "junior_kx_wb_2up_12_b03a",
+        "junior_kx_wb_2up_12_b03d": "junior_kx_wb_2up_12_b03c"
+      },
+      "bundle_sha256": "bf9c2c28fb55da91be042e88b0956f6db57cde4b2ee3c8f22c4c91998935c0e2",
+      "catalog_sha256": "42efddf8111661583ae2f41c75a28bf1c387bc921e821c0a18fd8c51435df475"
+    },
+    "junior_high.kangxuan_2up_13_polynomial_multiplication_division": {
+      "aliases": {
+        "junior_kx_wb_2up_ch1_k06b": "junior_kx_wb_2up_ch1_k06a"
+      },
+      "bundle_sha256": "e3629c7ec40d364ceefd57ebb0487032e0a30521745d452a0e871830b3298895",
+      "catalog_sha256": "a8170cdc05714c55afc7db6c3f84cbbd592f1387d59f1e580e848029a33586fe"
+    },
+    "junior_high.kangxuan_2up_21_square_roots": {
+      "aliases": {
+        "junior_kx_wb_2up_21_b03c": "junior_kx_wb_2up_21_b03a",
+        "junior_kx_wb_2up_21_b05b": "junior_kx_wb_2up_21_b05a",
+        "junior_kx_wb_2up_21_b06b": "junior_kx_wb_2up_21_b06a",
+        "junior_kx_wb_2up_21_b06c": "junior_kx_wb_2up_21_b06a"
+      },
+      "bundle_sha256": "051b1895cd33f4358b0396c8032fcdded0414eb900900c059eb4bfcefd336126",
+      "catalog_sha256": "02d60296aafbed0e3250ea869d1fe0698e4fefb3a569fd95d9f7a97656c8c410"
+    },
+    "junior_high.kangxuan_2up_22_radical_operations": {
+      "aliases": {
+        "junior_kx_wb_2up_22_b07b": "junior_kx_wb_2up_22_b07a"
+      },
+      "bundle_sha256": "7839ec7db86299e7f097a62c4351efd06095fb7f627de28108276600871e2976",
+      "catalog_sha256": "b850c1da7f1231be0bdbf91cf6d0f712f77c658ba6c0550b79aa803f6350c789"
+    },
+    "junior_high.kangxuan_2up_31_factorization": {
+      "aliases": {
+        "junior_kx_wb_2up_31_b02b": "junior_kx_wb_2up_31_b02a"
+      },
+      "bundle_sha256": "967fa0e97b2212c1e549fc641298a53ffb48078472ddb32b8ed75f6e7114db6b",
+      "catalog_sha256": "76681145177476c42c98b1315bbdfb6e620ede0dae58dc885e3cd1f0610a4519"
+    },
+    "junior_high.kangxuan_2up_32_factorization": {
+      "aliases": {
+        "junior_kx_wb_2up_ch3_k02c": "junior_kx_wb_2up_ch3_k02b"
+      },
+      "bundle_sha256": "9c05fbcccb8c775731917c246fc48dbef2183408e79bd08821356c01497689d6",
+      "catalog_sha256": "ba47fa6e0ca0cad5cf5e7b57d83215a658736c0a78700e4901620dd608b19170"
+    },
+    "junior_high.kangxuan_2up_42_quadratic_equations": {
+      "aliases": {
+        "junior_kx_wb_2up_42_b03b": "junior_kx_wb_2up_42_b03a"
+      },
+      "bundle_sha256": "44b6e5c3b494474f774587d3d48e9cb75bf1bc1b4742f8a865b96dbf8c053d77",
+      "catalog_sha256": "40534ab725f12970de9577ecd2ae87c242f071580ed13e9cad05b51c2937931c"
+    },
+    "junior_high.kangxuan_31_linear_expressions": {
+      "aliases": {
+        "junior_kx_wb_1up_31_b01b": "junior_kx_wb_1up_31_b01a",
+        "junior_kx_wb_1up_31_b01e": "junior_kx_wb_1up_31_b01d",
+        "junior_kx_wb_1up_31_b01f": "junior_kx_wb_1up_31_b01c"
+      },
+      "bundle_sha256": "e2179482748a1db7f5fdcdd0ec9b5d955afad5f38ac32ead06f5c742bf4e19bc",
+      "catalog_sha256": "8a4b5be8cc8f1cc0b22536b43cf0ffa26f54c696c394fb8629b1de5b45acccf8"
+    },
+    "junior_high.kangxuan_32_linear_equations": {
+      "aliases": {
+        "junior_kx_wb_1up_32_b04b": "junior_kx_wb_1up_32_b04a"
+      },
+      "bundle_sha256": "390178b4bde485cca1ff129049d45877616a74e4e45ae90c6866fa3b3999abb1",
+      "catalog_sha256": "0dfce55738c9c5d475bf9497e6c83ec46e98cd32b5c890aec6e73701c75a2462"
+    }
+  },
+  "schema": "junior_workbook_mastery_aliases.v1"
+}

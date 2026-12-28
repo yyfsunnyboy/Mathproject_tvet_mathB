@@ -59,7 +59,7 @@ def _approved_runtime(domain_key=DOMAIN_KEY, operations=OPERATIONS, skills=SKILL
     return _approved_package(domain_key,operations,skills) is not None
 
 def _extend_approved_catalog(legacy, domain_key, operations, skills):
-    from core.junior_workbook_catalog import merge_assessment_slots
+    from core.junior_workbook_catalog import merge_assessment_slots, apply_reviewed_mastery_aliases
     verified=_approved_package(domain_key,operations,skills)
     if not verified:
         return {}
@@ -69,6 +69,7 @@ def _extend_approved_catalog(legacy, domain_key, operations, skills):
         return legacy
     merged=merge_assessment_slots(legacy,rows,
         {skill:binding["allowed_operations"] for skill,binding in entry["skill_bindings"].items()})
+    merged=apply_reviewed_mastery_aliases(merged,domain_key,entry)
     for anchor,slot in merged.items():
         if anchor not in legacy:
             slot["workbook_release_sha256"]=entry["bundle_sha256"]
@@ -374,6 +375,16 @@ def filter_replaced_dashboard_cards(rows, curriculum, volume, chapter):
     if active != set(active_skills):
         return rows
     return [row for row in rows if not (row["skill_id"] == legacy and row.get("section") == scope[3])]
+
+
+def workbook_mastery_aliases_for_skill(skill):
+    """Current verified same-task aliases; safe for historical mastery lookup."""
+    if not str(skill or "").startswith("jh_"):
+        return {}
+    return {row["operation"]: row["mastery_type"] for row in card_catalog(skill).values()
+            if row.get("workbook_parent_anchor_id") and row.get("graded")
+            and row.get("stage") == "assessment" and row.get("skill_id") == skill
+            and row.get("mastery_type") != row["operation"]}
 
 
 def routes(skill):

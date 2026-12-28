@@ -661,9 +661,13 @@ def get_skill_type_progress(user_id: int, skill_id: str) -> dict[str, Any]:
                 .filter_by(user_id=int(user_id), skill_id=str(skill_id))
                 .all()
             )
+            aliases = {}
+            if junior_reviewed:
+                from core.junior_kangxuan_11_runtime import workbook_mastery_aliases_for_skill
+                aliases = workbook_mastery_aliases_for_skill(skill_id)
             for row in rows:
                 raw_pt = normalize_type_id(row.problem_type_id)
-                pt = _MERGED_MASTERY_IDS.get(skill_id, {}).get(raw_pt, raw_pt)
+                pt = aliases.get(raw_pt, _MERGED_MASTERY_IDS.get(skill_id, {}).get(raw_pt, raw_pt))
                 previous = rows_by_type.get(pt)
                 if pt and (
                     previous is None
@@ -783,6 +787,14 @@ def record_type_attempt(
     if not pt:
         return {"skipped": True, "reason": "missing_problem_type_id"}
 
+    # A question opened before the classification deployment may still carry
+    # its old operation ID. Resolve through the current verified catalog, not
+    # a stored client alias. Existing student rows are not rewritten.
+    workbook_aliases = {}
+    if str(skill_id or "").startswith("jh_") and pt.startswith("junior_kx_wb_"):
+        from core.junior_kangxuan_11_runtime import workbook_mastery_aliases_for_skill
+        workbook_aliases = workbook_mastery_aliases_for_skill(skill_id)
+        pt = workbook_aliases.get(pt, pt)
     required = set(list_required_problem_types(skill_id))
     if required and pt not in required:
         # B4 teacher-review and superseded tasks must not create mastery rows.
@@ -811,6 +823,14 @@ def record_type_attempt(
         row.last_question_uid = str(question_uid)[:64]
 
     already_mastered = str(row.status or "") == STATUS_MASTERED
+    if not already_mastered and workbook_aliases:
+        # A real independent mastery of a verified equivalent historical task
+        # remains mastery. Do not migrate or delete the historical row.
+        already_mastered = any(
+            old_row is not None and old_row.status == STATUS_MASTERED
+            for old_row in (_row_query(user_id, skill_id, old)
+                            for old, canonical in workbook_aliases.items() if canonical == pt)
+        )
 
     if is_correct:
         row.consecutive_wrong = 0
@@ -848,7 +868,7 @@ def record_type_attempt(
     return {
         "skipped": False,
         "problem_type_id": pt,
-        "status": row.status,
+        "status": STATUS_MASTERED if already_mastered else row.status,
         "already_mastered": already_mastered,
         "assisted": bool(assisted),
         "progress": progress,
