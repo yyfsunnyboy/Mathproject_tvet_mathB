@@ -1,0 +1,61 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2down_32_b01a",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_basic-001",
+      "component_id": "kx115-wb-2down-3-2-section_basic-001-p01",
+      "skill_id": "jh_數學2下_ConstructingEqualLineSegmentsAndAngles",
+      "mastery_type": "junior_kx_wb_2down_32_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_b01b",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_basic-001",
+      "component_id": "kx115-wb-2down-3-2-section_basic-001-p02",
+      "skill_id": "jh_數學2下_ConstructingEqualLineSegmentsAndAngles",
+      "mastery_type": "junior_kx_wb_2down_32_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_b02",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_basic-002",
+      "component_id": "kx115-wb-2down-3-2-section_basic-002",
+      "skill_id": "jh_數學2下_ConstructingEqualLineSegmentsAndAngles",
+      "mastery_type": "junior_kx_wb_2down_32_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_b03",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_basic-003",
+      "component_id": "kx115-wb-2down-3-2-section_basic-003",
+      "skill_id": "jh_數學2下_ConstructingPerpendicularBisectorsAndAngleBisectors",
+      "mastery_type": "junior_kx_wb_2down_32_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_b04",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_basic-004",
+      "component_id": "kx115-wb-2down-3-2-section_basic-004",
+      "skill_id": "jh_數學2下_ConstructingPerpendicularBisectorsAndAngleBisectors",
+      "mastery_type": "junior_kx_wb_2down_32_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_m01",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-2-section_mastery-001",
+      "skill_id": "jh_數學2下_ConstructingPerpendicularBisectorsAndAngleBisectors",
+      "mastery_type": "junior_kx_wb_2down_32_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_m02a",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_mastery-002",
+      "component_id": "kx115-wb-2down-3-2-section_mastery-002-p01",
+      "skill_id": "jh_數學2下_ConstructingPerpendicularBisectorsAndAngleBisectors",
+      "mastery_type": "junior_kx_wb_2down_32_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_32_m02b",
+      "source_anchor_id": "kx115-wb-2down-3-2-section_mastery-002",
+      "component_id": "kx115-wb-2down-3-2-section_mastery-002-p02",
+      "skill_id": "jh_數學2下_ConstructingEqualLineSegmentsAndAngles",
+      "mastery_type": "junior_kx_wb_2down_32_m02b"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2down_33_b01",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-001",
+      "component_id": "kx115-wb-2down-3-3-section_basic-001",
+      "skill_id": "jh_數學2下_PropertiesOfCongruentTriangles",
+      "mastery_type": "junior_kx_wb_2down_33_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b02a",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-002",
+      "component_id": "kx115-wb-2down-3-3-section_basic-002-p01",
+      "skill_id": "jh_數學2下_SSSCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b02b",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-002",
+      "component_id": "kx115-wb-2down-3-3-section_basic-002-p02",
+      "skill_id": "jh_數學2下_ASACongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b02c",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-002",
+      "component_id": "kx115-wb-2down-3-3-section_basic-002-p03",
+      "skill_id": "jh_數學2下_AASCongruenceTheorem",
+      "mastery_type": "junior_kx_wb_2down_33_b02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b02d",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-002",
+      "component_id": "kx115-wb-2down-3-3-section_basic-002-p04",
+      "skill_id": "jh_數學2下_SASCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b02d"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b02e",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-002",
+      "component_id": "kx115-wb-2down-3-3-section_basic-002-p05",
+      "skill_id": "jh_數學2下_SASCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b02e"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b02f",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-002",
+      "component_id": "kx115-wb-2down-3-3-section_basic-002-p06",
+      "skill_id": "jh_數學2下_RHSCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b02f"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b03",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-003",
+      "component_id": "kx115-wb-2down-3-3-section_basic-003",
+      "skill_id": "jh_數學2下_SASCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b04a",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-004",
+      "component_id": "kx115-wb-2down-3-3-section_basic-004-p01",
+      "skill_id": "jh_數學2下_RHSCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b04b",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-004",
+      "component_id": "kx115-wb-2down-3-3-section_basic-004-p02",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_33_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b05a",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-005",
+      "component_id": "kx115-wb-2down-3-3-section_basic-005-p01",
+      "skill_id": "jh_數學2下_SSSCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b05b",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-005",
+      "component_id": "kx115-wb-2down-3-3-section_basic-005-p02",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_33_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b06a",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-006",
+      "component_id": "kx115-wb-2down-3-3-section_basic-006-p01",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_33_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_b06b",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_basic-006",
+      "component_id": "kx115-wb-2down-3-3-section_basic-006-p02",
+      "skill_id": "jh_數學2下_AASCongruenceTheorem",
+      "mastery_type": "junior_kx_wb_2down_33_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_m01a",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-3-section_mastery-001-p01",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_33_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_m01b",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-3-section_mastery-001-p02",
+      "skill_id": "jh_數學2下_ASACongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_33_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_m01c",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-3-section_mastery-001-p03",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_33_m01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_m02a",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_mastery-002",
+      "component_id": "kx115-wb-2down-3-3-section_mastery-002-p01",
+      "skill_id": "jh_數學2下_AASCongruenceTheorem",
+      "mastery_type": "junior_kx_wb_2down_33_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_33_m02b",
+      "source_anchor_id": "kx115-wb-2down-3-3-section_mastery-002",
+      "component_id": "kx115-wb-2down-3-3-section_mastery-002-p02",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_33_m02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_35_m01a",
+      "source_anchor_id": "kx115-wb-2down-3-5-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-5-section_mastery-001-p01",
+      "skill_id": "jh_數學2下_SASCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_35_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c02",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-002",
+      "component_id": "kx115-wb-2down-3-C-concept_check-002",
+      "skill_id": "jh_數學2下_MeaningOfCongruentTriangles",
+      "mastery_type": "junior_kx_wb_2down_ch3_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c03",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-003",
+      "component_id": "kx115-wb-2down-3-C-concept_check-003",
+      "skill_id": "jh_數學2下_MeaningOfCongruentTriangles",
+      "mastery_type": "junior_kx_wb_2down_ch3_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c04",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-004",
+      "component_id": "kx115-wb-2down-3-C-concept_check-004",
+      "skill_id": "jh_數學2下_AASCongruenceTheorem",
+      "mastery_type": "junior_kx_wb_2down_ch3_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c05",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-005",
+      "component_id": "kx115-wb-2down-3-C-concept_check-005",
+      "skill_id": "jh_數學2下_SASCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_ch3_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_u01",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-001",
+      "component_id": "kx115-wb-2down-3-C-concept_understanding-001",
+      "skill_id": "jh_數學2下_RHSCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_ch3_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_k04",
+      "source_anchor_id": "kx115-wb-2down-3-C-computation-004",
+      "component_id": "kx115-wb-2down-3-C-computation-004",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_ch3_k04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_k06",
+      "source_anchor_id": "kx115-wb-2down-3-C-computation-006",
+      "component_id": "kx115-wb-2down-3-C-computation-006",
+      "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence",
+      "mastery_type": "junior_kx_wb_2down_ch3_k06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_l01",
+      "source_anchor_id": "kx115-wb-2down-3-C-literacy-001",
+      "component_id": "kx115-wb-2down-3-C-literacy-001",
+      "skill_id": "jh_數學2下_SASCongruencePostulate",
+      "mastery_type": "junior_kx_wb_2down_ch3_l01"
+    }
+  ]
+}

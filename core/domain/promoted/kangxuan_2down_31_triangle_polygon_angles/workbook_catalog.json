@@ -1,0 +1,256 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2down_31_b01a",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-001",
+      "component_id": "kx115-wb-2down-3-1-section_basic-001-p01",
+      "skill_id": "jh_數學2下_AngleClassificationAndRelationships",
+      "mastery_type": "junior_kx_wb_2down_31_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b01b",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-001",
+      "component_id": "kx115-wb-2down-3-1-section_basic-001-p02",
+      "skill_id": "jh_數學2下_AngleClassificationAndRelationships",
+      "mastery_type": "junior_kx_wb_2down_31_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b02",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-002",
+      "component_id": "kx115-wb-2down-3-1-section_basic-002",
+      "skill_id": "jh_數學2下_AngleClassificationAndRelationships",
+      "mastery_type": "junior_kx_wb_2down_31_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b03a",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-003",
+      "component_id": "kx115-wb-2down-3-1-section_basic-003-p01",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_31_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b03b",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-003",
+      "component_id": "kx115-wb-2down-3-1-section_basic-003-p02",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_31_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b04",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-004",
+      "component_id": "kx115-wb-2down-3-1-section_basic-004",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_31_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b05",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-005",
+      "component_id": "kx115-wb-2down-3-1-section_basic-005",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_31_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b06",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-006",
+      "component_id": "kx115-wb-2down-3-1-section_basic-006",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfNgon",
+      "mastery_type": "junior_kx_wb_2down_31_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b07",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-007",
+      "component_id": "kx115-wb-2down-3-1-section_basic-007",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfNgon",
+      "mastery_type": "junior_kx_wb_2down_31_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_b08",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_basic-008",
+      "component_id": "kx115-wb-2down-3-1-section_basic-008",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfNgon",
+      "mastery_type": "junior_kx_wb_2down_31_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_m01",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-1-section_mastery-001",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_31_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_31_m02",
+      "source_anchor_id": "kx115-wb-2down-3-1-section_mastery-002",
+      "component_id": "kx115-wb-2down-3-1-section_mastery-002",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_31_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c01",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-001",
+      "component_id": "kx115-wb-2down-3-C-concept_check-001",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfNgon",
+      "mastery_type": "junior_kx_wb_2down_ch3_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_k02",
+      "source_anchor_id": "kx115-wb-2down-3-C-computation-002",
+      "component_id": "kx115-wb-2down-3-C-computation-002",
+      "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles",
+      "mastery_type": "junior_kx_wb_2down_ch3_k02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-2down-3-C-concept_check-001",
+      "kx115-wb-2down-3-C-concept_check-002",
+      "kx115-wb-2down-3-C-concept_check-003",
+      "kx115-wb-2down-3-C-concept_check-004",
+      "kx115-wb-2down-3-C-concept_check-005",
+      "kx115-wb-2down-3-C-concept_check-006",
+      "kx115-wb-2down-3-C-concept_check-007",
+      "kx115-wb-2down-3-C-concept_understanding-001",
+      "kx115-wb-2down-3-C-concept_understanding-002",
+      "kx115-wb-2down-3-C-concept_understanding-003",
+      "kx115-wb-2down-3-C-concept_understanding-004",
+      "kx115-wb-2down-3-C-concept_understanding-005",
+      "kx115-wb-2down-3-C-computation-001",
+      "kx115-wb-2down-3-C-computation-002",
+      "kx115-wb-2down-3-C-computation-003",
+      "kx115-wb-2down-3-C-computation-004",
+      "kx115-wb-2down-3-C-computation-005",
+      "kx115-wb-2down-3-C-computation-006",
+      "kx115-wb-2down-3-C-exam_variant-001",
+      "kx115-wb-2down-3-C-literacy-001",
+      "kx115-wb-2down-3-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c01",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-001",
+        "component_id": "kx115-wb-2down-3-C-concept_check-001",
+        "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfNgon"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c02",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-002",
+        "component_id": "kx115-wb-2down-3-C-concept_check-002",
+        "skill_id": "jh_數學2下_MeaningOfCongruentTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c03",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-003",
+        "component_id": "kx115-wb-2down-3-C-concept_check-003",
+        "skill_id": "jh_數學2下_MeaningOfCongruentTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c04",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-004",
+        "component_id": "kx115-wb-2down-3-C-concept_check-004",
+        "skill_id": "jh_數學2下_AASCongruenceTheorem"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c05",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-005",
+        "component_id": "kx115-wb-2down-3-C-concept_check-005",
+        "skill_id": "jh_數學2下_SASCongruencePostulate"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c06",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-006",
+        "component_id": "kx115-wb-2down-3-C-concept_check-006",
+        "skill_id": "jh_數學2下_AngleBisectorConverseProperty"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_c07",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_check-007",
+        "component_id": "kx115-wb-2down-3-C-concept_check-007",
+        "skill_id": "jh_數學2下_IsoscelesTriangleProperty"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_u01",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-001",
+        "component_id": "kx115-wb-2down-3-C-concept_understanding-001",
+        "skill_id": "jh_數學2下_RHSCongruencePostulate"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_u02",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-002",
+        "component_id": "kx115-wb-2down-3-C-concept_understanding-002",
+        "skill_id": "jh_數學2下_PerpendicularBisectorProperty"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_u03",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-003",
+        "component_id": "kx115-wb-2down-3-C-concept_understanding-003",
+        "skill_id": "jh_數學2下_TriangleSideLengthRelationship"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_u04",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-004",
+        "component_id": "kx115-wb-2down-3-C-concept_understanding-004",
+        "skill_id": "jh_數學2下_TriangleSideLengthRelationship"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_u05",
+        "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-005",
+        "component_id": "kx115-wb-2down-3-C-concept_understanding-005",
+        "skill_id": "jh_數學2下_ComprehensiveApplications"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_k01",
+        "source_anchor_id": "kx115-wb-2down-3-C-computation-001",
+        "component_id": "kx115-wb-2down-3-C-computation-001",
+        "skill_id": "jh_數學2下_TriangleSideAngleRelationship"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_k02",
+        "source_anchor_id": "kx115-wb-2down-3-C-computation-002",
+        "component_id": "kx115-wb-2down-3-C-computation-002",
+        "skill_id": "jh_數學2下_InteriorAndExteriorAnglesOfTriangles"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_k03",
+        "source_anchor_id": "kx115-wb-2down-3-C-computation-003",
+        "component_id": "kx115-wb-2down-3-C-computation-003",
+        "skill_id": "jh_數學2下_PerpendicularBisectorProperty"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_k04",
+        "source_anchor_id": "kx115-wb-2down-3-C-computation-004",
+        "component_id": "kx115-wb-2down-3-C-computation-004",
+        "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_k05",
+        "source_anchor_id": "kx115-wb-2down-3-C-computation-005",
+        "component_id": "kx115-wb-2down-3-C-computation-005",
+        "skill_id": "jh_數學2下_TriangleSideAngleRelationship"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_k06",
+        "source_anchor_id": "kx115-wb-2down-3-C-computation-006",
+        "component_id": "kx115-wb-2down-3-C-computation-006",
+        "skill_id": "jh_數學2下_ApplicationsOfTriangleCongruence"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_e01",
+        "source_anchor_id": "kx115-wb-2down-3-C-exam_variant-001",
+        "component_id": "kx115-wb-2down-3-C-exam_variant-001",
+        "skill_id": "jh_數學2下_ComprehensiveApplications"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_l01",
+        "source_anchor_id": "kx115-wb-2down-3-C-literacy-001",
+        "component_id": "kx115-wb-2down-3-C-literacy-001",
+        "skill_id": "jh_數學2下_SASCongruencePostulate"
+      },
+      {
+        "operation_id": "junior_kx_wb_2down_ch3_l02",
+        "source_anchor_id": "kx115-wb-2down-3-C-literacy-002",
+        "component_id": "kx115-wb-2down-3-C-literacy-002",
+        "skill_id": "jh_數學2下_TriangleSideLengthRelationship"
+      }
+    ]
+  }
+}

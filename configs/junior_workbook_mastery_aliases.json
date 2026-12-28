@@ -162,6 +162,21 @@
       },
       "bundle_sha256": "390178b4bde485cca1ff129049d45877616a74e4e45ae90c6866fa3b3999abb1",
       "catalog_sha256": "0dfce55738c9c5d475bf9497e6c83ec46e98cd32b5c890aec6e73701c75a2462"
+    },
+    "junior_high.kangxuan_2down_33_triangle_congruence": {
+      "aliases": {
+        "junior_kx_wb_2down_33_b02e": "junior_kx_wb_2down_33_b02d"
+      },
+      "bundle_sha256": "0036405dd1f4c4d0fc3ea4a0ae0ee82c5eda125d5d3cca3699b61a1156ed7e80",
+      "catalog_sha256": "2309f8b3700c927538ec5c161c7453eee86d59b474de0e94bc14b9e391d774c7"
+    },
+    "junior_high.kangxuan_2down_35_triangle_side_angle": {
+      "aliases": {
+        "junior_kx_wb_2down_35_b01c": "junior_kx_wb_2down_35_b01a",
+        "junior_kx_wb_2down_35_b06c": "junior_kx_wb_2down_35_b06b"
+      },
+      "bundle_sha256": "c3f6051db4f54f637fed63f4acad8510b24f2369a3d2e8d4db86a816898d230b",
+      "catalog_sha256": "ab901e26d71f369db2e42ef152217772a023cec219ea81fa8552aa920edaf5e5"
     }
   },
   "schema": "junior_workbook_mastery_aliases.v1"

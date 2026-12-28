@@ -1,0 +1,110 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_2down_34_b01",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_basic-001",
+      "component_id": "kx115-wb-2down-3-4-section_basic-001",
+      "skill_id": "jh_數學2下_PerpendicularBisectorProperty",
+      "mastery_type": "junior_kx_wb_2down_34_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_b02",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_basic-002",
+      "component_id": "kx115-wb-2down-3-4-section_basic-002",
+      "skill_id": "jh_數學2下_PerpendicularBisectorProperty",
+      "mastery_type": "junior_kx_wb_2down_34_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_b03",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_basic-003",
+      "component_id": "kx115-wb-2down-3-4-section_basic-003",
+      "skill_id": "jh_數學2下_PerpendicularBisectorConverseProperty",
+      "mastery_type": "junior_kx_wb_2down_34_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_b04",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_basic-004",
+      "component_id": "kx115-wb-2down-3-4-section_basic-004",
+      "skill_id": "jh_數學2下_AngleBisectorProperty",
+      "mastery_type": "junior_kx_wb_2down_34_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_b05",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_basic-005",
+      "component_id": "kx115-wb-2down-3-4-section_basic-005",
+      "skill_id": "jh_數學2下_AngleBisectorConverseProperty",
+      "mastery_type": "junior_kx_wb_2down_34_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_b06",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_basic-006",
+      "component_id": "kx115-wb-2down-3-4-section_basic-006",
+      "skill_id": "jh_數學2下_IsoscelesTriangleProperty",
+      "mastery_type": "junior_kx_wb_2down_34_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_m01a",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-4-section_mastery-001-p01",
+      "skill_id": "jh_數學2下_IsoscelesTriangleProperty",
+      "mastery_type": "junior_kx_wb_2down_34_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_m01b",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_mastery-001",
+      "component_id": "kx115-wb-2down-3-4-section_mastery-001-p02",
+      "skill_id": "jh_數學2下_AngleBisectorProperty",
+      "mastery_type": "junior_kx_wb_2down_34_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_34_m02",
+      "source_anchor_id": "kx115-wb-2down-3-4-section_mastery-002",
+      "component_id": "kx115-wb-2down-3-4-section_mastery-002",
+      "skill_id": "jh_數學2下_ApplicationOfIsoscelesTriangleConverseProperty",
+      "mastery_type": "junior_kx_wb_2down_34_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c06",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-006",
+      "component_id": "kx115-wb-2down-3-C-concept_check-006",
+      "skill_id": "jh_數學2下_AngleBisectorConverseProperty",
+      "mastery_type": "junior_kx_wb_2down_ch3_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_c07",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_check-007",
+      "component_id": "kx115-wb-2down-3-C-concept_check-007",
+      "skill_id": "jh_數學2下_IsoscelesTriangleProperty",
+      "mastery_type": "junior_kx_wb_2down_ch3_c07"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_u02",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-002",
+      "component_id": "kx115-wb-2down-3-C-concept_understanding-002",
+      "skill_id": "jh_數學2下_PerpendicularBisectorProperty",
+      "mastery_type": "junior_kx_wb_2down_ch3_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_u05",
+      "source_anchor_id": "kx115-wb-2down-3-C-concept_understanding-005",
+      "component_id": "kx115-wb-2down-3-C-concept_understanding-005",
+      "skill_id": "jh_數學2下_ComprehensiveApplications",
+      "mastery_type": "junior_kx_wb_2down_ch3_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_k03",
+      "source_anchor_id": "kx115-wb-2down-3-C-computation-003",
+      "component_id": "kx115-wb-2down-3-C-computation-003",
+      "skill_id": "jh_數學2下_PerpendicularBisectorProperty",
+      "mastery_type": "junior_kx_wb_2down_ch3_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_2down_ch3_e01",
+      "source_anchor_id": "kx115-wb-2down-3-C-exam_variant-001",
+      "component_id": "kx115-wb-2down-3-C-exam_variant-001",
+      "skill_id": "jh_數學2下_ComprehensiveApplications",
+      "mastery_type": "junior_kx_wb_2down_ch3_e01"
+    }
+  ]
+}
