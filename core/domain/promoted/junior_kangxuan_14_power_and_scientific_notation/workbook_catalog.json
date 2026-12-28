@@ -1,0 +1,145 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_14_b01",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-001",
+      "component_id": "kx115-wb-1up-1-4-section_basic-001-b01",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_14_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b02",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-002",
+      "component_id": "kx115-wb-1up-1-4-section_basic-002-b02",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_14_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b03",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-003",
+      "component_id": "kx115-wb-1up-1-4-section_basic-003-b03",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_14_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b04",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-004",
+      "component_id": "kx115-wb-1up-1-4-section_basic-004-b04",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_14_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b05a",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-005",
+      "component_id": "kx115-wb-1up-1-4-section_basic-005-b05a",
+      "skill_id": "jh_數學1上_PowersOfTen",
+      "mastery_type": "junior_kx_wb_1up_14_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b05b",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-005",
+      "component_id": "kx115-wb-1up-1-4-section_basic-005-b05b",
+      "skill_id": "jh_數學1上_PowersOfTen",
+      "mastery_type": "junior_kx_wb_1up_14_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b06",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-006",
+      "component_id": "kx115-wb-1up-1-4-section_basic-006-b06",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b07a",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-007",
+      "component_id": "kx115-wb-1up-1-4-section_basic-007-b07a",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b07b",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-007",
+      "component_id": "kx115-wb-1up-1-4-section_basic-007-b07b",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b08",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-008",
+      "component_id": "kx115-wb-1up-1-4-section_basic-008-b08",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b09",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-009",
+      "component_id": "kx115-wb-1up-1-4-section_basic-009-b09",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_b09"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_b10",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_basic-010",
+      "component_id": "kx115-wb-1up-1-4-section_basic-010-b10",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_b10"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_m01",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_mastery-001",
+      "component_id": "kx115-wb-1up-1-4-section_mastery-001-m01",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_14_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_m02a",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_mastery-002",
+      "component_id": "kx115-wb-1up-1-4-section_mastery-002-m02a",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_m02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_14_m02b",
+      "source_anchor_id": "kx115-wb-1up-1-4-section_mastery-002",
+      "component_id": "kx115-wb-1up-1-4-section_mastery-002-m02b",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_14_m02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c04d",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+      "component_id": "kx115-wb-1up-1-C-concept_check-004-c04d",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_ch1_c04d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c06",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-006",
+      "component_id": "kx115-wb-1up-1-C-concept_check-006-c06",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_ch1_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_u06",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-006",
+      "component_id": "kx115-wb-1up-1-C-concept_understanding-006-u06",
+      "skill_id": "jh_數學1上_PowersOfTen",
+      "mastery_type": "junior_kx_wb_1up_ch1_u06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_k03",
+      "source_anchor_id": "kx115-wb-1up-1-C-computation-003",
+      "component_id": "kx115-wb-1up-1-C-computation-003-k03",
+      "skill_id": "jh_數學1上_ScientificNotation",
+      "mastery_type": "junior_kx_wb_1up_ch1_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_k04e",
+      "source_anchor_id": "kx115-wb-1up-1-C-computation-004",
+      "component_id": "kx115-wb-1up-1-C-computation-004-k04e",
+      "skill_id": "jh_數學1上_IntegerExponentiation",
+      "mastery_type": "junior_kx_wb_1up_ch1_k04e"
+    }
+  ]
+}

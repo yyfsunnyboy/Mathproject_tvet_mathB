@@ -1339,9 +1339,14 @@ def _junior_11_chapter_worksheet(volume, chapter, slots, section):
     pos = min(max(request.args.get("item", 1, type=int),1),len(slots))
     slot = slots[pos-1]
     here = url_for("practice.chapter_self_practice",volume=volume,chapter=chapter,item=pos,section=section)
-    session_key = "junior_worksheet_seeds_" + section.split()[0]
+    if section is None:
+        from core.junior_workbook_catalog import chapter_revision
+        session_key = "junior_workbook_seeds_" + chapter_revision(slots)
+        key = slot["source_anchor_id"]
+    else:
+        session_key = "junior_worksheet_seeds_" + section.split()[0]
+        key = str(pos)
     seeds = dict(session.get(session_key) or {})
-    key = str(pos)
     generated_drawing = bool(not slot["graded"] and str(slot.get("operation") or "").startswith("junior_kx_1down_61_src")
                              and drawing_study_label(slot["skill_id"],slot["operation"]))
     if request.method=="POST":

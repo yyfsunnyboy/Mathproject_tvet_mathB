@@ -1,0 +1,373 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_11_b01",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-001",
+      "component_id": "kx115-wb-1up-1-1-section_basic-001",
+      "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+      "mastery_type": "junior_kx_wb_1up_11_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b02",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-002",
+      "component_id": "kx115-wb-1up-1-1-section_basic-002",
+      "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+      "mastery_type": "junior_kx_wb_1up_11_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b03",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-003",
+      "component_id": "kx115-wb-1up-1-1-section_basic-003",
+      "skill_id": "jh_數學1上_NumberLine",
+      "mastery_type": "junior_kx_wb_1up_11_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b04",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-004",
+      "component_id": "kx115-wb-1up-1-1-section_basic-004",
+      "skill_id": "jh_數學1上_NumberLine",
+      "mastery_type": "junior_kx_wb_1up_11_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b05",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-005",
+      "component_id": "kx115-wb-1up-1-1-section_basic-005",
+      "skill_id": "jh_數學1上_ComparingNumbers",
+      "mastery_type": "junior_kx_wb_1up_11_b05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b06",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-006",
+      "component_id": "kx115-wb-1up-1-1-section_basic-006",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b07",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-007",
+      "component_id": "kx115-wb-1up-1-1-section_basic-007",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b08",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-008",
+      "component_id": "kx115-wb-1up-1-1-section_basic-008",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b09",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-009",
+      "component_id": "kx115-wb-1up-1-1-section_basic-009",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b09"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b10a",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-010",
+      "component_id": "kx115-wb-1up-1-1-section_basic-010-a",
+      "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+      "mastery_type": "junior_kx_wb_1up_11_b10a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b10b",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-010",
+      "component_id": "kx115-wb-1up-1-1-section_basic-010-b",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b10b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b10c",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-010",
+      "component_id": "kx115-wb-1up-1-1-section_basic-010-c",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b10c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_b10d",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_basic-010",
+      "component_id": "kx115-wb-1up-1-1-section_basic-010-d",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_b10d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_m01",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_mastery-001",
+      "component_id": "kx115-wb-1up-1-1-section_mastery-001",
+      "skill_id": "jh_數學1上_ComparingNumbers",
+      "mastery_type": "junior_kx_wb_1up_11_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_11_m02",
+      "source_anchor_id": "kx115-wb-1up-1-1-section_mastery-002",
+      "component_id": "kx115-wb-1up-1-1-section_mastery-002",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_11_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c01",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-001",
+      "component_id": "kx115-wb-1up-1-C-concept_check-001-c01",
+      "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch1_c01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c02",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-002",
+      "component_id": "kx115-wb-1up-1-C-concept_check-002-c02",
+      "skill_id": "jh_數學1上_ComparingNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch1_c02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c03",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-003",
+      "component_id": "kx115-wb-1up-1-C-concept_check-003-c03",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_ch1_c03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c04a",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+      "component_id": "kx115-wb-1up-1-C-concept_check-004-c04a",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_ch1_c04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_c04b",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+      "component_id": "kx115-wb-1up-1-C-concept_check-004-c04b",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_ch1_c04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_u01",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-001",
+      "component_id": "kx115-wb-1up-1-C-concept_understanding-001-u01",
+      "skill_id": "jh_數學1上_NumberLine",
+      "mastery_type": "junior_kx_wb_1up_ch1_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_u02",
+      "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-002",
+      "component_id": "kx115-wb-1up-1-C-concept_understanding-002-u02",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_ch1_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_k01",
+      "source_anchor_id": "kx115-wb-1up-1-C-computation-001",
+      "component_id": "kx115-wb-1up-1-C-computation-001-k01",
+      "skill_id": "jh_數學1上_ComparingNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch1_k01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch1_k02",
+      "source_anchor_id": "kx115-wb-1up-1-C-computation-002",
+      "component_id": "kx115-wb-1up-1-C-computation-002-k02",
+      "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+      "mastery_type": "junior_kx_wb_1up_ch1_k02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1up-1-C-concept_check-001",
+      "kx115-wb-1up-1-C-concept_check-002",
+      "kx115-wb-1up-1-C-concept_check-003",
+      "kx115-wb-1up-1-C-concept_check-004",
+      "kx115-wb-1up-1-C-concept_check-005",
+      "kx115-wb-1up-1-C-concept_check-006",
+      "kx115-wb-1up-1-C-concept_understanding-001",
+      "kx115-wb-1up-1-C-concept_understanding-002",
+      "kx115-wb-1up-1-C-concept_understanding-003",
+      "kx115-wb-1up-1-C-concept_understanding-004",
+      "kx115-wb-1up-1-C-concept_understanding-005",
+      "kx115-wb-1up-1-C-concept_understanding-006",
+      "kx115-wb-1up-1-C-computation-001",
+      "kx115-wb-1up-1-C-computation-002",
+      "kx115-wb-1up-1-C-computation-003",
+      "kx115-wb-1up-1-C-computation-004",
+      "kx115-wb-1up-1-C-computation-005",
+      "kx115-wb-1up-1-C-exam_variant-001",
+      "kx115-wb-1up-1-C-literacy-001",
+      "kx115-wb-1up-1-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c01",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-001",
+        "component_id": "kx115-wb-1up-1-C-concept_check-001-c01",
+        "skill_id": "jh_數學1上_PositiveAndNegativeNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c02",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-002",
+        "component_id": "kx115-wb-1up-1-C-concept_check-002-c02",
+        "skill_id": "jh_數學1上_ComparingNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c03",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-003",
+        "component_id": "kx115-wb-1up-1-C-concept_check-003-c03",
+        "skill_id": "jh_數學1上_OppositesAndAbsoluteValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c04a",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+        "component_id": "kx115-wb-1up-1-C-concept_check-004-c04a",
+        "skill_id": "jh_數學1上_OppositesAndAbsoluteValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c04b",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+        "component_id": "kx115-wb-1up-1-C-concept_check-004-c04b",
+        "skill_id": "jh_數學1上_OppositesAndAbsoluteValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c04c",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+        "component_id": "kx115-wb-1up-1-C-concept_check-004-c04c",
+        "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c04d",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-004",
+        "component_id": "kx115-wb-1up-1-C-concept_check-004-c04d",
+        "skill_id": "jh_數學1上_IntegerExponentiation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c05a",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-005",
+        "component_id": "kx115-wb-1up-1-C-concept_check-005-c05a",
+        "skill_id": "jh_數學1上_IntegerSubtractionOperation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c05b",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-005",
+        "component_id": "kx115-wb-1up-1-C-concept_check-005-c05b",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c05c",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-005",
+        "component_id": "kx115-wb-1up-1-C-concept_check-005-c05c",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_c06",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_check-006",
+        "component_id": "kx115-wb-1up-1-C-concept_check-006-c06",
+        "skill_id": "jh_數學1上_ScientificNotation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_u01",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-001",
+        "component_id": "kx115-wb-1up-1-C-concept_understanding-001-u01",
+        "skill_id": "jh_數學1上_NumberLine"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_u02",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-002",
+        "component_id": "kx115-wb-1up-1-C-concept_understanding-002-u02",
+        "skill_id": "jh_數學1上_OppositesAndAbsoluteValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_u03",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-003",
+        "component_id": "kx115-wb-1up-1-C-concept_understanding-003-u03",
+        "skill_id": "jh_數學1上_IntegerAdditionOperation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_u04",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-004",
+        "component_id": "kx115-wb-1up-1-C-concept_understanding-004-u04",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_u05",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-005",
+        "component_id": "kx115-wb-1up-1-C-concept_understanding-005-u05",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_u06",
+        "source_anchor_id": "kx115-wb-1up-1-C-concept_understanding-006",
+        "component_id": "kx115-wb-1up-1-C-concept_understanding-006-u06",
+        "skill_id": "jh_數學1上_PowersOfTen"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k01",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-001",
+        "component_id": "kx115-wb-1up-1-C-computation-001-k01",
+        "skill_id": "jh_數學1上_ComparingNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k02",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-002",
+        "component_id": "kx115-wb-1up-1-C-computation-002-k02",
+        "skill_id": "jh_數學1上_OppositesAndAbsoluteValue"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k03",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-003",
+        "component_id": "kx115-wb-1up-1-C-computation-003-k03",
+        "skill_id": "jh_數學1上_ScientificNotation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k04a",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-004",
+        "component_id": "kx115-wb-1up-1-C-computation-004-k04a",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k04b",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-004",
+        "component_id": "kx115-wb-1up-1-C-computation-004-k04b",
+        "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k04c",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-004",
+        "component_id": "kx115-wb-1up-1-C-computation-004-k04c",
+        "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k04d",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-004",
+        "component_id": "kx115-wb-1up-1-C-computation-004-k04d",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k04e",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-004",
+        "component_id": "kx115-wb-1up-1-C-computation-004-k04e",
+        "skill_id": "jh_數學1上_IntegerExponentiation"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_k05",
+        "source_anchor_id": "kx115-wb-1up-1-C-computation-005",
+        "component_id": "kx115-wb-1up-1-C-computation-005-k05",
+        "skill_id": "jh_數學1上_IntegerMultiplication"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_e01",
+        "source_anchor_id": "kx115-wb-1up-1-C-exam_variant-001",
+        "component_id": "kx115-wb-1up-1-C-exam_variant-001-e01",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_l01",
+        "source_anchor_id": "kx115-wb-1up-1-C-literacy-001",
+        "component_id": "kx115-wb-1up-1-C-literacy-001-l01",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch1_l02",
+        "source_anchor_id": "kx115-wb-1up-1-C-literacy-002",
+        "component_id": "kx115-wb-1up-1-C-literacy-002-l02",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers"
+      }
+    ]
+  }
+}

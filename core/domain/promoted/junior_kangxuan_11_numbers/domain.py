@@ -224,3 +224,22 @@ def resolve_catalog(rows):
          operation=f"junior_kx_11_src{i:02}" if i not in ORIGINAL_ONLY | DRAWING else None,
          graded=i not in ORIGINAL_ONLY | DRAWING,needs_drawing_review=i in DRAWING|{8,10,11,33})
          for i in sorted(mapped)}
+
+
+# Reviewed workbook extension. Legacy API remains unchanged for textbook operations.
+from . import workbook, chapter1_gencode_adapter
+_WB_MODULES = (workbook, chapter1_gencode_adapter,)
+WORKBOOK_OPERATIONS = {op: module for module in _WB_MODULES for op in module.OPERATIONS}
+_legacy_build, _legacy_validate, _legacy_adapt = build, validate, adapt
+
+def build(*,seed,domain_operation,constraints=None):
+    module=WORKBOOK_OPERATIONS.get(domain_operation)
+    if module is not None:return module.build(seed=seed,domain_operation=domain_operation,constraints=constraints)
+    return _legacy_build(seed=seed,domain_operation=domain_operation,constraints=constraints)
+def validate(matrix):
+    module=WORKBOOK_OPERATIONS.get(matrix.get("domain_operation"))
+    return module.validate(matrix) if module is not None else _legacy_validate(matrix)
+def adapt(matrix,*,domain_operation,**kwargs):
+    module=WORKBOOK_OPERATIONS.get(domain_operation)
+    if module is not None:return module.adapt(matrix,domain_operation=domain_operation,**kwargs)
+    return _legacy_adapt(matrix,domain_operation=domain_operation,**kwargs)

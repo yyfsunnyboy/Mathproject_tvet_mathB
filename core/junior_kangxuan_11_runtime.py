@@ -1,6 +1,5 @@
 """Runtime wiring for reviewed and promoted Kangxuan 1-1 only."""
 from hashlib import sha256
-from importlib import import_module
 from pathlib import Path
 from flask import g, has_request_context
 from core.junior_kangxuan_11_candidate import DOMAIN_KEY, OPERATIONS, SKILLS, resolve_catalog
@@ -9,31 +8,108 @@ VOLUME="數學1上"
 CHAPTER="1 整數的運算"
 SECTION="1-1 負數與數線"
 
-def _approved_runtime(domain_key=DOMAIN_KEY, operations=OPERATIONS, skills=SKILLS):
+def _approved_package(domain_key, operations, skills):
+    """Return hash-verified registry metadata; never activate a pending bundle."""
     from core.registry.promoted_capability_store import load_store
     from core.registry.taxonomy_registry import get_confirmed_skill_binding
+    from importlib.util import find_spec
+    import json
     try:
         entry=load_store()["domains"].get(domain_key)
-        if not entry or not entry.get("approved_by") or not entry.get("bundle_sha256") or set(entry.get("operations",{}))!=set(operations) or set(entry.get("skill_bindings",{}))!=set(skills):
-            return False
-        module=import_module(entry["domain_module"])
-        root=Path(module.__file__).resolve().parent
+        if not entry or not entry.get("approved_by") or not entry.get("bundle_sha256") or set(entry.get("skill_bindings",{}))!=set(skills):
+            return None
+        registered=set(entry.get("operations",{}))
+        extra=registered-set(operations)
+        if not set(operations)<=registered:
+            return None
+        spec=find_spec(entry["domain_module"])
+        if not spec or not spec.origin:
+            return None
+        root=Path(spec.origin).resolve().parent
         files=entry.get("package_files",{})
-        if set(files)!={"__init__.py","domain.py"}:
-            return False
-        if any(sha256((root/file).read_bytes()).hexdigest()!=digest for file,digest in files.items()):
-            return False
-        return all((get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key")==domain_key for skill in skills)
+        if not {"__init__.py","domain.py"}<=set(files):
+            return None
+        if not extra and set(files)!={"__init__.py","domain.py"}:
+            return None
+        if extra and ("workbook_catalog.json" not in files or not all(op.startswith("junior_kx_wb_") for op in extra)):
+            return None
+        actual={path.relative_to(root).as_posix():path for path in root.rglob("*")
+                if path.is_file() and "__pycache__" not in path.parts}
+        if set(actual)!=set(files) or any(sha256(actual[file].read_bytes()).hexdigest()!=digest for file,digest in files.items()):
+            return None
+        if not all((get_confirmed_skill_binding(skill) or {}).get("fixed_domain_key")==domain_key for skill in skills):
+            return None
+        manifest={}
+        if extra:
+            manifest=json.loads(actual["workbook_catalog.json"].read_text(encoding="utf8"))
+            rows=manifest["rows"]
+            if manifest.get("schema")!="junior_workbook_catalog.v1" or len(rows)!=len(extra) or {r["operation_id"] for r in rows}!=extra:
+                return None
+            for row in rows:
+                skill=row["skill_id"]
+                allowed=entry["skill_bindings"][skill]["allowed_operations"]
+                live=get_confirmed_skill_binding(skill) or {}
+                if row["operation_id"] not in allowed or row["operation_id"] not in live.get("allowed_types",()):
+                    return None
+        return entry,manifest
     except (ValueError,LookupError,OSError,ImportError,AttributeError,TypeError):
-        return False
+        return None
+
+def _approved_runtime(domain_key=DOMAIN_KEY, operations=OPERATIONS, skills=SKILLS):
+    return _approved_package(domain_key,operations,skills) is not None
+
+def _extend_approved_catalog(legacy, domain_key, operations, skills):
+    from core.junior_workbook_catalog import merge_assessment_slots
+    verified=_approved_package(domain_key,operations,skills)
+    if not verified:
+        return {}
+    entry,manifest=verified
+    rows=manifest.get("rows",[])
+    if not rows:
+        return legacy
+    merged=merge_assessment_slots(legacy,rows,
+        {skill:binding["allowed_operations"] for skill,binding in entry["skill_bindings"].items()})
+    for anchor,slot in merged.items():
+        if anchor not in legacy:
+            slot["workbook_release_sha256"]=entry["bundle_sha256"]
+    return merged
+
+def _workbook_chapter_domains():
+    # The first section of each volume-one chapter holds the chapter manifest.
+    from core import junior_kangxuan_21_candidate as ch2, junior_kangxuan_31_candidate as ch3
+    return [(VOLUME,CHAPTER,DOMAIN_KEY,OPERATIONS,SKILLS),
+            (ch2.SCOPE[1],ch2.SCOPE[2],ch2.DOMAIN_KEY,ch2.OPERATIONS,ch2.SKILLS),
+            (ch3.SCOPE[1],ch3.SCOPE[2],ch3.DOMAIN_KEY,ch3.OPERATIONS,ch3.SKILLS)]
+
+def workbook_chapter_slots(volume=VOLUME,chapter=CHAPTER):
+    """Whole chapter is exposed only when all promoted identities resolve."""
+    from core.junior_workbook_catalog import ordered_chapter_slots
+    domain=next((d for d in _workbook_chapter_domains() if d[:2]==(volume,chapter)),None)
+    if not domain:
+        return []
+    verified=_approved_package(*domain[2:])
+    if not verified:
+        return []
+    block=verified[1].get("chapter")
+    if not block:
+        return []
+    try:
+        expected_prefix=f"kx115-wb-1up-{chapter.split()[0]}-"
+        if not all(str(x).startswith(expected_prefix) for x in block["parents"]):
+            return []
+        return ordered_chapter_slots(block["parents"],block["operations"],card_catalog)
+    except (KeyError,TypeError,ValueError,IndexError):
+        return []
 
 def _fresh_catalog():
     if not _approved_runtime():
         return {}
     from models import TextbookExample
-    return resolve_catalog(TextbookExample.query.filter_by(
+    legacy=resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum="junior_high",source_volume=VOLUME,source_chapter=CHAPTER,source_section=SECTION
     ).all())
+    return _extend_approved_catalog(legacy,DOMAIN_KEY,OPERATIONS,SKILLS)
+
 
 def _fresh_catalog_12():
     from core import junior_kangxuan_12_candidate as domain
@@ -41,9 +117,10 @@ def _fresh_catalog_12():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_13():
@@ -52,9 +129,10 @@ def _fresh_catalog_13():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_14():
@@ -63,9 +141,10 @@ def _fresh_catalog_14():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_21():
@@ -74,9 +153,10 @@ def _fresh_catalog_21():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_22():
@@ -85,9 +165,10 @@ def _fresh_catalog_22():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_23():
@@ -96,9 +177,10 @@ def _fresh_catalog_23():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_24():
@@ -107,9 +189,10 @@ def _fresh_catalog_24():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_31():
@@ -118,9 +201,10 @@ def _fresh_catalog_31():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_32():
@@ -129,9 +213,10 @@ def _fresh_catalog_32():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def _fresh_catalog_33():
@@ -140,9 +225,10 @@ def _fresh_catalog_33():
     if not _approved_runtime(domain.DOMAIN_KEY, domain.OPERATIONS, domain.SKILLS):
         return {}
     curriculum, volume, chapter, section = domain.SCOPE
-    return domain.resolve_catalog(TextbookExample.query.filter_by(
+    legacy=domain.resolve_catalog(TextbookExample.query.filter_by(
         source_curriculum=curriculum, source_volume=volume, source_chapter=chapter, source_section=section
     ).all())
+    return _extend_approved_catalog(legacy,domain.DOMAIN_KEY,domain.OPERATIONS,domain.SKILLS)
 
 
 def catalog(section=SECTION):
@@ -283,6 +369,10 @@ def worksheet(section=SECTION):
 
 
 def worksheet_scope(volume, chapter, section=None):
+    if volume==VOLUME and not section:
+        complete=workbook_chapter_slots(volume,chapter)
+        if complete:
+            return None,complete
     if volume=="數學3下":
         from core.junior_kangxuan_3down_runtime import worksheet_scope as three_down_worksheet
         return three_down_worksheet(volume,chapter,section)
@@ -320,6 +410,11 @@ def worksheet_scope(volume, chapter, section=None):
 
 
 def chapter_slot(current):
+    if str(current.get('problem_type_id') or '').startswith('junior_kx_wb_'):
+        from core.junior_workbook_catalog import workbook_chapter_slot
+        matches=[slot for volume,chapter,*_ in _workbook_chapter_domains()
+                 if (slot:=workbook_chapter_slot(current,workbook_chapter_slots(volume,chapter))) is not None]
+        return matches[0] if len(matches)==1 else None
     return next((row for row in card_catalog(current.get("skill_id")).values()
                  if row["worksheet_order"] is not None and row["skill_id"]==current["skill_id"]
                  and row["textbook_example_id"]==current.get("textbook_example_id")), None)

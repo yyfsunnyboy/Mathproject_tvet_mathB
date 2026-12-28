@@ -692,6 +692,8 @@ def slim_payload_for_store(data: dict[str, Any], *, skill_id: str, question_uid:
             stored["reference_solution"]=[str(line)[:1000] for line in data["reference_solution"][:20]]
     if data.get("chapter_assessment") is True:
         stored["chapter_assessment"] = True
+        if str(stored.get("problem_type_id") or "").startswith("junior_kx_wb_"):
+            stored["records_skill_mastery"] = False
         stored["chapter_historical"] = data.get("chapter_historical") is True
         solution = (data.get("reference_solution") or data.get("solution_steps")
                     or data.get("detailed_solution") or data.get("solution") or [])
