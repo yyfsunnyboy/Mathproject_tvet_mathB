@@ -1,0 +1,124 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3down_22_b01",
+      "source_anchor_id": "kx115-wb-3down-2-2-section_basic-001",
+      "component_id": "kx115-wb-3down-2-2-section_basic-001",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_22_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_22_b02",
+      "source_anchor_id": "kx115-wb-3down-2-2-section_basic-002",
+      "component_id": "kx115-wb-3down-2-2-section_basic-002",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_22_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_22_b03",
+      "source_anchor_id": "kx115-wb-3down-2-2-section_basic-003",
+      "component_id": "kx115-wb-3down-2-2-section_basic-003",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_22_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_22_b04",
+      "source_anchor_id": "kx115-wb-3down-2-2-section_basic-004",
+      "component_id": "kx115-wb-3down-2-2-section_basic-004",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_22_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_22_m01",
+      "source_anchor_id": "kx115-wb-3down-2-2-section_mastery-001",
+      "component_id": "kx115-wb-3down-2-2-section_mastery-001",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_22_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_22_m02",
+      "source_anchor_id": "kx115-wb-3down-2-2-section_mastery-002",
+      "component_id": "kx115-wb-3down-2-2-section_mastery-002",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_22_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_c05",
+      "source_anchor_id": "kx115-wb-3down-2-C-concept_check-005",
+      "component_id": "kx115-wb-3down-2-C-concept_check-005",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_c06",
+      "source_anchor_id": "kx115-wb-3down-2-C-concept_check-006",
+      "component_id": "kx115-wb-3down-2-C-concept_check-006",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_c07",
+      "source_anchor_id": "kx115-wb-3down-2-C-concept_check-007",
+      "component_id": "kx115-wb-3down-2-C-concept_check-007",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_c07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_c08",
+      "source_anchor_id": "kx115-wb-3down-2-C-concept_check-008",
+      "component_id": "kx115-wb-3down-2-C-concept_check-008",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_c08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_u03",
+      "source_anchor_id": "kx115-wb-3down-2-C-concept_understanding-003",
+      "component_id": "kx115-wb-3down-2-C-concept_understanding-003",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_u03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_u05",
+      "source_anchor_id": "kx115-wb-3down-2-C-concept_understanding-005",
+      "component_id": "kx115-wb-3down-2-C-concept_understanding-005",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_ch2_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_k02",
+      "source_anchor_id": "kx115-wb-3down-2-C-computation-002",
+      "component_id": "kx115-wb-3down-2-C-computation-002",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_k02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_k03",
+      "source_anchor_id": "kx115-wb-3down-2-C-computation-003",
+      "component_id": "kx115-wb-3down-2-C-computation-003",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_ch2_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_e01",
+      "source_anchor_id": "kx115-wb-3down-2-C-exam_variant-001",
+      "component_id": "kx115-wb-3down-2-C-exam_variant-001",
+      "skill_id": "jh_數學3下_UnderstandingProbability",
+      "mastery_type": "junior_kx_wb_3down_ch2_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_l01",
+      "source_anchor_id": "kx115-wb-3down-2-C-literacy-001",
+      "component_id": "kx115-wb-3down-2-C-literacy-001",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_ch2_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch2_l02",
+      "source_anchor_id": "kx115-wb-3down-2-C-literacy-002",
+      "component_id": "kx115-wb-3down-2-C-literacy-002",
+      "skill_id": "jh_數學3下_TreeDiagram",
+      "mastery_type": "junior_kx_wb_3down_ch2_l02"
+    }
+  ]
+}
