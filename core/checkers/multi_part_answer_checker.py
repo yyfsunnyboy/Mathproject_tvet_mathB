@@ -243,6 +243,25 @@ def _check_part(
     if part.get("required_form") == "junior_quadratic_root_set":
         from core.checkers.junior_quadratic_root_set_checker import check_quadratic_root_set
         return check_quadratic_root_set(student_answer,expected_answer)
+    if part.get("required_form") in {"junior_workbook_segment_path", "junior_workbook_ray_path", "junior_workbook_polygon_path", "junior_workbook_grid_polygon", "junior_workbook_grid_cell_set"}:
+        import json
+        form=part["required_form"]
+        def nodes(v):
+            if not isinstance(v,str) or len(v)>700:return None
+            try: seq=json.loads(v)
+            except (ValueError,TypeError):return None
+            if not isinstance(seq,list) or not 1<=len(seq)<=36:return None
+            if form in {"junior_workbook_grid_polygon","junior_workbook_grid_cell_set"}:
+                if not all(isinstance(p,list) and len(p)==2 and all(type(x) is int and -20<=x<=20 for x in p) for p in seq):return None
+                seq=[tuple(p) for p in seq]
+            elif not all(isinstance(p,str) and 1<=len(p)<=6 for p in seq):return None
+            return tuple(seq) if len(set(seq))==len(seq) else None
+        a,b=nodes(student_answer),nodes(expected_answer)
+        if a is None or b is None or len(a)!=len(b):return False
+        if form=="junior_workbook_grid_cell_set":return set(a)==set(b)
+        if form=="junior_workbook_ray_path":return a==b
+        if form=="junior_workbook_segment_path":return a==b or a==b[::-1]
+        return any(a==b[i:]+b[:i] or a==b[::-1][i:]+b[::-1][:i] for i in range(len(b)))
     if part.get("required_form") == "junior_workbook_ordered_frequencies":
         # The chart sends exact frequency heights ordered by group, not pixels.
         # Missing, noninteger, permuted, or extra heights cannot pass.

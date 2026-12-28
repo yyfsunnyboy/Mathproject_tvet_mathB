@@ -313,7 +313,87 @@
         wrapper.append(guide,svg,cells,status,clear,hidden);draw();return wrapper;
     }
 
+    // Exact semantic geometry creation: click named points, grid vertices,
+    // or occupied projection cells. Scores are geometric identities, not pixels.
+    function createWorkbookGeometryControl(part,index) {
+        const spec=part.canvas.junior_workbook_geometry,mode=spec.mode;
+        const key=String(part.key||part.field_key||("part_"+(index+1)));
+        const wrap=document.createElement("div");wrap.className="multi-part-canvas-wrap junior-workbook-geometry";wrap.style.cssText="width:100%;max-width:360px;margin:auto;display:flex;flex-direction:column;gap:8px;";
+        const hidden=document.createElement("input");hidden.type="hidden";hidden.id="multi-part-input-"+key;hidden.className="multi-part-input";hidden.dataset.fieldKey=key;hidden.dataset.partIndex=String(index);hidden.dataset.answerOrder=String(part.answer_order??index);
+        const NS="http://www.w3.org/2000/svg",W=320,H=320,P=25,span=270;
+        const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 320 320");svg.setAttribute("role","group");svg.setAttribute("aria-label","幾何作圖");svg.style.cssText="width:100%;display:block;background:white;border:1px solid #cbd5e1;border-radius:8px;touch-action:manipulation;";
+        const add=(tag,attrs,parent=svg)=>{const n=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));parent.append(n);return n;};
+        const label=(x,y,t,parent=svg)=>{const e=add("text",{x,y,"font-size":13,fill:"#1e293b","text-anchor":"middle"},parent);e.textContent=t;};
+        let selected=[], X,Y,coord;
+        if(mode==="grid_fill"){
+            const cols=Number(spec.width),rows=Number(spec.height);if(![cols,rows].every(v=>Number.isInteger(v)&&v>=2&&v<=6))throw new Error("Invalid grid");
+            const size=span/Math.max(cols,rows),left=(W-cols*size)/2,bottom=(H+rows*size)/2;
+            X=x=>left+(x+.5)*size;Y=y=>bottom-(y+.5)*size;
+            for(let x=0;x<cols;x++)for(let y=0;y<rows;y++){
+                const box=add("rect",{x:X(x)-size/2,y:Y(y)-size/2,width:size,height:size,fill:"#fff",stroke:"#64748b","stroke-width":1.5,tabindex:0,role:"button","data-cell":x+","+y,"aria-label":(y+1)+" 排 "+(x+1)+" 欄"});
+                const click=()=>{if(hidden.disabled)return;const found=selected.findIndex(p=>p[0]===x&&p[1]===y);if(found>=0){selected.splice(found,1);box.setAttribute("fill","#fff");box.setAttribute("aria-pressed","false");}else{selected.push([x,y]);box.setAttribute("fill","#60a5fa");box.setAttribute("aria-pressed","true");}draw();};
+                box.addEventListener("click",click);box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();click();}});
+            }
+        }else{
+            const lo=Number(spec.x_min),hi=Number(spec.x_max),bot=Number(spec.y_min),top=Number(spec.y_max);
+            if(![lo,hi,bot,top].every(Number.isInteger)||hi<=lo||top<=bot||hi-lo>16||top-bot>16)throw new Error("Invalid geometry bounds");
+            const scale=span/Math.max(hi-lo,top-bot),left=(W-(hi-lo)*scale)/2,upper=(H-(top-bot)*scale)/2;
+            X=x=>left+(x-lo)*scale;Y=y=>upper+(top-y)*scale;
+            if(mode==="grid_path"){
+                for(let x=lo;x<=hi;x++)add("line",{x1:X(x),x2:X(x),y1:Y(bot),y2:Y(top),stroke:"#dbe4ee","stroke-width":1});
+                for(let y=bot;y<=top;y++)add("line",{x1:X(lo),x2:X(hi),y1:Y(y),y2:Y(y),stroke:"#dbe4ee","stroke-width":1});
+                // Coordinate labels match the actual requested vertices; not freehand pixels.
+                add("line",{x1:X(lo),x2:X(hi),y1:Y(0),y2:Y(0),stroke:"#94a3b8","stroke-width":1.3});
+                add("line",{x1:X(0),x2:X(0),y1:Y(bot),y2:Y(top),stroke:"#94a3b8","stroke-width":1.3});
+                for(let x=lo;x<=hi;x++)if(x!==0)label(X(x),Y(0)+14,String(x));
+                for(let y=bot;y<=top;y++)if(y!==0)label(X(0)-12,Y(y)+4,String(y));
+                label(X(0)+8,Y(0)+14,"0");label(X(hi)+12,Y(0)+4,"x");label(X(0),Y(top)-8,"y");
+                if(spec.axis==="vertical")add("line",{x1:X(0),x2:X(0),y1:Y(bot),y2:Y(top),stroke:"#475569","stroke-width":2,"stroke-dasharray":"6 4"});
+                else{const low=Math.max(lo,bot),high=Math.min(hi,top);add("line",{x1:X(low),x2:X(high),y1:Y(low),y2:Y(high),stroke:"#475569","stroke-width":2,"stroke-dasharray":"6 4"});}
+                add("polygon",{points:spec.original.map(p=>X(p[0])+","+Y(p[1])).join(" "),fill:"#fde68a","fill-opacity":.6,stroke:"#b45309","stroke-width":2});
+                svg.addEventListener("click",ev=>{if(hidden.disabled)return;const rect=svg.getBoundingClientRect(),px=(ev.clientX-rect.left)*W/rect.width,py=(ev.clientY-rect.top)*H/rect.height;
+                    const x=Math.round(lo+(px-left)/scale),y=Math.round(top-(py-upper)/scale);if(x>=lo&&x<=hi&&y>=bot&&y<=top)pick([x,y]);});
+                coord=p=>p;
+            }else{
+                const by=new Map(spec.points.map(p=>[p.label,[p.x,p.y]]));coord=p=>by.get(p);
+                for(const p of spec.points){const x=X(p.x),y=Y(p.y),c=add("circle",{cx:x,cy:y,r:6,fill:"#334155",stroke:"white","stroke-width":1,tabindex:0,role:"button","data-point":p.label,"aria-label":p.label});
+                    const hit=add("circle",{cx:x,cy:y,r:15,fill:"transparent",stroke:"none","data-point":p.label});
+                    const fn=()=>pick(p.label);c.addEventListener("click",fn);hit.addEventListener("click",fn);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn();}});
+                    label(x,y-10,p.label);
+                }
+            }
+        }
+        const layer=add("g",{"aria-hidden":"true","pointer-events":"none"}),status=document.createElement("small");status.setAttribute("aria-live","polite");
+        const guide=document.createElement("div");guide.style.cssText="font-size:14px;color:#334155";
+        guide.textContent=(mode==="grid_fill"?"點選應填色的方格，再點取消。":mode==="grid_path"?"依序點選對稱圖形的頂點。":"依題意點選點位。可撤銷或清除重畫。");
+        function draw(){layer.replaceChildren();
+            if(mode!=="grid_fill"&&selected.length){
+                const coords=selected.map(coord),pts=coords.map(p=>X(p[0])+","+Y(p[1]));
+                if(pts.length>1){let arr=pts;
+                    if(spec.kind==="polygon"&&pts.length===spec.count)arr=pts.concat(pts[0]);
+                    if(spec.kind==="ray"&&pts.length===2){const a=coords[0],b=coords[1],dx=b[0]-a[0],dy=b[1]-a[1],times=[];
+                        for(const x of [spec.x_min,spec.x_max])if(dx){const t=(x-a[0])/dx,y=a[1]+dy*t;if(t>0&&y>=spec.y_min&&y<=spec.y_max)times.push(t);}
+                        for(const y of [spec.y_min,spec.y_max])if(dy){const t=(y-a[1])/dy,x=a[0]+dx*t;if(t>0&&x>=spec.x_min&&x<=spec.x_max)times.push(t);}
+                        const t=Math.min(...times);if(Number.isFinite(t)){const ex=X(a[0]+t*dx),ey=Y(a[1]+t*dy),ax=X(a[0]),ay=Y(a[1]),mag=Math.hypot(ex-ax,ey-ay),ux=(ex-ax)/mag,uy=(ey-ay)/mag;arr=[pts[0],ex+","+ey];add("polyline",{points:(ex-9*ux+5*uy)+","+(ey-9*uy-5*ux)+" "+ex+","+ey+" "+(ex-9*ux-5*uy)+","+(ey-9*uy+5*ux),fill:"none",stroke:"#1d4ed8","stroke-width":2.5},layer);}
+                    }
+                    add("polyline",{points:arr.join(" "),fill:"none",stroke:"#2563eb","stroke-width":2.5},layer);
+                }
+                for(const p of coords)add("circle",{cx:X(p[0]),cy:Y(p[1]),r:5,fill:"#2563eb",stroke:"white","stroke-width":.8},layer);
+            }
+            const complete=mode==="grid_fill"?selected.length>0:selected.length===spec.count;
+            hidden.value=complete?JSON.stringify(selected):"";status.textContent=mode==="grid_fill"?selected.length+" 個方格":selected.length+"/"+spec.count+" 點";
+            hidden.dispatchEvent(new Event("input",{bubbles:true}));hidden.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+        function pick(p){if(hidden.disabled||selected.length>=spec.count||selected.some(x=>JSON.stringify(x)===JSON.stringify(p)))return;selected.push(p);draw();}
+        const undo=document.createElement("button");undo.type="button";undo.textContent="撤銷上一個點";undo.className="multi-part-canvas-clear";
+        undo.addEventListener("click",()=>{if(!hidden.disabled&&mode!=="grid_fill"){selected.pop();draw();}});
+        const clear=document.createElement("button");clear.type="button";clear.textContent="清除重畫";clear.className="multi-part-canvas-clear";
+        clear.addEventListener("click",()=>{if(hidden.disabled)return;selected=[];svg.querySelectorAll("[data-cell]").forEach(e=>{e.setAttribute("fill","white");e.setAttribute("aria-pressed","false");});draw();});
+        wrap.append(guide,svg,status);if(mode!=="grid_fill")wrap.append(undo);wrap.append(clear,hidden);draw();return wrap;
+    }
+
     function createCanvasControl(part, index) {
+        if (part.canvas?.junior_workbook_geometry) return createWorkbookGeometryControl(part,index);
         if (part.canvas?.junior_workbook_chart) return createWorkbookChartControl(part,index);
         if (part.canvas?.junior_exact_line === true) return createExactLineControl(part,index);
         if (part.canvas?.junior_number_line === true && globalThis.JuniorNumberLineCanvas?.create) {

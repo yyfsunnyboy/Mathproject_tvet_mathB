@@ -395,6 +395,25 @@ def build_correct_answer_display(current: dict[str, Any]) -> dict[str, Any] | No
                 shown=shown.replace("*","")
                 items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
                 continue
+            geom = (part.get("canvas") or {}).get("junior_workbook_geometry")
+            if geom and str(ctx.get("problem_type_id") or "").startswith("junior_kx_wb_1down_61_"):
+                import json
+                try:
+                    points = json.loads(value) if isinstance(value, str) else value
+                    mode = geom.get("mode")
+                    if mode == "grid_fill":
+                        rows = {y: sorted(x + 1 for x, yy in points if yy == y) for y in range(geom["height"])}
+                        shown = "\n".join(f"由下往上第 {y+1} 排：" + ("、".join(map(str, xs)) + " 格（由左往右）" if xs else "不填色") for y, xs in rows.items())
+                    elif mode == "grid_path":
+                        shown = " → ".join(f"({x},{y})" for x,y in points) + "，再連回起點。"
+                    elif mode == "point_path":
+                        shown = " → ".join(points) + ("，再連回起點。" if geom.get("kind") == "polygon" else "。")
+                    else:
+                        shown = str(value)
+                    items.append({"key":key,"label":str(part.get("label") or key),"value":shown})
+                    continue
+                except (TypeError, ValueError, KeyError):
+                    pass
             shown = (_u05_reflection_expression(ctx, part, value)
                      or _u04_sine_form_display(ctx, part, value)
                      or _list_answer_display(ctx, part, value)

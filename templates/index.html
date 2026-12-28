@@ -2451,7 +2451,7 @@
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
     <script src="{{ url_for('static', filename='js/junior_numberline_canvas.js') }}?v=junior-numberline-marker-20261225"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-workbook-chart-20261228"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-workbook-chart-geometry-20261228"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
     <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=2"></script>
@@ -9571,7 +9571,7 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (/^junior_kx_wb_1down_(?:51_|ch5_)/.test(String(data.problem_type_id || ''))
+                    if (/^junior_kx_wb_1down_(?:51_|ch5_|61_|ch6_)/.test(String(data.problem_type_id || ''))
                         && data.visual_spec?.kind === 'image' && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
                         const img=document.createElement('img');
                         img.src=data.image_base64;img.alt='題目統計圖';

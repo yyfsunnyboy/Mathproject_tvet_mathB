@@ -1,0 +1,228 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1down_61_b01a",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-001",
+      "component_id": "kx115-wb-1down-6-1-section_basic-001-p01",
+      "skill_id": "jh_數學1下_PointsLinesAnglesAndNotation",
+      "mastery_type": "junior_kx_wb_1down_61_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b01b",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-001",
+      "component_id": "kx115-wb-1down-6-1-section_basic-001-p02",
+      "skill_id": "jh_數學1下_PointsLinesAnglesAndNotation",
+      "mastery_type": "junior_kx_wb_1down_61_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b01c",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-001",
+      "component_id": "kx115-wb-1down-6-1-section_basic-001-p03",
+      "skill_id": "jh_數學1下_Polygons",
+      "mastery_type": "junior_kx_wb_1down_61_b01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b02a",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-002",
+      "component_id": "kx115-wb-1down-6-1-section_basic-002-p01",
+      "skill_id": "jh_數學1下_Polygons",
+      "mastery_type": "junior_kx_wb_1down_61_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b02b",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-002",
+      "component_id": "kx115-wb-1down-6-1-section_basic-002-p02",
+      "skill_id": "jh_數學1下_PointsLinesAnglesAndNotation",
+      "mastery_type": "junior_kx_wb_1down_61_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b02c",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-002",
+      "component_id": "kx115-wb-1down-6-1-section_basic-002-p03",
+      "skill_id": "jh_數學1下_PointsLinesAnglesAndNotation",
+      "mastery_type": "junior_kx_wb_1down_61_b02c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b03",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-003",
+      "component_id": "kx115-wb-1down-6-1-section_basic-003",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b04a",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-004",
+      "component_id": "kx115-wb-1down-6-1-section_basic-004-p01",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b04b",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-004",
+      "component_id": "kx115-wb-1down-6-1-section_basic-004-p02",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b04c",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-004",
+      "component_id": "kx115-wb-1down-6-1-section_basic-004-p03",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b04d",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-004",
+      "component_id": "kx115-wb-1down-6-1-section_basic-004-p04",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b04d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b04e",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-004",
+      "component_id": "kx115-wb-1down-6-1-section_basic-004-p05",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b04e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b04f",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-004",
+      "component_id": "kx115-wb-1down-6-1-section_basic-004-p06",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b04f"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b05a",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-005",
+      "component_id": "kx115-wb-1down-6-1-section_basic-005-p01",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b05b",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-005",
+      "component_id": "kx115-wb-1down-6-1-section_basic-005-p02",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b06",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-006",
+      "component_id": "kx115-wb-1down-6-1-section_basic-006",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b07a",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-007",
+      "component_id": "kx115-wb-1down-6-1-section_basic-007-p01",
+      "skill_id": "jh_數學1下_ThreeViewDrawings",
+      "mastery_type": "junior_kx_wb_1down_61_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b07b",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-007",
+      "component_id": "kx115-wb-1down-6-1-section_basic-007-p02",
+      "skill_id": "jh_數學1下_ThreeViewDrawings",
+      "mastery_type": "junior_kx_wb_1down_61_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b07c",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-007",
+      "component_id": "kx115-wb-1down-6-1-section_basic-007-p03",
+      "skill_id": "jh_數學1下_ThreeViewDrawings",
+      "mastery_type": "junior_kx_wb_1down_61_b07c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b08a",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-008",
+      "component_id": "kx115-wb-1down-6-1-section_basic-008-p01",
+      "skill_id": "jh_數學1下_ThreeViewDrawings",
+      "mastery_type": "junior_kx_wb_1down_61_b08a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_b08b",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_basic-008",
+      "component_id": "kx115-wb-1down-6-1-section_basic-008-p02",
+      "skill_id": "jh_數學1下_ThreeViewDrawings",
+      "mastery_type": "junior_kx_wb_1down_61_b08b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_m01",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_mastery-001",
+      "component_id": "kx115-wb-1down-6-1-section_mastery-001",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_61_m02",
+      "source_anchor_id": "kx115-wb-1down-6-1-section_mastery-002",
+      "component_id": "kx115-wb-1down-6-1-section_mastery-002",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_61_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch6_e01",
+      "source_anchor_id": "kx115-wb-1down-6-C-exam_variant-001",
+      "component_id": "kx115-wb-1down-6-C-exam_variant-001",
+      "skill_id": "jh_數學1下_ThreeViewDrawings",
+      "mastery_type": "junior_kx_wb_1down_ch6_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch6_l01",
+      "source_anchor_id": "kx115-wb-1down-6-C-literacy-001",
+      "component_id": "kx115-wb-1down-6-C-literacy-001",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_ch6_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch6_l02",
+      "source_anchor_id": "kx115-wb-1down-6-C-literacy-002",
+      "component_id": "kx115-wb-1down-6-C-literacy-002",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_ch6_l02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1down_ch6_l03",
+      "source_anchor_id": "kx115-wb-1down-6-C-literacy-003",
+      "component_id": "kx115-wb-1down-6-C-literacy-003",
+      "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures",
+      "mastery_type": "junior_kx_wb_1down_ch6_l03"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1down-6-C-exam_variant-001",
+      "kx115-wb-1down-6-C-literacy-001",
+      "kx115-wb-1down-6-C-literacy-002",
+      "kx115-wb-1down-6-C-literacy-003"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1down_ch6_e01",
+        "source_anchor_id": "kx115-wb-1down-6-C-exam_variant-001",
+        "component_id": "kx115-wb-1down-6-C-exam_variant-001",
+        "skill_id": "jh_數學1下_ThreeViewDrawings"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch6_l01",
+        "source_anchor_id": "kx115-wb-1down-6-C-literacy-001",
+        "component_id": "kx115-wb-1down-6-C-literacy-001",
+        "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch6_l02",
+        "source_anchor_id": "kx115-wb-1down-6-C-literacy-002",
+        "component_id": "kx115-wb-1down-6-C-literacy-002",
+        "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures"
+      },
+      {
+        "operation_id": "junior_kx_wb_1down_ch6_l03",
+        "source_anchor_id": "kx115-wb-1down-6-C-literacy-003",
+        "component_id": "kx115-wb-1down-6-C-literacy-003",
+        "skill_id": "jh_數學1下_PerpendicularBisectorsAndLineSymmetricFigures"
+      }
+    ]
+  }
+}
