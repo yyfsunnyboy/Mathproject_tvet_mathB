@@ -1,0 +1,257 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_23_b01a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-001",
+      "component_id": "kx115-wb-1up-2-3-section_basic-001-23_b01a",
+      "skill_id": "jh_數學1上_SimplestFraction",
+      "mastery_type": "junior_kx_wb_1up_23_b01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b01b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-001",
+      "component_id": "kx115-wb-1up-2-3-section_basic-001-23_b01b",
+      "skill_id": "jh_數學1上_SimplestFraction",
+      "mastery_type": "junior_kx_wb_1up_23_b01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b02a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-002",
+      "component_id": "kx115-wb-1up-2-3-section_basic-002-23_b02a",
+      "skill_id": "jh_數學1上_SimplestFraction",
+      "mastery_type": "junior_kx_wb_1up_23_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b02b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-002",
+      "component_id": "kx115-wb-1up-2-3-section_basic-002-23_b02b",
+      "skill_id": "jh_數學1上_SimplestFraction",
+      "mastery_type": "junior_kx_wb_1up_23_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b03a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-003",
+      "component_id": "kx115-wb-1up-2-3-section_basic-003-23_b03a",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b03b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-003",
+      "component_id": "kx115-wb-1up-2-3-section_basic-003-23_b03b",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b04a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-004",
+      "component_id": "kx115-wb-1up-2-3-section_basic-004-23_b04a",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b04b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-004",
+      "component_id": "kx115-wb-1up-2-3-section_basic-004-23_b04b",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b04c",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-004",
+      "component_id": "kx115-wb-1up-2-3-section_basic-004-23_b04c",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b05a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-005",
+      "component_id": "kx115-wb-1up-2-3-section_basic-005-23_b05a",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b05b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-005",
+      "component_id": "kx115-wb-1up-2-3-section_basic-005-23_b05b",
+      "skill_id": "jh_數學1上_FractionAdditionAndSubtraction",
+      "mastery_type": "junior_kx_wb_1up_23_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b06",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-006",
+      "component_id": "kx115-wb-1up-2-3-section_basic-006-23_b06",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_23_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b07a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-007",
+      "component_id": "kx115-wb-1up-2-3-section_basic-007-23_b07a",
+      "skill_id": "jh_數學1上_FractionMultiplication",
+      "mastery_type": "junior_kx_wb_1up_23_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b07b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-007",
+      "component_id": "kx115-wb-1up-2-3-section_basic-007-23_b07b",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_23_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b08a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-008",
+      "component_id": "kx115-wb-1up-2-3-section_basic-008-23_b08a",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_23_b08a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b08b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-008",
+      "component_id": "kx115-wb-1up-2-3-section_basic-008-23_b08b",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_23_b08b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b09a",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-009",
+      "component_id": "kx115-wb-1up-2-3-section_basic-009-23_b09a",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_23_b09a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b09b",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-009",
+      "component_id": "kx115-wb-1up-2-3-section_basic-009-23_b09b",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_23_b09b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b09c",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-009",
+      "component_id": "kx115-wb-1up-2-3-section_basic-009-23_b09c",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_23_b09c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_b09d",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_basic-009",
+      "component_id": "kx115-wb-1up-2-3-section_basic-009-23_b09d",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_23_b09d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_m01",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_mastery-001",
+      "component_id": "kx115-wb-1up-2-3-section_mastery-001-23_m01",
+      "skill_id": "jh_數學1上_SimplestFraction",
+      "mastery_type": "junior_kx_wb_1up_23_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_23_m02",
+      "source_anchor_id": "kx115-wb-1up-2-3-section_mastery-002",
+      "component_id": "kx115-wb-1up-2-3-section_mastery-002-23_m02",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_23_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c01b",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-001",
+      "component_id": "kx115-wb-1up-2-C-concept_check-001-ch2_c01b",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_ch2_c01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c03a",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+      "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03a",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_c03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c03b",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+      "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03b",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_ch2_c03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c03c",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+      "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03c",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_ch2_c03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c03d",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+      "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03d",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_ch2_c03d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_u04",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-004",
+      "component_id": "kx115-wb-1up-2-C-concept_understanding-004-ch2_u04",
+      "skill_id": "jh_數學1上_SimplestFraction",
+      "mastery_type": "junior_kx_wb_1up_ch2_u04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_u05",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-005",
+      "component_id": "kx115-wb-1up-2-C-concept_understanding-005-ch2_u05",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_ch2_u05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k02a",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+      "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02a",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_k02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k02d",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+      "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02d",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_k02d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k03",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-003",
+      "component_id": "kx115-wb-1up-2-C-computation-003-ch2_k03",
+      "skill_id": "jh_數學1上_FractionDivision",
+      "mastery_type": "junior_kx_wb_1up_ch2_k03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_e01",
+      "source_anchor_id": "kx115-wb-1up-2-C-exam_variant-001",
+      "component_id": "kx115-wb-1up-2-C-exam_variant-001-ch2_e01",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_l01",
+      "source_anchor_id": "kx115-wb-1up-2-C-literacy-001",
+      "component_id": "kx115-wb-1up-2-C-literacy-001-ch2_l01",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_l02",
+      "source_anchor_id": "kx115-wb-1up-2-C-literacy-002",
+      "component_id": "kx115-wb-1up-2-C-literacy-002-ch2_l02",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_l02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_l03",
+      "source_anchor_id": "kx115-wb-1up-2-C-literacy-003",
+      "component_id": "kx115-wb-1up-2-C-literacy-003-ch2_l03",
+      "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_l03"
+    }
+  ]
+}

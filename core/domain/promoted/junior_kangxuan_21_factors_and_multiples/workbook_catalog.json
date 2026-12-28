@@ -1,0 +1,399 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_21_b01",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-001",
+      "component_id": "kx115-wb-1up-2-1-section_basic-001-21_b01",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_21_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b02",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-002",
+      "component_id": "kx115-wb-1up-2-1-section_basic-002-21_b02",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_21_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b03",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-003",
+      "component_id": "kx115-wb-1up-2-1-section_basic-003-21_b03",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_21_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b04a",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-004",
+      "component_id": "kx115-wb-1up-2-1-section_basic-004-21_b04a",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b04b",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-004",
+      "component_id": "kx115-wb-1up-2-1-section_basic-004-21_b04b",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b04c",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-004",
+      "component_id": "kx115-wb-1up-2-1-section_basic-004-21_b04c",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b05a",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-005",
+      "component_id": "kx115-wb-1up-2-1-section_basic-005-21_b05a",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b05b",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-005",
+      "component_id": "kx115-wb-1up-2-1-section_basic-005-21_b05b",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b06a",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-006",
+      "component_id": "kx115-wb-1up-2-1-section_basic-006-21_b06a",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b06b",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-006",
+      "component_id": "kx115-wb-1up-2-1-section_basic-006-21_b06b",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b06c",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-006",
+      "component_id": "kx115-wb-1up-2-1-section_basic-006-21_b06c",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b06c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b06d",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-006",
+      "component_id": "kx115-wb-1up-2-1-section_basic-006-21_b06d",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b06d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b07a",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-007",
+      "component_id": "kx115-wb-1up-2-1-section_basic-007-21_b07a",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b07b",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-007",
+      "component_id": "kx115-wb-1up-2-1-section_basic-007-21_b07b",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b08a",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-008",
+      "component_id": "kx115-wb-1up-2-1-section_basic-008-21_b08a",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b08a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_b08b",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_basic-008",
+      "component_id": "kx115-wb-1up-2-1-section_basic-008-21_b08b",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_21_b08b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_m01a",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_mastery-001",
+      "component_id": "kx115-wb-1up-2-1-section_mastery-001-21_m01a",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_m01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_21_m01b",
+      "source_anchor_id": "kx115-wb-1up-2-1-section_mastery-001",
+      "component_id": "kx115-wb-1up-2-1-section_mastery-001-21_m01b",
+      "skill_id": "jh_數學1上_CommonDivisibilityRules",
+      "mastery_type": "junior_kx_wb_1up_21_m01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c01a",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-001",
+      "component_id": "kx115-wb-1up-2-C-concept_check-001-ch2_c01a",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_ch2_c01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c02a",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-002",
+      "component_id": "kx115-wb-1up-2-C-concept_check-002-ch2_c02a",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_ch2_c02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c02b",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-002",
+      "component_id": "kx115-wb-1up-2-C-concept_check-002-ch2_c02b",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_ch2_c02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c04",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-004",
+      "component_id": "kx115-wb-1up-2-C-concept_check-004-ch2_c04",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_ch2_c04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c05",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-005",
+      "component_id": "kx115-wb-1up-2-C-concept_check-005-ch2_c05",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_ch2_c05"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_u01",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-001",
+      "component_id": "kx115-wb-1up-2-C-concept_understanding-001-ch2_u01",
+      "skill_id": "jh_數學1上_FactorsAndMultiples",
+      "mastery_type": "junior_kx_wb_1up_ch2_u01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_u03",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-003",
+      "component_id": "kx115-wb-1up-2-C-concept_understanding-003-ch2_u03",
+      "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization",
+      "mastery_type": "junior_kx_wb_1up_ch2_u03"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-1up-2-C-concept_check-001",
+      "kx115-wb-1up-2-C-concept_check-002",
+      "kx115-wb-1up-2-C-concept_check-003",
+      "kx115-wb-1up-2-C-concept_check-004",
+      "kx115-wb-1up-2-C-concept_check-005",
+      "kx115-wb-1up-2-C-concept_check-006",
+      "kx115-wb-1up-2-C-concept_check-007",
+      "kx115-wb-1up-2-C-concept_understanding-001",
+      "kx115-wb-1up-2-C-concept_understanding-002",
+      "kx115-wb-1up-2-C-concept_understanding-003",
+      "kx115-wb-1up-2-C-concept_understanding-004",
+      "kx115-wb-1up-2-C-concept_understanding-005",
+      "kx115-wb-1up-2-C-concept_understanding-006",
+      "kx115-wb-1up-2-C-computation-001",
+      "kx115-wb-1up-2-C-computation-002",
+      "kx115-wb-1up-2-C-computation-003",
+      "kx115-wb-1up-2-C-computation-004",
+      "kx115-wb-1up-2-C-exam_variant-001",
+      "kx115-wb-1up-2-C-literacy-001",
+      "kx115-wb-1up-2-C-literacy-002",
+      "kx115-wb-1up-2-C-literacy-003"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c01a",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-001",
+        "component_id": "kx115-wb-1up-2-C-concept_check-001-ch2_c01a",
+        "skill_id": "jh_數學1上_FactorsAndMultiples"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c01b",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-001",
+        "component_id": "kx115-wb-1up-2-C-concept_check-001-ch2_c01b",
+        "skill_id": "jh_數學1上_FractionDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c02a",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-002",
+        "component_id": "kx115-wb-1up-2-C-concept_check-002-ch2_c02a",
+        "skill_id": "jh_數學1上_FactorsAndMultiples"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c02b",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-002",
+        "component_id": "kx115-wb-1up-2-C-concept_check-002-ch2_c02b",
+        "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c03a",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+        "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03a",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c03b",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+        "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03b",
+        "skill_id": "jh_數學1上_FractionDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c03c",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+        "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03c",
+        "skill_id": "jh_數學1上_FractionDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c03d",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-003",
+        "component_id": "kx115-wb-1up-2-C-concept_check-003-ch2_c03d",
+        "skill_id": "jh_數學1上_FractionDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c04",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-004",
+        "component_id": "kx115-wb-1up-2-C-concept_check-004-ch2_c04",
+        "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c05",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-005",
+        "component_id": "kx115-wb-1up-2-C-concept_check-005-ch2_c05",
+        "skill_id": "jh_數學1上_FactorsAndMultiples"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c06",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-006",
+        "component_id": "kx115-wb-1up-2-C-concept_check-006-ch2_c06",
+        "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_c07",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_check-007",
+        "component_id": "kx115-wb-1up-2-C-concept_check-007-ch2_c07",
+        "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_u01",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-001",
+        "component_id": "kx115-wb-1up-2-C-concept_understanding-001-ch2_u01",
+        "skill_id": "jh_數學1上_FactorsAndMultiples"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_u02",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-002",
+        "component_id": "kx115-wb-1up-2-C-concept_understanding-002-ch2_u02",
+        "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_u03",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-003",
+        "component_id": "kx115-wb-1up-2-C-concept_understanding-003-ch2_u03",
+        "skill_id": "jh_數學1上_PrimeNumbersAndPrimeFactorization"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_u04",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-004",
+        "component_id": "kx115-wb-1up-2-C-concept_understanding-004-ch2_u04",
+        "skill_id": "jh_數學1上_SimplestFraction"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_u05",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-005",
+        "component_id": "kx115-wb-1up-2-C-concept_understanding-005-ch2_u05",
+        "skill_id": "jh_數學1上_FractionDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_u06",
+        "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-006",
+        "component_id": "kx115-wb-1up-2-C-concept_understanding-006-ch2_u06",
+        "skill_id": "jh_數學1上_LawsOfExponents"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k01a",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+        "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01a",
+        "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k01b",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+        "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01b",
+        "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k01c",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+        "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01c",
+        "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k01d",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+        "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01d",
+        "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k02a",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+        "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02a",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k02b",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+        "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02b",
+        "skill_id": "jh_數學1上_PowerOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k02c",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+        "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02c",
+        "skill_id": "jh_數學1上_PowerOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k02d",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+        "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02d",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k03",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-003",
+        "component_id": "kx115-wb-1up-2-C-computation-003-ch2_k03",
+        "skill_id": "jh_數學1上_FractionDivision"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_k04",
+        "source_anchor_id": "kx115-wb-1up-2-C-computation-004",
+        "component_id": "kx115-wb-1up-2-C-computation-004-ch2_k04",
+        "skill_id": "jh_數學1上_ApplicationProblems"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_e01",
+        "source_anchor_id": "kx115-wb-1up-2-C-exam_variant-001",
+        "component_id": "kx115-wb-1up-2-C-exam_variant-001-ch2_e01",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_l01",
+        "source_anchor_id": "kx115-wb-1up-2-C-literacy-001",
+        "component_id": "kx115-wb-1up-2-C-literacy-001-ch2_l01",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_l02",
+        "source_anchor_id": "kx115-wb-1up-2-C-literacy-002",
+        "component_id": "kx115-wb-1up-2-C-literacy-002-ch2_l02",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      },
+      {
+        "operation_id": "junior_kx_wb_1up_ch2_l03",
+        "source_anchor_id": "kx115-wb-1up-2-C-literacy-003",
+        "component_id": "kx115-wb-1up-2-C-literacy-003-ch2_l03",
+        "skill_id": "jh_數學1上_FourArithmeticOperationsOfNumbers"
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_24_b01",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-001",
+      "component_id": "kx115-wb-1up-2-4-section_basic-001-24_b01",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_24_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b02a",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-002",
+      "component_id": "kx115-wb-1up-2-4-section_basic-002-24_b02a",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_24_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b02b",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-002",
+      "component_id": "kx115-wb-1up-2-4-section_basic-002-24_b02b",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_24_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b03",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-003",
+      "component_id": "kx115-wb-1up-2-4-section_basic-003-24_b03",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_24_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b04a",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-004",
+      "component_id": "kx115-wb-1up-2-4-section_basic-004-24_b04a",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_b04a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b04b",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-004",
+      "component_id": "kx115-wb-1up-2-4-section_basic-004-24_b04b",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_b04b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b04c",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-004",
+      "component_id": "kx115-wb-1up-2-4-section_basic-004-24_b04c",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_b04c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b04d",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-004",
+      "component_id": "kx115-wb-1up-2-4-section_basic-004-24_b04d",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_b04d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b05a",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-005",
+      "component_id": "kx115-wb-1up-2-4-section_basic-005-24_b05a",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_b05b",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_basic-005",
+      "component_id": "kx115-wb-1up-2-4-section_basic-005-24_b05b",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_m01",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_mastery-001",
+      "component_id": "kx115-wb-1up-2-4-section_mastery-001-24_m01",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_24_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_24_m02",
+      "source_anchor_id": "kx115-wb-1up-2-4-section_mastery-002",
+      "component_id": "kx115-wb-1up-2-4-section_mastery-002-24_m02",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_24_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_u06",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-006",
+      "component_id": "kx115-wb-1up-2-C-concept_understanding-006-ch2_u06",
+      "skill_id": "jh_數學1上_LawsOfExponents",
+      "mastery_type": "junior_kx_wb_1up_ch2_u06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k02b",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+      "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02b",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_k02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k02c",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-002",
+      "component_id": "kx115-wb-1up-2-C-computation-002-ch2_k02c",
+      "skill_id": "jh_數學1上_PowerOfNumbers",
+      "mastery_type": "junior_kx_wb_1up_ch2_k02c"
+    }
+  ]
+}

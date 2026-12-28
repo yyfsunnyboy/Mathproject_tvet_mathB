@@ -1,0 +1,201 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_1up_22_b01",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-001",
+      "component_id": "kx115-wb-1up-2-2-section_basic-001-22_b01",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b02a",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-002",
+      "component_id": "kx115-wb-1up-2-2-section_basic-002-22_b02a",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b02a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b02b",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-002",
+      "component_id": "kx115-wb-1up-2-2-section_basic-002-22_b02b",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b02b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b03a",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-003",
+      "component_id": "kx115-wb-1up-2-2-section_basic-003-22_b03a",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b03a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b03b",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-003",
+      "component_id": "kx115-wb-1up-2-2-section_basic-003-22_b03b",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b03b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b03c",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-003",
+      "component_id": "kx115-wb-1up-2-2-section_basic-003-22_b03c",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b03c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b03d",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-003",
+      "component_id": "kx115-wb-1up-2-2-section_basic-003-22_b03d",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b03d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b03e",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-003",
+      "component_id": "kx115-wb-1up-2-2-section_basic-003-22_b03e",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_22_b03e"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b04",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-004",
+      "component_id": "kx115-wb-1up-2-2-section_basic-004-22_b04",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b05a",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-005",
+      "component_id": "kx115-wb-1up-2-2-section_basic-005-22_b05a",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b05b",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-005",
+      "component_id": "kx115-wb-1up-2-2-section_basic-005-22_b05b",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b05c",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-005",
+      "component_id": "kx115-wb-1up-2-2-section_basic-005-22_b05c",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b05c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b05d",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-005",
+      "component_id": "kx115-wb-1up-2-2-section_basic-005-22_b05d",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b05d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b06a",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-006",
+      "component_id": "kx115-wb-1up-2-2-section_basic-006-22_b06a",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b06a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b06b",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-006",
+      "component_id": "kx115-wb-1up-2-2-section_basic-006-22_b06b",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_b06b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b07a",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-007",
+      "component_id": "kx115-wb-1up-2-2-section_basic-007-22_b07a",
+      "skill_id": "jh_數學1上_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1up_22_b07a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b07b",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-007",
+      "component_id": "kx115-wb-1up-2-2-section_basic-007-22_b07b",
+      "skill_id": "jh_數學1上_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1up_22_b07b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_b08",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_basic-008",
+      "component_id": "kx115-wb-1up-2-2-section_basic-008-22_b08",
+      "skill_id": "jh_數學1上_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1up_22_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_m01",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_mastery-001",
+      "component_id": "kx115-wb-1up-2-2-section_mastery-001-22_m01",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_22_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_22_m02",
+      "source_anchor_id": "kx115-wb-1up-2-2-section_mastery-002",
+      "component_id": "kx115-wb-1up-2-2-section_mastery-002-22_m02",
+      "skill_id": "jh_數學1上_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1up_22_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c06",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-006",
+      "component_id": "kx115-wb-1up-2-C-concept_check-006-ch2_c06",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_ch2_c06"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_c07",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_check-007",
+      "component_id": "kx115-wb-1up-2-C-concept_check-007-ch2_c07",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_ch2_c07"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_u02",
+      "source_anchor_id": "kx115-wb-1up-2-C-concept_understanding-002",
+      "component_id": "kx115-wb-1up-2-C-concept_understanding-002-ch2_u02",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_ch2_u02"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k01a",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+      "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01a",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_ch2_k01a"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k01b",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+      "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01b",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_ch2_k01b"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k01c",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+      "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01c",
+      "skill_id": "jh_數學1上_CommonDivisorAndGreatestCommonDivisor",
+      "mastery_type": "junior_kx_wb_1up_ch2_k01c"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k01d",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-001",
+      "component_id": "kx115-wb-1up-2-C-computation-001-ch2_k01d",
+      "skill_id": "jh_數學1上_CommonMultipleAndLeastCommonMultiple",
+      "mastery_type": "junior_kx_wb_1up_ch2_k01d"
+    },
+    {
+      "operation_id": "junior_kx_wb_1up_ch2_k04",
+      "source_anchor_id": "kx115-wb-1up-2-C-computation-004",
+      "component_id": "kx115-wb-1up-2-C-computation-004-ch2_k04",
+      "skill_id": "jh_數學1上_ApplicationProblems",
+      "mastery_type": "junior_kx_wb_1up_ch2_k04"
+    }
+  ]
+}

@@ -107,7 +107,10 @@ def _bundle_blockers(workspace: Path, bundle: dict[str, Any], store: dict[str, A
         return ["bundle_schema_invalid"]
 
     review = bundle.get("review") if isinstance(bundle.get("review"), dict) else {}
-    if review.get("status") != "human_approved" or not str(review.get("approved_by") or "").strip():
+    if review.get("status")=="owner_authorized_workbook_qa":
+        from core.gencode.workbook_qa_release import workbook_qa_blockers
+        blockers.extend(workbook_qa_blockers(workspace,bundle,store))
+    elif review.get("status") != "human_approved" or not str(review.get("approved_by") or "").strip():
         blockers.append("human_review_not_approved")
     if review.get("approved_revision") != bundle.get("proposal_revision"):
         blockers.append("approved_revision_mismatch")
