@@ -1,0 +1,130 @@
+{
+  "schema": "junior_workbook_catalog.v1",
+  "rows": [
+    {
+      "operation_id": "junior_kx_wb_3down_11_b01",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-001",
+      "component_id": "kx115-wb-3down-1-1-section_basic-001",
+      "skill_id": "jh_數學3下_MeaningOfQuadraticFunction",
+      "mastery_type": "junior_kx_wb_3down_11_b01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b02",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-002",
+      "component_id": "kx115-wb-3down-1-1-section_basic-002",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAX2K",
+      "mastery_type": "junior_kx_wb_3down_11_b02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b03",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-003",
+      "component_id": "kx115-wb-3down-1-1-section_basic-003",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_b03"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b04",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-004",
+      "component_id": "kx115-wb-3down-1-1-section_basic-004",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_b04"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b05a",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-005",
+      "component_id": "kx115-wb-3down-1-1-section_basic-005-p01",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_b05a"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b05b",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-005",
+      "component_id": "kx115-wb-3down-1-1-section_basic-005-p02",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_b05b"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b06",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-006",
+      "component_id": "kx115-wb-3down-1-1-section_basic-006",
+      "skill_id": "jh_數學3下_MaximumAndMinimumOfQuadraticFunction",
+      "mastery_type": "junior_kx_wb_3down_11_b06"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b07",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-007",
+      "component_id": "kx115-wb-3down-1-1-section_basic-007",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_b07"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_b08",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_basic-008",
+      "component_id": "kx115-wb-3down-1-1-section_basic-008",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_b08"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_m01",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_mastery-001",
+      "component_id": "kx115-wb-3down-1-1-section_mastery-001",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_11_m01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_11_m02",
+      "source_anchor_id": "kx115-wb-3down-1-1-section_mastery-002",
+      "component_id": "kx115-wb-3down-1-1-section_mastery-002",
+      "skill_id": "jh_數學3下_MaximumAndMinimumOfQuadraticFunction",
+      "mastery_type": "junior_kx_wb_3down_11_m02"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch1_e01",
+      "source_anchor_id": "kx115-wb-3down-1-C-exam_variant-001",
+      "component_id": "kx115-wb-3down-1-C-exam_variant-001",
+      "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K",
+      "mastery_type": "junior_kx_wb_3down_ch1_e01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch1_l01",
+      "source_anchor_id": "kx115-wb-3down-1-C-literacy-001",
+      "component_id": "kx115-wb-3down-1-C-literacy-001",
+      "skill_id": "jh_數學3下_MaximumAndMinimumOfQuadraticFunction",
+      "mastery_type": "junior_kx_wb_3down_ch1_l01"
+    },
+    {
+      "operation_id": "junior_kx_wb_3down_ch1_l02",
+      "source_anchor_id": "kx115-wb-3down-1-C-literacy-002",
+      "component_id": "kx115-wb-3down-1-C-literacy-002",
+      "skill_id": "jh_數學3下_MaximumAndMinimumOfQuadraticFunction",
+      "mastery_type": "junior_kx_wb_3down_ch1_l02"
+    }
+  ],
+  "chapter": {
+    "parents": [
+      "kx115-wb-3down-1-C-exam_variant-001",
+      "kx115-wb-3down-1-C-literacy-001",
+      "kx115-wb-3down-1-C-literacy-002"
+    ],
+    "operations": [
+      {
+        "operation_id": "junior_kx_wb_3down_ch1_e01",
+        "source_anchor_id": "kx115-wb-3down-1-C-exam_variant-001",
+        "component_id": "kx115-wb-3down-1-C-exam_variant-001",
+        "skill_id": "jh_數學3下_GraphOfQuadraticFunctionYAXH2K"
+      },
+      {
+        "operation_id": "junior_kx_wb_3down_ch1_l01",
+        "source_anchor_id": "kx115-wb-3down-1-C-literacy-001",
+        "component_id": "kx115-wb-3down-1-C-literacy-001",
+        "skill_id": "jh_數學3下_MaximumAndMinimumOfQuadraticFunction"
+      },
+      {
+        "operation_id": "junior_kx_wb_3down_ch1_l02",
+        "source_anchor_id": "kx115-wb-3down-1-C-literacy-002",
+        "component_id": "kx115-wb-3down-1-C-literacy-002",
+        "skill_id": "jh_數學3下_MaximumAndMinimumOfQuadraticFunction"
+      }
+    ]
+  }
+}
