@@ -86,3 +86,39 @@ def test_chapter1_browser(chapter_student,tmp_path):
                 print("CHAPTER1_BROWSER_PASS",w,h,len(seen))
             finally:b.close()
     finally:server.shutdown()
+
+def test_admin_existing_session_browser(chapter_student,tmp_path,monkeypatch):
+    from models import db,User
+    from core import adaptive_chapter_runtime as rt
+    app,_,g,slots=chapter_student
+    assert rt.release_ready()
+    monkeypatch.setitem(app.config,"TESTING",False)
+    monkeypatch.setitem(app.config,"MATHPROJECT_ENV","production")
+    with app.app_context():
+        u=User(username="admin",password_hash="fixture",role="teacher")
+        db.session.add(u);db.session.commit();uid=u.id
+    server=make_server("127.0.0.1",0,app,threaded=True)
+    url=f"http://127.0.0.1:{server.server_port}"
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    try:
+        for w,h,mobile in [(390,844,True),(1440,900,False)]:
+            c=app.test_client()
+            with c.session_transaction() as sess:
+                sess["_user_id"]=str(uid);sess["_fresh"]=True
+                for n in range(24):
+                    sess[f"junior_workbook_seeds_{n:016x}"]={"a":list(range(30)),"b":list(range(10))}
+                assert len(json.dumps(dict(sess)).encode())>3500
+            b=Browser(tmp_path/f"existing-admin-{w}")
+            try:
+                b.call("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=mobile)
+                cookie=c.get_cookie(app.config["SESSION_COOKIE_NAME"])
+                b.call("Network.setCookie",name=cookie.key,value=cookie.value,url=url)
+                b.call("Page.navigate",url=url+"/dashboard?"+urlencode({"view":"curriculum","curriculum":SCOPE["curriculum"],"volume":SCOPE["volume"]}))
+                wait(lambda:b.js("document.querySelectorAll('[data-adaptive-chapter1-entry]').length===1"))
+                b.click("[data-adaptive-chapter1-entry]")
+                wait(lambda:b.js("typeof currentQuestion!=='undefined'&&!!currentQuestion?.question_uid&&!isLoadingQuestion"))
+                assert b.js("document.querySelectorAll('[data-adaptive-pilot-header] a').length===1")
+                assert b.js("document.querySelector('#chapter1-return').getClientRects().length===1")
+                assert b.js("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+            finally:b.close()
+    finally:server.shutdown()

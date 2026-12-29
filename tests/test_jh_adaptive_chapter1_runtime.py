@@ -190,6 +190,12 @@ def test_production_admin_and_student_entry(chapter_student,monkeypatch):
         with c.session_transaction() as sess:sess["_user_id"]=str(uid);sess["_fresh"]=True
         return c
     admin=browser(users["admin"])
+    # Reproduce experienced-account session pressure: earlier releases removed
+    # the just-issued adaptive token while rendering a normal practice page.
+    with admin.session_transaction() as sess:
+        for n in range(24):
+            sess[f"junior_workbook_seeds_{n:016x}"]={"a":list(range(30)),"b":list(range(10))}
+        assert len(json.dumps(dict(sess),ensure_ascii=False).encode())>3500
     def dashboard(c):
         return c.get("/dashboard",query_string={"view":"curriculum",**volume})
     for c in (admin,browser(users['legacy_admin']),student_client):
@@ -197,6 +203,9 @@ def test_production_admin_and_student_entry(chapter_student,monkeypatch):
         assert d.status_code==200 and "data-adaptive-chapter1-entry" in d.get_data(as_text=True)
         r=c.get("/adaptive/chapter1",query_string=SCOPE,follow_redirects=True)
         assert r.status_code==200 and '自適應學習｜整數的運算' in r.get_data(as_text=True)
+        header=r.get_data(as_text=True).split('data-adaptive-pilot-header style=',1)[1].split('</div>',1)[0]
+        assert header.count("<a href=")+header.count('<a id="chapter1-return"')==1
+        assert "\u9694\u96e2\u8a66\u9ede" not in header
         with c.session_transaction() as sess:t=sess["chapter1_chapter_token"]
         q=c.post("/adaptive/chapter1/event?mode=chapter",json={"action":"next"},headers={"X-Adaptive-Pilot":t})
         assert q.status_code==200 and q.json["question_uid"] and "answer" not in q.json

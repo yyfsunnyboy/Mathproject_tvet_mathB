@@ -110,6 +110,11 @@ PRACTICE_MINIMAL_STATE_KEYS: frozenset[str] = frozenset(
         "recent_question_uids",
         "practice_session_touched_at",
         "practice_session_pruned_at",
+        # Bounded, server-issued capability tokens for the adaptive session.
+        # Evict old workbook seed history before invalidating active navigation.
+        "chapter1_chapter_token",
+        "chapter1_ordinary_token",
+        "chapter1_csrf",
     }
 )
 

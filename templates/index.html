@@ -3801,11 +3801,11 @@ span[style*="粗細"],
             </style>
             <div data-adaptive-pilot-header style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:3px 0" role="status">
                 <strong id="skill-title">{{ '自適應學習｜整數的運算' if chapter1_mode == 'chapter' else '補強前置技能' if chapter1_mode == 'ordinary' else '補強導航｜整數加法' if navigation_mode else '自適應學習｜異號整數加法' }}</strong>
-                <span id="pilot-stage">目標練習（隔離試點）</span>
+                <span id="pilot-stage">{{ "目標練習" if chapter1_mode else "目標練習（隔離試點）" }}</span>
                 <span id="level-indicator" hidden></span><span id="streak-counter" hidden></span>
                 <button id="next-question-btn" type="button" class="level-button" disabled>下一題</button>
                 <button id="pilot-pause" type="button" class="level-button">暫停</button>
-                <a href="{{ url_for('dashboard',view='curriculum',curriculum='junior_high',volume='數學1上') }}">返回章節</a>
+                {% if not chapter1_mode %}<a href="{{ url_for('dashboard',view='curriculum',curriculum='junior_high',volume='數學1上') }}">返回章節</a>{% endif %}
                 {% if chapter1_mode %}<a id="chapter1-return" href="{{ chapter1_return_url }}">{{ "回到原技能" if chapter1_mode == "ordinary" else "返回章節" }}</a>{% elif navigation_mode %}<a id="nav-return" href="{{ navigation_return_url }}">回到原技能</a>{% endif %}
             </div>
             {% elif chapter_assessment %}
@@ -9555,7 +9555,7 @@ span[style*="粗細"],
             return r.json();
         }
         function pilotReady(data) {
-            if(CHAPTER1_MODE){document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
+            if(CHAPTER1_MODE){document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
             document.getElementById('pilot-stage').textContent=data.pilot_phase==='diagnosis'?'先確認一個小觀念':data.pilot_phase==='verification'?(NAVIGATION_MODE?'補強後試一題':'回到目標驗證'):'目標練習';
             submitBtn.disabled=false;
             document.getElementById('next-question-btn').disabled=true;
@@ -9568,6 +9568,7 @@ span[style*="粗細"],
             submitBtn.disabled=true;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=true;
             subquestionsContainer.style.display='none';questionChoices.style.display='none';
             const status=data.adaptive_state;
+            document.getElementById('chapter1-return').hidden=['ordinary_return','done','paused_budget'].includes(status);
             const labels={offer_help:'需要先確認前面的觀念嗎？',offer_support:'有一個觀念可能需要補強。',ordinary_return:'可以回原本的練習了。',paused_budget:'本次練習先到這裡，可以稍後再繼續。',done:'本次練習完成，仍可返回章節練習。',paused:'已暫停。'};
             questionText.textContent=labels[status]||'可以繼續練習。';
             if(status==='ordinary_return'&&String(data.reason||'').includes('unknown'))questionText.textContent='目前還無法確定需要補強的觀念，可以回原題，使用原本的助教提示。';

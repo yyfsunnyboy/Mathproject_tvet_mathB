@@ -48,6 +48,7 @@ def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypat
                 except AssertionError:
                     print("ORD_NAV_STATE",b.js("({href:location.href,processing:typeof isProcessing!=='undefined'?isProcessing:null,caption:document.querySelector('#nav-caption')?.textContent,stem:document.querySelector('#question-text')?.textContent,mode:typeof CHAPTER1_MODE!=='undefined'?CHAPTER1_MODE:null})"))
                     raise
+                assert b.js("document.querySelectorAll('[data-adaptive-pilot-header] a').length===1")
                 for n in range(3):
                     st=state();a=canonical(st);wrong={k:str(-int(v)) for k,v in a.items()}
                     fill(b,wrong)
@@ -61,6 +62,7 @@ def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypat
                 wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
                 fill(b,canonical(state()))
                 wait(lambda:b.js("!!document.querySelector('#chapter1-back')"))
+                assert b.js("document.querySelector('#chapter1-return').hidden")
                 b.click("#chapter1-back")
                 wait(lambda:b.js("!location.search.includes('adaptive_chapter1') && typeof currentQuestion!=='undefined' && currentQuestion?.problem_type_id==='junior_kx_12_src07'&&!isLoadingQuestion"))
                 assert b.js("currentQuestion.question_uid")!=original
