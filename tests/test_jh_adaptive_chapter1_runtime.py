@@ -167,6 +167,62 @@ def test_production_release_guard_fail_closed(chapter_student,monkeypatch,tmp_pa
         monkeypatch.setattr(user,"curriculum_code","general_high")
         assert not rt.enabled()
 
+def test_production_admin_and_student_entry(chapter_student,monkeypatch):
+    from core import adaptive_chapter_runtime as rt
+    from core.session import get_current
+    from models import db,User,AdaptiveChapter1State
+    app,student_client,g,slots=chapter_student
+    assert rt.release_ready()
+    monkeypatch.setitem(app.config,"TESTING",False)
+    monkeypatch.setitem(app.config,"MATHPROJECT_ENV","production")
+    with app.app_context():
+        users={}
+        for role,course in (("admin",None),("teacher",None),("student","general_high")):
+            u=User(username="adaptive_role_fixture_"+role,password_hash="fixture",role=role,curriculum_code=course)
+            db.session.add(u);db.session.flush();users[role]=u.id
+        # MathB also recognizes its historical admin login with role=teacher.
+        u=User(username="admin",password_hash="fixture",role="teacher")
+        db.session.add(u);db.session.flush();users["legacy_admin"]=u.id
+        db.session.commit()
+    volume={k:v for k,v in SCOPE.items() if k!="chapter"}
+    def browser(uid):
+        c=app.test_client()
+        with c.session_transaction() as sess:sess["_user_id"]=str(uid);sess["_fresh"]=True
+        return c
+    admin=browser(users["admin"])
+    def dashboard(c):
+        return c.get("/dashboard",query_string={"view":"curriculum",**volume})
+    for c in (admin,browser(users['legacy_admin']),student_client):
+        d=dashboard(c)
+        assert d.status_code==200 and "data-adaptive-chapter1-entry" in d.get_data(as_text=True)
+        r=c.get("/adaptive/chapter1",query_string=SCOPE,follow_redirects=True)
+        assert r.status_code==200 and '自適應學習｜整數的運算' in r.get_data(as_text=True)
+        with c.session_transaction() as sess:t=sess["chapter1_chapter_token"]
+        q=c.post("/adaptive/chapter1/event?mode=chapter",json={"action":"next"},headers={"X-Adaptive-Pilot":t})
+        assert q.status_code==200 and q.json["question_uid"] and "answer" not in q.json
+    with app.app_context():
+        assert db.session.get(AdaptiveChapter1State,users["admin"]) is not None
+    regular=admin.get("/practice/"+quote(SKILL,safe=""))
+    assert regular.status_code==200 and 'id="nav-start"' in regular.get_data(as_text=True)
+    with admin.session_transaction() as sess:nonce=sess["chapter1_csrf"]
+    with admin:
+        q=admin.get("/get_next_question",query_string={"skill":SKILL,"mode":"type_rotation"})
+        assert q.status_code==200
+        current=get_current()
+    r=admin.post("/adaptive/chapter1/ordinary",json={"question_uid":current["question_uid"]},headers={"X-Adaptive-Navigation":nonce})
+    assert r.status_code==200
+    assert admin.get(r.json["url"]).status_code==200
+    for c in (browser(users["teacher"]),browser(users["student"])):
+        assert "data-adaptive-chapter1-entry" not in dashboard(c).get_data(as_text=True)
+        assert c.get("/adaptive/chapter1",query_string=SCOPE).status_code==404
+    assert admin.get("/adaptive/chapter1",query_string={**SCOPE,"chapter":"2"}).status_code==404
+    guest=app.test_client()
+    with guest.session_transaction() as sess:sess["guest_demo"]=True
+    response=guest.get("/adaptive/chapter1",query_string=SCOPE,follow_redirects=True)
+    assert response.status_code in (403,404)
+    assert guest.post("/adaptive/chapter1/event?mode=chapter",json={"action":"next"}).status_code in (403,404)
+
+
 def db_user(uid):
     from models import db,User
     return db.session.get(User,uid)

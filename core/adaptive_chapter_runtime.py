@@ -40,8 +40,10 @@ def enabled(*scope):
     if current_app.config.get("ADAPTIVE_CHAPTER1_ENABLED") is not True or (scope and tuple(scope)!=SCOPE):return False
     if current_app.testing:return pilot_enabled()
     return bool(current_app.config.get("MATHPROJECT_ENV")=="production"
-        and current_user.is_authenticated and getattr(current_user,"role",None)=="student"
-        and getattr(current_user,"curriculum_code",None)=="junior_high"
+        and current_user.is_authenticated
+        and (current_user.is_admin or (
+            getattr(current_user,"role",None)=="student"
+            and getattr(current_user,"curriculum_code",None)=="junior_high"))
         and getattr(current_user,"is_active",True) and not session.get("guest_demo")
         and release_ready())
 def scoped_skill(skill):

@@ -14,7 +14,7 @@
     "app.py": "580f0dc5242a73316cb91e4a804d48400002a2a94da0a4dfd2bfd9ddb5e1fcb8",
     "models.py": "969dee33805aae2173856974edef6d7abcb0f3837adf07ec759ba76e599619ac",
     "scripts/run_production.py": "80bf2754ae5f0f23ddd01f8c5fd31994d666a30dfda8e7559ace9767844fb4c3",
-    "core/adaptive_chapter_runtime.py": "94b383ad8b2917a507918e575261c7b0475adb368044292d36bd57f3c7920090",
+    "core/adaptive_chapter_runtime.py": "dd6de6b5c2fc865c3a8930eeeb774eeda421088fc1343df7db930cf71f8ed8c9",
     "core/adaptive_navigation.py": "947f8fe594909b22be3295c5e2df2f4b2b3db2b254a909a21efea69f3de39f35",
     "core/routes/practice.py": "fb583d0b4dd3dd4ac73301049126dd356d0d1b5dbf7770ac4ecdb146dff2a368",
     "templates/dashboard.html": "045bc2af00f973859a0bfb0033b6b42a4345d61501118905d0bcb1b0ed36ff4c",
@@ -29,5 +29,6 @@
     "research/adaptive_kg_pilot/chapter1_reuse_checker_qa.json": "72681d78de154bdccc0ca01ea2d1376aac54e19a2973cf35bbc9ce5eefd26e8d",
     "research/adaptive_kg_pilot/chapter1_release_qa.json": "ed343d05e2084aeec6b9f8347239d887679d6988866040f812853892b45ae2ef"
   },
-  "release_mode": "student opt-in, provisional decision support, no forced path"
+  "release_mode": "admin and junior-high student opt-in, provisional decision support, no forced path",
+  "role_scope_approval": "user request 2026-12-29 21:29:24: admin and student can see adaptive learning"
 }
