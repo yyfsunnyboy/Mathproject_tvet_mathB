@@ -106,18 +106,23 @@ def _start(mode,current=None):
     if not enabled():abort(404)
     with LOCK:
         g,slots,loader=_bound_catalog()
-        if not slots or (not current_app.testing and set(slots)!=set(g.items)):abort(409)
+        # Missing questions are coverage gaps, not a reason to stop: only the
+        # approved slots are ever issued. Nothing available at all stays closed.
+        if mode=="ordinary" and (current.get("chapter_review_run_id") or current.get("chapter_assessment") or current.get("practice_stage_review")):abort(409)
+        if mode=="ordinary" and current.get("problem_type_id") not in slots:
+            current_app.logger.info("[adaptive chapter1] start point gap kind=target_not_mapped")
+            return None # current Skill is the start point; no state, no error
+        if not slots:abort(409)
+        if len(slots)<len(g.items):
+            current_app.logger.info("[adaptive chapter1] coverage gap: %d of %d operations unavailable",len(g.items)-len(slots),len(g.items))
         row=_row(create=True);runs=json.loads(row.runs_json);book=EvidenceBook.restore(json.loads(row.book_json))
-        if mode=="chapter" and runs.get(mode) and runs[mode]["state"].get("phase") not in ("done","paused_budget"):
+        if mode=="chapter" and runs.get(mode) and runs[mode]["state"].get("phase") not in ("done","paused_budget") and set(runs[mode]["state"]["available"])==set(slots):
             e=runs[mode]
-            if set(e["state"]["available"])!=set(slots):abort(409)
-        else:
+        else: # availability changed: begin a fresh run (book evidence is kept), never dead-lock
             if mode=="ordinary":
                 op=current.get("problem_type_id")
-                if op not in slots or current.get("skill_id",current.get("skill"))!=g.items[op].skill:abort(409)
                 i=g.items[op]
-                if current.get("component_id",current.get("source_anchor_id"))!=i.component:abort(409)
-                if current.get("chapter_review_run_id") or current.get("chapter_assessment") or current.get("practice_stage_review"):abort(409)
+                if current.get("skill_id",current.get("skill"))!=i.skill or current.get("component_id",current.get("source_anchor_id"))!=i.component:abort(409)
             else:op=None
             state=ChapterSession(g,set(slots),book,mode,op,loader)
             if current:
@@ -139,7 +144,10 @@ def ordinary_entry():
     if not nonce or not compare_digest(nonce,request.headers.get("X-Adaptive-Navigation","")):abort(403)
     data=request.get_json(silent=True) or {};q=get_current() or {}
     if not isinstance(data,dict) or not q or data.get("question_uid")!=q.get("question_uid"):abort(409)
-    return _response(url=_start("ordinary",q))
+    url=_start("ordinary",q)
+    if url is None: # no verified slot for this question: stay on the current Skill as the start point
+        return _response(url=None,start_point=dict(here=True,gap_kind="target_not_mapped",judged=False,mastery_claim=False))
+    return _response(url=url)
 def _restore(e,row,g,slots,loader):
     blob=dict(e["state"],book=json.loads(row.book_json))
     return ChapterSession.restore(g,set(slots),blob,loader)
@@ -174,6 +182,7 @@ def event():
         g,slots,loader=_bound_catalog()
         try:
             s=_restore(e,row,g,slots,loader)
+            known_gaps=len(s.gaps)
             action=data.get("action")
             if action=="next":out=s.next()
             elif action=="submit":out=s.submit(data.get("question_uid"),data.get("request_id"),data.get("answer"))
@@ -186,6 +195,8 @@ def event():
         except (ValueError,KeyError,LookupError,TypeError):
             current_app.logger.warning("[adaptive chapter1] invalid or expired state",exc_info=True)
             abort(409)
+        for gap in s.gaps[known_gaps:]: # aggregate-able, no student identifier
+            current_app.logger.info("[adaptive chapter1] start point gap kind=%s reason=%s",gap.get("kind"),gap.get("reason"))
         e["state"]=s.dump();_commit(row,s.book.export(),runs)
         out=dict(out)
         if out.get("adaptive_progress"):

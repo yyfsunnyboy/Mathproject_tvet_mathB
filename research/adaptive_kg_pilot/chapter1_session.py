@@ -9,7 +9,7 @@ from hashlib import sha256
 from secrets import randbelow,token_urlsafe
 from math import isfinite
 import json
-from .chapter1_policy import Graph,ChapterPlanner,EvidenceBook,Choice,P,MAX_DIAG
+from .chapter1_policy import Graph,ChapterPlanner,EvidenceBook,Choice,P,MAX_DIAG,gap_kind,resolve_cross_links
 from .chapter1_grade import grade_existing
 from core.practice_student_payload import student_question_payload
 from core.gencode.registered_operation_dispatch import dispatch_registered_operation
@@ -86,37 +86,8 @@ def focused_observation(q,answer,grade,choice):
         return sign_observation(answer,q.get("correct_answer",q.get("answer")),choice.fields)
     return all(verdict[k]["correct"] for k in choice.fields)
 
-HINTS={
- "signed-context":"先看題目規定哪個方向或情況是正的；相反方向用負號。量值不用改。",
- "sign":"想想零的兩側：比零大是正數，比零小是負數，零本身不是正數也不是負數。",
- "opposite":"相反數在零的另一側，離零距離不變；零的相反數是零。",
- "magnitude":"絕對值表示到零的距離，所以不會是負的。",
- "line-locate":"先確認原點、正方向，再數等長刻度。",
- "rational-line":"先找相鄰整數，再確認每一格代表幾分之幾。",
- "rational-order":"負數在零左邊；越靠右的數越大。不要只比較數字的量值。",
- "same-add":"兩個負數相加時，把量值相加後加上負號；兩正數相加仍是正。",
- "unlike-add":"可以用正負抵銷或數線向左、向右移動，先判斷剩在哪一側。",
- "subtract":"相減可以改成加上第二個數的相反數，也可在數線上做反方向移動。",
- "mixed-add-sub":"先處理括號，再依順序一步一步求和或差。",
- "multiply":"先算量值的積，再判斷負因數的個數；有因數是零則積為零。",
- "multiply-sign":"沒有零時，偶數個負因數積為正，奇數個負因數積為負。",
- "divide":"確認除數不是零，再判斷商的正負與量值。",
- "distance":"兩點距離一定非負，可從較大坐標減去較小坐標。",
- "power-notation":"確認重複乘的同一個數是底數，重複次數是指數。",
- "power-eval":"先看底數是否含負號與括號，再算冪次，最後處理括號外的負號。",
- "power-sign":"負底數的偶次冪為正、奇次冪為負；括號外的負號另處理。",
- "ten-negative":"十的負次方是相同正次方的倒數，例如 10 的負二次方是 1/100。",
- "scientific-represent":"把小數點移到係數介於 1（含）與 10（不含），再寫十的指數。",
- "scientific-place":"先判斷十的指數代表大數或小數，再數小數點移動了幾位。",
- "scientific-order":"標準科學記號的正數先看指數，指數相同比較係數。",
-}
-def hint_for(graph,kc):
-    if not kc:return "先閱讀題目要求，寫下已知和要找的量；逐步計算。"
-    short=kc.removeprefix(P)
-    return HINTS.get(short,"先確認本題要檢查的觀念："+graph.nodes[kc]["name"]+"。請把已知條件與所求分開，再一步一步作答。")
-
 class ChapterSession:
-    def __init__(self,graph,available,book=None,mode="chapter",ordinary_target=None,loader=dispatch,seed=None,preflight=None):
+    def __init__(self,graph,available,book=None,mode="chapter",ordinary_target=None,loader=dispatch,seed=None,preflight=None,cross_links=()):
         if mode not in ("chapter","ordinary"):raise ValueError("mode")
         self.graph=graph;self.book=book or EvidenceBook()
         self.available=set(available)&set(graph.items)
@@ -130,6 +101,9 @@ class ChapterSession:
         self.weak=None;self.diag_attempts=[];self.last_result=None
         self.remediation_streak=0;self.remediation_attempts=0
         self.formats={};self.strata={}
+        # Recorded coverage gaps (not "no gap", not mastery); cross_links are
+        # optional validated candidates, never persisted from the client.
+        self.gaps=[];self.cross_links=tuple(cross_links)
         # A pure contract sample per available operation; no canonical answers kept.
         if preflight is not None:
             self.formats=dict(preflight["formats"]);self.strata=dict(preflight["strata"])
@@ -162,11 +136,24 @@ class ChapterSession:
         else:
             self.reason="fresh_variant_exhausted_unknown"
             self.phase="return" if self.target else "paused_budget"
+            self._note_gap(self.reason)
             return None
         self.seen.add(sig);self.serial+=1;self.current_seed=seed;self.choice=choice
         self.current=dict(q,question_uid="ch1-"+token_urlsafe(18))
         self.assisted=False
         return self._public()
+    def _note_gap(self,reason,extra=()):
+        kind=gap_kind(reason)
+        rows=([dict(kind=kind,reason=reason)] if kind else [])+[dict(g) for g in extra]
+        for r in rows:
+            r["target"]=self.target
+            if r not in self.gaps:self.gaps.append(r)
+    def start_here(self):
+        # Current Skill is the start point: no verified/usable prerequisite or no
+        # judgement. This is a recorded gap, never a mastery or "no gap" claim.
+        return self.phase in ("return","ordinary_return") and gap_kind(self.reason) is not None
+    def start_point(self):
+        return dict(here=True,gap_kind=gap_kind(self.reason),judged=False,mastery_claim=False) if self.start_here() else None
     def progress(self):
         focus=self.weak if self.phase in ("offer_support","remediation") else (self.choice.kc if self.choice else None)
         return dict(phase=self.phase,original_skill=self.graph.items[self.target].skill if self.target else None,
@@ -174,7 +161,7 @@ class ChapterSession:
             diagnosis_index=self.planner.diag_count,diagnosis_limit=MAX_DIAG,
             remediation_streak=self.remediation_streak,remediation_goal=REMEDIATION_GOAL,
             remediation_attempts=self.remediation_attempts,remediation_limit=REMEDIATION_LIMIT,
-            assisted=self.assisted,reason=self.reason)
+            assisted=self.assisted,reason=self.reason,start_here=self.start_here())
     def _public(self):
         return dict(actual_public(self.current),adaptive_phase=self.phase,
                     adaptive_goal=self.graph.nodes[self.choice.kc]["name"] if self.choice.kc else "整數運算綜合練習",
@@ -182,7 +169,8 @@ class ChapterSession:
     def _status(self):
         return dict(adaptive_state="paused" if self.paused else self.phase,reason=self.reason,
                     target_operation=self.target,can_support=bool(self.weak),
-                    covered_skills=len(self.planner.visited_skills),mastery_claim=False,adaptive_progress=self.progress())
+                    covered_skills=len(self.planner.visited_skills),mastery_claim=False,start_point=self.start_point(),
+                    adaptive_progress=self.progress())
     def next(self):
         if self.current and not self.paused:return self._public()
         if self.paused or self.phase in {"offer_help","offer_support","ordinary_return","paused_budget","done"}:return self._status()
@@ -193,16 +181,22 @@ class ChapterSession:
             i=self.graph.items[self.target];k=i.unique_goal_kc()
             return self._issue(Choice(i.operation,k,"fresh original target","return",i.direct_fields(k) if k else ())) or self._status()
         if self.phase=="diagnosis":
+            extra,cross_gaps=set(),[]
+            if self.cross_links and self.target in self.graph.items:
+                extra,cross_gaps=resolve_cross_links(self.cross_links,self.graph.items[self.target].kcs,items=self.graph.items,available=self.available)
+            self.planner.extra_kcs=extra
             c,reason=self.planner.diagnosis(self.target,formats=self.formats,strata=self.strata)
             if not c:
-                self.reason=reason;self.phase="offer_support" if self.weak else "return";return self.next() if self.phase=="return" else self._status()
+                self.reason=reason
+                if not self.weak:self._note_gap(reason,cross_gaps)
+                self.phase="offer_support" if self.weak else "return";return self.next() if self.phase=="return" else self._status()
             return self._issue(c) or self._status()
         if self.phase=="remediation":
             k=self.weak
             options=[i for i in self.graph.direct[k] if i.operation in self.available]
             if not options:self.phase="return";return self.next()
             i=min(options,key=lambda i:(i.operation in {x[0] for x in self.diag_attempts},len(i.fields),i.operation))
-            return self._issue(Choice(i.operation,k,"fresh practice after optional explanation","remediation",i.direct_fields(k))) or self._status()
+            return self._issue(Choice(i.operation,k,"fresh practice with existing AI tutor available","remediation",i.direct_fields(k))) or self._status()
         choice=self.planner.goal(formats=self.formats,strata=self.strata)
         if not choice:self.phase="done";self.reason="candidate_pool_exhausted_not_mastery";return self._status()
         self.target=choice.operation
@@ -217,13 +211,13 @@ class ChapterSession:
         if self.phase=="offer_support":
             if accept and self.weak:
                 self.phase="remediation";self.remediation_streak=0;self.remediation_attempts=0
-                return dict(self._status(),guidance=hint_for(self.graph,self.weak))
+                return self._status()
             self.phase="return";return self._status()
         raise ValueError("no offer")
     def hint(self,uid):
         if not self.current or self.paused or uid!=self.current["question_uid"]:raise ValueError("stale")
         self.assisted=True
-        return hint_for(self.graph,self.choice.kc)
+        return "解題協助請使用 AI 助教。"  # legacy assist marker; no math hint
     def pause(self):
         self.paused=True
         if self.current:self.assisted=True # interruptions do not become direct evidence
@@ -258,7 +252,7 @@ class ChapterSession:
             if evidence=="direct" and self.book.status(self.choice.kc,st)=="candidate_weak":
                 self.weak=self.choice.kc;self.phase="offer_support"
             elif self.planner.diag_count>=MAX_DIAG:
-                self.reason="evidence_insufficient_unknown";self.phase="return"
+                self.reason="evidence_insufficient_unknown";self.phase="return";self._note_gap(self.reason)
         elif old_phase=="remediation":
             self.remediation_attempts+=1
             independently_correct=correct and focused is True and not self.assisted and evidence!="repeated_item"
@@ -288,12 +282,14 @@ class ChapterSession:
                     current_seed=self.current_seed,choice=asdict(self.choice) if self.choice else None,
                     current_signature=fingerprint(self.current) if self.current else None,
                     issued_operations=sorted(self.planner.issued_operations),visited_skills=sorted(self.planner.visited_skills),
-                    diagnostic_seen=sorted(self.planner.diagnostic_seen),diag_count=self.planner.diag_count)
+                    diagnostic_seen=sorted(self.planner.diagnostic_seen),diag_count=self.planner.diag_count,
+                    gaps=[dict(g) for g in self.gaps])
     @classmethod
-    def restore(cls,graph,available,blob,loader=dispatch):
+    def restore(cls,graph,available,blob,loader=dispatch,cross_links=()):
         if blob.get("version")!="chapter1-session-v1":raise ValueError("state version")
         if set(blob["available"])!=set(available):raise ValueError("available registry changed; no silent stale restore")
-        s=cls(graph,available,EvidenceBook.restore(blob["book"]),blob["mode"],blob["ordinary_target"],loader,blob["seed"],blob.get("preflight"))
+        s=cls(graph,available,EvidenceBook.restore(blob["book"]),blob["mode"],blob["ordinary_target"],loader,blob["seed"],blob.get("preflight"),cross_links)
+        s.gaps=[dict(g) for g in blob.get("gaps",[])] # absent in pre-V0.7 state
         for key in ("serial","target","phase","paused","assisted","reason","weak","last_result","current_seed"):
             setattr(s,key,blob[key])
         s.remediation_streak=blob.get("remediation_streak",0);s.remediation_attempts=blob.get("remediation_attempts",0)

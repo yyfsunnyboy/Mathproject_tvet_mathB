@@ -4016,7 +4016,7 @@ span[style*="粗細"],
                 <div id="subquestions-container" class="subquestions-container practice-math-surface" style="display:none;"></div>
                 <div class="input-group"><input type="text" id="answer-input" placeholder="{% if manual_review_unavailable %}此題型尚未開放一般自動判分{% else %}輸入答案...{% endif %}"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}><button
                         id="submit-button"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}>{{ '檢查答案' if is_similar_practice else '提交' }}</button></div>
-                {% if adaptive_kg_pilot %}<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button id="pilot-hint" class="level-button" type="button">給我一個提示</button><small>{{ "需要時可問 AI 助教；計算紙可手寫，答案用輸入或點選提交。" if chapter1_mode else "試點：以輸入或選項提交，計算紙可手寫。" }}</small></div>{% endif %}
+                {% if adaptive_kg_pilot %}<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">{% if not chapter1_mode %}<button id="pilot-hint" class="level-button" type="button">給我一個提示</button>{% endif %}<small>{{ "需要時可問 AI 助教；計算紙可手寫，答案用輸入或點選提交。" if chapter1_mode else "試點：以輸入或選項提交，計算紙可手寫。" }}</small></div>{% endif %}
                 <div id="answer-math-hints" class="answer-math-hints" aria-label="數學輸入提示">
                     <span class="answer-math-hint-label">輸入提示：</span>
                     <button type="button" class="answer-math-chip" data-insert="pi" title="插入 pi">π → pi</button>
@@ -9579,7 +9579,9 @@ span[style*="粗細"],
                 try{
                     const r=await fetch(CHAPTER1_NAV?'/adaptive/chapter1/ordinary':'/adaptive/kg-navigation/start',{method:'POST',headers:{'Content-Type':'application/json','X-Adaptive-Navigation':NAVIGATION_TOKEN},body:JSON.stringify({question_uid:currentQuestion.question_uid})});
                     if(!r.ok)throw new Error('nav');
-                    const data=await r.json();window.location.assign(data.url);
+                    const data=await r.json();
+                    if(!data.url){document.getElementById('nav-caption').textContent='目前從這裡開始練習：這一題還沒有可靠的前置題，請繼續原練習；需要協助可使用 AI 助教。';button.disabled=false;return;}
+                    window.location.assign(data.url);
                 }catch(e){document.getElementById('nav-caption').textContent='目前無法開啟補強，可繼續原練習。';button.disabled=false;}
             };
         });
@@ -9600,33 +9602,34 @@ span[style*="粗細"],
             if(p.phase==='diagnosis')text+=' → 先確認：'+focus+' （診斷 '+p.diagnosis_index+'/'+p.diagnosis_limit+'，最多 '+p.diagnosis_limit+' 題）';
             else if(p.phase==='remediation')text+=' → 補強：'+focus+' ｜ 連續獨立答對 '+p.remediation_streak+'/'+p.remediation_goal+'，完成後回到目標（已練 '+p.remediation_attempts+'/'+p.remediation_limit+' 題）';
             else if(p.phase==='offer_support')text+=' → 可先補強：'+focus;
+            else if(p.start_here)text+=' ｜ 目前從這裡開始練習（起點），回到目標：'+target;
             else if(p.phase==='return'||p.phase==='ordinary_return')text+=p.reason==='two_independent_checks_not_mastery'?' ｜ 已連續獨立答對 2 題，回到目標！':p.reason==='remediation_budget_unknown'?' ｜ 還需練習，先回原技能。':' ｜ 回到原本目標。';
             if(p.phase==='remediation'&&p.assisted)text+=' ｜ 本題使用提示，不計入獨立答對';
             el.textContent=text;
         }
         function pilotReady(data) {
-            if(CHAPTER1_MODE){chapter1Progress(data.adaptive_progress);document.getElementById('next-question-btn').hidden=false;document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
+            if(CHAPTER1_MODE){chapter1Progress(data.adaptive_progress);document.getElementById('next-question-btn').hidden=false;document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;if(document.getElementById('pilot-hint'))document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
             document.getElementById('pilot-stage').textContent=data.pilot_phase==='diagnosis'?'先確認一個小觀念':data.pilot_phase==='verification'?(NAVIGATION_MODE?'補強後試一題':'回到目標驗證'):'目標練習';
             submitBtn.disabled=false;
             document.getElementById('next-question-btn').disabled=true;
-            document.getElementById('pilot-hint').disabled=false;
+            if(document.getElementById('pilot-hint'))document.getElementById('pilot-hint').disabled=false;
             pilotReceipt=null;
             pilotPaused=false;
         }
         function chapter1State(data){
             document.getElementById('next-question-btn').hidden=false;
             isInitialQuestionLoaded=true;currentQuestion=null;
-            submitBtn.disabled=true;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=true;
+            submitBtn.disabled=true;document.getElementById('next-question-btn').disabled=true;if(document.getElementById('pilot-hint'))document.getElementById('pilot-hint').disabled=true;
             subquestionsContainer.style.display='none';questionChoices.style.display='none';
             const status=data.adaptive_state;
             chapter1Progress(data.adaptive_progress);
             document.getElementById('chapter1-return').hidden=['ordinary_return','done','paused_budget'].includes(status);
             const labels={offer_help:'需要先確認前面的觀念嗎？',offer_support:'有一個觀念可能需要補強。',ordinary_return:'可以回原本的練習了。',paused_budget:'本次練習先到這裡，可以稍後再繼續。',done:'本次練習完成，仍可返回章節練習。',paused:'已暫停。'};
             questionText.textContent=labels[status]||'可以繼續練習。';
-            if(status==='ordinary_return'&&String(data.reason||'').includes('unknown'))questionText.textContent='目前還無法確定需要補強的觀念，可以回原題，使用原本的助教提示。';
+            if(status==='ordinary_return'&&data.start_point&&data.start_point.here)questionText.textContent='目前從這裡開始練習：系統還沒有可靠的前置題可以先確認，這是起點。請回原題繼續；需要協助可使用 AI 助教。';
             function button(id,label,fn){const b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;b.className='level-button';b.style.cssText='margin:6px;min-height:44px';b.onclick=fn;questionText.append(b);}
             if(status==='offer_help'||status==='offer_support'){
-                const select=async(accept)=>{if(pilotBusy)return;pilotBusy=true;try{const r=await pilotCall('offer',{accept});if(r.guidance){questionText.textContent=r.guidance;document.getElementById('next-question-btn').disabled=false;}else loadQuestion();}catch(e){resultDisplay.textContent='暫時無法繼續，可返回章節。';}finally{pilotBusy=false;}};
+                const select=async(accept)=>{if(pilotBusy)return;pilotBusy=true;try{const r=await pilotCall('offer',{accept});loadQuestion();}catch(e){resultDisplay.textContent='暫時無法繼續，可返回章節。';}finally{pilotBusy=false;}};
                 button('chapter1-help-yes',status==='offer_help'?'補強前置技能':'補強這個觀念',()=>select(true));
                 button('chapter1-help-no','回到目標練習',()=>select(false));
             }else if(['ordinary_return','done','paused_budget'].includes(status)){
@@ -9641,7 +9644,7 @@ span[style*="粗細"],
             questionText.textContent=data.message||'請回到章節，再繼續練習。';
             submitBtn.disabled=true;
             document.getElementById('next-question-btn').disabled=true;
-            document.getElementById('pilot-hint').disabled=true;
+            if(document.getElementById('pilot-hint'))document.getElementById('pilot-hint').disabled=true;
             if(data.pilot_state==='nav_offer'||data.pilot_state==='nav_done'){
                 subquestionsContainer.style.display='none';
                 const back=document.createElement('button');back.type='button';back.id='nav-back';back.textContent='回到原本的整數加法';back.className='level-button';back.style.cssText='margin:6px;min-height:44px';back.onclick=()=>window.location.assign(data.return_url);questionText.append(back);
@@ -9696,14 +9699,6 @@ span[style*="粗細"],
                     if(typeof accept==='boolean'){
                         const r=await pilotCall('offer',{accept});
                         chapter1Progress(r.adaptive_progress);
-                        if(r.guidance){
-                            resultDisplay.textContent=r.guidance;
-                            resultDisplay.className='practice-math-surface';
-                            actions.replaceChildren();buttons.length=0;
-                            button('chapter1-wrong-continue','開始補強',()=>proceed());
-                            resultDisplay.appendChild(actions);
-                            return;
-                        }
                     }
                     next.hidden=false;loadQuestion();
                 }catch(e){
@@ -9738,7 +9733,7 @@ span[style*="粗細"],
                 if(CHAPTER1_MODE)chapter1Progress(data.adaptive_progress);
                 if(data.pilot_state==='graded'||data.adaptive_state==='graded'){
                     resultDisplay.className=data.correct?'correct':'incorrect';
-                    document.getElementById('pilot-hint').disabled=true;
+                    if(document.getElementById('pilot-hint'))document.getElementById('pilot-hint').disabled=true;
                     document.getElementById('next-question-btn').disabled=false;
                     if(data.correct) pendingNextQuestionTimer=setTimeout(()=>{if(!pilotPaused)loadQuestion();},700);
                     else if(CHAPTER1_MODE)chapter1WrongActions(data);
@@ -9751,10 +9746,10 @@ span[style*="粗細"],
             pause.onclick=async()=>{if(pilotBusy||isLoadingQuestion)return;pilotBusy=true;try{
                 await pilotCall(pilotPaused?'resume':'pause');pilotPaused=!pilotPaused;
                 pause.textContent=pilotPaused?'繼續':'暫停';
-                if(pilotPaused){document.querySelectorAll('#chapter1-wrong-actions button').forEach(b=>b.disabled=true);if(pendingNextQuestionTimer){clearTimeout(pendingNextQuestionTimer);pendingNextQuestionTimer=null;}submitBtn.disabled=true;setChoiceOptionsDisabled(true);hint.disabled=true;document.getElementById('next-question-btn').disabled=true;resultDisplay.textContent='已暫停。';}
+                if(pilotPaused){document.querySelectorAll('#chapter1-wrong-actions button').forEach(b=>b.disabled=true);if(pendingNextQuestionTimer){clearTimeout(pendingNextQuestionTimer);pendingNextQuestionTimer=null;}submitBtn.disabled=true;setChoiceOptionsDisabled(true);if(hint)hint.disabled=true;document.getElementById('next-question-btn').disabled=true;resultDisplay.textContent='已暫停。';}
                 else loadQuestion();
             }catch(e){resultDisplay.textContent='暫停操作未完成，請再試一次。';}finally{pilotBusy=false;}};
-            hint.onclick=async()=>{if(pilotBusy||isLoadingQuestion||!currentQuestion)return;pilotBusy=true;try{const r=await pilotCall('hint',{question_uid:currentQuestion.question_uid});if(CHAPTER1_MODE)chapter1Progress(r.adaptive_progress);resultDisplay.textContent=r.message;resultDisplay.className='';}catch(e){resultDisplay.textContent='提示未載入。';}finally{pilotBusy=false;}};
+            if(hint)hint.onclick=async()=>{if(pilotBusy||isLoadingQuestion||!currentQuestion)return;pilotBusy=true;try{const r=await pilotCall('hint',{question_uid:currentQuestion.question_uid});if(CHAPTER1_MODE)chapter1Progress(r.adaptive_progress);resultDisplay.textContent=r.message;resultDisplay.className='';}catch(e){resultDisplay.textContent='提示未載入。';}finally{pilotBusy=false;}};
         });
         function loadQuestion() {
             const stageStop = document.getElementById('b1-stage-stop');

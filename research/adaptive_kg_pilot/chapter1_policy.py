@@ -26,6 +26,45 @@ def parameter_grid(fmt):
     else:return ()
     return tuple(Parameters(l,g,s,.15) for l,g,s in product((.2,.5,.8),gs,(.05,.1,.2)) if g+s<1)
 
+# V0.7 start-point contract. A planner "unknown" reason is either a recordable
+# gap (missing mapping / prerequisite / usable item / judgement) or not a gap at
+# all (student exit, budget, sufficient prior evidence). Unrecognised reasons are
+# never promoted to a gap or to mastery: fail closed.
+GAP_KIND={
+    "unmapped_target_unknown":"target_not_mapped",
+    "no_eligible_one_hop_edge_unknown":"no_verified_prerequisite",
+    "no_suitable_reuse_unknown":"no_usable_item",
+    "diagnostic_pool_exhausted_unknown":"no_usable_item",
+    "fresh_variant_exhausted_unknown":"no_usable_item",
+    "information_gain_or_attribution_insufficient_unknown":"unjudged",
+    "diagnostic_budget_exhausted_unknown":"unjudged",
+    "evidence_insufficient_unknown":"unjudged",
+}
+def gap_kind(reason):return GAP_KIND.get(reason)
+
+# Extensible, validated candidate input for cross-curriculum prerequisites.
+# Nothing here is real data: rows come from an explicit caller and are only
+# routable when fully validated AND backed by an existing verified item.
+CROSS_REQUIRED=("from_kc_id","to_kc_id","from_curriculum","to_curriculum","from_operation",
+                "relation_type","strategy_scope","validation_status","rights_status")
+def resolve_cross_links(rows,target_kcs,*,items,available):
+    """Return (usable prerequisite KCs, gap records). Never fabricates a link."""
+    usable=set();gaps=[]
+    def gap(kind,r):
+        row=dict(kind=kind,from_kc=r.get("from_kc_id"),to_kc=r.get("to_kc_id"))
+        if row not in gaps:gaps.append(row)
+    for r in rows or ():
+        if not isinstance(r,dict) or r.get("to_kc_id") not in target_kcs:continue
+        valid=(all(k in r for k in CROSS_REQUIRED) and r["relation_type"]=="soft_prerequisite"
+               and r["strategy_scope"]=="all" and r["validation_status"]=="validated_content"
+               and r["rights_status"]=="allowed")
+        if not valid:gap("cross_link_unverified",r);continue
+        item=items.get(r["from_operation"])
+        if item is None or item.operation not in available or r["from_kc_id"] not in item.direct_kcs():
+            gap("cross_link_no_usable_item",r);continue
+        usable.add(r["from_kc_id"])
+    return usable,gaps
+
 @dataclass(frozen=True)
 class MapItem:
     operation:str
@@ -171,6 +210,9 @@ class ChapterPlanner:
     visited_skills:set=field(default_factory=set)
     diagnostic_seen:set=field(default_factory=set)
     diag_count:int=0
+    # Validated cross-curriculum prerequisite KCs supplied by the caller; empty
+    # by default, so existing one-hop behaviour is unchanged.
+    extra_kcs:set=field(default_factory=set)
     def goal(self,formats=None,strata=None):
         # Prefer an unseen skill, then new observable goal/different operation.
         # An ordinary chapter card's target may be mixed/J: practice can occur
@@ -198,7 +240,7 @@ class ChapterPlanner:
         if self.diag_count>=MAX_DIAG:return None,"diagnostic_budget_exhausted_unknown"
         target=self.graph.items.get(target_operation)
         if not target:return None,"unmapped_target_unknown"
-        kcs=self.graph.candidates(target.kcs,strategy)
+        kcs=self.graph.candidates(target.kcs,strategy)|set(self.extra_kcs)
         if not kcs:return None,"no_eligible_one_hop_edge_unknown"
         suitable=0;unused=0;identified=0
         candidates=[]

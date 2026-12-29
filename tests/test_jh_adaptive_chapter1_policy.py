@@ -80,7 +80,7 @@ def test_ordinary_navigation_from_actual_target_with_reused_diagnostics():
         assert out["evidence"]=="direct"
     assert s.phase=="offer_support",s._status()
     assert s.weak==P+"signed-context"
-    assert s.choose(True)["guidance"]
+    offered=s.choose(True);assert "guidance" not in offered and s.phase=="remediation"
     p=s.next();assert s.choice.mode=="remediation"
     q=s.current;out=s.submit(q["question_uid"],"v1",q["answer"])
     assert out["adaptive_progress"]["remediation_streak"]==1
