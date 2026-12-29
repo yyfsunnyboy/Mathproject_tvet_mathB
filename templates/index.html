@@ -3774,7 +3774,7 @@ span[style*="粗細"],
     {% if practice_crumbs %}<link rel="stylesheet" href="{{ url_for('static', filename='css/practice_breadcrumbs.css') }}?v=2">{% endif %}
 </head>
 
-<body{% if adaptive_kg_pilot %} data-adaptive-pilot="1"{% endif %}{% if chapter1_mode %} data-adaptive-chapter1="1"{% endif %} data-practice-skill-id="{{ skill_id or '' }}"{% if chapter_review %} class="chapter-review-page"{% endif %}>
+<body{% if adaptive_kg_pilot %} data-adaptive-pilot="1"{% endif %} data-practice-skill-id="{{ skill_id or '' }}"{% if chapter_review %} class="chapter-review-page"{% endif %}>
     {% set is_similar_practice = practice_mode == 'similar_practice' %}
     {% set development_notice = is_similar_practice %}
     {% include '_student_navbar.html' %}
@@ -3794,8 +3794,8 @@ span[style*="粗細"],
             <style>
                 body[data-adaptive-pilot] #streak-counter,body[data-adaptive-pilot] #level-indicator,
                 body[data-adaptive-pilot] #analyze-handwriting-button,body[data-adaptive-pilot] #upload-image-button,
-                body[data-adaptive-pilot]:not([data-adaptive-chapter1]) .chat-area {display:none!important}
-                body[data-adaptive-pilot]:not([data-adaptive-chapter1]) .practice-area {flex:1 1 100%!important;width:100%!important;max-width:none!important}
+                body[data-adaptive-pilot] .chat-area {display:none!important}
+                body[data-adaptive-pilot] .practice-area {flex:1 1 100%!important;width:100%!important;max-width:none!important}
                 body[data-adaptive-pilot] #submit-button,body[data-adaptive-pilot] .choice-option,
                 body[data-adaptive-pilot] [data-adaptive-pilot-header] button,body[data-adaptive-pilot] #pilot-hint {min-height:44px}
             </style>
@@ -3808,7 +3808,6 @@ span[style*="粗細"],
                 {% if not chapter1_mode %}<a href="{{ url_for('dashboard',view='curriculum',curriculum='junior_high',volume='數學1上') }}">返回章節</a>{% endif %}
                 {% if chapter1_mode %}<a id="chapter1-return" href="{{ chapter1_return_url }}">{{ "回到原技能" if chapter1_mode == "ordinary" else "返回章節" }}</a>{% elif navigation_mode %}<a id="nav-return" href="{{ navigation_return_url }}">回到原技能</a>{% endif %}
             </div>
-            {% if chapter1_mode %}<div id="chapter1-progress" role="status" aria-live="polite" style="font-size:.9em;margin:3px 0;color:#344b3b"></div>{% endif %}
             {% elif chapter_assessment %}
             <div class="chapter-review-status-line" id="chapter-assessment-header">
                 <strong id="skill-title">{{ "本節自我評量" if chapter_assessment.section_layout else "本章自我評量" }}</strong>
@@ -4016,7 +4015,7 @@ span[style*="粗細"],
                 <div id="subquestions-container" class="subquestions-container practice-math-surface" style="display:none;"></div>
                 <div class="input-group"><input type="text" id="answer-input" placeholder="{% if manual_review_unavailable %}此題型尚未開放一般自動判分{% else %}輸入答案...{% endif %}"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}><button
                         id="submit-button"{% if manual_review_unavailable %} disabled aria-disabled="true"{% endif %}>{{ '檢查答案' if is_similar_practice else '提交' }}</button></div>
-                {% if adaptive_kg_pilot %}<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button id="pilot-hint" class="level-button" type="button">給我一個提示</button><small>{{ "需要時可問 AI 助教；計算紙可手寫，答案用輸入或點選提交。" if chapter1_mode else "試點：以輸入或選項提交，計算紙可手寫。" }}</small></div>{% endif %}
+                {% if adaptive_kg_pilot %}<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><button id="pilot-hint" class="level-button" type="button">給我一個提示</button><small>試點：以輸入或選項提交，計算紙可手寫。</small></div>{% endif %}
                 <div id="answer-math-hints" class="answer-math-hints" aria-label="數學輸入提示">
                     <span class="answer-math-hint-label">輸入提示：</span>
                     <button type="button" class="answer-math-chip" data-insert="pi" title="插入 pi">π → pi</button>
@@ -4118,7 +4117,7 @@ span[style*="粗細"],
         </div>
         <!-- 聊天區 -->
         <div class="chat-area">
-            <h3 id="tutor-model-label" style="margin-bottom: 0; padding-bottom: 2px;">{{ '試點提示（非 AI）' if adaptive_kg_pilot and not chapter1_mode else 'AI 助教（載入中...）' }}</h3>
+            <h3 id="tutor-model-label" style="margin-bottom: 0; padding-bottom: 2px;">{{ '試點提示（非 AI）' if adaptive_kg_pilot else 'AI 助教（載入中...）' }}</h3>
             <div id="chat-history" style="padding-top: 5px;">
                 <div class="bot-message initial-greeting">
                     <div class="greeting-text">{% if session.get('guest_demo') is true %}此為展示頁面，AI 助教功能請登入後使用。{% elif chapter_review %}遇到卡住的題目，可以請助教提示解題方向。{% else %}你好！有問題問我～{% endif %}</div>
@@ -4131,8 +4130,8 @@ span[style*="粗細"],
             <div id="dynamic-prompts" class="suggestions-container" style="display: none;"></div>
             <div class="chat-input-area">
                 <div class="chat-input-group">
-                    <input type="text" id="chat-input" placeholder="問我觀念..."{% if adaptive_kg_pilot and not chapter1_mode %} disabled{% endif %}>
-                    <button id="chat-send-button"{% if adaptive_kg_pilot and not chapter1_mode %} disabled{% endif %}>送出</button>
+                    <input type="text" id="chat-input" placeholder="問我觀念..."{% if adaptive_kg_pilot %} disabled{% endif %}>
+                    <button id="chat-send-button"{% if adaptive_kg_pilot %} disabled{% endif %}>送出</button>
                 </div>
                 <!-- 新增：隱藏的圖片上傳 input --><input type="file" id="image-uploader" accept="image/*" style="display: none;">
             </div>
@@ -4762,7 +4761,7 @@ span[style*="粗細"],
             if (!ADAPTIVE_PILOT_TOKEN) setupAIButton();
             if (!ADAPTIVE_PILOT_TOKEN) setupImageUpload(); // 新增：初始化圖片上傳功能
             setupLevelSelector(); // 新增：初始化難度選擇器
-            if (!ADAPTIVE_PILOT_TOKEN || CHAPTER1_MODE) setupChat();
+            if (!ADAPTIVE_PILOT_TOKEN) setupChat();
             setupSubmit();
             setupAnswerMathHints();
             setupImageModal(); // 新增：初始化圖片放大功能
@@ -6237,7 +6236,7 @@ span[style*="粗細"],
         }
 
         function showInitialStarterPrompts() {
-            if (ADAPTIVE_PILOT_TOKEN && !CHAPTER1_MODE) return;
+            if (ADAPTIVE_PILOT_TOKEN) return;
             const container = document.getElementById('static-prompts');
             if (!container) return;
 
@@ -6425,7 +6424,7 @@ span[style*="粗細"],
 
         function normalizeLatestQuestionResponse(payload) {
             const response = payload && typeof payload === 'object' ? payload : {};
-            const questionTextValue = response.ui_contract?.classification_options ? resolveQuestionText(response).replace('欄內用逗號分隔。','每欄可直接點選，可複選。') : resolveQuestionText(response);
+            const questionTextValue = resolveQuestionText(response);
             const responseLevel = resolvePracticeResponseLevel(response);
             const answerContract = response.answer_contract && typeof response.answer_contract === 'object'
                 ? { ...response.answer_contract }
@@ -8247,39 +8246,6 @@ span[style*="粗細"],
                 return;
             }
             subquestionsContainer.style.display = 'block';
-            if (Array.isArray(payload.ui_contract?.classification_options)) {
-                const options=payload.ui_contract.classification_options;
-                parts.forEach((part,index)=>{
-                    const row=document.createElement('div');row.className='multi-part-row';
-                    row.style.cssText='display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:8px 0';
-                    const label=document.createElement('strong');label.textContent=part.label||part.key;
-                    const input=createMultiPartControl(part,index);input.type='hidden';
-                    const group=document.createElement('div');group.setAttribute('role','group');
-                    group.setAttribute('aria-label',label.textContent);group.style.cssText='display:flex;flex-wrap:wrap;gap:6px';
-                    const buttons=options.map(option=>{
-                        const btn=document.createElement('button');btn.type='button';
-                        btn.className='btn btn-outline-primary classification-option';btn.style.minHeight='44px';
-                        btn.textContent=option.label;btn.dataset.value=option.value;btn.setAttribute('aria-pressed','false');
-                        btn.addEventListener('click',()=>{
-                            if(input.disabled||btn.disabled)return;
-                            const selected=new Set(input.value.split(',').filter(Boolean));
-                            if(selected.has(option.value))selected.delete(option.value);else selected.add(option.value);
-                            input.value=options.map(o=>o.value).filter(v=>selected.has(v)).join(',');
-                            input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));
-                        });
-                        group.append(btn);return btn;
-                    });
-                    function sync(){const selected=new Set(input.value.split(',').filter(Boolean));buttons.forEach(b=>{
-                        const selectedNow=selected.has(b.dataset.value);
-                        b.setAttribute('aria-pressed',String(selectedNow));b.classList.toggle('btn-primary',selectedNow);b.classList.toggle('btn-outline-primary',!selectedNow);
-                    });}
-                    input.addEventListener('input',sync);input.addEventListener('change',sync);
-                    row.append(label,input,group);subquestionsContainer.append(row);
-                });
-                answerInput.style.display='none';answerInput.disabled=true;answerInput.value='';
-                renderMathContent(subquestionsContainer);return;
-            }
-
             subquestionsContainer.classList.add('multi-part-list');
             const logGraphMatching = isMath3AU07GraphMatching(payload);
             if (logGraphMatching || isMath3AU05GraphMatching(payload)) {
@@ -9588,20 +9554,8 @@ span[style*="粗細"],
             if(!r.ok) throw new Error('試點請求未完成');
             return r.json();
         }
-        function chapter1Progress(p){
-            const el=document.getElementById('chapter1-progress');if(!el||!p)return;
-            const target=p.original_skill_name||'原本技能';
-            const focus=p.focus||'目標觀念';
-            let text='目標：'+target;
-            if(p.phase==='diagnosis')text+=' → 先確認：'+focus+' （診斷 '+p.diagnosis_index+'/'+p.diagnosis_limit+'，最多 '+p.diagnosis_limit+' 題）';
-            else if(p.phase==='remediation')text+=' → 補強：'+focus+' ｜ 連續獨立答對 '+p.remediation_streak+'/'+p.remediation_goal+'，完成後回到目標（已練 '+p.remediation_attempts+'/'+p.remediation_limit+' 題）';
-            else if(p.phase==='offer_support')text+=' → 可先補強：'+focus;
-            else if(p.phase==='return'||p.phase==='ordinary_return')text+=p.reason==='two_independent_checks_not_mastery'?' ｜ 已連續獨立答對 2 題，回到目標！':p.reason==='remediation_budget_unknown'?' ｜ 還需練習，先回原技能。':' ｜ 回到原本目標。';
-            if(p.phase==='remediation'&&p.assisted)text+=' ｜ 本題使用提示，不計入獨立答對';
-            el.textContent=text;
-        }
         function pilotReady(data) {
-            if(CHAPTER1_MODE){chapter1Progress(data.adaptive_progress);document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
+            if(CHAPTER1_MODE){document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
             document.getElementById('pilot-stage').textContent=data.pilot_phase==='diagnosis'?'先確認一個小觀念':data.pilot_phase==='verification'?(NAVIGATION_MODE?'補強後試一題':'回到目標驗證'):'目標練習';
             submitBtn.disabled=false;
             document.getElementById('next-question-btn').disabled=true;
@@ -9614,7 +9568,6 @@ span[style*="粗細"],
             submitBtn.disabled=true;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=true;
             subquestionsContainer.style.display='none';questionChoices.style.display='none';
             const status=data.adaptive_state;
-            chapter1Progress(data.adaptive_progress);
             document.getElementById('chapter1-return').hidden=['ordinary_return','done','paused_budget'].includes(status);
             const labels={offer_help:'需要先確認前面的觀念嗎？',offer_support:'有一個觀念可能需要補強。',ordinary_return:'可以回原本的練習了。',paused_budget:'本次練習先到這裡，可以稍後再繼續。',done:'本次練習完成，仍可返回章節練習。',paused:'已暫停。'};
             questionText.textContent=labels[status]||'可以繼續練習。';
@@ -9678,7 +9631,6 @@ span[style*="粗細"],
             try {
                 const data=await pilotCall('submit',{question_uid:uid,answer,request_id:pilotReceipt.id});
                 resultDisplay.textContent=data.message;
-                if(CHAPTER1_MODE)chapter1Progress(data.adaptive_progress);
                 if(data.pilot_state==='graded'||data.adaptive_state==='graded'){
                     resultDisplay.className=data.correct?'correct':'incorrect';
                     document.getElementById('pilot-hint').disabled=true;
@@ -9696,7 +9648,7 @@ span[style*="粗細"],
                 if(pilotPaused){if(pendingNextQuestionTimer){clearTimeout(pendingNextQuestionTimer);pendingNextQuestionTimer=null;}submitBtn.disabled=true;setChoiceOptionsDisabled(true);hint.disabled=true;document.getElementById('next-question-btn').disabled=true;resultDisplay.textContent='已暫停。';}
                 else loadQuestion();
             }catch(e){resultDisplay.textContent='暫停操作未完成，請再試一次。';}finally{pilotBusy=false;}};
-            hint.onclick=async()=>{if(pilotBusy||isLoadingQuestion||!currentQuestion)return;pilotBusy=true;try{const r=await pilotCall('hint',{question_uid:currentQuestion.question_uid});if(CHAPTER1_MODE)chapter1Progress(r.adaptive_progress);resultDisplay.textContent=r.message;resultDisplay.className='';}catch(e){resultDisplay.textContent='提示未載入。';}finally{pilotBusy=false;}};
+            hint.onclick=async()=>{if(pilotBusy||isLoadingQuestion||!currentQuestion)return;pilotBusy=true;try{const r=await pilotCall('hint',{question_uid:currentQuestion.question_uid});resultDisplay.textContent=r.message;resultDisplay.className='';}catch(e){resultDisplay.textContent='提示未載入。';}finally{pilotBusy=false;}};
         });
         function loadQuestion() {
             const stageStop = document.getElementById('b1-stage-stop');
@@ -10140,7 +10092,6 @@ span[style*="粗細"],
             questionChoices.querySelectorAll('.choice-option').forEach((node) => {
                 node.disabled = Boolean(disabled);
             });
-            subquestionsContainer?.querySelectorAll('.classification-option').forEach(node=>node.disabled=Boolean(disabled));
         }
 
         function isFourOptionSingleChoice(payload) {
@@ -12010,7 +11961,7 @@ span[style*="粗細"],
 
         // === 聊天 ===
         function setupChat() {
-            if (ADAPTIVE_PILOT_TOKEN && !CHAPTER1_MODE) return;
+            if (ADAPTIVE_PILOT_TOKEN) return;
             const chatSendBtn = document.getElementById('chat-send-button');
             const chatInput = document.getElementById('chat-input');
             const chatHistory = document.getElementById('chat-history');
@@ -12038,7 +11989,6 @@ span[style*="粗細"],
             chatSendBtn.addEventListener('click', async () => {
                 const question = chatInput.value.trim();
                 if (!question) return;
-                if(CHAPTER1_MODE && !currentQuestion?.question_uid){addBotMessage('請先進入一題，再問助教。');return;}
 
                 addUserMessage(question);
                 chatInput.value = '';
@@ -12069,7 +12019,7 @@ span[style*="粗細"],
 
                     const response = await fetch('/chat_ai', {
                         method: 'POST',
-                        headers: CHAPTER1_MODE ? {'Content-Type':'application/json','X-Adaptive-Pilot':ADAPTIVE_PILOT_TOKEN,'X-Adaptive-Mode':CHAPTER1_MODE} : {'Content-Type':'application/json'},
+                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             question: question,
                             context: contextPayload,
@@ -12086,9 +12036,6 @@ span[style*="粗細"],
                         })
                     });
 
-                    if(CHAPTER1_MODE && response.ok && !submitBtn.disabled && currentQuestion?.adaptive_progress){
-                        currentQuestion.adaptive_progress.assisted=true;chapter1Progress(currentQuestion.adaptive_progress);
-                    }
                     let finalData = null;
                     try {
                         finalData = await response.json();
@@ -12388,7 +12335,7 @@ span[style*="粗細"],
                     if (el) el.textContent = 'AI 助教（unknown）';
                 }
             }
-            if (!ADAPTIVE_PILOT_TOKEN || CHAPTER1_MODE) loadRuntimeAIStatus();
+            if (!ADAPTIVE_PILOT_TOKEN) loadRuntimeAIStatus();
         });
 
     </script>

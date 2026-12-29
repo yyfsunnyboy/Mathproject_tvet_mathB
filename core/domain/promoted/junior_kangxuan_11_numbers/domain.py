@@ -173,9 +173,7 @@ def generate(order,seed):
         elif order == 13:
             parts[-1].update(input_type="select", choices=["u", "w"])
         answer[key]=",".join(map(str,x)) if kind=="set" else str(x)
-    presentation = ({"ui_contract":{"classification_options":[{"value":str(Fraction(x)),"label":t} for x,t in zip(values,text)]}} if order==6 else {})
     return dict(question=q,question_text=q,answer=answer,correct_answer=answer,answer_type="multi_part",presentation_mode="multiple_inputs",
-        **presentation,
         component_id=component,problem_type_id=f"junior_kx_11_src{order:02}",visual_spec=visual,handwriting_allowed=True,
         source_kind="assessment" if order>=31 else "practice",variation_available=True,
         answer_contract=dict(answer_type="multi_part",checker="multi_part_answer_checker",parts=parts))
