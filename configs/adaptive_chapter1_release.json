@@ -7,14 +7,14 @@
     "1 整數的運算"
   ],
   "graph_sha256": "f4a94d718f05cf43482ecf51c47a117ef6930d80b366d2172b79d82c7c5ab32b",
-  "registry_sha256": "e92d8dc4166034826181911cd502e2b18b14dcd55613f7e0b559edaaa5f2d29c",
+  "registry_sha256": "0cafcaf0f1f1bfe26607616fa23d2fce66fd7546ad2e1380ebca63d84e4ed6d8",
   "verified_operations": 207,
   "verified_skills": 14,
   "verified_files": {
     "app.py": "580f0dc5242a73316cb91e4a804d48400002a2a94da0a4dfd2bfd9ddb5e1fcb8",
     "models.py": "969dee33805aae2173856974edef6d7abcb0f3837adf07ec759ba76e599619ac",
     "scripts/run_production.py": "80bf2754ae5f0f23ddd01f8c5fd31994d666a30dfda8e7559ace9767844fb4c3",
-    "core/adaptive_chapter_runtime.py": "b664304d1e09b3351830aa6903f94ed6cb06d5cb52598a3a18bb1378276ecc65",
+    "core/adaptive_chapter_runtime.py": "94b383ad8b2917a507918e575261c7b0475adb368044292d36bd57f3c7920090",
     "core/adaptive_navigation.py": "947f8fe594909b22be3295c5e2df2f4b2b3db2b254a909a21efea69f3de39f35",
     "core/routes/practice.py": "fb583d0b4dd3dd4ac73301049126dd356d0d1b5dbf7770ac4ecdb146dff2a368",
     "templates/dashboard.html": "045bc2af00f973859a0bfb0033b6b42a4345d61501118905d0bcb1b0ed36ff4c",

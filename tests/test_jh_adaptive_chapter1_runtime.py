@@ -170,3 +170,22 @@ def test_production_release_guard_fail_closed(chapter_student,monkeypatch,tmp_pa
 def db_user(uid):
     from models import db,User
     return db.session.get(User,uid)
+
+def test_release_registry_line_endings_and_tamper(tmp_path,monkeypatch):
+    from core import adaptive_chapter_runtime as rt
+    import hashlib,json
+    d=tmp_path/"research"/"adaptive_kg_pilot";d.mkdir(parents=True)
+    cfg=tmp_path/"configs";cfg.mkdir()
+    for n in ("chapter1_item_map_candidates.jsonl","chapter1_kc_candidates.jsonl","chapter1_edge_candidates.jsonl"):
+        (d/n).write_bytes(b"{}\r\n")
+    reg=cfg/"gencode_promoted_capabilities.json"
+    reg.write_bytes(b"{}\r\n")
+    pin=tmp_path/"verified.txt";pin.write_bytes(b"ok\r\n")
+    monkeypatch.setattr(rt,"DIR",d)
+    manifest={"status":"approved_opt_in","graph_sha256":rt._version(),"registry_sha256":hashlib.sha256(b"{}\n").hexdigest(),"verified_operations":207,"verified_skills":14,"verified_files":{"verified.txt":hashlib.sha256(b"ok\n").hexdigest()}}
+    (cfg/"adaptive_chapter1_release.json").write_text(json.dumps(manifest),encoding="utf8")
+    assert rt.release_ready()
+    reg.write_bytes(b"{}\n")
+    assert rt.release_ready()
+    reg.write_bytes(b'{"modified":1}\n')
+    assert not rt.release_ready()

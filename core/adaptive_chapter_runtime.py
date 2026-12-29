@@ -27,7 +27,7 @@ def release_ready():
     try:
         manifest=json.loads((root/"configs"/"adaptive_chapter1_release.json").read_text(encoding="utf8"))
         if manifest.get("status")!="approved_opt_in" or manifest.get("graph_sha256")!=_version():return False
-        registry=sha256((root/"configs"/"gencode_promoted_capabilities.json").read_bytes()).hexdigest()
+        registry=sha256(_text_bytes(root/"configs"/"gencode_promoted_capabilities.json")).hexdigest()
         if manifest.get("registry_sha256")!=registry:return False
         for path,expected in manifest.get("verified_files",{}).items():
             f=(root/path).resolve()
