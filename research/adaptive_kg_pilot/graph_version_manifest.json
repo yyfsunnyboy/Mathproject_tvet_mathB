@@ -1,0 +1,28 @@
+{
+  "graph_version": "jh1-integer-add-candidate-v0.1",
+  "schema_version": "draft-0.2",
+  "source_snapshot_hash": "e92d8dc4166034826181911cd502e2b18b14dcd55613f7e0b559edaaa5f2d29c",
+  "counts": {
+    "nodes": 14,
+    "edges": 11,
+    "candidate_field_links": 6
+  },
+  "hashes": {
+    "curriculum_standards.jsonl": "dc947f4a05501794ddc4d765b88f032c5764f479f7463eb4d82b510af25ac410",
+    "edge_candidates.jsonl": "3bdeb297eac2ce90aa474743f0ab26db3a2622df94a69b830f2440533f5f24c3",
+    "item_kc_map.jsonl": "1489ec641731fc3bf081c244839d3c7266eb8a9d79044529e8b2ed7ee3544ffc",
+    "kc_nodes.jsonl": "1f37c77ee363ce4c2114e40cd071ae01c6453a8b80e5c122b29e4c01074d60b5",
+    "standard_kc_map.jsonl": "82a893e1f4b07e3a1c1e8d71d341d8671ada69ff295118fe26db5424458d7764"
+  },
+  "created_at": "2026-12-29T02:52:13.287082+00:00",
+  "previous_version": null,
+  "status": "candidate",
+  "routing_enabled": false,
+  "validation_report_ref": "candidate_math_checks.json",
+  "blocking": [
+    "formal source PDF hash/rights and supporting indicator verification",
+    "field-level Q-matrix all in-scope mastery types, including workbook",
+    "independent QA and executable schema",
+    "single-KC diagnostic item catalog and simulation"
+  ]
+}

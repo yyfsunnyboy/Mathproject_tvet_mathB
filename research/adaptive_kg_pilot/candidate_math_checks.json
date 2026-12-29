@@ -1,0 +1,9 @@
+{
+  "strategy_identity_checks": {
+    "sign_magnitude": 800,
+    "number_line": 800,
+    "zero_pair": 800
+  },
+  "total": 2400,
+  "limits": "Arithmetic identity tests only, not independent reviewer or proof of student prerequisite; S5 not passed. All edges disabled."
+}

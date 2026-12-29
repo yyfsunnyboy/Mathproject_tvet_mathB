@@ -1,0 +1,57 @@
+[
+  {
+    "source_id": "naer-math-handbook-11303",
+    "publisher": "國家教育研究院",
+    "uri": "https://stv.naer.edu.tw/data/course_outline/%E6%95%B8%E5%AD%B8%E9%A0%98%E5%9F%9F%E8%AA%B2%E7%A8%8B%E6%89%8B%E5%86%8A%EF%BC%88113%E5%B9%B43%E6%9C%88%E6%9B%B4%E6%96%B0%E7%89%88%EF%BC%89_0326.pdf",
+    "document_version": "113年3月修訂",
+    "publication_date": "2024-03",
+    "retrieved_at": "2026-12-29T02:52:13.287082+00:00",
+    "sha256": null,
+    "rights_status": "reference_only",
+    "allowed_use": "官方課綱編碼、概念核對與自主數學定義",
+    "rights_evidence": "未取得全文重製或商用授權；不複製原文及圖表",
+    "locator": "PDF 407–410頁 N-7-3/4/5；414頁 N-7-8",
+    "verification": "official indexed page excerpts verified; PDF byte hash pending"
+  },
+  {
+    "source_id": "naer-curriculum-index",
+    "publisher": "國家教育研究院",
+    "uri": "https://www.naer.edu.tw/PageSyllabus?fid=52",
+    "document_version": "十二年國教",
+    "publication_date": null,
+    "retrieved_at": "2026-12-29T02:52:13.287082+00:00",
+    "sha256": null,
+    "rights_status": "reference_only",
+    "allowed_use": "正式課綱入口及版本追溯",
+    "rights_evidence": "僅引用連結；不轉載",
+    "locator": "正式發布課綱索引",
+    "verification": "index verified; formal math PDF version/hash pending"
+  },
+  {
+    "source_id": "k12ea-basic-content",
+    "publisher": "教育部國民及學前教育署",
+    "uri": "https://exam.k12ea.gov.tw/tbt_html/index.php?mod=EbookNoSignIn%2Febooklist_public",
+    "document_version": null,
+    "publication_date": null,
+    "retrieved_at": "2026-12-29T02:52:13.287082+00:00",
+    "sha256": null,
+    "rights_status": "reference_only",
+    "allowed_use": "比對能力指標名稱，未取得全文授權",
+    "rights_evidence": "只引用入口，不匯入教材或圖譜",
+    "locator": "七年級數學",
+    "verification": "index verified; specific indicator contents pending"
+  },
+  {
+    "source_id": "mathb-original-math",
+    "publisher": "MathB",
+    "uri": "internal:independent-math-derivation",
+    "document_version": "jh1-integer-add-candidate-v0.1",
+    "publication_date": "2026-12-29",
+    "retrieved_at": "2026-12-29T02:52:13.287082+00:00",
+    "sha256": null,
+    "rights_status": "allowed",
+    "allowed_use": "自主數學定義與原創診斷例",
+    "rights_evidence": "自撰公知數學概念及程式造例，未使用出版原題",
+    "locator": "kc_nodes.jsonl / edge_candidates.jsonl"
+  }
+]

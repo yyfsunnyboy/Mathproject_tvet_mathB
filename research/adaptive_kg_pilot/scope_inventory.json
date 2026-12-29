@@ -1,0 +1,1705 @@
+{
+  "repository_commit": "3a154420edd5552854c2ff69c2192c63546f4354",
+  "registry_sha256": "e92d8dc4166034826181911cd502e2b18b14dcd55613f7e0b559edaaa5f2d29c",
+  "scope": "國一上第一章; first closed loop 1-1/1-2 異號整數加法",
+  "sections": [
+    {
+      "section": "1-1",
+      "domain_key": "junior_high.kangxuan_11_numbers",
+      "skill_count": 4,
+      "operation_count": 54,
+      "workbook_count": 24,
+      "operations": [
+        {
+          "operation_id": "junior_kx_11_src04",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src05",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src06",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src08",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src10",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src11",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src12",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src13",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src14",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src16",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src17",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src18",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src19",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src20",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src21",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src22",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src23",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src24",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src25",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src26",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src27",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src28",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src29",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src30",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src31",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src32",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src34",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src35",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src36",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_11_src37",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b01",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b02",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b03",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b04",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b05",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b06",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b07",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b08",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b09",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b10a",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b10b",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b10c",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_b10d",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_m01",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_11_m02",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c01",
+          "skill_id": "jh_數學1上_PositiveAndNegativeNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c02",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c03",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c04a",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c04b",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k01",
+          "skill_id": "jh_數學1上_ComparingNumbers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k02",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_u01",
+          "skill_id": "jh_數學1上_NumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_u02",
+          "skill_id": "jh_數學1上_OppositesAndAbsoluteValue",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "1-2",
+      "domain_key": "junior_high.kangxuan_12_integer_add_subtract",
+      "skill_count": 4,
+      "operation_count": 54,
+      "workbook_count": 16,
+      "operations": [
+        {
+          "operation_id": "junior_kx_12_src01",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src02",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src03",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src04",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src05",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src06",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src07",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src08",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src09",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src10",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src11",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src12",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src13",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src14",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src15",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src16",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src17",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src18",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src19",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src20",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src21",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src22",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src23",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src24",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src25",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src26",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src27",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src28",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src29",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src30",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src31",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src32",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src33",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src34",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src35",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src36",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src37",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_12_src38",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b01",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b02",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b03a",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b03b",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b04",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b05a",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b05b",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_b05c",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_m01a",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_m01b",
+          "skill_id": "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_12_m02",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c04c",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c05a",
+          "skill_id": "jh_數學1上_IntegerSubtractionOperation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k04b",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k04c",
+          "skill_id": "jh_數學1上_MixedIntegerAdditionAndSubtraction",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_u03",
+          "skill_id": "jh_數學1上_IntegerAdditionOperation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "1-3",
+      "domain_key": "junior_high.kangxuan_13_signed_four_operations",
+      "skill_count": 3,
+      "operation_count": 52,
+      "workbook_count": 21,
+      "operations": [
+        {
+          "operation_id": "junior_kx_13_src01",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src02",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src03",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src04",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src05",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src06",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src07",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src08",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src09",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src10",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src11",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src12",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src13",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src14",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src15",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src16",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src17",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src18",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src19",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src20",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src21",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src22",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src23",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src24",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src25",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src26",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src27",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src28",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src29",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src30",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_13_src31",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b01a",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b01b",
+          "skill_id": "jh_數學1上_IntegerDivision",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b02",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b03",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b04",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b05",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b06",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_b07",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_m01",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_m02a",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_13_m02b",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c05b",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c05c",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_e01",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k04a",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k04d",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k05",
+          "skill_id": "jh_數學1上_IntegerMultiplication",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_l01",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_l02",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_u04",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_u05",
+          "skill_id": "jh_數學1上_FourArithmeticOperationsOfIntegers",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "1-4",
+      "domain_key": "junior_high.kangxuan_14_power_and_scientific_notation",
+      "skill_count": 3,
+      "operation_count": 47,
+      "workbook_count": 20,
+      "operations": [
+        {
+          "operation_id": "junior_kx_14_src01",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src02",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src03",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src04",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src05",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src06",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src07",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src08",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src09",
+          "skill_id": "jh_數學1上_PowersOfTen",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src10",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src11",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src12",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src13",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src14",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src15",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src16",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src17",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src18",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src19",
+          "skill_id": "jh_數學1上_PowersOfTen",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src20",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src21",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src22",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src23",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src24",
+          "skill_id": "jh_數學1上_PowersOfTen",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src25",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src26",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_14_src27",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "textbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b01",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b02",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b03",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b04",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b05a",
+          "skill_id": "jh_數學1上_PowersOfTen",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b05b",
+          "skill_id": "jh_數學1上_PowersOfTen",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b06",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b07a",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b07b",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b08",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b09",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_b10",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_m01",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_m02a",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_14_m02b",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c04d",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_c06",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k03",
+          "skill_id": "jh_數學1上_ScientificNotation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_k04e",
+          "skill_id": "jh_數學1上_IntegerExponentiation",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "multi_part_answer_checker"
+          ]
+        },
+        {
+          "operation_id": "junior_kx_wb_1up_ch1_u06",
+          "skill_id": "jh_數學1上_PowersOfTen",
+          "source_kind": "workbook",
+          "checker_keys": [
+            "choice_label_checker"
+          ]
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "skill_cards": 14,
+    "registered_operations": 207,
+    "workbook_operations": 81
+  },
+  "note": "registered operations ≠ mastery denominator; no student records or source texts"
+}
