@@ -1,0 +1,7 @@
+{
+  "prior_format_combinations": 243,
+  "combinations_per_format": 81,
+  "math_and_event_assertions": 6829,
+  "status": "PASS_REFERENCE_BKT_ONLY",
+  "limitations": "synthetic reference implementation and evidence safety checks; no complete session policy, no real student fit, no production route, no pedagogical efficacy claim"
+}
