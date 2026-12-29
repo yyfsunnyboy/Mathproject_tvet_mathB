@@ -1,0 +1,138 @@
+{
+  "status": "PASS_ISOLATED_SYNTHETIC_SESSION",
+  "profiles": 11,
+  "settings": 81,
+  "seeds": 3,
+  "sessions": 2673,
+  "deterministic_replays": 2,
+  "assertions": 78946,
+  "by_profile": {
+    "mastered": {
+      "sessions": 243,
+      "items": 729,
+      "diag": 0,
+      "offers": 0,
+      "three_strata": 243,
+      "evidence": 729,
+      "baseline_items": 729,
+      "wrong_count_baseline_items": 729,
+      "wrong_count_baseline_diag": 0
+    },
+    "persistent": {
+      "sessions": 243,
+      "items": 729,
+      "diag": 243,
+      "offers": 243,
+      "three_strata": 0,
+      "evidence": 729,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 972
+    },
+    "slip": {
+      "sessions": 243,
+      "items": 1215,
+      "diag": 243,
+      "offers": 243,
+      "three_strata": 243,
+      "evidence": 1215,
+      "baseline_items": 972,
+      "wrong_count_baseline_items": 972,
+      "wrong_count_baseline_diag": 0
+    },
+    "unknown_misconception": {
+      "sessions": 243,
+      "items": 729,
+      "diag": 243,
+      "offers": 243,
+      "three_strata": 0,
+      "evidence": 729,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 972
+    },
+    "sign_magnitude": {
+      "sessions": 243,
+      "items": 2187,
+      "diag": 1458,
+      "offers": 486,
+      "three_strata": 0,
+      "evidence": 2187,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 972
+    },
+    "magnitude": {
+      "sessions": 243,
+      "items": 2187,
+      "diag": 1458,
+      "offers": 486,
+      "three_strata": 0,
+      "evidence": 2187,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 972
+    },
+    "number_line": {
+      "sessions": 243,
+      "items": 1440,
+      "diag": 954,
+      "offers": 243,
+      "three_strata": 0,
+      "evidence": 1440,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 972
+    },
+    "zero_pair": {
+      "sessions": 243,
+      "items": 1701,
+      "diag": 1215,
+      "offers": 243,
+      "three_strata": 0,
+      "evidence": 1701,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 972
+    },
+    "hinted": {
+      "sessions": 243,
+      "items": 2916,
+      "diag": 0,
+      "offers": 0,
+      "three_strata": 0,
+      "evidence": 0,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 0
+    },
+    "joint": {
+      "sessions": 243,
+      "items": 2916,
+      "diag": 0,
+      "offers": 0,
+      "three_strata": 0,
+      "evidence": 0,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 0
+    },
+    "mixed_errors": {
+      "sessions": 243,
+      "items": 1701,
+      "diag": 1215,
+      "offers": 243,
+      "three_strata": 0,
+      "evidence": 1701,
+      "baseline_items": 2916,
+      "wrong_count_baseline_items": 2916,
+      "wrong_count_baseline_diag": 0
+    }
+  },
+  "limitations": [
+    "Synthetic outcome profiles; no student learning/causal improvement estimate or mastery label.",
+    "Optional support never counts as learning merely because displayed.",
+    "Unknown strategy gets only all-strategy soft candidates; no hard forced route.",
+    "No real browser integration, server persistence or actual student records yet. Baselines are target-only and synthetic two-wrong diagnostic workload, not efficacy or deployed logic."
+  ]
+}
