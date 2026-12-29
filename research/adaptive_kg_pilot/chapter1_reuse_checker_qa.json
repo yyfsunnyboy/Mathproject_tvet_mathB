@@ -1,0 +1,14 @@
+{
+  "operations": 207,
+  "seeds_per_operation": 10,
+  "results": {
+    "canonical_correct": 2070,
+    "wrong_or_invalid_rejected": 2070,
+    "missing_rejected": 1800,
+    "safe_public_payload": 2070,
+    "valid_wrong_rejected": 270
+  },
+  "failures": [],
+  "status": "PASS",
+  "scope": "shared checker + safe payload, source V3 gates remain separate"
+}
