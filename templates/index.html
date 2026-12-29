@@ -1067,7 +1067,20 @@
         }
         .kx2down-choice-button:focus-visible { outline:3px solid #e5b13d; outline-offset:2px; }
         select.kx2down-hidden-choice { position:absolute!important; width:1px!important; min-width:0!important; max-width:1px!important; height:1px!important; min-height:0!important; opacity:0!important; pointer-events:none!important; padding:0!important; margin:0!important; }
-        body.junior-kx2up-practice math-field.ml-variant-multipart {padding-inline-end:10px;min-width:0;}
+        /* Books 3–6: do not collapse MathLive to the empty content width. Keep
+           table cells and special drawing/select controls on their own layout. */
+        body.junior-later-volume-practice #subquestions-container .multi-part-row math-field.ml-variant-multipart {
+            padding-inline-end:10px; min-width:140px; width:160px; max-width:100%; flex:0 1 auto;
+        }
+        body.junior-later-volume-practice #subquestions-container .multi-part-row .multi-part-input.control-numeric:not(.ml-source-hidden):not([type=hidden]) {
+            min-width:96px; width:112px; max-width:100%;
+        }
+        body.junior-later-volume-practice #subquestions-container .multi-part-row input.multi-part-input:not(.ml-source-hidden):not([type=hidden]) {min-height:44px; max-width:100%;}
+        #question-media-container .junior-choice-panel-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;min-width:0;max-width:640px;margin:0 auto;box-sizing:border-box;}
+        #question-media-container .junior-choice-panel-grid img {display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;}
+        @media(max-width:600px) { #question-media-container .junior-choice-panel-grid {grid-template-columns:minmax(0,1fr);max-width:300px;}}
+        body.junior-later-volume-practice .kx2down-choice-button {min-height:44px; min-width:48px;}
+        body.junior-later-volume-practice #subquestions-container .multi-part-row {flex-wrap:wrap; max-width:100%;}
         body.junior-kx2up-practice #question-media-container { max-width:100%; min-width:0; overflow-x:auto; }
         body.junior-kx2up-practice #question-media-container img { max-width:100%; height:auto; object-fit:contain; }
         body.junior-kx2up-practice #question-media-container table.math-table-fill td .table-fill-input:not(.table-fill-input-wide),
@@ -2447,11 +2460,11 @@
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=junior-workbook-integer-grid-20261228"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
-    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-workbook-numberline-read-20261228"></script>
+    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-student-qa-20261229"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
     <script src="{{ url_for('static', filename='js/junior_numberline_canvas.js') }}?v=junior-numberline-marker-20261225"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-workbook-chart-geometry-20261228"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-student-qa-20261229"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
     <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=3"></script>
@@ -4339,6 +4352,42 @@ span[style*="粗細"],
                 && payload?.visual_spec?.kind === 'image';
         }
 
+        // Reviewed Book 3 diagrams: single calculation figures (including
+        // aligned polynomial working and two-stage cutting), never choice galleries.
+        function isJuniorBook3WritableFigure(payload) {
+            return /^junior_kx_wb_2up_(?:11_b05|12_b04a|12_b04b|12_b05|13_m01|13_m02|ch1_k02|ch1_l01|ch1_l02|21_b01|ch2_k04|22_m01|23_b02|23_b03a|23_b03b|23_b04|23_b05|23_b07|23_m01|ch2_k05|32_b01a|32_b01b|32_m02|ch3_l01|ch3_l02|43_b04|51_b01a|51_b01b|51_b01c|51_b03a|51_b03b|51_b04a|51_b04b|51_b05a|51_b05b|ch5_l01|ch5_l02|ch5_l03)$/.test(String(payload?.problem_type_id || ''))
+                && /^jh_\u6578\u5b782\u4e0a_/.test(String(payload?.skill_id || ''))
+                && payload?.visual_spec?.kind === 'image' && payload.visual_spec.choice_panels !== true
+                && /^data:image\/svg\+xml;base64,/.test(String(payload.image_base64 || ''));
+        }
+
+        function renderJuniorBook3ChoiceGallery(container, payload) {
+            if (!container || !/^junior_kx_wb_2up_(?:23_b01|ch2_u05)$/.test(String(payload?.problem_type_id || ''))
+                || !/^jh_\u6578\u5b782\u4e0a_/.test(String(payload?.skill_id || ''))
+                || payload?.visual_spec?.choice_panels !== true
+                || !/^data:image\/svg\+xml;base64,/.test(String(payload.image_base64 || ''))) return false;
+            try {
+                const bytes = Uint8Array.from(atob(payload.image_base64.split(',')[1]), ch => ch.charCodeAt(0));
+                const root = new DOMParser().parseFromString(new TextDecoder().decode(bytes), 'image/svg+xml').documentElement;
+                const panels = Array.from(root.children).filter(n => n.localName === 'svg');
+                if (root.localName !== 'svg' || panels.length !== 4) return false;
+                const grid = document.createElement('div'); grid.className = 'junior-choice-panel-grid';
+                panels.forEach((panel, index) => {
+                    const svg = panel.cloneNode(true); svg.removeAttribute('x'); svg.removeAttribute('y');
+                    const img = document.createElement('img');
+                    const xml = new XMLSerializer().serializeToString(svg);
+                    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+                    img.alt = '\u9078\u9805 ' + String.fromCharCode(65 + index);
+                    grid.appendChild(img);
+                });
+                container.appendChild(grid); container.style.display='block';
+                return true;
+            } catch (error) {
+                console.warn('[junior-choice-gallery] using original composite', error);
+                return false;
+            }
+        }
+
         function applyQuestionScratchpadBackground(payload, { keepQuestionMedia = false } = {}) {
             scheduleResizeCanvas();
             const layer = getScratchpadBackgroundLayer();
@@ -4347,12 +4396,13 @@ span[style*="粗細"],
                 return Promise.resolve(false);
             }
             const size = resolveScratchpadCssSize();
+            const readableJuniorFigure = isJuniorBook3WritableFigure(payload);
             const readableElectiveFigure = (isVerifiedElectiveA1U05Payload(payload)
                 && [2102382, 2102384].includes(Number(payload.textbook_example_id)))
                 || (isVerifiedElectiveA1U06Payload(payload) && Number(payload.textbook_example_id) === 2102406)
                 || (isVerifiedElectiveA2U07Payload(payload) && Number(payload.textbook_example_id) === 2102659);
             if (typeof layer.setCompactQuestionFigure === 'function') {
-                layer.setCompactQuestionFigure(!(readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
+                layer.setCompactQuestionFigure(!(readableJuniorFigure || readableElectiveFigure || isDrawingQuestion(payload) || isVectorDrawingCheckQuestion(payload)
                     || isMath3AU02ReadableComparisonFigure(payload) || isScopedManualPlot(payload) || isJuniorKangxuan11WritableNumberLine(payload) || isJuniorKangxuan1downGeometry(payload) || isJuniorKangxuan2upStatsChart(payload)
                     || (isMath3AU03ScratchpadFigure(payload)
                         && payload.skill_id === 'gh_TangentSumAndDifferenceFormulas'
@@ -4431,7 +4481,7 @@ span[style*="粗細"],
             if (scratchpad) {
                 // Single tall textbook crops also need the taller canvas band so
                 // labels stay readable; the figure still lives only on scratchpad.
-                scratchpad.classList.toggle('scratchpad-has-figures', isMultiImage || readableElectiveFigure);
+                scratchpad.classList.toggle('scratchpad-has-figures', isMultiImage || readableJuniorFigure || readableElectiveFigure);
                 scratchpad.style.display = '';
             }
             scheduleResizeCanvas();
@@ -4446,7 +4496,7 @@ span[style*="粗細"],
                     if (scratchpad) {
                         scratchpad.classList.toggle(
                             'scratchpad-has-figures',
-                            isMultiImage || !!tallSingle || readableElectiveFigure
+                            isMultiImage || !!tallSingle || readableJuniorFigure || readableElectiveFigure
                         );
                     }
                     scheduleResizeCanvas();
@@ -4456,7 +4506,8 @@ span[style*="粗細"],
                         imgSources,
                         backgroundCtx,
                         drawnSize.cw,
-                        drawnSize.ch
+                        drawnSize.ch,
+                        { topAlign: readableJuniorFigure }
                     );
                     if (ok && !keepQuestionMedia) {
                         layer.hideQuestionMediaContainer(qmc);
@@ -9139,6 +9190,9 @@ span[style*="粗細"],
                 return;
             }
             currentQuestion = snapshot;
+            document.body.classList.toggle('junior-later-volume-practice',
+                /^jh_數學2上_/.test(String(snapshot?.skill_id || ''))
+                && /^junior_kx_(?:wb_)?2up_/.test(String(snapshot?.problem_type_id || '')));
             document.body.classList.toggle('junior-kx2up-practice', (/^junior_kx_2up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2上_')) || (/^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_')));
             document.body.classList.toggle('junior-kx2down-practice', /^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_') || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學3上_')) || (/^junior_kx_3down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學3下_')));
             if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {
@@ -9571,7 +9625,23 @@ span[style*="粗細"],
                         window.VisualSpecRuntime?.isMultiFigureSpec?.(ghSpec)
                         || (getScratchpadBackgroundLayer()?.extractImagesFromPayload(data)?.length || 0) > 1
                     );
-                    if (/^junior_kx_wb_(?:1down_(?:51_|ch5_|61_|ch6_)|2up_(?:11_|12_|13_|ch1_|21_|22_|23_|ch2_|31_|32_|ch3_|41_|42_|43_|ch4_|51_|ch5_)|2down_(?:11_|12_|13_|ch1_|21_|ch2_|31_|32_|33_|34_|35_|ch3_|41_|42_|43_|ch4_)|3up_(?:11_|12_|13_|14_|ch1_|21_|22_|ch2_|31_|32_|ch3_)|3down_(?:11_|ch1_|21_|22_|ch2_|31_|ch3_))/.test(String(data.problem_type_id || ''))
+                    if (renderJuniorBook3ChoiceGallery(_qmcEl,data)) {
+                        saveState();
+                    } else if (isJuniorBook3WritableFigure(data)) {
+                        const issued = currentQuestion;
+                        applyQuestionScratchpadBackground(data, { keepQuestionMedia: tableVisible }).then(drawn => {
+                            if (currentQuestion !== issued) return;
+                            if (!drawn) {
+                                // Keep a readable fallback rather than silently losing the figure.
+                                if (tableVisible) renderTableQuestion(_qmcEl, data);
+                                const img = document.createElement('img');
+                                img.src = data.image_base64; img.alt = '\u984c\u76ee\u5716\u5f62';
+                                img.style.cssText = 'display:block;max-width:100%;height:auto;margin:0 auto';
+                                _qmcEl.appendChild(img); _qmcEl.style.display = 'block';
+                            }
+                            saveState();
+                        });
+                    } else if (/^junior_kx_wb_(?:1down_(?:51_|ch5_|61_|ch6_)|2up_(?:11_|12_|13_|ch1_|21_|22_|23_|ch2_|31_|32_|ch3_|41_|42_|43_|ch4_|51_|ch5_)|2down_(?:11_|12_|13_|ch1_|21_|ch2_|31_|32_|33_|34_|35_|ch3_|41_|42_|43_|ch4_)|3up_(?:11_|12_|13_|14_|ch1_|21_|22_|ch2_|31_|32_|ch3_)|3down_(?:11_|ch1_|21_|22_|ch2_|31_|ch3_))/.test(String(data.problem_type_id || ''))
                         && data.visual_spec?.kind === 'image' && /^data:image\/svg\+xml;base64,/.test(String(data.image_base64 || ''))) {
                         const img=document.createElement('img');
                         img.src=data.image_base64;img.alt=/^junior_kx_wb_(?:1down|2up)_(?:51_|ch5_)/.test(String(data.problem_type_id || ''))?'題目統計圖':'題目示意圖';

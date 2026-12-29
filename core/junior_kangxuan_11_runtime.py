@@ -534,6 +534,8 @@ def variant(slot,seed,*,allow_drawing_study=False):
             raise ValueError("junior_drawing_study_contract_mismatch")
         generated.update(check_mode="ungraded_self_study", records_skill_mastery=False,
                          junior_reviewed_reference_only=True)
+    from core.junior_workbook_presentation import normalize_workbook_presentation
+    generated=normalize_workbook_presentation(generated)
     return dict(generated,textbook_example_id=slot["textbook_example_id"],source_anchor_id=slot["source_anchor_id"])
 
 

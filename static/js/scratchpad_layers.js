@@ -19,6 +19,7 @@
     const WIDE_FIGURE_MIN_CANVAS_WIDTH = 560;
 
     let compactQuestionFigure = true;
+    let storedQuestionImageTopAlign = false;
     let storedVisualSpec = null;
     let storedQuestionImage = null;
     let storedImageSource = null;
@@ -249,6 +250,7 @@
     }
 
     function resetQuestionBackground() {
+        storedQuestionImageTopAlign = false;
         storedReferenceDiagram = false;
         storedVisualSpec = null;
         storedQuestionImage = null;
@@ -302,7 +304,7 @@
                 return { x: 24, y: 24, width: width, height: height, scale: width / image.naturalWidth };
             }
             const cell = isMulti ? grid.cells[index] : region;
-            return computeContainRect(
+            const rect = computeContainRect(
                 image.naturalWidth,
                 image.naturalHeight,
                 cell.width,
@@ -311,6 +313,8 @@
                 cell.x,
                 cell.y
             );
+            if (storedQuestionImageTopAlign && !isMulti) rect.y = cell.y + region.edgePadding;
+            return rect;
         });
         ctx.save();
         ctx.globalAlpha = IMAGE_OPACITY;
@@ -542,7 +546,8 @@
         );
     }
 
-    function setImagesBackground(images, imageSources, backgroundCtx, cssWidth, cssHeight) {
+    function setImagesBackground(images, imageSources, backgroundCtx, cssWidth, cssHeight, options) {
+        storedQuestionImageTopAlign = options?.topAlign === true;
         storedReferenceDiagram = false;
         storedQuestionImages = Array.isArray(images) ? images.filter(Boolean) : [];
         storedImageSources = Array.isArray(imageSources) ? imageSources.filter(Boolean) : [];

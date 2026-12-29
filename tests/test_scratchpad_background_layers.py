@@ -613,9 +613,10 @@ def test_math3a_calculation_chapter_figures_use_one_scratchpad_layer_and_fallbac
     template = INDEX_TEMPLATE_PATH.read_text(encoding="utf-8")
     helper = template.split("        function isMath3ARadianScratchpadFigure", 1)[1]
     helper = "function isMath3ARadianScratchpadFigure" + helper.split(
-        "        function renderB4ReadingFigure", 1
+        "        function isMath3AU02ReadableComparisonFigure", 1
     )[0]
-    branch = template.split("                    if (isMath3ARadianScratchpadFigure(data)) {", 1)[1]
+    # The original radian route now shares the existing scratchpad branch.
+    branch = template.split("|| isMath3ARadianScratchpadFigure(data) ||", 1)[1].split(") {", 1)[1]
     branch = branch.split("                    } else if (ghLayout", 1)[0]
     js = r"""
 const assert = require('node:assert/strict');
