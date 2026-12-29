@@ -2308,7 +2308,13 @@ def chat_ai():
         student_answer = join_recognized_work(student_answer, recognized_steps)
     recognition_incomplete = bool(data.get("recognition_incomplete"))
     requested_question_uid = str(data.get('question_uid') or '').strip()
-    trusted_question, trust_error = _resolve_trusted_tutor_question(requested_question_uid)
+    adaptive_tutor = requested_question_uid.startswith("ch1-")
+    if adaptive_tutor:
+        from core.adaptive_chapter_runtime import tutor_question
+        trusted_question=tutor_question(requested_question_uid,request.headers.get("X-Adaptive-Mode",""),request.headers.get("X-Adaptive-Pilot",""))
+        trust_error=None
+    else:
+        trusted_question, trust_error = _resolve_trusted_tutor_question(requested_question_uid)
     if trust_error:
         error, status_code = trust_error
         return jsonify({"error": error}), status_code
@@ -2316,7 +2322,7 @@ def chat_ai():
     try:
         from core.practice_type_mastery import mark_question_assisted
 
-        mark_question_assisted(session, requested_question_uid)
+        if not adaptive_tutor:mark_question_assisted(session, requested_question_uid)
     except Exception:
         current_app.logger.exception(
             "[B1 type mastery] mark assisted failed question_uid=%s",
@@ -2424,7 +2430,7 @@ def chat_ai():
 
 
 
-    current = get_current()
+    current = trusted_question if adaptive_tutor else (get_current() or {})
 
 
 

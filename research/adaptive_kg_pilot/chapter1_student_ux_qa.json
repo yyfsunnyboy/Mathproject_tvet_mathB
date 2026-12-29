@@ -1,0 +1,29 @@
+{
+  "status": "PASS_isolated",
+  "baseline": "chapter1_release_qa.json",
+  "test_count": 19,
+  "mobile_question_types": 207,
+  "three_viewport_skill_submissions": 42,
+  "classification_seed_checks": 80,
+  "classification_browser": [
+    "390x844",
+    "1440x900"
+  ],
+  "ordinary_remediation_browser": [
+    "390x844",
+    "1024x768",
+    "1440x900"
+  ],
+  "tutor_trusted_context_and_assisted_evidence": true,
+  "tutor_provider_test": "pending live synthetic check",
+  "optional_diagnostic_available": 153,
+  "unknown_without_forced_detour": 54,
+  "classification_guess_prior": "unknown; prior numeric inappropriate after select presentation",
+  "remediation_return": {
+    "independent_consecutive_correct": 2,
+    "max_attempts": 4,
+    "mastery_claim": false,
+    "provisional": true
+  },
+  "ordinary_tutor_regression_passed": 12
+}

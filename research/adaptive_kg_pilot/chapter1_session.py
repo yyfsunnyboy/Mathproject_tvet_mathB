@@ -15,11 +15,14 @@ from core.practice_student_payload import student_question_payload
 from core.gencode.registered_operation_dispatch import dispatch_registered_operation
 
 LIMIT=24
+REMEDIATION_GOAL=2
+REMEDIATION_LIMIT=4
 def dispatch(item,seed):
     _,q=dispatch_registered_operation(item.domain,item.operation,seed=seed)
     return q
 
 def actual_format(q,fields=()):
+    if (q.get("ui_contract") or {}).get("classification_options"):return "unknown"
     c=q.get("answer_contract") or {};typ=c.get("answer_type")
     if typ=="single_choice":
         n=len(q.get("choices") or c.get("choices") or [])
@@ -125,10 +128,12 @@ class ChapterSession:
         self.target=ordinary_target;self.phase="diagnosis" if mode=="ordinary" else "target"
         self.paused=False;self.assisted=False;self.seen=set();self.receipts={};self.reason=None
         self.weak=None;self.diag_attempts=[];self.last_result=None
+        self.remediation_streak=0;self.remediation_attempts=0
         self.formats={};self.strata={}
         # A pure contract sample per available operation; no canonical answers kept.
         if preflight is not None:
             self.formats=dict(preflight["formats"]);self.strata=dict(preflight["strata"])
+            if "junior_kx_11_src06" in self.formats:self.formats["junior_kx_11_src06"]="unknown"
             if set(self.formats)!=self.available or set(self.strata)!=self.available:raise ValueError("preflight registry mismatch")
             return
         for op in sorted(self.available):
@@ -162,14 +167,22 @@ class ChapterSession:
         self.current=dict(q,question_uid="ch1-"+token_urlsafe(18))
         self.assisted=False
         return self._public()
+    def progress(self):
+        focus=self.weak if self.phase in ("offer_support","remediation") else (self.choice.kc if self.choice else None)
+        return dict(phase=self.phase,original_skill=self.graph.items[self.target].skill if self.target else None,
+            focus=self.graph.nodes[focus]["name"] if focus else None,
+            diagnosis_index=self.planner.diag_count,diagnosis_limit=MAX_DIAG,
+            remediation_streak=self.remediation_streak,remediation_goal=REMEDIATION_GOAL,
+            remediation_attempts=self.remediation_attempts,remediation_limit=REMEDIATION_LIMIT,
+            assisted=self.assisted,reason=self.reason)
     def _public(self):
         return dict(actual_public(self.current),adaptive_phase=self.phase,
                     adaptive_goal=self.graph.nodes[self.choice.kc]["name"] if self.choice.kc else "整數運算綜合練習",
-                    adaptive_skill=self.graph.items[self.choice.operation].skill)
+                    adaptive_skill=self.graph.items[self.choice.operation].skill,adaptive_progress=self.progress())
     def _status(self):
         return dict(adaptive_state="paused" if self.paused else self.phase,reason=self.reason,
                     target_operation=self.target,can_support=bool(self.weak),
-                    covered_skills=len(self.planner.visited_skills),mastery_claim=False)
+                    covered_skills=len(self.planner.visited_skills),mastery_claim=False,adaptive_progress=self.progress())
     def next(self):
         if self.current and not self.paused:return self._public()
         if self.paused or self.phase in {"offer_help","offer_support","ordinary_return","paused_budget","done"}:return self._status()
@@ -203,7 +216,8 @@ class ChapterSession:
             return self._status()
         if self.phase=="offer_support":
             if accept and self.weak:
-                self.phase="remediation";return dict(self._status(),guidance=hint_for(self.graph,self.weak))
+                self.phase="remediation";self.remediation_streak=0;self.remediation_attempts=0
+                return dict(self._status(),guidance=hint_for(self.graph,self.weak))
             self.phase="return";return self._status()
         raise ValueError("no offer")
     def hint(self,uid):
@@ -246,14 +260,20 @@ class ChapterSession:
             elif self.planner.diag_count>=MAX_DIAG:
                 self.reason="evidence_insufficient_unknown";self.phase="return"
         elif old_phase=="remediation":
-            self.phase="return"
-            self.reason="fresh_check_observed_not_mastery" if correct else "weakness_remains_unknown"
+            self.remediation_attempts+=1
+            independently_correct=correct and focused is True and not self.assisted and evidence!="repeated_item"
+            self.remediation_streak=self.remediation_streak+1 if independently_correct else 0
+            if self.remediation_streak>=REMEDIATION_GOAL:
+                self.phase="return";self.reason="two_independent_checks_not_mastery"
+            elif self.remediation_attempts>=REMEDIATION_LIMIT:
+                self.phase="return";self.reason="remediation_budget_unknown"
+            else:self.phase="remediation"
         else:
             if not correct and evidence not in ("not_independent","repeated_item"):
                 self.phase="offer_help"
             else:self.phase="target"
         out=dict(adaptive_state="graded",correct=correct,message="答對了！" if correct else "這次還不對，可以再確認觀念。",
-                 question_uid=uid,evidence=evidence,can_choose_help=self.phase=="offer_help",phase=self.phase)
+                 question_uid=uid,evidence=evidence,can_choose_help=self.phase=="offer_help",phase=self.phase,adaptive_progress=self.progress())
         self.receipts[request_id]=(uid,compact,out);self.last_result=out
         return out
 
@@ -263,6 +283,7 @@ class ChapterSession:
                     target=self.target,phase=self.phase,paused=self.paused,assisted=self.assisted,
                     seen=sorted(self.seen),receipts=self.receipts,reason=self.reason,weak=self.weak,
                     diag_attempts=self.diag_attempts,last_result=self.last_result,
+                    remediation_streak=self.remediation_streak,remediation_attempts=self.remediation_attempts,
                     current_uid=self.current["question_uid"] if self.current else None,
                     current_seed=self.current_seed,choice=asdict(self.choice) if self.choice else None,
                     current_signature=fingerprint(self.current) if self.current else None,
@@ -275,6 +296,7 @@ class ChapterSession:
         s=cls(graph,available,EvidenceBook.restore(blob["book"]),blob["mode"],blob["ordinary_target"],loader,blob["seed"],blob.get("preflight"))
         for key in ("serial","target","phase","paused","assisted","reason","weak","last_result","current_seed"):
             setattr(s,key,blob[key])
+        s.remediation_streak=blob.get("remediation_streak",0);s.remediation_attempts=blob.get("remediation_attempts",0)
         s.seen=set(blob["seen"])
         s.receipts={k:tuple(v) for k,v in blob["receipts"].items()}
         s.diag_attempts=[tuple(x) for x in blob["diag_attempts"]]

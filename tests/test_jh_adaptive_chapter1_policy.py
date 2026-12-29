@@ -82,7 +82,15 @@ def test_ordinary_navigation_from_actual_target_with_reused_diagnostics():
     assert s.weak==P+"signed-context"
     assert s.choose(True)["guidance"]
     p=s.next();assert s.choice.mode=="remediation"
-    q=s.current;s.submit(q["question_uid"],"v",q["answer"])
+    q=s.current;out=s.submit(q["question_uid"],"v1",q["answer"])
+    assert out["adaptive_progress"]["remediation_streak"]==1
+    assert s.next()["adaptive_phase"]=="remediation"
+    q=s.current;s.hint(q["question_uid"]);out=s.submit(q["question_uid"],"assisted",q["answer"])
+    assert out["adaptive_progress"]["remediation_streak"]==0
+    for n in range(2):
+        q=s.next();assert q["adaptive_phase"]=="remediation"
+        item=s.current;out=s.submit(item["question_uid"],f"v{n+2}",item["answer"])
+        assert out["adaptive_progress"]["remediation_streak"]==n+1
     assert s.next()["adaptive_state"]=="ordinary_return"
     assert s.target==target
     # Magnitude errors or assisted answers must not produce direct sign weakness.
@@ -107,3 +115,21 @@ def test_no_diagnostic_candidates_and_shared_exact_multiselect():
     s.pause();assert s.submit(uid,"paused",a)["adaptive_state"]=="stale";s.resume()
     result=s.submit(uid,"ok",a)
     assert result["correct"] is True and result["evidence"]!="direct"
+
+def test_classification_options_are_all_givens_and_checker_unchanged():
+    from fractions import Fraction
+    from core.practice_student_payload import student_question_payload
+    g=Graph.load();i=g.items["junior_kx_11_src06"]
+    for seed in range(80):
+        q=dispatch(i,seed)
+        q["skill_id"]=i.skill
+        options=student_question_payload(q)["ui_contract"]["classification_options"]
+        assert len(options)==7 and len({o["value"] for o in options})==7
+        assert all(o["label"] in q["question_text"] for o in options)
+        given=[Fraction(o["value"]) for o in options]
+        expect={"part_1":{x for x in given if x<0},"part_2":{x for x in given if x.denominator==1},"part_3":{x for x in given if x<0}}
+        ans={k:",".join(o["value"] for o in options if Fraction(o["value"]) in vals) for k,vals in expect.items()}
+        assert grade_existing(ans,q,i.skill)["correct"]
+        wrong=dict(ans,part_1=options[0]["value"])
+        assert not grade_existing(wrong,q,i.skill)["correct"]
+        assert actual_format(q)=="unknown"
