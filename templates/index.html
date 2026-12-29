@@ -1079,6 +1079,8 @@
         #question-media-container .junior-choice-panel-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;min-width:0;max-width:640px;margin:0 auto;box-sizing:border-box;}
         #question-media-container .junior-choice-panel-grid img {display:block;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:contain;}
         @media(max-width:600px) { #question-media-container .junior-choice-panel-grid {grid-template-columns:minmax(0,1fr);max-width:300px;}}
+        #question-media-container img.junior-choice-reference {display:block;width:min(100%,240px)!important;min-width:0!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0 auto 8px;}
+        @media(max-width:600px) { #question-media-container .junior-grid-with-reference {grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px;}}
         body.junior-later-volume-practice .kx2down-choice-button {min-height:44px; min-width:48px;}
         body.junior-later-volume-practice #subquestions-container .multi-part-row {flex-wrap:wrap; max-width:100%;}
         body.junior-kx2up-practice #question-media-container { max-width:100%; min-width:0; overflow-x:auto; }
@@ -2460,11 +2462,11 @@
     <script src="{{ url_for('static', filename='js/legacy_dom_polyfills.js') }}?v=ios12-1"></script>
     <script src="{{ url_for('static', filename='js/visual_spec.js') }}?v=junior-workbook-integer-grid-20261228"></script>
     <script src="{{ url_for('static', filename='js/triangle_diagram.js') }}?v=math2-u10-u12-plus-scatter-v3"></script>
-    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-student-qa-20261229"></script>
+    <script src="{{ url_for('static', filename='js/scratchpad_layers.js') }}?v=junior-student-qa-20261229-books4to6"></script>
     <script src="{{ url_for('static', filename='js/math_display_normalizer.js') }}?v=math2-reference-2"></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/m4a_u09_matrix.css') }}?v=m4a-u09-matrix-1">
     <script src="{{ url_for('static', filename='js/junior_numberline_canvas.js') }}?v=junior-numberline-marker-20261225"></script>
-    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-student-qa-20261229"></script>
+    <script src="{{ url_for('static', filename='js/multipart_field_renderer.js') }}?v=junior-student-qa-20261229-books4to6"></script>
     <script src="{{ url_for('static', filename='js/choice_math.js') }}?v=slash-frac-1-ios12"></script>
     <script src="{{ url_for('static', filename='js/correct_answer_feedback.js') }}?v=answer-feedback-junior-retry-20261223"></script>
     <script src="{{ url_for('static', filename='js/junior_linear_stem.js') }}?v=3"></script>
@@ -4355,30 +4357,38 @@ span[style*="粗細"],
         // Reviewed Book 3 diagrams: single calculation figures (including
         // aligned polynomial working and two-stage cutting), never choice galleries.
         function isJuniorBook3WritableFigure(payload) {
-            return /^junior_kx_wb_2up_(?:11_b05|12_b04a|12_b04b|12_b05|13_m01|13_m02|ch1_k02|ch1_l01|ch1_l02|21_b01|ch2_k04|22_m01|23_b02|23_b03a|23_b03b|23_b04|23_b05|23_b07|23_m01|ch2_k05|32_b01a|32_b01b|32_m02|ch3_l01|ch3_l02|43_b04|51_b01a|51_b01b|51_b01c|51_b03a|51_b03b|51_b04a|51_b04b|51_b05a|51_b05b|ch5_l01|ch5_l02|ch5_l03)$/.test(String(payload?.problem_type_id || ''))
-                && /^jh_\u6578\u5b782\u4e0a_/.test(String(payload?.skill_id || ''))
+            const op=String(payload?.problem_type_id || ''),skill=String(payload?.skill_id || '');
+            return ((/^junior_kx_wb_2up_(?:11_b05|12_b04a|12_b04b|12_b05|13_m01|13_m02|ch1_k02|ch1_l01|ch1_l02|21_b01|ch2_k04|22_m01|23_b02|23_b03a|23_b03b|23_b04|23_b05|23_b07|23_m01|ch2_k05|32_b01a|32_b01b|32_m02|ch3_l01|ch3_l02|43_b04|51_b01a|51_b01b|51_b01c|51_b03a|51_b03b|51_b04a|51_b04b|51_b05a|51_b05b|ch5_l01|ch5_l02|ch5_l03)$/.test(op) && /^jh_\u6578\u5b782\u4e0a_/.test(skill))
+                || (/^junior_kx_wb_2down_(?:11_b05a|11_b05b|12_b04|ch1_k05|ch1_k06|ch1_l01|ch1_l02|ch1_l03|21_b05a|21_b05b|21_b05c|21_b05d|21_b07a|21_b07b|21_b08a|21_b08b|21_b09a|21_b09b|21_b09c|21_b10a|21_b10b|21_m02a|21_m02b|21_m02c|ch2_l01|ch2_l02|31_b02|31_b03a|31_b03b|31_b04|31_b05|31_b06|31_b07|31_m01|31_m02|32_b01a|32_b02|32_b03|32_b04|32_m01|32_m02a|32_m02b|33_b01|33_b02a|33_b02b|33_b02c|33_b02d|33_b02e|33_b02f|33_b03|33_b04a|33_b04b|33_b05a|33_b05b|33_b06a|33_b06b|33_m01a|33_m01b|33_m01c|33_m02a|33_m02b|34_b01|34_b02|34_b03|34_b04|34_b05|34_b06|34_m01a|34_m01b|34_m02|35_b03|35_b04|35_b05|35_m01a|35_m01b|35_m02|ch3_u02|ch3_u04|ch3_u05|ch3_k01|ch3_k02|ch3_k03|ch3_k04|ch3_k05|ch3_k06|ch3_e01|ch3_l01|ch3_l02|41_b01|41_b02a|41_b02b|41_b02c|41_b03|41_b04|41_b05|41_b06a|41_b06b|41_m01|41_m02|42_b01|42_b02|42_b03|42_b04|42_b05|42_b06|42_m01|42_m02|43_b01a|43_b01b|43_b02|43_b03|43_b04|43_b06|43_m01|43_m02|ch4_c04|ch4_c05|ch4_u01|ch4_u02|ch4_u04|ch4_k02|ch4_k03|ch4_k04a|ch4_k04b|ch4_k05|ch4_e01|ch4_l02)$/.test(op) && /^jh_\u6578\u5b782\u4e0b_/.test(skill))
+                || (/^junior_kx_wb_3up_(?:11_b02|12_b01|12_b02|12_b03|12_b04|12_b05|12_b06|12_b07|12_m01|13_b02|13_b05a|13_b05b|13_b06|13_b07|13_b08|13_m02|14_b01|14_b02|14_b03|14_b04|14_b05|14_b06|14_b07|14_b08|14_m01|14_m02|ch1_u05|ch1_k02|ch1_k03|ch1_k04|ch1_k05|ch1_k06|ch1_e01|ch1_l01|ch1_l02|21_b01|21_b02|21_b03|21_b04|21_b05|21_b06|21_b07|21_b08|21_m01|21_m02|22_b01|22_b02|22_b03|22_b04|22_b05|22_b06|22_b07|22_b08|22_m01|22_m02|ch2_c06|ch2_c07|ch2_c08|ch2_c10|ch2_u02|ch2_u04|ch2_u05|ch2_k01|ch2_k02|ch2_k03|ch2_k04|ch2_k05|ch2_k06|ch2_k07|ch2_e01|ch2_l01|ch2_l02|ch2_l03|31_b01|31_b02a|31_b02b|31_b03|31_b04a|31_b04b|31_b05a|31_b05b|31_b06|31_m01a|31_m01b|31_m02|32_b01|32_b02|32_b03|32_b04|32_b05|32_b06|32_b07|32_b08|32_b09a|32_b09b|32_b10|32_m01|32_m02|ch3_u01|ch3_u02|ch3_u04|ch3_u05|ch3_k01|ch3_k02|ch3_k03|ch3_k04|ch3_k05|ch3_k06|ch3_e01|ch3_l01|ch3_l02|ch3_l03)$/.test(op) && /^jh_\u6578\u5b783\u4e0a_/.test(skill))
+                || (/^junior_kx_wb_3down_(?:ch1_e01|22_b04|22_m01|ch2_u01|31_b01|31_b02|31_b03|31_b04|31_b05|31_b07|31_b08)$/.test(op) && /^jh_\u6578\u5b783\u4e0b_/.test(skill)))
                 && payload?.visual_spec?.kind === 'image' && payload.visual_spec.choice_panels !== true
                 && /^data:image\/svg\+xml;base64,/.test(String(payload.image_base64 || ''));
         }
 
         function renderJuniorBook3ChoiceGallery(container, payload) {
-            if (!container || !/^junior_kx_wb_2up_(?:23_b01|ch2_u05)$/.test(String(payload?.problem_type_id || ''))
-                || !/^jh_\u6578\u5b782\u4e0a_/.test(String(payload?.skill_id || ''))
+            const op=String(payload?.problem_type_id || ''),skill=String(payload?.skill_id || '');
+            const eligible=(/^junior_kx_wb_2up_(?:23_b01|ch2_u05)$/.test(op) && /^jh_\u6578\u5b782\u4e0a_/.test(skill))
+                || (op==='junior_kx_wb_2down_ch4_u03' && /^jh_\u6578\u5b782\u4e0b_/.test(skill))
+                || (/^junior_kx_wb_3up_ch1_u0[34]$/.test(op) && /^jh_\u6578\u5b783\u4e0a_/.test(skill));
+            if (!container || !eligible
                 || payload?.visual_spec?.choice_panels !== true
                 || !/^data:image\/svg\+xml;base64,/.test(String(payload.image_base64 || ''))) return false;
             try {
                 const bytes = Uint8Array.from(atob(payload.image_base64.split(',')[1]), ch => ch.charCodeAt(0));
                 const root = new DOMParser().parseFromString(new TextDecoder().decode(bytes), 'image/svg+xml').documentElement;
                 const panels = Array.from(root.children).filter(n => n.localName === 'svg');
-                if (root.localName !== 'svg' || panels.length !== 4) return false;
-                const grid = document.createElement('div'); grid.className = 'junior-choice-panel-grid';
+                const reference=op==='junior_kx_wb_3up_ch1_u04';
+                if (root.localName !== 'svg' || panels.length !== (reference ? 5 : 4)) return false;
+                const grid = document.createElement('div'); grid.className = 'junior-choice-panel-grid'+(reference || op==='junior_kx_wb_3up_ch1_u03' ? ' junior-grid-with-reference' : '');
                 panels.forEach((panel, index) => {
                     const svg = panel.cloneNode(true); svg.removeAttribute('x'); svg.removeAttribute('y');
                     const img = document.createElement('img');
                     const xml = new XMLSerializer().serializeToString(svg);
                     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
-                    img.alt = '\u9078\u9805 ' + String.fromCharCode(65 + index);
-                    grid.appendChild(img);
+                    img.alt = reference && index===0 ? '\u539f\u5716' : '\u9078\u9805 ' + String.fromCharCode(65 + index-(reference?1:0));
+                    if(reference && index===0){img.className='junior-choice-reference';container.appendChild(img);}
+                    else grid.appendChild(img);
                 });
                 container.appendChild(grid); container.style.display='block';
                 return true;
@@ -4665,6 +4675,31 @@ span[style*="粗細"],
         };
 
         // === DOM 載入完成 ===
+        // Do not silently fall back to wrong controls or a blank figure if a
+        // mandatory local practice resource failed to load. This runs before
+        // issuing a question, so one bounded reload cannot discard an answer.
+        function juniorPracticeAssetsReady() {
+            const scope=String(PAGE_SKILL_ID || getSkillId() || '');
+            const volume=new URLSearchParams(window.location.search).get('volume') || '';
+            const later=/^jh_\u6578\u5b78[23][\u4e0a\u4e0b]_/.test(scope)
+                || /^\u6578\u5b78[23][\u4e0a\u4e0b]$/.test(volume);
+            if (!later) return true;
+            const sheet=document.querySelector('link[href*="practice_answer_layout.css"]');
+            const ready=!!window.MultipartFieldRenderer?.render && !!window.ScratchpadBackgroundLayer
+                && !!window.VisualSpecRuntime && !!sheet?.sheet;
+            const retryKey='junior-practice-asset-retry:'+location.pathname+location.search;
+            if (ready) {try {sessionStorage.removeItem(retryKey);} catch (_) {} return true;}
+            submitBtn.disabled=true; answerInput.disabled=true;
+            questionText.textContent='\u4f5c\u7b54\u4ecb\u9762\u5c1a\u672a\u5b8c\u6574\u8f09\u5165\uff0c\u6b63\u5728\u91cd\u65b0\u8f09\u5165\u3002';
+            let retry=false;
+            try {if(!sessionStorage.getItem(retryKey)){sessionStorage.setItem(retryKey,'1');retry=true;}} catch (_) {}
+            if (retry) {setTimeout(()=>location.reload(),300);return false;}
+            questionText.textContent='\u4f5c\u7b54\u4ecb\u9762\u8f09\u5165\u5931\u6557\uff0c\u8acb\u91cd\u65b0\u6574\u7406\u3002';
+            const retryButton=document.createElement('button');retryButton.type='button';retryButton.className='btn btn-primary';retryButton.textContent='\u91cd\u65b0\u8f09\u5165';
+            retryButton.addEventListener('click',()=>{try{sessionStorage.removeItem(retryKey);}catch(_){}location.reload();});
+            questionText.appendChild(retryButton);return false;
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             // 取得元素
             submitBtn = document.getElementById('submit-button');
@@ -4692,6 +4727,7 @@ span[style*="粗細"],
             }
 
             // 初始化順序
+            if (!juniorPracticeAssetsReady()) return;
             updateAppViewportMetrics();
             initCanvas();
             setupTools();
@@ -9191,8 +9227,8 @@ span[style*="粗細"],
             }
             currentQuestion = snapshot;
             document.body.classList.toggle('junior-later-volume-practice',
-                /^jh_數學2上_/.test(String(snapshot?.skill_id || ''))
-                && /^junior_kx_(?:wb_)?2up_/.test(String(snapshot?.problem_type_id || '')));
+                /^jh_數學[23][上下]_/.test(String(snapshot?.skill_id || ''))
+                && /^junior_kx_(?:wb_)?(?:2up|2down|3up|3down)_/.test(String(snapshot?.problem_type_id || '')));
             document.body.classList.toggle('junior-kx2up-practice', (/^junior_kx_2up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2上_')) || (/^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_')));
             document.body.classList.toggle('junior-kx2down-practice', /^junior_kx_2down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學2下_') || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學3上_')) || (/^junior_kx_3down_\d{2}_src\d{2}$/.test(String(snapshot?.problem_type_id || '')) && String(snapshot?.skill_id || '').startsWith('jh_數學3下_')));
             if (CHAPTER_ASSESSMENT?.elective_layout || CHAPTER_ASSESSMENT?.junior_layout) {

@@ -684,7 +684,7 @@
         const op = String(payload?.problem_type_id || ""), sid = String(payload?.skill_id || "");
         const wb3down = /^junior_kx_wb_3down_(?:11_|ch1_|21_|22_|ch2_|31_|ch3_)/.test(op) && sid.startsWith("jh_數學3下_");
         const book3 = /^junior_kx_2up_\d{2}_src\d{2}$/.test(op) && /^jh_\u6578\u5b782\u4e0a_/.test(sid);
-        const laterWorkbook = /^junior_kx_wb_2up_/.test(op) && /^jh_\u6578\u5b782\u4e0a_/.test(sid);
+        const laterWorkbook = /^junior_kx_wb_(?:2up|2down|3up|3down)_/.test(op) && /^jh_\u6578\u5b78[23][\u4e0a\u4e0b]_/.test(sid);
         if (!book3 && !laterWorkbook && !wb3down && !(op === "junior_kx_wb_3up_22_b06" && sid.startsWith("jh_數學3上_")) && !((/^junior_kx_2down_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學2下_")) || (/^junior_kx_3up_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學3上_")) || (/^junior_kx_3down_\d{2}_src\d{2}$/.test(op) && sid.startsWith("jh_數學3下_")))) return;
         Array.from(container.querySelectorAll("select.multi-part-input[data-field-key]")).forEach(select => {
             const values = Array.from(select.options).map(o => String(o.value)).filter(Boolean);
@@ -764,8 +764,8 @@
         const parts = resolveFields(payload);
         // A single generic numbered blank adds no meaning; do not modify the
         // answer key or contract. Scope to the four later junior volumes.
-        if (parts.length === 1 && /^jh_數學2上_/.test(String(payload?.skill_id || ""))
-            && /^junior_kx_(?:wb_)?2up_/.test(String(payload?.problem_type_id || ""))
+        if (parts.length === 1 && /^jh_數學[23][上下]_/.test(String(payload?.skill_id || ""))
+            && /^junior_kx_(?:wb_)?(?:2up|2down|3up|3down)_/.test(String(payload?.problem_type_id || ""))
             && /^空格\s*\d+$/.test(String(parts[0].label || "").normalize("NFKC"))) {
             parts[0].label = "(1)";
             parts[0].prompt = "(1)";
