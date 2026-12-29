@@ -18,7 +18,7 @@
     "core/adaptive_navigation.py": "947f8fe594909b22be3295c5e2df2f4b2b3db2b254a909a21efea69f3de39f35",
     "core/routes/practice.py": "fb583d0b4dd3dd4ac73301049126dd356d0d1b5dbf7770ac4ecdb146dff2a368",
     "templates/dashboard.html": "045bc2af00f973859a0bfb0033b6b42a4345d61501118905d0bcb1b0ed36ff4c",
-    "templates/index.html": "f7b6eb75f1c2898cb570e64b4956355670bf8150d8958ff5f6630180623441fa",
+    "templates/index.html": "75213003d91e986776bdb44b52253c86846698f32e2fe977e2672eacd2c711c4",
     "research/adaptive_kg_pilot/chapter1_policy.py": "e86eb0b451eadc2ac8dc8a1b283399c0f70f5b36a7a69fc5d13dd27acb0ab2a8",
     "research/adaptive_kg_pilot/chapter1_grade.py": "e309d60620d74b15a9115394300c9aff80bd36204c53a882d20b7c460836d0c0",
     "research/adaptive_kg_pilot/chapter1_session.py": "98608112bb4adc50c046ec601cb9cb544b7a4600e33fd904d0e7bd484bb3d592",
@@ -33,7 +33,8 @@
     "core/routes/analysis.py": "d57f04a75fd436e8d35195e3b7483e41fe43f7a7aeefb4801e807f7c5d3f6f45",
     "research/adaptive_kg_pilot/chapter1_student_ux_qa.json": "4b21833603656b3dd009a541f6e4c11cd6fb8365e0aa8dfc2f6aec3001d8a59f",
     "core/practice_student_payload.py": "9aacb0143326c78743dcae249d8c22b21bf34053c60878547024a245228a0476",
-    "research/adaptive_kg_pilot/chapter1_real_catalog_student_ux_qa.json": "184c34ec07732cfa6baab432a9b4ff72257c2671de937ef28046e74014e09973"
+    "research/adaptive_kg_pilot/chapter1_real_catalog_student_ux_qa.json": "184c34ec07732cfa6baab432a9b4ff72257c2671de937ef28046e74014e09973",
+    "research/adaptive_kg_pilot/chapter1_wrong_navigation_qa.json": "a838d9a8555ceb65779090a6632145c868e6d90e3b75c1555bc1850cb1375f89"
   },
   "release_mode": "admin and junior-high student opt-in, provisional decision support, no forced path",
   "role_scope_approval": "user request 2026-12-29 21:29:24: admin and student can see adaptive learning"

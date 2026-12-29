@@ -1,0 +1,19 @@
+{
+  "status": "PASS_real_staging",
+  "reported_state": "admin chapter target wrong -> offer_help, no current question",
+  "root_cause": "next action only in subsequent question view, not next to submission feedback",
+  "real_source_slots": 207,
+  "real_wrong_operation": "junior_kx_11_src08",
+  "real_browser_wrong_actions": [
+    "admin 390x844",
+    "student 1024x768",
+    "admin 1440x900"
+  ],
+  "ordinary_detour_three_device": true,
+  "offline_submit_retry_no_duplicate": true,
+  "correct_submissions_three_device": 42,
+  "policy_runtime_and_correct_browser_regression_tests": 15,
+  "wrong_browser_regression_tests": 2,
+  "generator_bundle_changed": false,
+  "routing_policy_changed": false
+}

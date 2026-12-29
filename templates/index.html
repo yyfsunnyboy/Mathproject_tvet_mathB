@@ -9584,9 +9584,13 @@ span[style*="粗細"],
             };
         });
         async function pilotCall(action,rest={}) {
-            const r=await fetch(CHAPTER1_MODE?'/adaptive/chapter1/event?mode='+encodeURIComponent(CHAPTER1_MODE):'/adaptive/kg-pilot/event',{method:'POST',headers:{'Content-Type':'application/json','X-Adaptive-Pilot':ADAPTIVE_PILOT_TOKEN},body:JSON.stringify({action,...rest})});
+            const controller=new AbortController();
+            const timeout=setTimeout(()=>controller.abort(),25000);
+            try {
+            const r=await fetch(CHAPTER1_MODE?'/adaptive/chapter1/event?mode='+encodeURIComponent(CHAPTER1_MODE):'/adaptive/kg-pilot/event',{method:'POST',headers:{'Content-Type':'application/json','X-Adaptive-Pilot':ADAPTIVE_PILOT_TOKEN},body:JSON.stringify({action,...rest}),signal:controller.signal});
             if(!r.ok) throw new Error('試點請求未完成');
-            return r.json();
+            return await r.json();
+            } finally {clearTimeout(timeout);}
         }
         function chapter1Progress(p){
             const el=document.getElementById('chapter1-progress');if(!el||!p)return;
@@ -9601,7 +9605,7 @@ span[style*="粗細"],
             el.textContent=text;
         }
         function pilotReady(data) {
-            if(CHAPTER1_MODE){chapter1Progress(data.adaptive_progress);document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
+            if(CHAPTER1_MODE){chapter1Progress(data.adaptive_progress);document.getElementById('next-question-btn').hidden=false;document.getElementById('chapter1-return').hidden=false;document.getElementById('pilot-stage').textContent=({'diagnosis':'先確認：','remediation':'補強：','return':'回到目標：','target':'目前：'}[data.adaptive_phase]||'目前：')+(data.adaptive_goal||'整數運算');submitBtn.disabled=false;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=false;pilotReceipt=null;pilotPaused=false;return;}
             document.getElementById('pilot-stage').textContent=data.pilot_phase==='diagnosis'?'先確認一個小觀念':data.pilot_phase==='verification'?(NAVIGATION_MODE?'補強後試一題':'回到目標驗證'):'目標練習';
             submitBtn.disabled=false;
             document.getElementById('next-question-btn').disabled=true;
@@ -9610,6 +9614,7 @@ span[style*="粗細"],
             pilotPaused=false;
         }
         function chapter1State(data){
+            document.getElementById('next-question-btn').hidden=false;
             isInitialQuestionLoaded=true;currentQuestion=null;
             submitBtn.disabled=true;document.getElementById('next-question-btn').disabled=true;document.getElementById('pilot-hint').disabled=true;
             subquestionsContainer.style.display='none';questionChoices.style.display='none';
@@ -9668,13 +9673,65 @@ span[style*="粗細"],
             }
             isProcessing=false;
         }
+        function chapter1WrongActions(data){
+            // Keep the answered stem and AI tutor visible. Offer the exact server
+            // state transition immediately beside the feedback, also on mobile.
+            document.activeElement?.blur?.();
+            const next=document.getElementById('next-question-btn');
+            next.hidden=true;
+            const actions=document.createElement('div');
+            actions.id='chapter1-wrong-actions';
+            actions.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center';
+            actions.setAttribute('aria-label','下一步學習操作');
+            const buttons=[];
+            const button=(id,label,fn)=>{
+                const b=document.createElement('button');b.type='button';b.id=id;
+                b.className='level-button';b.style.minHeight='44px';b.textContent=label;
+                b.onclick=fn;buttons.push(b);actions.appendChild(b);
+            };
+            const proceed=async(accept)=>{
+                if(pilotBusy||pilotPaused||isLoadingQuestion)return;
+                pilotBusy=true;buttons.forEach(b=>b.disabled=true);
+                try {
+                    if(typeof accept==='boolean'){
+                        const r=await pilotCall('offer',{accept});
+                        chapter1Progress(r.adaptive_progress);
+                        if(r.guidance){
+                            resultDisplay.textContent=r.guidance;
+                            resultDisplay.className='practice-math-surface';
+                            actions.replaceChildren();buttons.length=0;
+                            button('chapter1-wrong-continue','開始補強',()=>proceed());
+                            resultDisplay.appendChild(actions);
+                            return;
+                        }
+                    }
+                    next.hidden=false;loadQuestion();
+                }catch(e){
+                    const msg=document.createElement('div');msg.textContent='暫時無法繼續，請再點一次。';
+                    actions.appendChild(msg);
+                }finally{pilotBusy=false;buttons.forEach(b=>b.disabled=false);}
+            };
+            if(data.phase==='offer_help'||data.phase==='offer_support'){
+                button('chapter1-wrong-help-yes',data.phase==='offer_support'?'開始補強':'確認前置技能',()=>proceed(true));
+                button('chapter1-wrong-help-no','繼續原本練習',()=>proceed(false));
+            }else if(data.phase==='return'&&CHAPTER1_MODE==='ordinary'&&data.return_url){
+                button('chapter1-wrong-continue','回到原技能',()=>location.assign(data.return_url));
+            }else {
+                const label={'diagnosis':'繼續診斷','remediation':'繼續補強','return':'回到目標練習'}[data.phase]||'繼續練習';
+                button('chapter1-wrong-continue',label,()=>proceed());
+            }
+            resultDisplay.appendChild(actions);
+            if(window.innerWidth<=768)actions.scrollIntoView({block:'nearest',behavior:'auto'});
+        }
         async function pilotSubmit() {
-            if(pilotBusy||pilotPaused||!currentQuestion||submitBtn.disabled)return;
+            if(pilotBusy||pilotPaused||isLoadingQuestion||!currentQuestion||submitBtn.disabled)return;
             const raw=String(answerInput.value||'').trim();
             const answer=(CHAPTER1_MODE||NAVIGATION_MODE)&&isMultiPartQuestion(currentQuestion)?collectMultiPartAnswers():CHAPTER1_MODE&&(currentQuestion.answer_type==='multi_choice'||currentQuestion.answer_contract?.answer_type==='multi_choice')?raw.split(',').filter(Boolean):raw,uid=currentQuestion.question_uid;
             if(!answer||(typeof answer==='object'&&(!Object.keys(answer).length||Object.values(answer).some(v=>!String(v||'').trim())))){resultDisplay.textContent='請先輸入答案。';resultDisplay.className='incorrect';return;}
             if(!pilotReceipt||pilotReceipt.uid!==uid||pilotReceipt.answer!==JSON.stringify(answer))pilotReceipt={uid,answer:JSON.stringify(answer),id:Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-")};
             pilotBusy=true;submitBtn.disabled=true;setChoiceOptionsDisabled(true);
+            resultDisplay.textContent='正在批改…';
+            resultDisplay.className='practice-math-surface';resultDisplay.style.display='block';
             try {
                 const data=await pilotCall('submit',{question_uid:uid,answer,request_id:pilotReceipt.id});
                 resultDisplay.textContent=data.message;
@@ -9684,6 +9741,7 @@ span[style*="粗細"],
                     document.getElementById('pilot-hint').disabled=true;
                     document.getElementById('next-question-btn').disabled=false;
                     if(data.correct) pendingNextQuestionTimer=setTimeout(()=>{if(!pilotPaused)loadQuestion();},700);
+                    else if(CHAPTER1_MODE)chapter1WrongActions(data);
                 }else {submitBtn.disabled=false;setChoiceOptionsDisabled(false);resultDisplay.className='stale-question';if(data.pilot_state==='stale'||data.adaptive_state==='stale')document.getElementById('next-question-btn').disabled=false;}
             }catch(e){resultDisplay.textContent='沒有收到判分結果，請再試一次。';resultDisplay.className='stale-question';submitBtn.disabled=false;setChoiceOptionsDisabled(false);}
             finally{pilotBusy=false;}
@@ -9693,7 +9751,7 @@ span[style*="粗細"],
             pause.onclick=async()=>{if(pilotBusy||isLoadingQuestion)return;pilotBusy=true;try{
                 await pilotCall(pilotPaused?'resume':'pause');pilotPaused=!pilotPaused;
                 pause.textContent=pilotPaused?'繼續':'暫停';
-                if(pilotPaused){if(pendingNextQuestionTimer){clearTimeout(pendingNextQuestionTimer);pendingNextQuestionTimer=null;}submitBtn.disabled=true;setChoiceOptionsDisabled(true);hint.disabled=true;document.getElementById('next-question-btn').disabled=true;resultDisplay.textContent='已暫停。';}
+                if(pilotPaused){document.querySelectorAll('#chapter1-wrong-actions button').forEach(b=>b.disabled=true);if(pendingNextQuestionTimer){clearTimeout(pendingNextQuestionTimer);pendingNextQuestionTimer=null;}submitBtn.disabled=true;setChoiceOptionsDisabled(true);hint.disabled=true;document.getElementById('next-question-btn').disabled=true;resultDisplay.textContent='已暫停。';}
                 else loadQuestion();
             }catch(e){resultDisplay.textContent='暫停操作未完成，請再試一次。';}finally{pilotBusy=false;}};
             hint.onclick=async()=>{if(pilotBusy||isLoadingQuestion||!currentQuestion)return;pilotBusy=true;try{const r=await pilotCall('hint',{question_uid:currentQuestion.question_uid});if(CHAPTER1_MODE)chapter1Progress(r.adaptive_progress);resultDisplay.textContent=r.message;resultDisplay.className='';}catch(e){resultDisplay.textContent='提示未載入。';}finally{pilotBusy=false;}};

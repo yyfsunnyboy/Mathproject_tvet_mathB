@@ -52,13 +52,15 @@ def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypat
                 for n in range(3):
                     st=state();a=canonical(st);wrong={k:str(-int(v)) for k,v in a.items()}
                     fill(b,wrong)
-                    wait(lambda:state().get("current_uid") is None and b.js("!document.querySelector('#next-question-btn').disabled"))
-                    b.click("#next-question-btn")
-                    if n<2:wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
-                wait(lambda:b.js("!!document.querySelector('#chapter1-help-yes')"))
-                b.click("#chapter1-help-yes")
-                wait(lambda:b.js("!document.querySelector('#next-question-btn').disabled"))
-                b.click("#next-question-btn")
+                    wait(lambda:state().get("current_uid") is None and b.js("!!document.querySelector('#chapter1-wrong-actions')"))
+                    assert b.js("document.querySelector('#chapter1-wrong-actions').getClientRects().length>0 && document.querySelector('#next-question-btn').hidden")
+                    if n<2:
+                        b.click("#chapter1-wrong-continue")
+                        wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
+                wait(lambda:b.js("!!document.querySelector('#chapter1-wrong-help-yes')"))
+                b.click("#chapter1-wrong-help-yes")
+                wait(lambda:b.js("!!document.querySelector('#chapter1-wrong-continue')&&!document.querySelector('#chapter1-wrong-continue').disabled"))
+                b.click("#chapter1-wrong-continue")
                 wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
                 assert b.js("document.querySelector('#chapter1-progress').textContent.includes('0/2')")
                 assert b.js("document.querySelector('.chat-area').getClientRects().length>0 && !document.querySelector('#chat-input').disabled")

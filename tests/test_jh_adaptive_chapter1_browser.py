@@ -171,3 +171,61 @@ def test_classification_click_browser(chapter_student,tmp_path,monkeypatch):
                 raise
             finally:b.close()
     finally:server.shutdown()
+
+def test_chapter_wrong_submit_shows_next_action(chapter_student,tmp_path):
+    from models import db,AdaptiveChapter1State
+    app,c,g,slots=chapter_student
+    with c.session_transaction() as sess:uid=int(sess["_user_id"])
+    server=make_server("127.0.0.1",0,app,threaded=True)
+    url=f"http://127.0.0.1:{server.server_port}"
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    def state():
+        with app.app_context():
+            row=db.session.get(AdaptiveChapter1State,uid)
+            return json.loads(row.runs_json)["chapter"]["state"] if row else None
+    try:
+        for w,h,mobile in [(390,844,True),(1024,768,True),(1440,900,False)]:
+            with app.app_context():
+                row=db.session.get(AdaptiveChapter1State,uid)
+                if row:db.session.delete(row);db.session.commit()
+            b=Browser(tmp_path/f"wrong-chapter-{w}")
+            try:
+                b.call("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=mobile)
+                cookie=c.get_cookie(app.config["SESSION_COOKIE_NAME"]);b.call("Network.setCookie",name=cookie.key,value=cookie.value,url=url)
+                b.call("Page.navigate",url=url+"/dashboard?"+urlencode({"view":"curriculum","curriculum":SCOPE["curriculum"],"volume":SCOPE["volume"]}))
+                wait(lambda:b.js("!!document.querySelector('[data-adaptive-chapter1-entry]')"))
+                b.click("[data-adaptive-chapter1-entry]")
+                wait(lambda:b.js("typeof currentQuestion!=='undefined'&&!!currentQuestion?.question_uid&&!isLoadingQuestion"))
+                # Exact reported operation; only modify the isolated synthetic ledger.
+                with app.app_context():
+                    row=db.session.get(AdaptiveChapter1State,uid)
+                    runs=json.loads(row.runs_json);st=runs["chapter"]["state"]
+                    st.update(phase="return",target="junior_kx_11_src08",current_uid=None,current_signature=None,choice=None,seen=[],seed=8023)
+                    row.runs_json=json.dumps(runs,ensure_ascii=False);db.session.commit()
+                b.js("loadQuestion()")
+                wait(lambda:b.js("currentQuestion?.problem_type_id==='junior_kx_11_src08'&&!isLoadingQuestion"))
+                prev=b.js("currentQuestion.question_uid")
+                if b.js("!!document.querySelector('#subquestions-container .ml-source-hidden')"):b.click("#ml-toggle-plain-btn")
+                for k in b.js("Object.keys(collectMultiPartAnswers())"):
+                    b.click(f"#multi-part-input-{k}");b.call("Input.insertText",text="999")
+                # Mobile connection interruption: retry without double-grading.
+                if w==390:
+                    b.call("Network.setBlockedURLs",urls=["https://*","http://*google*","http://*cdn*","*adaptive/chapter1/event*"])
+                    b.click("#submit-button")
+                    wait(lambda:b.js("!document.querySelector('#submit-button').disabled && document.querySelector('#result-display').classList.contains('stale-question')"))
+                    assert state()["current_uid"]==prev
+                    b.call("Network.setBlockedURLs",urls=["https://*","http://*google*","http://*cdn*"])
+                b.click("#submit-button")
+                wait(lambda:state()["phase"]=="offer_help" and b.js("!!document.querySelector('#chapter1-wrong-help-yes')"))
+                assert b.js("document.querySelector('#result-display').classList.contains('incorrect')")
+                assert b.js("document.querySelector('#chapter1-wrong-help-yes').getClientRects().length>0 && document.querySelector('#chapter1-wrong-help-no').getClientRects().length>0")
+                assert b.js("document.querySelector('#next-question-btn').hidden && !document.querySelector('#chat-input').disabled")
+                assert b.js("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+                # One device exercises decline, the others accept.
+                b.click("#chapter1-wrong-help-no" if w==1024 else "#chapter1-wrong-help-yes")
+                wait(lambda:b.js("!isLoadingQuestion&&!!currentQuestion?.question_uid&&currentQuestion.question_uid!=="+json.dumps(prev)))
+                assert state()["phase"] in ("diagnosis","return","target")
+                assert not b.js("!!document.querySelector('#chapter1-wrong-actions')")
+                print("WRONG_CHAPTER_PASS",w,h)
+            finally:b.close()
+    finally:server.shutdown()
