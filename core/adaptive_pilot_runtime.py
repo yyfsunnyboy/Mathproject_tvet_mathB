@@ -36,7 +36,8 @@ def start():
         for k,v in list(_states().items()):
             if monotonic()-v["at"]>TTL:_states().pop(k,None)
         e=_lookup()
-        if e:return session["adaptive_pilot_token"]
+        if e and not e.get("navigation"):return session["adaptive_pilot_token"]
+        if e:_states().pop(session["adaptive_pilot_token"],None)
         token=token_urlsafe(32)
         p={"numeric":Parameters(.5,.2,.1,.15),"choice_2":Parameters(.5,.55,.1,.15),"choice_3":Parameters(.5,.4,.1,.15)}
         _states()[token]={"owner":str(current_user.get_id()),"at":monotonic(),"state":Session(p,randbelow(1000000)),"receipts":{},"attempt":0}
@@ -75,6 +76,8 @@ def api():
     with LOCK:
         e=_lookup()
         if not e:return _response(pilot_state="expired",message="試點已逾時，請回章節重新進入。")
+        if e.get("navigation"):
+            return _response(**e["navigation"].act(data))
         s=e["state"]
         if act=="next":
             q=s.next()

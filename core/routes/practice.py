@@ -3777,6 +3777,12 @@ def adaptive_kg_pilot_event():
     return _pilot.api()
 
 
+@practice_bp.post("/adaptive/kg-navigation/start")
+def adaptive_kg_navigation_start():
+    from core.adaptive_navigation import enter
+    return enter()
+
+
 @practice_bp.route('/practice/<path:skill_id>')
 def practice(skill_id):
     # Phase 6C-1R: URL-decode path segment (Flask may or may not decode it
@@ -3784,9 +3790,17 @@ def practice(skill_id):
     skill_id = _url_unquote(skill_id)
     adaptive_kg_pilot = request.args.get("adaptive_kg_pilot") == "1"
     pilot_token = None
+    navigation_token = None
+    navigation_mode = False
+    from core import adaptive_navigation as _navigation
+    if not adaptive_kg_pilot and skill_id == _pilot.SKILL and not any(request.args.get(k) for k in ("mistake_id","chapter_review","review_stage")):
+        navigation_token = _navigation.page_token()
     if adaptive_kg_pilot:
-        if skill_id != _pilot.SKILL or any(request.args.get(k) for k in ("mistake_id","chapter_review","component_id","review_stage")):abort(404)
         pilot_token = _pilot.token()
+        navigation_mode = _navigation.is_navigation()
+        expected_skill = _navigation.SKILL if navigation_mode else _pilot.SKILL
+        if skill_id != expected_skill or any(request.args.get(k) for k in ("mistake_id","chapter_review","component_id","review_stage")):abort(404)
+        if navigation_mode != (request.args.get("navigation") == "1"):abort(404)
     """?脣?孵???賜?蝺渡??"""
     try:
         from core.skill_card_mastery import is_known_empty_shell_skill
@@ -4007,6 +4021,9 @@ def practice(skill_id):
             })
     return render_template('index.html',
                            adaptive_kg_pilot=adaptive_kg_pilot,pilot_token=pilot_token,
+                           navigation_token=navigation_token,navigation_mode=navigation_mode,
+                           navigation_return_url=_navigation.navigation_return_url() if navigation_mode else None,
+                           navigation_ops=sorted(_navigation.TARGET_OPS) if navigation_token else [],
                            elective_a1_u02_self_study_urls=elective_a1_u02_self_study_urls,
                            elective_a1_u06_self_study_urls=elective_a1_u06_self_study_urls,
                            elective_a2_u04_self_study_urls=elective_a2_u04_self_study_urls,
@@ -5088,6 +5105,11 @@ def next_question():
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
     requested_original = request.args.get("textbook_example_id", type=int)
+    if request.args.get("navigation_return")=="1":
+        from core.adaptive_navigation import return_question
+        generated=return_question(skill_id)
+        result=_generated_skill_assessment_response(skill_id,generated)
+        return result if result is not None else _question_delivery_failure_response(skill_id,0)
     if requested_component_id and skill_id.startswith("jh_數學1下_"):
         from core.junior_kangxuan_11_runtime import card_catalog,variant,drawing_study_label
         slot=card_catalog(skill_id).get(requested_component_id) or {}

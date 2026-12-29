@@ -1,0 +1,28 @@
+{
+  "scope": "isolated ordinary practice unlike integer addition to signed contextual quantities; synthetic source receipt catalog only",
+  "reused_generators": 3,
+  "new_generators": 0,
+  "seed_oracles": 240,
+  "tests_passed": 19,
+  "browser_viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1440,
+      900
+    ]
+  ],
+  "ordinary_route": true,
+  "return_original_component_fresh": true,
+  "student_data": "synthetic only",
+  "production": "unchanged",
+  "calibration": "not tested; provisional 27 parameter settings, no real student",
+  "real_ipad_handwriting": "not tested",
+  "formal_release": false
+}
