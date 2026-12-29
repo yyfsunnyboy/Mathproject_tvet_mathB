@@ -1,0 +1,89 @@
+{
+  "scope": "synthetic sensitivity; not learning effect or true student calibration",
+  "operations": 207,
+  "skills": 14,
+  "diagnostic_coverage": {
+    "jh_數學1上_PositiveAndNegativeNumbers": {
+      "target": 10,
+      "unknown": 6,
+      "optional_diagnostic_available": 4
+    },
+    "jh_數學1上_NumberLine": {
+      "target": 7,
+      "unknown": 2,
+      "optional_diagnostic_available": 5
+    },
+    "jh_數學1上_ComparingNumbers": {
+      "target": 10,
+      "optional_diagnostic_available": 6,
+      "unknown": 4
+    },
+    "jh_數學1上_OppositesAndAbsoluteValue": {
+      "target": 27,
+      "optional_diagnostic_available": 27
+    },
+    "jh_數學1上_IntegerAdditionOperation": {
+      "target": 16,
+      "optional_diagnostic_available": 15,
+      "unknown": 1
+    },
+    "jh_數學1上_IntegerSubtractionOperation": {
+      "target": 8,
+      "optional_diagnostic_available": 8
+    },
+    "jh_數學1上_MixedIntegerAdditionAndSubtraction": {
+      "target": 17,
+      "optional_diagnostic_available": 16,
+      "unknown": 1
+    },
+    "jh_數學1上_DistanceBetweenTwoPointsOnNumberLine": {
+      "target": 13,
+      "optional_diagnostic_available": 10,
+      "unknown": 3
+    },
+    "jh_數學1上_IntegerMultiplication": {
+      "target": 13,
+      "unknown": 5,
+      "optional_diagnostic_available": 8
+    },
+    "jh_數學1上_IntegerDivision": {
+      "target": 8,
+      "optional_diagnostic_available": 8
+    },
+    "jh_數學1上_FourArithmeticOperationsOfIntegers": {
+      "target": 31,
+      "optional_diagnostic_available": 31
+    },
+    "jh_數學1上_IntegerExponentiation": {
+      "target": 20,
+      "optional_diagnostic_available": 16,
+      "unknown": 4
+    },
+    "jh_數學1上_PowersOfTen": {
+      "target": 6,
+      "optional_diagnostic_available": 6
+    },
+    "jh_數學1上_ScientificNotation": {
+      "target": 21,
+      "unknown": 5,
+      "optional_diagnostic_available": 16
+    }
+  },
+  "unknown_reasons": {
+    "no_eligible_one_hop_edge_unknown": 21,
+    "information_gain_or_attribution_insufficient_unknown": 10
+  },
+  "simulated_profiles": {
+    "mastered": 2250,
+    "unmastered": 2250
+  },
+  "recommend_weak_counts": {
+    "mastered": 11,
+    "unmastered": 1188
+  },
+  "recommend_weak_rate": {
+    "mastered": 0.0049,
+    "unmastered": 0.528
+  },
+  "note": "A missing suitable candidate is unknown, no forced detour. Some roots use existing generic hints or await legitimate elementary gap coverage."
+}

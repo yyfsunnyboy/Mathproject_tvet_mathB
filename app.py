@@ -155,6 +155,7 @@ def create_app(*, production: bool | None = None):
     app.config.update(
         DEBUG=False if production else app.config.get("DEBUG", False),
         MATHPROJECT_ENV="production" if production else "development",
+        ADAPTIVE_CHAPTER1_ENABLED=production and os.environ.get("MATHPROJECT_ADAPTIVE_CHAPTER1")=="1",
         JUNIOR_REVIEWED_PRODUCTION_WRITE_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_REVIEWED_WRITE")=="1",
         JUNIOR_REVIEWED_PRODUCTION_READ_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_REVIEWED_READ")=="1",
         JUNIOR_FRESH_HUMAN_REVIEW_ENABLED=production and os.environ.get("MATHPROJECT_JUNIOR_FRESH_HUMAN_REVIEW")=="1",

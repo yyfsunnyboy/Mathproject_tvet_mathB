@@ -113,7 +113,7 @@ def hint_for(graph,kc):
     return HINTS.get(short,"先確認本題要檢查的觀念："+graph.nodes[kc]["name"]+"。請把已知條件與所求分開，再一步一步作答。")
 
 class ChapterSession:
-    def __init__(self,graph,available,book=None,mode="chapter",ordinary_target=None,loader=dispatch,seed=None):
+    def __init__(self,graph,available,book=None,mode="chapter",ordinary_target=None,loader=dispatch,seed=None,preflight=None):
         if mode not in ("chapter","ordinary"):raise ValueError("mode")
         self.graph=graph;self.book=book or EvidenceBook()
         self.available=set(available)&set(graph.items)
@@ -127,6 +127,10 @@ class ChapterSession:
         self.weak=None;self.diag_attempts=[];self.last_result=None
         self.formats={};self.strata={}
         # A pure contract sample per available operation; no canonical answers kept.
+        if preflight is not None:
+            self.formats=dict(preflight["formats"]);self.strata=dict(preflight["strata"])
+            if set(self.formats)!=self.available or set(self.strata)!=self.available:raise ValueError("preflight registry mismatch")
+            return
         for op in sorted(self.available):
             item=graph.items[op]
             q=self.loader(item,0)
@@ -255,7 +259,7 @@ class ChapterSession:
 
     def dump(self):
         return dict(version="chapter1-session-v1",mode=self.mode,ordinary_target=self.ordinary_target,seed=self.seed,
-                    available=sorted(self.available),book=self.book.export(),serial=self.serial,
+                    available=sorted(self.available),preflight=dict(formats=self.formats,strata=self.strata),book=self.book.export(),serial=self.serial,
                     target=self.target,phase=self.phase,paused=self.paused,assisted=self.assisted,
                     seen=sorted(self.seen),receipts=self.receipts,reason=self.reason,weak=self.weak,
                     diag_attempts=self.diag_attempts,last_result=self.last_result,
@@ -268,7 +272,7 @@ class ChapterSession:
     def restore(cls,graph,available,blob,loader=dispatch):
         if blob.get("version")!="chapter1-session-v1":raise ValueError("state version")
         if set(blob["available"])!=set(available):raise ValueError("available registry changed; no silent stale restore")
-        s=cls(graph,available,EvidenceBook.restore(blob["book"]),blob["mode"],blob["ordinary_target"],loader,blob["seed"])
+        s=cls(graph,available,EvidenceBook.restore(blob["book"]),blob["mode"],blob["ordinary_target"],loader,blob["seed"],blob.get("preflight"))
         for key in ("serial","target","phase","paused","assisted","reason","weak","last_result","current_seed"):
             setattr(s,key,blob[key])
         s.seen=set(blob["seen"])

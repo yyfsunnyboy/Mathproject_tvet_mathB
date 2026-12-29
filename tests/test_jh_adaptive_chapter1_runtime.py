@@ -1,0 +1,172 @@
+"""Chapter 1 persistent app adapter, isolated source receipts and students."""
+from urllib.parse import quote
+import json,pytest
+from test_jh_adaptive_kg_pilot import student,SKILL,SCOPE
+from research.adaptive_kg_pilot.chapter1_policy import Graph,P
+
+@pytest.fixture
+def chapter_student(student,monkeypatch):
+    from core import junior_kangxuan_11_runtime as runtime
+    from models import db,SkillInfo,SkillCurriculum
+    app,c=student;g=Graph.load()
+    app.config["ADAPTIVE_CHAPTER1_ENABLED"]=True
+    sections={"1-1":"1-1 負數與數線","1-2":"1-2 整數的加減","1-3":"1-3 整數的乘除與四則運算","1-4":"1-4 指數與科學記號"}
+    with app.app_context():
+        for n,(skill,items) in enumerate(g.by_skill.items()):
+            if not db.session.get(SkillInfo,skill):
+                db.session.add(SkillInfo(skill_id=skill,skill_en_name=skill,skill_ch_name=skill.split("_")[-1],category=sections[items[0].section],description="fixture",gemini_prompt="fixture",is_active=True))
+                db.session.flush()
+            if not SkillCurriculum.query.filter_by(skill_id=skill,curriculum=SCOPE["curriculum"],volume=SCOPE["volume"],chapter=SCOPE["chapter"]).first():
+                db.session.add(SkillCurriculum(skill_id=skill,curriculum=SCOPE["curriculum"],grade=7,volume=SCOPE["volume"],chapter=SCOPE["chapter"],section=sections[items[0].section],display_order=n+1))
+        db.session.commit()
+    slots={}
+    for n,i in enumerate(g.items.values()):
+        slots.setdefault(i.skill,{})[i.component]=dict(skill_id=i.skill,operation=i.operation,source_anchor_id=i.component,
+            mastery_type=i.operation,stage="assessment" if i.operation.startswith("junior_kx_wb_") else "basic",
+            graded=True,textbook_example_id=None if i.operation.startswith("junior_kx_wb_") else 980000+n,worksheet_order=None)
+    # Only private source receipt catalog is replaced by synthetic slots.
+    # Real registered dispatch + variant + checker are untouched.
+    monkeypatch.setattr(runtime,"card_catalog",lambda skill:slots.get(skill,{}))
+    return app,c,g,slots
+
+def _answer(g,row):
+    from research.adaptive_kg_pilot.chapter1_session import ChapterSession
+    from core import adaptive_chapter_runtime as rt
+    gg,slots,loader=rt._bound_catalog()
+    state=ChapterSession.restore(gg,set(slots),row["state"],loader)
+    return state.current.get("correct_answer",state.current["answer"])
+
+def test_full_chapter_http_persists(chapter_student):
+    from models import db,AdaptiveChapter1State
+    app,c,g,slots=chapter_student
+    dash=c.get("/dashboard",query_string=dict(view="curriculum",curriculum="junior_high",volume="數學1上"))
+    assert dash.status_code==200 and "data-adaptive-chapter1-entry" in dash.get_data(as_text=True)
+    r=c.get("/adaptive/chapter1",query_string=SCOPE,follow_redirects=True)
+    assert r.status_code==200 and "自適應學習｜整數的運算" in r.get_data(as_text=True)
+    with c.session_transaction() as sess:token=sess["chapter1_chapter_token"];uid=int(sess["_user_id"])
+    def call(**body):return c.post("/adaptive/chapter1/event?mode=chapter",json=body,headers={"X-Adaptive-Pilot":token})
+    bad=c.post("/adaptive/chapter1/event?mode=chapter",json={"action":"next"})
+    assert bad.status_code==403
+    seen=set()
+    for n in range(14):
+        r=call(action="next");assert r.status_code==200,r.get_data(as_text=True)[:300]
+        q=r.json;assert "question_uid" in q and "answer" not in q and q["skill_id"] not in seen
+        seen.add(q["skill_id"])
+        with c:
+            # Current server persisted state, not exposed to browser.
+            with app.test_request_context():
+                row=db.session.get(AdaptiveChapter1State,uid)
+                e=json.loads(row.runs_json)["chapter"]
+                a=_answer(g,e)
+        ans=call(action="submit",question_uid=q["question_uid"],request_id=f"score-{n}",answer=a)
+        assert ans.status_code==200 and ans.json["correct"],ans.get_data(as_text=True)[:300]
+        assert call(action="submit",question_uid=q["question_uid"],request_id=f"score-{n}",answer=a).json==ans.json
+    assert len(seen)==14
+    with app.app_context():
+        row=db.session.get(AdaptiveChapter1State,uid)
+        assert len(json.loads(row.book_json)["events"])==14
+        assert "student_answer" not in row.book_json and '"expected_answer"' not in row.book_json
+        assert row.revision>14
+    # A separate browser session cannot reuse previous token.
+    c2=app.test_client()
+    with c2.session_transaction() as sess:sess["_user_id"]=str(uid);sess["_fresh"]=True
+    assert c2.post("/adaptive/chapter1/event?mode=chapter",headers={"X-Adaptive-Pilot":token},json={"action":"next"}).status_code==403
+    # New login/browser can intentionally reopen the chapter and restore work; token rotated.
+    assert c2.get("/adaptive/chapter1",query_string=SCOPE).status_code==302
+    with c2.session_transaction() as sess:t2=sess["chapter1_chapter_token"]
+    assert t2!=token
+    assert call(action="next").status_code==403
+    assert c2.post("/adaptive/chapter1/event?mode=chapter",headers={"X-Adaptive-Pilot":t2},json={"action":"next"}).status_code==200
+
+def test_ordinary_entry_and_return(chapter_student):
+    from models import AdaptiveChapter1State,db
+    from core.session import get_current
+    app,c,g,slots=chapter_student
+    # Ensure a known actual ordinary question through normal student route.
+    page=c.get("/practice/"+quote(SKILL,safe=""))
+    assert page.status_code==200 and 'id="nav-start"' in page.get_data(as_text=True)
+    with c.session_transaction() as sess:nonce=sess["chapter1_csrf"];uid=int(sess["_user_id"])
+    with c:
+        q=c.get("/get_next_question",query_string={"skill":SKILL,"mode":"type_rotation"})
+        assert q.status_code==200 and q.json["problem_type_id"] in g.items
+        original=get_current()
+    qid=original["question_uid"]
+    assert c.post("/adaptive/chapter1/ordinary",json={"question_uid":qid}).status_code==403
+    r=c.post("/adaptive/chapter1/ordinary",json={"question_uid":qid},headers={"X-Adaptive-Navigation":nonce})
+    assert r.status_code==200,r.get_data(as_text=True)
+    assert c.get(r.json["url"]).status_code==200
+    with c.session_transaction() as sess:token=sess["chapter1_ordinary_token"]
+    def call(**body):return c.post("/adaptive/chapter1/event?mode=ordinary",json=body,headers={"X-Adaptive-Pilot":token})
+    d=call(action="next")
+    assert d.status_code==200
+    if d.json.get("question_uid"):
+        ret=call(action="return")
+        assert ret.status_code==200
+        d=call(action="next")
+    assert d.json["adaptive_state"]=="ordinary_return"
+    back=d.json["return_url"];assert original["component_id"] in back
+    assert c.get(back).status_code==200
+    q2=c.get("/get_next_question",query_string={"skill":SKILL,"component_id":original["component_id"],"chapter1_return":"1"})
+    assert q2.status_code==200,q2.get_data(as_text=True)
+    assert q2.json["problem_type_id"]==original["problem_type_id"] and q2.json["question_uid"]!=qid
+    with app.app_context():
+        row=db.session.get(AdaptiveChapter1State,uid)
+        assert "ordinary" in json.loads(row.runs_json)
+
+def test_chapter_flag_disabled(chapter_student,monkeypatch):
+    app,c,_,_=chapter_student
+    monkeypatch.setitem(app.config,"ADAPTIVE_CHAPTER1_ENABLED",False)
+    assert c.get("/adaptive/chapter1",query_string=SCOPE).status_code==404
+    assert c.post("/adaptive/chapter1/event?mode=chapter",json={"action":"next"}).status_code==404
+
+def test_ordinary_and_chapter_share_evidence_without_double_count(chapter_student):
+    from models import AdaptiveChapter1State,db
+    from core.session import get_current
+    app,c,g,slots=chapter_student
+    c.get("/adaptive/chapter1",query_string=SCOPE,follow_redirects=True)
+    with c.session_transaction() as sess:uid=int(sess["_user_id"])
+    with app.app_context():
+        baseline=len(json.loads(db.session.get(AdaptiveChapter1State,uid).book_json).get("events",[]))
+    with c:
+        page=c.get("/practice/"+quote(SKILL,safe=""));assert page.status_code==200
+        visible=c.get("/get_next_question",query_string={"skill":SKILL,"mode":"type_rotation"})
+        assert visible.status_code==200
+        q=get_current();a=q.get("correct_answer",q.get("answer"))
+    response=c.post("/check_answer",json={"skill_id":SKILL,"question_uid":q["question_uid"],"answer":a})
+    assert response.status_code==200 and response.json["correct"]
+    with app.app_context():
+        row=db.session.get(AdaptiveChapter1State,uid)
+        ev=json.loads(row.book_json)["events"]
+        assert len(ev)==baseline+1 and ev[-1]["event_id"]==q["question_uid"]
+        assert ev[-1]["operation"]==q["problem_type_id"]
+    c.post("/check_answer",json={"skill_id":SKILL,"question_uid":q["question_uid"],"answer":a})
+    with app.app_context():
+        row=db.session.get(AdaptiveChapter1State,uid)
+        assert len(json.loads(row.book_json)["events"])==baseline+1
+
+def test_production_release_guard_fail_closed(chapter_student,monkeypatch,tmp_path):
+    from core import adaptive_chapter_runtime as rt
+    from models import User
+    from flask_login import login_user
+    app,c,_,_=chapter_student
+    with monkeypatch.context() as m:
+        fake=tmp_path/"research"/"adaptive_kg_pilot";fake.mkdir(parents=True)
+        m.setattr(rt,"DIR",fake);assert not rt.release_ready() # missing release manifest
+    with c.session_transaction() as sess:uid=int(sess["_user_id"])
+    with app.test_request_context():
+        user=db_user(uid)
+        login_user(user)
+        monkeypatch.setitem(app.config,"TESTING",False)
+        monkeypatch.setitem(app.config,"MATHPROJECT_ENV","production")
+        with monkeypatch.context() as m:
+            m.setattr(rt,"release_ready",lambda:False);assert not rt.enabled()
+        monkeypatch.setattr(rt,"release_ready",lambda:True)
+        assert rt.enabled()
+        assert rt.enabled("junior_high","數學1上","1 整數的運算")
+        assert not rt.enabled("junior_high","數學1下","1")
+        monkeypatch.setattr(user,"curriculum_code","general_high")
+        assert not rt.enabled()
+
+def db_user(uid):
+    from models import db,User
+    return db.session.get(User,uid)

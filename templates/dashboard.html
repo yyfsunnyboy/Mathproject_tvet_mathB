@@ -797,16 +797,19 @@
         <p>{{ volume }}｜選擇章節</p>
         <div class="level-grid chapters-grid">
             {% for ch in chapter_cards %}
+            {% set chapter1_entry = adaptive_chapter1_enabled is defined and adaptive_chapter1_enabled(curriculum,volume,ch.raw) %}
             {% set pilot_entry = adaptive_pilot_enabled is defined and adaptive_pilot_enabled(curriculum,volume,ch.raw) %}
             <div class="chapter-container" style="display: flex; flex-direction: column; gap: 5px;">
                 <a href="{{ url_for('dashboard', view='curriculum', curriculum=curriculum, volume=volume, chapter=ch.raw) }}"
                     style="text-decoration: none; flex-grow: 1; display: flex;">
                     <div class="level-card chapter-card" style="width: 100%;">
                         <h3>{{ ch.display }}</h3>
-                        <p class="chapter-card__enter">{{ "一般練習" if pilot_entry else "進入章節" }}</p>
+                        <p class="chapter-card__enter">{{ "一般練習" if pilot_entry or chapter1_entry else "進入章節" }}</p>
                     </div>
                 </a>
-                {% if pilot_entry %}
+                {% if chapter1_entry %}
+                <a data-adaptive-chapter1-entry href="{{ url_for('practice.adaptive_chapter1_entry',curriculum=curriculum,volume=volume,chapter=ch.raw) }}" class="btn-practice" style="background:#2869b1;text-decoration:none;padding:8px;font-size:.9em">自適應學習（試行）</a>
+                {% elif pilot_entry %}
                 <a data-adaptive-pilot-entry href="{{ url_for('practice.adaptive_kg_pilot_entry',curriculum=curriculum,volume=volume,chapter=ch.raw) }}" class="btn-practice" style="background:#2869b1;text-decoration:none;padding:8px;font-size:.9em">自適應學習（隔離試點）</a>
                 {% endif %}
                 <a href="{{ url_for('practice.chapter_self_practice', chapter=ch.raw, volume=volume) if chapter_self_practice_ready(curriculum, volume, ch.raw) else url_for('practice.adaptive_practice_page', mode='single', skill_ids=ch.raw, curriculum=curriculum, volume=volume) }}"

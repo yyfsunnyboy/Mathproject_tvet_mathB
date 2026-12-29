@@ -1119,7 +1119,8 @@ def inject_chapter_self_practice_readiness():
         return bool(worksheet_scope(volume, chapter, section)[1])
     return {"chapter_self_practice_ready": chapter_self_practice_ready,
             "junior_section_self_practice_ready": junior_section_self_practice_ready,
-            "adaptive_pilot_enabled": _pilot.enabled}
+            "adaptive_pilot_enabled": _pilot.enabled,
+            "adaptive_chapter1_enabled": __import__("core.adaptive_chapter_runtime",fromlist=["enabled"]).enabled}
 
 
 @practice_bp.get("/chapter-self-practice-image")
@@ -2745,6 +2746,13 @@ def _emit_check_result(
     cr_run_id = "" if is_guest_demo() else str(ctx.get("chapter_review_run_id") or "")
     cr_type_key = str(ctx.get("chapter_review_type_key") or "")
     current_question = ctx.get("current_question")
+    chapter1_assisted = True
+    # Snapshot before ordinary mastery code clears any tutoring marker.
+    if isinstance(current_question,dict) and skill_id.startswith("jh_數學1上_"):
+        from core.adaptive_chapter_runtime import enabled as chapter1_enabled
+        if chapter1_enabled():
+            from core.practice_type_mastery import question_was_assisted
+            chapter1_assisted=question_was_assisted(session,uid)
     if isinstance(current_question, dict):
         from core.gencode.answer_grading import attach_correct_answer_feedback
 
@@ -3011,6 +3019,15 @@ def _emit_check_result(
                 getattr(current_user, "id", None),
                 skill_id,
             )
+    if answer_persisted and record_progress and _is_gradable and isinstance(current_question,dict) and skill_id.startswith("jh_數學1上_"):
+        # Add separate adaptive evidence only after standard commit succeeded.
+        try:
+            from core.adaptive_chapter_runtime import record_ordinary_observation
+            record_ordinary_observation(current_question,ctx.get("user_answer"),out,
+                assisted=chapter1_assisted,handwriting=bool(submission_id))
+        except Exception:
+            db.session.rollback()
+            current_app.logger.warning("[adaptive chapter1] ordinary evidence unavailable",exc_info=True)
     if assisted_correct_without_mastery and out.get("correct") is True:
         notice = "本次答對使用過 AI 助教，不計入掌握。請在下一題同題型的變化題獨立答對。"
         current_result = str(out.get("result") or "答對了！")
@@ -3783,6 +3800,22 @@ def adaptive_kg_navigation_start():
     return enter()
 
 
+@practice_bp.get("/adaptive/chapter1")
+@login_required
+def adaptive_chapter1_entry():
+    from core.adaptive_chapter_runtime import chapter_entry
+    return chapter_entry()
+
+@practice_bp.post("/adaptive/chapter1/ordinary")
+def adaptive_chapter1_ordinary():
+    from core.adaptive_chapter_runtime import ordinary_entry
+    return ordinary_entry()
+
+@practice_bp.post("/adaptive/chapter1/event")
+def adaptive_chapter1_event():
+    from core.adaptive_chapter_runtime import event
+    return event()
+
 @practice_bp.route('/practice/<path:skill_id>')
 def practice(skill_id):
     # Phase 6C-1R: URL-decode path segment (Flask may or may not decode it
@@ -3792,8 +3825,18 @@ def practice(skill_id):
     pilot_token = None
     navigation_token = None
     navigation_mode = False
+    chapter1_mode=request.args.get("adaptive_chapter1","")
+    chapter1_nav=False
+    chapter1_return_url=None
     from core import adaptive_navigation as _navigation
-    if not adaptive_kg_pilot and skill_id == _pilot.SKILL and not any(request.args.get(k) for k in ("mistake_id","chapter_review","review_stage")):
+    from core import adaptive_chapter_runtime as _chapter1
+    if chapter1_mode:
+        if skill_id!=_chapter1.SHELL or chapter1_mode not in ("chapter","ordinary") or adaptive_kg_pilot or any(request.args.get(k) for k in ("mistake_id","chapter_review","component_id","review_stage")):abort(404)
+        pilot_token,chapter1_return_url=_chapter1.token_for_page(chapter1_mode)
+    elif not adaptive_kg_pilot and not any(request.args.get(k) for k in ("mistake_id","chapter_review","review_stage")):
+        navigation_token=_chapter1.page_token(skill_id)
+        chapter1_nav=bool(navigation_token)
+    if not chapter1_mode and not chapter1_nav and not adaptive_kg_pilot and skill_id == _pilot.SKILL and not any(request.args.get(k) for k in ("mistake_id","chapter_review","review_stage")):
         navigation_token = _navigation.page_token()
     if adaptive_kg_pilot:
         pilot_token = _pilot.token()
@@ -4020,10 +4063,11 @@ def practice(skill_id):
                 "url": url_for("practice.practice", skill_id=skill_id, component_id=f"src_{sid}"),
             })
     return render_template('index.html',
-                           adaptive_kg_pilot=adaptive_kg_pilot,pilot_token=pilot_token,
+                           adaptive_kg_pilot=adaptive_kg_pilot or bool(chapter1_mode),pilot_token=pilot_token,
+                           chapter1_mode=chapter1_mode,chapter1_nav=chapter1_nav,chapter1_return_url=chapter1_return_url,
                            navigation_token=navigation_token,navigation_mode=navigation_mode,
                            navigation_return_url=_navigation.navigation_return_url() if navigation_mode else None,
-                           navigation_ops=sorted(_navigation.TARGET_OPS) if navigation_token else [],
+                           navigation_ops=sorted(i.operation for i in _chapter1.Graph.load().by_skill.get(skill_id,[])) if chapter1_nav else sorted(_navigation.TARGET_OPS) if navigation_token else [],
                            elective_a1_u02_self_study_urls=elective_a1_u02_self_study_urls,
                            elective_a1_u06_self_study_urls=elective_a1_u06_self_study_urls,
                            elective_a2_u04_self_study_urls=elective_a2_u04_self_study_urls,
@@ -5105,6 +5149,11 @@ def next_question():
         request.args.get('component_id') or request.args.get('component') or ''
     ).strip() or None
     requested_original = request.args.get("textbook_example_id", type=int)
+    if request.args.get("chapter1_return")=="1":
+        from core.adaptive_chapter_runtime import return_question
+        generated=return_question(skill_id)
+        result=_generated_skill_assessment_response(skill_id,generated)
+        return result if result is not None else _question_delivery_failure_response(skill_id,0)
     if request.args.get("navigation_return")=="1":
         from core.adaptive_navigation import return_question
         generated=return_question(skill_id)

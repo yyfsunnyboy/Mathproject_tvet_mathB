@@ -862,6 +862,18 @@ class Progress(db.Model):
     last_practiced = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     user = db.relationship('User', backref=db.backref('progress', lazy=True))
 
+class AdaptiveChapter1State(db.Model):
+    """Additive, chapter-scoped opt-in adaptive ledger; no raw answers or old mastery writes."""
+    __tablename__ = "adaptive_chapter1_state"
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), primary_key=True)
+    graph_version = db.Column(db.String(100), nullable=False)
+    revision = db.Column(db.Integer, nullable=False, default=1)
+    book_json = db.Column(db.Text, nullable=False, default="{}")
+    runs_json = db.Column(db.Text, nullable=False, default="{}")
+    updated_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
+    __mapper_args__ = {"version_id_col": revision}
+
+
 class SkillInfo(db.Model):
     __tablename__ = 'skills_info'
     skill_id = db.Column(db.String, primary_key=True)

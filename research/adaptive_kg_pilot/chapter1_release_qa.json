@@ -1,0 +1,37 @@
+{
+  "status": "PASS_isolated_opt_in",
+  "scope": "國一上第一章 14 Skill / 207 Gencode V3 operations",
+  "kc_candidates": 50,
+  "edge_candidates": 68,
+  "optional_diagnostic_available": 176,
+  "unknown_without_forced_detour": 31,
+  "real_readonly_verified_slots": 207,
+  "new_generators": 0,
+  "shared_checker_qa": {
+    "seeds": 2070,
+    "correct": 2070,
+    "wrong_or_invalid_rejected": 2070,
+    "missing_rejected": 1800,
+    "redacted_payload": 2070
+  },
+  "student_browser": {
+    "all_operation_mobile_surfaces": 207,
+    "three_viewport_skill_submissions": 42,
+    "three_viewport_ordinary_detour": true,
+    "old_pilot_browser_regressions": 2
+  },
+  "regression": "5 policy + 5 persistent HTTP/production gate + 5 old pilot + 4 old navigation + 8 layout/workbook regressions PASS; 3 chapter browser tests PASS; 2 old browser tests PASS. Fixture-only failures diagnosed and retested.",
+  "sensitivity": {
+    "synthetic_profiles": 4500,
+    "mastered_recommend_rate": 0.0049,
+    "unmastered_recommend_rate": 0.528,
+    "provisional_not_real_calibration": true
+  },
+  "limitations": [
+    "31 target operations have no suitable optional diagnostic or insufficient information; return unknown and normal hint, not forced",
+    "Real student calibration/learning efficacy not validated",
+    "adaptive page inputs/choices, scratchpad handwriting only; real iPad/Pencil AI recognition not tested/disabled in trial; normal AI unchanged",
+    "Publisher commercial rights not represented by this existing-runtime trial"
+  ],
+  "production": "pending scoped merge, backup and restart; live smoke mandatory"
+}

@@ -40,6 +40,9 @@ def build_production_app():
     Config.resolve_secret_key(production=True)
     os.environ["MATHPROJECT_ENV"] = "production"
     os.environ.setdefault("GENCODE_V3_HEALER_MODE", PRODUCTION_GENCODE_V3_HEALER_MODE)
+    # Opt-in chapter feature still requires the hash-pinned release manifest;
+    # an explicit .env "0" disables it on the next standard restart.
+    os.environ.setdefault("MATHPROJECT_ADAPTIVE_CHAPTER1", "1")
     from app import app
 
     if app.debug or app.config.get("ENV") == "development":

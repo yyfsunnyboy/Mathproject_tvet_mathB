@@ -172,6 +172,13 @@ soft=[
  ("line-convention","line-locate","刻度及正方向支持整數讀點"),
  ("line-locate","rational-line","整數刻度支持細分刻度"),
  ("sign","rational-order","正負及零理解支持比較"),
+ ("sign","opposite","辨認符號輔助判別相反數"),
+ ("line-locate","magnitude","以數線距離解釋絕對值的可選表徵"),
+ ("sign","subtract","正負符號理解可支持整數減法讀式"),
+ ("opposite","paren-sign","相反數語意有助理解括號前負號"),
+ ("same-add","add-property","可用直接加法例子區分計算和規律理解"),
+ ("subtract","add-property","可用直接減法例子檢驗非交換性"),
+ ("multiply","power-notation","同因數重複相乘支持乘方表示"),
  ("line-locate","rational-order","數線表徵是比較的一種方法"),
  ("magnitude","magnitude-enumerate","離零距離支持有限整數列舉"),
  ("opposite","magnitude-property","相反數配對支持距離性質"),
@@ -228,8 +235,14 @@ for a,b,reason in soft:
         ("distance","midpoint"):["half-distance"],
     }
     relation="related" if (a,b)==("add-property","distributive") else "soft_prerequisite"
+    # Explicit target-content applicability is not an inference about the
+    # student's preferred strategy. Both target KCs here define this domain.
+    context={
+        ("power-notation","ten-negative"):"target_ten_negative",
+        ("multiply-sign","power-sign"):"target_negative_base_sign",
+    }.get((a,b))
     edges.append(dict(edge_id=f"{a}--{b}--chapter1",from_kc_id=P+a,to_kc_id=P+b,
-        relation_type=relation,strategy_scope=specific.get((a,b),"all"),direction_reason=reason,
+        relation_type=relation,strategy_scope=specific.get((a,b),"all"),content_scope=context,direction_reason=reason,
         math_evidence=reason,counterexample="題型及策略不同，不是所有學生必須經過的前置課程",
         validation_status="candidate",empirical_status="unknown",routing_enabled=False,
         graph_version=VERSION,rights_status="allowed",source_refs=["mathb-original-math","moe-math-1070066476B"]))

@@ -1,0 +1,70 @@
+"""Actual ordinary practice wrong answer → opt-in diagnosis → return original."""
+import json,threading
+from urllib.parse import quote
+from werkzeug.serving import make_server
+from test_jh_adaptive_kg_pilot import student,SKILL
+from test_jh_adaptive_chapter1_runtime import chapter_student
+from test_jh_adaptive_kg_pilot_browser import Browser,wait
+from core.gencode.registered_operation_dispatch import dispatch_registered_operation
+
+def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypatch):
+    from models import db,AdaptiveChapter1State
+    from core import junior_kangxuan_11_runtime as runtime
+    app,c,g,slots=chapter_student
+    allowed={"junior_kx_12_src07","junior_kx_11_src04","junior_kx_11_src05","junior_kx_wb_1up_11_b01"}
+    monkeypatch.setattr(runtime,"card_catalog",lambda skill:{k:v for k,v in slots.get(skill,{}).items() if v["operation"] in allowed})
+    with c.session_transaction() as ses:uid=int(ses["_user_id"])
+    server=make_server("127.0.0.1",0,app,threaded=True);url=f"http://127.0.0.1:{server.server_port}"
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    def state():
+        with app.app_context():
+            row=db.session.get(AdaptiveChapter1State,uid)
+            return json.loads(row.runs_json)["ordinary"]["state"] if row and "ordinary" in json.loads(row.runs_json) else None
+    def canonical(st):
+        i=g.items[st["choice"]["operation"]];_,q=dispatch_registered_operation(i.domain,i.operation,seed=st["current_seed"]);return q["answer"]
+    def fill(b,values):
+        if b.js("!!document.querySelector('#subquestions-container .ml-source-hidden')"):b.click("#ml-toggle-plain-btn")
+        for k,v in values.items():b.click(f"#multi-part-input-{k}");b.call("Input.insertText",text=str(v))
+        assert b.js("collectMultiPartAnswers()")==values
+        b.click("#submit-button")
+    try:
+        for w,h,mobile in [(390,844,True),(1024,768,True),(1440,900,False)]:
+            with app.app_context():
+                row=db.session.get(AdaptiveChapter1State,uid)
+                if row:db.session.delete(row);db.session.commit()
+            b=Browser(tmp_path/f"ordinary-ch1-{w}")
+            try:
+                b.call("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=mobile)
+                cookie=c.get_cookie(app.config["SESSION_COOKIE_NAME"]);b.call("Network.setCookie",name=cookie.key,value=cookie.value,url=url)
+                b.call("Page.navigate",url=url+"/practice/"+quote(SKILL,safe=""))
+                wait(lambda:b.js("!!currentQuestion?.question_uid && currentQuestion.problem_type_id==='junior_kx_12_src07' && !isLoadingQuestion"))
+                original=b.js("currentQuestion.question_uid")
+                vals=b.js("Object.keys(collectMultiPartAnswers())")
+                fill(b,{k:"999" for k in vals})
+                wait(lambda:b.js("window.__navGradeReceivedUid===currentQuestion?.question_uid && document.querySelector('#nav-caption').textContent.includes('卡住')"))
+                b.click("#nav-start")
+                try:
+                    wait(lambda:b.js("typeof CHAPTER1_MODE!=='undefined' && CHAPTER1_MODE==='ordinary' && !!currentQuestion?.question_uid && !isLoadingQuestion"))
+                except AssertionError:
+                    print("ORD_NAV_STATE",b.js("({href:location.href,processing:typeof isProcessing!=='undefined'?isProcessing:null,caption:document.querySelector('#nav-caption')?.textContent,stem:document.querySelector('#question-text')?.textContent,mode:typeof CHAPTER1_MODE!=='undefined'?CHAPTER1_MODE:null})"))
+                    raise
+                for n in range(3):
+                    st=state();a=canonical(st);wrong={k:str(-int(v)) for k,v in a.items()}
+                    fill(b,wrong)
+                    wait(lambda:state().get("current_uid") is None and b.js("!document.querySelector('#next-question-btn').disabled"))
+                    b.click("#next-question-btn")
+                    if n<2:wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
+                wait(lambda:b.js("!!document.querySelector('#chapter1-help-yes')"))
+                b.click("#chapter1-help-yes")
+                wait(lambda:b.js("!document.querySelector('#next-question-btn').disabled"))
+                b.click("#next-question-btn")
+                wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
+                fill(b,canonical(state()))
+                wait(lambda:b.js("!!document.querySelector('#chapter1-back')"))
+                b.click("#chapter1-back")
+                wait(lambda:b.js("!location.search.includes('adaptive_chapter1') && typeof currentQuestion!=='undefined' && currentQuestion?.problem_type_id==='junior_kx_12_src07'&&!isLoadingQuestion"))
+                assert b.js("currentQuestion.question_uid")!=original
+                assert b.js("document.documentElement.scrollWidth<=document.documentElement.clientWidth+2")
+                print("CH1_ORDINARY_NAV_PASS",w,h)
+            finally:b.close()
+    finally:server.shutdown()

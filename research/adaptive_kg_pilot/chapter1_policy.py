@@ -77,7 +77,9 @@ class Graph:
         for e in self.edges:
             if e["to_kc_id"] not in target_kcs or e["relation_type"]!="soft_prerequisite":continue
             scope=e["strategy_scope"]
-            if scope=="all" or (strategy is not None and isinstance(scope,list) and strategy in scope):result.add(e["from_kc_id"])
+            content=e.get("content_scope")
+            content_known=(content=="target_ten_negative" and P+"ten-negative" in target_kcs) or (content=="target_negative_base_sign" and P+"power-sign" in target_kcs)
+            if scope=="all" or content_known or (strategy is not None and isinstance(scope,list) and strategy in scope):result.add(e["from_kc_id"])
         return result
 
 @dataclass
@@ -184,8 +186,10 @@ class ChapterPlanner:
             l,h,n=self.book.bounds(direct,stratum) if direct and stratum else (.2,.8,0)
             grid=parameter_grid(fmt) if isinstance(fmt,str) else ()
             ig=min((information_gain((l+h)/2,p) for p in grid),default=0)
-            strong=direct and stratum and self.book.status(direct,stratum)=="strong_evidence_not_mastery"
-            return (i.skill in self.visited_skills,bool(strong),not bool(direct),-ig,n,i.section,i.skill,i.operation)
+            status=self.book.status(direct,stratum) if direct and stratum else "unknown"
+            strong=status=="strong_evidence_not_mastery"
+            weak=status=="candidate_weak"
+            return (i.skill in self.visited_skills,not weak,bool(strong),not bool(direct),-ig,n,i.section,i.skill,i.operation)
         i=min(rows,key=rank)
         self.issued_operations.add(i.operation);self.visited_skills.add(i.skill)
         k=i.unique_goal_kc()
@@ -195,14 +199,20 @@ class ChapterPlanner:
         target=self.graph.items.get(target_operation)
         if not target:return None,"unmapped_target_unknown"
         kcs=self.graph.candidates(target.kcs,strategy)
+        if not kcs:return None,"no_eligible_one_hop_edge_unknown"
+        suitable=0;unused=0;identified=0
         candidates=[]
         for k in kcs:
             for i in self.graph.direct.get(k,()):
                 item_stratum=(strata or {}).get(i.operation,stratum)
                 lo,hi,_=self.book.bounds(k,item_stratum)
+                if i.operation not in self.available or i.operation==target_operation:continue
+                suitable+=1
+                if (k,i.operation) in self.diagnostic_seen:continue
+                unused+=1
                 if self.book.status(k,item_stratum)=="strong_evidence_not_mastery":continue
+                identified+=1
                 p=(lo+hi)/2
-                if i.operation not in self.available or i.operation==target_operation or (k,i.operation) in self.diagnostic_seen:continue
                 fmt=(formats or {}).get(i.operation)
                 grid=parameter_grid(fmt) if isinstance(fmt,str) else ()
                 if not grid:continue
@@ -210,7 +220,11 @@ class ChapterPlanner:
                 score=min(information_gain(p,par) for par in grid)
                 if score<MIN_IG:continue
                 candidates.append((score,i,k))
-        if not candidates:return None,"no_suitable_reuse_or_evidence_unknown"
+        if not candidates:
+            if not suitable:return None,"no_suitable_reuse_unknown"
+            if not unused:return None,"diagnostic_pool_exhausted_unknown"
+            if not identified:return None,"prior_evidence_sufficient_no_detour"
+            return None,"information_gain_or_attribution_insufficient_unknown"
         score,i,k=sorted(candidates,key=lambda x:(-x[0],len(x[1].kcs),len(x[1].fields),x[1].operation,x[2]))[0]
         self.diag_count+=1;self.diagnostic_seen.add((k,i.operation))
         return Choice(i.operation,k,"optional one-hop diagnostic, conservative information gain","diagnosis",i.direct_fields(k),score),None
