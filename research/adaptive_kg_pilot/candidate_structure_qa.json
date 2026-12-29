@@ -1,0 +1,13 @@
+{
+  "candidate_edges": 15,
+  "diagnostic_item_types": 17,
+  "distinct_sources": 5,
+  "field_dispositions": 215,
+  "full_scope_operations": 108,
+  "limitations": "Independent QA and empirical attribution not passed by schema tests; no promotion.",
+  "mapped_target_fields": 10,
+  "negative_schema_tests": 5,
+  "strategy_scoped_hard_edges": 10,
+  "structural_records_passed": 334,
+  "validation": "PASS structural candidate only"
+}

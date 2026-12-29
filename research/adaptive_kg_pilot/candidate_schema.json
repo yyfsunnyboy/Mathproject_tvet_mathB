@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "datasets": {
+    "curriculum_standards.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "curriculum": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "grade_or_stage": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "official_code": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "source_ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "standard_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "standard_kind": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "topic": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "standard_id",
+        "official_code",
+        "standard_kind",
+        "grade_or_stage",
+        "curriculum",
+        "topic",
+        "source_ref",
+        "version"
+      ],
+      "type": "object"
+    },
+    "diagnostic_catalog.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "answer_kind": {
+          "enum": [
+            "number",
+            "choice"
+          ]
+        },
+        "attribution_status": {
+          "const": "candidate_single_objective"
+        },
+        "item_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "primary_kc_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array"
+        },
+        "routing_enabled": {
+          "const": false
+        },
+        "source_ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "primary_kc_ids",
+        "title",
+        "answer_kind",
+        "attribution_status",
+        "source_ref",
+        "routing_enabled"
+      ],
+      "type": "object"
+    },
+    "edge_candidates.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "counterexample": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "direction_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "edge_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "empirical_status": {
+          "const": "unknown"
+        },
+        "from_kc_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "graph_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "math_evidence": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "relation_type": {
+          "enum": [
+            "hard_prerequisite",
+            "soft_prerequisite",
+            "alternative",
+            "related"
+          ]
+        },
+        "rights_status": {
+          "const": "allowed"
+        },
+        "routing_enabled": {
+          "const": false
+        },
+        "source_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "strategy_scope": {
+          "anyOf": [
+            {
+              "const": "all"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ]
+        },
+        "to_kc_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "validation_status": {
+          "const": "candidate"
+        }
+      },
+      "required": [
+        "edge_id",
+        "from_kc_id",
+        "to_kc_id",
+        "relation_type",
+        "strategy_scope",
+        "direction_reason",
+        "math_evidence",
+        "source_refs",
+        "counterexample",
+        "rights_status",
+        "validation_status",
+        "graph_version",
+        "routing_enabled",
+        "empirical_status"
+      ],
+      "type": "object"
+    },
+    "item_kc_map.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "answer_field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "applicability_condition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "component_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "contract_version": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "mastery_type_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "other_kc_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "primary_kc_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "problem_type_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "routing_enabled": {
+          "const": false
+        },
+        "solution_evidence_ref": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "strategy_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "test_seed_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "problem_type_id",
+        "mastery_type_id",
+        "component_id",
+        "answer_field",
+        "primary_kc_ids",
+        "other_kc_ids",
+        "strategy_id",
+        "applicability_condition",
+        "solution_evidence_ref",
+        "test_seed_refs",
+        "contract_version",
+        "status",
+        "routing_enabled"
+      ],
+      "type": "object"
+    },
+    "kc_nodes.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "curriculum_scope": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "definition": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kc_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observable_behavior": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "rights_status": {
+          "const": "allowed"
+        },
+        "source_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kc_id",
+        "name",
+        "definition",
+        "observable_behavior",
+        "aliases",
+        "curriculum_scope",
+        "source_refs",
+        "rights_status",
+        "version",
+        "status"
+      ],
+      "type": "object"
+    },
+    "minimum_scope_disposition.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "component_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "disposition": {
+          "enum": [
+            "candidate_target",
+            "excluded_from_minimum_target"
+          ]
+        },
+        "field": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "problem_type_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "routing_enabled": {
+          "const": false
+        },
+        "section": {
+          "enum": [
+            "1-1",
+            "1-2"
+          ]
+        }
+      },
+      "required": [
+        "section",
+        "problem_type_id",
+        "component_id",
+        "field",
+        "disposition",
+        "reason",
+        "routing_enabled"
+      ],
+      "type": "object"
+    },
+    "source_manifest.json": {
+      "items": {
+        "additionalProperties": true,
+        "properties": {
+          "allowed_use": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "document_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locator": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "publication_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publisher": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "retrieved_at": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rights_evidence": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "rights_status": {
+            "enum": [
+              "allowed",
+              "reference_only",
+              "unknown",
+              "excluded"
+            ]
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              }
+            ]
+          },
+          "source_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "uri": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_id",
+          "publisher",
+          "uri",
+          "document_version",
+          "publication_date",
+          "retrieved_at",
+          "sha256",
+          "rights_status",
+          "allowed_use",
+          "rights_evidence",
+          "locator"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "standard_kc_map.jsonl": {
+      "additionalProperties": true,
+      "properties": {
+        "coverage_scope": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kc_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "mapping_reason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "standard_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "version": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "standard_id",
+        "kc_id",
+        "coverage_scope",
+        "mapping_reason",
+        "evidence_refs",
+        "version"
+      ],
+      "type": "object"
+    }
+  },
+  "note": "Per-file schema for candidate records. No promotion or runtime routing."
+}

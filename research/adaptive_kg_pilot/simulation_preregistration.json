@@ -1,0 +1,32 @@
+{
+  "policy_version": "synthetic-pilot-v0.1",
+  "status": "preregistered_simulation_only",
+  "graph_scope": "unlike-add and candidate single-objective diagnoses; never force a prerequisite",
+  "independent_event": {
+    "required": ["first_valid_submission", "completed", "no_hint", "not_interrupted", "server_grade_success", "unique_item_instance_and_submission", "single_observable_KC_or_target_outcome"],
+    "excluded": ["technical_error", "missing_part", "timeout_or_interruption", "duplicate", "repeated_submission", "hinted_response", "joint_unknown_attribution"],
+    "mixed_field": "one submission is one event; if fields do not isolate one objective, retain joint evidence; direct target result only updates target outcome not any strategy prerequisite",
+    "representation": "persist item_type, answer_format, and representation id; magnitude-symbol and magnitude-distance are distinct formats but same candidate KC"
+  },
+  "routing": {
+    "known_strategy_required_for_hard_edge": true,
+    "hard_edge_semantics": "algorithm-specific operations only, not empirically necessary prior learning",
+    "enforce_hard_remediation": false,
+    "max_consecutive_diagnostics": 3,
+    "max_session_items": 12,
+    "min_information_gain_bits": 0.02,
+    "tie_rule": "descending expected information gain, then deterministic item_type and unused seed",
+    "no_repeat": "distinct item instances; at most one diagnostic per KC+representation per episode",
+    "unknown": "return goal or offer pause; insufficient evidence remains unknown; no forced downgrade",
+    "max_session_items_and_min_IG_note": "explicit provisional workload/information thresholds for simulation sensitivity, not student-calibrated decision cutoffs"
+  },
+  "prior_grid": {
+    "L0": [0.2, 0.5, 0.8],
+    "S": [0.05, 0.1, 0.2],
+    "T": [0.05, 0.15, 0.3],
+    "G_numeric": [0.05, 0.2, 0.35],
+    "G_choice_2": [0.5, 0.55, 0.65],
+    "G_choice_3": [0.3333333333333333, 0.4, 0.5],
+    "note": "81 combinations per response format. Uniform guessing is a simulated baseline, not an empirical lower bound; misconceptions or choices can change true G. All parameters remain hypothetical."
+  }
+}

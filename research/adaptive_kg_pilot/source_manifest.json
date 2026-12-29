@@ -38,8 +38,8 @@
     "rights_status": "reference_only",
     "allowed_use": "比對能力指標名稱，未取得全文授權",
     "rights_evidence": "只引用入口，不匯入教材或圖譜",
-    "locator": "七年級數學",
-    "verification": "index verified; specific indicator contents pending"
+    "locator": "七年級：NC-7-3-1、2、3a（整數加減等）、NC-7-3-3b（乘除與混合）、NC-7-4-1、2（運算性質）、NC-7-5-1、2、3（數線、量值、距離）",
+    "verification": "2026-12-29 actual public HTML indicator listing read; associated material not downloaded or copied; individual sub-indicator definitions unverified, grouped codes only"
   },
   {
     "source_id": "mathb-original-math",
@@ -53,5 +53,19 @@
     "allowed_use": "自主數學定義與原創診斷例",
     "rights_evidence": "自撰公知數學概念及程式造例，未使用出版原題",
     "locator": "kc_nodes.jsonl / edge_candidates.jsonl"
+  },
+  {
+    "source_id": "moe-math-1070066476B",
+    "publisher": "教育部",
+    "uri": "https://edu.law.moe.gov.tw/Download.ashx?FileID=31051&id=GL001788&type=LAW",
+    "document_version": "107年6月版；107年7月26日臺教授國部字第1070066476B號令",
+    "publication_date": "2018-07-26",
+    "retrieved_at": "2026-12-29T02:56:34.994284+00:00",
+    "sha256": "a9fd74c24933b16e256fcbcfe77ccf24e687dc5c5795b45215859d3a1439ef21",
+    "rights_status": "reference_only",
+    "allowed_use": "僅記錄官方代碼與自主概念摘要；不複製領綱全文",
+    "rights_evidence": "教育部主管法規共用系統 GL001788；本試點不以來源公開等同全文授權",
+    "locator": "PDF第1頁版本、第12頁 n-IV-2、第38頁 N-7-3/4/5/6/8；法規 https://edu.law.moe.gov.tw/LawContent.aspx?id=GL001788",
+    "verification": "official attachment fetched; 82 pages; exact sha256 and relevant codes verified locally"
   }
 ]

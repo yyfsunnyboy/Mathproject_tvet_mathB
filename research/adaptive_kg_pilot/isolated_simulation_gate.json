@@ -1,0 +1,46 @@
+{
+  "gate_version": "isolated-synthetic-s5-s6-v0.1",
+  "graph_version": "jh1-integer-add-candidate-v0.3",
+  "state": "PASS_FOR_ISOLATED_SYNTHETIC_SIMULATION_ONLY",
+  "formal_routing_enabled": false,
+  "empirical_status": "unknown",
+  "review_receipts": [
+    {
+      "reviewer_role": "Independent mathematical/pedagogical reviewer",
+      "model": "Claude Code Sonnet (existing Pro quota; abstract original mathematical facts only)",
+      "sha256": "dc3c2b7cb8d781ea644b30bbbeb803a843cb7f3dcad66eb9e9aabc3bcad8955f",
+      "record_name": "sonnet_review.txt",
+      "scope": "descriptive content not actual implementation or student data"
+    },
+    {
+      "reviewer_role": "Independent mathematical/pedagogical reviewer",
+      "model": "Claude Code Sonnet (existing Pro quota; abstract original mathematical facts only)",
+      "sha256": "8489dedd94527c1f4e304b6bf2e339b08fb8d0b8ccba954a9dbf398cd5e199f7",
+      "record_name": "sonnet_recheck.txt",
+      "scope": "descriptive content not actual implementation or student data"
+    }
+  ],
+  "independent_review_outcome": "first pass found missing result-sign, number-line placement, remaining tokens count/sign; revised candidate, second pass conditionally cleared description for simulation only",
+  "conditions_verified": [
+    "no universal hard edge; all hard edges strategy-specific algorithm steps",
+    "unknown strategy never forces route",
+    "explicit event preregistration, format-specific synthetic G, information-gain tie/threshold, 3-question limit",
+    "six sign/order strata each 40 seeds; zero as distinct category; unique randomized choices",
+    "actual runtime checker 10240 assertions; structural 334 records, 5 fail-closed tests"
+  ],
+  "remaining": [
+    "actual BKT event logic; simulate constraints, joint evidence, dedup and unknown",
+    "actual browser integration and student UX",
+    "empirical validity, authentic learning gain, source rights for publisher materials, broader chapter KC coverage"
+  ],
+  "files": {
+    "candidate_structure_qa.json": "8e2795b204ec1cb4c95fb275acbf5d45ace6d7aab51a90b4c840380746e36b19",
+    "diagnostic_qa_report.json": "c4123a9c1c5f3ebf9b77cd6bf332f89a92826b64c477bb6e9e9d7ca6c513c496",
+    "runtime_checker_qa.json": "6d00722899de76e51432af39cf50d1b4adb00c4a57fd3944a86c38498d143172",
+    "minimum_target_coverage.json": "b49146099b6ef2a0b67437328151ea8a760c060d4b4031cf254e7e1e36a3504c",
+    "source_manifest.json": "75a19e84fc8dc4b986a1ba5b9f84b74453aade7d91cdc1c7bf229c722efd349c",
+    "graph_version_manifest.json": "19b916344607113c5f99470c936f4de2a473dd8f5976bb5a8ec6bc0b61586332",
+    "simulation_preregistration.json": "293094053884d8feee56c59b7d69371a6df9966b33c10b16569bcc6788c2d0d8"
+  },
+  "checked_at": "2026-12-29T03:03:28.769456+00:00"
+}

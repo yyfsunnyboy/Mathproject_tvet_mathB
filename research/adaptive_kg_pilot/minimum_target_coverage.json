@@ -1,0 +1,14 @@
+{
+  "operations_considered": 108,
+  "fields_considered": 215,
+  "operations_mapped": 7,
+  "canonical_masteries": 6,
+  "mapped_fields": 10,
+  "independent_arithmetic_field_checks": 800,
+  "result_sign_counts": {
+    "positive": 370,
+    "negative": 270,
+    "zero": 160
+  },
+  "limitations": "candidate mapping; no claim all 1-1/1-2 mastery covered. Original generators/checkers not modified. Mathematical oracle compares emitted answers, not student input grading."
+}
