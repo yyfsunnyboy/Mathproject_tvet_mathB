@@ -1,0 +1,92 @@
+[
+  {
+    "restart": true,
+    "viewport": [
+      390,
+      844
+    ],
+    "layout": {
+      "width": 390,
+      "scrollWidth": 390,
+      "ink": [
+        352,
+        280
+      ],
+      "submit": [
+        62.609375,
+        44
+      ],
+      "title": "自適應學習｜異號整數加法",
+      "question": "計算 18 + (-6)。",
+      "analyze": true
+    },
+    "submitted": true,
+    "diagnostic": true,
+    "offer": true,
+    "pause_resume": true,
+    "hint_exclusion": true,
+    "final_verification": true,
+    "scratchpad": true,
+    "regular_api_calls": 0
+  },
+  {
+    "restart": true,
+    "viewport": [
+      1024,
+      768
+    ],
+    "layout": {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "ink": [
+        985,
+        392
+      ],
+      "submit": [
+        62.609375,
+        44
+      ],
+      "title": "自適應學習｜異號整數加法",
+      "question": "計算 14 + (-8)。",
+      "analyze": true
+    },
+    "submitted": true,
+    "diagnostic": true,
+    "offer": true,
+    "pause_resume": true,
+    "hint_exclusion": true,
+    "final_verification": true,
+    "scratchpad": true,
+    "regular_api_calls": 0
+  },
+  {
+    "restart": true,
+    "viewport": [
+      1440,
+      900
+    ],
+    "layout": {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "ink": [
+        1401,
+        528
+      ],
+      "submit": [
+        62.609375,
+        44
+      ],
+      "title": "自適應學習｜異號整數加法",
+      "question": "計算 20 + (-11)。",
+      "analyze": true
+    },
+    "submitted": true,
+    "diagnostic": true,
+    "offer": true,
+    "pause_resume": true,
+    "hint_exclusion": true,
+    "final_verification": true,
+    "scratchpad": true,
+    "regular_api_calls": 0
+  }
+]

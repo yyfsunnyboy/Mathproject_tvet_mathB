@@ -5,8 +5,12 @@ never accept client-supplied KC, correctness, strategy or learning verification.
 from dataclasses import dataclass,field
 from pathlib import Path
 import json
-from diagnostic_items import build,check,TYPES,PREFIX
-from bkt_reference import Tracker,ItemSpec,Attempt,Parameters,rank_diagnostics
+if __package__:
+    from .diagnostic_items import build,check,TYPES,PREFIX
+    from .bkt_reference import Tracker,ItemSpec,Attempt,Parameters,rank_diagnostics
+else:
+    from diagnostic_items import build,check,TYPES,PREFIX
+    from bkt_reference import Tracker,ItemSpec,Attempt,Parameters,rank_diagnostics
 
 ROOT=Path(__file__).resolve().parent
 TARGET=PREFIX+"unlike-add"

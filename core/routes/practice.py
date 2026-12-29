@@ -48,6 +48,7 @@ from core.practice_question_store import (
     preview_question_text,
 )
 from core.practice_student_payload import student_question_payload
+from core import adaptive_pilot_runtime as _pilot
 from core.adaptive_engine import recommend_question, update_student_ability, apply_error_penalty, get_all_prerequisites
 from core.ai_analyzer import diagnose_error
 from core.irt_engine import update_node_competencies
@@ -1117,7 +1118,8 @@ def inject_chapter_self_practice_readiness():
         from core.junior_kangxuan_11_runtime import worksheet_scope
         return bool(worksheet_scope(volume, chapter, section)[1])
     return {"chapter_self_practice_ready": chapter_self_practice_ready,
-            "junior_section_self_practice_ready": junior_section_self_practice_ready}
+            "junior_section_self_practice_ready": junior_section_self_practice_ready,
+            "adaptive_pilot_enabled": _pilot.enabled}
 
 
 @practice_bp.get("/chapter-self-practice-image")
@@ -3758,11 +3760,33 @@ def practice_query_entry():
     return practice(skill_id)
 
 
+@practice_bp.get("/adaptive/kg-pilot")
+@login_required
+def adaptive_kg_pilot_entry():
+    scope=tuple(request.args.get(k,"") for k in ("curriculum","volume","chapter"))
+    if not _pilot.enabled(*scope):abort(404)
+    skill=db.session.get(SkillInfo,_pilot.SKILL)
+    binding=SkillCurriculum.query.filter_by(skill_id=_pilot.SKILL,curriculum=scope[0],volume=scope[1],chapter=scope[2]).first()
+    if not skill or not skill.is_active or not binding:abort(404)
+    _pilot.start()
+    return redirect(url_for("practice.practice",skill_id=_pilot.SKILL,adaptive_kg_pilot="1",nav_curriculum=scope[0],nav_volume=scope[1],nav_chapter=scope[2]))
+
+
+@practice_bp.post("/adaptive/kg-pilot/event")
+def adaptive_kg_pilot_event():
+    return _pilot.api()
+
+
 @practice_bp.route('/practice/<path:skill_id>')
 def practice(skill_id):
     # Phase 6C-1R: URL-decode path segment (Flask may or may not decode it
     # depending on the URL_MAP_STRICT_SLASHES setting; be explicit).
     skill_id = _url_unquote(skill_id)
+    adaptive_kg_pilot = request.args.get("adaptive_kg_pilot") == "1"
+    pilot_token = None
+    if adaptive_kg_pilot:
+        if skill_id != _pilot.SKILL or any(request.args.get(k) for k in ("mistake_id","chapter_review","component_id","review_stage")):abort(404)
+        pilot_token = _pilot.token()
     """?脣?孵???賜?蝺渡??"""
     try:
         from core.skill_card_mastery import is_known_empty_shell_skill
@@ -3982,6 +4006,7 @@ def practice(skill_id):
                 "url": url_for("practice.practice", skill_id=skill_id, component_id=f"src_{sid}"),
             })
     return render_template('index.html',
+                           adaptive_kg_pilot=adaptive_kg_pilot,pilot_token=pilot_token,
                            elective_a1_u02_self_study_urls=elective_a1_u02_self_study_urls,
                            elective_a1_u06_self_study_urls=elective_a1_u06_self_study_urls,
                            elective_a2_u04_self_study_urls=elective_a2_u04_self_study_urls,
