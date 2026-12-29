@@ -1445,6 +1445,37 @@ def _u10_linear_system_fields(out: dict[str, Any], source: dict[str, Any]) -> No
         out.pop("choices_display", None)
 
 
+
+def _junior_given_number_classification(source):
+    """Presentation only: extract all visible givens from the fixed src06 grammar.
+    Never select a correct answer or touch the promoted generator bundle.
+    """
+    if source.get("problem_type_id")!="junior_kx_11_src06":
+        return None
+    from fractions import Fraction
+    stem=str(source.get("question_text") or source.get("question") or "")
+    start,sep,_=stem.partition(" \u9078\u51fa\u8ca0\u6578")
+    if not sep or not start.startswith("\u5f9e "):
+        return None
+    labels=start[2:].split("\u3001")
+    if len(labels)!=7:
+        return None
+    result=[]
+    for label in labels:
+        label=label.strip()
+        token=label.replace("\u2212","-")
+        mixed=re.fullmatch(r"([+-]?\d+)\\\(\\frac\{(\d+)\}\{(\d+)\}\\\)",token)
+        try:
+            if mixed:
+                whole,num,den=mixed.groups()
+                f=(Fraction(abs(int(whole)))+Fraction(int(num),int(den)))*(-1 if whole.startswith("-") else 1)
+            else:
+                f=Fraction(token)
+        except (ValueError,ZeroDivisionError):
+            return None
+        result.append({"value":str(f),"label":label})
+    return result if len({x["value"] for x in result})==7 else None
+
 def student_question_payload(
     payload: dict[str, Any], *, keyboard_source: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
@@ -1572,4 +1603,7 @@ def student_question_payload(
     for key in identity:
         if key not in out:
             adapted.pop(key, None)
+    options=_junior_given_number_classification(source)
+    if options:
+        adapted["ui_contract"]=dict(adapted.get("ui_contract") or {},classification_options=options)
     return adapted

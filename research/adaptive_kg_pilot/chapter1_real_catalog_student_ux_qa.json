@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "counts": {
+    "active_skill": 14,
+    "approved_runtime_variant": 207
+  },
+  "missing": [],
+  "scope": "real home source bindings and hash-verified receipts, SQLite read-only connection, no student rows",
+  "registry_sha": "e92d8dc4166034826181911cd502e2b18b14dcd55613f7e0b559edaaa5f2d29c"
+}

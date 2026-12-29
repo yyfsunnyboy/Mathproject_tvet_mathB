@@ -143,6 +143,26 @@ def ordinary_entry():
 def _restore(e,row,g,slots,loader):
     blob=dict(e["state"],book=json.loads(row.book_json))
     return ChapterSession.restore(g,set(slots),blob,loader)
+def tutor_question(uid,mode,token):
+    """Bind AI tutoring to the owner's exact adaptive question, never old normal practice."""
+    if not enabled() or mode not in ("chapter","ordinary"):abort(404)
+    with LOCK:
+        row=_row();actual,runs,e=_read(mode,row)
+        if not compare_digest(actual,token or ""):abort(403)
+        g,slots,loader=_bound_catalog()
+        try:
+            s=_restore(e,row,g,slots,loader)
+            if s.current:
+                if s.paused or s.current["question_uid"]!=uid:abort(409)
+                s.assisted=True
+                e["state"]=s.dump();_commit(row,s.book.export(),runs)
+                return dict(s.current)
+            if not s.last_result or s.last_result.get("question_uid")!=uid or not s.choice:abort(409)
+            i=g.items[s.choice.operation]
+            q=loader(i,s.current_seed);s._validate(i,q)
+            return dict(q,skill_id=i.skill,question_uid=uid)
+        except (ValueError,KeyError,TypeError,LookupError):abort(409)
+
 def event():
     if not enabled():abort(404)
     mode=request.args.get("mode","")
@@ -157,7 +177,7 @@ def event():
             action=data.get("action")
             if action=="next":out=s.next()
             elif action=="submit":out=s.submit(data.get("question_uid"),data.get("request_id"),data.get("answer"))
-            elif action=="hint":out={"message":s.hint(data.get("question_uid"))}
+            elif action=="hint":out={"message":s.hint(data.get("question_uid")),"adaptive_progress":s.progress()}
             elif action=="offer":out=s.choose(data.get("accept"))
             elif action=="pause":s.pause();out=s._status()
             elif action=="resume":s.resume();out=s._status()
@@ -167,6 +187,12 @@ def event():
             current_app.logger.warning("[adaptive chapter1] invalid or expired state",exc_info=True)
             abort(409)
         e["state"]=s.dump();_commit(row,s.book.export(),runs)
+        out=dict(out)
+        if out.get("adaptive_progress"):
+            progress=dict(out["adaptive_progress"])
+            skill=db.session.get(SkillInfo,progress["original_skill"]) if progress.get("original_skill") else None
+            progress["original_skill_name"]=skill.skill_ch_name if skill else ""
+            out["adaptive_progress"]=progress
         if out.get("adaptive_state"):out["return_url"]=e["return_url"]
         return _response(**out)
 def return_question(skill):

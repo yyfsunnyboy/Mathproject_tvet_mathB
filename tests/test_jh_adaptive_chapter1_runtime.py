@@ -254,3 +254,31 @@ def test_release_registry_line_endings_and_tamper(tmp_path,monkeypatch):
     assert rt.release_ready()
     reg.write_bytes(b'{"modified":1}\n')
     assert not rt.release_ready()
+
+def test_adaptive_tutor_uses_own_question_and_marks_help(chapter_student,monkeypatch):
+    from core.routes import analysis
+    from models import db,AdaptiveChapter1State
+    app,c,g,slots=chapter_student
+    calls=[]
+    def fake(prompt,**kw):
+        calls.append((prompt,kw))
+        return {"reply":"\u5148\u5c07\u6578\u5b57\u7684\u6b63\u8ca0\u7b26\u865f\u78ba\u8a8d\u4e00\u6b21\u3002","follow_up_prompts":[]}
+    monkeypatch.setattr(analysis,"get_chat_response",fake)
+    assert c.get("/adaptive/chapter1",query_string=SCOPE,follow_redirects=True).status_code==200
+    with c.session_transaction() as sess:token=sess["chapter1_chapter_token"];uid=int(sess["_user_id"])
+    h={"X-Adaptive-Pilot":token,"X-Adaptive-Mode":"chapter"}
+    q=c.post("/adaptive/chapter1/event?mode=chapter",json={"action":"next"},headers=h).json
+    body={"question_uid":q["question_uid"],"question":"\u6211\u8a72\u600e\u9ebc\u958b\u59cb\uff1f","question_text":"FORGED_UNTRUSTED"}
+    assert c.post("/chat_ai",json=body).status_code in (403,404)
+    assert c.post("/chat_ai",json={**body,"question_uid":"ch1-forged"},headers=h).status_code==409
+    r=c.post("/chat_ai",json=body,headers=h)
+    assert r.status_code==200 and r.json.get("reply"),r.get_data(as_text=True)[:400]
+    assert calls and "FORGED_UNTRUSTED" not in str(calls)
+    assert any(q["question_text"] in prompt or q["question_text"] in str(kw.get("question_context","")) for prompt,kw in calls)
+    with app.app_context():
+        row=db.session.get(AdaptiveChapter1State,uid)
+        run=json.loads(row.runs_json)["chapter"]
+        assert run["state"]["assisted"] is True
+        a=_answer(g,run)
+    r=c.post("/adaptive/chapter1/event?mode=chapter",json={"action":"submit","question_uid":q["question_uid"],"request_id":"tutor-help-test","answer":a},headers=h)
+    assert r.status_code==200 and r.json["correct"] and r.json["evidence"]=="not_independent"
