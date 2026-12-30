@@ -233,3 +233,34 @@ def test_number_line_mixed_number_equivalence_regression():
     assert result["failed_parts"] == ["part_2"]
     assert not grade("1 3/2", "-1 4/5")["is_correct"]
     assert not grade("1.67", "-1.8")["is_correct"]
+
+
+def test_number_line_mathlive_mixed_fraction_submit_regression():
+    """Exercise actual JS serialization before the authoritative multipart checker."""
+    import json, shutil, subprocess
+    from fractions import Fraction
+    from core.domain.promoted.junior_kangxuan_11_numbers.domain import generate
+    node=shutil.which("node")
+    assert node, "Node required for production MathLive conversion QA"
+    def latex(value, compact=False):
+        v=Fraction(value);n,d=divmod(abs(v.numerator),v.denominator)
+        sign="-" if v<0 else ""
+        if not d:return sign+str(n)
+        if compact and d<10 and v.denominator<10:
+            return sign+(str(n) if n else "")+r"\frac"+str(d)+str(v.denominator)
+        return sign+(str(n) if n else "")+r"\frac{"+str(d)+"}{"+str(v.denominator)+"}"
+    questions=[generate(10,seed) for seed in range(100)]
+    q_report=next(q for q in questions if q["correct_answer"]=={"part_1":"5/3","part_2":"-7/5"})
+    answers=[q["correct_answer"] for q in questions]
+    samples=[latex(v,compact) for a in answers for v in a.values() for compact in (False,True)]
+    negatives=[r"1\frac{3}{2}",r"-1\frac{4}{3}",r"1\frac{2}{0}",r"1\frac{1}{3}",r"-1\frac{3}{5}"]
+    checks=[r"\frac{12}{3}",r"2*\frac{1}{3}",r"1,2\frac{1}{3}",r"-1\enspace\frac25",r"1\,\frac{2}{3}"]
+    script=r"const k=require('./static/js/mathlive_input.js');const args=JSON.parse(process.argv[1]);console.log(JSON.stringify(args.map(k.mathliveLatexToPlain)));"
+    normalized=json.loads(subprocess.check_output([node,"-e",script,json.dumps(samples+negatives+checks)],encoding="utf8"))
+    for idx,q in enumerate(questions):
+        for offset in (0,1):
+            f,g=normalized[idx*4+offset],normalized[idx*4+2+offset]
+            assert check_multi_part_answer({"part_1":f,"part_2":g},q["correct_answer"],answer_contract=q["answer_contract"])["is_correct"],(idx,f,g)
+    for bad in normalized[len(samples):len(samples)+len(negatives)]:
+        assert not check_multi_part_answer({"part_1":bad,"part_2":"-7/5"},q_report["correct_answer"],answer_contract=q_report["answer_contract"])["is_correct"]
+    assert normalized[-5:] == ["12/3","2*1/3","1,2 1/3","-1 2/5","1 2/3"]

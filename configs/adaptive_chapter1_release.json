@@ -18,7 +18,7 @@
     "core/adaptive_navigation.py": "947f8fe594909b22be3295c5e2df2f4b2b3db2b254a909a21efea69f3de39f35",
     "core/routes/practice.py": "11171a1add5cea4809cfb4c88022da70a1a0ab16cfffe79db11be7d452de3290",
     "templates/dashboard.html": "045bc2af00f973859a0bfb0033b6b42a4345d61501118905d0bcb1b0ed36ff4c",
-    "templates/index.html": "4e2f9a5fe97a56f36a83c86be72408275ca9c8b992c34c80ae2bda3d64a39973",
+    "templates/index.html": "b59e9a668132860bd7a1196119f61660e52251a71ffea36a786297c25e210d75",
     "research/adaptive_kg_pilot/chapter1_policy.py": "0fbb7911068f892eeb18529efaafef576393b1cd7edfe4e72f0bc07b4a5cdc7d",
     "research/adaptive_kg_pilot/chapter1_grade.py": "e309d60620d74b15a9115394300c9aff80bd36204c53a882d20b7c460836d0c0",
     "research/adaptive_kg_pilot/chapter1_session.py": "bf1facc81477c6613a0aee1202f13694f939f3d8e385f4d70be7c4a58cfc58d6",

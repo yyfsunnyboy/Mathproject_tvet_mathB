@@ -94,6 +94,18 @@
                         const num = mathliveLatexToPlain(numGrp.content).trim();
                         const den = mathliveLatexToPlain(denGrp.content).trim();
                         if (isSimpleNumber(num) && isPositiveNumber(den)) {
+                            // A whole number followed immediately by a TeX fraction
+                            // is a mixed number in a scalar/list answer. Preserve
+                            // the boundary through whitespace cleanup: 1\\frac23
+                            // must become "1 2/3", never "12/3". Do not add a space
+                            // inside algebraic products or explicit operators.
+                            const before = str.slice(0, i);
+                            const after = str.slice(denGrp.end);
+                            const mixedWhole = /(?:^|[,，;；([\uE001])\s*[+\-−－＋]?\s*\d+\s*$/.test(before);
+                            const mixedEnd = /^\s*(?:$|[,，;；)\]\uE002])/.test(after);
+                            if (mixedWhole && mixedEnd && /^\d+$/.test(num) && /^\d+$/.test(den)) {
+                                out += EXPLICIT_SPACE;
+                            }
                             out += `${num}/${den}`;
                         } else {
                             out += `(${num})/(${den})`;
