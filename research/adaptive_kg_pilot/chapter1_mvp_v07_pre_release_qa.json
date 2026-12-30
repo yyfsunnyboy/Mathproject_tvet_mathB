@@ -1,0 +1,21 @@
+{
+  "status": "PASS_pre_release_focused",
+  "scope": "junior_high/grade7/semester1/chapter1 only",
+  "user_approval": "2026-12-30 08:08:08 Asia/Taipei approved formal release for review",
+  "code": "0fdccdc8",
+  "focused_tests": 25,
+  "additional_browser_regressions": 5,
+  "production_pin_dependent_tests": "2 PASS after pin update (isolated admin/student entry and existing-session browser)",
+  "actual_source_catalog": {
+    "skills": 14,
+    "verified_operations": 207,
+    "missing": 0,
+    "db_mode": "read_only",
+    "student_rows_read": false
+  },
+  "generator_registry_unchanged": true,
+  "scope_graph_unchanged": true,
+  "research_v0_5_unchanged": "FAIL 133 PASS / 5 FAIL / 21 unconfirmed; observational, not learning efficacy",
+  "cross_curriculum_real_mapping": "not implemented",
+  "total_focused_tests_passed": 32
+}
