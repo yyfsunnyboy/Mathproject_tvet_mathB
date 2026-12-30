@@ -94,24 +94,14 @@ def test_ordinary_entry_and_return(chapter_student):
     assert c.post("/adaptive/chapter1/ordinary",json={"question_uid":qid}).status_code==403
     r=c.post("/adaptive/chapter1/ordinary",json={"question_uid":qid},headers={"X-Adaptive-Navigation":nonce})
     assert r.status_code==200,r.get_data(as_text=True)
-    assert c.get(r.json["url"]).status_code==200
-    with c.session_transaction() as sess:token=sess["chapter1_ordinary_token"]
-    def call(**body):return c.post("/adaptive/chapter1/event?mode=ordinary",json=body,headers={"X-Adaptive-Pilot":token})
-    d=call(action="next")
-    assert d.status_code==200
-    if d.json.get("question_uid"):
-        ret=call(action="return")
-        assert ret.status_code==200
-        d=call(action="next")
-    assert d.json["adaptive_state"]=="ordinary_return"
-    back=d.json["return_url"];assert original["component_id"] in back
-    assert c.get(back).status_code==200
-    q2=c.get("/get_next_question",query_string={"skill":SKILL,"component_id":original["component_id"],"chapter1_return":"1"})
-    assert q2.status_code==200,q2.get_data(as_text=True)
-    assert q2.json["problem_type_id"]==original["problem_type_id"] and q2.json["question_uid"]!=qid
+    assert r.json["url"] is None and r.json["start_point"]["gap_kind"]=="unjudged"
     with app.app_context():
         row=db.session.get(AdaptiveChapter1State,uid)
-        assert "ordinary" in json.loads(row.runs_json)
+        assert row is None or "ordinary" not in json.loads(row.runs_json)
+    # Ordinary practice stays open; no detour was started.
+    next_q=c.get("/get_next_question",query_string={"skill":SKILL,"mode":"type_rotation"})
+    assert next_q.status_code==200 and next_q.json["question_uid"]
+
 
 def test_chapter_flag_disabled(chapter_student,monkeypatch):
     app,c,_,_=chapter_student
@@ -220,7 +210,7 @@ def test_production_admin_and_student_entry(chapter_student,monkeypatch):
         current=get_current()
     r=admin.post("/adaptive/chapter1/ordinary",json={"question_uid":current["question_uid"]},headers={"X-Adaptive-Navigation":nonce})
     assert r.status_code==200
-    assert admin.get(r.json["url"]).status_code==200
+    assert r.json["url"] is None and r.json["start_point"]["gap_kind"]=="unjudged"
     for c in (browser(users["teacher"]),browser(users["student"])):
         assert "data-adaptive-chapter1-entry" not in dashboard(c).get_data(as_text=True)
         assert c.get("/adaptive/chapter1",query_string=SCOPE).status_code==404

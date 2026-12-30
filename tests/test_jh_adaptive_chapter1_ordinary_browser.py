@@ -1,4 +1,4 @@
-"""Actual ordinary practice wrong answer → opt-in diagnosis → return original."""
+"""Actual ordinary wrong answers with prior specific weak evidence → optional remediation → return."""
 import json,threading
 from urllib.parse import quote
 from werkzeug.serving import make_server
@@ -10,6 +10,8 @@ from core.gencode.registered_operation_dispatch import dispatch_registered_opera
 def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypatch):
     from models import db,AdaptiveChapter1State
     from core import junior_kangxuan_11_runtime as runtime
+    from core.adaptive_chapter_runtime import _version
+    from research.adaptive_kg_pilot.chapter1_policy import EvidenceBook,P
     app,c,g,slots=chapter_student
     allowed={"junior_kx_12_src07","junior_kx_11_src04","junior_kx_11_src05","junior_kx_wb_1up_11_b01"}
     monkeypatch.setattr(runtime,"card_catalog",lambda skill:{k:v for k,v in slots.get(skill,{}).items() if v["operation"] in allowed})
@@ -32,6 +34,18 @@ def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypat
             with app.app_context():
                 row=db.session.get(AdaptiveChapter1State,uid)
                 if row:db.session.delete(row);db.session.commit()
+                # Previous independent wrong observations on two genuine prerequisite
+                # operations, not errors on the target skill.
+                book=EvidenceBook()
+                for n in range(6):
+                    op=("junior_kx_11_src04","junior_kx_11_src05")[n%2]
+                    book.record(event_id=f"prior-{n}",signature=f"prior-{n}",operation=op,
+                        focus=P+"signed-context",fmt="numeric",stratum="integer",verdict=False,
+                        independent=True,complete=True,attribution="direct")
+                assert book.status(P+"signed-context","integer")=="candidate_weak"
+                db.session.add(AdaptiveChapter1State(user_id=uid,graph_version=_version(),
+                    book_json=json.dumps(book.export()),runs_json="{}"))
+                db.session.commit()
             b=Browser(tmp_path/f"ordinary-ch1-{w}")
             try:
                 b.call("Emulation.setDeviceMetricsOverride",width=w,height=h,deviceScaleFactor=1,mobile=mobile)
@@ -61,17 +75,9 @@ def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypat
                     print("ORD_NAV_STATE",b.js("({href:location.href,processing:typeof isProcessing!=='undefined'?isProcessing:null,caption:document.querySelector('#nav-caption')?.textContent,stem:document.querySelector('#question-text')?.textContent,mode:typeof CHAPTER1_MODE!=='undefined'?CHAPTER1_MODE:null})"))
                     raise
                 assert b.js("document.querySelectorAll('[data-adaptive-pilot-header] a').length===1")
-                for n in range(3):
-                    st=state();a=canonical(st);wrong={k:str(-int(v)) for k,v in a.items()}
-                    fill(b,wrong)
-                    wait(lambda:state().get("current_uid") is None and b.js("!!document.querySelector('#chapter1-wrong-actions')"))
-                    assert b.js("document.querySelector('#chapter1-wrong-actions').getClientRects().length>0 && document.querySelector('#next-question-btn').hidden")
-                    if n<2:
-                        b.click("#chapter1-wrong-continue")
-                        wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
-                wait(lambda:b.js("!!document.querySelector('#chapter1-wrong-help-yes')"))
-                b.click("#chapter1-wrong-help-yes")
-                wait(lambda:state().get("current_uid") is not None and b.js("!!currentQuestion?.question_uid&&!isLoadingQuestion"))
+                assert state()["phase"]=="remediation"
+                assert state()["weak"]==P+"signed-context"
+                assert state()["diag_attempts"]==[]
                 assert b.js("document.querySelector('#chapter1-progress').textContent.includes('0/2')")
                 assert b.js("!document.querySelector('#pilot-hint')")
                 assert b.js("document.querySelector('.chat-area').getClientRects().length>0 && !document.querySelector('#chat-input').disabled")

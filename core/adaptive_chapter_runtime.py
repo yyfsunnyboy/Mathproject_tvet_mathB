@@ -102,7 +102,7 @@ def token_for_page(mode):
     if not enabled():abort(404)
     token,_,e=_read(mode,_row())
     return token,e.get("return_url")
-def _start(mode,current=None):
+def _start(mode,current=None,known_weak=None):
     if not enabled():abort(404)
     with LOCK:
         g,slots,loader=_bound_catalog()
@@ -126,6 +126,10 @@ def _start(mode,current=None):
             else:op=None
             state=ChapterSession(g,set(slots),book,mode,op,loader)
             if current:
+                if known_weak is None:return None
+                # The accepted offer is for one previously observed weak KC.
+                # Do not launch an exploratory diagnostic or guess a route.
+                state.weak=known_weak;state.phase="remediation"
                 state.seen.add(fingerprint(current))
                 e=dict(state=state.dump(),return_op=op,return_stage=current.get("practice_stage"),
                        return_mastery=current.get("mastery_problem_type_id"),return_signature=fingerprint(current),return_consumed=False,
@@ -144,8 +148,20 @@ def ordinary_entry():
     if not nonce or not compare_digest(nonce,request.headers.get("X-Adaptive-Navigation","")):abort(403)
     data=request.get_json(silent=True) or {};q=get_current() or {}
     if not isinstance(data,dict) or not q or data.get("question_uid")!=q.get("question_uid"):abort(409)
-    url=_start("ordinary",q)
-    if url is None: # no verified slot for this question: stay on the current Skill as the start point
+    offer=session.pop("chapter1_nav_offer",None)
+    g,slots,_=_bound_catalog()
+    item=g.items.get(q.get("problem_type_id"))
+    if not item or item.operation not in slots:
+        return _response(url=None,start_point=dict(here=True,gap_kind="target_not_mapped",judged=False,mastery_claim=False))
+    if not offer or offer.get("uid")!=q.get("question_uid"):
+        return _response(url=None,start_point=dict(here=True,gap_kind="unjudged",judged=False,mastery_claim=False))
+    row=_row()
+    book=EvidenceBook.restore(json.loads(row.book_json)) if row else EvidenceBook()
+    known=_known_weak_prerequisite(g,item,set(offer["shared"]),book,slots)
+    if not known or known!=offer.get("kc"):
+        return _response(url=None,start_point=dict(here=True,gap_kind="unjudged",judged=False,mastery_claim=False))
+    url=_start("ordinary",q,known_weak=known)
+    if url is None:
         return _response(url=None,start_point=dict(here=True,gap_kind="target_not_mapped",judged=False,mastery_claim=False))
     return _response(url=url)
 def _restore(e,row,g,slots,loader):
@@ -223,13 +239,29 @@ def return_question(skill):
         _commit(row,json.loads(row.book_json),runs)
         return q
 
-def ordinary_navigation_offer(graph,item,current,verdict,*,independent,complete):
+def _known_weak_prerequisite(graph,item,shared,book,available):
+    from research.adaptive_kg_pilot.chapter1_session import actual_stratum
+    # Require previous independently attributable evidence for one relevant
+    # prerequisite. A graph relation or three wrong target answers alone is
+    # not evidence that a particular prerequisite is actually weak.
+    if len(shared)!=1 or item.unique_goal_kc() not in shared or book is None:return None
+    stratum=actual_stratum(item,next(iter(shared)))
+    weak=[]
+    for k in graph.candidates(shared):
+        if book.status(k,stratum)!="candidate_weak":continue
+        if any(i.operation in available and i.operation!=item.operation
+               and actual_stratum(i,k)==stratum for i in graph.direct.get(k,())):
+            weak.append(k)
+    return weak[0] if len(weak)==1 else None
+
+def ordinary_navigation_offer(graph,item,current,verdict,*,independent,complete,book=None):
     """A small session-local UX trigger; never a mastery or prerequisite diagnosis."""
     if not complete or type(verdict.get("correct")) is not bool:
         return None
     if any(verdict.get(k) for k in ("system_error","invalid_input","state_lost","stale_question","duplicate_submission")):
         return None
     key="chapter1_nav_recent"
+    session.pop("chapter1_nav_offer",None)
     if verdict["correct"]:
         session.pop(key,None)
         return None
@@ -250,19 +282,13 @@ def ordinary_navigation_offer(graph,item,current,verdict,*,independent,complete)
     if len(recent)<3:return None
     # Reset on an offer to avoid repeated pop-ups when the student declines.
     session.pop(key,None)
-    candidates=graph.candidates(shared)
+    if book is None or len(shared)!=1:return None
     _,available,_=_bound_catalog()
-    usable={k for k in candidates if any(i.operation in available and i.operation!=item.operation for i in graph.direct.get(k,()))}
-    if not usable:
-        return dict(kind="start_here",question_uid=uid)
-    # Shared KC is a signal, not a diagnosis of a particular prerequisite.
-    if len(shared)==1:
-        focus=graph.nodes[next(iter(shared))]["name"]
-    else:
-        skill=db.session.get(SkillInfo,item.skill)
-        focus=skill.skill_ch_name if skill else "目前的技能"
-    return dict(kind="diagnose",question_uid=uid,focus=focus,
-                candidate=graph.nodes[next(iter(usable))]["name"] if len(usable)==1 else None)
+    known=_known_weak_prerequisite(graph,item,shared,book,available)
+    if not known:return None # insufficient evidence, remain in the original skill
+    session["chapter1_nav_offer"]=dict(uid=uid,kc=known,shared=sorted(shared))
+    return dict(kind="remediate",question_uid=uid,focus=graph.nodes[next(iter(shared))]["name"],
+                candidate=graph.nodes[known]["name"])
 
 def record_ordinary_observation(current,answer,verdict,*,assisted,handwriting):
     """Add independent ordinary-practice evidence only after normal commit.
@@ -279,11 +305,11 @@ def record_ordinary_observation(current,answer,verdict,*,assisted,handwriting):
     if not uid or verdict.get("duplicate_submission") or verdict.get("status","") not in ("","correct","incorrect") or type(verdict.get("correct")) is not bool:return
     a=answer_complete(current,answer)
     if a is None:return
-    offer=ordinary_navigation_offer(g,item,current,verdict,independent=not (assisted or handwriting),complete=True)
     with LOCK:
         row=_row()
+        book=EvidenceBook.restore(json.loads(row.book_json)) if row else None
+        offer=ordinary_navigation_offer(g,item,current,verdict,independent=not (assisted or handwriting),complete=True,book=book)
         if not row:return offer
-        book=EvidenceBook.restore(json.loads(row.book_json))
         # No client-provided KC or result. Multi-KC regular question has no
         # preselected independently attributable field, so retain joint only.
         from research.adaptive_kg_pilot.chapter1_policy import Choice

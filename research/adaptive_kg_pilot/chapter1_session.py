@@ -194,6 +194,10 @@ class ChapterSession:
         if self.phase=="remediation":
             k=self.weak
             options=[i for i in self.graph.direct[k] if i.operation in self.available]
+            if self.mode=="ordinary" and self.target in self.graph.items:
+                target=self.graph.items[self.target]
+                stratum=actual_stratum(target,target.unique_goal_kc())
+                options=[i for i in options if actual_stratum(i,k)==stratum]
             if not options:self.phase="return";return self.next()
             i=min(options,key=lambda i:(i.operation in {x[0] for x in self.diag_attempts},len(i.fields),i.operation))
             return self._issue(Choice(i.operation,k,"fresh practice with existing AI tutor available","remediation",i.direct_fields(k))) or self._status()

@@ -3,16 +3,20 @@
   "scope": "ordinary practice navigation trigger only",
   "status": "isolated_pass",
   "tests": {
-    "focused_test_cases": 3,
+    "focused_test_cases": 8,
     "browser_viewports": [
       390,
       1024,
       1440
     ],
-    "independent_wrong_trigger": "3 distinct same-skill overlapping-KC graded errors; no mastery claim",
+    "independent_wrong_trigger": "3 distinct same-skill shared-single-KC valid errors plus previously established weak evidence and usable matching-stratum prerequisite; unknown stays original",
     "normal_route_return": true,
     "duplicate_incomplete_technical_assisted_excluded": true,
-    "unavailable_prerequisite_start_here": true
+    "unavailable_prerequisite_start_here": true,
+    "unknown_invites_diagnosis": false,
+    "known_weak_starts_direct_remediation": true,
+    "unauthorized_or_missing_claim_no_detour": true,
+    "production_entry_and_manifest_guard": true
   },
   "unchanged": [
     "registered generators",
@@ -26,7 +30,9 @@
   ],
   "previous_207_catalog_check_reused": true,
   "test_files": {
-    "tests/test_jh_adaptive_chapter1_navigation_offer.py": "f6440b1c5803228e38fb98370486b0f3a1d6a38c166ac62b1859f76b5f02a968",
-    "tests/test_jh_adaptive_chapter1_ordinary_browser.py": "732f0a53d989d5c53be8a7d3bfe0d2e3a7b40c793f4979fab063da4fcac72d8a"
+    "tests/test_jh_adaptive_chapter1_navigation_offer.py": "19d82411115b01627bf1c0485405ee5b9f3e00617c22de550205b0f6484ebaba",
+    "tests/test_jh_adaptive_chapter1_ordinary_browser.py": "8b0e15e388dd6b71ba9c690e2c60206c0ebb947f760c52ce304663b44e648737",
+    "tests/test_jh_adaptive_chapter1_runtime.py": "2d9aff857a96bce666fe266aaa1970dbb7c4fbf9f7aee99f8f853e313ca9ee91",
+    "tests/test_jh_adaptive_chapter1_start_point.py": "f8ff983697c8edd73135b340486b65d617b948f53f5eee7a64c54d3ed72d7d5d"
   }
 }

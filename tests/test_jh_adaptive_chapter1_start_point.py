@@ -135,31 +135,23 @@ def test_ordinary_entry_without_verified_slot_starts_here_not_error(chapter_stud
         row=db.session.get(AdaptiveChapter1State,uid)
         assert row is None or "ordinary" not in json.loads(row.runs_json)  # nothing half-created
     assert c.post("/adaptive/chapter1/ordinary",json=body).status_code==403  # guard unchanged
-    slots[i.skill][i.component]=saved  # once the item exists, the same question can navigate
+    slots[i.skill][i.component]=saved  # merely restoring a slot does not identify a weakness
     r=c.post("/adaptive/chapter1/ordinary",json=body,headers=hdr)
-    assert r.status_code==200 and r.json["url"]
+    assert r.status_code==200 and r.json["url"] is None and r.json["start_point"]["gap_kind"]=="unjudged"
 
 def test_ordinary_http_flow_no_usable_prerequisite_start_here_and_return(chapter_student,monkeypatch):
     from models import AdaptiveChapter1State,db
     app,c,g,slots=chapter_student
-    monkeypatch.setattr(ChapterPlanner,"diagnosis",lambda self,target,**kw:(None,"no_suitable_reuse_unknown"))
+    def no_diagnosis(*args,**kwargs):
+        pytest.fail("ordinary practice must not start an exploratory diagnosis")
+    monkeypatch.setattr(ChapterPlanner,"diagnosis",no_diagnosis)
     original,nonce,uid=_open_original(c,g)
     r=c.post("/adaptive/chapter1/ordinary",json={"question_uid":original["question_uid"]},headers={"X-Adaptive-Navigation":nonce})
-    assert r.status_code==200 and c.get(r.json["url"]).status_code==200
-    with c.session_transaction() as sess:token=sess["chapter1_ordinary_token"]
-    d=c.post("/adaptive/chapter1/event?mode=ordinary",json={"action":"next"},headers={"X-Adaptive-Pilot":token})
-    assert d.status_code==200,d.get_data(as_text=True)[:300]
-    assert d.json["adaptive_state"]=="ordinary_return"
-    assert d.json["start_point"]["here"] is True and d.json["start_point"]["gap_kind"]=="no_usable_item"
-    assert original["component_id"] in d.json["return_url"] and not {"answer","guidance","hint"}&set(d.json)
-    assert d.json["adaptive_progress"]["start_here"] is True and d.json["adaptive_progress"]["original_skill"]
+    assert r.status_code==200 and r.json["url"] is None and r.json["start_point"]["gap_kind"]=="unjudged"
     with app.app_context():
-        gaps=json.loads(db.session.get(AdaptiveChapter1State,uid).runs_json)["ordinary"]["state"]["gaps"]
-        assert [x["kind"] for x in gaps]==["no_usable_item"]
-        assert "answer" not in json.dumps(gaps)
-    assert c.get(d.json["return_url"]).status_code==200
-    q2=c.get("/get_next_question",query_string={"skill":SKILL,"component_id":original["component_id"],"chapter1_return":"1"})
-    assert q2.status_code==200 and q2.json["problem_type_id"]==original["problem_type_id"] and q2.json["question_uid"]!=original["question_uid"]
+        row=db.session.get(AdaptiveChapter1State,uid)
+        assert row is None or "ordinary" not in json.loads(row.runs_json)
+
 
 def test_chapter_start_survives_missing_questions_and_availability_change(chapter_student,monkeypatch):
     from core import adaptive_chapter_runtime as rt

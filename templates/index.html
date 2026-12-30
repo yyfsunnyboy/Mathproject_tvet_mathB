@@ -9605,12 +9605,11 @@ span[style*="粗細"],
                 document.getElementById('nav-help').style.display='';
                 return;
             }
-            if(offer.kind!=='diagnose')return;
+            if(offer.kind!=='remediate'||!offer.candidate)return;
             const modal=document.getElementById('chapter1NavOffer');
             if(!modal)return;
             const focus=offer.focus||'目前的技能';
-            const detail=offer.candidate?'可能與「'+offer.candidate+'」有關，':'';
-            document.getElementById('chapter1NavMessage').textContent='系統發現你在「'+focus+'」的題目遇到一些困難。'+detail+'要不要先確認相關觀念，再回來練習？';
+            document.getElementById('chapter1NavMessage').textContent='系統發現你在「'+focus+'」的題目遇到困難，先前練習也顯示「'+offer.candidate+'」需要加強。要不要先補強這個觀念，再回來練習？';
             modal.style.display='flex';
             document.getElementById('chapter1NavAccept').onclick=()=>{modal.style.display='none';document.getElementById('nav-start').click();};
             document.getElementById('chapter1NavDecline').onclick=()=>{modal.style.display='none';};
