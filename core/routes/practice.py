@@ -3023,8 +3023,9 @@ def _emit_check_result(
         # Add separate adaptive evidence only after standard commit succeeded.
         try:
             from core.adaptive_chapter_runtime import record_ordinary_observation
-            record_ordinary_observation(current_question,ctx.get("user_answer"),out,
+            nav_offer=record_ordinary_observation(current_question,ctx.get("user_answer"),out,
                 assisted=chapter1_assisted,handwriting=bool(submission_id))
+            if nav_offer:out["chapter1_navigation_offer"]=nav_offer
         except Exception:
             db.session.rollback()
             current_app.logger.warning("[adaptive chapter1] ordinary evidence unavailable",exc_info=True)

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-30",
+  "scope": "ordinary practice navigation trigger only",
+  "status": "isolated_pass",
+  "tests": {
+    "focused_test_cases": 3,
+    "browser_viewports": [
+      390,
+      1024,
+      1440
+    ],
+    "independent_wrong_trigger": "3 distinct same-skill overlapping-KC graded errors; no mastery claim",
+    "normal_route_return": true,
+    "duplicate_incomplete_technical_assisted_excluded": true,
+    "unavailable_prerequisite_start_here": true
+  },
+  "unchanged": [
+    "registered generators",
+    "mathematical grading",
+    "prior graph and production DB"
+  ],
+  "not_tested": [
+    "live browser after deployment",
+    "real handwritten OCR",
+    "decline UI end-to-end (handler does not navigate)"
+  ],
+  "previous_207_catalog_check_reused": true,
+  "test_files": {
+    "tests/test_jh_adaptive_chapter1_navigation_offer.py": "f6440b1c5803228e38fb98370486b0f3a1d6a38c166ac62b1859f76b5f02a968",
+    "tests/test_jh_adaptive_chapter1_ordinary_browser.py": "732f0a53d989d5c53be8a7d3bfe0d2e3a7b40c793f4979fab063da4fcac72d8a"
+  }
+}

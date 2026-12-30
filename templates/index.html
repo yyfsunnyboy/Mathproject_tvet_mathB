@@ -4171,6 +4171,18 @@ span[style*="粗細"],
             </div>
         </div>
     </div>
+    {% if chapter1_nav %}
+    <div id="chapter1NavOffer" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="chapter1NavTitle">
+        <div class="modal-content">
+            <h3 id="chapter1NavTitle">要不要先補強？</h3>
+            <p id="chapter1NavMessage"></p>
+            <div class="modal-button-group" style="flex-wrap:wrap">
+                <button type="button" id="chapter1NavDecline" class="modal-button cancel">繼續原題</button>
+                <button type="button" id="chapter1NavAccept" class="modal-button">開始補強</button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
     <!-- 新增：基礎技能建議 Modal -->
     <div id="prereqSuggestionModal" class="modal-overlay">
         <div class="modal-content">
@@ -9566,9 +9578,10 @@ span[style*="粗細"],
             const box=document.getElementById('nav-help');
             if(!box)return;
             const eligible=NAVIGATION_OPS.includes(String(data?.problem_type_id||'')) && !CHAPTER_ASSESSMENT && data?.graded!==false;
-            box.style.display=eligible?'':'none';
+            box.style.display=eligible&&!CHAPTER1_NAV?'':'none';
             window.__navGradeReceivedUid=null;
             document.getElementById('nav-caption').textContent='需要時，可以先確認前面的觀念。';
+            if(CHAPTER1_NAV){const modal=document.getElementById('chapter1NavOffer');if(modal)modal.style.display='none';document.getElementById('nav-start').style.display='none';}
         }
         if(NAVIGATION_TOKEN)document.addEventListener('DOMContentLoaded',()=>{
             const button=document.getElementById('nav-start');
@@ -9580,11 +9593,29 @@ span[style*="粗細"],
                     const r=await fetch(CHAPTER1_NAV?'/adaptive/chapter1/ordinary':'/adaptive/kg-navigation/start',{method:'POST',headers:{'Content-Type':'application/json','X-Adaptive-Navigation':NAVIGATION_TOKEN},body:JSON.stringify({question_uid:currentQuestion.question_uid})});
                     if(!r.ok)throw new Error('nav');
                     const data=await r.json();
-                    if(!data.url){document.getElementById('nav-caption').textContent='目前從這裡開始練習：這一題還沒有可靠的前置題，請繼續原練習；需要協助可使用 AI 助教。';button.disabled=false;return;}
+                    if(!data.url){const msg='目前從這裡開始練習：這一題還沒有可靠的前置題，請繼續原練習；需要協助可使用 AI 助教。';document.getElementById('nav-caption').textContent=msg;if(CHAPTER1_NAV)resultDisplay.textContent=msg;button.disabled=false;return;}
                     window.location.assign(data.url);
-                }catch(e){document.getElementById('nav-caption').textContent='目前無法開啟補強，可繼續原練習。';button.disabled=false;}
+                }catch(e){document.getElementById('nav-caption').textContent='目前無法開啟補強，可繼續原練習。';if(CHAPTER1_NAV)resultDisplay.textContent='目前無法開啟補強，可繼續原練習。';button.disabled=false;}
             };
         });
+        function showChapter1NavigationOffer(offer,uid){
+            if(!CHAPTER1_NAV||!offer||offer.question_uid!==uid||currentQuestion?.question_uid!==uid)return;
+            if(offer.kind==='start_here'){
+                document.getElementById('nav-caption').textContent='目前從這裡開始練習，這是起點。';
+                document.getElementById('nav-help').style.display='';
+                return;
+            }
+            if(offer.kind!=='diagnose')return;
+            const modal=document.getElementById('chapter1NavOffer');
+            if(!modal)return;
+            const focus=offer.focus||'目前的技能';
+            const detail=offer.candidate?'可能與「'+offer.candidate+'」有關，':'';
+            document.getElementById('chapter1NavMessage').textContent='系統發現你在「'+focus+'」的題目遇到一些困難。'+detail+'要不要先確認相關觀念，再回來練習？';
+            modal.style.display='flex';
+            document.getElementById('chapter1NavAccept').onclick=()=>{modal.style.display='none';document.getElementById('nav-start').click();};
+            document.getElementById('chapter1NavDecline').onclick=()=>{modal.style.display='none';};
+            document.getElementById('chapter1NavDecline').focus();
+        }
         async function pilotCall(action,rest={}) {
             const controller=new AbortController();
             const timeout=setTimeout(()=>controller.abort(),25000);
@@ -11059,6 +11090,7 @@ span[style*="粗細"],
                         }
                         notePracticeTypeRotation(data);
                         if(NAVIGATION_TOKEN&&data.correct===false&&!data.system_error&&!data.invalid_input&&!data.state_lost&&!data.stale_question&&!data.duplicate_submission&&['','incorrect'].includes(String(data.status||''))){window.__navGradeReceivedUid=submitQuestionUid;const cap=document.getElementById('nav-caption');if(cap)cap.textContent='卡住了？可以先確認需要補強的觀念。';}
+                        if(CHAPTER1_NAV)showChapter1NavigationOffer(data.chapter1_navigation_offer,submitQuestionUid);
 
                         if (data.duplicate_submission) {
                             resultDisplay.textContent = data.message || data.result || '此題已批改過。';
@@ -11163,6 +11195,10 @@ span[style*="粗細"],
                             return;
                         }
 
+                        // Chapter 1 has one opt-in modal; do not also show legacy static recommendations.
+                        if(CHAPTER1_NAV){
+                            return;
+                        }
                         // [Phase 6] 處理前置單元推薦
                         console.log('[前置單元推薦] API 回應:', data);
                         const prereqSuggestion = document.getElementById('prerequisite-suggestion');

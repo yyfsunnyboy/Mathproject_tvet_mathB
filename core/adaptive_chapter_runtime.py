@@ -223,6 +223,47 @@ def return_question(skill):
         _commit(row,json.loads(row.book_json),runs)
         return q
 
+def ordinary_navigation_offer(graph,item,current,verdict,*,independent,complete):
+    """A small session-local UX trigger; never a mastery or prerequisite diagnosis."""
+    if not complete or type(verdict.get("correct")) is not bool:
+        return None
+    if any(verdict.get(k) for k in ("system_error","invalid_input","state_lost","stale_question","duplicate_submission")):
+        return None
+    key="chapter1_nav_recent"
+    if verdict["correct"]:
+        session.pop(key,None)
+        return None
+    if not independent:return None
+    old=session.get(key,{})
+    kcs=set(item.kcs)
+    if old.get("skill")==item.skill:
+        common=kcs & set(old.get("kcs",[]))
+    else:
+        common=set()
+    recent=list(old.get("signatures",[])) if common else []
+    uid=current.get("question_uid")
+    sig=fingerprint(current)
+    if sig in recent:return None
+    recent=(recent+[sig])[-3:]
+    shared=common or kcs
+    session[key]=dict(skill=item.skill,kcs=sorted(shared),signatures=recent)
+    if len(recent)<3:return None
+    # Reset on an offer to avoid repeated pop-ups when the student declines.
+    session.pop(key,None)
+    candidates=graph.candidates(shared)
+    _,available,_=_bound_catalog()
+    usable={k for k in candidates if any(i.operation in available and i.operation!=item.operation for i in graph.direct.get(k,()))}
+    if not usable:
+        return dict(kind="start_here",question_uid=uid)
+    # Shared KC is a signal, not a diagnosis of a particular prerequisite.
+    if len(shared)==1:
+        focus=graph.nodes[next(iter(shared))]["name"]
+    else:
+        skill=db.session.get(SkillInfo,item.skill)
+        focus=skill.skill_ch_name if skill else "目前的技能"
+    return dict(kind="diagnose",question_uid=uid,focus=focus,
+                candidate=graph.nodes[next(iter(usable))]["name"] if len(usable)==1 else None)
+
 def record_ordinary_observation(current,answer,verdict,*,assisted,handwriting):
     """Add independent ordinary-practice evidence only after normal commit.
 
@@ -238,9 +279,10 @@ def record_ordinary_observation(current,answer,verdict,*,assisted,handwriting):
     if not uid or verdict.get("duplicate_submission") or verdict.get("status","") not in ("","correct","incorrect") or type(verdict.get("correct")) is not bool:return
     a=answer_complete(current,answer)
     if a is None:return
+    offer=ordinary_navigation_offer(g,item,current,verdict,independent=not (assisted or handwriting),complete=True)
     with LOCK:
         row=_row()
-        if not row:return
+        if not row:return offer
         book=EvidenceBook.restore(json.loads(row.book_json))
         # No client-provided KC or result. Multi-KC regular question has no
         # preselected independently attributable field, so retain joint only.
@@ -254,3 +296,4 @@ def record_ordinary_observation(current,answer,verdict,*,assisted,handwriting):
             complete=True,attribution="direct" if f is not None else "joint")
         if outcome!="duplicate_event":
             _commit(row,book.export(),json.loads(row.runs_json))
+        return offer

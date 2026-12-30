@@ -39,10 +39,22 @@ def test_ordinary_chapter1_navigation_browser(chapter_student,tmp_path,monkeypat
                 b.call("Page.navigate",url=url+"/practice/"+quote(SKILL,safe=""))
                 wait(lambda:b.js("!!currentQuestion?.question_uid && currentQuestion.problem_type_id==='junior_kx_12_src07' && !isLoadingQuestion"))
                 original=b.js("currentQuestion.question_uid")
-                vals=b.js("Object.keys(collectMultiPartAnswers())")
-                fill(b,{k:"999" for k in vals})
-                wait(lambda:b.js("window.__navGradeReceivedUid===currentQuestion?.question_uid && document.querySelector('#nav-caption').textContent.includes('卡住')"))
-                b.click("#nav-start")
+                assert not b.js("document.querySelector('#nav-help').getClientRects().length || document.querySelector('#chapter1NavOffer').getClientRects().length")
+                for attempt in range(3):
+                    vals=b.js("Object.keys(collectMultiPartAnswers())")
+                    fill(b,{k:"999" for k in vals})
+                    try:
+                        wait(lambda:b.js("window.__navGradeReceivedUid===currentQuestion?.question_uid && document.querySelector('#nav-caption').textContent.includes('卡住')"))
+                    except AssertionError:
+                        print("NAV_TRIGGER_DEBUG",b.js("({uid:currentQuestion?.question_uid,receipt:window.__navGradeReceivedUid,processing:isProcessing,caption:document.querySelector('#nav-caption')?.textContent,result:document.querySelector('#result-display')?.textContent,modal:document.querySelector('#chapter1NavOffer')?.style.display})"))
+                        raise
+                    if attempt<2:
+                        assert not b.js("document.querySelector('#chapter1NavOffer').getClientRects().length")
+                        prev=b.js("currentQuestion.question_uid")
+                        b.click("#next-question-btn")
+                        wait(lambda:b.js("!!currentQuestion?.question_uid && !isLoadingQuestion") and b.js("currentQuestion.question_uid")!=prev)
+                wait(lambda:b.js("document.querySelector('#chapter1NavOffer').getClientRects().length"))
+                b.click("#chapter1NavAccept")
                 try:
                     wait(lambda:b.js("typeof CHAPTER1_MODE!=='undefined' && CHAPTER1_MODE==='ordinary' && !!currentQuestion?.question_uid && !isLoadingQuestion"))
                 except AssertionError:

@@ -14,11 +14,11 @@
     "app.py": "580f0dc5242a73316cb91e4a804d48400002a2a94da0a4dfd2bfd9ddb5e1fcb8",
     "models.py": "969dee33805aae2173856974edef6d7abcb0f3837adf07ec759ba76e599619ac",
     "scripts/run_production.py": "80bf2754ae5f0f23ddd01f8c5fd31994d666a30dfda8e7559ace9767844fb4c3",
-    "core/adaptive_chapter_runtime.py": "d79f1bf32d77068991eb193f29a1e8013277ee0978f7d857a65a05ec147378f7",
+    "core/adaptive_chapter_runtime.py": "b5556042153fc70be2263093b624c017da8c4d24805941cf839c1741408307e0",
     "core/adaptive_navigation.py": "947f8fe594909b22be3295c5e2df2f4b2b3db2b254a909a21efea69f3de39f35",
-    "core/routes/practice.py": "fb583d0b4dd3dd4ac73301049126dd356d0d1b5dbf7770ac4ecdb146dff2a368",
+    "core/routes/practice.py": "11171a1add5cea4809cfb4c88022da70a1a0ab16cfffe79db11be7d452de3290",
     "templates/dashboard.html": "045bc2af00f973859a0bfb0033b6b42a4345d61501118905d0bcb1b0ed36ff4c",
-    "templates/index.html": "219a43159d3a3824d75483a1d9da969790b09d020877c171ff64f67ce86eaf6a",
+    "templates/index.html": "f192aaacf6281da4544a4ce4b42c3fd01afed4dfea9cdd8ac55ff11abf1161b2",
     "research/adaptive_kg_pilot/chapter1_policy.py": "0fbb7911068f892eeb18529efaafef576393b1cd7edfe4e72f0bc07b4a5cdc7d",
     "research/adaptive_kg_pilot/chapter1_grade.py": "e309d60620d74b15a9115394300c9aff80bd36204c53a882d20b7c460836d0c0",
     "research/adaptive_kg_pilot/chapter1_session.py": "1410072683cc2fc995499c0c7b54ca4f84c3179554700c78147dcf98bccdfd7b",
@@ -35,7 +35,8 @@
     "core/practice_student_payload.py": "9aacb0143326c78743dcae249d8c22b21bf34053c60878547024a245228a0476",
     "research/adaptive_kg_pilot/chapter1_real_catalog_student_ux_qa.json": "184c34ec07732cfa6baab432a9b4ff72257c2671de937ef28046e74014e09973",
     "research/adaptive_kg_pilot/chapter1_wrong_navigation_qa.json": "a838d9a8555ceb65779090a6632145c868e6d90e3b75c1555bc1850cb1375f89",
-    "research/adaptive_kg_pilot/chapter1_mvp_v07_pre_release_qa.json": "7083bb42082f6d28d4d5e5de8a45f23d3904030383345ab0f8e921e875173b78"
+    "research/adaptive_kg_pilot/chapter1_mvp_v07_pre_release_qa.json": "7083bb42082f6d28d4d5e5de8a45f23d3904030383345ab0f8e921e875173b78",
+    "research/adaptive_kg_pilot/chapter1_ordinary_offer_qa.json": "61379bba319c70b63b69d1c74b7a936cb35882dff883e324ce742923eca9dd21"
   },
   "release_mode": "admin and junior-high student opt-in, provisional MVP navigation, no forced path; original AI tutor only",
   "role_scope_approval": "user request 2026-12-29 21:29:24: admin and student can see adaptive learning"
