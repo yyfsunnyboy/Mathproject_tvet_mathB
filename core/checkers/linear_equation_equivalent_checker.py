@@ -27,6 +27,17 @@ def _normalize_text(value: Any) -> str:
     }
     for src, dst in replacements.items():
         text = text.replace(src, dst)
+    from core.checkers.math_input_normalization import is_special_rational_notation,parse_exact_number
+    if text.count("=")==1:
+        sides=text.split("=")
+        for i,side in enumerate(sides):
+            if is_special_rational_notation(side):
+                exact=parse_exact_number(side)
+                if exact is None:return ""
+                sides[i]=str(exact)
+        text="=".join(sides)
+    # Never turn a mixed number or two distinct digits into a different value.
+    if re.search(r"\d\s+\d",text):return ""
     text = text.replace(" ", "")
     text = re.sub(r"(?i)^f\(x\)(?==)", "y", text)
     text = re.sub(r"([xyXY])/\(?([+-]?\d+)\)?", _normalize_variable_division, text)

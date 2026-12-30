@@ -91,6 +91,17 @@ def check_simplest_fraction_answer(
         n,d=int(n_text),int(d_text)
         student_answer=f"{-n if d<0 else n}/{abs(d)}"
     form = parse_fraction_form(student_answer)
+    if form is None and (answer_contract or {}).get("allow_reduced_mixed") is True:
+        from core.checkers.math_input_normalization import latex_to_plain
+        text=latex_to_plain(student_answer)
+        mixed=re.fullmatch(r"([+-]?)\s*(\d+)(?:\s+|\s*又\s*)(\d+)\s*/\s*(\d+)",text)
+        if not mixed:
+            mixed=re.fullmatch(r"([+-]?)\s*(\d+)\s*\(\(\s*(\d+)\s*\)\s*/\s*\(\s*(\d+)\s*\)\)",text)
+        if mixed:
+            sign,whole,numerator,denominator=mixed.groups()
+            w,n,d=int(whole),int(numerator),int(denominator)
+            if w>0 and 0<n<d:
+                form=FractionForm((-1 if sign=="-" else 1)*(w*d+n),d,False)
     if form is None:
         reason = "fraction_form_required" if _is_other_exact_notation(student_answer) else "unparseable_fraction"
         return {"correct": False, "reason": reason}

@@ -419,7 +419,17 @@ def _parse_assignment_map(text: object) -> dict[str, Any] | None:
     prepared = _preprocess_assignment_text(text)
     if not prepared or "=" not in prepared:
         return None
-    norm = normalize_math_expression(prepared)
+    # Preserve exact mixed/repeating rational tokens inside named assignments
+    # before the whole-expression normalizer sees spaces between two digits.
+    from core.checkers.math_input_normalization import is_special_rational_notation,parse_exact_number
+    raw_chunks=prepared.split(",")
+    for i,chunk in enumerate(raw_chunks):
+        label,sep,value=chunk.partition("=")
+        if sep and is_special_rational_notation(value):
+            exact=parse_exact_number(value)
+            if exact is None:return None
+            raw_chunks[i]=label+"="+str(exact)
+    norm = normalize_math_expression(",".join(raw_chunks))
     if "=" not in norm:
         return None
     # Single assignment still counts when contract expects only one name, but
@@ -467,6 +477,13 @@ def _parse_ordered_value_list(text: object, *, expected_len: int) -> list[Any] |
         return None
     values: list[Any] = []
     for token in tokens:
+        from core.checkers.math_input_normalization import is_special_rational_notation,parse_exact_number
+        if is_special_rational_notation(token):
+            exact=parse_exact_number(token)
+            if exact is None:return None
+            values.append(_parse_sympy(str(exact)))
+            continue
+        if re.search(r"\d\s+\d",token):return None
         compact = re.sub(r"\s+", "", token)
         if not _ORDERED_VALUE_TOKEN.fullmatch(compact):
             return None
@@ -1004,8 +1021,15 @@ def check_equation_equivalence_debug(
         out["parser_error"] = "empty_answer"
         out["error_code"] = "ANSWER_PARSE_FAILED"
         return out
-    out["normalized_user_expression"] = normalize_math_expression(ua_raw)
-    out["normalized_correct_expression"] = normalize_math_expression(ca_raw)
+    def normalize_equation(text):
+        # An equation side may itself be a standalone exact mixed number.
+        # Normalize each side independently; do not concatenate digits.
+        if text.count("=")==1:
+            left,right=text.split("=",1)
+            return normalize_math_expression(left)+"="+normalize_math_expression(right)
+        return normalize_math_expression(text)
+    out["normalized_user_expression"] = normalize_equation(ua_raw)
+    out["normalized_correct_expression"] = normalize_equation(ca_raw)
     if "=" not in out["normalized_user_expression"] or "=" not in out["normalized_correct_expression"]:
         out["parser_error"] = "not_an_equation"
         out["error_code"] = "ANSWER_PARSE_FAILED"
@@ -1014,7 +1038,7 @@ def check_equation_equivalence_debug(
     try:
         from core.checkers.linear_equation_equivalent_checker import check_linear_equation_equivalent_answer
 
-        if check_linear_equation_equivalent_answer(user_answer, correct_answer):
+        if check_linear_equation_equivalent_answer(out["normalized_user_expression"],out["normalized_correct_expression"]):
             out["correct"] = True
             out["simplify_result"] = "linear_equation_equivalent"
             return out
@@ -1025,7 +1049,7 @@ def check_equation_equivalence_debug(
         from sympy import simplify
 
         def _diff_poly(text: str) -> Any:
-            left, right = normalize_math_expression(text).split("=", 1)
+            left, right = normalize_equation(text).split("=", 1)
             return _parse_sympy(left) - _parse_sympy(right)
 
         user_diff = _diff_poly(ua_raw)

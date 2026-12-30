@@ -101,8 +101,8 @@
                             // inside algebraic products or explicit operators.
                             const before = str.slice(0, i);
                             const after = str.slice(denGrp.end);
-                            const mixedWhole = /(?:^|[,，;；([\uE001])\s*[+\-−－＋]?\s*\d+\s*$/.test(before);
-                            const mixedEnd = /^\s*(?:$|[,，;；)\]\uE002])/.test(after);
+                            const mixedWhole = /(?:^|[,，;；([=<>\u2264\u2265\uE001]|\\(?:leq?|geq?|lt|gt)(?![A-Za-z]))\s*[+\-−－＋]?\s*\d+\s*$/.test(before);
+                            const mixedEnd = /^\s*(?:$|[,，;；)\]=<>\u2264\u2265\uE002]|\\(?:leq?|geq?|lt|gt)(?![A-Za-z]))/.test(after);
                             if (mixedWhole && mixedEnd && /^\d+$/.test(num) && /^\d+$/.test(den)) {
                                 out += EXPLICIT_SPACE;
                             }
@@ -205,6 +205,10 @@
 
         // Normalize plus/minus before root conversion joins the command to sqrt.
         s = s.replace(/\\pm(?=\\sqrt|\b)/g, '+-');
+        // Preserve the exact bounds of a recurring decimal before generic
+        // brace cleanup (0.\\overline{09} is 0.(09), not 0.\\overline09).
+        s = s.replace(/(\d*\.\d*)\\overline\s*\{\s*(\d+)\s*\}/g, '$1($2)');
+        s = s.replace(/(\d*\.\d*)\\overline\s*(\d)(?!\d)/g, '$1($2)');
         // Recursively handle fractions, roots, exponents
         s = replaceFractions(s);
         s = replaceRoots(s);

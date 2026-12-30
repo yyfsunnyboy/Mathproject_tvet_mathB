@@ -602,6 +602,13 @@ def check_multi_part_answer(
                 correct = answers_equivalent_symbolic_f(student, expected)
             else:
                 cleaned = clean_allowed_notation(student, notation) if notation else student
+                # Kangxuan 1-up 2-3 workbook's verified mathematical contract
+                # explicitly permits reduced mixed fractions. Other simplest
+                # fraction contracts (e.g. recurring decimal conversion) stay strict.
+                if (checker=="simplest_fraction_checker"
+                    and str(context.get("problem_type_id") or "").startswith("junior_kx_wb_1up_23_")
+                    and str(context.get("skill_id") or "").startswith("jh_數學1上_")):
+                    part_contract["allow_reduced_mixed"]=True
                 correct = cleaned is not None and _check_part(
                     student_answer=cleaned,
                     expected_answer=expected,
